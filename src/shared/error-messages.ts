@@ -55,6 +55,12 @@ const byCode: Record<string, string> = {
   KJ010: messages.error.checkHandInDay,
   KJ011: messages.error.cardComplete,
   KJ012: messages.error.cardStillOut,
+  KJ013: messages.error.cardInspected,
+  IN001: messages.inspection.checkDay,
+  IN002: messages.inspection.checkPieces,
+  IN003: messages.inspection.checkPieces,
+  IN004: messages.error.inspectionVoided,
+  IN005: messages.error.laterInspection,
   DR001: messages.error.draftTaken,
   DR002: messages.error.draftGone,
 }

@@ -125,6 +125,10 @@ Aturannya di `docs/keputusan/2026-12-25-pekerja-borongan.md` dan `docs/keputusan
 | `product_model_wages` | `product_model_id` (satu per kode model), `level`, `own_wage` (upah khusus, kosong kalau ikut tingkat) | Jahit, keuangan, admin, owner | `issue_sewing_cards` (tingkat, sekali), `save_model_wage`: admin, owner |
 | `sewing_cards` | `number`, `product_model_id`, `size_id`, `taken_on`, `worker_id` atau `sewing_workshop_id`, `wage_rate` (upah saat itu), `handed_in_on`, `is_incomplete`, `completed_on`, `print_count` | Jahit, keuangan, admin, owner | `issue_sewing_cards`, `hand_in_sewing_card`, `complete_sewing_card`, `undo_sewing_card_hand_in`, `set_sewing_card_maker`, `void_sewing_card`: jahit, admin, owner |
 | `sewing_card_items` | `sewing_card_id`, `cutting_result_id`, `quantity` | Jahit, keuangan, admin, owner | `issue_sewing_cards` |
+| `reject_reasons` | `name`, `is_sewing_fault` | Semua staf brand itu | `save_reject_reason`, `set_reject_reason_archived`: admin, owner |
+| `inspections` | `sewing_card_id`, `round`, `inspected_on`, `note` | Jahit, keuangan, admin, owner | `record_inspection`, `void_inspection`: jahit, admin, owner |
+| `inspection_items` | `inspection_id`, `sewing_card_item_id`, `outcome` (`passed`, `repair`, `rejected`), `reject_reason_id`, `quantity` | Jahit, keuangan, admin, owner | `record_inspection` |
+| `deduction_proposals` | `inspection_id`, `worker_id`, `quantity`, `amount`, `decision` (`pending`, `deduct`, `waive`) | Jahit, keuangan, admin, owner | `record_inspection`, `decide_deduction`: owner |
 
 Jumlah kartu tidak disimpan, tapi dijumlah dari isinya. Isinya menunjuk hasil potong, jadi pcs per warna dan ukuran selalu terbaca. Aturannya di `docs/keputusan/2026-12-25-kartu-jahit.md`.
 
