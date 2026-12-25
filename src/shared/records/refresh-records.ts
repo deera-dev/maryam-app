@@ -11,6 +11,8 @@ const recordKeys = [
   'supplies',
   'cutters',
   'workers',
+  'sewing_workshops',
+  'wage_rates',
   'purchases',
   'history',
 ]
