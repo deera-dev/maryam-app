@@ -1,8 +1,11 @@
 import type { QueryKey } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
+import type { IconName } from '@/shared/icons/shapes'
 import { messages } from '@/shared/messages'
 import { RetryMessage } from '@/shared/retry-message'
+import { ScreenHeader } from '@/shared/screen-header'
 import { Button } from '@/shared/ui/button'
+import { EmptyList } from './empty-list'
 import { ActiveFilters, FilterSheet, SortSheet } from './list-tools'
 import { MoreRows } from './more-rows'
 import { RowSkeleton } from './row-skeleton'
@@ -25,6 +28,7 @@ type ListScreenProps<
 > = {
   screen: string
   title: string
+  icon?: IconName
   searchLabel: string
   sorts: Partial<Record<Sort, string>>
   filters: ListFilter<FilterId>[]
@@ -42,6 +46,7 @@ export function ListScreen<
 >({
   screen,
   title,
+  icon,
   searchLabel,
   sorts,
   filters,
@@ -73,15 +78,15 @@ export function ListScreen<
   }
 
   return (
-    <section className="flex flex-col gap-4 py-6">
-      <h1 className="font-extrabold text-2xl">{title}</h1>
-      {action}
+    <section className="flex flex-col gap-4 pb-6">
+      <ScreenHeader title={title} overlap="field" />
       <SearchField label={searchLabel} value={search} onChange={changeSearch} />
       <div className="flex flex-wrap gap-2">
         <FilterSheet {...filterProps} />
         <SortSheet sorts={sorts} chosen={sort} onChange={choices.changeSort} />
       </div>
       <ActiveFilters {...filterProps} />
+      {action}
       {rows === undefined && list.isError ? (
         <RetryMessage error={list.error} onRetry={() => list.refetch()} />
       ) : null}
@@ -100,11 +105,17 @@ export function ListScreen<
           </Button>
         </div>
       ) : null}
-      {rows?.length === 0 && !narrowed ? empty : null}
+      {rows?.length === 0 && !narrowed ? (
+        <EmptyList icon={icon}>{empty}</EmptyList>
+      ) : null}
       {rows && rows.length > 0 ? (
-        <ul aria-label={title} aria-busy={list.isPlaceholderData} className="border-t">
+        <ul
+          aria-label={title}
+          aria-busy={list.isPlaceholderData}
+          className="panel overflow-hidden px-4"
+        >
           {rows.map((row) => (
-            <li key={row.id} className="border-b">
+            <li key={row.id} className="border-b last:border-b-0">
               {children(row)}
             </li>
           ))}

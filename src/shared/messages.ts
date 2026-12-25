@@ -423,7 +423,7 @@ export const messages = {
     quantitiesHint: 'Kosongkan warna yang tidak datang.',
     wholePanels: 'Isi jumlah panel tanpa koma.',
     prices: { yard: 'Harga per yard', panel: 'Harga per panel' },
-    total: '{quantity}, total {price}',
+    total: 'Total {quantity}',
     again: 'Terima bahan lagi',
   },
   fabricLot: {

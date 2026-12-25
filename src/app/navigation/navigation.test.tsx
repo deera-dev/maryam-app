@@ -1,8 +1,11 @@
 import { screen, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import type { StaffRole } from '@/shared/current-staff'
+import { messages } from '@/shared/messages'
 import { fakeStaffScreen } from '../../../tests/fake-staff'
 import { fakeSupabase, openApp, sampleBrand } from '../../../tests/fake-supabase'
+import { taskLooks } from './task-looks'
+import { homeTasks } from './tasks'
 
 async function linksIn(name: string) {
   const area = await screen.findByRole('navigation', { name })
@@ -41,6 +44,15 @@ it.each<[StaffRole, string[]]>([
   openApp('/')
   expect(await linksIn('Tugas')).toEqual(tasks)
 })
+
+it.each(Object.keys(messages.role) as StaffRole[])(
+  'gives every task of %s a cloth of its own',
+  (role) => {
+    const tasks = homeTasks(sampleBrand({ roles: [role] }))
+    const cloths = tasks.map((task) => taskLooks[task].cloth)
+    expect(new Set(cloths).size).toBe(tasks.length)
+  },
+)
 
 it('shows the tasks of every role someone has, once', async () => {
   fakeSupabase({

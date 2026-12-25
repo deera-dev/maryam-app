@@ -13,12 +13,14 @@ Target: staf baru bisa mencatat transaksi pertamanya tanpa diajari.
 - Owner: 3 sampai 4 angka di atas: penjualan hari ini, kas, stok menipis. Modal dan HPP hanya untuk yang berizin.
 
 ## Gaya
-**Arah gaya: A, Kotak besar** (keputusan Denny, 25 Des 2026). Bentuk, huruf, warna, dan jaraknya dikunci di `.interface-design/system.md`. Tombol tugas berupa kotak besar dua kolom, masing-masing dengan warna kain muda sendiri.
+**Arah gaya: A, Kotak besar** (keputusan Denny, 25 Des 2026). Bentuk, huruf, warna, dan jaraknya dikunci di `.interface-design/system.md`. Tombol tugas berupa kotak besar dua kolom.
 
-- Latar putih atau abu sangat terang, jarak lega, tombol besar.
-- Warna brand hanya aksen: bagian atas layar, tombol utama, menu aktif, garis, ikon kecil.
-- Tulisan tidak di atas latar berwarna yang luas, kecuali warna kain muda di kotak tugas.
-- Warna dari pengaturan brand, kontras dicek otomatis, warna terlalu pucat digelapkan sedikit.
+**Gaya: Satin dengan warna per tugas** (keputusan Denny, 25 Des 2026, alasannya di `docs/keputusan/2026-12-25-gaya-satin.md`). Setiap layar dibuka dengan kain satin berwarna brand, dan setiap tugas punya warna kain sendiri.
+
+- Latar sangat terang, isi di panel putih, jarak lega, tombol besar.
+- Warna brand dipakai untuk kain di bagian atas layar, tombol utama, menu aktif, ikon kecil, panel total, dan pemberitahuan "Tersimpan".
+- Tulisan di atas kain selalu putih. Isian, daftar, dan tabel tidak pernah di atas kain.
+- Warna dari pengaturan brand, kontras dicek otomatis sampai ke lipatan kain yang paling terang, warna terlalu pucat digelapkan.
 - Semua warna lewat token tema. Lint menolak warna yang ditulis langsung.
 
 ## Tanpa geser ke samping (aturan Denny, 24 Des 2026)
@@ -64,7 +66,8 @@ Setiap isian dan formulir selalu punya draf, supaya kalau tidak sengaja tertutup
 - **Riwayat draf:** draf dibuat, dilanjutkan, diambil alih, dibuang dengan Mulai baru, dan kedaluwarsa, semuanya tercatat di riwayat dengan sebelum dan sesudah. Perubahan isian digabung per orang per sesi mengisi (dicatat saat orang itu meninggalkan formulir atau diambil alih), bukan per huruf.
 
 ## Huruf dan ukuran
-- Satu huruf, disimpan di aplikasi. Plus Jakarta Sans, dengan angka sejajar.
+- Dua huruf, disimpan di aplikasi. Marcellus untuk judul layar, Hanken Grotesk untuk semua yang lain, dengan angka sejajar.
+- Angka dan kode dokumen tidak pernah memakai Marcellus, karena nolnya mirip huruf O.
 - Tulisan minimal 16 px, angka uang lebih besar.
 - Tombol utama 56 px. Semua yang bisa ditekan minimal seukuran ujung jari.
 - Pilihan "Teks besar" di menu Akun.
@@ -75,7 +78,7 @@ Setiap isian dan formulir selalu punya draf, supaya kalau tidak sengaja tertutup
 - Foto produk, struk, dan PDF selalu latar terang.
 
 ## Ikon dan status
-- Ikon tugas digambar khusus (SVG, satu gaya, satu folder). Ikon sementara selama pembangunan.
+- Ikon tugas dan menu digambar khusus (SVG, satu gaya), di `src/shared/icons/`.
 - Ikon kecil umum dari kumpulan ikon shadcn/ui.
 - Tombol tugas selalu punya tulisan.
 - Status: label bertulisan dengan warna tetap.

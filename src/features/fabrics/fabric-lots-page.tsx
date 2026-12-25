@@ -31,6 +31,7 @@ function LotList() {
     <ListScreen
       key={brand.id}
       screen="fabric-lots"
+      icon="crate"
       title={texts.title}
       searchLabel={texts.search}
       sorts={messages.purchase.sorts}
@@ -47,10 +48,10 @@ function LotList() {
       ]}
       queryKey={['purchases', 'lots', brand.id]}
       loadPage={(page) => listFabricLots(client, brand.id, page)}
-      empty={<p className="py-4">{texts.empty}</p>}
+      empty={texts.empty}
       action={
         holdsRole(brand, fabricEditors) ? (
-          <Button asChild className="self-start">
+          <Button asChild className="sm:self-start">
             <Link to="/fabrics/receive">
               <Plus aria-hidden className="size-5" />
               {messages.receiveFabric.title}

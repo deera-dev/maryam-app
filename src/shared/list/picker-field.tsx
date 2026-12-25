@@ -91,12 +91,12 @@ function PickerRows<Row extends { id: string }>({
       {list.rows === undefined && !list.isError ? <RowSkeleton /> : null}
       {list.rows?.length === 0 ? <p>{messages.list.nothing}</p> : null}
       {list.rows && list.rows.length > 0 ? (
-        <ul aria-label={title} className="border-t">
+        <ul aria-label={title} className="panel overflow-hidden px-4">
           {list.rows.map((row) => (
-            <li key={row.id} className="border-b">
+            <li key={row.id} className="border-b last:border-b-0">
               <button
                 type="button"
-                className="flex min-h-16 w-full flex-col justify-center gap-1 py-2 text-left outline-none hover:bg-field focus-visible:ring-[3px] focus-visible:ring-primary/50"
+                className="-mx-4 flex min-h-16 w-[calc(100%+2rem)] flex-col justify-center gap-1 px-4 py-2 text-left outline-none hover:bg-wash focus-visible:ring-[3px] focus-visible:ring-primary/50 focus-visible:ring-inset"
                 onClick={() => onPick(row)}
               >
                 {children(row)}

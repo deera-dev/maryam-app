@@ -4,9 +4,10 @@ import { z } from 'zod'
 import { newPasswordRule, newUsernameRule } from '@/shared/credential-rules'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { readErrorCode } from '@/shared/error-messages'
-import { Loading } from '@/shared/loading'
+import { LoadingPage } from '@/shared/loading'
 import { messages } from '@/shared/messages'
-import { RetryMessage } from '@/shared/retry-message'
+import { RetryPage } from '@/shared/retry-message'
+import { ScreenHeader } from '@/shared/screen-header'
 import { ScreenMessage } from '@/shared/screen-message'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
@@ -26,26 +27,20 @@ export function NewStaffPage() {
   const stores = useStores(brand.id)
 
   if (!brand.is_owner) {
-    return (
-      <ScreenMessage title={messages.staff.ownerCreates}>
-        <BackToList />
-      </ScreenMessage>
-    )
+    return <ScreenMessage title={messages.staff.ownerCreates} back={<BackToList />} />
   }
   if (stores.data === undefined) {
     return stores.isError ? (
-      <RetryMessage error={stores.error} onRetry={() => stores.refetch()} />
+      <RetryPage error={stores.error} onRetry={() => stores.refetch()} />
     ) : (
-      <Loading />
+      <LoadingPage />
     )
   }
   return (
-    <section className="flex flex-col gap-5 py-4">
-      <BackToList />
-      <div className="flex flex-col gap-2">
-        <h1 className="font-extrabold text-2xl">{messages.staff.create}</h1>
-        <p className="max-w-xl text-muted-foreground">{messages.staff.createBody}</p>
-      </div>
+    <section className="flex flex-col gap-6 pb-6">
+      <ScreenHeader title={messages.staff.create} back={<BackToList />}>
+        <p className="max-w-xl">{messages.staff.createBody}</p>
+      </ScreenHeader>
       <NewStaffForm key={brand.id} brandId={brand.id} stores={stores.data} />
     </section>
   )

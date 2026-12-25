@@ -1,14 +1,34 @@
 import { messages } from './messages'
+import { ScreenHeader } from './screen-header'
+
+const placeholders = ['first', 'second', 'third']
 
 export function Loading() {
   return (
     <div
       role="status"
       aria-label={messages.app.loading}
-      className="fade-in animate-in fill-mode-both flex flex-col gap-4 py-10 delay-300"
+      className="fade-in animate-in fill-mode-both flex flex-col gap-4 delay-300"
     >
-      <div className="h-8 w-40 max-w-full rounded-control bg-field" />
-      <div className="h-6 w-64 max-w-full rounded-control bg-field" />
+      {placeholders.map((name) => (
+        <div key={name} className="flex flex-col gap-2">
+          <div className="h-5 w-32 max-w-full rounded-lg bg-wash" />
+          <div className="h-13 w-full max-w-md rounded-control bg-wash" />
+        </div>
+      ))}
     </div>
+  )
+}
+
+export function LoadingPage() {
+  return (
+    <section>
+      <div aria-hidden>
+        <ScreenHeader title={'\u00a0'} />
+      </div>
+      <div className="pt-6">
+        <Loading />
+      </div>
+    </section>
   )
 }

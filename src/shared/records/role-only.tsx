@@ -18,9 +18,9 @@ export type PageLink = Pick<LinkProps, 'to' | 'params'>
 
 export function BackLink({ children, ...page }: PageLink & { children: ReactNode }) {
   return (
-    <Button asChild variant="link" size="inline" className="self-start">
+    <Button asChild variant="back" size="inline">
       <Link {...page}>
-        <ChevronLeft aria-hidden className="size-5" />
+        <ChevronLeft aria-hidden className="size-6" />
         {children}
       </Link>
     </Button>

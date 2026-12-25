@@ -1,6 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
-import { brandShades, contrast, defaultBrandColor } from './brand-color'
+import {
+  brandShades,
+  contrast,
+  defaultBrandColor,
+  satinFold,
+  softFold,
+} from './brand-color'
 
 const styles = readFileSync('src/app/styles.css', 'utf8')
 const modes = ['light', 'dark'] as const
@@ -21,12 +27,10 @@ const textOnSurface = [
   ['muted-foreground', 'background'],
   ['muted-foreground', 'field'],
   ['destructive', 'background'],
-  ['foreground', 'tile-1'],
-  ['foreground', 'tile-2'],
-  ['foreground', 'tile-3'],
-  ['foreground', 'tile-4'],
-  ['foreground', 'tile-5'],
-  ['foreground', 'tile-6'],
+  ['foreground', 'card'],
+  ['foreground', 'wash'],
+  ['muted-foreground', 'card'],
+  ['muted-foreground', 'wash'],
   ['status-draft-text', 'status-draft'],
   ['status-pending-text', 'status-pending'],
   ['status-progress-text', 'status-progress'],
@@ -41,6 +45,17 @@ it.each(modes.flatMap((mode) => textOnSurface.map((pair) => [mode, ...pair])))(
     expect(contrast(token(text, shown), token(surface, shown))).toBeGreaterThanOrEqual(
       4.5,
     )
+  },
+)
+
+it.each(
+  modes.flatMap((mode) => [1, 2, 3, 4, 5, 6].map((cloth) => [mode, cloth] as const)),
+)(
+  '%s: the name and icon of a task are readable on the brightest fold of cloth %i',
+  (mode, cloth) => {
+    const fold = satinFold(token(`cloth-${cloth}`, mode))
+    expect(contrast(token('on-satin', mode), fold)).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(token('thread', mode), fold)).toBeGreaterThanOrEqual(3)
   },
 )
 
@@ -62,13 +77,19 @@ it.each([
   const shades = brandShades(color)
   for (const mode of modes) {
     const shade = shades[mode]
-    for (const tile of [1, 2, 3, 4, 5, 6]) {
-      expect(contrast(shade, token(`tile-${tile}`, mode))).toBeGreaterThanOrEqual(3)
-    }
     expect(contrast(shade, token('background', mode))).toBeGreaterThanOrEqual(4.5)
     expect(contrast(shade, token('field', mode))).toBeGreaterThanOrEqual(4.5)
+    expect(contrast(shade, token('wash', mode))).toBeGreaterThanOrEqual(4.5)
     expect(contrast(token('primary-foreground', mode), shade)).toBeGreaterThanOrEqual(4.5)
   }
+  const onSatin = token('on-satin', 'light')
+  for (const satin of [shades.satinLight, shades.satinDark]) {
+    expect(contrast(onSatin, satinFold(satin))).toBeGreaterThanOrEqual(4.5)
+  }
+  expect(contrast(shades.satinLight, softFold(shades.softLight))).toBeGreaterThanOrEqual(
+    4.5,
+  )
+  expect(contrast(onSatin, shades.softDark)).toBeGreaterThanOrEqual(4.5)
 })
 
 it('keeps a brand color that is already readable', () => {
@@ -83,6 +104,10 @@ it('starts with the default brand color before the app knows the brand', () => {
   const shades = brandShades(defaultBrandColor)
   expect(token('brand-light', 'light')).toBe(shades.light)
   expect(token('brand-dark', 'dark')).toBe(shades.dark)
+  expect(token('satin-light', 'light')).toBe(shades.satinLight)
+  expect(token('satin-dark', 'dark')).toBe(shades.satinDark)
+  expect(token('satin-soft-light', 'light')).toBe(shades.softLight)
+  expect(token('satin-soft-dark', 'dark')).toBe(shades.softDark)
 })
 
 const sources = import.meta.glob('/src/**/*.tsx', {
