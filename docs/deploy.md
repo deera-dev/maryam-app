@@ -47,5 +47,6 @@ Edge Function dan pengaturan Auth tidak ikut deploy Cloudflare. `supabase/config
 | Authentication, Email | Confirm email menyala, panjang kata sandi minimal 8 |
 | Authentication, Rate Limits | Enable IP address forwarding menyala, supaya batas masuk dihitung per orang |
 | Authentication, SMTP | Layanan email aplikasi, karena pengirim bawaan sangat dibatasi |
+| Edge Functions, Secrets | `RESEND_API_KEY` dan `SUMMARY_TO`, untuk ringkasan error harian. Buat API key Resend terpisah untuk production |
 
-Edge Function `sign-in` dipasang setelah migrasinya, dengan pemeriksaan JWT mati karena fungsi itu memeriksa kunci publiknya sendiri.
+Edge Function `sign-in` dipasang setelah migrasinya, dengan pemeriksaan JWT mati karena fungsi itu memeriksa kunci publiknya sendiri. Langkah ringkasan harian ada di `docs/runbook.md`, dan dijalankan di dev maupun production.
