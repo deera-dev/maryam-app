@@ -1,11 +1,11 @@
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { MissingPanel } from '@/shared/entry-table/missing-panel'
+import { changeRecord, keepRecords, removeRecord } from '@/shared/entry-table/new-records'
 import { messages } from '@/shared/messages'
 import { NewFabricCard } from './new-fabric-card'
 import {
-  addNewFabrics,
-  changeNewFabric,
+  createNewFabric,
   type NewFabrics,
   readNewColors,
   readNewFabrics,
@@ -35,12 +35,7 @@ export function MissingFabrics({ form, receipt }: MissingFabricsProps) {
 
   async function registerFabrics(keys: string[]) {
     const chosen = missingFabrics.filter(({ key }) => keys.includes(key))
-    write(
-      addNewFabrics(
-        read(),
-        Object.fromEntries(chosen.map((item) => [item.key, item.label])),
-      ),
-    )
+    write(keepRecords(read(), chosen, createNewFabric))
     const taken = Object.values(read()).map(({ short_code }) => short_code)
     const names = chosen.map(({ label }) => label)
     const codes = await suggestShortCodes(client, brand.id, names, taken).catch(() => [])
@@ -48,7 +43,7 @@ export function MissingFabrics({ form, receipt }: MissingFabricsProps) {
     chosen.forEach(({ key }, index) => {
       const code = codes[index]
       if (code && next[key]?.short_code === '') {
-        next = changeNewFabric(next, key, { short_code: code })
+        next = changeRecord(next, key, { short_code: code })
       }
     })
     write(next)
@@ -81,11 +76,10 @@ export function MissingFabrics({ form, receipt }: MissingFabricsProps) {
             title={texts.newFabric.replace('{name}', fabric.name)}
             fabric={fabric}
             problems={showsProblems ? (addedProblems[fabric.id] ?? {}) : {}}
-            onChange={(changes) => write(changeNewFabric(read(), key, changes))}
-            onRemove={() => {
-              const { [key]: _removed, ...rest } = read()
-              write(rest)
-            }}
+            onChange={(changes) =>
+              write(changeRecord(read(), key, changes, ['fabric_type_id']))
+            }
+            onRemove={() => write(removeRecord(read(), key))}
           />
         )
       })}

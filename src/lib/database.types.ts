@@ -3907,6 +3907,23 @@ export type Database = {
         Args: { brand_subdomain: string; ip_address: string; username: string }
         Returns: Database['public']['Enums']['sign_up_answer']
       }
+      buy_supplies: {
+        Args: {
+          brand_id: string
+          cash_account_id?: string
+          draft_id?: string
+          due_date?: string
+          editing_key?: string
+          lines: Json
+          new_supplies?: Json
+          note?: string
+          payment: Database['public']['Enums']['purchase_payment']
+          purchase_id: string
+          purchased_on: string
+          supplier_id: string
+        }
+        Returns: string
+      }
       cancel_wage_rates: {
         Args: { brand_id: string; effective_from: string; sewing_workshop_id?: string }
         Returns: undefined

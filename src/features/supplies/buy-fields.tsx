@@ -1,92 +1,81 @@
-import { useQuery } from '@tanstack/react-query'
-import { Link } from '@tanstack/react-router'
+import { useMemo } from 'react'
 import { Controller, type UseFormReturn } from 'react-hook-form'
-import { useClient } from '@/lib/supabase'
-import { useCurrentStaff } from '@/shared/current-staff'
+import { EntryTable } from '@/shared/entry-table/entry-table'
+import { formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { PaymentFields } from '@/shared/purchases/payment-fields'
 import { ChoiceField } from '@/shared/records/choice-field'
-import { SupplyPicker } from '@/shared/supplies/supply-picker'
-import { getSupply } from '@/shared/supplies/supply-queries'
-import { Button } from '@/shared/ui/button'
-import { FormField } from '@/shared/ui/form-field'
-import { MoneyField } from '@/shared/ui/money-field'
-import { getLastSupplyPurchase } from './buy-requests'
-import type { BuyInput, BuyOutput } from './buy-rules'
+import { buyColumns } from './buy-rows'
+import { type BuyInput, type BuyOutput, readTypedBought } from './buy-rules'
+import { MissingSupplies } from './missing-supplies'
+import { readNewSupplies } from './new-supplies'
+import type { SupplyDirectory } from './supply-directory'
+import { useBuyRows } from './use-buy-rows'
 
 const texts = messages.buySupply
 
-export function BuyFields(props: { form: UseFormReturn<BuyInput, unknown, BuyOutput> }) {
-  const { register, control, watch, getValues, setValue, formState } = props.form
-  const { errors } = formState
-  const client = useClient()
-  const { brand } = useCurrentStaff()
-  const supplyId = watch('supply_id')
-  const supply = useQuery({
-    queryKey: ['supplies', 'chosen', supplyId],
-    queryFn: () => getSupply(client, supplyId),
-    enabled: supplyId !== '',
-  })
-  const chosen = supplyId ? supply.data : null
+export type BuyForm = UseFormReturn<BuyInput, unknown, BuyOutput>
+type BuyFieldsProps = { form: BuyForm; supplies: SupplyDirectory }
 
-  async function pickSupply(id: string) {
-    if (getValues('supply_id') === id) return
-    setValue('supply_id', id, { shouldValidate: true })
-    const last = await getLastSupplyPurchase(client, brand.id, id).catch(() => null)
-    if (!last || getValues('supply_id') !== id) return
-    setValue('supplier_id', last.supplier_id)
-    setValue('payment', last.payment)
-    if (last.cash_account_id) setValue('cash_account_id', last.cash_account_id)
-  }
+export function BuyFields({ form, supplies }: BuyFieldsProps) {
+  const { control, formState } = form
+  const bought = readTypedBought(form.watch(), supplies)
+  const { value, events } = useBuyRows(form)
+  const newSupplies = form.watch('new_supplies')
+  const columns = useMemo(
+    () => buyColumns(supplies, readNewSupplies(newSupplies)),
+    [supplies, newSupplies],
+  )
 
   return (
     <>
-      <SupplyPicker
-        label={texts.supply}
-        chosen={chosen?.name ?? null}
-        error={errors.supply_id?.message}
-        onPick={pickSupply}
-      />
-      {chosen ? null : (
-        <Button asChild variant="link" size="inline" className="self-start">
-          <Link to="/supplies/new" state={{ comesBack: true }}>
-            {texts.newSupply}
-          </Link>
-        </Button>
-      )}
-      <FormField
-        label={
-          chosen
-            ? texts.quantityIn.replace(
-                '{unit}',
-                messages.supply.units[chosen.unit].toLowerCase(),
-              )
-            : messages.purchase.quantity
-        }
-        inputMode="decimal"
-        autoComplete="off"
-        error={errors.quantity?.message}
-        {...register('quantity')}
-      />
+      <p className="max-w-xl text-muted-foreground">{texts.hint}</p>
       <Controller
         control={control}
-        name="total_price"
+        name="rows"
         render={({ field, fieldState }) => (
-          <MoneyField
-            {...field}
-            label={texts.totalPrice}
-            hint={texts.totalPriceHint}
+          <EntryTable
+            label={texts.table}
+            columns={columns}
+            content={field.value}
+            value={value}
+            problems={bought.problems}
+            showsMissing={formState.isSubmitted}
             error={fieldState.error?.message}
+            note={
+              bought.skipped > 0
+                ? messages.entryTable.skipped.replace('{amount}', String(bought.skipped))
+                : null
+            }
+            focusRef={field.ref}
+            {...events}
           />
         )}
       />
-      <ChoiceField
-        table="suppliers"
-        label={messages.purchase.supplier}
-        control={control}
-        name="supplier_id"
-      />
-      <PaymentFields form={props.form} />
+      <MissingSupplies form={form} bought={bought} />
+      <div className="grid w-full min-w-0 gap-5 lg:grid-cols-2 lg:items-start">
+        <ChoiceField
+          table="suppliers"
+          label={messages.purchase.supplier}
+          control={control}
+          name="supplier_id"
+        />
+        <PaymentFields form={form} />
+      </div>
+    </>
+  )
+}
+
+export function BoughtTotal({ form, supplies }: BuyFieldsProps) {
+  const { lines } = readTypedBought(form.watch(), supplies)
+  const total = lines.reduce((sum, { total_price }) => sum + total_price, 0)
+  const count = new Set(lines.map(({ supply_id }) => supply_id)).size
+  return (
+    <>
+      <span className="font-semibold">
+        {texts.count.replace('{amount}', String(count))}
+      </span>
+      <span className="title break-words text-2xl">{formatRupiah(total)}</span>
     </>
   )
 }

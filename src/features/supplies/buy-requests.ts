@@ -8,6 +8,16 @@ import type { BuyOutput } from './buy-rules'
 type Enums = Database['public']['Enums']
 type PurchaseFilter = 'dates' | 'suppliers' | 'payments' | 'statuses'
 
+export async function listKnownSupplies(client: AppClient, brandId: string) {
+  const { data, error } = await client
+    .from('supplies')
+    .select('id, name, code, unit, archived_at')
+    .eq('brand_id', brandId)
+    .order('name')
+  if (error) throw error
+  return data
+}
+
 export async function getLastSupplyPurchase(
   client: AppClient,
   brandId: string,
@@ -24,14 +34,14 @@ export async function getLastSupplyPurchase(
   } | null
 }
 
-export async function recordSupplyPurchase(
+export async function buySupplies(
   client: AppClient,
   ids: { brand_id: string; purchase_id: string },
   { cash_account_id, due_date, payment, ...values }: BuyOutput,
   draft: DraftKey,
 ) {
   const { purchased_on } = values
-  const { error } = await client.rpc('record_supply_purchase', {
+  const { error } = await client.rpc('buy_supplies', {
     ...ids,
     ...values,
     ...paymentOf({ payment, cash_account_id, due_date, purchased_on }),
