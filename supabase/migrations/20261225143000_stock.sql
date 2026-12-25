@@ -148,6 +148,7 @@ create view private.product_item_names as
 
 create view private.stock_sets as
   select
+    items.brand_id,
     items.product_model_id,
     places.location_id,
     items.size_id,
@@ -155,14 +156,17 @@ create view private.stock_sets as
     max(coalesce(balances.quantity, 0)) as largest,
     sum(coalesce(balances.quantity, 0))::integer as quantity
   from (
-    select distinct stocked.product_model_id, balances.location_id
-    from private.stock_balances as balances
-    join public.product_items as stocked on stocked.id = balances.product_item_id
+    select distinct stocked.brand_id, stocked.product_model_id, movements.location_id
+    from public.stock_movements as movements
+    join public.product_items as stocked on stocked.id = movements.product_item_id
   ) as places
-  join public.product_items as items on items.product_model_id = places.product_model_id
+  join public.product_items as items
+    on items.product_model_id = places.product_model_id and items.brand_id = places.brand_id
   left join private.stock_balances as balances
-    on balances.product_item_id = items.id and balances.location_id = places.location_id
-  group by items.product_model_id, places.location_id, items.size_id;
+    on balances.product_item_id = items.id
+    and balances.location_id = places.location_id
+    and balances.brand_id = items.brand_id
+  group by items.brand_id, items.product_model_id, places.location_id, items.size_id;
 
 create function private.is_stocked(product_model_id uuid) returns boolean
 language sql stable set search_path = ''
@@ -604,6 +608,13 @@ begin
       and (cardinality(only_size_ids) = 0 or items.size_id = any (only_size_ids))
       and (cardinality(only_color_ids) = 0 or items.color_id = any (only_color_ids))
     group by items.product_model_id
+  ), complete as (
+    select sets.product_model_id, sum(sets.set_count)::integer as set_count
+    from private.stock_sets as sets
+    where sets.brand_id = list_stock.brand_id
+      and (cardinality(only_location_ids) = 0 or sets.location_id = any (only_location_ids))
+      and (cardinality(only_size_ids) = 0 or sets.size_id = any (only_size_ids))
+    group by sets.product_model_id
   ), sorted as (
     select
       stocked.*,
@@ -628,15 +639,10 @@ begin
     private.period_label(sorted.product_model_id),
     (select concat_ws(' ', fabrics.vendor_code, fabrics.name) from public.fabrics where fabrics.id = sorted.main_fabric_id),
     sorted.quantity,
-    (
-      select coalesce(sum(sets.set_count), 0)::integer
-      from private.stock_sets as sets
-      where sets.product_model_id = sorted.product_model_id
-        and (cardinality(only_location_ids) = 0 or sets.location_id = any (only_location_ids))
-        and (cardinality(only_size_ids) = 0 or sets.size_id = any (only_size_ids))
-    ),
+    coalesce(complete.set_count, 0),
     sorted.changed_at
   from sorted
+  left join complete on complete.product_model_id = sorted.product_model_id
   where after_id is null
     or (sorted.number_key, sorted.code, sorted.product_model_id) > (
       select last_seen.number_key, last_seen.code, last_seen.product_model_id
