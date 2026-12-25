@@ -18,6 +18,7 @@ test('staff see their own tasks and reach every page', async ({ page }, testInfo
     'Serahkan ke penjahit',
     'Terima setor',
     'Bayar upah',
+    'Pekerja',
   ])
   await expect(page.getByText('Tidak ada yang menunggu')).toBeVisible()
   await expectToFit(page, testInfo, 'home-staff')
