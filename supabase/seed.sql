@@ -1,0 +1,25 @@
+insert into public.companies (id, name) values
+  ('10000000-0000-4000-8000-000000000001', 'Usaha Contoh');
+
+insert into public.brands (id, company_id, name, subdomain) values
+  ('20000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'Brand Contoh Satu', 'contoh-satu'),
+  ('20000000-0000-4000-8000-000000000002', '10000000-0000-4000-8000-000000000001', 'Brand Contoh Dua', 'contoh-dua');
+
+insert into public.brand_settings (brand_id, primary_color) values
+  ('20000000-0000-4000-8000-000000000001', '#7a4b5d'),
+  ('20000000-0000-4000-8000-000000000002', '#2f5d62');
+
+insert into public.locations (brand_id, name, kind)
+select brands.id, location.name, location.kind::public.location_kind
+from public.brands
+cross join (values
+  ('Gudang bahan', 'fabric_warehouse'),
+  ('Gudang barang jadi', 'finished_goods_warehouse'),
+  ('Toko 1', 'store'),
+  ('Toko 2', 'store')
+) as location (name, kind);
+
+insert into public.sizes (brand_id, name, sort_order)
+select brands.id, size.name, size.sort_order
+from public.brands
+cross join (values ('Midi', 1), ('Midi jumbo', 2), ('Standar', 3), ('Jumbo', 4)) as size (name, sort_order);

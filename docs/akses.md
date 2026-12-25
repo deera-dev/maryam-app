@@ -5,9 +5,9 @@ Daftar akun dan pemiliknya. Tanpa kata sandi, kunci, atau kode. Kata sandi disim
 | Akun | Atas nama | Anggota dan peran | Kapan dibuat |
 |---|---|---|---|
 | Email usaha | Usaha om, nomor pemulihan milik om | Om | Minggu 1 |
-| Domain + DNS (Cloudflare) | Usaha om | Denny: akses DNS | Minggu 1 |
+| Domain | Sudah dibeli Denny | Denny | Minggu 1 |
 | Supabase (organisasi, 2 proyek) | Email usaha | Denny: administrator | Minggu 1, Pro sebelum hari dipakai |
-| Vercel | Email usaha | Denny: anggota tim | Minggu 1, Pro sebelum hari dipakai |
+| Cloudflare (DNS dan hosting) | Email usaha | Denny: administrator | Sebelum deploy pertama |
 | GitHub | Akun Denny selama pembangunan, lalu organisasi usaha om | Denny: owner | Minggu 1, pindah saat serah terima |
 | UptimeRobot | Email usaha | Denny | Sebelum hari dipakai |
 | Layanan email aplikasi | Email usaha | Denny | Minggu 1 |

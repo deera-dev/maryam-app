@@ -8,7 +8,7 @@ Semua keputusan Denny sebelum pembangunan. Setiap keputusan baru setelah ini dit
 | Database | Satu kode, satu database, `brand_id` + RLS di setiap tabel | Database per brand, salin kode per brand |
 | Repo | GitHub di akun Denny selama pembangunan, lalu organisasi usaha om | Organisasi om sejak awal |
 | Login | Daftar sendiri lewat email, disetujui admin, masuk dengan nama pengguna dan kata sandi, profil tidak wajib | Akun dibuat admin, nomor HP |
-| Hosting | Vercel Hobby saat pembuatan, Vercel Pro sebelum hari dipakai | Cloudflare Pages |
+| Hosting (diganti 25 Desember 2026, lihat `2026-12-25-hosting-cloudflare.md`) | Vercel Hobby saat pembuatan, Vercel Pro sebelum hari dipakai | Cloudflare Pages |
 | Akun Claude | Akun baru atas nama Denny, khusus proyek ini | |
 | Pemilik | Satu owner untuk Maryam, Ameena, Chaira | |
 | Staging | `dev.<domain>`, bukan `coba-maryam` | |

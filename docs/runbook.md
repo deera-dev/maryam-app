@@ -11,7 +11,7 @@ Kerangka awal. Lengkapi saat fondasi dibangun.
 6. Cek alamat production terbuka dan alur utama jalan.
 
 ## Rollback
-- Tampilan: promosikan deploy Vercel sebelumnya.
+- Tampilan: kembalikan ke deploy Cloudflare sebelumnya.
 - Database: perbaikan selalu lewat migrasi baru. Pulihkan dari cadangan hanya kalau data rusak, dengan persetujuan Denny.
 
 ## Uji pulihkan bulanan
@@ -22,6 +22,6 @@ Kerangka awal. Lengkapi saat fondasi dibangun.
 
 ## Saat ada error
 1. Lihat ringkasan error harian dan tabel `error_logs`.
-2. Lihat log Supabase dan Vercel.
+2. Lihat log Supabase dan Cloudflare.
 3. Lihat daftar "Laporan masalah".
 4. Perbaiki di branch fitur dengan tes yang mencegahnya muncul lagi.

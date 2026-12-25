@@ -2,11 +2,11 @@
 
 ## Gambaran
 
-Aplikasi web satu halaman (SPA) di Vercel, data di Supabase (server Singapura), satu repo GitHub publik. Satu kode dan satu database untuk semua brand, setiap baris ditandai `brand_id`.
+Aplikasi web satu halaman (SPA) di Cloudflare, data di Supabase (server Singapura), satu repo GitHub publik. Satu kode dan satu database untuk semua brand, setiap baris ditandai `brand_id`.
 
 ```
 HP / tablet / laptop (Chrome, Safari)
-  └─ SPA React di Vercel  (maryam.<domain>, nanti ameena.<domain>, chaira.<domain>)
+  └─ SPA React di Cloudflare  (maryam.<domain>, nanti ameena.<domain>, chaira.<domain>)
        └─ supabase-js ──> Supabase: Auth, Postgres + RLS + RPC, Storage, Edge Functions
                                └─ Edge Functions: email, Web Push, ringkasan error, tugas terjadwal
 GitHub Actions: CI di setiap PR, pg_dump setiap malam
@@ -32,7 +32,7 @@ UptimeRobot: cek alamat dari luar
 | Notifikasi | PWA + Web Push, kunci VAPID sebagai rahasia Edge Function |
 | Tes | Vitest, Playwright, tes SQL (RLS dan fungsi) |
 | Pemantau error | Tabel `error_logs` + ringkasan email harian + UptimeRobot |
-| Hosting | Vercel Hobby saat pembuatan, Vercel Pro sebelum hari dipakai |
+| Hosting | Cloudflare, paket gratis, untuk dev dan production |
 
 ## Lingkungan
 
@@ -40,7 +40,7 @@ UptimeRobot: cek alamat dari luar
 |---|---|---|
 | Alamat | dev.<domain> | maryam.<domain> |
 | Branch | dev | main |
-| Supabase | Proyek sendiri, data contoh, paket gratis | Proyek sendiri, data asli, Pro sebelum hari dipakai |
+| Supabase | `maryam-app-dev`, data contoh, paket gratis | `maryam-app-prod`, data asli, Pro sebelum hari dipakai |
 
 - Supabase gratis berhenti sendiri kalau lama tidak dipakai dan tidak punya cadangan harian. Production wajib Pro sebelum data asli masuk.
 - Di dev, brand dipilih dari menu khusus dev.
