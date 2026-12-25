@@ -75,6 +75,8 @@ test('an admin makes sewing cards, prints them and takes one back', async ({
   await page.getByLabel('Tingkat upah model ini').selectOption('M (sedang)')
   await page.getByLabel('Isi satu ikat').fill('12')
   await expect(page.getByLabel('Midi')).toHaveValue('12 8')
+  await expect(page.getByLabel('Jumbo')).toHaveValue('12 8')
+  await page.getByLabel('Jumbo').fill('')
   await expect(page.getByText('2 kartu, 20 pcs. Sisa 0 pcs.')).toBeVisible()
   await expectToFit(page, testInfo, 'issue-cards')
   await page.getByRole('button', { name: 'Simpan' }).click()
