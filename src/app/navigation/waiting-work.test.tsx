@@ -49,3 +49,13 @@ it('shows only what waits, until the filter is cleared', async () => {
   )
   expect(user.history.location.search).toBe('')
 })
+
+it('clears the search and what waits together when nothing matches', async () => {
+  const { server, user } = openDeliveries('/deliveries?q=zzz&status=sent', 'cashier')
+  server.state.answers['POST /rest/v1/rpc/list_delivery_notes'] = () => [[]]
+  const nothing = await screen.findByText('Tidak ada yang cocok')
+  const clear = within(nothing.parentElement as HTMLElement).getByRole('button')
+  await user.click(clear)
+  await waitFor(() => expect(user.history.location.search).toBe(''))
+  expect(await screen.findByText('Belum ada surat jalan.')).toBeVisible()
+})

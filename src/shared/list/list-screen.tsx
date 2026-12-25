@@ -118,13 +118,7 @@ export function ListScreen<
       {rows?.length === 0 && narrowed ? (
         <div className="flex flex-col items-start gap-4 py-6">
           <p>{messages.list.nothing}</p>
-          <Button
-            variant="outline"
-            onClick={() => {
-              clearFilters()
-              changeSearch('')
-            }}
-          >
+          <Button variant="outline" onClick={choices.clearAll}>
             {messages.list.clear}
           </Button>
         </div>

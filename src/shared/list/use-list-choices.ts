@@ -73,12 +73,12 @@ export function useListChoices<Sort extends string, FilterId extends string>({
     setKept(next)
   }
 
-  function keepFilters(filters: Kept['filters']) {
+  function keepFilters(filters: Kept['filters'], q = search) {
     keep({ ...kept, filters: filters ?? {} })
-    if (!status) return
+    if (!status && q === search) return
     navigate({
       to: '.',
-      search: readListSearch({ q: search }),
+      search: readListSearch({ q }),
       state: true,
       replace: true,
       resetScroll: false,
@@ -105,5 +105,6 @@ export function useListChoices<Sort extends string, FilterId extends string>({
     changeFilter: (id: FilterId, values: string[]) =>
       keepFilters({ ...chosen, [id]: values }),
     clearFilters: () => keepFilters({}),
+    clearAll: () => keepFilters({}, ''),
   }
 }
