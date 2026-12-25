@@ -15,11 +15,13 @@ import { locationKeepers, stockReaders } from '@/shared/stock/stock-roles'
 
 export type PageId = keyof typeof messages.page
 
+export type PageRoles = StaffRole[] | 'owner'
+
 type AppPage = {
   to: NonNullable<LinkProps['to']>
   name: string
   icon: IconName
-  roles: StaffRole[] | 'owner'
+  roles: PageRoles
 }
 
 export const appPages: Record<PageId, AppPage> = {
@@ -182,7 +184,10 @@ export const appPages: Record<PageId, AppPage> = {
   },
 }
 
-export function mayOpen(brand: StaffBrand, page: PageId) {
-  const { roles } = appPages[page]
+export function isOpenTo(brand: StaffBrand, roles: PageRoles) {
   return roles === 'owner' ? brand.is_owner : holdsRole(brand, roles)
+}
+
+export function mayOpen(brand: StaffBrand, page: PageId) {
+  return isOpenTo(brand, appPages[page].roles)
 }

@@ -9,6 +9,10 @@ export const officeShapes = {
     body: ['M34 20a14 14 0 1 1-28 0 14 14 0 0 1 28 0z'],
     marks: ['M20 11.5V20l5.5 3.6'],
   },
+  search: {
+    body: ['M29 17.5a11.5 11.5 0 1 1-23 0 11.5 11.5 0 0 1 23 0z'],
+    lines: ['M26 26l8.5 8.5'],
+  },
   menu: {
     body: ['M7 7h11v11H7z', 'M22 7h11v11H22z', 'M7 22h11v11H7z', 'M22 22h11v11H22z'],
   },

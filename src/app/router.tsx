@@ -33,6 +33,12 @@ const routeTree = rootRoute.addChildren([
       }),
       createRoute({
         getParentRoute: () => shellRoute,
+        path: '/search',
+        validateSearch: readListSearch,
+        component: lazyRouteComponent(() => import('./search/search-page'), 'SearchPage'),
+      }),
+      createRoute({
+        getParentRoute: () => shellRoute,
         path: '/history',
         beforeLoad: () => {
           throw redirect({ to: '/', replace: true })

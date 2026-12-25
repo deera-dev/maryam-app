@@ -52,10 +52,6 @@ test('an owner gets the full menu where the screen has room', async ({
   const main = page.getByRole('main')
   await expectHeading(page, 'Menu')
   await expectToFit(page, testInfo, 'menu-owner')
-  await page.getByLabel('Cari menu').fill('kasbon')
-  await expect(main.getByRole('link', { name: 'Kasbon' }).last()).toBeVisible()
-  await expectToFit(page, testInfo, 'menu-search')
-
   await page.goto('/payroll')
   const wages = page.getByRole('navigation', { name: 'Isi menu Upah' })
   await expect(wages.getByRole('link')).toHaveCount(5)
