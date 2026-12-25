@@ -50,7 +50,8 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 - Warna hanya lewat token tema.
 
 ## Skill yang dipakai
-- Matt Pocock skills: `tdd`, `domain-modeling`, `codebase-design`, `diagnosing-bugs`, `code-review`. Skill issue tracker tidak dipakai.
+- Isinya di `.claude/skills` dan `.claude/agents`. Sumber, perubahan, dan yang belum dipasang: `docs/keputusan/2026-12-25-skill-di-repo.md`.
+- Matt Pocock skills: `tdd`, `domain-modeling`, `codebase-design`, `diagnosing-bugs`, `pocock-code-review`. Skill issue tracker tidak dipakai.
 - `code-simplifier` setelah menulis kode, tanpa mengubah fungsi.
 - Desain: lihat bagian Desain.
 
