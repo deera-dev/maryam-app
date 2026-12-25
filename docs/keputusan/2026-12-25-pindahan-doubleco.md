@@ -41,7 +41,7 @@ Tukang potong, bahan, warna, ukuran, riwayat perubahan, dan akun sudah ada di Ma
 | Salah catat | Bisa dihapus atau dibuka lagi | Dibatalkan dengan alasan | Maryam. Selama minggu upahnya belum ditutup, kartu dan setoran bisa dibatalkan tanpa batas 15 menit, karena belum ada uang keluar |
 | Uang keluar | Hanya ditandai sudah dibayar | Mencatat kas keluar per akun | Maryam |
 | Pekerja berhenti | Hilang sendiri setelah 90 hari, sisa kasbonnya jadi kerugian | Diarsip | Maryam. Sisa kasbon dicatat sebagai kerugian hanya kalau ada yang menekan tombolnya |
-| Harga sampel | Rp 100.000 dan Rp 50.000 tertulis di kode | Tidak diatur | Jumlah dan harganya diisi, bukan ditulis di kode |
+| Harga sampel | Dua harga tetap, tertulis di kode | Tidak diatur | Jumlah dan harganya diisi, bukan ditulis di kode |
 
 CMT luar tetap di luar gajian Sabtu. Harganya ikut masuk modal per pcs.
 
