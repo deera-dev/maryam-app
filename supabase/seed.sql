@@ -29,6 +29,13 @@ select brands.id, document.type::public.document_type, document.prefix
 from public.brands
 cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL'), ('sewing_card', 'KJ')) as document (type, prefix);
 
+insert into public.reject_reasons (brand_id, name, is_sewing_fault)
+select brands.id, reason.name, reason.is_sewing_fault
+from public.brands
+cross join (values
+  ('Jahitan miring', true), ('Kancing lepas', true), ('Noda kain', false), ('Salah potong', false)
+) as reason (name, is_sewing_fault);
+
 insert into public.suppliers (brand_id, name, phone)
 select brands.id, supplier.name, supplier.phone
 from public.brands
