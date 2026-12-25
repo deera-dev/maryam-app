@@ -26,7 +26,7 @@ Layar Pengaturan: `src/features/brand-settings/`, isinya Pengaturan brand, Lokas
 Isi lain:
 - Pengaturan brand: nama, logo, warna utama, subdomain, alamat, nomor WhatsApp, catatan kaki dokumen, daftar ukuran dan urutannya, awalan nomor dokumen, kategori uang, fitur aktif, jam dan isi notifikasi harian.
 - Lokasi: gudang bahan, gudang barang jadi, toko.
-- Menu Akun: edit profil, Teks besar, tema (Ikut HP, Terang, Gelap), putar ulang panduan, Laporkan masalah, keluar.
+- Menu Akun: edit profil, ganti kata sandi, Teks besar, tema (Ikut HP, Terang, Gelap), putar ulang panduan, Laporkan masalah, keluar.
 - Cadangan data harian otomatis (lihat bagian 7.4).
 - Riwayat lengkap semua perubahan dengan pelaku, waktu, dan pemberi izin (PRD 4.17).
 

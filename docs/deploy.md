@@ -44,7 +44,7 @@ Edge Function dan pengaturan Auth tidak ikut deploy Cloudflare. `supabase/config
 | Tempat | Isian |
 |---|---|
 | Authentication, Sign In / Providers | **Allow new users to sign up** mati, karena pendaftaran hanya lewat Edge Function `sign-up` |
-| Authentication, Sign In / Providers, Email | Menyala, panjang kata sandi minimal 8 |
+| Authentication, Sign In / Providers, Email | Menyala, panjang kata sandi minimal 8, dan syarat kata sandi yang sekarang saat menggantinya (require current password) menyala |
 | Authentication, Rate Limits | Enable IP address forwarding menyala, supaya batas masuk dihitung per orang |
 | Edge Functions, Secrets | `RESEND_API_KEY` dan `SUMMARY_TO`, untuk ringkasan error harian. Buat API key Resend terpisah untuk production |
 

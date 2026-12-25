@@ -88,7 +88,7 @@ Aturan peran:
   - Staf daftar sendiri dengan nama pengguna dan kata sandi. Akunnya menunggu dan belum bisa membuka apa pun sampai owner menyetujui dan memilih peran serta izinnya.
   - Owner membuatkan akun: nama pengguna, kata sandi pertama, dan perannya. Akunnya langsung bisa dipakai.
 - Akun tidak memakai email. Hanya owner yang menyetujui, membuatkan akun, dan mengganti kata sandi staf yang lupa. Admin mengatur peran staf yang sudah disetujui.
-- Staf masuk dengan **nama pengguna dan kata sandi**.
+- Staf masuk dengan **nama pengguna dan kata sandi**, dan bisa mengganti kata sandinya sendiri di Akun.
 - Nama, nomor HP, foto profil, dan tanggal lahir diisi lewat edit profil dan tidak wajib.
 - Supabase Auth tetap butuh alamat di belakang. Server membuat alamat acak yang tidak bisa menerima email, dan memetakan nama pengguna ke alamat itu. Pesan error login tidak membedakan "nama pengguna tidak ada" dan "kata sandi salah".
 - Semua staf, termasuk owner dan admin, masuk cukup dengan kata sandi, tanpa verifikasi dua langkah (keputusan Denny, 25 Des 2026).
@@ -130,7 +130,7 @@ Alur:
 Isi lain:
 - Pengaturan brand: nama, logo, warna utama, subdomain, alamat, nomor WhatsApp, catatan kaki dokumen, daftar ukuran dan urutannya, awalan nomor dokumen, kategori uang, fitur aktif, jam dan isi notifikasi harian.
 - Lokasi: gudang bahan, gudang barang jadi, toko.
-- Menu Akun: edit profil, Teks besar, tema (Ikut HP, Terang, Gelap), putar ulang panduan, Laporkan masalah, keluar.
+- Menu Akun: edit profil, ganti kata sandi, Teks besar, tema (Ikut HP, Terang, Gelap), putar ulang panduan, Laporkan masalah, keluar.
 - Cadangan data harian otomatis (lihat bagian 7.4).
 - Riwayat lengkap semua perubahan, sebelum dan sesudah, dengan pelaku, waktu, dan pemberi izin (lihat 4.17).
 
