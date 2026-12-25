@@ -3,6 +3,7 @@ import { toast } from 'sonner'
 import { useClient } from '@/lib/supabase'
 import { describeError } from '@/shared/error-messages'
 import { formatDay, formatRupiah } from '@/shared/format'
+import { DownloadList } from '@/shared/list/download-list'
 import { EmptyList } from '@/shared/list/empty-list'
 import { RowSkeleton } from '@/shared/list/row-skeleton'
 import { messages } from '@/shared/messages'
@@ -10,6 +11,7 @@ import { refreshRecords } from '@/shared/records/refresh-records'
 import { RetryMessage } from '@/shared/retry-message'
 import { Button } from '@/shared/ui/button'
 import { StatusBadge } from '@/shared/ui/status-badge'
+import { rateFileRows } from './rate-file'
 import { cancelRates, listRates, type RateOwner, ratesKey } from './rate-requests'
 import { wageLevels } from './rates-form'
 
@@ -39,38 +41,52 @@ export function RateDays({ owner }: { owner: RateOwner }) {
   }
   if (rates.data.length === 0) return <EmptyList icon="coins">{texts.empty}</EmptyList>
   return (
-    <ul aria-label={texts.days} className="panel max-w-xl px-4">
-      {rates.data.map((rate) => (
-        <li
-          key={rate.effective_from}
-          className="flex flex-col gap-3 border-b py-4 last:border-b-0"
-        >
-          <span className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-bold text-lg">
-              {texts.since.replace('{date}', formatDay(rate.effective_from))}
+    <div className="flex flex-col items-start gap-4">
+      <DownloadList
+        file={{
+          name: owner.workshopId ? 'harga-tempat-jahit' : 'upah-jahit',
+          toRows: rateFileRows,
+        }}
+        loadRows={() => listRates(client, owner)}
+      />
+      <ul aria-label={texts.days} className="panel w-full max-w-xl px-4">
+        {rates.data.map((rate) => (
+          <li
+            key={rate.effective_from}
+            className="flex flex-col gap-3 border-b py-4 last:border-b-0"
+          >
+            <span className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-bold text-lg">
+                {texts.since.replace('{date}', formatDay(rate.effective_from))}
+              </span>
+              <StatusBadge
+                status={badges[rate.status]}
+                label={texts.status[rate.status]}
+              />
             </span>
-            <StatusBadge status={badges[rate.status]} label={texts.status[rate.status]} />
-          </span>
-          <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1">
-            {wageLevels.map((level) => (
-              <div key={level} className="contents">
-                <dt className="text-muted-foreground">{texts.levels[level]}</dt>
-                <dd className="text-right font-semibold">{formatRupiah(rate[level])}</dd>
-              </div>
-            ))}
-          </dl>
-          {rate.status === 'upcoming' ? (
-            <Button
-              variant="outline"
-              className="self-start text-destructive"
-              pending={cancel.isPending}
-              onClick={() => cancel.mutate(rate.effective_from)}
-            >
-              {texts.cancel}
-            </Button>
-          ) : null}
-        </li>
-      ))}
-    </ul>
+            <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1">
+              {wageLevels.map((level) => (
+                <div key={level} className="contents">
+                  <dt className="text-muted-foreground">{texts.levels[level]}</dt>
+                  <dd className="text-right font-semibold">
+                    {formatRupiah(rate[level])}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {rate.status === 'upcoming' ? (
+              <Button
+                variant="outline"
+                className="self-start text-destructive"
+                pending={cancel.isPending}
+                onClick={() => cancel.mutate(rate.effective_from)}
+              >
+                {texts.cancel}
+              </Button>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }

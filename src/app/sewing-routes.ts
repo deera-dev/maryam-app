@@ -1,7 +1,8 @@
-import { createRoute, lazyRouteComponent } from '@tanstack/react-router'
+import { createRoute } from '@tanstack/react-router'
 import type { PrintChoice } from '@/features/sewing/card-requests'
 import { readDraftSearch } from '@/shared/drafts/draft-search'
 import { readListSearch } from '@/shared/list/use-list-choices'
+import { lazyPage } from './lazy-page'
 import { shellRoute, signedInRoute } from './shell-routes'
 
 export const sewingRoutes = [
@@ -9,7 +10,7 @@ export const sewingRoutes = [
     getParentRoute: () => shellRoute,
     path: '/sewing',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/sewing/models-to-sew-page'),
       'ModelsToSewPage',
     ),
@@ -17,15 +18,12 @@ export const sewingRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/sewing/scan',
-    component: lazyRouteComponent(
-      () => import('@/features/sewing/scan-page'),
-      'ScanPage',
-    ),
+    component: lazyPage(() => import('@/features/sewing/scan-page'), 'ScanPage'),
   }),
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/sewing/$modelId',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/sewing/model-to-sew-page'),
       'ModelToSewPage',
     ),
@@ -33,7 +31,7 @@ export const sewingRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/sewing/$modelId/new',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/sewing/issue-cards-page'),
       'IssueCardsPage',
     ),
@@ -42,33 +40,24 @@ export const sewingRoutes = [
     getParentRoute: () => shellRoute,
     path: '/sewing-cards',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
-      () => import('@/features/sewing/cards-page'),
-      'CardsPage',
-    ),
+    component: lazyPage(() => import('@/features/sewing/cards-page'), 'CardsPage'),
   }),
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/sewing-cards/$cardId',
-    component: lazyRouteComponent(
-      () => import('@/features/sewing/card-page'),
-      'CardPage',
-    ),
+    component: lazyPage(() => import('@/features/sewing/card-page'), 'CardPage'),
   }),
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/workers',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
-      () => import('@/features/workers/workers-page'),
-      'WorkersPage',
-    ),
+    component: lazyPage(() => import('@/features/workers/workers-page'), 'WorkersPage'),
   }),
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/workers/new',
     validateSearch: readDraftSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/workers/new-worker-page'),
       'NewWorkerPage',
     ),
@@ -76,15 +65,12 @@ export const sewingRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/workers/$workerId',
-    component: lazyRouteComponent(
-      () => import('@/features/workers/worker-page'),
-      'WorkerPage',
-    ),
+    component: lazyPage(() => import('@/features/workers/worker-page'), 'WorkerPage'),
   }),
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/settings/wage-rates',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/wages/wage-rates-page'),
       'WageRatesPage',
     ),
@@ -93,16 +79,13 @@ export const sewingRoutes = [
     getParentRoute: () => shellRoute,
     path: '/settings/workshops',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
-      () => import('@/features/wages/workshops-page'),
-      'WorkshopsPage',
-    ),
+    component: lazyPage(() => import('@/features/wages/workshops-page'), 'WorkshopsPage'),
   }),
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/settings/workshops/new',
     validateSearch: readDraftSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/wages/new-workshop-page'),
       'NewWorkshopPage',
     ),
@@ -110,15 +93,12 @@ export const sewingRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/settings/workshops/$workshopId',
-    component: lazyRouteComponent(
-      () => import('@/features/wages/workshop-page'),
-      'WorkshopPage',
-    ),
+    component: lazyPage(() => import('@/features/wages/workshop-page'), 'WorkshopPage'),
   }),
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/deductions',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/sewing/inspections/deductions-page'),
       'DeductionsPage',
     ),
@@ -127,7 +107,7 @@ export const sewingRoutes = [
     getParentRoute: () => shellRoute,
     path: '/settings/reject-reasons',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/reject-reasons/reasons-page'),
       'ReasonsPage',
     ),
@@ -136,7 +116,7 @@ export const sewingRoutes = [
     getParentRoute: () => shellRoute,
     path: '/settings/reject-reasons/new',
     validateSearch: readDraftSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/reject-reasons/new-reason-page'),
       'NewReasonPage',
     ),
@@ -144,7 +124,7 @@ export const sewingRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/settings/reject-reasons/$reasonId',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/reject-reasons/reason-page'),
       'ReasonPage',
     ),
@@ -167,7 +147,7 @@ export const printCardsRoute = createRoute({
   getParentRoute: () => signedInRoute,
   path: '/print/sewing-cards',
   validateSearch: readPrintSearch,
-  component: lazyRouteComponent(
+  component: lazyPage(
     () => import('@/features/sewing/print-cards-page'),
     'PrintCardsPage',
   ),

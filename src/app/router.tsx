@@ -1,13 +1,13 @@
 import {
   createRoute,
   createRouter,
-  lazyRouteComponent,
   type RouterHistory,
   redirect,
 } from '@tanstack/react-router'
 import { readListSearch } from '@/shared/list/use-list-choices'
 import { cuttingRoutes } from './cutting-routes'
 import { deliveryRoutes, printDeliveryRoute } from './delivery-routes'
+import { lazyPage } from './lazy-page'
 import { materialRoutes } from './material-routes'
 import { HomePage } from './navigation/home-page'
 import { MenuPage } from './navigation/menu-page'
@@ -35,7 +35,7 @@ const routeTree = rootRoute.addChildren([
         getParentRoute: () => shellRoute,
         path: '/search',
         validateSearch: readListSearch,
-        component: lazyRouteComponent(() => import('./search/search-page'), 'SearchPage'),
+        component: lazyPage(() => import('./search/search-page'), 'SearchPage'),
       }),
       createRoute({
         getParentRoute: () => shellRoute,
@@ -55,16 +55,13 @@ const routeTree = rootRoute.addChildren([
         getParentRoute: () => shellRoute,
         path: '/staff',
         validateSearch: readListSearch,
-        component: lazyRouteComponent(
-          () => import('@/features/staff/staff-page'),
-          'StaffPage',
-        ),
+        component: lazyPage(() => import('@/features/staff/staff-page'), 'StaffPage'),
       }),
       createRoute({
         getParentRoute: () => shellRoute,
         path: '/staff/password-requests',
         validateSearch: readListSearch,
-        component: lazyRouteComponent(
+        component: lazyPage(
           () => import('@/features/staff/password-requests-page'),
           'PasswordRequestsPage',
         ),
@@ -72,7 +69,7 @@ const routeTree = rootRoute.addChildren([
       createRoute({
         getParentRoute: () => shellRoute,
         path: '/staff/new',
-        component: lazyRouteComponent(
+        component: lazyPage(
           () => import('@/features/staff/new-staff-page'),
           'NewStaffPage',
         ),
@@ -80,7 +77,7 @@ const routeTree = rootRoute.addChildren([
       createRoute({
         getParentRoute: () => shellRoute,
         path: '/staff/$staffId',
-        component: lazyRouteComponent(
+        component: lazyPage(
           () => import('@/features/staff/staff-detail-page'),
           'StaffDetailPage',
         ),
@@ -88,7 +85,7 @@ const routeTree = rootRoute.addChildren([
       createRoute({
         getParentRoute: () => shellRoute,
         path: '/account',
-        component: lazyRouteComponent(
+        component: lazyPage(
           () => import('@/features/accounts/account-page'),
           'AccountPage',
         ),
@@ -96,7 +93,7 @@ const routeTree = rootRoute.addChildren([
       createRoute({
         getParentRoute: () => shellRoute,
         path: '/account/profile',
-        component: lazyRouteComponent(
+        component: lazyPage(
           () => import('@/features/accounts/profile-page'),
           'ProfilePage',
         ),
@@ -105,7 +102,7 @@ const routeTree = rootRoute.addChildren([
         getParentRoute: () => shellRoute,
         path: '/account/drafts',
         validateSearch: readListSearch,
-        component: lazyRouteComponent(
+        component: lazyPage(
           () => import('@/features/accounts/drafts-page'),
           'DraftsPage',
         ),
@@ -128,23 +125,17 @@ const routeTree = rootRoute.addChildren([
   createRoute({
     getParentRoute: () => rootRoute,
     path: '/sign-in',
-    component: lazyRouteComponent(
-      () => import('@/features/accounts/sign-in-page'),
-      'SignInPage',
-    ),
+    component: lazyPage(() => import('@/features/accounts/sign-in-page'), 'SignInPage'),
   }),
   createRoute({
     getParentRoute: () => rootRoute,
     path: '/sign-up',
-    component: lazyRouteComponent(
-      () => import('@/features/accounts/sign-up-page'),
-      'SignUpPage',
-    ),
+    component: lazyPage(() => import('@/features/accounts/sign-up-page'), 'SignUpPage'),
   }),
   createRoute({
     getParentRoute: () => rootRoute,
     path: '/forgot-password',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/accounts/forgot-password-page'),
       'ForgotPasswordPage',
     ),

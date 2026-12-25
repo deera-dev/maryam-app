@@ -1,7 +1,8 @@
-import { createRoute, lazyRouteComponent } from '@tanstack/react-router'
+import { createRoute } from '@tanstack/react-router'
 import { readDraftSearch } from '@/shared/drafts/draft-search'
 import { readListSearch } from '@/shared/list/use-list-choices'
 import { readModelSearch } from '@/shared/product-models/model-search'
+import { lazyPage } from './lazy-page'
 import { shellRoute } from './shell-routes'
 
 function readCountSearch(
@@ -18,7 +19,7 @@ export const stockCountRoutes = [
     getParentRoute: () => shellRoute,
     path: '/stock/counts',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/stock-counts/counts-page'),
       'CountsPage',
     ),
@@ -27,7 +28,7 @@ export const stockCountRoutes = [
     getParentRoute: () => shellRoute,
     path: '/stock/counts/new',
     validateSearch: readDraftSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/stock-counts/new-count-page'),
       'NewCountPage',
     ),
@@ -36,7 +37,7 @@ export const stockCountRoutes = [
     getParentRoute: () => shellRoute,
     path: '/stock/counts/models/new',
     validateSearch: readCountSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/stock-counts/counted-model-page'),
       'CountedModelPage',
     ),
@@ -44,15 +45,12 @@ export const stockCountRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/stock/counts/$countId',
-    component: lazyRouteComponent(
-      () => import('@/features/stock-counts/count-page'),
-      'CountPage',
-    ),
+    component: lazyPage(() => import('@/features/stock-counts/count-page'), 'CountPage'),
   }),
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/stock/counts/$countId/finish',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/stock-counts/finish-count-page'),
       'FinishCountPage',
     ),

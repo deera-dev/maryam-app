@@ -1,9 +1,10 @@
-import { createRoute, lazyRouteComponent } from '@tanstack/react-router'
+import { createRoute } from '@tanstack/react-router'
 import { readListSearch } from '@/shared/list/use-list-choices'
 import { readWorkerSearch } from '@/shared/workers/worker-search'
+import { lazyPage } from './lazy-page'
 import { shellRoute } from './shell-routes'
 
-const payrollPage = lazyRouteComponent(
+const payrollPage = lazyPage(
   () => import('@/features/payroll/payroll-page'),
   'PayrollPage',
 )
@@ -24,15 +25,12 @@ export const payrollRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/payroll/slips/$slipId',
-    component: lazyRouteComponent(
-      () => import('@/features/payroll/slip-page'),
-      'SlipPage',
-    ),
+    component: lazyPage(() => import('@/features/payroll/slip-page'), 'SlipPage'),
   }),
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/payroll/$payday/$workerId',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/payroll/open-line-page'),
       'OpenLinePage',
     ),
@@ -41,7 +39,7 @@ export const payrollRoutes = [
     getParentRoute: () => shellRoute,
     path: '/cash-advances',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/cash-advances/advances-page'),
       'AdvancesPage',
     ),
@@ -50,7 +48,7 @@ export const payrollRoutes = [
     getParentRoute: () => shellRoute,
     path: '/cash-advances/new',
     validateSearch: readWorkerSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/cash-advances/new-advance-page'),
       'NewAdvancePage',
     ),
@@ -58,7 +56,7 @@ export const payrollRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/cash-advances/$workerId',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/cash-advances/advance-book-page'),
       'AdvanceBookPage',
     ),
@@ -67,7 +65,7 @@ export const payrollRoutes = [
     getParentRoute: () => shellRoute,
     path: '/pay-adjustments',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/pay-adjustments/adjustments-page'),
       'AdjustmentsPage',
     ),
@@ -76,7 +74,7 @@ export const payrollRoutes = [
     getParentRoute: () => shellRoute,
     path: '/pay-adjustments/new',
     validateSearch: readWorkerSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/pay-adjustments/new-adjustment-page'),
       'NewAdjustmentPage',
     ),
