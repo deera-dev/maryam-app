@@ -176,9 +176,9 @@ Selesai kalau bahan masuk tercatat per lot, sisa bahan terlihat, dan tempo masuk
 
 Dipakai: admin produksi. Minggu 2.
 
-- Catat pembelian alat: nama alat, jumlah, satuan, harga, toko, tanggal, tunai atau tempo.
-- Catat pemakaian alat per kode model, misal benang untuk W-001-WLF.
-- Sisa alat, peringatan alat hampir habis **[Default: batas minimum diisi per alat]**.
+- Catat pembelian alat: nama alat, jumlah, satuan, total harga, supplier, tanggal, tunai atau tempo. Satu pembelian berisi satu alat **[Default]**.
+- Catat pemakaian alat per kode model, misal benang untuk W-001-WLF. Dibuat bersama kode model di minggu 3.
+- Sisa alat. Alat ditandai Menipis kalau sisanya sudah sampai batas minimum, dan Habis kalau nol **[Default: batas minimum diisi per alat, boleh kosong]**.
 - Modal alat per kode model.
 
 Rumus (contoh dari surat kesepakatan, angka contoh):
@@ -520,7 +520,7 @@ Semua berjalan di database. Kolom uang dan modal hanya bisa dicari, difilter, at
 | 4.2 Bahan | Bahan masuk (lot) | kode lot, kode bahan, supplier | supplier, tanggal, tunai atau tempo, sisa lot habis atau belum | tanggal, jumlah, harga |
 | 4.2 Bahan | Supplier | nama, nomor | aktif atau arsip, punya tempo | nama, sisa tempo |
 | 4.3 Alat | Alat | nama, kode | jenis, aktif atau arsip, stok menipis | nama, sisa |
-| 4.3 Alat | Pembelian alat | nama alat, supplier | supplier, tanggal, tunai atau tempo | tanggal, total |
+| 4.3 Alat | Pembelian alat | nomor, nama alat, supplier | supplier, tanggal, tunai atau tempo | tanggal, total |
 | 4.4 Cutting | Model | kode model, singkatan bahan | tukang potong, bahan utama, aktif atau arsip | kode, terbaru |
 | 4.4 Cutting | Potongan | kode model, nomor potongan | tukang potong, ukuran, status (belum diserahkan, di penjahit, selesai), tanggal | tanggal, jumlah pcs |
 | 4.5 HPP | Modal per pcs | kode model | status (sementara, final), tanggal potong, ada rugi reject | kode, modal per pcs, rugi reject |
