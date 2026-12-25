@@ -15,6 +15,8 @@ export type ModelToSew = Omit<ModelRow, 'sizes' | 'wage_level' | 'own_wage'> & {
   own_wage: number | null
 }
 
+export type ModelToSewRow = Awaited<ReturnType<typeof listModelsToSew>>[number]
+
 export async function listModelsToSew(
   client: AppClient,
   brandId: string,

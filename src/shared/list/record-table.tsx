@@ -36,14 +36,20 @@ export function RecordTable<Row extends { id: string }, Sort extends string>(
   const sorting = { chosen: sort, onSort }
 
   return (
-    <div className="panel @container">
+    <div className="panel @container overflow-clip">
       <table
         aria-label={label}
         aria-busy={isBusy}
         className="block w-full @4xl:table @4xl:border-separate @4xl:border-spacing-0"
       >
         <thead className="sticky top-0 z-10 block rounded-t-card bg-card font-semibold text-muted-foreground @4xl:table-header-group">
-          <tr className={cn(line, 'last:border-b', numbers === 0 && 'sr-only')}>
+          <tr
+            className={cn(
+              line,
+              'last:border-b',
+              numbers === 0 && 'sr-only @4xl:not-sr-only',
+            )}
+          >
             <TableHeading {...sorting} label={table.label} sort={table.sort} isName />
             {columns.map((column) => (
               <TableHeading

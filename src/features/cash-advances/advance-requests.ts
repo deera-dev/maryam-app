@@ -30,6 +30,8 @@ type AdvancePage = {
   page_size: number
 }
 
+export type AdvanceRow = Awaited<ReturnType<typeof listAdvances>>[number]
+
 export async function listAdvances(
   client: AppClient,
   brandId: string,

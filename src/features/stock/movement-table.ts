@@ -1,0 +1,47 @@
+import { formatDayAndTime } from '@/shared/format'
+import { joinFacts, type ListTable } from '@/shared/list/list-table'
+import { messages } from '@/shared/messages'
+import { describeSizes } from '@/shared/stock/stock-lines'
+import { describeSource, sourcePage } from './movement-source'
+import type { StockMovement } from './stock-requests'
+
+const texts = messages.stockMovement
+
+export const movementTable: ListTable<StockMovement, 'newest'> = {
+  label: messages.cutting.code,
+  name: ({ model_code, period_label }) => joinFacts([model_code, period_label]),
+  detail: ({ document_number }) => document_number ?? '',
+  page: sourcePage,
+  columns: [
+    { id: 'source', label: texts.source, text: describeSource },
+    {
+      id: 'place',
+      label: messages.location.title,
+      text: ({ location_name }) => location_name,
+    },
+    {
+      id: 'date',
+      label: texts.date,
+      sort: 'newest',
+      text: ({ moved_at }) => formatDayAndTime(moved_at),
+    },
+    {
+      id: 'recorder',
+      label: messages.supplyUsage.recordedBy,
+      text: ({ created_by_name }) => created_by_name,
+    },
+    {
+      id: 'lines',
+      label: messages.stock.contents,
+      text: ({ lines }) =>
+        lines.map((line) => `${line.name}: ${describeSizes(line)}`).join('; '),
+      hasOwnLine: true,
+    },
+    {
+      id: 'quantity',
+      label: texts.quantity,
+      amount: ({ quantity }) => quantity,
+      isSigned: true,
+    },
+  ],
+}

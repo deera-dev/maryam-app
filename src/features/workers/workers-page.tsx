@@ -11,6 +11,7 @@ import { statusFilter } from '@/shared/records/status-filter'
 import { Button } from '@/shared/ui/button'
 import { listWorkers } from './worker-requests'
 import { workerEditors, workerReaders } from './worker-roles'
+import { workerTable } from './worker-table'
 
 const texts = messages.worker
 
@@ -37,6 +38,7 @@ export function WorkersPage() {
         queryKey={['workers', brand.id]}
         loadPage={(page) => listWorkers(client, brand.id, page)}
         empty={texts.empty}
+        table={workerTable}
         action={
           holdsRole(brand, workerEditors) ? (
             <Button asChild className="sm:self-start">

@@ -15,6 +15,7 @@ import { useStockLocations } from '@/shared/stock/use-stock-locations'
 import { Button } from '@/shared/ui/button'
 import { listDeliveries } from './delivery-requests'
 import { DeliveryStatus } from './delivery-status'
+import { deliveryTable } from './delivery-table'
 import { describeRoute } from './describe-delivery'
 
 const texts = messages.delivery
@@ -53,6 +54,7 @@ function DeliveryList() {
       queryKey={['stock', 'deliveries', brand.id]}
       loadPage={(page) => listDeliveries(client, brand.id, page)}
       empty={texts.empty}
+      table={deliveryTable}
       action={
         holdsRole(brand, locationKeepers) ? (
           <Button asChild className="sm:self-start">

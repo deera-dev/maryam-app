@@ -8,6 +8,7 @@ import { messages } from '@/shared/messages'
 import { RecordRow, rowClasses } from '@/shared/records/record-row'
 import { RoleOnly } from '@/shared/records/role-only'
 import { listModelsToSew } from './model-requests'
+import { modelTable } from './model-table'
 import { sewingReaders } from './sewing-roles'
 
 const texts = messages.sewing
@@ -42,6 +43,7 @@ export function ModelsToSewPage() {
         queryKey={['sewing_cards', 'models', brand.id]}
         loadPage={(page) => listModelsToSew(client, brand.id, page)}
         empty={texts.empty}
+        table={modelTable}
       >
         {(model) => (
           <Link
