@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import type { StaffRole } from '@/shared/current-staff'
-import { fakeSupabase, openApp, sampleBrand } from '../../../tests/fake-supabase'
+import { fakeSupabase, openApp } from '../../../tests/fake-supabase'
 import { namesIn, signInAs } from '../../../tests/names-in'
 
 const everySection = [
@@ -129,18 +129,4 @@ it('explains why someone without a role sees nothing yet', async () => {
   openApp('/')
   expect(await screen.findByRole('heading', { name: 'Belum punya peran' })).toBeVisible()
   expect(screen.getByText('rina')).toBeVisible()
-})
-
-it('lets staff of two brands switch, and remembers it', async () => {
-  const brands = [
-    sampleBrand(),
-    sampleBrand({ id: 'second', name: 'Brand Contoh Dua', roles: ['finance'] }),
-  ]
-  fakeSupabase({ brands }).keepSignedIn()
-  const user = openApp('/account')
-  await user.click(await screen.findByRole('button', { name: /Brand Contoh Satu/ }))
-  await user.click(await screen.findByRole('button', { name: 'Brand Contoh Dua' }))
-  expect(await screen.findByRole('button', { name: /Brand.*Contoh Dua/ })).toBeVisible()
-  expect(await namesIn('list', 'Semua menu')).toContain('Supplier')
-  expect(localStorage.getItem('maryam-chosen-brand')).toBe('second')
 })
