@@ -29,17 +29,6 @@ jobs:
       - run: pnpm check
       - run: pnpm deploy:dev --dry-run
       - run: pnpm deploy:prod --dry-run
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:e2e
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: ${{ !cancelled() }}
-        with:
-          name: test-results
-          path: |
-            playwright-report
-            test-results
-          if-no-files-found: ignore
-          retention-days: 7
 
   database:
     runs-on: ubuntu-24.04
@@ -60,3 +49,14 @@ jobs:
       - run: pnpm supabase db advisors --fail-on warn
       - run: pnpm db:types
       - run: git diff --exit-code src/lib/database.types.ts
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: test-results
+          path: |
+            playwright-report
+            test-results
+          if-no-files-found: ignore
+          retention-days: 7

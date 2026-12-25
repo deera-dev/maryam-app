@@ -1,6 +1,9 @@
 import { defineConfig, devices } from '@playwright/test'
+import { readLocalSupabase } from './tests/local-supabase'
 
 const baseURL = 'http://127.0.0.1:4173'
+const local = readLocalSupabase()
+process.env.LOCAL_MAILPIT_URL = local.MAILPIT_URL
 const phone = devices['Pixel 7']
 
 export default defineConfig({
@@ -20,8 +23,8 @@ export default defineConfig({
     command: 'pnpm build && pnpm preview --host 127.0.0.1 --port 4173 --strictPort',
     url: baseURL,
     env: {
-      VITE_SUPABASE_URL: 'http://127.0.0.1:54321',
-      VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_example',
+      VITE_SUPABASE_URL: local.API_URL,
+      VITE_SUPABASE_PUBLISHABLE_KEY: local.PUBLISHABLE_KEY,
     },
   },
 })
