@@ -16,6 +16,7 @@ export type FormName =
   | 'supply'
   | 'supply_purchase'
   | 'cutter'
+  | 'worker'
   | 'cutting'
   | 'supply_usage'
   | 'past_model'

@@ -25,6 +25,7 @@ export function SignInPage() {
 
   return (
     <ScreenMessage
+      withMark
       title={messages.signIn.title}
       body={notice ? messages.signIn[notice] : undefined}
     >

@@ -60,6 +60,10 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
       cutterId
         ? { to: '/settings/cutters/$cutterId', params: { cutterId } }
         : { to: '/settings/cutters/new', search: { draft: id } },
+    worker: (id, workerId) =>
+      workerId
+        ? { to: '/workers/$workerId', params: { workerId } }
+        : { to: '/workers/new', search: { draft: id } },
     cash_account: (id, cashAccountId) =>
       cashAccountId
         ? { to: '/settings/cash-accounts/$cashAccountId', params: { cashAccountId } }

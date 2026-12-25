@@ -41,7 +41,12 @@ Semua dari token di `src/app/styles.css` dan `brand-colors.css`, terang dan gela
 
 Kelas `satin` ada di `src/app/satin.css`. Selalu pasang bersama warna latarnya, `satin bg-satin`. Kainnya hanya menggelapkan warna itu, jadi kontras tulisannya tidak pernah lebih rendah dari warna latarnya.
 
-Warna brand sekarang masih sementara, menunggu kode warna resmi dari om.
+Warna bawaan brand adalah pink dari logo Maryam, `#be638a`. `brandTheme()` menggelapkannya untuk kain, jadi yang tampil di layar lebih pekat dari di logo.
+
+## Logo
+`MaryamMark` (`src/shared/brand/maryam-mark.tsx`) menggambar tiga kelopak logo dengan `currentColor`, jadi putih di atas kain dan hitam di cetakan. Tampil di samping nama aplikasi, dan besar transparan di layar masuk dan daftar lewat `withMark`. Warna aslinya, pink dan hijau toska, hanya di ikon aplikasi (`public/`).
+
+Pilihan nyala atau mati memakai kelas `toggle` pada kotak centang biasa.
 
 ## Tombol
 - Utama: satu per layar, tinggi 60 px, kain satin. Di daftar, tombol tambah melayang di kanan bawah. Di formulir, `SaveBar` menempel di bawah.

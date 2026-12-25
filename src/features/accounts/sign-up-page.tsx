@@ -42,7 +42,7 @@ export function SignUpPage() {
 
   if (session) return <Navigate to="/" replace />
   return (
-    <ScreenMessage title={messages.signUp.title} body={messages.signUp.body}>
+    <ScreenMessage withMark title={messages.signUp.title} body={messages.signUp.body}>
       <AccountForm onSubmit={form.handleSubmit((values) => attempt.mutate(values))}>
         {brand ? null : (
           <SelectField
