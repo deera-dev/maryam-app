@@ -36,6 +36,8 @@ Alur catat potong:
 5. Isi hasil potong per warna dan ukuran (midi, midi jumbo, standar, jumbo; daftar ukuran dibaca dari pengaturan brand).
 6. Simpan. Sisa bahan berkurang, HPP bahan potongan itu terhitung.
 
+Salah catat: **Betulkan potongan** di tab Potongan mengganti tanggal, kain, dan hasilnya dengan alasan, juga saat kartu jahitnya sudah ada. Sisa kain, HPP, dan stok ikut benar. Tukang potong, kode, dan bahan utama tetap; kalau itu yang salah, potongannya dibatalkan. Rinciannya di `docs/keputusan/2026-12-26-koreksi-hasil-potong.md`.
+
 Rumus modal bahan per pcs:
 
 ```

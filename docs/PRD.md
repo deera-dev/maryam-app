@@ -217,6 +217,7 @@ Alur catat potong:
 4. Kalau satu potongan memakai kain dari dua lot, yard-nya dibagi ke keduanya. **[Default]** aplikasi membagi otomatis saat lot pertama tidak cukup, staf bisa mengubah.
 5. Isi hasil potong per warna dan ukuran (midi, midi jumbo, standar, jumbo; daftar ukuran dibaca dari pengaturan brand).
 6. Simpan. Sisa bahan berkurang, HPP bahan potongan itu terhitung.
+7. Kalau ternyata salah catat, potongannya dibetulkan dengan alasan, juga saat kartu jahitnya sudah ada. Sisa bahan, HPP, dan stok ikut benar.
 
 Rumus modal bahan per pcs:
 

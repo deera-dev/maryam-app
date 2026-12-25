@@ -29,7 +29,7 @@ export const productRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/products/$modelId/correct',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/cutting/correct-cutting-page'),
       'CorrectCuttingPage',
     ),

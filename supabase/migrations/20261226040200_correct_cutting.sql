@@ -268,6 +268,9 @@ create function private.keep_cut_item() returns trigger
 language plpgsql security definer set search_path = ''
 as $$
 begin
+  if tg_op = 'INSERT' and new.quantity = 0 then
+    raise exception 'A color and size starts with at least one piece' using errcode = '23514';
+  end if;
   if tg_op <> 'DELETE' and new.quantity > 0 then
     insert into public.product_items (brand_id, product_model_id, fabric_colorway_id, size_id)
     values (new.brand_id, new.product_model_id, new.fabric_colorway_id, new.size_id)
