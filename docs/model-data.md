@@ -28,7 +28,7 @@ Draf awal. Kolom detail ditentukan saat modulnya dibangun, lalu file ini diperba
 | Uang | `cash_accounts`, `cash_movements`, `cash_transfers`, `cash_closings`, `payables`, `payable_payments` | `cash_accounts`: laci toko atau rekening. `cash_movements`: akun, kategori, sumber. Pindah dana = dua baris (keluar dan masuk) dalam satu transaksi |
 | Orang | `wage_payments` (satu baris per orang per periode upah), `cash_advance_movements`, `salary_payments`, `salary_components`, **[Saran]** `pay_adjustments` (orang, jenis, direction `addition` atau `deduction`, amount bigint, reason, periode, status `pending`, `paid`, atau `voided`, bukti bayar upah atau gaji yang membayarnya), `pay_adjustment_types` | `cash_advance_movements` untuk penjahit dan staf |
 | Modal | `product_model_costs`, view `product_model_cogs` | `product_model_costs`: puring dan bordir per kode model. Finishing dihitung dari `finishing_work_logs` |
-| Jejak (sudah dibuat) | `audit_log`, `document_prefixes`, `document_numbers` | `audit_log`: company_id, brand_id (kosong untuk data tingkat perusahaan), table_name, record_id, document_number, action (`create`, `update`, `archive`, `restore`, `void`, `permission`, `delete`), before_data dan after_data jsonb (hanya kolom berubah), staff_id, occurred_at, device, app_version, reason, permission_id, permission_granted_by. Diisi trigger di setiap tabel usaha, hanya insert. `document_prefixes`: awalan per jenis dokumen per brand. `document_numbers`: nomor terakhir per brand, awalan, dan bulan. Rinciannya di `docs/keputusan/2026-12-25-riwayat-dan-nomor-dokumen.md` |
+| Jejak (sudah dibuat) | `audit_log`, `document_prefixes`, `document_numbers` | `audit_log`: company_id, brand_id (kosong untuk data tingkat perusahaan), table_name, record_id, parent_id (data induknya, misal staf pemilik peran), document_number, action (`create`, `update`, `archive`, `restore`, `void`, `permission`, `delete`), before_data dan after_data jsonb (hanya kolom berubah), staff_id, occurred_at, device, app_version, reason, permission_id, permission_granted_by. Diisi trigger di setiap tabel usaha, hanya insert. `document_prefixes`: awalan per jenis dokumen per brand. `document_numbers`: nomor terakhir per brand, awalan, dan bulan. Rinciannya di `docs/keputusan/2026-12-25-riwayat-dan-nomor-dokumen.md` |
 | Draf (sudah dibuat) | `form_drafts` | brand_id, form_name, record_id (kosong untuk data baru), content dan original jsonb, started_by, last_edited_by, editing_by, editing_key, editing_at, updated_at. Hanya lewat fungsi. Formulirnya didaftarkan di `private.draft_forms`. Rinciannya di `docs/keputusan/2026-12-25-draf-di-database.md` |
 | Pemantau error (sudah dibuat) | `private.error_logs`, `private.error_log_limits` | Satu baris per pesan, layar, dan asal. Diisi lewat `record_error()`, tidak bisa dibaca dari aplikasi |
 | Laporan masalah (sudah dibuat) | `problem_reports` | brand_id, source (`app`, `whatsapp`, `daily_lead`), status (`new`, `in_progress`, `done`), description, screen, app_version, device, error_log_id. Dibuat lewat `report_problem()`. Pelapor melihat laporannya sendiri, owner dan admin melihat dan mengubah status laporan brand-nya |
@@ -47,8 +47,11 @@ Draf awal. Kolom detail ditentukan saat modulnya dibangun, lalu file ini diperba
 | `staff` | Milik perusahaan. `status`: `pending`, `active`, `closed`. `user_id` kosong untuk staf tanpa akun | Diri sendiri, hanya nama, nomor HP, tanggal lahir, foto |
 | `staff_brand_roles` | Satu baris per peran per brand | Owner dan admin brand itu |
 | `staff_permissions` | Satu baris per izin per brand | Owner |
+| `staff_locations` | Lokasi tempat staf bekerja, misal tokonya. Satu baris per lokasi | Owner dan admin brand itu |
 
-`staff_brand_roles` dan `staff_permissions` menyimpan `company_id`, supaya database menolak staf dan brand dari perusahaan berbeda.
+`staff_brand_roles`, `staff_permissions`, dan `staff_locations` menyimpan `company_id`, supaya database menolak staf dan brand dari perusahaan berbeda.
+
+Status akun dan hak akses staf ditulis lewat RPC, satu transaksi per kejadian: `approve_staff`, `set_staff_access`, `close_staff`, `reopen_staff`. Dibaca lewat `list_staff` dan `get_staff`, selalu dengan brand yang sedang dibuka. Aturannya di `docs/keputusan/2026-12-25-staf-daftar-dan-riwayat.md`.
 
 ## Kode model
 
