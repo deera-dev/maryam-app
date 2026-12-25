@@ -3,6 +3,7 @@ import type { AppClient } from '@/lib/supabase'
 import type { DraftKey } from '@/shared/drafts/draft-form'
 import type { ListPage } from '@/shared/list/list-screen'
 import { paymentOf } from '@/shared/purchases/purchase-rules'
+import type { ReceiptLine } from './receipt-rows'
 import type { ReceiveOutput } from './receive-rules'
 
 type Enums = Database['public']['Enums']
@@ -26,30 +27,38 @@ export async function getLastPurchase(
   } | null
 }
 
-export async function previewPurchase(
-  client: AppClient,
-  purchase: { quantities: number[]; unit: QuantityUnit; unit_price: number },
-) {
-  const { data, error } = await client.rpc('preview_fabric_purchase', purchase).single()
+export async function previewReceipt(client: AppClient, lines: ReceiptLine[]) {
+  const { data, error } = await client.rpc('preview_fabric_receipt', { lines }).single()
   if (error) throw error
   return data
 }
 
-export async function recordFabricPurchase(
+export async function suggestShortCodes(
+  client: AppClient,
+  brandId: string,
+  names: string[],
+  taken: string[],
+) {
+  const { data, error } = await client.rpc('suggest_short_codes', {
+    brand_id: brandId,
+    names,
+    taken,
+  })
+  if (error) throw error
+  return data as (string | null)[]
+}
+
+export async function receiveFabrics(
   client: AppClient,
   ids: { brand_id: string; purchase_id: string },
   { cash_account_id, due_date, payment, ...values }: ReceiveOutput,
   draft: DraftKey,
 ) {
-  const { error } = await client.rpc('record_fabric_purchase', {
+  const { purchased_on } = values
+  const { error } = await client.rpc('receive_fabrics', {
     ...ids,
     ...values,
-    ...paymentOf({
-      payment,
-      cash_account_id,
-      due_date,
-      purchased_on: values.purchased_on,
-    }),
+    ...paymentOf({ payment, cash_account_id, due_date, purchased_on }),
     ...draft,
   })
   if (error) throw error

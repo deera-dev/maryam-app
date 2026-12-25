@@ -35,6 +35,7 @@ export type DraftFormProps<Values extends DraftContent, Output> = {
   onSaved: () => unknown
   duplicate?: DuplicateField<Values> | DuplicateField<Values>[]
   describe?: Partial<Record<keyof Values & string, (value: string) => string>>
+  isWide?: boolean
   total?: (form: UseFormReturn<Values, unknown, Output>) => ReactNode
   children: (form: UseFormReturn<Values, unknown, Output>) => ReactNode
 }

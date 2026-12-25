@@ -3,43 +3,40 @@ import { useClient } from '@/lib/supabase'
 import { formatQuantity } from '@/shared/fabrics/fabric-names'
 import { formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
+import { useSettled } from '@/shared/use-settled'
+import type { FabricDirectory } from './fabric-directory'
 import type { ReceiveForm } from './receive-fields'
-import { previewPurchase } from './receive-requests'
-import { filledQuantities, type ReceiveOutput } from './receive-rules'
+import { previewReceipt } from './receive-requests'
+import { readTypedReceipt } from './receive-rules'
 
-export function PurchaseTotal({ form }: { form: ReceiveForm }) {
+type PurchaseTotalProps = { form: ReceiveForm; fabrics: FabricDirectory }
+
+export function PurchaseTotal({ form, fabrics }: PurchaseTotalProps) {
   const client = useClient()
-  const [colorways, unit, unitPrice] = form.watch(['colorways', 'unit', 'unit_price'])
-  const quantities = filledQuantities(colorways).map(({ quantity }) => quantity)
-  const purchase = {
-    quantities,
-    unit: unit as ReceiveOutput['unit'],
-    unit_price: Number(unitPrice),
-  }
-  const isComplete =
-    purchase.unit_price > 0 &&
-    quantities.length > 0 &&
-    quantities.every((quantity) => quantity > 0)
+  const { lines } = readTypedReceipt(form.watch(), fabrics)
+  const settled = useSettled(JSON.stringify(lines))
   const total = useQuery({
-    queryKey: ['purchase-total', purchase],
-    queryFn: () => previewPurchase(client, purchase),
-    enabled: isComplete,
+    queryKey: ['purchase-total', settled],
+    queryFn: () => previewReceipt(client, JSON.parse(settled)),
+    enabled: settled !== '[]',
     placeholderData: keepPreviousData,
   })
 
-  const shown = isComplete ? total.data : undefined
-  const fabricUnit = unit === 'panel' ? 'panel' : 'yard'
+  const shown = lines.length > 0 ? total.data : undefined
+  const { yards = 0, panels = 0, total_price = 0 } = shown ?? {}
+  const quantity = [
+    panels > 0 && yards === 0 ? null : formatQuantity(yards, 'yard'),
+    panels > 0 ? formatQuantity(panels, 'panel') : null,
+  ]
   return (
     <>
       <span className="font-semibold">
         {messages.receiveFabric.total.replace(
           '{quantity}',
-          formatQuantity(shown?.total_quantity ?? 0, fabricUnit),
+          quantity.filter(Boolean).join(' · '),
         )}
       </span>
-      <span className="title break-words text-2xl">
-        {formatRupiah(shown?.total_price ?? 0)}
-      </span>
+      <span className="title break-words text-2xl">{formatRupiah(total_price)}</span>
     </>
   )
 }

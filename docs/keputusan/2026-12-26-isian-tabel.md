@@ -1,0 +1,18 @@
+# Isian berbentuk tabel, 26 Desember 2026
+
+**Kata Denny:** "sekarang dengan alur seperti ini harus input satu satu ya", lalu "Iya, bikin" untuk isian tabel yang bisa ditempel dari Excel dan disimpan sekali. Tujuannya: "aplikasi ini dibuat untuk memudahkan dan mempercepat pekerjaan, jadi buat UI dan UX yang bisa membantu itu".
+
+**Yang dipilih:**
+- Isian tabelnya menggantikan formulir satu per satu di halaman yang sama. Tidak ada menu baru.
+- Baris bisa diketik, ditempel langsung ke kotaknya, atau lewat tombol "Tempel dari Excel" (dipakai di HP). Kalau baris judulnya ikut, urutan kolomnya bebas. Nama di sel yang digabung diteruskan ke baris bawahnya.
+- Angka "Rp 20.000", "20,000.00", dan "45.5" dibaca benar. Yang artinya bisa dua, misal jumlah "1.250", ditandai dan tidak ditebak.
+- Baris yang salah ditandai di kotaknya. Semua tersimpan bersama, atau tidak ada yang tersimpan.
+- Baris yang belum diisi jumlahnya tidak ikut disimpan, dan layar menyebut ada berapa **[Default]**.
+- Sekali simpan paling banyak 300 baris **[Default]**, supaya muat di draf.
+- Nama yang belum ada di daftar tidak dibuat diam-diam. Staf menekan Daftarkan, lalu datanya dibuat di transaksi yang sama.
+
+**Terima bahan:** satu nota berisi banyak kain dari satu supplier dengan satu cara bayar. Memilih satu kain memunculkan semua warnanya, lengkap dengan harga terakhir. Dua baris dengan warna dan harga yang sama digabung jadi satu lot.
+
+**Di kode:** `src/shared/entry-table`. Setiap fitur memberi daftar kolom dan satu fungsi yang membaca baris jadi data dan daftar salahnya. Isinya satu isian teks di `DraftForm`, jadi draf, ambil alih, dan Mulai baru tetap jalan. Di bawah 1280 px barisnya jadi kartu bertumpuk. Lebarnya ikut layar, bukan `@container`: Chromium 158 menggambar tabelnya setinggi 0 kalau barisnya bertambah di dalam `@container`.
+
+**Di database:** `receive_fabrics` mencatat satu nota, termasuk kain dan warna baru. `record_fabric_purchase` tidak dipakai lagi oleh aplikasi.

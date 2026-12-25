@@ -185,7 +185,7 @@ Jumlah kartu tidak disimpan, tapi dijumlah dari isinya. Isinya menunjuk hasil po
 | `close_payroll` (sudah dibuat) | wage_payments satu per pekerja, tanda nota di kartu, tambahan, potongan, dan kasbon baru, cash_advance_movements untuk potongan kasbon |
 | `pay_wages` (sudah dibuat) | tanggal bayar di wage_payments, cash_movements keluar |
 | `record_cash_advance` (sudah dibuat) | cash_advance_movements, cash_movements kalau uangnya langsung dikasih |
-| `record_fabric_purchase` (sudah dibuat) | purchases, fabric_lots, cash_movements atau payables, nomor pembelian |
+| `receive_fabrics` (sudah dibuat) | purchases, fabric_lots satu per warna, cash_movements atau payables, nomor pembelian, dan fabrics, colors, fabric_colorways yang baru |
 | `record_supply_purchase` (sudah dibuat) | purchases, supply_lots, cash_movements atau payables, nomor pembelian |
 | `record_supply_usages` (sudah dibuat) | supply_usages satu baris per alat, supply_usage_lots per pembelian asal |
 | `void_supply_usage` (sudah dibuat) | supply_usages ditandai batal, alatnya kembali ke sisa |

@@ -153,9 +153,10 @@ Data master:
 - Warna.
 
 Alur bahan masuk:
-1. Pilih bahan dan supplier, isi jumlah per warna (yard atau panel), harga, tanggal, tunai atau tempo (dengan jatuh tempo).
-2. Simpan. Setiap warna yang diterima jadi satu lot dengan kode sendiri, dalam satu nomor pembelian.
-3. Kalau tunai, kas keluar tercatat otomatis. Kalau tempo, utang tempo tercatat otomatis.
+1. Isi tabelnya: bahan, warna, jumlah (yard atau panel), dan harga. Satu nota boleh berisi banyak bahan, diketik atau ditempel dari Excel. Lalu isi supplier, tanggal, tunai atau tempo (dengan jatuh tempo).
+2. Bahan atau warna yang belum ada bisa didaftarkan di situ juga (`docs/keputusan/2026-12-26-isian-tabel.md`).
+3. Simpan. Setiap warna yang diterima jadi satu lot dengan kode sendiri, dalam satu nomor pembelian.
+4. Kalau tunai, kas keluar tercatat otomatis. Kalau tempo, utang tempo tercatat otomatis.
 
 Alur bahan keluar: terjadi dari cutting (4.4). Setiap baris `fabric_usages` selalu menyimpan lot asalnya.
 

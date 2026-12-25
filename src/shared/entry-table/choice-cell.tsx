@@ -1,0 +1,106 @@
+import { type KeyboardEvent, useId, useRef, useState } from 'react'
+import { messages } from '@/shared/messages'
+import { CellFrame, cellInputClasses } from './cell-frame'
+import { ChoiceList } from './choice-list'
+import type { Choice } from './directory'
+import type { ChoiceColumn } from './entry-column'
+import type { CellProps } from './entry-line'
+import { focusNextEmpty, moveBetweenCells } from './move-between-cells'
+
+type ChoiceCellProps = CellProps<ChoiceColumn> & { onChoose: (choice: Choice) => void }
+
+export function ChoiceCell(props: ChoiceCellProps) {
+  const { column, row, name, problem, onType, onChoose, onPaste } = props
+  const id = useId()
+  const input = useRef<HTMLInputElement>(null)
+  const [isOpen, setOpen] = useState(false)
+  const [active, setActive] = useState(-1)
+  const text = row[column.id] ?? ''
+  const directory = column.directory(row)
+  const found = isOpen ? (directory?.search(text) ?? []) : []
+  const shown = found.length === 1 && found[0]?.label === text ? [] : found
+
+  function open() {
+    setOpen(true)
+    setActive(-1)
+  }
+
+  function choose(choice: Choice) {
+    setOpen(false)
+    onType(choice.label)
+    onChoose(choice)
+    focusNextEmpty(input.current?.closest('tr'))
+  }
+
+  function leave() {
+    setOpen(false)
+    const known = directory?.find(text)
+    if (known && known.label !== text) onType(known.label)
+  }
+
+  function press(event: KeyboardEvent<HTMLInputElement>) {
+    const { key } = event
+    if (shown.length === 0 || event.ctrlKey || event.metaKey) {
+      return moveBetweenCells(event)
+    }
+    if (key === 'Enter') event.stopPropagation()
+    if (key === 'ArrowDown' || key === 'ArrowUp') {
+      event.preventDefault()
+      const step = key === 'ArrowDown' ? 1 : -1
+      setActive((active + step + shown.length) % shown.length)
+    }
+    if (key === 'Escape') setOpen(false)
+    if (key === 'Enter' || (key === 'Tab' && active >= 0)) {
+      if (key === 'Enter') event.preventDefault()
+      const choice = shown[active] ?? (shown.length === 1 ? shown[0] : undefined)
+      if (choice) choose(choice)
+      else if (key === 'Enter') setOpen(false)
+    }
+  }
+
+  return (
+    <CellFrame
+      {...props.position}
+      label={column.label}
+      isWide
+      problem={isOpen ? undefined : problem}
+      noteId={`${id}-note`}
+    >
+      <input
+        ref={input}
+        role="combobox"
+        className={cellInputClasses}
+        aria-label={name}
+        aria-expanded={shown.length > 0}
+        aria-controls={`${id}-list`}
+        aria-autocomplete="list"
+        aria-activedescendant={active >= 0 ? `${id}-${active}` : undefined}
+        aria-invalid={problem !== undefined && !isOpen}
+        aria-describedby={problem && !isOpen ? `${id}-note` : undefined}
+        data-column={column.id}
+        autoComplete="off"
+        autoCapitalize="none"
+        spellCheck={false}
+        placeholder={
+          props.isNew && props.position.isFirst ? messages.entryTable.newRow : ''
+        }
+        value={text}
+        onFocus={open}
+        onBlur={leave}
+        onChange={({ target }) => {
+          open()
+          onType(target.value)
+        }}
+        onPaste={onPaste}
+        onKeyDown={press}
+      />
+      <ChoiceList
+        id={id}
+        label={column.label}
+        choices={shown}
+        active={active}
+        onChoose={choose}
+      />
+    </CellFrame>
+  )
+}
