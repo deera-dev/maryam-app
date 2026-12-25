@@ -40,13 +40,16 @@ export type Product = Omit<OpenedProduct, EmptyOnPage | 'prices'> & {
   [Column in EmptyOnPage]: string | null
 } & { prices: SizePrice[] }
 
+type Page = ListPage<Enums['product_sort'], ProductFilter>
+type ProductsPage = Omit<Page, 'chosen'> & { chosen?: Partial<Page['chosen']> }
+
 export async function listProducts(
   client: AppClient,
   brandId: string,
-  { chosen, after_id, ...page }: ListPage<Enums['product_sort'], ProductFilter>,
+  { chosen = {}, after_id, ...page }: ProductsPage,
 ): Promise<ProductRow[]> {
-  const [cut_from, cut_until] = chosen.dates
   const pick = (filter: ProductFilter) => chosen[filter] ?? []
+  const [cut_from, cut_until] = pick('dates')
   const { data, error } = await client.rpc('list_products', {
     ...page,
     ...(after_id ? { after_id } : {}),
@@ -109,6 +112,14 @@ export async function setPhoto(
   const { error } = await client.rpc('set_product_photo', {
     product_model_id: modelId,
     photo_id: photoId as string,
+  })
+  if (error) throw error
+}
+
+export async function copyDetails(client: AppClient, modelId: string, fromId: string) {
+  const { error } = await client.rpc('copy_product_details', {
+    product_model_id: modelId,
+    from_product_model_id: fromId,
   })
   if (error) throw error
 }

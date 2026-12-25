@@ -36,6 +36,8 @@ const twin = {
   places: [],
 }
 
+const older = { ...row, id: 'older', code: 'W-001-WLF' }
+
 type Prices = { size_id: string; price: number | null }[]
 
 export function openProducts(
@@ -73,7 +75,7 @@ export function openProducts(
     'POST /rest/v1/rpc/list_products': () => [
       role === 'cutting'
         ? [{ ...row, level: null, quantity: null, places: [] }]
-        : [row, twin],
+        : [row, twin, older],
     ],
     'POST /rest/v1/rpc/get_product': () => [[product()]],
     'POST /rest/v1/rpc/set_product_photo': ({
@@ -82,6 +84,17 @@ export function openProducts(
       photo_id: string | null
     }) => {
       photoPath = photo_id && `brand/first/${photo_id}`
+      return [null, 204]
+    },
+    'POST /rest/v1/rpc/copy_product_details': ({
+      from_product_model_id,
+    }: {
+      from_product_model_id: string
+    }) => {
+      if (from_product_model_id === 'twin') {
+        return [{ code: 'PD002', message: 'There is nothing to copy' }, 400]
+      }
+      sizes = sizes.map((size) => ({ ...size, price: size.price ?? 275_000 }))
       return [null, 204]
     },
     'POST /rest/v1/rpc/save_product_prices': ({ prices }: { prices: Prices }) => {

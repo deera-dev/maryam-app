@@ -776,9 +776,13 @@ export const messages = {
     seePhoto: 'Lihat foto {code}',
     photoUnreadable: 'Foto ini tidak bisa dibuka. Pilih foto JPG atau PNG.',
     photoNotStored: 'Fotonya belum tersimpan. Coba lagi.',
+    copy: 'Salin dari kode lain',
+    copyHint: 'Yang masih kosong diisi dari kode itu. Yang sudah ada tetap.',
+    nothingToCopy: 'Kode itu tidak punya foto atau harga yang bisa disalin ke sini.',
     prices: 'Harga jual',
     editPrices: 'Ubah harga',
     noPrice: 'Belum diisi',
+    noPriceYet: 'Belum ada harga',
     priceHint: 'Harga per pcs. Jual seri memakai harga yang sama.',
     notCounted:
       'Kode ini belum masuk stok. Catat stok awalnya kalau barangnya sudah ada.',
