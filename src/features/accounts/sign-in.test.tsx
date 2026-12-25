@@ -109,8 +109,9 @@ it('keeps someone signed in who was active a moment ago', async () => {
   expect(await screen.findByRole('heading', { name: /^Halo/ })).toBeVisible()
 })
 
-it('says who can help with a forgotten password', async () => {
+it('leads to the page for a forgotten password', async () => {
   fakeSupabase()
-  openApp('/sign-in')
-  expect(await screen.findByText(/Lupa kata sandi\? Kabari owner/)).toBeVisible()
+  const user = openApp('/sign-in')
+  await user.click(await screen.findByRole('link', { name: 'Lupa kata sandi?' }))
+  expect(await screen.findByRole('heading', { name: 'Lupa kata sandi' })).toBeVisible()
 })
