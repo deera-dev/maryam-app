@@ -33,6 +33,11 @@ Menyalin harga dan foto dibuat bersama modulnya, karena harga jual dan tempat me
 - Potongan yang salah dibatalkan, lalu dicatat ulang, sama seperti pembelian. Aturan 15 menit dan izin Batalkan transaksi juga sama. Kainnya kembali ke sisa.
 - Pembelian yang kainnya sudah dipotong tidak bisa dibatalkan sebelum potongannya dibatalkan.
 
+## Layar
+
+- Catat potong di `/cutting`, daftar kode model di `/models`. Tombol "Model baru" di menu diganti "Model dan potongan", karena kode model lahir dari mencatat potong.
+- Pembagian lot, kekurangan kain, dan kode model yang akan dipakai dihitung database (`preview_cutting`) selama formulir diisi, supaya sama dengan yang disimpan.
+
 ## Modal bahan
 
 - Modal bahan per pcs = jumlah (pemakaian × harga lot) dibagi pcs hasil potong, dibulatkan ke rupiah. Hitungannya di `private.product_model_costs`.

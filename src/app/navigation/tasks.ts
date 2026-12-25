@@ -5,15 +5,16 @@ export type TaskId = keyof typeof messages.task
 export type GroupId = keyof typeof messages.taskGroup
 
 const roleTasks: Record<StaffRole, TaskId[]> = {
-  admin: ['staff', 'addModel', 'modelCosts', 'buySupply', 'supplies'],
+  admin: ['staff', 'productModels', 'modelCosts', 'buySupply', 'supplies'],
   fabric_warehouse: [
     'receiveFabric',
-    'recordUsage',
+    'recordCutting',
     'fabrics',
     'fabricLots',
     'suppliers',
+    'productModels',
   ],
-  cutting: ['recordCutting', 'handToSewing'],
+  cutting: ['recordCutting', 'productModels', 'handToSewing'],
   sewing: ['handToTailor', 'receiveSewing', 'payWages'],
   finishing: ['receiveSewing', 'recordFinishing', 'handToWarehouse'],
   cashier: ['sell', 'takeReturn', 'closeCash'],
@@ -32,9 +33,9 @@ const ownerTasks: TaskId[] = ['todayReport', 'todayCash', 'approveStaff']
 
 const taskGroups: [GroupId, TaskId[]][] = [
   ['reports', ['todayReport', 'todayCash']],
-  ['fabric', ['receiveFabric', 'recordUsage', 'fabrics', 'fabricLots', 'suppliers']],
+  ['fabric', ['receiveFabric', 'fabrics', 'fabricLots', 'suppliers']],
   ['supplies', ['buySupply', 'supplies', 'supplyPurchases']],
-  ['production', ['addModel', 'modelCosts', 'recordCutting', 'handToSewing']],
+  ['production', ['recordCutting', 'productModels', 'modelCosts', 'handToSewing']],
   ['sewing', ['handToTailor', 'receiveSewing', 'recordFinishing', 'handToWarehouse']],
   ['store', ['sell', 'takeReturn', 'closeCash', 'shipGoods', 'newOrder']],
   ['money', ['recordExpense', 'payDebt', 'payWages', 'makePayslip']],

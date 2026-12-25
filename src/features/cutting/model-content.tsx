@@ -1,0 +1,65 @@
+import { Link } from '@tanstack/react-router'
+import { useClient } from '@/lib/supabase'
+import { holdsRole, managesBrand, useCurrentStaff } from '@/shared/current-staff'
+import { formatDay, formatNumber } from '@/shared/format'
+import { messages } from '@/shared/messages'
+import { ArchiveButton } from '@/shared/records/archive-button'
+import { RecordStamps } from '@/shared/records/record-stamps'
+import { VoidRecord } from '@/shared/records/void-record'
+import { Button } from '@/shared/ui/button'
+import { ResultLines, UsageLines } from './model-lines'
+import { cuttingRecorders } from './model-names'
+import { archiveProductModel, type ProductModel, voidCutting } from './model-requests'
+
+const texts = messages.productModel
+
+export function ModelContent({ model }: { model: ProductModel }) {
+  const client = useClient()
+  const { brand } = useCurrentStaff()
+  const facts = [
+    [messages.cutter.title, model.cutter_name],
+    [messages.cutting.date, formatDay(model.cut_on)],
+    [messages.cutting.mainFabric, model.main_fabric_name],
+    [messages.purchase.noteShort, model.note],
+  ].filter(([, value]) => value)
+
+  return (
+    <div className="flex max-w-xl flex-col gap-6">
+      <p className="font-bold text-2xl">
+        {messages.cutting.pieces.replace('{amount}', formatNumber(model.pieces))}
+      </p>
+      <dl className="panel flex flex-col gap-3 p-4">
+        {facts.map(([label, value]) => (
+          <div key={label}>
+            <dt className="text-muted-foreground">{label}</dt>
+            <dd className="break-words font-semibold">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <ResultLines results={model.results} />
+      <UsageLines usages={model.usages} />
+      <RecordStamps record={model} />
+      {holdsRole(brand, cuttingRecorders) ? (
+        <Button asChild className="self-start">
+          <Link to="/cutting">{texts.again}</Link>
+        </Button>
+      ) : null}
+      {managesBrand(brand) && model.voided_at === null ? (
+        <ArchiveButton
+          archived={model.archived_at !== null}
+          duplicateText={messages.error.generic}
+          change={(archived) => archiveProductModel(client, model.id, archived)}
+        />
+      ) : null}
+      {model.can_void ? (
+        <VoidRecord
+          name="void-cutting"
+          title={texts.void}
+          body={texts.voidBody}
+          ownVoidUntil={model.own_void_until}
+          change={(reason) => voidCutting(client, model.id, reason)}
+        />
+      ) : null}
+    </div>
+  )
+}

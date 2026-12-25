@@ -1,0 +1,76 @@
+import { choiceAnswers } from './fake-choices'
+import { fakeMasters } from './fake-masters'
+import { openApp } from './fake-supabase'
+
+export const fakeFabric = (id: string, name: string, unit = 'yard') => ({
+  id,
+  name,
+  unit,
+  vendor_code: null,
+  short_code: name.slice(0, 3).toUpperCase(),
+  remaining: 18,
+  archived_at: null as string | null,
+  fabric_colorways: [],
+})
+const lots = [
+  { lot_id: 'old', code: 'BL-1', purchased_on: '2026-12-01', remaining: 10 },
+  { lot_id: 'new', code: 'BL-2', purchased_on: '2026-12-20', remaining: 8 },
+]
+
+type Usage = {
+  colorway_id: string
+  quantity?: number
+  lots?: { lot_id: string; quantity: number }[]
+}
+type PreviewBody = { usages: Usage[]; main_fabric_id?: string; short_code?: string }
+
+function fakePreview({ usages, main_fabric_id, short_code }: PreviewBody) {
+  const main = main_fabric_id ?? usages[0]?.colorway_id.split('-')[0]
+  return [
+    {
+      fabric_id: main ?? null,
+      fabric_short_code: short_code?.toUpperCase() ?? main?.slice(0, 3).toUpperCase(),
+      code: `W-001-${short_code?.toUpperCase() ?? 'WOL'}`,
+      colorways: usages.map(({ colorway_id, quantity = 0, lots: chosen }) => ({
+        colorway_id,
+        wanted: quantity,
+        missing: Math.max(0, quantity - 18),
+        lots: lots.map((lot, index) => ({
+          ...lot,
+          quantity: chosen
+            ? (chosen.find(({ lot_id }) => lot_id === lot.lot_id)?.quantity ?? 0)
+            : Math.min(lot.remaining, Math.max(0, quantity - index * 10)),
+        })),
+      })),
+    },
+  ]
+}
+
+export function openCutting(
+  rows = [fakeFabric('wolfis', 'Wolfis'), fakeFabric('puring', 'Puring')],
+) {
+  const server = fakeMasters('fabrics', rows, { roles: ['cutting'] })
+  Object.assign(server.state.answers, {
+    ...choiceAnswers,
+    'GET /rest/v1/fabrics': (_body: never, query: URLSearchParams) => [
+      rows.filter(({ id }) => query.get('id') === `eq.${id}`),
+    ],
+    'GET /rest/v1/sizes': () => [
+      [
+        { id: 'midi', name: 'Midi' },
+        { id: 'jumbo', name: 'Jumbo' },
+      ],
+    ],
+    'POST /rest/v1/rpc/get_fabric_stock': ({ fabric_id }: { fabric_id: string }) => [
+      [
+        { colorway_id: `${fabric_id}-1`, code: '1', color_name: 'Hitam', remaining: 18 },
+        { colorway_id: `${fabric_id}-2`, code: '2', color_name: 'Putih', remaining: 5 },
+        { colorway_id: `${fabric_id}-3`, code: '3', color_name: 'Merah', remaining: 0 },
+      ],
+    ],
+    'POST /rest/v1/rpc/preview_cutting': fakePreview,
+    'POST /rest/v1/rpc/record_cutting': () => ['W-001-WOL'],
+    'POST /rest/v1/rpc/get_product_model': () => [[]],
+  })
+  return { server, user: openApp('/cutting') }
+}

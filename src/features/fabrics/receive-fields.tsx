@@ -2,16 +2,15 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { Controller, type UseFormReturn } from 'react-hook-form'
 import { useClient } from '@/lib/supabase'
-import { useCurrentStaff } from '@/shared/current-staff'
-import { PickerField } from '@/shared/list/picker-field'
+import { fabricName } from '@/shared/fabrics/fabric-names'
+import { FabricPicker } from '@/shared/fabrics/fabric-picker'
+import { getFabric } from '@/shared/fabrics/fabric-queries'
 import { messages } from '@/shared/messages'
 import { PaymentFields } from '@/shared/purchases/payment-fields'
 import { ChoiceField } from '@/shared/records/choice-field'
 import { Button } from '@/shared/ui/button'
 import { MoneyField } from '@/shared/ui/money-field'
 import { SelectField } from '@/shared/ui/select-field'
-import { fabricName, formatQuantity } from './fabric-names'
-import { getFabric, listFabrics } from './fabric-requests'
 import { PurchaseTotal } from './purchase-total'
 import { QuantitiesField } from './quantities-field'
 import type { ReceiveInput, ReceiveOutput } from './receive-rules'
@@ -22,20 +21,10 @@ const lengthUnits = (['yard', 'meter', 'centimeter'] as const).map((value) => ({
   value,
   label: texts.units[value],
 }))
-const noFilters = {
-  types: [],
-  suppliers: [],
-  colors: [],
-  units: [],
-  stock: [],
-  statuses: [],
-}
-
 export type ReceiveForm = UseFormReturn<ReceiveInput, unknown, ReceiveOutput>
 
 export function ReceiveFields({ form }: { form: ReceiveForm }) {
   const client = useClient()
-  const { brand } = useCurrentStaff()
   const { register, control, watch, formState } = form
   const fabricId = watch('fabric_id')
   const pickFabric = usePickFabric(form)
@@ -48,31 +37,12 @@ export function ReceiveFields({ form }: { form: ReceiveForm }) {
 
   return (
     <>
-      <PickerField
-        name="pick-fabric"
+      <FabricPicker
         label={texts.fabric}
-        title={texts.pick}
-        searchLabel={messages.fabric.search}
         chosen={chosen ? fabricName(chosen) : null}
         error={formState.errors.fabric_id?.message}
-        queryKey={['fabrics', brand.id]}
-        loadPage={(page) =>
-          listFabrics(client, brand.id, { ...page, sort: 'code', chosen: noFilters })
-        }
-        onPick={({ id }) => pickFabric(id)}
-      >
-        {(row) => (
-          <>
-            <span className="break-words font-bold">{fabricName(row)}</span>
-            <span className="text-muted-foreground">
-              {messages.fabric.left.replace(
-                '{amount}',
-                formatQuantity(row.remaining, row.unit),
-              )}
-            </span>
-          </>
-        )}
-      </PickerField>
+        onPick={pickFabric}
+      />
       {chosen ? (
         <>
           {chosen.unit === 'yard' ? (

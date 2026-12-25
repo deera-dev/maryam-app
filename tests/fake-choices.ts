@@ -15,5 +15,6 @@ export const choiceAnswers = {
   'GET /rest/v1/colors': (): [unknown] => [
     [choice('black', 'Hitam'), choice('white', 'Putih')],
   ],
+  'GET /rest/v1/cutters': (): [unknown] => [[choice('wawan', 'Wawan')]],
   'GET /rest/v1/cash_accounts': (): [unknown] => [[choice('bank', 'Rekening contoh')]],
 }

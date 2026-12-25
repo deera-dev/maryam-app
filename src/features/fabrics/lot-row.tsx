@@ -1,9 +1,9 @@
 import { Link } from '@tanstack/react-router'
+import { formatQuantity } from '@/shared/fabrics/fabric-names'
 import { formatDay, formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { rowClasses } from '@/shared/records/record-row'
 import { StatusBadge } from '@/shared/ui/status-badge'
-import { formatQuantity } from './fabric-names'
 import type { FabricLot } from './receive-requests'
 
 export function LotRow({ lot }: { lot: FabricLot }) {

@@ -1,8 +1,8 @@
 import { useNavigate } from '@tanstack/react-router'
+import { fabricEditors } from '@/shared/fabrics/fabric-names'
 import { messages } from '@/shared/messages'
 import { NewRecordPage } from '@/shared/records/new-record-page'
 import { FabricForm } from './fabric-form'
-import { fabricEditors } from './fabric-names'
 
 export function NewFabricPage() {
   const navigate = useNavigate()

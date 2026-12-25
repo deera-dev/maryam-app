@@ -1,53 +1,61 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { toast } from 'sonner'
-import { useClient } from '@/lib/supabase'
 import { formatTime } from '@/shared/format'
 import { messages } from '@/shared/messages'
-import { refreshRecords } from '@/shared/records/refresh-records'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
 import { FormField } from '@/shared/ui/form-field'
 import { Sheet } from '@/shared/ui/sheet'
-import { type Purchase, voidPurchase } from './purchase-requests'
+import { refreshRecords } from './refresh-records'
 
-const texts = messages.purchase
+const texts = messages.void
 
-export function VoidPurchase({ purchase }: { purchase: Purchase }) {
-  if (!purchase.can_void) return null
+type VoidRecordProps = {
+  name: string
+  title: string
+  body: string
+  ownVoidUntil: string | null
+  change: (reason: string) => Promise<unknown>
+}
+
+export function VoidRecord({ name, title, ownVoidUntil, ...form }: VoidRecordProps) {
   return (
     <div className="flex flex-col items-start gap-2">
       <Sheet
-        name="void-purchase"
-        title={texts.void}
+        name={name}
+        title={title}
         trigger={
           <Button variant="outline" className="text-destructive">
-            {texts.void}
+            {title}
           </Button>
         }
       >
-        {(close) => <VoidForm purchaseId={purchase.id} onVoided={close} />}
+        {(close) => <VoidForm title={title} onVoided={close} {...form} />}
       </Sheet>
-      {purchase.own_void_until ? (
+      {ownVoidUntil ? (
         <p className="text-muted-foreground">
-          {texts.voidUntil.replace('{time}', formatTime(purchase.own_void_until))}
+          {texts.until.replace('{time}', formatTime(ownVoidUntil))}
         </p>
       ) : null}
     </div>
   )
 }
 
-function VoidForm(props: { purchaseId: string; onVoided: () => void }) {
-  const client = useClient()
+type VoidFormProps = Pick<VoidRecordProps, 'title' | 'body' | 'change'> & {
+  onVoided: () => void
+}
+
+function VoidForm({ title, body, change, onVoided }: VoidFormProps) {
   const queryClient = useQueryClient()
   const [reason, setReason] = useState('')
   const [isChecked, setChecked] = useState(false)
   const missing = isChecked && !reason.trim()
-  const change = useMutation({
-    mutationFn: () => voidPurchase(client, props.purchaseId, reason),
+  const voiding = useMutation({
+    mutationFn: () => change(reason),
     onSuccess: () => {
-      props.onVoided()
-      toast(texts.voided)
+      onVoided()
+      toast(texts.done)
     },
     onSettled: () => refreshRecords(queryClient),
   })
@@ -59,21 +67,21 @@ function VoidForm(props: { purchaseId: string; onVoided: () => void }) {
       onSubmit={(event) => {
         event.preventDefault()
         setChecked(true)
-        if (reason.trim()) change.mutate()
+        if (reason.trim()) voiding.mutate()
       }}
     >
-      <p>{texts.voidBody}</p>
+      <p>{body}</p>
       <FormField
-        label={texts.voidReason}
+        label={texts.reason}
         autoComplete="off"
         maxLength={500}
         error={missing ? texts.checkReason : undefined}
         value={reason}
         onChange={({ target }) => setReason(target.value)}
       />
-      <FormError error={change.error} />
-      <Button type="submit" variant="destructive" pending={change.isPending}>
-        {texts.void}
+      <FormError error={voiding.error} />
+      <Button type="submit" variant="destructive" pending={voiding.isPending}>
+        {title}
       </Button>
     </form>
   )
