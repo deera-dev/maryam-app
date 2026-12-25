@@ -2,7 +2,7 @@ import { screen, waitFor } from '@testing-library/react'
 import { act } from 'react'
 import { expect, it, vi } from 'vitest'
 import { applyDisplayChoice } from '@/shared/display/display-choice'
-import { fakeSupabase, openApp } from '../../../tests/fake-supabase'
+import { fakeSupabase, openAccount, openApp } from '../../../tests/fake-supabase'
 
 const { dataset } = document.documentElement
 
@@ -38,7 +38,7 @@ it('makes the text larger and remembers it', async () => {
 it('closes a sheet with the back button before leaving the page', async () => {
   fakeSupabase().keepSignedIn()
   const user = openApp('/')
-  await user.click(await screen.findByRole('link', { name: 'Akun' }))
+  await openAccount(user)
   await user.click(await screen.findByRole('button', { name: /Tampilan/ }))
   expect(await screen.findByRole('dialog', { name: 'Tampilan' })).toBeVisible()
 
@@ -53,7 +53,7 @@ it('closes a sheet with the back button before leaving the page', async () => {
 it('leaves the page alone when the close button is tapped twice', async () => {
   fakeSupabase().keepSignedIn()
   const user = openApp('/')
-  await user.click(await screen.findByRole('link', { name: 'Akun' }))
+  await openAccount(user)
   await user.click(await screen.findByRole('button', { name: /Tampilan/ }))
   const close = await screen.findByRole('button', { name: 'Tutup' })
   act(() => {
@@ -67,7 +67,7 @@ it('leaves the page alone when the close button is tapped twice', async () => {
 it('needs one back press after a sheet was closed by hand', async () => {
   fakeSupabase().keepSignedIn()
   const user = openApp('/')
-  await user.click(await screen.findByRole('link', { name: 'Akun' }))
+  await openAccount(user)
   await user.click(await screen.findByRole('button', { name: /Tampilan/ }))
   await user.click(await screen.findByRole('button', { name: 'Tutup' }))
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
@@ -92,7 +92,7 @@ it('opens another page from the home page on a phone', async () => {
   fakeSupabase().keepSignedIn()
   const user = openApp('/')
   await waitFor(() => expect(user.history.location.state.staysHome).toBe(true))
-  await user.click(screen.getByRole('link', { name: 'Akun' }))
+  await openAccount(user)
   expect(await screen.findByRole('heading', { name: 'Akun' })).toBeVisible()
   await waitFor(() => expect(user.history.location.pathname).toBe('/account'))
   vi.stubGlobal('matchMedia', () => ({ matches: false }))

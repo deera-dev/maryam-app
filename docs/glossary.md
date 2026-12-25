@@ -57,6 +57,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Stok opname | `stock_count` | Hitung fisik stok, selisih dicatat dengan alasan |
 | Retur | `sales_return` | Barang dikembalikan pembeli |
 | Pesanan wilayah | `regional_order` | Pesanan reseller di daerah |
+| Menunggu | `waiting_work` | Pekerjaan yang menunggu orang ini, dihitung di database dan tampil di Beranda |
 | Akun kas | `cash_account` | Tempat uang: laci kasir tiap toko atau rekening bank |
 | Pindah dana | `cash_transfer` | Uang pindah antar akun kas, misal setor tunai ke bank. Tidak mengubah total kas |
 | Tutup kas | `cash_closing` | Kasir menghitung uang fisik di akhir hari |

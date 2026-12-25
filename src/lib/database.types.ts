@@ -886,6 +886,25 @@ export type Database = {
           username: string
         }[]
       }
+      my_brands: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          is_owner: boolean
+          name: string
+          primary_color: string
+          roles: Database['public']['Enums']['staff_role'][]
+          session_timeout_minutes: number
+          subdomain: string
+        }[]
+      }
+      my_waiting_work: {
+        Args: { brand_id: string }
+        Returns: {
+          amount: number
+          kind: Database['public']['Enums']['waiting_kind']
+        }[]
+      }
       open_draft: {
         Args: {
           brand_id: string
@@ -983,6 +1002,7 @@ export type Database = {
         | 'finance'
       staff_sort: 'name' | 'newest' | 'oldest'
       staff_status: 'pending' | 'active' | 'closed'
+      waiting_kind: 'staff_approval'
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1126,6 +1146,7 @@ export const Constants = {
       ],
       staff_sort: ['name', 'newest', 'oldest'],
       staff_status: ['pending', 'active', 'closed'],
+      waiting_kind: ['staff_approval'],
     },
   },
 } as const

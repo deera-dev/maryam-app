@@ -1,0 +1,13 @@
+import { Link, type LinkProps } from '@tanstack/react-router'
+import type { ReactNode } from 'react'
+import type { TaskId } from './tasks'
+
+const taskPages: Partial<Record<TaskId, LinkProps['to']>> = {}
+
+type TaskLinkProps = { task: TaskId; className: string; children: ReactNode }
+
+export function TaskLink({ task, ...props }: TaskLinkProps) {
+  const page = taskPages[task]
+  if (page) return <Link to={page} {...props} />
+  return <Link to="/tasks/$task" params={{ task }} {...props} />
+}

@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
 import { applyRememberedBrandColor } from '@/shared/theme/use-brand-color'
-import { fakeSupabase, openApp } from '../../tests/fake-supabase'
+import { fakeSupabase, openApp, sampleBrand } from '../../tests/fake-supabase'
 import { App } from './app'
 import { ErrorPage } from './pages'
 
@@ -10,7 +10,6 @@ it('opens the home page for signed-in staff', async () => {
   fakeSupabase().keepSignedIn()
   openApp('/')
   expect(await screen.findByRole('heading', { name: 'Beranda' })).toBeVisible()
-  expect(screen.getByText('Belum ada tugas')).toBeVisible()
   expect(screen.getByRole('link', { name: 'Maryam Premium' })).toBeVisible()
 })
 
@@ -36,7 +35,7 @@ it('offers a retry button after an error', async () => {
 })
 
 it('shows the color of the brand', async () => {
-  fakeSupabase({ brandColor: '#2f5d62' }).keepSignedIn()
+  fakeSupabase({ brands: [sampleBrand({ primary_color: '#2f5d62' })] }).keepSignedIn()
   openApp('/')
   await screen.findByRole('heading', { name: 'Beranda' })
   const { style } = document.documentElement

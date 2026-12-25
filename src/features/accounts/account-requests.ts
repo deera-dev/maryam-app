@@ -1,7 +1,7 @@
 import { FunctionsHttpError } from '@supabase/supabase-js'
 import type { z } from 'zod'
 import type { AppClient } from '@/lib/supabase'
-import { brandFromAddress } from './brand'
+import type { StaffBrand } from '@/shared/current-staff'
 import type { signInRules, signUpRules } from './form-rules'
 
 const defaultIdleMinutes = 12 * 60
@@ -51,22 +51,17 @@ export async function changePassword(client: AppClient, password: string) {
   if (error) throw error
 }
 
-async function loadBrandChoices(client: AppClient) {
-  const { data, error } = await client
-    .from('brand_settings')
-    .select('session_timeout_minutes, primary_color, brands(subdomain)')
-    .order('created_at')
-    .order('brand_id')
+async function loadBrands(client: AppClient): Promise<StaffBrand[]> {
+  const { data, error } = await client.rpc('my_brands')
   if (error) throw error
-  const limits = data
+  return data
+}
+
+export function idleMinutes(brands: StaffBrand[]) {
+  const limits = brands
     .map((brand) => brand.session_timeout_minutes)
     .filter((minutes) => minutes !== null)
-  const address = brandFromAddress(window.location.hostname)
-  const current = data.find(({ brands }) => brands?.subdomain === address) ?? data[0]
-  return {
-    idleMinutes: limits.length > 0 ? Math.min(...limits) : defaultIdleMinutes,
-    brandColor: current?.primary_color ?? null,
-  }
+  return limits.length > 0 ? Math.min(...limits) : defaultIdleMinutes
 }
 
 export async function loadAccount(client: AppClient) {
@@ -74,7 +69,7 @@ export async function loadAccount(client: AppClient) {
   if (error) throw error
   if (!data) return null
   const active = data.status === 'active'
-  return { ...data, choices: active ? await loadBrandChoices(client) : null }
+  return { ...data, brands: active ? await loadBrands(client) : null }
 }
 
 export async function cameFromEmailLink(client: AppClient) {
