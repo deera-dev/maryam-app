@@ -13,7 +13,7 @@ import { MenuPage } from './navigation/menu-page'
 import { HistoryPage, TaskPage } from './navigation/soon-page'
 import { ErrorPage, NotFoundPage } from './pages'
 import { settingsRoutes } from './settings-routes'
-import { sewingRoutes } from './sewing-routes'
+import { printCardsRoute, sewingRoutes } from './sewing-routes'
 import { rootRoute, shellRoute, signedInRoute } from './shell-routes'
 import { stockCountRoutes } from './stock-count-routes'
 import { stockRoutes } from './stock-routes'
@@ -98,6 +98,7 @@ const routeTree = rootRoute.addChildren([
       ...settingsRoutes,
     ]),
     printDeliveryRoute,
+    printCardsRoute,
   ]),
   createRoute({
     getParentRoute: () => rootRoute,

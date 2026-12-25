@@ -17,6 +17,8 @@ Alur per tahap dengan serah terima:
 6. Yang rusak permanen dicatat sebagai reject akhir dan tidak masuk stok jual. Kalau penyebabnya salah jahit, muncul usulan potongan upah untuk diputuskan owner (4.7).
 7. Sisa di penjahit = dikirim + dikembalikan untuk diperbaiki − setor.
 
+Yang sudah dibuat (25 Des 2026): kartu jahit dari hasil potong, cetak kartu, scan setor, sisa yang menyusul, dan daftar kartu. Aturannya di `docs/keputusan/2026-12-25-kartu-jahit.md`. Pemeriksaan dan reject menyusul.
+
 Yang terlihat:
 - Posisi setiap potongan: di cutting, di penjahit mana, di finishing, di gudang.
 - Barang yang terlalu lama di penjahit muncul di daftar Menunggu owner. **[Default: batas hari diatur di pengaturan brand]**.

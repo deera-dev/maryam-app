@@ -35,7 +35,10 @@ it.each<[StaffRole, string[]]>([
     ],
   ],
   ['cutting', ['Catat potong', 'Model dan potongan', 'Serahkan ke jahit']],
-  ['sewing', ['Serahkan ke penjahit', 'Terima setor', 'Bayar upah', 'Pekerja']],
+  [
+    'sewing',
+    ['Serahkan ke penjahit', 'Terima setor', 'Kartu jahit', 'Bayar upah', 'Pekerja'],
+  ],
   ['finishing', ['Terima setor', 'Catat kerja', 'Serahkan ke gudang']],
   [
     'cashier',

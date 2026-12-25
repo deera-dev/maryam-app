@@ -43,9 +43,53 @@ it.each(cases)('text in brand color %s is readable in the %s mode', (_, mode, th
   }
 })
 
-it.each(cases)('white on satin of %s is readable in the %s mode', (_, __, theme) => {
-  expect(contrast('#ffffff', theme.satin ?? '')).toBeGreaterThanOrEqual(4.5)
-  expect(contrast('#ffffff', theme['satin-deep'] ?? '')).toBeGreaterThanOrEqual(7)
+function folds(cloth = '', lift = '') {
+  return [0.36, 0.7, 1].map(
+    (shine) =>
+      `#${[1, 3, 5]
+        .map((start) => {
+          const [base = 0, raised = 0] = [cloth, lift].map(
+            (hex) => Number.parseInt(hex.slice(start, start + 2), 16) / 255,
+          )
+          return Math.round((1 - (1 - base * shine) * (1 - raised)) * 255)
+            .toString(16)
+            .padStart(2, '0')
+        })
+        .join('')}`,
+  )
+}
+
+it.each(cases)(
+  'every fold of the cloth in %s is readable in the %s mode',
+  (_, mode, theme) => {
+    const isLight = mode === 'light'
+    const text = isLight ? (theme.foreground ?? '') : '#ffffff'
+    const icon = isLight ? (theme.primary ?? '') : '#ffffff'
+    const cloths = [
+      folds(theme.satin, theme['satin-lift']),
+      folds(theme.tile, theme['tile-lift']),
+      folds(theme['tile-deep'], theme['tile-lift']),
+    ]
+    for (const fold of cloths.flat()) {
+      expect(contrast(text, fold)).toBeGreaterThanOrEqual(4.5)
+      expect(contrast(icon, fold)).toBeGreaterThanOrEqual(3)
+    }
+    for (const fold of [
+      theme.accent ?? '',
+      ...folds(theme.action, theme['action-lift']),
+    ]) {
+      expect(contrast('#ffffff', fold)).toBeGreaterThanOrEqual(4.5)
+    }
+    expect(contrast(theme.foreground ?? '', theme.bar ?? '')).toBeGreaterThanOrEqual(4.5)
+    expect(contrast('#ffffff', theme['satin-deep'] ?? '')).toBeGreaterThanOrEqual(7)
+  },
+)
+
+it('keeps the cloth soft in the light mode', () => {
+  const theme = brandTheme(defaultBrandColor)
+  const [darkest = '', , brightest = ''] = folds(theme.satin[0], theme['satin-lift'][0])
+  expect(contrast('#ffffff', darkest)).toBeLessThan(1.7)
+  expect(contrast('#ffffff', brightest)).toBeLessThan(1.2)
 })
 
 it.each(cases)('the edge of a field in %s can be seen in the %s mode', (_, __, theme) => {

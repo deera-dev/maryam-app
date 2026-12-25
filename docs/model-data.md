@@ -115,11 +115,20 @@ Saldo per barang per lokasi di view `private.stock_balances`, seri lengkap di `p
 |---|---|---|---|
 | `workers` | `code` (unik di antara yang tidak diarsip), `name`, `phone`, `note`, `does_sewing`, `does_finishing`, `makes_samples` | Jahit, keuangan, admin, owner | `save_worker`, `set_worker_archived`: jahit, admin, owner |
 | `worker_payment_accounts` | `worker_id`, `kind` (`bank`, `e_wallet`), `provider`, `account_number`, `account_holder`, `replaced_at` (kosong untuk yang berlaku) | Jahit, keuangan, admin, owner | `save_worker` |
-
 | `sewing_workshops` | `code` (unik di antara yang tidak diarsip), `name`, `phone`, `note` | Jahit, keuangan, admin, owner | `save_sewing_workshop`, `set_sewing_workshop_archived`: admin, owner |
 | `wage_rates` | `sewing_workshop_id` (kosong untuk penjahit sendiri), `level` (`easy`, `medium`, `hard`), `amount`, `effective_from` | Jahit, keuangan, admin, owner | `save_wage_rates`, `cancel_wage_rates`: admin, owner |
 
 Aturannya di `docs/keputusan/2026-12-25-pekerja-borongan.md` dan `docs/keputusan/2026-12-25-tarif-upah-jahit.md`.
+
+## Kartu jahit
+
+| Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
+|---|---|---|---|
+| `product_model_wages` | `product_model_id` (satu per kode model), `level`, `own_wage` (upah khusus, kosong kalau ikut tingkat) | Jahit, keuangan, admin, owner | `issue_sewing_cards` (tingkat, sekali), `save_model_wage`: admin, owner |
+| `sewing_cards` | `number`, `product_model_id`, `size_id`, `taken_on`, `worker_id` atau `sewing_workshop_id`, `wage_rate` (upah saat itu), `handed_in_on`, `is_incomplete`, `completed_on`, `print_count` | Jahit, keuangan, admin, owner | `issue_sewing_cards`, `hand_in_sewing_card`, `complete_sewing_card`, `undo_sewing_card_hand_in`, `set_sewing_card_maker`, `void_sewing_card`: jahit, admin, owner |
+| `sewing_card_items` | `sewing_card_id`, `cutting_result_id`, `quantity` | Jahit, keuangan, admin, owner | `issue_sewing_cards` |
+
+Jumlah kartu tidak disimpan, tapi dijumlah dari isinya. Isinya menunjuk hasil potong, jadi pcs per warna dan ukuran selalu terbaca. Aturannya di `docs/keputusan/2026-12-25-kartu-jahit.md`.
 
 ## Kode model
 
@@ -149,7 +158,8 @@ Aturannya di `docs/keputusan/2026-12-25-pekerja-borongan.md` dan `docs/keputusan
 | `record_sale` | sales, sale_items, stock_movements (jual), cash_movements (masuk), nomor struk |
 | `pay_wages` | wage_payments (jahit dan finishing), pay_adjustments yang menunggu (ditandai `paid`), cash_advance_movements (potongan), cash_movements (keluar), nomor nota |
 | `record_cutting` (sudah dibuat) | product_models dengan kodenya, fabric_usages per lot, cutting_results |
-| `void_cutting` (sudah dibuat) | product_models ditandai batal, kain dan alatnya kembali ke sisa |
+| `void_cutting` (sudah dibuat) | product_models ditandai batal, kain dan alatnya kembali ke sisa. Ditolak kalau sudah ada kartu jahitnya |
+| `issue_sewing_cards` (sudah dibuat) | sewing_cards satu per ikat dengan nomornya, sewing_card_items per warna, tingkat upah model |
 | `record_fabric_purchase` (sudah dibuat) | purchases, fabric_lots, cash_movements atau payables, nomor pembelian |
 | `record_supply_purchase` (sudah dibuat) | purchases, supply_lots, cash_movements atau payables, nomor pembelian |
 | `record_supply_usages` (sudah dibuat) | supply_usages satu baris per alat, supply_usage_lots per pembelian asal |

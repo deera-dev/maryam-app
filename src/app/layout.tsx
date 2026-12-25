@@ -12,7 +12,7 @@ export function Layout() {
           to="/"
           className="flex h-11 items-center gap-2.5 rounded-full font-bold text-lg outline-none focus-visible:ring-[3px] focus-visible:ring-on-satin/70 lg:text-xl"
         >
-          <MaryamMark className="h-7" />
+          <MaryamMark className="h-7 text-satin-icon" />
           {messages.app.name}
         </Link>
       </header>

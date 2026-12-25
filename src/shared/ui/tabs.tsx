@@ -11,7 +11,7 @@ export function Tabs({ tabs }: TabsProps) {
           <Primitive.Trigger
             key={id}
             value={id}
-            className="press min-h-13 min-w-0 flex-1 rounded-full px-2 font-semibold text-muted-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50 data-[state=active]:bg-satin data-[state=active]:font-bold data-[state=active]:text-on-satin sm:flex-none sm:px-6"
+            className="press min-h-13 min-w-0 flex-1 rounded-full px-2 font-semibold text-muted-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50 data-[state=active]:bg-chosen data-[state=active]:shadow-card data-[state=active]:font-bold data-[state=active]:text-on-chosen sm:flex-none sm:px-6"
           >
             {label}
           </Primitive.Trigger>
