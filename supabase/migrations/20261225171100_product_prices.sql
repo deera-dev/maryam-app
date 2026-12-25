@@ -1,3 +1,80 @@
+create or replace function private.write_audit_log() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  old_row jsonb := case when tg_op <> 'INSERT' then to_jsonb(old) end;
+  new_row jsonb := case when tg_op <> 'DELETE' then to_jsonb(new) end;
+  current_row jsonb := coalesce(new_row, old_row);
+  before_data jsonb := old_row;
+  after_data jsonb := new_row;
+  entry_brand_id uuid;
+  entry_company_id uuid;
+  used_permission_id uuid := nullif(current_setting('app.permission_id', true), '')::uuid;
+begin
+  if tg_op = 'UPDATE' then
+    select jsonb_object_agg(key, old_row -> key), jsonb_object_agg(key, new_row -> key)
+    into before_data, after_data
+    from jsonb_object_keys(new_row) as key
+    where old_row -> key is distinct from new_row -> key;
+
+    if after_data is null then
+      return null;
+    end if;
+
+    if tg_nargs > 1 then
+      before_data := before_data || jsonb_build_object(tg_argv[1], old_row -> tg_argv[1]);
+      after_data := after_data || jsonb_build_object(tg_argv[1], new_row -> tg_argv[1]);
+    end if;
+  end if;
+
+  entry_brand_id := case
+    when tg_table_name = 'brands' then current_row ->> 'id'
+    else current_row ->> 'brand_id'
+  end::uuid;
+
+  entry_company_id := coalesce(
+    case when tg_table_name = 'companies' then current_row ->> 'id' else current_row ->> 'company_id' end::uuid,
+    (select brands.company_id from public.brands where brands.id = entry_brand_id)
+  );
+
+  insert into public.audit_log (
+    company_id,
+    brand_id,
+    table_name,
+    record_id,
+    parent_id,
+    document_number,
+    action,
+    before_data,
+    after_data,
+    staff_id,
+    device,
+    app_version,
+    reason,
+    permission_id,
+    permission_granted_by
+  ) values (
+    entry_company_id,
+    entry_brand_id,
+    tg_table_name,
+    coalesce(current_row ->> 'id', current_row ->> 'staff_id', current_row ->> 'brand_id')::uuid,
+    case when tg_nargs > 0 then (current_row ->> tg_argv[0])::uuid end,
+    current_row ->> 'document_number',
+    private.audit_action_for(tg_op, tg_table_name, old_row, new_row),
+    before_data,
+    after_data,
+    private.current_staff_id(),
+    private.request_header('x-device'),
+    private.request_header('x-app-version'),
+    nullif(current_setting('app.reason', true), ''),
+    used_permission_id,
+    (select granted_by from public.staff_permissions where id = used_permission_id)
+  );
+
+  return null;
+end
+$$;
+
 create table public.product_prices (
   id uuid primary key default gen_random_uuid(),
   brand_id uuid not null references public.brands (id),
@@ -23,7 +100,7 @@ create policy "staff read product prices of their brands" on public.product_pric
 using (brand_id in (select private.accessible_brand_ids()));
 
 create trigger write_audit_log after insert or update or delete on public.product_prices
-for each row execute function private.write_audit_log('product_model_id');
+for each row execute function private.write_audit_log('product_model_id', 'size_id');
 
 insert into private.draft_forms (form_name, roles) values
   ('product_prices', '{cutting,fabric_warehouse,distribution,cashier,finishing,finance}');
