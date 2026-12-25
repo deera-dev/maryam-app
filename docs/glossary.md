@@ -30,6 +30,10 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Tunai / tempo | `cash` / `credit` | Dibayar langsung / dibayar belakangan |
 | Jatuh tempo | `due_date` | Batas bayar pembelian tempo |
 | Alat | `supply` | Bahan pendukung: benang, jarum, kancing, label, plastik packing |
+| Alat masuk | `supply_lot` | Isi satu pembelian alat, dengan sisanya sendiri |
+| Sisa alat | `supply_stock` | Jumlah yang dibeli dikurangi yang sudah dipakai |
+| Cukup, menipis, habis | `supply_level`: `enough`, `low`, `used_up` | Menipis artinya sisa sudah sama dengan atau di bawah batas minimum |
+| Batas minimum | `supply.minimum_quantity` | Diisi per alat, boleh kosong |
 | Tukang potong | `cutter` | Orang yang memotong kain. Punya inisial unik |
 | Cutting / potong | `cutting` | Tahap memotong kain |
 | Kode model | `model_code` | Kode satu potongan, misal W-002-VCS: inisial, nomor urut per tukang potong, singkatan bahan utama |

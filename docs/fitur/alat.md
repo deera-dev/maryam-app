@@ -6,9 +6,9 @@ Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan
 
 Dipakai: admin produksi. Minggu 2.
 
-- Catat pembelian alat: nama alat, jumlah, satuan, harga, toko, tanggal, tunai atau tempo.
-- Catat pemakaian alat per kode model, misal benang untuk W-001-WLF.
-- Sisa alat, peringatan alat hampir habis **[Default: batas minimum diisi per alat]**.
+- Catat pembelian alat: nama alat, jumlah, satuan, total harga, supplier, tanggal, tunai atau tempo. Satu pembelian berisi satu alat **[Default]**.
+- Catat pemakaian alat per kode model, misal benang untuk W-001-WLF. Dibuat bersama kode model di minggu 3.
+- Sisa alat. Alat ditandai Menipis kalau sisanya sudah sampai batas minimum, dan Habis kalau nol **[Default: batas minimum diisi per alat, boleh kosong]**.
 - Modal alat per kode model.
 
 Rumus (contoh dari surat kesepakatan, angka contoh):
@@ -19,7 +19,7 @@ Rumus (contoh dari surat kesepakatan, angka contoh):
 Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, siapa, kapan, alasan, pemberi izin) dan tampil di tab Riwayat halaman detail (PRD 4.17).
 
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
-- **Alat:** cari nama, kode. Filter jenis, aktif atau arsip, stok menipis. Urutkan nama, sisa.
-- **Pembelian alat:** cari nama alat, supplier. Filter supplier, tanggal, tunai atau tempo. Urutkan tanggal, total.
+- **Alat:** cari nama, kode. Filter jenis, aktif atau arsip, stok menipis. Urutkan nama, sisa paling sedikit, terbaru.
+- **Pembelian alat:** cari nomor, nama alat, supplier. Filter supplier, tanggal, tunai atau tempo. Urutkan tanggal, total.
 
 Selesai kalau pemakaian alat masuk ke modal kode model dan pembelian masuk ke keuangan.

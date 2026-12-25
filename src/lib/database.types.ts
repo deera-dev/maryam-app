@@ -1457,6 +1457,131 @@ export type Database = {
           },
         ]
       }
+      supplies: {
+        Row: {
+          archived_at: string | null
+          brand_id: string
+          code: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          minimum_quantity: number | null
+          name: string
+          supply_type_id: string
+          unit: Database['public']['Enums']['supply_unit']
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          brand_id: string
+          code?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          minimum_quantity?: number | null
+          name: string
+          supply_type_id: string
+          unit: Database['public']['Enums']['supply_unit']
+        }
+        Update: {
+          archived_at?: string | null
+          brand_id?: string
+          code?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          minimum_quantity?: number | null
+          name?: string
+          supply_type_id?: string
+          unit?: Database['public']['Enums']['supply_unit']
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'supplies_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'supplies_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'supplies_supply_type_id_brand_id_fkey'
+            columns: ['supply_type_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'supply_types'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      supply_lots: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          purchase_id: string
+          quantity: number
+          supply_id: string
+          total_price: number
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          purchase_id: string
+          quantity: number
+          supply_id: string
+          total_price: number
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          purchase_id?: string
+          quantity?: number
+          supply_id?: string
+          total_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'supply_lots_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'supply_lots_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'supply_lots_purchase_id_brand_id_fkey'
+            columns: ['purchase_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'purchases'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'supply_lots_supply_id_brand_id_fkey'
+            columns: ['supply_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'supplies'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
       supply_types: {
         Row: {
           archived_at: string | null
@@ -1577,6 +1702,14 @@ export type Database = {
           unit_price: number
         }[]
       }
+      get_last_supply_purchase: {
+        Args: { brand_id: string; supply_id: string }
+        Returns: {
+          cash_account_id: string
+          payment: Database['public']['Enums']['purchase_payment']
+          supplier_id: string
+        }[]
+      }
       get_purchase: {
         Args: { purchase_id: string }
         Returns: {
@@ -1618,6 +1751,13 @@ export type Database = {
           roles: Database['public']['Enums']['staff_role'][]
           status: Database['public']['Enums']['staff_status']
           username: string
+        }[]
+      }
+      get_supply_stock: {
+        Args: { supply_id: string }
+        Returns: {
+          level: Database['public']['Enums']['supply_level']
+          remaining: number
         }[]
       }
       leave_draft: {
@@ -1823,6 +1963,56 @@ export type Database = {
           phone: string
         }[]
       }
+      list_supplies: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_levels?: Database['public']['Enums']['supply_level'][]
+          only_statuses?: Database['public']['Enums']['master_status'][]
+          only_type_ids?: string[]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['supply_sort']
+        }
+        Returns: {
+          archived_at: string
+          code: string
+          id: string
+          level: Database['public']['Enums']['supply_level']
+          name: string
+          remaining: number
+          type_name: string
+          unit: Database['public']['Enums']['supply_unit']
+        }[]
+      }
+      list_supply_purchases: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_payments?: Database['public']['Enums']['purchase_payment'][]
+          only_statuses?: Database['public']['Enums']['purchase_status'][]
+          only_supplier_ids?: string[]
+          only_supply_id?: string
+          page_size?: number
+          purchased_from?: string
+          purchased_until?: string
+          search?: string
+          sort?: Database['public']['Enums']['purchase_sort']
+        }
+        Returns: {
+          document_number: string
+          id: string
+          payment: Database['public']['Enums']['purchase_payment']
+          purchase_id: string
+          purchased_on: string
+          quantity: number
+          supplier_name: string
+          supply_name: string
+          total_price: number
+          unit: Database['public']['Enums']['supply_unit']
+          voided_at: string
+        }[]
+      }
       my_account: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -1911,6 +2101,24 @@ export type Database = {
           supplier_id: string
           unit: Database['public']['Enums']['quantity_unit']
           unit_price: number
+        }
+        Returns: string
+      }
+      record_supply_purchase: {
+        Args: {
+          brand_id: string
+          cash_account_id?: string
+          draft_id?: string
+          due_date?: string
+          editing_key?: string
+          note?: string
+          payment: Database['public']['Enums']['purchase_payment']
+          purchase_id: string
+          purchased_on: string
+          quantity: number
+          supplier_id: string
+          supply_id: string
+          total_price: number
         }
         Returns: string
       }
@@ -2030,6 +2238,20 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_supply: {
+        Args: {
+          brand_id: string
+          code: string
+          draft_id?: string
+          editing_key?: string
+          minimum_quantity?: number
+          name: string
+          supply_id: string
+          supply_type_id: string
+          unit: Database['public']['Enums']['supply_unit']
+        }
+        Returns: undefined
+      }
       set_cash_account_archived: {
         Args: { archived: boolean; cash_account_id: string }
         Returns: undefined
@@ -2066,6 +2288,10 @@ export type Database = {
       }
       set_supplier_archived: {
         Args: { archived: boolean; supplier_id: string }
+        Returns: undefined
+      }
+      set_supply_archived: {
+        Args: { archived: boolean; supply_id: string }
         Returns: undefined
       }
       start_draft: {
@@ -2126,6 +2352,9 @@ export type Database = {
       staff_status: 'pending' | 'active' | 'closed'
       stock_level: 'in_stock' | 'used_up'
       supplier_sort: 'name' | 'debt'
+      supply_level: 'enough' | 'low' | 'used_up'
+      supply_sort: 'name' | 'least_stock' | 'newest'
+      supply_unit: 'roll' | 'piece' | 'pack' | 'dozen' | 'box' | 'kilogram' | 'meter'
       waiting_kind: 'staff_approval'
     }
     CompositeTypes: {
@@ -2288,6 +2517,9 @@ export const Constants = {
       staff_status: ['pending', 'active', 'closed'],
       stock_level: ['in_stock', 'used_up'],
       supplier_sort: ['name', 'debt'],
+      supply_level: ['enough', 'low', 'used_up'],
+      supply_sort: ['name', 'least_stock', 'newest'],
+      supply_unit: ['roll', 'piece', 'pack', 'dozen', 'box', 'kilogram', 'meter'],
       waiting_kind: ['staff_approval'],
     },
   },
