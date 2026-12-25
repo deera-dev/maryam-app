@@ -1334,6 +1334,16 @@ export const messages = {
     unlock: 'Buka nota',
     unlockBody:
       'Notanya dibatalkan. Setoran, kasbon, dan potongannya kembali ke daftar yang belum dikunci.',
+    moveCards: 'Pindah minggu upah',
+    moveCardsBody:
+      'Centang kartunya, lalu pilih Sabtunya. Upah kartu itu pindah ke minggu yang dipilih.',
+    allCards: 'Centang semua',
+    moveTo: 'Pindah ke Sabtu {date}',
+    cardsMoved: '{amount} kartu pindah ke Sabtu {date}',
+    openWeek: 'Buka',
+    movedWaiting:
+      '{amount} kartu dipindah ke Sabtu {date} dan upahnya belum dikunci di sana.',
+    openMoved: 'Buka Sabtu {date}',
   },
   payrollPrint: {
     recap: 'Rekap setoran',
