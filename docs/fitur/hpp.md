@@ -1,0 +1,39 @@
+# Fitur: Modal per pcs (HPP)
+
+Diambil dari `docs/PRD.md` bagian 4.5. Kalau alur atau tabel berubah, perbarui file ini dan PRD di PR yang sama.
+
+Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan, arsip, batal dengan alasan, satu kejadian satu RPC). Tanda [Default], [Saran], dan [Menunggu om] artinya sama dengan di PRD.
+
+Dipakai: admin produksi, owner, dan yang punya izin lihat modal. Minggu 3 (bahan), lengkap di minggu 5.
+
+Komponen modal per pcs per kode model:
+
+| Komponen | Sumber |
+|---|---|
+| Bahan | Cutting dan harga lot asal (4.4) |
+| Alat | Pemakaian alat per kode model (4.3) |
+| Upah jahit | Upah per pcs dari data penjahit dan kode model (4.6, 4.7) |
+| Puring dan bordir | Diisi per kode model di "Atur biaya model" (`biaya_model`) |
+| Finishing | Total upah borongan finishing kode model itu (4.8) |
+
+```
+modal per pcs = (total bahan + total alat + total upah jahit + total puring/bordir + total finishing) / pcs lolos
+rugi reject per pcs = modal per pcs − (total modal / pcs hasil potong)
+```
+
+Contoh dari surat kesepakatan (angka contoh): kancing Rp 180.000 dan alat lain untuk 220 pcs W-001-WLF menjadi Rp 3.000 per pcs. Modal W-001-WLF Rp 168.000 per pcs dari bahan, alat, upah, dan finishing.
+
+Pembagi modal adalah **jumlah pcs lolos**, dengan rincian rugi reject (keputusan Denny, 20 Des 2026):
+- Modal per pcs = total modal kode model / pcs lolos. Modal barang reject akhir (reject bukan salah jahit) ikut dibebankan ke pcs yang lolos.
+- Rincian modal menampilkan satu baris tambahan: berapa rupiah per pcs yang berasal dari reject. Contoh angka: dipotong 100 pcs, modal Rp 15.000.000, reject akhir 4 pcs. Modal per pcs Rp 156.250, di mana Rp 6.250 per pcs berasal dari reject.
+- Selama barang potongan itu belum selesai semua di finishing, modal per pcs memakai angka sementara (total modal / pcs hasil potong). **[Default]** Setelah semua selesai, angka menjadi final, dan untung barang yang sudah terjual dihitung ulang memakai angka final.
+- Laporan rugi reject per kode model, per penjahit, per penyebab, dan per supplier kain.
+
+Tampilan: daftar kode model dengan rincian tiap komponen, dan setiap angka bisa dibuka sampai ke asalnya (lot bahan, pembelian alat, setoran).
+
+Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, siapa, kapan, alasan, pemberi izin) dan tampil di tab Riwayat halaman detail (PRD 4.17).
+
+Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
+- **Modal per pcs:** cari kode model. Filter status (sementara, final), tanggal potong, ada rugi reject. Urutkan kode, modal per pcs, rugi reject.
+
+Selesai kalau HPP tiap kode model terhitung otomatis dan tes hitungan dengan angka contoh surat kesepakatan lolos.

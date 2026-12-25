@@ -1,0 +1,26 @@
+# Fitur: Stok barang jadi
+
+Diambil dari `docs/PRD.md` bagian 4.9. Kalau alur atau tabel berubah, perbarui file ini dan PRD di PR yang sama.
+
+Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan, arsip, batal dengan alasan, satu kejadian satu RPC). Tanda [Default], [Saran], dan [Menunggu om] artinya sama dengan di PRD.
+
+Dipakai: gudang dan toko. Minggu 6.
+
+- Stok per kode model, warna, ukuran, dan lokasi.
+- Stok hanya berubah lewat buku mutasi (`stok_mutasi`): masuk dari finishing, pindah lokasi, jual, retur, penyesuaian opname. Saldo dihitung dari view.
+- Stok opname: hitung fisik per lokasi, selisih dicatat sebagai baris penyesuaian dengan alasan.
+- Stok menipis muncul di beranda owner. **[Default: batas minimum per model dan ukuran, diisi admin]**.
+- Barang = kode model + warna + ukuran. Kode barang dibuat per kombinasi itu, jadi barcode bisa ditambah nanti tanpa mengubah data.
+- Stok bisa dilihat per seri: berapa seri lengkap yang tersedia per kode model dan ukuran, dan warna mana yang kurang.
+
+Tanpa geser ke samping: stok per ukuran dan warna di HP tampil sebagai kartu per model, bukan tabel lebar.
+
+Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, siapa, kapan, alasan, pemberi izin) dan tampil di tab Riwayat halaman detail (PRD 4.17).
+
+Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
+- **Stok barang jadi:** cari kode model, warna. Filter lokasi (gudang, toko), ukuran, warna, stok habis atau menipis. Urutkan kode, jumlah, terakhir berubah.
+- **Mutasi stok:** cari kode model, nomor dokumen. Filter lokasi, jenis mutasi, tanggal. Urutkan terbaru.
+
+Periode: kode model tampil dengan label periode kecil (misal "27") di dokumen cetak. Kalau kode punya stok di dua periode, staf memilih periodenya dengan satu tekan (PRD 4.4).
+
+Selesai kalau stok per gudang dan toko benar setelah masuk, pindah, jual, dan retur.

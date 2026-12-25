@@ -1,0 +1,13 @@
+# Menambah brand baru
+
+Tanpa perubahan kode dan tanpa migrasi. Brand baru butuh kesepakatan baru dengan om.
+
+1. Tambah baris `brand` dan `brand_pengaturan`: nama, logo, warna, ukuran dan urutannya, awalan nomor dokumen, kategori uang, fitur aktif, jam notifikasi harian.
+2. Tambah lokasi brand itu.
+3. Tambah subdomain di DNS dan di Vercel, misal `ameena.<domain>`.
+4. Buat akun staf dan pasang perannya.
+5. Impor data awal dengan template Excel yang sama.
+6. Uji di dev dengan data contoh brand itu.
+7. Buka di production.
+
+Laporan gabungan pusat adalah fitur terpisah di luar kesepakatan sekarang.

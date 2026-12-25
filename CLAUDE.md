@@ -1,0 +1,139 @@
+# Aplikasi Maryam
+
+Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Spesifikasi lengkap di `docs/PRD.md`.
+
+## Mulai setiap sesi
+- Baca file ini, lalu `docs/fitur/<fitur>.md` yang dikerjakan.
+- Satu sesi satu fitur, hasilnya satu PR ke `dev`.
+- Keputusan baru langsung dicatat di `docs/keputusan/`.
+- Tulis ke Denny dalam bahasa Indonesia sederhana.
+
+## Perintah
+- Jalankan lokal: `pnpm dev`
+- Cek semua: `pnpm check` (tipe, Biome, tes, build)
+- Tes: `pnpm test`, `pnpm test:e2e`, `pnpm test:db`
+- Tipe database: `pnpm db:types`
+- Migrasi baru: `supabase migration new <nama>`
+
+## Peta folder
+- `src/app` router, layout, menu per peran
+- `src/brand` baca subdomain, muat pengaturan brand
+- `src/features/<fitur>` satu folder per fitur. Fitur tidak saling impor.
+- `src/shared` komponen, format, helper PDF dan Excel, `teks.ts`
+- `src/lib` klien Supabase, tipe hasil generate
+- `supabase/migrations` `supabase/functions` `supabase/tests` `supabase/seed.sql`
+- `tests/e2e` Playwright
+
+## Multi-brand
+- Semua tabel usaha wajib `brand_id NOT NULL` + RLS + indeks `brand_id` + `created_at`, `created_by`.
+- Tidak ada nama brand di kode. Beda perilaku lewat pengaturan atau saklar fitur di tabel brand.
+- Subdomain hanya memilih brand. Keamanan dari RLS.
+- Nomor dokumen dan kode model unik per brand. Ukuran dibaca dari tabel `ukuran`.
+- Fitur baru dites dengan dua brand contoh.
+
+## Data
+- Stok, kas, kasbon: buku mutasi. Saldo dihitung, tidak diubah tangan.
+- Satu kejadian usaha = satu RPC dalam satu transaksi. Simpan `sumber_tipe`, `sumber_id`.
+- Uang `bigint` rupiah. Yard `numeric(12,2)`. Waktu `timestamptz`, tampil WIB.
+- Master dihapus = arsip. Transaksi dibatalkan dengan alasan, tidak dihapus.
+
+## Kode
+- Semua logika dan rumus di database. Frontend ambil data, tampilkan, validasi ringan.
+- Edge Functions hanya untuk kunci rahasia dan layanan luar.
+- Setiap data yang bisa dibuat wajib CRUD lengkap. Setiap daftar wajib cari, filter, dan urutkan (PRD 4.16).
+- Cari, filter, urutkan, dan halaman berjalan di database dengan indeks, bukan di browser.
+- Hapus master = arsip. Transaksi uang, stok, kasbon = batal dengan alasan.
+- TypeScript strict, tanpa `any`. Tipe database digenerate.
+- Satu file satu tugas, maksimal 200 baris.
+- Pakai ulang yang sudah ada.
+- Tanpa komentar di kode. Tanpa `console.log` dan kode mati.
+- Warna hanya lewat token tema.
+
+## Skill yang dipakai
+- Matt Pocock skills: `tdd`, `domain-modeling`, `codebase-design`, `diagnosing-bugs`, `code-review`. Skill issue tracker tidak dipakai.
+- `code-simplifier` setelah menulis kode, tanpa mengubah fungsi.
+- Desain: lihat bagian Desain.
+
+## Database
+- Perubahan skema hanya lewat `supabase/migrations`.
+- Migrasi yang sudah jalan tidak diedit.
+- Urutan: dev, cadangan, production.
+- Hapus atau ganti nama kolom dalam dua tahap.
+- Setelah migrasi, generate ulang tipe dan commit.
+
+## Tes
+- Hitungan dan RPC ditulis dengan `tdd`: tes dulu, lalu kode.
+- Setiap fitur: tes hitungan, tes tampilan, tes alur, di PR yang sama.
+- Cakupan minimal 80%.
+- Setiap tabel baru: tes RLS brand lain dan peran tanpa izin, plus tes trigger riwayat.
+- Setiap bug diperbaiki bersama tesnya.
+- Tes tampilan cari elemen lewat label.
+- Setiap halaman baru masuk ke tes tanpa geser ke samping.
+
+## Keamanan
+- RLS default menolak, dites di setiap PR.
+- Kolom modal, HPP, upah, gaji hanya dikirim ke yang berhak, lewat view atau fungsi.
+- `service_role` hanya di Edge Functions dan GitHub Actions.
+- Dilarang SQL dari teks. Kalau terpaksa, `format()` dengan `%L` dan `%I`.
+- `security definer` wajib `set search_path` dan cek peran.
+- Dilarang `dangerouslySetInnerHTML`.
+- Zod di form, constraint di database.
+- Rahasia tidak pernah di repo.
+
+## Riwayat
+- Setiap tabel usaha wajib trigger ke `audit_log`: aksi, kolom berubah (lama dan baru), staf, waktu, perangkat, alasan, pemberi izin.
+- `audit_log` hanya insert. Tanpa kebijakan update atau delete.
+- Setiap detail punya tab Riwayat dalam kalimat biasa. Kolom rahasia disembunyikan untuk yang tidak berhak.
+- Draf ikut dicatat per sesi mengisi. Kata sandi dan kode tidak dicatat.
+- Data asli usaha tidak boleh masuk repo, seed, tes, atau contoh.
+
+## Desain
+- Ikuti `.interface-design/system.md` dan `docs/tampilan-dan-teks.md`.
+- Sebelum PR yang mengubah tampilan: Impeccable (critique, audit, polish) dan web-design-guidelines.
+- Hindari tampilan generik dan pola buatan AI.
+
+## Teks di layar
+- Semua teks di `src/shared/teks.ts`, istilah sesuai `docs/glossary.md`.
+- Satu kata kerja per tombol: Simpan, Kirim, Bayar, Batal.
+- Pesan error: bahasa Indonesia sangat sederhana, apa yang terjadi + apa yang dilakukan, tanpa kode atau istilah teknis. Contoh: "Stok standar tinggal 3. Kurangi jumlahnya."
+- Error database dan jaringan diubah ke kalimat biasa di satu tempat. Detail teknis hanya ke `log_error`.
+- Isian tidak hilang saat error. Kalau belum tersimpan, bilang belum tersimpan.
+
+## Tanpa geser ke samping
+- Tidak ada scroll horizontal di halaman mana pun, mulai dari lebar 360 px.
+- Di HP: tabel jadi kartu bertumpuk, chip dan tombol pilihan turun baris, isian per ukuran dan warna ke bawah.
+- Tes Playwright 360 px dan 390 px: `scrollWidth` tidak boleh lebih dari lebar layar.
+
+## Tombol kembali di HP
+- Tidak menutup aplikasi. Urutannya: tutup modal, lembar, atau filter dulu, lalu ke halaman sebelumnya.
+- Modal, lembar, dan panel menambah satu langkah riwayat saat dibuka, dan membuangnya saat ditutup.
+- Beranda tetap terbuka. Formulir yang ditinggal jadi draf. Tautan langsung punya halaman induk.
+- Tes Playwright tombol kembali wajib lolos.
+
+## Draf
+- Setiap formulir simpan draf otomatis. Buka lagi = lanjut draf, ada tombol Mulai baru.
+- Draf tidak pernah mengubah stok, kas, kasbon, HPP, laporan, atau nomor dokumen.
+- Draf di tabel `draf_form`, bisa dibuka staf yang perannya boleh membuka fitur itu. Kolom rahasia ikut izin. Tidak ada draf di localStorage.
+- Satu orang mengisi dalam satu waktu: tanda "Sedang diisi oleh" dan tombol Ambil alih.
+- Tanpa kata sandi dan kode verifikasi di draf. Satu komponen draf dipakai ulang di semua formulir.
+
+## Loading
+- Daftar dan halaman: skeleton. Tombol: putaran kecil di dalam tombol. Pindah halaman: garis tipis di atas.
+- Tata letak tidak meloncat. Indikator muncul setelah sekitar 300 ms.
+- Tombol yang memproses: putaran kecil di dalam tombol, tidak bisa ditekan dua kali.
+- Data yang pernah dibuka tampil dari cache, lalu diperbarui.
+- Pola lengkap di `docs/tampilan-dan-teks.md`.
+
+## Library
+- Boleh kalau sangat membantu: populer, terawat, lisensi jelas, ukuran wajar. Catat alasannya di `docs/keputusan/`.
+- Dilarang: "Berhasil!", "Mohon maaf", "Silakan", emoji, tanda seru.
+- Jangan pernah menulis "kasir offline" atau menjanjikan jalan tanpa internet.
+
+## Git dan rilis
+- Branch: `main` (production), `dev`, `fitur/<nama>`.
+- Merge hanya kalau tipe, lint, tes, tes RLS, build lolos. Squash merge.
+- Rilis ke main di luar jam sibuk toko, catat di `CHANGELOG.md`.
+- Setiap PR memperbarui docs kalau alur atau tabel berubah.
+
+## Butuh persetujuan Denny
+- Migrasi ke production, merge ke main, perubahan pengaturan akun, menyentuh data production.

@@ -1,0 +1,21 @@
+# Fitur: Distribusi
+
+Diambil dari `docs/PRD.md` bagian 4.11. Kalau alur atau tabel berubah, perbarui file ini dan PRD di PR yang sama.
+
+Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan, arsip, batal dengan alasan, satu kejadian satu RPC). Tanda [Default], [Saran], dan [Menunggu om] artinya sama dengan di PRD.
+
+Dipakai: gudang dan admin order. Minggu 6.
+
+- Kirim ke toko dengan pola serah terima: gudang menekan **Kirim** dan surat jalan dibuat, toko menekan **Terima**. Stok tercatat per lokasi. **[Default]** selama barang di jalan, stok tercatat di status "Dikirim" dan belum masuk toko.
+- Pesanan wilayah (reseller) dan online, dengan status Baru, Dikemas, Dikirim, Diterima. Pesanan bisa per seri atau satuan, sama seperti kasir.
+- **[Default]** Pembayaran pesanan dicatat sebagai kas masuk saat dibayar. Stok berkurang saat pesanan dikirim.
+- **[Default]** Kalau toko menerima jumlah berbeda dengan surat jalan, selisih dicatat dengan alasan dan muncul di Menunggu admin.
+
+Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, siapa, kapan, alasan, pemberi izin) dan tampil di tab Riwayat halaman detail (PRD 4.17).
+
+Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
+- **Surat jalan:** cari nomor surat jalan, kode model. Filter dari lokasi, ke lokasi, status (dikirim, diterima, selisih), tanggal. Urutkan terbaru.
+
+Periode: kode model tampil dengan label periode kecil (misal "27") di dokumen cetak. Kalau kode punya stok di dua periode, staf memilih periodenya dengan satu tekan (PRD 4.4).
+
+Selesai kalau stok gudang dan toko ikut berubah dengan benar dan surat jalan PDF keluar.

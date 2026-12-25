@@ -1,0 +1,183 @@
+# Tampilan dan teks
+
+Target: staf baru bisa mencatat transaksi pertamanya tanpa diajari.
+
+## Navigasi
+- HP: beranda per peran berisi 3 sampai 6 tombol tugas besar. Bar bawah: Beranda, Riwayat, Akun.
+- HP dan tablet tegak, owner dan admin: tambah item Menu di bar bawah (daftar lengkap per kelompok, bisa dicari).
+- Tablet mendatar dan laptop: menu samping selalu tampil.
+- Kasir langsung masuk ke layar kasir.
+
+## Beranda
+- Tombol tugas, lalu daftar "Menunggu" (dihitung di database). Sekali tekan langsung ke layarnya.
+- Owner: 3 sampai 4 angka di atas: penjualan hari ini, kas, stok menipis. Modal dan HPP hanya untuk yang berizin.
+
+## Gaya
+**Catatan 24 Des 2026:** gaya di bawah adalah titik awal. Di minggu 1, beberapa arah gaya dijelajahi dengan UI/UX Pro Max, Denny memilih satu, lalu arah itu dikunci di `.interface-design/system.md`. File ini diperbarui supaya selaras.
+
+- Latar putih atau abu sangat terang, jarak lega, tombol besar.
+- Warna brand hanya aksen: bagian atas layar, tombol utama, menu aktif, garis, ikon kecil.
+- Tulisan tidak di atas latar berwarna yang luas.
+- Warna dari pengaturan brand, kontras dicek otomatis, warna terlalu pucat digelapkan sedikit.
+- Semua warna lewat token tema. Lint menolak warna yang ditulis langsung.
+
+## Tanpa geser ke samping (aturan Denny, 24 Des 2026)
+
+Tidak boleh ada tampilan yang harus digeser ke samping, terutama di HP, karena tidak semua orang sadar ada isi yang tersembunyi di samping.
+
+- **Halaman:** lebar isi tidak pernah melebihi layar, mulai dari HP 360 px.
+- **Tabel di HP:** tampil sebagai kartu bertumpuk, satu kartu per baris. Isinya 2 sampai 4 data terpenting, misal kode, jumlah, dan status. Ketuk kartu untuk membuka detail lengkap. Tabel biasa baru dipakai di tablet mendatar dan laptop, dan kolomnya harus muat di layar.
+- **Laporan lebar:** di HP tampil sebagai kartu atau ringkasan per baris. **[Default]** Di laptop, kalau kolomnya terlalu banyak, staf memilih kolom yang tampil lewat tombol Kolom. Isi lengkap tetap bisa diunduh lewat Excel atau PDF.
+- **Label filter, tombol ukuran, dan warna:** turun ke baris berikutnya kalau tidak muat, tidak membentuk satu baris yang digeser.
+- **Tab:** paling banyak 3 sampai 4 tab pendek yang muat di layar. Kalau lebih, pakai pilihan dari daftar.
+- **Teks panjang:** kode vendor, nama, dan alamat turun ke baris berikutnya. Angka uang tidak dipotong.
+- **Isian jumlah per ukuran dan warna:** di HP disusun ke bawah, satu warna per kelompok, bukan tabel lebar.
+- **Pemeriksa:** tes Playwright membuka setiap halaman di lebar 360 px dan 390 px, lalu gagal kalau `document.documentElement.scrollWidth` lebih besar dari lebar layar. Tes ini wajib lolos sebelum merge.
+
+## Tombol kembali di HP (aturan Denny, 24 Des 2026)
+
+Tombol kembali tidak menutup aplikasi. Fungsinya kembali ke halaman sebelumnya atau menutup yang sedang terbuka.
+
+- **Urutan:** kalau ada modal, lembar dari bawah, panel filter, atau menu yang terbuka, tombol kembali menutupnya dulu. Kalau tidak ada, tombol kembali membuka halaman sebelumnya.
+- **Modal, lembar, dan panel:** setiap kali dibuka, aplikasi menambah satu langkah di riwayat browser. Saat ditutup lewat tombol X atau ketuk di luar, langkah itu ikut dibuang, supaya tombol kembali tidak perlu ditekan dua kali.
+- **Formulir:** isian disimpan sebagai draf otomatis, jadi keluar tidak perlu bertanya. Aplikasi menampilkan "Disimpan sebagai draf" (lihat Draf otomatis).
+- **Beranda:** tombol kembali di Beranda tidak menutup aplikasi. Aplikasi tetap di Beranda.
+- **Dibuka dari notifikasi atau tautan langsung:** halaman induknya dimasukkan dulu ke riwayat. Contohnya, detail nota dibuka dari notifikasi, lalu tombol kembali membuka daftar nota, bukan menutup aplikasi.
+- **Batas browser:** Chrome di Android melewati langkah riwayat yang dibuat sebelum pengguna menyentuh layar. Jadi kalau aplikasi baru dibuka dan belum disentuh sama sekali, tombol kembali pertama masih bisa menutup aplikasi. Setelah sentuhan pertama, aturan di atas berlaku. iPhone tidak punya tombol kembali. Di sana kembali dilakukan dengan usap dari tepi kiri, dan aturan yang sama berlaku.
+- **Tes:** tes Playwright di HP Android meniru tombol kembali untuk empat hal: kembali dari halaman detail ke daftar, menutup modal dan lembar filter, isian yang tetap ada sebagai draf setelah keluar, dan Beranda yang tetap terbuka setelah tombol kembali ditekan.
+
+## Draf otomatis (aturan Denny, 24 Des 2026)
+
+Setiap isian dan formulir selalu punya draf, supaya kalau tidak sengaja tertutup, isiannya tidak mulai dari awal lagi.
+
+- **Simpan sendiri:** draf tersimpan otomatis sekitar 1 detik setelah berhenti mengetik, saat pindah halaman, dan saat aplikasi ditutup. Tidak ada tombol "Simpan draf" yang harus diingat.
+- **Buka lagi:** kalau formulir yang sama dibuka dan ada draf, isian langsung terisi dari draf. Di atasnya ada satu baris "Draf dari Selasa 14.20" dengan tombol Mulai baru.
+- **Daftar draf:** ada di menu Akun dan di daftar Menunggu. Berisi draf milik sendiri dan draf orang lain di fitur yang boleh dibuka perannya, dengan nama yang memulai dan yang terakhir mengisi. Ketuk untuk melanjutkan.
+- **Bukan transaksi:** draf tidak mengubah stok, kas, kasbon, HPP, atau laporan, dan tidak mendapat nomor dokumen. Semua itu baru terjadi saat tombol Simpan, Kirim, atau Bayar ditekan.
+- **Kedaluwarsa:** **[Default]** draf yang tidak disentuh 14 hari dihapus otomatis. Draf hilang begitu transaksinya tersimpan.
+- **Draf bersama** (aturan Denny, 24 Des 2026: "jika ada draft, user lain pun bisa tau dan bisa melanjutkan juga"). Staf lain yang perannya boleh membuka fitur itu bisa melihat dan melanjutkan draf. Isian modal, HPP, upah, dan gaji tetap tersembunyi untuk yang tidak berhak. Yang menekan Simpan tercatat sebagai pembuat transaksi, dan yang memulai draf juga tercatat.
+- **Satu orang mengisi dalam satu waktu.** **[Default]** Kalau draf sedang dibuka orang lain dalam 2 menit terakhir, muncul "Sedang diisi oleh Rina" dan isian hanya bisa dilihat. Tombol Ambil alih tersedia. Rina mendapat pemberitahuan dan isiannya yang terakhir sudah tersimpan sebelum diambil alih.
+- **Draf ubah data:** draf terikat ke data itu. Kalau data aslinya sudah diubah orang lain, aplikasi memberi tahu dan menampilkan isian mana yang berbeda.
+- **Tombol kembali dan tutup:** karena isian sudah tersimpan sebagai draf, keluar dari formulir tidak lagi bertanya. Aplikasi hanya menampilkan pemberitahuan singkat "Disimpan sebagai draf".
+- Kata sandi dan kode verifikasi tidak pernah disimpan di draf.
+- Draf disimpan di database (keputusan Denny, 24 Des 2026: pilihan 2), bukan di HP, jadi bisa dibuka dari HP atau laptop mana pun. Siapa yang boleh membuka draf mengikuti izin fitur dan kolom rahasia yang sama dengan data aslinya.
+- **Riwayat draf:** draf dibuat, dilanjutkan, diambil alih, dibuang dengan Mulai baru, dan kedaluwarsa, semuanya tercatat di riwayat dengan sebelum dan sesudah. Perubahan isian digabung per orang per sesi mengisi (dicatat saat orang itu meninggalkan formulir atau diambil alih), bukan per huruf.
+
+## Huruf dan ukuran
+- Satu huruf, disimpan di aplikasi. **[Default]** Plus Jakarta Sans, cek angka sejajar dan huruf tebal.
+- Tulisan minimal 16 px, angka uang lebih besar.
+- Tombol utama sekitar 52 px. Semua yang bisa ditekan minimal seukuran ujung jari.
+- Pilihan "Teks besar" di menu Akun.
+
+## Terang dan gelap
+- Ikut HP, dengan pilihan Ikut HP, Terang, Gelap di menu Akun.
+- Tes tampilan dan tangkapan layar di kedua mode.
+- Foto produk, struk, dan PDF selalu latar terang.
+
+## Ikon dan status
+- Ikon tugas digambar khusus (SVG, satu gaya, satu folder). Ikon sementara selama pembangunan.
+- Ikon kecil umum dari kumpulan ikon shadcn/ui.
+- Tombol tugas selalu punya tulisan.
+- Status: label bertulisan dengan warna tetap.
+
+| Status | Warna |
+|---|---|
+| Draf | Abu |
+| Menunggu | Kuning |
+| Diproses | Biru |
+| Selesai | Hijau |
+| Dibatalkan / kurang | Merah |
+
+## Dokumen cetak
+- Satu template per jenis: struk, nota, surat jalan, slip gaji, laporan.
+- Isi dari pengaturan brand: logo, nama, alamat, WhatsApp, catatan kaki.
+- Struk hitam putih, 58 atau 80 mm.
+- PDF dengan logo dan aksen brand, latar terang.
+- Nomor dokumen per brand dengan awalan dari pengaturan.
+
+## Teks
+- Semua teks di `src/shared/teks.ts`.
+- Satu kata kerja per tombol: Simpan, Kirim, Bayar, Batal.
+- Istilah gudang dan toko dari `glossary.md`.
+- Error bilang apa yang terjadi.
+- Setelah simpan: "Tersimpan".
+- Dilarang: "Berhasil!", "Mohon maaf", "Silakan", emoji, tanda seru.
+- Teks bantuan hanya di kolom yang sering salah, satu baris.
+
+Contoh:
+
+| Jangan | Pakai |
+|---|---|
+| Data Anda telah berhasil disimpan! | Tersimpan |
+| Terjadi kesalahan, silakan coba lagi | Stok standar tinggal 3 |
+| Mohon maaf, Anda tidak memiliki akses | Butuh izin lihat gaji |
+| Silakan pilih ukuran terlebih dahulu | Pilih ukuran |
+
+## Pesan error (aturan Denny, 24 Des 2026)
+
+Setiap pesan error memakai bahasa Indonesia yang sangat sederhana, supaya orang awam langsung paham.
+
+Pola: **apa yang terjadi** + **apa yang bisa dilakukan**, paling banyak dua kalimat pendek.
+
+- Tanpa kode atau istilah teknis: tidak ada "error 500", "null", "timeout", "RLS", "constraint", "server", atau "request".
+- Sebut barang, isian, atau angka yang bermasalah, supaya orang tahu yang harus dibetulkan.
+- Error isian tampil di bawah isian itu. Error lain tampil sebagai pemberitahuan singkat di layar.
+- Isian yang sudah diketik tidak hilang saat terjadi error.
+- Kalau data belum tersimpan, pesan wajib bilang belum tersimpan.
+- Semua kode error database dan jaringan diubah ke kalimat biasa di satu tempat (**[Saran]** `src/shared/pesan-error.ts`, teksnya dari `teks.ts`). Detail teknisnya dicatat ke `log_error`, tidak ditampilkan ke staf.
+- Error yang tidak dikenal tetap memakai kalimat umum yang jelas, bukan pesan asli dari sistem.
+
+| Kejadian | Jangan | Pakai |
+|---|---|---|
+| Internet putus | Network request failed | Internet putus. Data belum tersimpan, coba lagi. |
+| Stok kurang | Constraint violation stok_check | Stok standar tinggal 3. Kurangi jumlahnya. |
+| Tidak berhak | 403 Forbidden / RLS policy | Belum ada izin lihat gaji. Minta ke owner. |
+| Kode dobel | duplicate key value | Kode bahan MJF 256 / 2 sudah ada. Pakai kode lain. |
+| Login salah | Invalid login credentials | Nama pengguna atau kata sandi salah. |
+| Sesi habis | JWT expired | Sudah lama tidak dipakai. Masuk lagi. |
+| Printer | Bluetooth GATT error | Printer belum tersambung. Nyalakan printer, lalu coba lagi. |
+| Tidak dikenal | Unexpected error | Ada yang tidak beres. Coba lagi, kalau masih gagal tekan Laporkan masalah. |
+
+## Loading (aturan Denny, 24 Des 2026)
+
+Setiap tampilan loading harus terlihat bersih.
+
+- Tata letak tidak boleh meloncat saat data muncul. Tempat untuk isi sudah disiapkan dengan ukuran yang sama.
+- Indikator loading baru muncul kalau prosesnya lebih dari sekitar 300 milidetik, supaya layar tidak berkedip.
+- Tombol yang sedang memproses menampilkan putaran kecil di dalam tombol, dan tidak bisa ditekan dua kali selama prosesnya berjalan.
+- Data yang sudah pernah dibuka langsung tampil dari cache, lalu diperbarui diam-diam (TanStack Query).
+- Tidak ada teks "Memuat..." yang panjang atau animasi ramai.
+- Pola per situasi (keputusan Denny, 24 Des 2026: pilihan 3):
+  - **Daftar dan halaman:** skeleton, yaitu kotak abu tipis dengan bentuk dan ukuran yang sama seperti isinya.
+  - **Tombol:** putaran kecil di dalam tombol. Lebar tombol tetap, dan labelnya tetap terbaca atau diganti putaran di tempat yang sama.
+  - **Pindah halaman:** garis tipis berwarna aksen di atas layar.
+  - Satu komponen untuk tiap pola, dipakai ulang di semua layar.
+
+## Library
+
+Library boleh dipakai kalau memang sangat membantu (keputusan Denny, 24 Des 2026), dengan syarat: populer dan aktif dirawat, lisensinya jelas, ukurannya wajar untuk HP, dan alasannya dicatat di `docs/keputusan/`. **[Saran]** Pemberitahuan singkat memakai Sonner, komponen bawaan shadcn/ui.
+
+## Daftar (aturan Denny, 24 Des 2026)
+
+Setiap daftar punya cari, filter, dan urutkan, dengan pola yang sama di semua layar:
+
+- Kotak cari di atas daftar. Mulai mencari setelah berhenti mengetik sekitar 300 ms.
+- Tombol Filter membuka lembar pilihan dari bawah di HP, panel samping di laptop.
+- Tombol Urutkan dengan pilihan singkat, misal "Terbaru", "Kode A-Z", "Sisa terbanyak".
+- Filter aktif tampil sebagai label kecil yang bisa dihapus satu per satu, plus tombol Hapus filter.
+- Pilihan diingat per staf per layar.
+- Hasil kosong: "Tidak ada yang cocok" dan tombol Hapus filter.
+- Data dimuat bertahap saat digulir, dengan skeleton di baris yang sedang dimuat.
+
+## Kode model dan periode
+
+Kode model ditulis apa adanya, misal W-002-VCS. Label periode dua angka tahun ("27") tampil kecil di samping kode: selalu di dokumen cetak, dan di layar kalau kode itu kembar dengan periode lain.
+
+## Kebiasaan layar
+- Satu layar, satu tugas. Satu tombol utama, di bawah, terjangkau jempol.
+- Pilih, jangan ketik. Isi otomatis tanggal, harga terakhir, penjahit terakhir.
+- Setelah simpan ada Batalkan.
+- Konfirmasi hanya untuk yang tidak bisa diulang.
+- Layar kosong menampilkan satu tombol untuk mulai.
+- Rupiah dengan titik ribuan.
+- Sebelum rilis fitur, 2 sampai 3 staf asli mencoba tanpa diajari.

@@ -1,0 +1,25 @@
+# Fitur: Purchasing alat
+
+Diambil dari `docs/PRD.md` bagian 4.3. Kalau alur atau tabel berubah, perbarui file ini dan PRD di PR yang sama.
+
+Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan, arsip, batal dengan alasan, satu kejadian satu RPC). Tanda [Default], [Saran], dan [Menunggu om] artinya sama dengan di PRD.
+
+Dipakai: admin produksi. Minggu 2.
+
+- Catat pembelian alat: nama alat, jumlah, satuan, harga, toko, tanggal, tunai atau tempo.
+- Catat pemakaian alat per kode model, misal benang untuk W-001-WLF.
+- Sisa alat, peringatan alat hampir habis **[Default: batas minimum diisi per alat]**.
+- Modal alat per kode model.
+
+Rumus (contoh dari surat kesepakatan, angka contoh):
+- Beli benang 120 roll seharga Rp 1.440.000, jadi Rp 12.000 per roll.
+- Pakai 40 roll untuk W-001-WLF, jadi Rp 480.000 modal W-001-WLF.
+- **[Default]** harga per satuan alat dihitung per pembelian, sama seperti bahan (pembelian paling lama yang masih ada sisanya dipakai dulu).
+
+Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, siapa, kapan, alasan, pemberi izin) dan tampil di tab Riwayat halaman detail (PRD 4.17).
+
+Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
+- **Alat:** cari nama, kode. Filter jenis, aktif atau arsip, stok menipis. Urutkan nama, sisa.
+- **Pembelian alat:** cari nama alat, supplier. Filter supplier, tanggal, tunai atau tempo. Urutkan tanggal, total.
+
+Selesai kalau pemakaian alat masuk ke modal kode model dan pembelian masuk ke keuangan.

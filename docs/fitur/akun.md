@@ -1,0 +1,33 @@
+# Fitur: Akun staf, pengaturan brand, dan cadangan data
+
+Diambil dari `docs/PRD.md` bagian 4.1. Kalau alur atau tabel berubah, perbarui file ini dan PRD di PR yang sama.
+
+Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan, arsip, batal dengan alasan, satu kejadian satu RPC). Tanda [Default], [Saran], dan [Menunggu om] artinya sama dengan di PRD.
+
+Dipakai: semua staf. Dibangun di minggu 1.
+
+Alur:
+1. Staf daftar dengan email, nama pengguna, dan kata sandi.
+2. Muncul di daftar "Menunggu" admin: "2 staf baru minta akses".
+3. Admin memilih peran (dan owner memilih izin khusus kalau perlu), lalu Setujui.
+4. Staf masuk dan langsung melihat beranda perannya. Kasir langsung masuk ke layar kasir.
+5. Pertama kali masuk dengan akun asli, panduan singkat 3 sampai 5 langkah menunjukkan tombol peran itu.
+
+Isi lain:
+- Pengaturan brand: nama, logo, warna utama, subdomain, alamat, nomor WhatsApp, catatan kaki dokumen, daftar ukuran dan urutannya, awalan nomor dokumen, kategori uang, fitur aktif, jam dan isi notifikasi harian.
+- Lokasi: gudang bahan, gudang barang jadi, toko.
+- Menu Akun: edit profil, Teks besar, tema (Ikut HP, Terang, Gelap), putar ulang panduan, Laporkan masalah, keluar.
+- Cadangan data harian otomatis (lihat bagian 7.4).
+- Riwayat lengkap semua perubahan dengan pelaku, waktu, dan pemberi izin (PRD 4.17).
+
+Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, siapa, kapan, alasan, pemberi izin) dan tampil di tab Riwayat halaman detail (PRD 4.17).
+
+Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
+- **Staf:** cari nama, username. Filter peran, status (aktif, menunggu, arsip), toko. Urutkan nama, tanggal daftar.
+- **Riwayat semua data:** cari nama staf, nomor dokumen, kode model. Filter staf, jenis aksi, modul, tanggal, pemberi izin. Urutkan terbaru, terlama.
+
+Selesai kalau:
+- Staf baru tidak bisa membuka data apa pun sebelum disetujui (dites di database).
+- Staf brand A tidak bisa membaca atau menulis data brand B (dites).
+- Kasir yang membuka alamat lain tetap tidak bisa melihat gaji (dites).
+- Beranda tampil sesuai peran di HP, tablet, dan laptop.
