@@ -1,0 +1,37 @@
+import type { StaffBrand, StaffRole } from '@/shared/current-staff'
+import { mayOpen, type PageId } from './app-pages'
+
+const roleShortcuts: Record<StaffRole, PageId[]> = {
+  admin: ['products', 'staff', 'buySupply', 'useSupply', 'supplies'],
+  fabric_warehouse: [
+    'receiveFabric',
+    'recordCutting',
+    'fabrics',
+    'fabricLots',
+    'suppliers',
+    'products',
+  ],
+  cutting: ['recordCutting', 'products', 'fabrics'],
+  sewing: [
+    'handToTailor',
+    'receiveSewing',
+    'sewingCards',
+    'payWages',
+    'cashAdvances',
+    'workers',
+  ],
+  finishing: ['products', 'deliveries'],
+  cashier: ['deliveries', 'products', 'stockCounts'],
+  distribution: ['shipGoods', 'deliveries', 'products', 'stockCounts'],
+  finance: ['fabricLots', 'supplyPurchases', 'suppliers'],
+}
+
+const ownerShortcuts: PageId[] = ['products', 'payWages', 'deliveries', 'staff']
+
+export function homeShortcuts(brand: StaffBrand) {
+  const wanted = [
+    ...(brand.is_owner ? ownerShortcuts : []),
+    ...brand.roles.flatMap((role) => roleShortcuts[role]),
+  ]
+  return [...new Set(wanted)].filter((page) => mayOpen(brand, page))
+}

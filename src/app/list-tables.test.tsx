@@ -35,7 +35,7 @@ const lists: [string, () => unknown, Record<string, string>][] = [
     { Terakhir: '24 Des 2026', 'Sisa kasbon (Rp)': '25.000' },
   ],
   [
-    'Tambahan dan potongan',
+    'Bonus dan denda',
     () => openPayroll('/pay-adjustments'),
     {
       Alasan: 'Bonus rapi',
@@ -66,7 +66,7 @@ const lists: [string, () => unknown, Record<string, string>][] = [
     },
   ],
   [
-    'Mutasi stok',
+    'Keluar masuk stok',
     () => openStock('/stock/movements'),
     {
       Jenis: 'Stok awal',

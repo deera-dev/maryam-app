@@ -13,7 +13,6 @@ import { formatSupply, LevelBadge } from '@/shared/supplies/supply-names'
 import { listSupplies } from '@/shared/supplies/supply-queries'
 import { Button } from '@/shared/ui/button'
 import { supplyTable } from './supply-table'
-import { BuySupplyLink, SupplyTabs } from './supply-tabs'
 
 const texts = messages.supply
 
@@ -47,8 +46,6 @@ function SupplyList() {
       loadPage={(page) => listSupplies(client, brand.id, page)}
       empty={texts.empty}
       table={supplyTable}
-      top={<SupplyTabs />}
-      action={managesBrand(brand) ? <BuySupplyLink /> : null}
       tools={
         managesBrand(brand) ? (
           <Button asChild variant="outline" size="sm">

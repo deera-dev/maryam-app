@@ -7,7 +7,7 @@ import { ListScreen } from '@/shared/list/list-screen'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
 import { RecordRow, rowClasses } from '@/shared/records/record-row'
-import { BackLink, RoleOnly } from '@/shared/records/role-only'
+import { RoleOnly } from '@/shared/records/role-only'
 import { inUse } from '@/shared/records/use-choices'
 import { stockKeepers, stockReaders } from '@/shared/stock/stock-roles'
 import { useStockLocations } from '@/shared/stock/use-stock-locations'
@@ -37,7 +37,6 @@ function OpeningList() {
       screen="opening-stock"
       icon="warehouse"
       title={texts.title}
-      back={<BackLink to="/products">{messages.product.title}</BackLink>}
       searchLabel={messages.stock.searchCode}
       sorts={messages.stockMovement.sorts}
       filters={[

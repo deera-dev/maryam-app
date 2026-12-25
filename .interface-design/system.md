@@ -7,7 +7,7 @@ Staf gudang, penjahit, dan kasir yang jarang memakai aplikasi, memegang HP satu 
 
 ## Bentuk
 - **Kain satin membuka setiap layar.** `ScreenHeader` menggambar kain berwarna brand selebar layar dengan sudut bawah membulat 40 px. `holdsSearch` memanjangkan kainnya sampai ke belakang kotak cari.
-- **Beranda:** tugas pertama perannya jadi `MainTask`, kartu `main` besar di atas kain. Sisanya `TaskTile`, dua kolom di HP, semuanya kain satin. Lipatannya berbeda-beda supaya tidak rata.
+- **Beranda:** pintasan pertama perannya jadi `MainShortcut`, kartu `main` besar di atas kain. Sisanya `ShortcutTile`, dua kolom di HP, semuanya kain satin. Lipatannya berbeda-beda supaya tidak rata.
 - **Isi ada di panel.** Kelas `panel`: latar `card`, sudut 28 px, bayangan `shadow-card`. Daftar data memakai satu kartu per baris (`cardListClasses`, `cardClasses`). Menu pengaturan memakai satu panel dengan garis tipis. Jangan menaruh panel di dalam panel.
 - **Bayangan:** `shadow-card` untuk panel, `shadow-raised` untuk yang melayang: menu bawah, tombol tambah, dan bar Simpan.
 - **Sudut:** panel `rounded-card` (28 px), isian `rounded-control` (22 px), tombol, tab, dan label status `rounded-full`.
@@ -79,15 +79,17 @@ Pilihan nyala atau mati memakai kelas `toggle` pada kotak centang biasa.
 - `FormField`, `SelectField`, `TextAreaField`, `ColorField`, `FormError`, `Button`. `RetryMessage` untuk gagal memuat di dalam halaman, `RetryPage` untuk satu halaman penuh. Label, petunjuk, dan pesan salah semua isian lewat `FieldFrame`.
 - `DraftForm`: dipakai semua formulir data. Satu baris di atas untuk draf (Mulai baru, Ambil alih), `SaveBar` di bawah, lalu keterangan draf. `total` menaruh angka di dalam `SaveBar`.
 - `ListScreen`: semua daftar. Kotak cari, Filter, Urutkan, label filter, muat bertahap, dan hasil kosong sudah di dalamnya. `isGrid` menampilkannya sebagai kotak dua kolom, dipakai Produk.
-- `RecordTable`: tampilan tabel dari `ListScreen` dan `RecordRows`, dipasang lewat `table`. Lebar 56 rem ke atas jadi tabel biasa, di bawahnya nama satu baris penuh dan angka 2 sampai 3 kolom. `PageTabs`: tab yang punya alamat sendiri, untuk beberapa daftar dalam satu halaman.
+- `RecordTable`: tampilan tabel dari `ListScreen` dan `RecordRows`, dipasang lewat `table`. Lebar 56 rem ke atas jadi tabel biasa, di bawahnya nama satu baris penuh dan angka 2 sampai 3 kolom.
 - `ChoiceChips`: pilih beberapa dari sedikit pilihan, turun baris kalau tidak muat. `Tabs`: 2 sampai 4 tab pendek.
 - `RecordHistory`: isi tab Riwayat di setiap halaman detail.
 - `LoadingPage` untuk halaman, `Loading` untuk bagian halaman, `RouteProgress` untuk pindah halaman. Semuanya baru terlihat setelah 300 milidetik.
 
 ## Navigasi
-- Kerangkanya `AppShell` di `src/app/navigation/`. Di bawah 1024 px: bar bawah Beranda, Riwayat, Akun, dan untuk owner dan admin juga Menu. Mulai 1024 px: menu samping yang selalu tampil.
-- Ikon setiap tugas ada di `task-icons.ts`. Urutan di `homeTasks()` menentukan tugas yang tampil paling besar.
-- Daftar tugas dan kelompok menu ada di `tasks.ts`. Fitur yang layarnya sudah jadi mendaftarkan alamatnya di `taskPages` dalam `task-link.tsx`. Yang belum, membuka halaman "Bagian ini masih dibuat".
+- Kerangkanya `AppShell` di `src/app/navigation/`. Di bawah 1024 px: bar bawah Beranda, Menu, Akun. Mulai 1024 px: menu samping yang selalu tampil.
+- Sepuluh bagian menu ada di `sections.ts`, dan halaman utamanya (alamat, nama, ikon, peran) di `app-pages.ts`. Setiap bagian dan halaman wajib punya satu kalimat penjelasan. Yang layarnya belum jadi tidak didaftarkan.
+- `NavRow`: baris menu dengan ikon, nama, dan kalimatnya.
+- `SectionBar`: kalimat halaman dan deretan tombol ke halaman lain di bagian yang sama. `ScreenHeader` menampilkannya sendiri di bawah judul, kecuali di halaman yang punya tombol kembali.
+- Pintasan di Beranda ada di `shortcuts.ts`. Urutan pertamanya tampil paling besar.
 
 ## Pilihan di perangkat
 Ikut HP, Terang, Gelap, dan Teks besar (118,75%) ada di layar Akun dan diingat di HP itu saja. Semua ukuran memakai `rem`, supaya ikut membesar.

@@ -14,7 +14,6 @@ import { statusFilter } from '@/shared/records/status-filter'
 import { inUse, useChoices } from '@/shared/records/use-choices'
 import { Button } from '@/shared/ui/button'
 import { fabricTable } from './fabric-table'
-import { FabricTabs, ReceiveFabricLink } from './fabric-tabs'
 
 const texts = messages.fabric
 
@@ -54,8 +53,6 @@ function FabricList() {
       loadPage={(page) => listFabrics(client, brand.id, page)}
       empty={texts.empty}
       table={fabricTable}
-      top={<FabricTabs />}
-      action={canEdit ? <ReceiveFabricLink /> : null}
       tools={
         canEdit ? (
           <Button asChild variant="outline" size="sm">

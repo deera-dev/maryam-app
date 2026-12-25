@@ -36,7 +36,6 @@ type ListScreenProps<
 > = {
   screen: string
   title: string
-  label?: string
   back?: ReactNode
   icon?: IconName
   searchLabel: string
@@ -60,7 +59,6 @@ export function ListScreen<
 >({
   screen,
   title,
-  label = title,
   back,
   icon,
   searchLabel,
@@ -136,7 +134,7 @@ export function ListScreen<
       ) : null}
       {rows && rows.length > 0 ? (
         <ListRows
-          label={label}
+          label={title}
           rows={rows}
           isBusy={list.isPlaceholderData}
           table={isTable ? table : null}

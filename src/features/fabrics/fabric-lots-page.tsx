@@ -1,12 +1,11 @@
 import { useClient } from '@/lib/supabase'
-import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
-import { fabricEditors, fabricReaders } from '@/shared/fabrics/fabric-names'
+import { useCurrentStaff } from '@/shared/current-staff'
+import { fabricReaders } from '@/shared/fabrics/fabric-names'
 import { ListScreen } from '@/shared/list/list-screen'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
 import { usePurchaseFilters } from '@/shared/purchases/purchase-filters'
 import { RoleOnly } from '@/shared/records/role-only'
-import { FabricTabs, ReceiveFabricLink } from './fabric-tabs'
 import { LotRow } from './lot-row'
 import { lotTable } from './lot-table'
 import { listFabricLots } from './receive-requests'
@@ -31,8 +30,7 @@ function LotList() {
       key={brand.id}
       screen="fabric-lots"
       icon="crate"
-      title={messages.fabric.title}
-      label={texts.title}
+      title={texts.title}
       searchLabel={texts.search}
       sorts={messages.purchase.sorts}
       filters={[
@@ -50,8 +48,6 @@ function LotList() {
       loadPage={(page) => listFabricLots(client, brand.id, page)}
       empty={texts.empty}
       table={lotTable}
-      top={<FabricTabs />}
-      action={holdsRole(brand, fabricEditors) ? <ReceiveFabricLink /> : null}
     >
       {(lot) => <LotRow lot={lot} />}
     </ListScreen>

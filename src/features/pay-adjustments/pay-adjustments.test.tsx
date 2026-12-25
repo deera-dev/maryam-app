@@ -10,7 +10,7 @@ it('records a deduction with its reason', async () => {
   expect(await screen.findByText(/Tulis alasannya/)).toBeVisible()
   await user.type(screen.getByLabelText('Alasan'), 'Ganti barang')
   await user.click(screen.getByRole('button', { name: 'Simpan' }))
-  expect(await screen.findByRole('list', { name: 'Tambahan dan potongan' })).toBeVisible()
+  expect(await screen.findByRole('list', { name: 'Bonus dan denda' })).toBeVisible()
   expect(server.lastBody('record_pay_adjustment')).toMatchObject({
     worker_id: 'sari',
     direction: 'deduction',
@@ -21,7 +21,7 @@ it('records a deduction with its reason', async () => {
 
 it('voids an adjustment that still waits', async () => {
   const { user } = openPayroll('/pay-adjustments')
-  const list = await screen.findByRole('list', { name: 'Tambahan dan potongan' })
+  const list = await screen.findByRole('list', { name: 'Bonus dan denda' })
   expect(list).toHaveTextContent('Bonus rapi')
   expect(list).toHaveTextContent('+ Rp 3.000')
   await user.click(within(list).getByRole('button', { name: 'Batalkan' }))

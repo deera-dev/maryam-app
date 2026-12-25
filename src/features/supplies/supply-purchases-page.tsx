@@ -1,5 +1,5 @@
 import { useClient } from '@/lib/supabase'
-import { managesBrand, useCurrentStaff } from '@/shared/current-staff'
+import { useCurrentStaff } from '@/shared/current-staff'
 import { ListScreen } from '@/shared/list/list-screen'
 import { messages } from '@/shared/messages'
 import { usePurchaseFilters } from '@/shared/purchases/purchase-filters'
@@ -7,7 +7,6 @@ import { RoleOnly } from '@/shared/records/role-only'
 import { listSupplyPurchases } from './buy-requests'
 import { PurchaseRow } from './purchase-row'
 import { purchaseTable } from './purchase-table'
-import { BuySupplyLink, SupplyTabs } from './supply-tabs'
 
 const texts = messages.supplyPurchase
 
@@ -29,8 +28,7 @@ function PurchaseList() {
       key={brand.id}
       screen="supply-purchases"
       icon="receipt"
-      title={messages.supply.title}
-      label={texts.title}
+      title={texts.title}
       searchLabel={texts.search}
       sorts={messages.purchase.sorts}
       filters={[filters.dates, filters.payments, filters.suppliers, filters.statuses]}
@@ -38,8 +36,6 @@ function PurchaseList() {
       loadPage={(page) => listSupplyPurchases(client, brand.id, page)}
       empty={texts.empty}
       table={purchaseTable}
-      top={<SupplyTabs />}
-      action={managesBrand(brand) ? <BuySupplyLink /> : null}
     >
       {(purchase) => <PurchaseRow purchase={purchase} />}
     </ListScreen>
