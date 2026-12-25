@@ -7,6 +7,7 @@ import { messages } from '@/shared/messages'
 import { RoleOnly } from '@/shared/records/role-only'
 import { listCards } from './card-requests'
 import { SewingCardRow } from './card-row'
+import { cardTable } from './card-table'
 import { listMakerChoices } from './maker-choices'
 import { sewingReaders } from './sewing-roles'
 
@@ -57,6 +58,7 @@ function CardList() {
       queryKey={['sewing_cards', 'cards', brand.id]}
       loadPage={(page) => listCards(client, brand.id, page)}
       empty={texts.empty}
+      table={cardTable}
     >
       {(card) => <SewingCardRow card={card} />}
     </ListScreen>

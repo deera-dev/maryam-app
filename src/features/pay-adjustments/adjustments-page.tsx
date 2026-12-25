@@ -14,6 +14,7 @@ import {
 } from './adjustment-requests'
 import { adjustmentStaff } from './adjustment-roles'
 import { AdjustmentRow } from './adjustment-row'
+import { adjustmentTable } from './adjustment-table'
 
 const texts = messages.payAdjustment
 
@@ -55,6 +56,7 @@ export function AdjustmentsPage() {
           })
         }
         empty={texts.empty}
+        table={adjustmentTable}
         action={
           <Button asChild className="sm:self-start">
             <Link to="/pay-adjustments/new">

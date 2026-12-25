@@ -1,0 +1,38 @@
+import type { Database } from '@/lib/database.types'
+import { joinFacts, type ListTable } from '@/shared/list/list-table'
+import { messages } from '@/shared/messages'
+import { ArchivedBadge } from '@/shared/records/archived-badge'
+import type { WorkerRow } from './worker-requests'
+
+const texts = messages.worker
+
+export const workerTable: ListTable<
+  WorkerRow,
+  Database['public']['Enums']['worker_sort']
+> = {
+  label: texts.title,
+  sort: 'name',
+  name: ({ name }) => name,
+  badge: ({ archived_at }) => (archived_at ? <ArchivedBadge /> : null),
+  page: ({ id }) => ({ to: '/workers/$workerId', params: { workerId: id } }),
+  columns: [
+    {
+      id: 'code',
+      label: texts.code,
+      sort: 'code',
+      text: ({ code }) => code,
+      isNamed: true,
+    },
+    {
+      id: 'kinds',
+      label: texts.kind,
+      text: ({ does_sewing, does_finishing, makes_samples }) =>
+        joinFacts([
+          does_sewing && texts.kinds.sewing,
+          does_finishing && texts.kinds.finishing,
+          makes_samples && texts.kinds.samples,
+        ]),
+    },
+    { id: 'phone', label: texts.phone, text: ({ phone }) => phone },
+  ],
+}

@@ -61,6 +61,7 @@ export function TableName<Row, Sort extends string>({
             {text}
           </span>
         ))}
+      {table.action?.(row)}
     </th>
   )
 }
