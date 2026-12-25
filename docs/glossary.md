@@ -58,6 +58,9 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Semi grosir | `semi_wholesale` | Kebanyakan jual per seri, kadang satuan |
 | Surat jalan | `delivery_note` | Dokumen kirim barang ke penjahit atau toko |
 | Upah | `wage` | Bayaran penjahit per pcs setor |
+| Tingkat upah | `wage_level`: `easy`, `medium`, `hard` | Kesulitan menjahit satu model. Tampil sebagai S, M, L. Bukan ukuran baju |
+| Tarif upah | `wage_rate` | Upah per pcs untuk satu tingkat, berlaku mulai tanggal tertentu |
+| Tempat jahit luar, CMT | `sewing_workshop` | Usaha jahit lain yang ikut menjahit potongan, dengan harga sendiri. Tidak ikut gajian Sabtu |
 | Kasbon | `cash_advance` | Pinjaman penjahit atau staf, dipotong saat upah atau gaji |
 | Gaji | `salary` | Bayaran staf: pokok, tunjangan, potongan |
 | HPP / modal per pcs | `cogs` / `unit_cost` | Biaya membuat satu pcs: bahan, alat, upah jahit, puring dan bordir, finishing |

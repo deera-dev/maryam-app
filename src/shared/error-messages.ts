@@ -29,6 +29,8 @@ const byCode: Record<string, string> = {
   CT003: messages.error.notEnoughFabric,
   CT004: messages.error.missingPieces,
   CT005: messages.error.cuttingAlreadyVoided,
+  WG001: messages.wageRate.checkDay,
+  WG002: messages.wageRate.alreadyUsed,
   DR001: messages.error.draftTaken,
   DR002: messages.error.draftGone,
 }
