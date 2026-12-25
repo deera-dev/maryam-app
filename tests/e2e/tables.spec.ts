@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Page, type TestInfo, test } from '@playwright/test'
 import { runSql } from '../run-sql'
 import {
   addBrand,
@@ -58,6 +58,20 @@ function addComparableFabrics(subdomain: string) {
   `)
 }
 
+async function expectTableToFit(page: Page, testInfo: TestInfo, name: string) {
+  await expectToFit(page, testInfo, name)
+  const spilling = await page
+    .locator('table')
+    .locator('th, td')
+    .evaluateAll((cells) =>
+      cells
+        .filter((cell) => cell.checkVisibility() && cell.clientWidth > 1)
+        .filter((cell) => cell.scrollWidth > cell.clientWidth + 1)
+        .map((cell) => cell.textContent),
+    )
+  expect(spilling).toEqual([])
+}
+
 test('lists turn into tables that fit every screen', async ({
   page,
   isMobile,
@@ -80,7 +94,7 @@ test('lists turn into tables that fit every screen', async ({
   await expect(
     fabrics.getByRole('columnheader', { name: 'Harga terakhir (Rp)' }),
   ).toBeVisible()
-  await expectToFit(page, testInfo, 'fabrics-table')
+  await expectTableToFit(page, testInfo, 'fabrics-table')
   await fabrics.getByRole('button', { name: 'Urutkan Sisa' }).click()
   await expect(
     page.getByRole('button', { name: 'Urutkan: Sisa terbanyak' }),
@@ -88,14 +102,14 @@ test('lists turn into tables that fit every screen', async ({
 
   await page.getByRole('link', { name: 'Masuk', exact: true }).click()
   await expect(page.getByRole('table', { name: 'Bahan masuk' })).toBeVisible()
-  await expectToFit(page, testInfo, 'lots-table')
+  await expectTableToFit(page, testInfo, 'lots-table')
 
   await page.goto('/supplies')
   await expect(page.getByRole('table', { name: 'Alat' })).toBeVisible()
-  await expectToFit(page, testInfo, 'supplies-table')
+  await expectTableToFit(page, testInfo, 'supplies-table')
   await page.getByRole('link', { name: 'Dibeli' }).click()
   await expect(page.getByRole('table', { name: 'Pembelian alat' })).toBeVisible()
-  await expectToFit(page, testInfo, 'purchases-table')
+  await expectTableToFit(page, testInfo, 'purchases-table')
   await page.getByRole('link', { name: 'Dipakai' }).click()
   await expect(page.getByText('Belum ada alat yang dicatat dipakai.')).toBeVisible()
   await expectToFit(page, testInfo, 'usages-empty')
@@ -104,10 +118,10 @@ test('lists turn into tables that fit every screen', async ({
   await page.evaluate(() => {
     document.documentElement.dataset.text = 'large'
   })
-  await expectToFit(page, testInfo, 'fabrics-table-large-text')
+  await expectTableToFit(page, testInfo, 'fabrics-table-large-text')
   if (!isMobile) {
     await page.setViewportSize({ width: 1024, height: 768 })
-    await expectToFit(page, testInfo, 'fabrics-table-1024-large-text')
+    await expectTableToFit(page, testInfo, 'fabrics-table-1024-large-text')
   }
   await fabrics.getByRole('link', { name: 'Brukat mawar' }).click()
   await expect(
@@ -135,6 +149,6 @@ test('the other lists fit as a table too', async ({ page }, testInfo) => {
   for (const [path, name, picture] of otherLists) {
     await page.goto(path)
     await expect(page.getByRole('table', { name })).toBeVisible()
-    await expectToFit(page, testInfo, `${picture}-table`)
+    await expectTableToFit(page, testInfo, `${picture}-table`)
   }
 })
