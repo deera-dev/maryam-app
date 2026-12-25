@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
+import { watchDownloads } from '../../../tests/downloaded-file'
 import { openPayroll } from '../../../tests/fake-payroll'
 import { bookRange, readBookSearch } from './book-search'
 
@@ -59,27 +60,13 @@ it('prints a book over several pages and changes its dates', async () => {
 it('downloads the transfers of locked slips', async () => {
   const { state, user } = openPayroll('/')
   state.status = 'unpaid'
-  const made: Blob[] = []
-  vi.stubGlobal(
-    'URL',
-    Object.assign(URL, {
-      createObjectURL: (file: Blob) => {
-        made.push(file)
-        return 'blob:transfers'
-      },
-      revokeObjectURL: vi.fn(),
-    }),
-  )
-  const click = vi
-    .spyOn(HTMLAnchorElement.prototype, 'click')
-    .mockImplementation(() => {})
+  const downloads = watchDownloads()
   user.history.push('/payroll')
   await user.click(await screen.findByRole('button', { name: 'Unduh daftar transfer' }))
-  expect(click).toHaveBeenCalledOnce()
-  expect(await made[0]?.text()).toContain(
-    "NT-2612-0001;29;Sari;Bank Contoh;'000111222;Sari;37000;Belum dibayar",
+  expect(downloads.files).toHaveLength(1)
+  expect(await downloads.lines()).toContain(
+    "NT-2612-0001;29;Sari;Bank Contoh;'000111222;Sari;37000;Belum dibayar;15;30000;3000;5000;1000;0",
   )
-  click.mockRestore()
 })
 
 it('reads the dates of a book safely', () => {

@@ -4,7 +4,7 @@ const separator = ';'
 
 function writeCell(value: Cell) {
   if (value === null) return ''
-  if (typeof value === 'number') return String(value)
+  if (typeof value === 'number') return String(value).replace('.', ',')
   const text = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value
   return /[";\n\r]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text
 }
