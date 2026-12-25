@@ -543,12 +543,12 @@ begin
     and checked.remaining > 0
     and (
       after_id is null
-      or (cards.handed_in_on, cards.handed_in_at, cards.id) > (
-        select last_seen.handed_in_on, last_seen.handed_in_at, last_seen.id
+      or (cards.handed_in_on, cards.handed_in_at, cards.number, cards.id) > (
+        select last_seen.handed_in_on, last_seen.handed_in_at, last_seen.number, last_seen.id
         from public.sewing_cards as last_seen where last_seen.id = after_id
       )
     )
-  order by cards.handed_in_on, cards.handed_in_at, cards.id
+  order by cards.handed_in_on, cards.handed_in_at, cards.number, cards.id
   limit least(greatest(page_size, 1), 100);
 end
 $$;
