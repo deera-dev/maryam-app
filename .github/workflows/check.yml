@@ -43,6 +43,7 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329,55320-55329
       - run: pnpm db:start
       - run: pnpm test:db
       - run: pnpm test:api
