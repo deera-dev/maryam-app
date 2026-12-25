@@ -2,7 +2,9 @@ import type { z } from 'zod'
 import { callFunction } from '@/lib/call-function'
 import type { AppClient } from '@/lib/supabase'
 import type { StaffBrand } from '@/shared/current-staff'
-import type { signInRules, signUpRules } from './form-rules'
+import type { ownPasswordRules, signInRules, signUpRules } from './form-rules'
+
+type OwnPassword = z.infer<typeof ownPasswordRules>
 
 const defaultIdleMinutes = 12 * 60
 
@@ -21,6 +23,14 @@ export function signUp(client: AppClient, request: z.infer<typeof signUpRules>) 
     password: request.password,
     brand_subdomain: request.brandSubdomain,
   })
+}
+
+export async function changeOwnPassword(client: AppClient, password: OwnPassword) {
+  const { error } = await client.auth.updateUser({
+    password: password.next,
+    current_password: password.current,
+  })
+  if (error) throw error
 }
 
 async function loadBrands(client: AppClient): Promise<StaffBrand[]> {

@@ -12,3 +12,8 @@ export const signUpRules = z.object({
   password: newPasswordRule,
   brandSubdomain: z.string().min(1, messages.check.required),
 })
+
+export const ownPasswordRules = z.object({
+  current: z.string().min(1, messages.check.required),
+  next: newPasswordRule,
+})

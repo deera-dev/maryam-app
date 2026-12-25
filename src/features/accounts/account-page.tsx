@@ -6,6 +6,7 @@ import { themeChoices, useDisplayChoice } from '@/shared/display/display-choice'
 import { messages } from '@/shared/messages'
 import { ReportProblem } from '@/shared/report-problem/report-problem'
 import { ScreenMessage } from '@/shared/screen-message'
+import { ChangePassword } from './change-password'
 import { ChoiceRow, rowClasses } from './choice-row'
 import { SignOutButton } from './sign-out-button'
 
@@ -25,6 +26,7 @@ export function AccountPage() {
           <span className="font-semibold">{messages.drafts.title}</span>
           <ChevronRight aria-hidden className="size-5 shrink-0 text-muted-foreground" />
         </Link>
+        <ChangePassword />
         {chooseBrand ? (
           <ChoiceRow
             name="brand"
