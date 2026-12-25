@@ -4,13 +4,11 @@ import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { formatMoment } from '@/shared/format'
 import { ListScreen } from '@/shared/list/list-screen'
+import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
 import { listDrafts } from './draft-list'
 
 const texts = messages.drafts
-
-const toOptions = (labels: Record<string, string>) =>
-  Object.entries(labels).map(([value, label]) => ({ value, label }))
 
 const filters = [
   { id: 'forms' as const, label: texts.form, options: toOptions(texts.forms) },

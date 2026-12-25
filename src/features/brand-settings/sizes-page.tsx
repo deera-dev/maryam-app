@@ -4,11 +4,11 @@ import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { ListScreen } from '@/shared/list/list-screen'
 import { messages } from '@/shared/messages'
+import { RecordRow, rowClasses } from '@/shared/records/record-row'
+import { RoleOnly } from '@/shared/records/role-only'
+import { statusFilter } from '@/shared/records/status-filter'
 import { Button } from '@/shared/ui/button'
-import { ManagerOnly } from './manager-only'
 import { listSizes } from './master-requests'
-import { statusFilter } from './master-status'
-import { rowClasses, SettingsRow } from './settings-row'
 
 const texts = messages.size
 
@@ -17,7 +17,7 @@ export function SizesPage() {
   const { brand } = useCurrentStaff()
 
   return (
-    <ManagerOnly title={texts.title}>
+    <RoleOnly title={texts.title}>
       <ListScreen
         key={brand.id}
         screen="sizes"
@@ -48,10 +48,10 @@ export function SizesPage() {
             params={{ sizeId: row.id }}
             className={rowClasses}
           >
-            <SettingsRow name={row.name} archived={row.archived_at !== null} />
+            <RecordRow name={row.name} archived={row.archived_at !== null} />
           </Link>
         )}
       </ListScreen>
-    </ManagerOnly>
+    </RoleOnly>
   )
 }

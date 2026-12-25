@@ -55,6 +55,17 @@ Status akun dan hak akses staf ditulis lewat RPC, satu transaksi per kejadian: `
 
 Lokasi dan ukuran ditulis lewat `save_location`, `set_location_archived`, `save_size`, `set_size_archived`, dan `order_sizes`, dibaca lewat `list_locations` dan `list_sizes`. Aturannya di `docs/keputusan/2026-12-25-lokasi-dan-ukuran.md`.
 
+## Supplier dan uang
+
+| Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
+|---|---|---|---|
+| `suppliers` | `name`, `phone`, `address` | Semua staf brand itu | Gudang bahan, keuangan, admin, owner |
+| `cash_accounts` | `name`, `kind` (`cash_drawer`, `bank_account`), `location_id` untuk laci toko | Semua staf brand itu | Admin dan owner |
+| `cash_movements` | `cash_account_id`, `amount` (masuk plus, keluar minus), `occurred_on`, `document_number`, asal, `reversed_movement_id` | Owner dan keuangan | Hanya fungsi pencatat |
+| `payables` | `supplier_id`, `amount`, `incurred_on`, `due_date`, `document_number`, asal, status batal | Owner dan keuangan | Hanya fungsi pencatat |
+
+Aturannya di `docs/keputusan/2026-12-25-supplier-dan-akun-kas.md`.
+
 ## Kode model
 
 `<inisial>-<nomor 3 digit>-<singkatan bahan utama>`, contoh `W-002-VCS`.

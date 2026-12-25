@@ -1,13 +1,19 @@
 import { screen, within } from '@testing-library/react'
+import type { StaffBrand } from '@/shared/current-staff'
 import { fakeDrafts } from './fake-drafts'
 import { fakeSupabase, sampleBrand } from './fake-supabase'
 
-type Row = {
+type Row = Record<string, unknown> & {
   id: string
   name: string
   archived_at: string | null
-  kind?: string
-  address?: string | null
+}
+
+const tables = {
+  locations: 'location',
+  sizes: 'size',
+  suppliers: 'supplier',
+  cash_accounts: 'cash_account',
 }
 type Body = Record<string, never> & {
   search: string
@@ -16,14 +22,18 @@ type Body = Record<string, never> & {
   archived: boolean
 }
 
-export function fakeMasters(table: 'locations' | 'sizes', rows: Row[]) {
+export function fakeMasters(
+  table: keyof typeof tables,
+  rows: Row[],
+  brand: Partial<StaffBrand> = { roles: ['admin'] },
+) {
   const drafts = fakeDrafts()
   const others: Record<string, unknown>[] = []
   let refusal: [unknown, number] | null = null
-  const one = table === 'locations' ? 'location' : 'size'
+  const one = tables[table]
 
   const server = fakeSupabase({
-    brands: [sampleBrand({ roles: ['admin'] })],
+    brands: [sampleBrand(brand)],
     answers: {
       ...drafts.answers,
       'POST /rest/v1/rpc/list_drafts': () => [others],

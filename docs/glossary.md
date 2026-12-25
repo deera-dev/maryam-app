@@ -77,6 +77,10 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Penjualan / struk | `sale` / `receipt` | |
 | Pembeli | `customer` | |
 | Utang tempo / bayar tempo | `payable` / `payable_payment` | Utang ke supplier dan cicilannya |
+| Laci kasir / rekening bank | `cash_drawer` / `bank_account` | Jenis akun kas |
+| Uang masuk dan keluar | `cash_movement` | Satu baris per kejadian. Masuk plus, keluar minus |
+| Baris balik | `reversed_movement_id` | Baris kas yang membatalkan baris lain |
+| Asal uang | `money_source` | Kejadian yang menulis kas atau utang, misal pembelian |
 | Staf | `staff` | Bentuk tunggal dan jamaknya sama |
 | Pekerja | `worker` | Penjahit atau pekerja finishing, bukan staf |
 | Peran / izin | `role` / `permission` | |
@@ -105,7 +109,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Dokumen | Folder di `src/features/` |
 |---|---|
 | `akun.md` | `accounts`, `brand-settings` |
-| `bahan.md` | `fabrics` |
+| `bahan.md` | `fabrics`, `suppliers` |
 | `alat.md` | `supplies` |
 | `cutting.md` | `cutting` |
 | `hpp.md` | `cogs` |

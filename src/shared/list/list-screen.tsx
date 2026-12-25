@@ -26,7 +26,7 @@ type ListScreenProps<
   screen: string
   title: string
   searchLabel: string
-  sorts: Record<Sort, string>
+  sorts: Partial<Record<Sort, string>>
   filters: ListFilter<FilterId>[]
   queryKey: QueryKey
   loadPage: (page: ListPage<Sort, FilterId>) => Promise<Row[]>

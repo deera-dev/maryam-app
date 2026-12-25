@@ -198,6 +198,134 @@ export type Database = {
           },
         ]
       }
+      cash_accounts: {
+        Row: {
+          archived_at: string | null
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: Database['public']['Enums']['cash_account_kind']
+          location_id: string | null
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind: Database['public']['Enums']['cash_account_kind']
+          location_id?: string | null
+          name: string
+        }
+        Update: {
+          archived_at?: string | null
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: Database['public']['Enums']['cash_account_kind']
+          location_id?: string | null
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'cash_accounts_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cash_accounts_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cash_accounts_location_id_brand_id_fkey'
+            columns: ['location_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'locations'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      cash_movements: {
+        Row: {
+          amount: number
+          brand_id: string
+          cash_account_id: string
+          created_at: string
+          created_by: string | null
+          document_number: string
+          id: string
+          occurred_on: string
+          reversed_movement_id: string | null
+          source_id: string
+          source_type: Database['public']['Enums']['money_source']
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          brand_id: string
+          cash_account_id: string
+          created_at?: string
+          created_by?: string | null
+          document_number: string
+          id?: string
+          occurred_on: string
+          reversed_movement_id?: string | null
+          source_id: string
+          source_type: Database['public']['Enums']['money_source']
+        }
+        Update: {
+          amount?: number
+          brand_id?: string
+          cash_account_id?: string
+          created_at?: string
+          created_by?: string | null
+          document_number?: string
+          id?: string
+          occurred_on?: string
+          reversed_movement_id?: string | null
+          source_id?: string
+          source_type?: Database['public']['Enums']['money_source']
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'cash_movements_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cash_movements_cash_account_id_brand_id_fkey'
+            columns: ['cash_account_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'cash_accounts'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'cash_movements_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cash_movements_reversed_movement_id_brand_id_fkey'
+            columns: ['reversed_movement_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'cash_movements'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
       companies: {
         Row: {
           created_at: string
@@ -448,6 +576,87 @@ export type Database = {
           {
             foreignKeyName: 'locations_created_by_fkey'
             columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      payables: {
+        Row: {
+          amount: number
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          document_number: string
+          due_date: string
+          id: string
+          incurred_on: string
+          source_id: string
+          source_type: Database['public']['Enums']['money_source']
+          supplier_id: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          document_number: string
+          due_date: string
+          id?: string
+          incurred_on: string
+          source_id: string
+          source_type: Database['public']['Enums']['money_source']
+          supplier_id: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          amount?: number
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          document_number?: string
+          due_date?: string
+          id?: string
+          incurred_on?: string
+          source_id?: string
+          source_type?: Database['public']['Enums']['money_source']
+          supplier_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'payables_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'payables_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'payables_supplier_id_brand_id_fkey'
+            columns: ['supplier_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'suppliers'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'payables_voided_by_fkey'
+            columns: ['voided_by']
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id']
@@ -775,6 +984,55 @@ export type Database = {
           },
         ]
       }
+      suppliers: {
+        Row: {
+          address: string | null
+          archived_at: string | null
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          phone: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          archived_at?: string | null
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          phone?: string | null
+        }
+        Update: {
+          address?: string | null
+          archived_at?: string | null
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          phone?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'suppliers_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'suppliers_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -845,6 +1103,25 @@ export type Database = {
       leave_draft: {
         Args: { content?: Json; draft_id: string; editing_key: string }
         Returns: string
+      }
+      list_cash_accounts: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_kinds?: Database['public']['Enums']['cash_account_kind'][]
+          only_statuses?: Database['public']['Enums']['master_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['cash_account_sort']
+        }
+        Returns: {
+          archived_at: string
+          balance: number
+          id: string
+          kind: Database['public']['Enums']['cash_account_kind']
+          location_name: string
+          name: string
+        }[]
       }
       list_drafts: {
         Args: { brand_id: string; only_form?: string }
@@ -932,6 +1209,24 @@ export type Database = {
           roles: Database['public']['Enums']['staff_role'][]
           status: Database['public']['Enums']['staff_status']
           username: string
+        }[]
+      }
+      list_suppliers: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_statuses?: Database['public']['Enums']['master_status'][]
+          only_with_debt?: boolean
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['supplier_sort']
+        }
+        Returns: {
+          archived_at: string
+          debt: number
+          id: string
+          name: string
+          phone: string
         }[]
       }
       my_account: {
@@ -1023,6 +1318,18 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_cash_account: {
+        Args: {
+          brand_id: string
+          cash_account_id: string
+          draft_id?: string
+          editing_key?: string
+          kind: Database['public']['Enums']['cash_account_kind']
+          location_id?: string
+          name: string
+        }
+        Returns: undefined
+      }
       save_draft: {
         Args: { content?: Json; draft_id: string; editing_key: string }
         Returns: string
@@ -1059,6 +1366,22 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_supplier: {
+        Args: {
+          address: string
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          name: string
+          phone: string
+          supplier_id: string
+        }
+        Returns: undefined
+      }
+      set_cash_account_archived: {
+        Args: { archived: boolean; cash_account_id: string }
+        Returns: undefined
+      }
       set_location_archived: {
         Args: { archived: boolean; location_id: string }
         Returns: undefined
@@ -1075,6 +1398,10 @@ export type Database = {
           roles: Database['public']['Enums']['staff_role'][]
           staff_id: string
         }
+        Returns: undefined
+      }
+      set_supplier_archived: {
+        Args: { archived: boolean; supplier_id: string }
         Returns: undefined
       }
       start_draft: {
@@ -1099,10 +1426,13 @@ export type Database = {
         | 'void'
         | 'permission'
         | 'delete'
+      cash_account_kind: 'cash_drawer' | 'bank_account'
+      cash_account_sort: 'name' | 'newest'
       document_type: 'delivery_note' | 'receipt' | 'payment_slip'
       location_kind: 'fabric_warehouse' | 'finished_goods_warehouse' | 'store'
       location_sort: 'name' | 'newest' | 'oldest'
       master_status: 'in_use' | 'archived'
+      money_source: 'purchase'
       problem_report_source: 'app' | 'whatsapp' | 'daily_lead'
       problem_report_status: 'new' | 'in_progress' | 'done'
       sign_up_answer: 'allowed' | 'too_many_attempts' | 'unknown_brand' | 'username_taken'
@@ -1119,6 +1449,7 @@ export type Database = {
         | 'finance'
       staff_sort: 'name' | 'newest' | 'oldest'
       staff_status: 'pending' | 'active' | 'closed'
+      supplier_sort: 'name' | 'debt'
       waiting_kind: 'staff_approval'
     }
     CompositeTypes: {
@@ -1246,10 +1577,13 @@ export const Constants = {
         'permission',
         'delete',
       ],
+      cash_account_kind: ['cash_drawer', 'bank_account'],
+      cash_account_sort: ['name', 'newest'],
       document_type: ['delivery_note', 'receipt', 'payment_slip'],
       location_kind: ['fabric_warehouse', 'finished_goods_warehouse', 'store'],
       location_sort: ['name', 'newest', 'oldest'],
       master_status: ['in_use', 'archived'],
+      money_source: ['purchase'],
       problem_report_source: ['app', 'whatsapp', 'daily_lead'],
       problem_report_status: ['new', 'in_progress', 'done'],
       sign_up_answer: ['allowed', 'too_many_attempts', 'unknown_brand', 'username_taken'],
@@ -1267,6 +1601,7 @@ export const Constants = {
       ],
       staff_sort: ['name', 'newest', 'oldest'],
       staff_status: ['pending', 'active', 'closed'],
+      supplier_sort: ['name', 'debt'],
       waiting_kind: ['staff_approval'],
     },
   },

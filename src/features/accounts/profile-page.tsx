@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { type AppClient, useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { DraftForm, type DraftKey } from '@/shared/drafts/draft-form'
+import { optionalPhone, requiredText } from '@/shared/form-rules'
 import { Loading } from '@/shared/loading'
 import { messages } from '@/shared/messages'
 import { RetryMessage } from '@/shared/retry-message'
@@ -11,15 +12,8 @@ import { ScreenMessage } from '@/shared/screen-message'
 import { FormField } from '@/shared/ui/form-field'
 
 const profileRules = z.object({
-  full_name: z
-    .string()
-    .trim()
-    .min(1, messages.check.required)
-    .max(100, messages.check.tooLong),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^$|^[0-9+][0-9 -]{7,19}$/, messages.profile.checkPhone),
+  full_name: requiredText(100),
+  phone: optionalPhone,
   birth_date: z
     .string()
     .refine(

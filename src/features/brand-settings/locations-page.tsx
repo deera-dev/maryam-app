@@ -3,19 +3,20 @@ import { Plus } from 'lucide-react'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { ListScreen } from '@/shared/list/list-screen'
+import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
+import { RecordRow, rowClasses } from '@/shared/records/record-row'
+import { RoleOnly } from '@/shared/records/role-only'
+import { statusFilter } from '@/shared/records/status-filter'
 import { Button } from '@/shared/ui/button'
-import { ManagerOnly } from './manager-only'
 import { listLocations } from './master-requests'
-import { statusFilter } from './master-status'
-import { rowClasses, SettingsRow } from './settings-row'
 
 const texts = messages.location
 
 const kinds = {
   id: 'kinds' as const,
   label: texts.kind,
-  options: Object.entries(texts.kinds).map(([value, label]) => ({ value, label })),
+  options: toOptions(texts.kinds),
 }
 
 export function LocationsPage() {
@@ -23,7 +24,7 @@ export function LocationsPage() {
   const { brand } = useCurrentStaff()
 
   return (
-    <ManagerOnly title={texts.title}>
+    <RoleOnly title={texts.title}>
       <ListScreen
         key={brand.id}
         screen="locations"
@@ -51,7 +52,7 @@ export function LocationsPage() {
             params={{ locationId: row.id }}
             className={rowClasses}
           >
-            <SettingsRow
+            <RecordRow
               name={row.name}
               detail={[texts.kinds[row.kind], row.address].filter(Boolean).join(' · ')}
               archived={row.archived_at !== null}
@@ -59,6 +60,6 @@ export function LocationsPage() {
           </Link>
         )}
       </ListScreen>
-    </ManagerOnly>
+    </RoleOnly>
   )
 }

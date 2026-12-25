@@ -5,6 +5,7 @@ import {
   type RouterHistory,
 } from '@tanstack/react-router'
 import { readListSearch } from '@/shared/list/use-list-choices'
+import { materialRoutes } from './material-routes'
 import { HomePage } from './navigation/home-page'
 import { MenuPage } from './navigation/menu-page'
 import { HistoryPage, TaskPage } from './navigation/soon-page'
@@ -81,6 +82,7 @@ const routeTree = rootRoute.addChildren([
           'DraftsPage',
         ),
       }),
+      ...materialRoutes,
       ...settingsRoutes,
     ]),
   ]),

@@ -80,4 +80,30 @@ export const settingsRoutes = [
       'SizePage',
     ),
   }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/cash-accounts',
+    validateSearch: readListSearch,
+    component: lazyRouteComponent(
+      () => import('@/features/brand-settings/cash-accounts-page'),
+      'CashAccountsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/cash-accounts/new',
+    validateSearch: readDraftSearch,
+    component: lazyRouteComponent(
+      () => import('@/features/brand-settings/new-cash-account-page'),
+      'NewCashAccountPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/cash-accounts/$cashAccountId',
+    component: lazyRouteComponent(
+      () => import('@/features/brand-settings/cash-account-page'),
+      'CashAccountPage',
+    ),
+  }),
 ] as const

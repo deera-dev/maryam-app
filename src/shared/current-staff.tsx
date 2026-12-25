@@ -29,3 +29,11 @@ export function useCurrentStaff() {
 export function managesBrand({ is_owner, roles }: StaffBrand) {
   return is_owner || roles.includes('admin')
 }
+
+export function holdsRole(brand: StaffBrand, roles: StaffRole[]) {
+  return managesBrand(brand) || roles.some((role) => brand.roles.includes(role))
+}
+
+export function seesMoney({ is_owner, roles }: StaffBrand) {
+  return is_owner || roles.includes('finance')
+}

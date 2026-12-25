@@ -1,40 +1,26 @@
-import { Link, useNavigate, useSearch } from '@tanstack/react-router'
-import { useCurrentStaff } from '@/shared/current-staff'
-import { OtherDrafts } from '@/shared/drafts/other-drafts'
+import { useNavigate } from '@tanstack/react-router'
 import { messages } from '@/shared/messages'
-import { ScreenMessage } from '@/shared/screen-message'
+import { NewRecordPage } from '@/shared/records/new-record-page'
 import { LocationForm } from './location-form'
-import { BackLink, ManagerOnly } from './manager-only'
-import { rowClasses, SettingsRow } from './settings-row'
-
-const texts = messages.location
 
 export function NewLocationPage() {
   const navigate = useNavigate()
-  const { brand } = useCurrentStaff()
-  const { draft }: { draft?: string } = useSearch({ strict: false })
 
   return (
-    <ManagerOnly title={texts.add}>
-      <BackLink to="/settings/locations">{texts.title}</BackLink>
-      <ScreenMessage title={texts.add}>
+    <NewRecordPage
+      title={messages.location.add}
+      formName="location"
+      page="/settings/locations/new"
+      listPage="/settings/locations"
+      listTitle={messages.location.title}
+    >
+      {(draftId) => (
         <LocationForm
           locationId={null}
-          draftId={draft}
+          draftId={draftId}
           onSaved={() => navigate({ to: '/settings/locations', replace: true })}
         />
-        <OtherDrafts brandId={brand.id} formName="location">
-          {(id, text) => (
-            <Link
-              to="/settings/locations/new"
-              search={{ draft: id }}
-              className={rowClasses}
-            >
-              <SettingsRow name={text} />
-            </Link>
-          )}
-        </OtherDrafts>
-      </ScreenMessage>
-    </ManagerOnly>
+      )}
+    </NewRecordPage>
   )
 }

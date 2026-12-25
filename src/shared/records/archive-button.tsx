@@ -4,7 +4,7 @@ import { readErrorCode } from '@/shared/error-messages'
 import { messages } from '@/shared/messages'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
-import { refreshMasters } from './refresh-masters'
+import { refreshRecords } from './refresh-records'
 
 type ArchiveButtonProps = {
   archived: boolean
@@ -23,7 +23,7 @@ export function ArchiveButton({ archived, duplicateText, change }: ArchiveButton
           onClick: () => archive.mutate(!next),
         },
       }),
-    onSettled: () => refreshMasters(queryClient),
+    onSettled: () => refreshRecords(queryClient),
   })
   const isDuplicate = readErrorCode(archive.error) === '23505'
 

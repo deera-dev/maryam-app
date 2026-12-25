@@ -1,0 +1,15 @@
+import { z } from 'zod'
+import { messages } from './messages'
+
+export function requiredText(longest: number) {
+  return z
+    .string()
+    .trim()
+    .min(1, messages.check.required)
+    .max(longest, messages.check.tooLong)
+}
+
+export const optionalPhone = z
+  .string()
+  .trim()
+  .regex(/^$|^[0-9+][0-9 -]{7,19}$/, messages.check.phone)
