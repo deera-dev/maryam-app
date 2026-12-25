@@ -3,6 +3,8 @@ import { messages } from '@/shared/messages'
 import { RetryPage } from '@/shared/retry-message'
 import { ScreenMessage } from '@/shared/screen-message'
 import { Button } from '@/shared/ui/button'
+import { MissingPageError } from './lazy-page'
+import { MissingPage } from './missing-page'
 
 export function NotFoundPage() {
   return (
@@ -18,5 +20,6 @@ export function ErrorPage({
   error,
   reset,
 }: Pick<ErrorComponentProps, 'error' | 'reset'>) {
+  if (error instanceof MissingPageError) return <MissingPage error={error} />
   return <RetryPage error={error} onRetry={reset} />
 }

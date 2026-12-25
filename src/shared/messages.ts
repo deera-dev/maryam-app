@@ -1854,6 +1854,10 @@ export const messages = {
     generic: 'Ada yang tidak beres. Coba lagi.',
     retry: 'Coba lagi',
     offline: 'Internet putus. Sambungkan lagi, lalu coba lagi.',
+    pageMissing: 'Aplikasinya baru diperbarui. Muat ulang untuk lanjut.',
+    reload: 'Muat ulang',
+    starting: 'Sebentar, aplikasinya dibuka lagi.',
+    notStarted: 'Aplikasinya belum bisa dibuka. Cek internetnya, lalu coba lagi.',
     wrongCredentials: 'Nama pengguna atau kata sandi salah.',
     tooManyAttempts: 'Terlalu sering dicoba. Tunggu 15 menit, lalu coba lagi.',
     tooManySignUps:

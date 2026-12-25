@@ -17,12 +17,18 @@ const beatDelay = 45_000
 const longestWait = 3000
 
 const leaving = new Set<Promise<unknown>>()
+const unsent = new Set<string>()
 
 const wait = (delay: number) => new Promise((resolve) => setTimeout(resolve, delay))
 
 export async function waitForLeaving() {
   await wait(0)
   await Promise.race([Promise.allSettled(leaving), wait(longestWait)])
+}
+
+export async function areDraftsKept() {
+  await waitForLeaving()
+  return leaving.size === 0 && unsent.size === 0
 }
 
 export class LostDraftError extends Error {
@@ -75,12 +81,14 @@ export function createDraftKeeper({ server, draftId, original, onLeft }: KeeperO
         outcome = await server[action](id, content ?? undefined)
       }
       failure = null
+      unsent.delete(id)
       settleOutcome(outcome)
     } catch (error) {
       failure = error
       pending ??= content
       const isOffline = isConnectionError(error)
       if (pending) show(isOffline ? 'offline' : 'refused')
+      if (isOffline && action === 'leave') unsent.add(id)
       if (isOffline || action === 'save') schedule(action, retryDelay)
     }
   }
