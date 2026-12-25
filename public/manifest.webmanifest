@@ -1,9 +1,11 @@
 {
+  "id": "/",
   "name": "Maryam Premium",
   "short_name": "Maryam",
   "lang": "id",
   "start_url": "/",
-  "display": "browser",
+  "scope": "/",
+  "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#892356",
   "icons": [

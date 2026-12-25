@@ -5,12 +5,14 @@ import { App } from '@/app/app'
 import { parseEnv } from '@/lib/env'
 import { createAppClient } from '@/lib/supabase'
 import { applyDisplayChoice, matchBrowserBar } from '@/shared/display/display-choice'
+import { watchInstall } from '@/shared/install/install-way'
 import { applyRememberedBrandColor } from '@/shared/theme/use-brand-color'
 import '@/app/styles.css'
 
 config({ jitless: true })
 applyRememberedBrandColor()
 applyDisplayChoice()
+watchInstall()
 window
   .matchMedia('(prefers-color-scheme: dark)')
   .addEventListener('change', matchBrowserBar)
