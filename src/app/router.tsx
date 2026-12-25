@@ -14,6 +14,7 @@ import { ErrorPage, NotFoundPage } from './pages'
 import { settingsRoutes } from './settings-routes'
 import { printCardsRoute, sewingRoutes } from './sewing-routes'
 import { rootRoute, shellRoute, signedInRoute } from './shell-routes'
+import { stockRoutes } from './stock-routes'
 import { supplyRoutes } from './supply-routes'
 
 const routeTree = rootRoute.addChildren([
@@ -88,6 +89,7 @@ const routeTree = rootRoute.addChildren([
       ...materialRoutes,
       ...supplyRoutes,
       ...cuttingRoutes,
+      ...stockRoutes,
       ...sewingRoutes,
       ...settingsRoutes,
     ]),

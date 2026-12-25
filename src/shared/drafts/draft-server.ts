@@ -25,6 +25,8 @@ export type FormName =
   | 'reject_reason'
   | 'cutting'
   | 'supply_usage'
+  | 'past_model'
+  | 'opening_stock'
 export type DraftContent = Record<string, string>
 export type DraftTarget = {
   brandId: string

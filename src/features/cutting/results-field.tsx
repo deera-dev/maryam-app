@@ -1,11 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 import { useClient } from '@/lib/supabase'
-import { useCurrentStaff } from '@/shared/current-staff'
 import { getFabricStock } from '@/shared/fabrics/fabric-queries'
 import { formatNumber } from '@/shared/format'
 import { messages } from '@/shared/messages'
+import { useSizes } from '@/shared/records/use-sizes'
 import { FormField } from '@/shared/ui/form-field'
-import { listSizeChoices } from './cutting-requests'
 import { filledPieces, readPieces } from './cutting-rules'
 import { isUsed, readUsedFabrics } from './used-fabrics'
 
@@ -22,11 +21,7 @@ type ResultsFieldProps = {
 export function ResultsField(props: ResultsFieldProps) {
   const { fabrics, mainFabricId, value, error, onChange } = props
   const client = useClient()
-  const { brand } = useCurrentStaff()
-  const sizes = useQuery({
-    queryKey: ['sizes', 'choices', brand.id],
-    queryFn: () => listSizeChoices(client, brand.id),
-  })
+  const sizes = useSizes()
   const stock = useQuery({
     queryKey: ['fabrics', 'stock', mainFabricId],
     queryFn: () => getFabricStock(client, mainFabricId),

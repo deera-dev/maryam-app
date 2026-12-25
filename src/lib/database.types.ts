@@ -3815,6 +3815,23 @@ export type Database = {
           set_count: number
         }[]
       }
+      list_stock_models: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          in_stock_at?: string
+          page_size?: number
+          search?: string
+        }
+        Returns: {
+          code: string
+          cut_on: string
+          id: string
+          main_fabric_name: string
+          period_label: string
+          quantity: number
+        }[]
+      }
       list_stock_movements: {
         Args: {
           after_id?: string
