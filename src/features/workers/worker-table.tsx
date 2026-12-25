@@ -6,6 +6,14 @@ import type { WorkerRow } from './worker-requests'
 
 const texts = messages.worker
 
+export function describeKinds({ does_sewing, does_finishing, makes_samples }: WorkerRow) {
+  return joinFacts([
+    does_sewing && texts.kinds.sewing,
+    does_finishing && texts.kinds.finishing,
+    makes_samples && texts.kinds.samples,
+  ])
+}
+
 export const workerTable: ListTable<
   WorkerRow,
   Database['public']['Enums']['worker_sort']
@@ -26,12 +34,7 @@ export const workerTable: ListTable<
     {
       id: 'kinds',
       label: texts.kind,
-      text: ({ does_sewing, does_finishing, makes_samples }) =>
-        joinFacts([
-          does_sewing && texts.kinds.sewing,
-          does_finishing && texts.kinds.finishing,
-          makes_samples && texts.kinds.samples,
-        ]),
+      text: describeKinds,
     },
     { id: 'phone', label: texts.phone, text: ({ phone }) => phone },
   ],

@@ -3,6 +3,8 @@ import type { ReactNode } from 'react'
 import { cn } from '@/shared/cn'
 import type { IconName } from '@/shared/icons/shapes'
 import { ScreenHeader } from '@/shared/screen-header'
+import { DownloadList } from './download-list'
+import { type ListFile, loadEveryRow } from './list-file'
 import { ListResults } from './list-results'
 import type { ListTable } from './list-table'
 import { ListToolbar } from './list-toolbar'
@@ -33,6 +35,7 @@ type ListScreenProps<
   tools?: ReactNode
   top?: ReactNode
   table?: ListTable<Row, NoInfer<Sort>>
+  file?: ListFile<Row>
   isGrid?: boolean
   children: (row: Row) => ReactNode
 }
@@ -56,6 +59,7 @@ export function ListScreen<
   tools,
   top,
   table,
+  file,
   isGrid = false,
   children,
 }: ListScreenProps<Row, Sort, FilterId>) {
@@ -83,7 +87,23 @@ export function ListScreen<
         sorts={sorts}
         filters={filters}
         view={table ? view : null}
-        tools={tools}
+        tools={
+          <>
+            {tools}
+            {file && list.rows && list.rows.length > 0 ? (
+              <DownloadList
+                file={file}
+                loadRows={() =>
+                  loadEveryRow(loadPage, {
+                    search: choices.search,
+                    sort: choices.sort as Sort,
+                    chosen: choices.chosen,
+                  })
+                }
+              />
+            ) : null}
+          </>
+        }
       />
       {action ? <div className={floatingClasses}>{action}</div> : null}
       <ListResults

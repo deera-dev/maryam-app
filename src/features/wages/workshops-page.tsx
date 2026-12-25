@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { Plus } from 'lucide-react'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
+import { activeOrArchived, fileRows, keepDigits } from '@/shared/list/list-file'
 import { ListScreen } from '@/shared/list/list-screen'
 import { messages } from '@/shared/messages'
 import { RecordRow, rowClasses } from '@/shared/records/record-row'
@@ -30,6 +31,19 @@ export function WorkshopsPage() {
         queryKey={['sewing_workshops', brand.id]}
         loadPage={(page) => listWorkshops(client, brand.id, page)}
         empty={texts.empty}
+        file={{
+          name: 'tempat-jahit-luar',
+          toRows: (rows) =>
+            fileRows(
+              [
+                [texts.code, ({ code }) => code],
+                [texts.name, ({ name }) => name],
+                [texts.phone, ({ phone }) => keepDigits(phone)],
+                [messages.settings.statusLabel, activeOrArchived],
+              ],
+              rows,
+            ),
+        }}
         action={
           <Button asChild className="sm:self-start">
             <Link to="/settings/workshops/new">

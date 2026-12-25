@@ -7,6 +7,7 @@ import { messages } from '@/shared/messages'
 import { RoleOnly } from '@/shared/records/role-only'
 import { Button } from '@/shared/ui/button'
 import { canEditPrices } from './price-list-requests'
+import { productFileRows } from './product-file'
 import { listProducts } from './product-requests'
 import { productReaders } from './product-roles'
 import { ProductTile } from './product-tile'
@@ -50,6 +51,7 @@ function ProductList() {
           </Button>
         ) : null
       }
+      file={{ name: 'produk', toRows: productFileRows }}
       isGrid
     >
       {(product) => <ProductTile product={product} />}
