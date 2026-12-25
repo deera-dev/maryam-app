@@ -14,8 +14,8 @@ it.each<[StaffRole, string[]]>([
   [
     'admin',
     [
+      'Produk',
       'Staf',
-      'Model dan potongan',
       'Atur biaya model',
       'Beli alat',
       'Catat pemakaian alat',
@@ -30,10 +30,10 @@ it.each<[StaffRole, string[]]>([
       'Bahan dan sisanya',
       'Bahan masuk',
       'Supplier',
-      'Model dan potongan',
+      'Produk',
     ],
   ],
-  ['cutting', ['Catat potong', 'Model dan potongan']],
+  ['cutting', ['Catat potong', 'Produk']],
   [
     'sewing',
     [
@@ -46,16 +46,13 @@ it.each<[StaffRole, string[]]>([
     ],
   ],
   ['finishing', ['Terima setor', 'Catat kerja', 'Serahkan ke gudang']],
-  [
-    'cashier',
-    ['Jual', 'Retur', 'Tutup kas', 'Surat jalan', 'Stok barang jadi', 'Stok opname'],
-  ],
+  ['cashier', ['Jual', 'Retur', 'Tutup kas', 'Surat jalan', 'Produk', 'Stok opname']],
   [
     'distribution',
     [
       'Kirim barang',
       'Surat jalan',
-      'Stok barang jadi',
+      'Produk',
       'Mutasi stok',
       'Stok awal',
       'Stok opname',
@@ -91,10 +88,10 @@ it('shows the tasks of every role someone has, once', async () => {
   }).keepSignedIn()
   openApp('/')
   expect(await linksIn('Tugas')).toEqual([
+    'Produk',
     'Laporan hari ini',
     'Kas hari ini',
     'Staf',
-    'Model dan potongan',
     'Atur biaya model',
     'Beli alat',
     'Catat pemakaian alat',
@@ -103,7 +100,6 @@ it('shows the tasks of every role someone has, once', async () => {
     'Retur',
     'Tutup kas',
     'Surat jalan',
-    'Stok barang jadi',
     'Stok opname',
   ])
 })
@@ -116,12 +112,12 @@ it('gives only owners and admins the full menu', async () => {
     'Beranda',
     'Riwayat',
     'Akun',
+    'Produk',
+    'Stok opname',
     'Jual',
     'Retur',
     'Tutup kas',
     'Surat jalan',
-    'Stok barang jadi',
-    'Stok opname',
   ])
 })
 

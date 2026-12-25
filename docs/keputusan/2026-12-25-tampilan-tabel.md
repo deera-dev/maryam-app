@@ -9,3 +9,7 @@
 - Bahan jadi satu halaman (Sisa, Masuk) dan Alat jadi satu halaman (Sisa, Dibeli, Dipakai), sesuai susunan 10 menu yang dipilih Denny. Alamat lama tetap jalan.
 
 **Di database:** `list_fabrics` juga mengirim nama supplier, sisa per warna, harga terakhir, dan modal sisa. `list_supplies` mengirim batas minimum, harga terakhir, dan tanggal beli terakhir. Bahan masuk dan pembelian alat mengirim harga satuan. `list_supply_usages` bisa dicari, difilter tanggal, dan diurutkan. Izinnya tidak berubah: harga lewat `private.sees_price`, modal lewat izin lihat modal, dan yang tidak berhak menerima kosong.
+
+**Daftar yang punya tabel:** bahan, bahan masuk, alat, pembelian alat, pemakaian alat, supplier, akun kas, pekerja, kartu jahit, serahkan ke penjahit, bayar upah, kasbon, tambahan dan potongan, mutasi stok, stok awal, stok opname, dan surat jalan.
+
+**Yang tetap kartu:** produk (kata Denny bukan produk), daftar yang isinya cuma nama atau satu keterangan (warna, jenis, ukuran, lokasi, tukang potong, alasan reject, penjahit luar), staf, permintaan kata sandi, usulan potongan upah yang butuh keputusan per baris, dan buku kasbon satu orang.

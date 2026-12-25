@@ -2,9 +2,9 @@ import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { formatDayAndTime, formatNumber } from '@/shared/format'
 import { rowClasses } from '@/shared/records/record-row'
-import { describeSizes } from '@/shared/stock/stock-lines'
+import type { StockMovement } from './movement-queries'
 import { describeSource, sourcePage } from './movement-source'
-import type { StockMovement } from './stock-requests'
+import { describeSizes } from './stock-lines'
 
 type SourceLinkProps = { movement: StockMovement; children: ReactNode }
 

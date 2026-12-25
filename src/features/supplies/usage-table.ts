@@ -10,7 +10,7 @@ export const usageTable: ListTable<SupplyUsage, PurchaseSort> = {
   label: messages.cutting.code,
   name: ({ model_code }) => model_code,
   page: ({ product_model_id }) => ({
-    to: '/models/$modelId',
+    to: '/products/$modelId',
     params: { modelId: product_model_id },
   }),
   columns: [

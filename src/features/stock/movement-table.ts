@@ -1,9 +1,9 @@
 import { formatDayAndTime } from '@/shared/format'
 import { joinFacts, type ListTable } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
+import type { StockMovement } from '@/shared/stock/movement-queries'
+import { describeSource, sourcePage } from '@/shared/stock/movement-source'
 import { describeSizes } from '@/shared/stock/stock-lines'
-import { describeSource, sourcePage } from './movement-source'
-import type { StockMovement } from './stock-requests'
 
 const texts = messages.stockMovement
 

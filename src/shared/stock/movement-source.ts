@@ -1,6 +1,6 @@
 import type { RowPage } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
-import type { StockMovement } from './stock-requests'
+import type { StockMovement } from './movement-queries'
 
 const texts = messages.stockMovement
 

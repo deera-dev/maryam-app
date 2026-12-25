@@ -1,0 +1,102 @@
+import { useQuery } from '@tanstack/react-query'
+import { useParams } from '@tanstack/react-router'
+import { useClient } from '@/lib/supabase'
+import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
+import { RecordHistory } from '@/shared/history/record-history'
+import { LoadingPage } from '@/shared/loading'
+import { messages } from '@/shared/messages'
+import { cutReaders } from '@/shared/product-models/model-roles'
+import { BackLink, RoleOnly } from '@/shared/records/role-only'
+import { RetryPage } from '@/shared/retry-message'
+import { ScreenHeader } from '@/shared/screen-header'
+import { ScreenMessage } from '@/shared/screen-message'
+import { stockReaders } from '@/shared/stock/stock-roles'
+import { StatusBadge } from '@/shared/ui/status-badge'
+import { Tabs } from '@/shared/ui/tabs'
+import { ModelCost } from './model-cost'
+import { modelHistoryTables } from './model-history'
+import { getProductModelCost } from './model-requests'
+import { ProductCut } from './product-cut'
+import { ProductFacts } from './product-facts'
+import { productReaders } from './product-roles'
+import { ProductStock } from './product-stock'
+import { useProduct } from './use-product'
+
+const texts = messages.product
+
+export function ProductPage() {
+  const { modelId = '' } = useParams({ strict: false })
+  return (
+    <RoleOnly title={texts.title} roles={productReaders}>
+      <OpenProduct key={modelId} modelId={modelId} />
+    </RoleOnly>
+  )
+}
+
+function OpenProduct({ modelId }: { modelId: string }) {
+  const client = useClient()
+  const { brand } = useCurrentStaff()
+  const product = useProduct(modelId)
+  const cost = useQuery({
+    queryKey: ['product_models', 'cost', modelId],
+    queryFn: () => getProductModelCost(client, modelId),
+  })
+  const back = <BackLink to="/products">{texts.title}</BackLink>
+
+  if (product.data === undefined || cost.isPending) {
+    return product.isError ? (
+      <RetryPage error={product.error} onRetry={() => product.refetch()} />
+    ) : (
+      <LoadingPage />
+    )
+  }
+  if (product.data === null) {
+    return <ScreenMessage title={messages.settings.notFound} back={back} />
+  }
+  const { code, period_name, main_fabric_name, voided_at, archived_at } = product.data
+  const tabs = [
+    {
+      id: 'stock',
+      label: messages.stock.short,
+      content: <ProductStock modelId={modelId} />,
+      isShown: holdsRole(brand, stockReaders) && voided_at === null,
+    },
+    {
+      id: 'cut',
+      label: messages.productModel.title,
+      content: <ProductCut modelId={modelId} />,
+      isShown: holdsRole(brand, cutReaders),
+    },
+    {
+      id: 'cost',
+      label: messages.productModelCost.title,
+      content: cost.data ? <ModelCost cost={cost.data} /> : null,
+      isShown: Boolean(cost.data),
+    },
+    {
+      id: 'history',
+      label: messages.history.title,
+      content: (
+        <RecordHistory
+          table="product_models"
+          recordId={modelId}
+          tables={modelHistoryTables}
+        />
+      ),
+      isShown: true,
+    },
+  ]
+  return (
+    <section className="flex flex-col gap-5 pb-6">
+      <ScreenHeader title={code} isRecord back={back}>
+        <p>{`${main_fabric_name} · ${messages.productModel.period} ${period_name}`}</p>
+        {voided_at ? <StatusBadge status="voided" /> : null}
+        {archived_at && !voided_at ? (
+          <StatusBadge status="draft" label={messages.settings.status.archived} />
+        ) : null}
+      </ScreenHeader>
+      <ProductFacts product={product.data} />
+      <Tabs tabs={tabs.filter(({ isShown }) => isShown)} />
+    </section>
+  )
+}

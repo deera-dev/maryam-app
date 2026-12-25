@@ -49,6 +49,7 @@ type ListScreenProps<
   tools?: ReactNode
   top?: ReactNode
   table?: ListTable<Row, NoInfer<Sort>>
+  isGrid?: boolean
   children: (row: Row) => ReactNode
 }
 
@@ -72,6 +73,7 @@ export function ListScreen<
   tools,
   top,
   table,
+  isGrid = false,
   children,
 }: ListScreenProps<Row, Sort, FilterId>) {
   const choices = useListChoices({
@@ -114,7 +116,7 @@ export function ListScreen<
       {rows === undefined && list.isError ? (
         <RetryMessage error={list.error} onRetry={() => list.refetch()} />
       ) : null}
-      {rows === undefined && !list.isError ? <RowSkeleton /> : null}
+      {rows === undefined && !list.isError ? <RowSkeleton isGrid={isGrid} /> : null}
       {rows?.length === 0 && narrowed ? (
         <div className="flex flex-col items-start gap-4 py-6">
           <p>{messages.list.nothing}</p>
@@ -140,6 +142,7 @@ export function ListScreen<
           table={isTable ? table : null}
           sort={sort}
           onSort={choices.changeSort}
+          isGrid={isGrid}
         >
           {children}
         </ListRows>

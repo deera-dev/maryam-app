@@ -10,7 +10,7 @@ type UsageRowProps = { usage: SupplyUsage; namesSupply?: boolean }
 export function UsageRow({ usage, namesSupply = false }: UsageRowProps) {
   return (
     <Link
-      to="/models/$modelId"
+      to="/products/$modelId"
       params={{ modelId: usage.product_model_id }}
       className={rowClasses}
     >

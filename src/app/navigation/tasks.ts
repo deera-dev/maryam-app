@@ -5,16 +5,16 @@ export type TaskId = keyof typeof messages.task
 export type GroupId = keyof typeof messages.taskGroup
 
 const roleTasks: Record<StaffRole, TaskId[]> = {
-  admin: ['staff', 'productModels', 'modelCosts', 'buySupply', 'useSupply', 'supplies'],
+  admin: ['products', 'staff', 'modelCosts', 'buySupply', 'useSupply', 'supplies'],
   fabric_warehouse: [
     'receiveFabric',
     'recordCutting',
     'fabrics',
     'fabricLots',
     'suppliers',
-    'productModels',
+    'products',
   ],
-  cutting: ['recordCutting', 'productModels'],
+  cutting: ['recordCutting', 'products'],
   sewing: [
     'handToTailor',
     'receiveSewing',
@@ -24,11 +24,11 @@ const roleTasks: Record<StaffRole, TaskId[]> = {
     'workers',
   ],
   finishing: ['receiveSewing', 'recordFinishing', 'handToWarehouse'],
-  cashier: ['sell', 'takeReturn', 'closeCash', 'deliveries', 'stock', 'stockCounts'],
+  cashier: ['sell', 'takeReturn', 'closeCash', 'deliveries', 'products', 'stockCounts'],
   distribution: [
     'shipGoods',
     'deliveries',
-    'stock',
+    'products',
     'stockMovements',
     'openingStock',
     'stockCounts',
@@ -44,15 +44,16 @@ const roleTasks: Record<StaffRole, TaskId[]> = {
   ],
 }
 
-const ownerTasks: TaskId[] = ['todayReport', 'todayCash', 'staff']
+const ownerTasks: TaskId[] = ['products', 'todayReport', 'todayCash', 'staff']
 
 const ownerOnly = new Set<TaskId>(['passwordRequests'])
 
 const taskGroups: [GroupId, TaskId[]][] = [
+  ['stock', ['products', 'stockMovements', 'openingStock', 'stockCounts']],
   ['reports', ['todayReport', 'todayCash']],
   ['fabric', ['receiveFabric', 'fabrics', 'fabricLots', 'suppliers']],
   ['supplies', ['buySupply', 'useSupply', 'supplies', 'supplyPurchases']],
-  ['production', ['recordCutting', 'productModels', 'modelCosts']],
+  ['production', ['recordCutting', 'modelCosts']],
   [
     'sewing',
     [
@@ -65,7 +66,6 @@ const taskGroups: [GroupId, TaskId[]][] = [
     ],
   ],
   ['store', ['sell', 'takeReturn', 'closeCash', 'shipGoods', 'deliveries', 'newOrder']],
-  ['stock', ['stock', 'stockMovements', 'openingStock', 'stockCounts']],
   [
     'money',
     [

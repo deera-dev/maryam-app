@@ -35,7 +35,7 @@ Menyalin harga dan foto dibuat bersama modulnya, karena harga jual dan tempat me
 
 ## Layar
 
-- Catat potong di `/cutting`, daftar kode model di `/models`. Tombol "Model baru" di menu diganti "Model dan potongan", karena kode model lahir dari mencatat potong.
+- Catat potong di `/cutting`, daftar kode model di menu Produk (`/products`, lihat `2026-12-25-produk.md`), karena kode model lahir dari mencatat potong.
 - Pembagian lot, kekurangan kain, dan kode model yang akan dipakai dihitung database (`preview_cutting`) selama formulir diisi, supaya sama dengan yang disimpan.
 
 ## Pemakaian alat

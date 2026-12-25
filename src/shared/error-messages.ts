@@ -33,6 +33,8 @@ const byCode: Record<string, string> = {
   CT003: messages.error.notEnoughFabric,
   CT004: messages.error.missingPieces,
   CT005: messages.error.cuttingAlreadyVoided,
+  PD001: messages.product.photoNotStored,
+  unreadable_photo: messages.product.photoUnreadable,
   ST001: messages.error.notEnoughStock,
   ST002: messages.error.goodsLeft,
   ST003: messages.error.unknownItem,
