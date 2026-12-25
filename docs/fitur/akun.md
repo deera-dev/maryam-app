@@ -8,14 +8,16 @@ Dipakai: semua staf. Dibangun di minggu 1.
 
 Alur:
 1. Staf daftar dengan email, nama pengguna, dan kata sandi.
-2. Muncul di daftar "Menunggu" admin: "2 staf baru minta akses".
-3. Admin memilih peran (dan owner memilih izin khusus kalau perlu), lalu Setujui.
+2. Muncul di daftar "Menunggu" owner: "2 staf baru minta akses".
+3. Owner memilih peran, dan izin khusus kalau perlu, lalu Setujui.
 4. Staf masuk dan langsung melihat beranda perannya. Kasir langsung masuk ke layar kasir.
 5. Pertama kali masuk dengan akun asli, panduan singkat 3 sampai 5 langkah menunjukkan tombol peran itu.
 
 Sudah dibuat: daftar, masuk, lupa kata sandi, menunggu disetujui, dan keluar sendiri (`docs/keputusan/2026-12-25-daftar-dan-masuk.md`). Masuk cukup dengan kata sandi (`docs/keputusan/2026-12-25-kata-sandi-saja.md`). Kodenya di `src/features/accounts/`.
 
 Beranda dan menu per peran: `docs/keputusan/2026-12-25-beranda-dan-menu.md`. Kodenya di `src/app/navigation/`.
+
+Layar Staf: `src/features/staff/`, daftar, detail, setujui, peran, toko, izin khusus, tutup dan buka lagi akun, dan tab Riwayat. Aturannya di `docs/keputusan/2026-12-25-staf-daftar-dan-riwayat.md`.
 
 Isi lain:
 - Pengaturan brand: nama, logo, warna utama, subdomain, alamat, nomor WhatsApp, catatan kaki dokumen, daftar ukuran dan urutannya, awalan nomor dokumen, kategori uang, fitur aktif, jam dan isi notifikasi harian.

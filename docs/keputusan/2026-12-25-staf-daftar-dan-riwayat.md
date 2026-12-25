@@ -4,6 +4,8 @@ Menerapkan PRD 3.3, 4.1, 4.16, dan 4.17.
 
 ## Staf
 
+- **Keputusan Denny, 25 Desember:** staf punya akun lewat dua cara, daftar sendiri lalu disetujui owner, atau dibuatkan owner. Jadi yang menyetujui dan menolak pendaftar hanya owner. Admin melihat siapa yang menunggu, tapi database menolak kalau admin mencoba memberi peran, menyetujui, atau menolaknya.
+- Admin tetap mengatur peran dan toko staf yang sudah disetujui, dan menutup akunnya.
 - Menyetujui staf menulis peran, toko, izin khusus, dan status sekaligus. Kalau salah satu ditolak, semuanya batal.
 - Izin khusus hanya bisa diisi owner. Admin yang mengirimnya ditolak database, termasuk daftar kosong.
 - Admin mengatur staf di brand-nya saja. Peran di brand lain tidak terlihat dan tidak berubah.
@@ -35,6 +37,24 @@ Setiap daftar punya satu RPC `list_<nama>` dengan bentuk yang sama:
 - Data yang diarsip tidak ikut kecuali filternya dipilih.
 - Baris berikutnya diambil dari posisi baris terakhir, bukan dari nomor halaman, supaya tidak ada baris yang terlewat saat data bertambah.
 
+## Layar daftar
+
+Pakai `ListScreen` dari `src/shared/list/list-screen.tsx`. Contoh lengkapnya `src/features/staff/staff-page.tsx`.
+
+| Isian | Isi |
+|---|---|
+| `screen` | Nama layar, kunci untuk mengingat pilihan |
+| `sorts` | Teks tiap urutan. Yang pertama jadi pilihan awal |
+| `filters` | Daftar filter: `id`, `label`, `options` |
+| `queryKey` | Kunci cache, selalu memuat brand |
+| `loadPage` | Memanggil RPC dengan `search`, `sort`, `chosen`, `after_id`, `page_size` |
+| `children` | Tampilan satu baris |
+
+- Alamat halamannya memakai `validateSearch: readListSearch`, karena kata yang dicari ada di alamat. Kembali dari detail tidak mengulang pencarian.
+- **[Default]** Pilihan filter dan urutan diingat di HP itu, terpisah untuk tiap staf dan tiap layar. Kata yang dicari tidak diingat. Pilihan lain: disimpan di database supaya ikut pindah HP. Tidak dipakai, karena daftarnya jadi menunggu pilihan itu dimuat dulu.
+- Baris berikutnya dimuat sebelum ujung daftar terlihat. Tombol Tampilkan lagi tetap ada untuk yang memakai pembaca layar atau kalau muatnya gagal.
+- Filter tanggal belum ada. Ditambahkan di `list-tools.tsx` saat modul pertama membutuhkannya.
+
 ## Riwayat
 
 - `list_record_history(table_name, record_id)` membaca riwayat satu data untuk semua modul. Yang tidak boleh membaca datanya juga ditolak membaca riwayatnya.
@@ -42,3 +62,10 @@ Setiap daftar punya satu RPC `list_<nama>` dengan bentuk yang sama:
 - Riwayat data anak ikut tampil di induknya. Pasang triggernya dengan nama kolom induk: `execute function private.write_audit_log('staff_id')`.
 - Kolom rahasia didaftarkan di `private.secret_columns` bersama izin yang membukanya. Tanpa izin, yang dikirim hanya nama kolomnya. Tes menolak kolom bernama `cost`, `cogs`, `wage`, atau `salary` yang belum terdaftar.
 - Data yang disebut lewat id tampil dengan namanya. Tabel baru yang punya kolom `name` ditambahkan ke view `private.record_names`. Tes menolak yang terlewat.
+- Tabnya `RecordHistory` dari `src/shared/history/`. Setiap fitur memberi nama untuk tabel dan kolomnya, contohnya `src/features/staff/staff-history.ts`. Kolom tanpa nama tampil sebagai "Data lain diubah", jadi nama teknis tidak pernah terlihat.
+- Perubahan dari satu kali simpan tampil sebagai satu baris riwayat.
+
+## Belum termasuk
+
+- Daftar "Riwayat semua data" untuk owner, dengan filter staf, aksi, modul, tanggal, dan pemberi izin (PRD 4.17).
+- Draf otomatis di form akses staf. Menyusul setelah komponen draf ada.

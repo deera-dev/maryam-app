@@ -5,6 +5,14 @@ import { afterEach, vi } from 'vitest'
 vi.stubGlobal('scrollTo', vi.fn())
 vi.stubGlobal('matchMedia', (query: string) => ({ matches: false, media: query }))
 
+vi.stubGlobal(
+  'IntersectionObserver',
+  class {
+    observe() {}
+    disconnect() {}
+  },
+)
+
 afterEach(() => {
   cleanup()
   localStorage.clear()

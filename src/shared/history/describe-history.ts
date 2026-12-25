@@ -1,0 +1,110 @@
+import type { Database } from '@/lib/database.types'
+import { messages } from '@/shared/messages'
+
+type HistoryRow =
+  Database['public']['Functions']['list_record_history']['Returns'][number]
+type Values = Record<string, unknown>
+
+export type HistoryEntry = Omit<
+  HistoryRow,
+  | 'before_data'
+  | 'after_data'
+  | 'names'
+  | 'staff_name'
+  | 'reason'
+  | 'permission_granted_by'
+> & {
+  before_data: Values | null
+  after_data: Values | null
+  names: Record<string, string>
+  staff_name: string | null
+  reason: string | null
+  permission_granted_by: string | null
+}
+
+type HistoryColumn = { label: string; show?: (value: unknown) => string }
+
+export type HistoryTables = Record<
+  string,
+  { added: string; removed: string; columns: Record<string, HistoryColumn> }
+>
+
+const wholeRecordActions: Partial<Record<HistoryEntry['action'], string>> = {
+  archive: messages.history.archived,
+  restore: messages.history.restored,
+  void: messages.history.voided,
+}
+
+const unlabelled = new Set(['archived_at', 'voided_at', 'voided_by', 'void_reason'])
+
+function showValue(value: unknown, column: HistoryColumn, names: Record<string, string>) {
+  if (value === null || value === undefined || value === '') return messages.history.empty
+  if (column.show) return column.show(value)
+  if (typeof value === 'boolean')
+    return value ? messages.history.yes : messages.history.no
+  return names[String(value)] ?? String(value)
+}
+
+function describeWhole(
+  title: string,
+  values: Values,
+  entry: HistoryEntry,
+  columns: Record<string, HistoryColumn>,
+) {
+  const shown = Object.entries(columns)
+    .filter(([name]) => values[name] !== null && values[name] !== undefined)
+    .map(([name, column]) => ({
+      column,
+      value: showValue(values[name], column, entry.names),
+    }))
+  const [only] = shown
+  if (only && Object.keys(columns).length === 1) return [`${title}: ${only.value}`]
+  return [title, ...shown.map(({ column, value }) => `${column.label}: ${value}`)]
+}
+
+export function describeEntry(entry: HistoryEntry, tables: HistoryTables): string[] {
+  const table = tables[entry.source_table]
+  if (!table) return [messages.history.otherChange]
+  const { before_data: before, after_data: after } = entry
+
+  if (!before) return describeWhole(table.added, after ?? {}, entry, table.columns)
+  if (!after) return describeWhole(table.removed, before, entry, table.columns)
+
+  const lines: string[] = []
+  const wholeRecord = wholeRecordActions[entry.action]
+  if (wholeRecord) lines.push(wholeRecord)
+  for (const [name, column] of Object.entries(table.columns)) {
+    if (!(name in after)) continue
+    const values = [before[name], after[name]].map((value) =>
+      showValue(value, column, entry.names),
+    )
+    lines.push(`${column.label}: ${values.join(' → ')}`)
+  }
+  for (const name of entry.hidden_columns) {
+    const label = table.columns[name]?.label ?? messages.history.secret
+    lines.push(messages.history.changed.replace('{name}', label))
+  }
+  const unknown = Object.keys(after).some(
+    (name) => !(name in table.columns) && !unlabelled.has(name),
+  )
+  if (unknown) lines.push(messages.history.otherChange)
+  return lines
+}
+
+export function groupEntries(entries: HistoryEntry[]) {
+  const groups: HistoryEntry[][] = []
+  for (const entry of entries) {
+    const group = groups.at(-1)
+    const last = group?.at(-1)
+    if (
+      last?.occurred_at === entry.occurred_at &&
+      last.staff_name === entry.staff_name &&
+      last.reason === entry.reason
+    ) {
+      group?.push(entry)
+    } else {
+      groups.push([entry])
+    }
+  }
+  return groups
+}

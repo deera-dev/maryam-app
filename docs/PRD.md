@@ -85,7 +85,7 @@ Aturan peran:
 ### 3.3 Daftar dan masuk
 
 - Staf daftar sendiri lewat email. Akun baru berstatus menunggu dan belum bisa membuka apa pun.
-- Admin menyetujui, lalu memilih peran dan izinnya.
+- Owner menyetujui, lalu memilih peran dan izinnya (keputusan Denny, 25 Des 2026). Admin mengatur peran staf yang sudah disetujui.
 - Setelah disetujui, staf masuk dengan **nama pengguna dan kata sandi**.
 - Nama, nomor HP, foto profil, dan tanggal lahir diisi lewat edit profil dan tidak wajib.
 - Email aplikasi (konfirmasi, lupa kata sandi) dikirim lewat layanan email terpisah, karena pengirim bawaan Supabase dibatasi.
@@ -121,8 +121,8 @@ Dipakai: semua staf. Dibangun di minggu 1.
 
 Alur:
 1. Staf daftar dengan email, nama pengguna, dan kata sandi.
-2. Muncul di daftar "Menunggu" admin: "2 staf baru minta akses".
-3. Admin memilih peran (dan owner memilih izin khusus kalau perlu), lalu Setujui.
+2. Muncul di daftar "Menunggu" owner: "2 staf baru minta akses".
+3. Owner memilih peran, dan izin khusus kalau perlu, lalu Setujui.
 4. Staf masuk dan langsung melihat beranda perannya. Kasir langsung masuk ke layar kasir.
 5. Pertama kali masuk dengan akun asli, panduan singkat 3 sampai 5 langkah menunjukkan tombol peran itu.
 

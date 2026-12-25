@@ -36,6 +36,7 @@ Warna brand sekarang masih sementara, menunggu kode warna resmi dari om.
 
 ## Tombol
 - Utama: satu per layar, tinggi 56 px, warna brand.
+- Menutup atau membuang: `destructive`, hanya di lembar konfirmasi.
 - Kedua: `outline`. Pindah halaman: `link`.
 - Yang sedang memproses menampilkan putaran kecil dan tidak bisa ditekan lagi.
 
@@ -43,6 +44,9 @@ Warna brand sekarang masih sementara, menunggu kode warna resmi dari om.
 - `Sheet`: lembar dari bawah di HP, jendela di tengah di laptop. Dibuka lewat `useOverlay(nama)`, yang menambah satu langkah di riwayat, jadi tombol kembali menutup lembarnya dulu. Jangan memakai dialog tanpa ini.
 - `StatusBadge`: status selalu bertulisan, warnanya tetap.
 - `FormField`, `FormError`, `Button`, `RetryMessage`.
+- `ListScreen`: semua daftar. Kotak cari, Filter, Urutkan, label filter, muat bertahap, dan hasil kosong sudah di dalamnya.
+- `ChoiceChips`: pilih beberapa dari sedikit pilihan, turun baris kalau tidak muat. `Tabs`: 2 sampai 4 tab pendek.
+- `RecordHistory`: isi tab Riwayat di setiap halaman detail.
 - `Loading` untuk halaman, `RouteProgress` untuk pindah halaman. Keduanya baru terlihat setelah 300 milidetik.
 
 ## Navigasi

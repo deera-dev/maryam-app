@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import type { StaffRole } from '@/shared/current-staff'
+import { fakeStaffScreen } from '../../../tests/fake-staff'
 import { fakeSupabase, openApp, sampleBrand } from '../../../tests/fake-supabase'
 
 async function linksIn(name: string) {
@@ -70,14 +71,10 @@ it('lets an admin search the full menu', async () => {
 })
 
 it('leads from waiting work to its screen', async () => {
-  fakeSupabase({
-    brands: [sampleBrand({ roles: ['admin'] })],
-    waiting: [{ kind: 'staff_approval', amount: 2 }],
-  }).keepSignedIn()
+  fakeStaffScreen([]).state.waiting = [{ kind: 'staff_approval', amount: 2 }]
   const user = openApp('/')
   await user.click(await screen.findByRole('link', { name: '2 staf baru minta akses' }))
-  expect(await screen.findByRole('heading', { name: 'Setujui staf' })).toBeVisible()
-  expect(screen.getByText('Bagian ini masih dibuat.')).toBeVisible()
+  expect(await screen.findByRole('heading', { name: 'Staf' })).toBeVisible()
 })
 
 it('says so when nothing is waiting', async () => {
