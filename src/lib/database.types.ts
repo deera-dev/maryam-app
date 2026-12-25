@@ -715,6 +715,17 @@ export type Database = {
           updated_at: string
         }[]
       }
+      record_error: {
+        Args: {
+          app_version?: string
+          brand_subdomain?: string
+          message: string
+          screen: string
+          stack?: string
+          times?: number
+        }
+        Returns: string
+      }
       save_draft: {
         Args: { content?: Json; draft_id: string; editing_key: string }
         Returns: string

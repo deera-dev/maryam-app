@@ -90,6 +90,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Draf | `form_draft` | Isian formulir yang belum disimpan |
 | Ambil alih | `take_over` | Melanjutkan draf yang sedang diisi orang lain |
 | Mulai baru | `discard` | Membuang draf dan mulai dari formulir kosong |
+| Catatan error | `error_log` | Error aplikasi yang digabung per pesan dan layar, tanpa data pribadi |
 
 ## Nama folder fitur
 

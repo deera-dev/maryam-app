@@ -31,3 +31,7 @@ export function describeError(error: unknown): string {
   }
   return messages.error.generic
 }
+
+export function isExpectedError(error: unknown) {
+  return describeError(error) !== messages.error.generic
+}

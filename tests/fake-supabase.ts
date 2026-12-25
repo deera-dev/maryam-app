@@ -20,6 +20,7 @@ const defaults = {
   brandColor: null as string | null,
   takenUsernames: [] as string[],
   signIn: { status: 200, error: '' },
+  recordError: { status: 200, id: '30000000-0000-4000-8000-000000000001' },
   offline: false,
 }
 
@@ -70,6 +71,10 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
       const { username } = (requests.at(-1)?.body ?? {}) as { username?: string }
       return [!state.takenUsernames.includes(username ?? '')]
     },
+    'POST /rest/v1/rpc/record_error': () => [
+      state.recordError.id,
+      state.recordError.status,
+    ],
     'GET /rest/v1/brand_settings': () => [
       [
         {
