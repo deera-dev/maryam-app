@@ -1,6 +1,7 @@
-import { createRoute, lazyRouteComponent } from '@tanstack/react-router'
+import { createRoute } from '@tanstack/react-router'
 import { readDraftSearch } from '@/shared/drafts/draft-search'
 import { readListSearch } from '@/shared/list/use-list-choices'
+import { lazyPage } from './lazy-page'
 import { shellRoute, signedInRoute } from './shell-routes'
 
 function readNewOrder(search: Record<string, unknown>): {
@@ -18,7 +19,7 @@ export const workOrderRoutes = [
     getParentRoute: () => shellRoute,
     path: '/cutting/orders',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/work-orders/work-orders-page'),
       'WorkOrdersPage',
     ),
@@ -27,7 +28,7 @@ export const workOrderRoutes = [
     getParentRoute: () => shellRoute,
     path: '/cutting/orders/new',
     validateSearch: readNewOrder,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/work-orders/new-work-order-page'),
       'NewWorkOrderPage',
     ),
@@ -35,7 +36,7 @@ export const workOrderRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/cutting/orders/$orderId',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/work-orders/work-order-page'),
       'WorkOrderPage',
     ),
@@ -43,7 +44,7 @@ export const workOrderRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/cutting/orders/$orderId/edit',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/work-orders/edit-work-order-page'),
       'EditWorkOrderPage',
     ),
@@ -51,7 +52,7 @@ export const workOrderRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/cutting/orders/$orderId/cut',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/cutting/cut-order-page'),
       'CutOrderPage',
     ),
@@ -61,7 +62,7 @@ export const workOrderRoutes = [
 export const printWorkOrderRoute = createRoute({
   getParentRoute: () => signedInRoute,
   path: '/print/work-orders/$orderId',
-  component: lazyRouteComponent(
+  component: lazyPage(
     () => import('@/features/work-orders/print-work-order-page'),
     'PrintWorkOrderPage',
   ),

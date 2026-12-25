@@ -1,5 +1,6 @@
-import { createRoute, lazyRouteComponent, redirect } from '@tanstack/react-router'
+import { createRoute, redirect } from '@tanstack/react-router'
 import { readListSearch } from '@/shared/list/use-list-choices'
+import { lazyPage } from './lazy-page'
 import { shellRoute } from './shell-routes'
 
 export const productRoutes = [
@@ -7,7 +8,7 @@ export const productRoutes = [
     getParentRoute: () => shellRoute,
     path: '/products',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/products/products-page'),
       'ProductsPage',
     ),
@@ -15,7 +16,7 @@ export const productRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/products/prices',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/products/price-list-page'),
       'PriceListPage',
     ),
@@ -23,10 +24,7 @@ export const productRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/products/$modelId',
-    component: lazyRouteComponent(
-      () => import('@/features/products/product-page'),
-      'ProductPage',
-    ),
+    component: lazyPage(() => import('@/features/products/product-page'), 'ProductPage'),
   }),
   createRoute({
     getParentRoute: () => shellRoute,
@@ -39,10 +37,7 @@ export const productRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/products/$modelId/prices',
-    component: lazyRouteComponent(
-      () => import('@/features/products/prices-page'),
-      'PricesPage',
-    ),
+    component: lazyPage(() => import('@/features/products/prices-page'), 'PricesPage'),
   }),
   createRoute({
     getParentRoute: () => shellRoute,

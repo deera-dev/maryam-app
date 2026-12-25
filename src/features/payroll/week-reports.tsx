@@ -18,6 +18,12 @@ function toRows(slips: PayLine[]) {
       slip.account_holder,
       slip.transfer_amount,
       messages.payroll.statuses[slip.status],
+      slip.pieces,
+      slip.sewing_wage,
+      slip.additions,
+      slip.new_advances,
+      slip.deductions,
+      slip.repayment,
     ]),
   ]
 }

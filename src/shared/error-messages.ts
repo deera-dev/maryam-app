@@ -1,6 +1,7 @@
 import { messages } from './messages'
 
 const byCode: Record<string, string> = {
+  page_missing: messages.error.pageMissing,
   invalid_credentials: messages.error.wrongCredentials,
   too_many_attempts: messages.error.tooManyAttempts,
   over_request_rate_limit: messages.error.tooManyAttempts,
