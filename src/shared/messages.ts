@@ -1,5 +1,5 @@
 export const messages = {
-  app: { name: 'Produksi' },
+  app: { name: 'Maryam Premium' },
   home: { title: 'Beranda', empty: 'Belum ada tugas' },
   notFound: { title: 'Halaman tidak ada', backHome: 'Ke Beranda' },
   error: { generic: 'Ada yang tidak beres. Coba lagi.', retry: 'Coba lagi' },
