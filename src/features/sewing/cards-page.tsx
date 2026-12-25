@@ -3,6 +3,7 @@ import { useCurrentStaff } from '@/shared/current-staff'
 import { ListScreen } from '@/shared/list/list-screen'
 import { messages } from '@/shared/messages'
 import { RoleOnly } from '@/shared/records/role-only'
+import { cardFileRows } from './card-file'
 import { listCards } from './card-requests'
 import { SewingCardRow } from './card-row'
 import { cardTable } from './card-table'
@@ -37,6 +38,7 @@ function CardList() {
       loadPage={(page) => listCards(client, brand.id, page)}
       empty={texts.empty}
       table={cardTable}
+      file={{ name: 'kartu-jahit', toRows: cardFileRows }}
     >
       {(card) => <SewingCardRow card={card} />}
     </ListScreen>

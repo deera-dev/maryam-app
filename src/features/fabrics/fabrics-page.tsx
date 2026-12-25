@@ -13,6 +13,7 @@ import { RoleOnly } from '@/shared/records/role-only'
 import { statusFilter } from '@/shared/records/status-filter'
 import { inUse, useChoices } from '@/shared/records/use-choices'
 import { Button } from '@/shared/ui/button'
+import { fabricFileRows } from './fabric-file'
 import { fabricTable } from './fabric-table'
 
 const texts = messages.fabric
@@ -53,6 +54,7 @@ function FabricList() {
       loadPage={(page) => listFabrics(client, brand.id, page)}
       empty={texts.empty}
       table={fabricTable}
+      file={{ name: 'bahan', toRows: fabricFileRows }}
       tools={
         canEdit ? (
           <Button asChild variant="outline" size="sm">

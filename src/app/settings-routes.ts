@@ -1,13 +1,14 @@
-import { createRoute, lazyRouteComponent } from '@tanstack/react-router'
+import { createRoute } from '@tanstack/react-router'
 import { readDraftSearch } from '@/shared/drafts/draft-search'
 import { readListSearch } from '@/shared/list/use-list-choices'
+import { lazyPage } from './lazy-page'
 import { shellRoute } from './shell-routes'
 
 export const settingsRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/settings/brand',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/brand-settings/brand-settings-page'),
       'BrandSettingsPage',
     ),
@@ -15,7 +16,7 @@ export const settingsRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/settings',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/brand-settings/settings-page'),
       'SettingsPage',
     ),
@@ -24,7 +25,7 @@ export const settingsRoutes = [
     getParentRoute: () => shellRoute,
     path: '/settings/locations',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/brand-settings/locations-page'),
       'LocationsPage',
     ),
@@ -33,7 +34,7 @@ export const settingsRoutes = [
     getParentRoute: () => shellRoute,
     path: '/settings/locations/new',
     validateSearch: readDraftSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/brand-settings/new-location-page'),
       'NewLocationPage',
     ),
@@ -41,7 +42,7 @@ export const settingsRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/settings/locations/$locationId',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/brand-settings/location-page'),
       'LocationPage',
     ),
@@ -50,7 +51,7 @@ export const settingsRoutes = [
     getParentRoute: () => shellRoute,
     path: '/settings/sizes',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/brand-settings/sizes-page'),
       'SizesPage',
     ),
@@ -59,7 +60,7 @@ export const settingsRoutes = [
     getParentRoute: () => shellRoute,
     path: '/settings/sizes/new',
     validateSearch: readDraftSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/brand-settings/new-size-page'),
       'NewSizePage',
     ),
@@ -67,7 +68,7 @@ export const settingsRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/settings/sizes/order',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/brand-settings/size-order-page'),
       'SizeOrderPage',
     ),
@@ -75,10 +76,7 @@ export const settingsRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/settings/sizes/$sizeId',
-    component: lazyRouteComponent(
-      () => import('@/features/brand-settings/size-page'),
-      'SizePage',
-    ),
+    component: lazyPage(() => import('@/features/brand-settings/size-page'), 'SizePage'),
   }),
   createRoute({
     getParentRoute: () => shellRoute,
@@ -92,7 +90,7 @@ export const settingsRoutes = [
     getParentRoute: () => shellRoute,
     path: '/settings/cash-accounts',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/brand-settings/cash-accounts-page'),
       'CashAccountsPage',
     ),
@@ -101,7 +99,7 @@ export const settingsRoutes = [
     getParentRoute: () => shellRoute,
     path: '/settings/cash-accounts/new',
     validateSearch: readDraftSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/brand-settings/new-cash-account-page'),
       'NewCashAccountPage',
     ),
@@ -109,7 +107,7 @@ export const settingsRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/settings/cash-accounts/$cashAccountId',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/brand-settings/cash-account-page'),
       'CashAccountPage',
     ),
@@ -117,7 +115,7 @@ export const settingsRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/settings/doubleco',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/doubleco/doubleco-page'),
       'DoublecoPage',
     ),

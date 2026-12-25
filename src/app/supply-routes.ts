@@ -1,7 +1,8 @@
-import { createRoute, lazyRouteComponent } from '@tanstack/react-router'
+import { createRoute } from '@tanstack/react-router'
 import { readDraftSearch } from '@/shared/drafts/draft-search'
 import { readListSearch } from '@/shared/list/use-list-choices'
 import { readModelSearch } from '@/shared/product-models/model-search'
+import { lazyPage } from './lazy-page'
 import { shellRoute } from './shell-routes'
 
 export const supplyRoutes = [
@@ -9,7 +10,7 @@ export const supplyRoutes = [
     getParentRoute: () => shellRoute,
     path: '/supplies',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/supplies/supplies-page'),
       'SuppliesPage',
     ),
@@ -18,7 +19,7 @@ export const supplyRoutes = [
     getParentRoute: () => shellRoute,
     path: '/supplies/new',
     validateSearch: readDraftSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/supplies/new-supply-page'),
       'NewSupplyPage',
     ),
@@ -27,7 +28,7 @@ export const supplyRoutes = [
     getParentRoute: () => shellRoute,
     path: '/supplies/buy',
     validateSearch: readDraftSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/supplies/buy-supply-page'),
       'BuySupplyPage',
     ),
@@ -36,7 +37,7 @@ export const supplyRoutes = [
     getParentRoute: () => shellRoute,
     path: '/supplies/use',
     validateSearch: readModelSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/supplies/record-usage-page'),
       'RecordUsagePage',
     ),
@@ -45,7 +46,7 @@ export const supplyRoutes = [
     getParentRoute: () => shellRoute,
     path: '/supplies/purchases',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/supplies/supply-purchases-page'),
       'SupplyPurchasesPage',
     ),
@@ -54,7 +55,7 @@ export const supplyRoutes = [
     getParentRoute: () => shellRoute,
     path: '/supplies/usages',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/supplies/supply-usages-page'),
       'SupplyUsagesPage',
     ),
@@ -62,9 +63,6 @@ export const supplyRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/supplies/$supplyId',
-    component: lazyRouteComponent(
-      () => import('@/features/supplies/supply-page'),
-      'SupplyPage',
-    ),
+    component: lazyPage(() => import('@/features/supplies/supply-page'), 'SupplyPage'),
   }),
 ] as const

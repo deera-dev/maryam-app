@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { createDraftKeeper, waitForLeaving } from './draft-keeper'
+import { areDraftsKept, createDraftKeeper, waitForLeaving } from './draft-keeper'
 import type { DraftOutcome, DraftServer } from './draft-server'
 
 const original = { name: '' }
@@ -167,4 +167,19 @@ it('leaves nothing behind once the form itself is saved', async () => {
   detach()
   await vi.advanceTimersByTimeAsync(60_000)
   expect(calls).toEqual([])
+})
+
+it('knows about a closed form that could not be sent yet', async () => {
+  const { keeper, answer } = openKeeper('draft')
+  answer.mockRejectedValueOnce(new TypeError('Failed to fetch'))
+  const detach = keeper.attach()
+  keeper.change({ name: 'Toko' })
+  detach()
+  const kept = areDraftsKept()
+  await vi.advanceTimersByTimeAsync(100)
+  expect(await kept).toBe(false)
+  await vi.advanceTimersByTimeAsync(5000)
+  const keptLater = areDraftsKept()
+  await vi.advanceTimersByTimeAsync(100)
+  expect(await keptLater).toBe(true)
 })

@@ -1,6 +1,7 @@
-import { createRoute, lazyRouteComponent } from '@tanstack/react-router'
+import { createRoute } from '@tanstack/react-router'
 import { readDraftSearch } from '@/shared/drafts/draft-search'
 import { readListSearch } from '@/shared/list/use-list-choices'
+import { lazyPage } from './lazy-page'
 import { shellRoute } from './shell-routes'
 
 export const materialRoutes = [
@@ -8,7 +9,7 @@ export const materialRoutes = [
     getParentRoute: () => shellRoute,
     path: '/suppliers',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/suppliers/suppliers-page'),
       'SuppliersPage',
     ),
@@ -17,7 +18,7 @@ export const materialRoutes = [
     getParentRoute: () => shellRoute,
     path: '/suppliers/new',
     validateSearch: readDraftSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/suppliers/new-supplier-page'),
       'NewSupplierPage',
     ),
@@ -25,7 +26,7 @@ export const materialRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/suppliers/$supplierId',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/suppliers/supplier-page'),
       'SupplierPage',
     ),
@@ -34,16 +35,13 @@ export const materialRoutes = [
     getParentRoute: () => shellRoute,
     path: '/fabrics',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
-      () => import('@/features/fabrics/fabrics-page'),
-      'FabricsPage',
-    ),
+    component: lazyPage(() => import('@/features/fabrics/fabrics-page'), 'FabricsPage'),
   }),
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/fabrics/new',
     validateSearch: readDraftSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/fabrics/new-fabric-page'),
       'NewFabricPage',
     ),
@@ -51,16 +49,13 @@ export const materialRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/fabrics/$fabricId',
-    component: lazyRouteComponent(
-      () => import('@/features/fabrics/fabric-page'),
-      'FabricPage',
-    ),
+    component: lazyPage(() => import('@/features/fabrics/fabric-page'), 'FabricPage'),
   }),
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/settings/names/$list',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/brand-settings/names-page'),
       'NamesPage',
     ),
@@ -69,7 +64,7 @@ export const materialRoutes = [
     getParentRoute: () => shellRoute,
     path: '/settings/names/$list/new',
     validateSearch: readDraftSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/brand-settings/new-name-page'),
       'NewNamePage',
     ),
@@ -77,16 +72,13 @@ export const materialRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/settings/names/$list/$nameId',
-    component: lazyRouteComponent(
-      () => import('@/features/brand-settings/name-page'),
-      'NamePage',
-    ),
+    component: lazyPage(() => import('@/features/brand-settings/name-page'), 'NamePage'),
   }),
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/fabrics/receive',
     validateSearch: readDraftSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/fabrics/receive-fabric-page'),
       'ReceiveFabricPage',
     ),
@@ -95,7 +87,7 @@ export const materialRoutes = [
     getParentRoute: () => shellRoute,
     path: '/fabrics/lots',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/fabrics/fabric-lots-page'),
       'FabricLotsPage',
     ),
@@ -103,7 +95,7 @@ export const materialRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/purchases/$purchaseId',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/purchases/purchase-page'),
       'PurchasePage',
     ),
