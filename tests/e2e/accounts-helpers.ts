@@ -69,8 +69,8 @@ export async function signIn(page: Page, username: string, secret = password) {
 export function approve(username: string, role = 'cashier') {
   runSql(`
     update public.staff set status = 'active' where username = '${username}';
-    insert into public.staff_brand_roles (staff_id, brand_id, role)
-    select staff.id, brands.id, '${role}' from public.staff, public.brands
+    insert into public.staff_brand_roles (company_id, staff_id, brand_id, role)
+    select staff.company_id, staff.id, brands.id, '${role}' from public.staff, public.brands
     where staff.username = '${username}' and brands.subdomain = 'contoh-satu'
   `)
 }
