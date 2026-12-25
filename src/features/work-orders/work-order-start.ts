@@ -25,13 +25,13 @@ export function toInput(order: WorkOrder): WorkOrderInput {
 export async function startOrder(
   client: AppClient,
   brandId: string,
-  likeId: string | undefined,
+  { likeId, cutterId }: { likeId: string | undefined; cutterId: string },
 ): Promise<WorkOrderInput> {
   const like = likeId ? await getWorkOrder(client, likeId) : null
   if (like) return { ...toInput(like), ordered_on: today(), short_code: '' }
   const newest = await getNewestOrder(client, brandId)
   return {
-    cutter_id: '',
+    cutter_id: cutterId,
     ordered_on: today(),
     main_fabric_id: '',
     combination_fabric_ids: '[]',

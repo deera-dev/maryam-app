@@ -103,7 +103,7 @@ Aturannya di `docs/keputusan/2026-12-25-potong-dan-kode-model.md`.
 | Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
 |---|---|---|---|
 | `product_models.photo_path` | Folder fotonya di penyimpanan `product-photos`: brand, model, lalu foto. Isinya `large.jpg` dan `small.jpg` | Semua staf brand itu | `set_product_photo`: distribusi, admin, owner |
-| `product_prices` | `product_model_id`, `size_id`, `price` per pcs (kosong artinya belum diisi) | Semua staf brand itu | `save_product_prices`: yang punya izin ubah harga |
+| `product_prices` | `product_model_id`, `size_id`, `price` per pcs (kosong artinya belum diisi) | Semua staf brand itu | `save_product_prices` (satu kode), `save_price_list` (banyak kode): yang punya izin ubah harga |
 
 Daftarnya lewat `list_products`, yang hanya mengirim stok ke peran yang boleh melihat stok. Aturannya di `docs/keputusan/2026-12-25-produk.md`.
 
@@ -193,6 +193,7 @@ Jumlah kartu tidak disimpan, tapi dijumlah dari isinya. Isinya menunjuk hasil po
 | `buy_supplies` (sudah dibuat) | purchases, supply_lots satu per alat, cash_movements atau payables, nomor pembelian, dan supplies yang baru |
 | `record_supply_usages` (sudah dibuat) | supply_usages satu baris per alat, supply_usage_lots per pembelian asal |
 | `void_supply_usage` (sudah dibuat) | supply_usages ditandai batal, alatnya kembali ke sisa |
+| `record_opening_stocks` (sudah dibuat) | Banyak kode sekaligus: kode lama dan warna baru, lalu `record_opening_stock` untuk tiap kode |
 | `record_opening_stock` (sudah dibuat) | stock_openings, product_items untuk kode lama, stock_movements |
 | `void_opening_stock` (sudah dibuat) | stock_openings ditandai batal, baris balik di stock_movements |
 | `start_stock_count` (sudah dibuat) | stock_counts, nomor opname |

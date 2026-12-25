@@ -11,6 +11,7 @@ import { addPieces } from '@/shared/stock/typed-pieces'
 import { sendGoods } from './delivery-requests'
 import { SendFields } from './send-fields'
 import { sendRules } from './send-rules'
+import { useLikelyRoute } from './use-likely-route'
 
 const texts = messages.delivery
 
@@ -40,6 +41,7 @@ function SendForm({ draftId }: { draftId: string | undefined }) {
   const client = useClient()
   const navigate = useNavigate()
   const { brand } = useCurrentStaff()
+  const { findRoute, keepRoute } = useLikelyRoute()
   const [deliveryId] = useState(() => crypto.randomUUID())
 
   return (
@@ -49,18 +51,18 @@ function SendForm({ draftId }: { draftId: string | undefined }) {
       rules={sendRules}
       labels={labels}
       load={async () => ({
-        from_location_id: '',
-        to_location_id: '',
+        ...(await findRoute()),
         pieces: '{}',
         note: '',
       })}
-      save={(values, draft) =>
-        sendGoods(
+      save={async (values, draft) => {
+        await sendGoods(
           client,
           { brand_id: brand.id, delivery_note_id: deliveryId, ...values },
           draft,
         )
-      }
+        keepRoute(values)
+      }}
       onSaved={() =>
         navigate({
           to: '/deliveries/$deliveryId',

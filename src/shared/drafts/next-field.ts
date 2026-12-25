@@ -5,7 +5,7 @@ const fields =
 
 export function moveToNextField(event: KeyboardEvent<HTMLFormElement>) {
   const { currentTarget: form, target, nativeEvent } = event
-  if (event.key !== 'Enter' || nativeEvent.isComposing) return
+  if (event.defaultPrevented || event.key !== 'Enter' || nativeEvent.isComposing) return
   if (!(target instanceof HTMLElement) || !form.contains(target)) return
   if (event.ctrlKey || event.metaKey) {
     event.preventDefault()

@@ -7,6 +7,7 @@ import { today } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { NewRecordPage } from '@/shared/records/new-record-page'
 import { refreshRecords } from '@/shared/records/refresh-records'
+import { useOnlyChoice } from '@/shared/records/use-choices'
 import { AdvanceFields } from './advance-fields'
 import { recordAdvance } from './advance-requests'
 import { advanceStaff } from './advance-roles'
@@ -44,6 +45,7 @@ function AdvanceForm({ draftId }: { draftId: string | undefined }) {
   const queryClient = useQueryClient()
   const navigate = useNavigate()
   const { brand } = useCurrentStaff()
+  const findOnlyChoice = useOnlyChoice()
   const { worker = '' }: { worker?: string } = useSearch({ strict: false })
 
   return (
@@ -58,7 +60,7 @@ function AdvanceForm({ draftId }: { draftId: string | undefined }) {
         amount: '',
         occurred_on: today(),
         handover: 'with_wage',
-        cash_account_id: '',
+        cash_account_id: await findOnlyChoice('cash_accounts'),
         note: '',
       })}
       save={(values, draft) => recordAdvance(client, brand.id, values, draft)}

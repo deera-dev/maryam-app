@@ -2,7 +2,7 @@ import { formatNumber } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { FormField } from '@/shared/ui/form-field'
 import { SelectField } from '@/shared/ui/select-field'
-import { bundleRows, countBundles, readBundles } from './bundle-rules'
+import { bundleRows, countBundles, readBundles, splitEvenly } from './bundle-rules'
 import type { ModelToSew } from './model-requests'
 
 const texts = messages.issueCards
@@ -31,8 +31,10 @@ function describe(quantities: number[], remaining: number) {
 }
 
 export function BundlesField({ model, value, error, onChange }: BundlesFieldProps) {
-  const { oneColor, typed } = readBundles(value)
+  const { oneColor, perCard, typed } = readBundles(value)
   const rows = bundleRows(model, oneColor).filter(({ remaining }) => remaining > 0)
+  const split = (choice: { oneColor: boolean; perCard: string }) =>
+    onChange(JSON.stringify({ ...choice, typed: splitEvenly(model, choice) }))
   const hasColors = model.sizes.some(({ colors }) => colors.length > 1)
 
   return (
@@ -40,17 +42,24 @@ export function BundlesField({ model, value, error, onChange }: BundlesFieldProp
       <h2 id="bundles" className="title text-2xl">
         {texts.bundles}
       </h2>
-      <p>{texts.bundlesHint}</p>
       {hasColors ? (
         <SelectField
           label={texts.colors}
           choices={colorChoices}
           value={oneColor ? 'one' : 'mixed'}
-          onChange={({ target }) =>
-            onChange(JSON.stringify({ oneColor: target.value === 'one', typed: {} }))
-          }
+          onChange={({ target }) => split({ oneColor: target.value === 'one', perCard })}
         />
       ) : null}
+      <FormField
+        label={texts.perCard}
+        hint={texts.perCardHint}
+        inputMode="numeric"
+        autoComplete="off"
+        maxLength={4}
+        value={perCard}
+        onChange={({ target }) => split({ oneColor, perCard: target.value })}
+      />
+      <p>{texts.bundlesHint}</p>
       {rows.map(({ key, label, remaining }) => {
         const quantities = countBundles(typed[key] ?? '')
         const over = sum(quantities) - remaining
@@ -58,7 +67,7 @@ export function BundlesField({ model, value, error, onChange }: BundlesFieldProp
           <FormField
             key={key}
             label={label}
-            inputMode="text"
+            inputMode="decimal"
             autoComplete="off"
             maxLength={500}
             hint={describe(quantities, remaining)}
@@ -68,7 +77,11 @@ export function BundlesField({ model, value, error, onChange }: BundlesFieldProp
             value={typed[key] ?? ''}
             onChange={({ target }) =>
               onChange(
-                JSON.stringify({ oneColor, typed: { ...typed, [key]: target.value } }),
+                JSON.stringify({
+                  oneColor,
+                  perCard,
+                  typed: { ...typed, [key]: target.value },
+                }),
               )
             }
           />

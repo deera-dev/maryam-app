@@ -6,6 +6,7 @@ import { messages } from '@/shared/messages'
 import { cuttingRecorders } from '@/shared/product-models/model-roles'
 import { NewRecordPage } from '@/shared/records/new-record-page'
 import { refreshRecords } from '@/shared/records/refresh-records'
+import { useOnlyChoice } from '@/shared/records/use-choices'
 import { WorkOrderFields } from './work-order-fields'
 import { WorkOrderForm } from './work-order-form'
 import { startOrder } from './work-order-start'
@@ -32,13 +33,19 @@ function NewWorkOrder({ draftId }: { draftId: string | undefined }) {
   const queryClient = useQueryClient()
   const navigate = useNavigate()
   const { brand } = useCurrentStaff()
+  const findOnlyChoice = useOnlyChoice()
   const { like }: { like?: string } = useSearch({ strict: false })
 
   return (
     <WorkOrderForm
       key={like}
       draftId={draftId}
-      load={() => startOrder(client, brand.id, like)}
+      load={async () =>
+        startOrder(client, brand.id, {
+          likeId: like,
+          cutterId: await findOnlyChoice('cutters'),
+        })
+      }
       onSaved={async (orderId) => {
         await refreshRecords(queryClient)
         await navigate({

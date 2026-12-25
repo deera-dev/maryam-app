@@ -106,6 +106,7 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
       to: '/products/$modelId/prices',
       params: { modelId: modelId ?? '' },
     }),
+    price_list: (id) => ({ to: '/products/prices', search: { draft: id } }),
     reject_reason: (id, reasonId) =>
       reasonId
         ? { to: '/settings/reject-reasons/$reasonId', params: { reasonId } }

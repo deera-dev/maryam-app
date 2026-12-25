@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { Link } from '@tanstack/react-router'
+import { Link, type LinkProps } from '@tanstack/react-router'
 import { ChevronRight } from 'lucide-react'
 import type { Database } from '@/lib/database.types'
 import { useClient } from '@/lib/supabase'
@@ -13,15 +13,23 @@ import { appPages, type PageId } from './app-pages'
 
 type WaitingKind = Database['public']['Enums']['waiting_kind']
 
-const waitingPages: Record<WaitingKind, PageId> = {
-  staff_approval: 'staff',
-  password_request: 'passwordRequests',
-  deduction: 'deductions',
-  unpaid_wage: 'payWages',
-  stock_count: 'stockCounts',
-  incoming_delivery: 'deliveries',
-  delivery_difference: 'deliveries',
-  uncut_work_order: 'workOrders',
+const waitingPages: Record<WaitingKind, { page: PageId; status?: string }> = {
+  staff_approval: { page: 'staff', status: 'pending' },
+  password_request: { page: 'passwordRequests' },
+  deduction: { page: 'deductions' },
+  unpaid_wage: { page: 'payWages' },
+  stock_count: { page: 'stockCounts', status: 'open' },
+  incoming_delivery: { page: 'deliveries', status: 'sent' },
+  delivery_difference: { page: 'deliveries', status: 'difference' },
+  uncut_work_order: { page: 'workOrders', status: 'uncut' },
+}
+
+function linkTo(kind: WaitingKind): Pick<LinkProps, 'to' | 'search'> {
+  const { page, status } = waitingPages[kind]
+  return {
+    to: appPages[page].to,
+    ...(status ? { search: { status } as LinkProps['search'] } : {}),
+  }
 }
 
 export function WaitingWork() {
@@ -58,7 +66,7 @@ export function WaitingWork() {
           {waiting.data.map(({ kind, amount }) => (
             <li key={kind} className={cardClasses}>
               <Link
-                to={appPages[waitingPages[kind]].to}
+                {...linkTo(kind)}
                 className={cn(
                   rowClasses,
                   'min-h-17 justify-between font-semibold text-lg',

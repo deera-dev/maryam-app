@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Controller } from 'react-hook-form'
 import { FabricPicker } from '@/shared/fabrics/fabric-picker'
 import { messages } from '@/shared/messages'
@@ -26,24 +25,19 @@ const samples = (['same', 'changed'] as const).map((value) => ({
 type WorkOrderFieldsProps = { form: Fields; orderId: string }
 
 export function WorkOrderFields({ form, orderId }: WorkOrderFieldsProps) {
-  const { control, register, watch, getValues, setValue, formState } = form
+  const { control, register, watch, formState } = form
   const { errors } = formState
   const cutters = useChoices('cutters')
   const sizes = useSizes()
   const mainFabric = useFabricName(watch('main_fabric_id'))
-  const [onlyCutter, ...otherCutters] = inUse(cutters.data)
-  const single = otherCutters.length === 0 ? onlyCutter?.value : undefined
-
-  useEffect(() => {
-    if (single && !getValues('cutter_id')) setValue('cutter_id', single)
-  }, [single, getValues, setValue])
+  const hasCutters = inUse(cutters.data).length > 0
 
   return (
     <>
       <ChoiceField
         table="cutters"
         label={messages.cutter.title}
-        {...(cutters.data && !onlyCutter ? { hint: messages.cutting.noCutters } : {})}
+        {...(cutters.data && !hasCutters ? { hint: messages.cutting.noCutters } : {})}
         control={control}
         name="cutter_id"
       />

@@ -66,8 +66,9 @@ function SuppliesField({ value, error, onChange }: SuppliesFieldProps) {
   const supplies = readUsedSupplies(value)
   const write = (next: typeof supplies) => onChange(JSON.stringify(next))
 
-  function add(supplyId: string) {
-    if (supplies.some(({ supply_id }) => supply_id === supplyId)) return
+  function toggle(supplyId: string) {
+    const others = supplies.filter(({ supply_id }) => supply_id !== supplyId)
+    if (others.length < supplies.length) return write(others)
     write([...supplies, { id: crypto.randomUUID(), supply_id: supplyId, quantity: '' }])
   }
 
@@ -89,7 +90,8 @@ function SuppliesField({ value, error, onChange }: SuppliesFieldProps) {
         label={supplies.length === 0 ? texts.supplies : texts.addSupply}
         chosen={null}
         error={error}
-        onPick={add}
+        picked={supplies.map(({ supply_id }) => supply_id)}
+        onPick={toggle}
       />
     </>
   )

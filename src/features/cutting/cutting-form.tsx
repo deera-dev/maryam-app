@@ -7,6 +7,7 @@ import { DraftForm } from '@/shared/drafts/draft-form'
 import { today } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { refreshRecords } from '@/shared/records/refresh-records'
+import { useOnlyChoice } from '@/shared/records/use-choices'
 import type { WorkOrder } from '@/shared/work-orders/work-order-queries'
 import { CuttingFields } from './cutting-fields'
 import { recordCutting } from './cutting-requests'
@@ -25,7 +26,7 @@ const labels = {
   note: messages.purchase.noteShort,
 }
 
-function startCut(order: WorkOrder | undefined): CuttingInput {
+function startCut(order: WorkOrder | undefined, cutterId: string): CuttingInput {
   const fabricIds = order
     ? [order.main_fabric_id, ...order.combinations.map(({ id }) => id)]
     : []
@@ -33,7 +34,7 @@ function startCut(order: WorkOrder | undefined): CuttingInput {
     (fabric_id): UsedFabric => ({ fabric_id, unit: 'yard', colorways: {} }),
   )
   return {
-    cutter_id: order?.cutter_id ?? '',
+    cutter_id: cutterId,
     cut_on: today(),
     fabrics: JSON.stringify(fabrics),
     main_fabric_id: order?.main_fabric_id ?? '',
@@ -50,6 +51,7 @@ export function CuttingForm({ draftId, order }: CuttingFormProps) {
   const queryClient = useQueryClient()
   const navigate = useNavigate()
   const { brand } = useCurrentStaff()
+  const findOnlyChoice = useOnlyChoice()
   const [modelId] = useState(() => crypto.randomUUID())
 
   return (
@@ -66,7 +68,9 @@ export function CuttingForm({ draftId, order }: CuttingFormProps) {
         field: order ? 'cut_on' : 'cutter_id',
         message: texts.alreadySaved,
       }}
-      load={async () => startCut(order)}
+      load={async () =>
+        startCut(order, order?.cutter_id ?? (await findOnlyChoice('cutters')))
+      }
       save={(values, draft) =>
         recordCutting(
           client,

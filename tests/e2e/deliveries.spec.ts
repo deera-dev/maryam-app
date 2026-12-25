@@ -18,10 +18,11 @@ test('goods go from the warehouse to a store, one of them missing', async ({
 
   await page.goto('/stock/openings/new')
   await page.getByLabel('Lokasi').selectOption('Gudang jadi')
-  await pickModel('W-001-WLF')
-  await black.getByLabel('Midi').fill('5')
+  await page.getByLabel('Kode model, baris 1').fill('w-001-wlf')
+  await page.getByLabel('Kode model, baris 1').press('Enter')
+  await page.getByLabel('Midi, baris 1').fill('5')
   await page.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByRole('heading', { name: 'W-001-WLF' })).toBeVisible()
+  await expect(page.getByRole('list', { name: 'Stok awal' })).toContainText('5')
 
   await page.goto('/deliveries')
   await expect(page.getByText('Belum ada surat jalan.')).toBeVisible()
@@ -29,6 +30,8 @@ test('goods go from the warehouse to a store, one of them missing', async ({
   await page.getByLabel('Dari', { exact: true }).selectOption('Gudang jadi')
   await page.getByLabel('Ke', { exact: true }).selectOption('Toko 1')
   await pickModel('W-001-WLF')
+  await expectToFit(page, testInfo, 'delivery-picker')
+  await page.getByRole('button', { name: 'Selesai, 1 dipilih' }).click()
   await page.getByRole('button', { name: 'Isi semua yang ada' }).click()
   await expect(black.getByLabel('Midi')).toHaveValue('5')
   await expectToFit(page, testInfo, 'delivery-new')

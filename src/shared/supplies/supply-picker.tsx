@@ -10,6 +10,7 @@ const noFilters = { levels: [], types: [], statuses: [] }
 type SupplyPickerProps = {
   label: string
   chosen: string | null
+  picked?: readonly string[]
   error?: string | undefined
   onPick: (supplyId: string) => void
 }

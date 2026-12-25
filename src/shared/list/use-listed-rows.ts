@@ -18,6 +18,7 @@ export type ListChoices<Sort extends string, FilterId extends string> = {
   changeSort: (sort: Sort) => void
   changeFilter: (id: FilterId, values: string[]) => void
   clearFilters: () => void
+  clearAll: () => void
 }
 
 type ListedRowsOptions<Row, Sort extends string, FilterId extends string> = {

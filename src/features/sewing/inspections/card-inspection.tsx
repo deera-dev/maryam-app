@@ -13,7 +13,9 @@ import { InspectionRounds } from './inspection-rounds'
 
 const texts = messages.inspection
 
-export function CardInspection({ card }: { card: SewingCard }) {
+type CardInspectionProps = { card: SewingCard; onFinished?: () => void }
+
+export function CardInspection({ card, onFinished }: CardInspectionProps) {
   const client = useClient()
   const { brand } = useCurrentStaff()
   const canEdit = holdsRole(brand, sewingStaff)
@@ -46,6 +48,7 @@ export function CardInspection({ card }: { card: SewingCard }) {
           handedInOn={card.handed_in_on}
           colors={items}
           reasons={reasons.data}
+          onFinished={onFinished}
         />
       ) : null}
       {canEdit ? <HandInActions card={card} canUndo={rounds.length === 0} /> : null}

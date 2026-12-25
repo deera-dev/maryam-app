@@ -72,6 +72,13 @@ const places: Place[] = [
     roles: locationKeepers,
   },
   {
+    id: 'priceList',
+    to: '/products/prices',
+    name: messages.priceList.title,
+    page: 'products',
+    roles: 'owner',
+  },
+  {
     id: 'newOpeningStock',
     to: '/stock/openings/new',
     name: messages.openingStock.add,

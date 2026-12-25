@@ -208,6 +208,8 @@ Kode model:
 - **[Default]** Tutup buku hanya memulai nomor baru. Stok kode periode lama tetap ada dan tetap bisa dijual seperti biasa.
 - Kode yang sama di periode berbeda dibedakan dengan **label periode terpisah** (keputusan Denny, 24 Des 2026: pilihan 2). Teks kode tetap W-002-VCS. Di samping kode tampil label kecil dua angka tahun, misal "27", di aplikasi, struk, nota, surat jalan, dan laporan. Kalau kode yang dipilih atau diketik punya stok di dua periode, kasir dan gudang diminta memilih periodenya dengan satu tekan. **[Default]** Label hanya tampil di daftar pilih kalau kode itu memang kembar, tapi selalu dicetak di dokumen.
 
+Kartu WO (perintah potong, dibuat sebelum kainnya dipotong): berisi tukang potong, bahan utama, kain kombinasi, ukuran, kode pola, perubahan dari sampel, dan foto sampel. Kode modelnya dipesan sejak WO disimpan dan tercetak di kartu 12 × 15 cm. Hasil potong diisi dari WO itu tanpa mengetik ulang isinya. Catat potong tanpa WO tetap bisa. Rinciannya di `docs/keputusan/2026-12-26-kartu-wo.md`.
+
 Alur catat potong:
 1. Pilih tukang potong. Kode model dibuat otomatis.
 2. Untuk setiap bahan yang terpakai, isi jumlahnya per warna. Bahan per yard boleh dalam cm, m, atau yard. Bahan per panel diisi jumlah panel.
@@ -397,6 +399,7 @@ Alur jual:
    - Setiap kode model punya **satu harga jual per ukuran**, per pcs. Tidak ada harga seri terpisah: jual satu seri memakai harga ukuran itu untuk setiap pcs.
    - Kasir bisa mengubah harga barang atau memberi diskon saat jualan, seperti kasir Deera.
    - Mengubah harga di data produk hanya untuk yang punya izin ubah harga.
+   - Harga banyak kode diisi sekaligus di Produk, tombol **Isi harga jual**: satu baris satu kode, satu kolom per ukuran, diketik atau ditempel dari Excel. Kotak yang dikosongkan tidak mengubah harga yang sekarang.
 6. Bayar: tunai, transfer, atau QRIS. **[Default]** kalau tunai, isi uang diterima dan tampil kembaliannya.
 7. Simpan (RPC `record_sale`): menulis penjualan, mengurangi stok toko, menambah kas, dalam satu transaksi.
 8. Struk keluar otomatis lewat printer Bluetooth. Struk menampilkan seri sebagai satu baris dengan rincian warna di bawahnya.
@@ -524,6 +527,7 @@ Semua berjalan di database. Kolom uang dan modal hanya bisa dicari, difilter, at
 | 4.2 Bahan | Supplier | nama, nomor | aktif atau arsip, punya tempo | nama, sisa tempo |
 | 4.3 Alat | Alat | nama, kode | jenis, aktif atau arsip, stok menipis | nama, sisa |
 | 4.3 Alat | Pembelian alat | nomor, nama alat, supplier | supplier, tanggal, tunai atau tempo | tanggal, total |
+| 4.4 Cutting | Kartu WO | kode, kode pola, kain, tukang potong | status, tukang potong, bahan utama, ukuran, perubahan, tanggal | belum dipotong dulu, terbaru, terlama, kode |
 | 4.4 Cutting | Tukang potong | nama, inisial | aktif atau arsip | nama, terbaru |
 | 4.4 dan 4.9 Produk | Produk (kode model, potongan, dan stoknya) | kode model, warna | stok (masih ada, habis, belum masuk), lokasi, ukuran, warna, belum ada foto atau harga, tanggal potong, tukang potong, bahan utama, status (dipakai, diarsipkan, dibatalkan) | terbaru, terlama, kode, stok terbanyak |
 | 4.5 HPP | Modal per pcs | kode model | status (sementara, final), tanggal potong, ada rugi reject | kode, modal per pcs, rugi reject |

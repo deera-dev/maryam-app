@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { focusOnLaptop } from '@/shared/laptop'
 import { messages } from '@/shared/messages'
 import { Button } from '@/shared/ui/button'
 import { FormField } from '@/shared/ui/form-field'
@@ -22,6 +23,7 @@ export function NumberForm({ onOpen }: { onOpen: (place: string) => void }) {
       }}
     >
       <FormField
+        ref={focusOnLaptop}
         label={texts.number}
         hint={texts.numberHint}
         error={isChecked && !place ? texts.checkNumber : undefined}

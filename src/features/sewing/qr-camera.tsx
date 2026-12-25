@@ -4,18 +4,20 @@ import { useQrCamera } from './use-qr-camera'
 const texts = messages.scan
 const captions = { starting: texts.starting, running: texts.aim }
 
-export function QrCamera({ onRead }: { onRead: (text: string) => void }) {
-  const { videoRef, state } = useQrCamera(onRead)
+type QrCameraProps = { isPaused: boolean; onRead: (text: string) => void }
+
+export function QrCamera({ isPaused, onRead }: QrCameraProps) {
+  const { videoRef, state } = useQrCamera(onRead, isPaused)
 
   if (state === 'denied' || state === 'unavailable') {
     return (
-      <p role="status" className="panel p-5">
+      <p role="status" hidden={isPaused} className="panel p-5">
         {texts[state]}
       </p>
     )
   }
   return (
-    <div className="flex flex-col gap-2">
+    <div hidden={isPaused} className="flex flex-col gap-2">
       <video
         ref={videoRef}
         muted

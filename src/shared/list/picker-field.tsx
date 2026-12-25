@@ -12,14 +12,15 @@ type PickerFieldProps<Row extends { id: string }> = PickerRowsProps<Row> & {
   name: string
   label: string
   chosen: string | null
+  hint?: string | undefined
   error?: string | undefined
 }
 
 export function PickerField<Row extends { id: string }>(props: PickerFieldProps<Row>) {
-  const { name, label, title, chosen, error, picked, onPick } = props
+  const { name, label, title, chosen, hint, error, picked, onPick } = props
   const id = useId()
   return (
-    <FieldFrame id={id} label={label} error={error}>
+    <FieldFrame id={id} label={label} hint={hint} error={error}>
       <Sheet
         name={name}
         title={title}
@@ -27,7 +28,7 @@ export function PickerField<Row extends { id: string }>(props: PickerFieldProps<
           <button
             id={id}
             type="button"
-            aria-describedby={error ? `${id}-note` : undefined}
+            aria-describedby={(error ?? hint) ? `${id}-note` : undefined}
             className={cn(
               controlClasses,
               'flex h-auto min-h-19 items-end justify-between gap-3 pt-9 pb-3 text-left',

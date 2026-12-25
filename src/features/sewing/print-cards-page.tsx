@@ -88,6 +88,11 @@ function PrintCards() {
           >
             {texts.print.replace('{amount}', formatNumber(cards.data.length))}
           </Button>
+          {choice.new ? (
+            <Button asChild variant="outline">
+              <Link to="/sewing">{texts.nextModel}</Link>
+            </Button>
+          ) : null}
         </ScreenMessage>
       </div>
       <div className="flex flex-wrap gap-6 pb-10 print:block print:pb-0">

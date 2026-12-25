@@ -7,6 +7,7 @@ import type { CutSize, WageLevel } from './model-requests'
 const texts = messages.issueCards
 const typedBundles = z.object({
   oneColor: z.boolean(),
+  perCard: z.string().default(''),
   typed: z.record(z.string(), z.string()),
 })
 
@@ -17,13 +18,13 @@ export type Bundle = {
   quantity: number
 }
 
-export const noBundles = JSON.stringify({ oneColor: false, typed: {} })
+export const noBundles = JSON.stringify({ oneColor: false, perCard: '', typed: {} })
 
 export function readBundles(content: string): TypedBundles {
   try {
     return typedBundles.parse(JSON.parse(content))
   } catch {
-    return { oneColor: false, typed: {} }
+    return { oneColor: false, perCard: '', typed: {} }
   }
 }
 
@@ -44,6 +45,23 @@ export function bundleRows({ sizes }: { sizes: CutSize[] }, oneColor: boolean) {
           remaining: color.remaining,
         }))
       : [{ key: size.id, label: size.name, remaining: size.remaining }],
+  )
+}
+
+export function splitEvenly(
+  model: { sizes: CutSize[] },
+  { oneColor, perCard }: Pick<TypedBundles, 'oneColor' | 'perCard'>,
+) {
+  const [each = 0] = countBundles(perCard)
+  if (each === 0) return {}
+  return Object.fromEntries(
+    bundleRows(model, oneColor)
+      .filter(({ remaining }) => remaining > 0)
+      .map(({ key, remaining }) => {
+        const full = Array.from({ length: Math.floor(remaining / each) }, () => each)
+        const rest = remaining % each
+        return [key, (rest > 0 ? [...full, rest] : full).join(' ')]
+      }),
   )
 }
 

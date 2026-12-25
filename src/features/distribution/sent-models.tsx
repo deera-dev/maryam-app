@@ -1,6 +1,11 @@
-import { useQuery } from '@tanstack/react-query'
+import {
+  queryOptions,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query'
 import { X } from 'lucide-react'
-import { useClient } from '@/lib/supabase'
+import { type AppClient, useClient } from '@/lib/supabase'
 import { formatNumber } from '@/shared/format'
 import { Loading } from '@/shared/loading'
 import { messages } from '@/shared/messages'
@@ -12,6 +17,7 @@ import { StockModelPicker } from '@/shared/stock/stock-model-picker'
 import { listModelItems } from '@/shared/stock/stock-queries'
 import { readTypedPieces } from '@/shared/stock/typed-pieces'
 import { Button } from '@/shared/ui/button'
+import { FormError } from '@/shared/ui/form-error'
 
 const texts = messages.delivery
 
@@ -25,6 +31,26 @@ type SentModelsProps = {
 export function SentModels({ originId, value, error, onChange }: SentModelsProps) {
   const typed = readTypedPieces(value)
   const write = (next: typeof typed) => onChange(JSON.stringify(next))
+  const client = useClient()
+  const queryClient = useQueryClient()
+
+  function remove(id: string) {
+    const { [id]: _removed, ...rest } = typed
+    write(rest)
+  }
+
+  const fillAll = useMutation({
+    mutationFn: () =>
+      Promise.all(
+        Object.keys(typed).map(async (modelId) => {
+          const items = await queryClient.fetchQuery(
+            modelItemsQuery(client, modelId, originId),
+          )
+          return [modelId, everythingLeft(items)] as const
+        }),
+      ),
+    onSuccess: (filled) => write(Object.fromEntries(filled)),
+  })
 
   return (
     <div className="flex w-full min-w-0 flex-col gap-5">
@@ -35,20 +61,44 @@ export function SentModels({ originId, value, error, onChange }: SentModelsProps
           originId={originId}
           typed={pieces}
           onChange={(next) => write({ ...typed, [modelId]: next })}
-          onRemove={() => {
-            const { [modelId]: _removed, ...rest } = typed
-            write(rest)
-          }}
+          onRemove={() => remove(modelId)}
         />
       ))}
+      {Object.keys(typed).length > 1 ? (
+        <Button
+          variant="outline"
+          className="self-start"
+          pending={fillAll.isPending}
+          onClick={() => fillAll.mutate()}
+        >
+          {texts.sendEverything}
+        </Button>
+      ) : null}
+      <FormError error={fillAll.error} />
       <StockModelPicker
         modelId=""
         label={Object.keys(typed).length > 0 ? texts.addModel : messages.cutting.code}
         inStockAt={originId}
         error={error}
-        onPick={(id) => write({ ...typed, [id]: typed[id] ?? {} })}
+        picked={Object.keys(typed)}
+        onPick={(id) => (typed[id] ? remove(id) : write({ ...typed, [id]: {} }))}
       />
     </div>
+  )
+}
+
+function modelItemsQuery(client: AppClient, modelId: string, originId: string) {
+  return queryOptions({
+    queryKey: ['stock', 'items', modelId, originId],
+    queryFn: () => listModelItems(client, modelId, originId),
+  })
+}
+
+function everythingLeft(items: { id: string; quantity: number }[]) {
+  return Object.fromEntries(
+    items
+      .filter(({ quantity }) => quantity > 0)
+      .map(({ id, quantity }) => [id, String(quantity)]),
   )
 }
 
@@ -66,10 +116,7 @@ function SentModel({ modelId, originId, typed, onChange, onRemove }: SentModelPr
     queryKey: ['product_models', 'chosen', modelId],
     queryFn: () => getModelCode(client, modelId),
   })
-  const items = useQuery({
-    queryKey: ['stock', 'items', modelId, originId],
-    queryFn: () => listModelItems(client, modelId, originId),
-  })
+  const items = useQuery(modelItemsQuery(client, modelId, originId))
   const code = model.data?.code ?? messages.cutting.code
   const kept = (items.data ?? []).filter(({ id, quantity }) => quantity > 0 || typed[id])
 
@@ -107,11 +154,7 @@ function SentModel({ modelId, originId, typed, onChange, onRemove }: SentModelPr
         <Button
           variant="outline"
           size="sm"
-          onClick={() =>
-            onChange(
-              Object.fromEntries(kept.map(({ id, quantity }) => [id, String(quantity)])),
-            )
-          }
+          onClick={() => onChange(everythingLeft(kept))}
         >
           {texts.sendAll}
         </Button>
