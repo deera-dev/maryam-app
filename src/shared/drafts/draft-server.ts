@@ -29,6 +29,9 @@ export type FormName =
   | 'supply_usage'
   | 'past_model'
   | 'opening_stock'
+  | 'stock_count'
+  | 'counted_model'
+  | 'finish_stock_count'
 export type DraftContent = Record<string, string>
 export type DraftTarget = {
   brandId: string

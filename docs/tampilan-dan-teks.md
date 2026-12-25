@@ -67,6 +67,12 @@ Setiap isian dan formulir selalu punya draf, supaya kalau tidak sengaja tertutup
 - Draf disimpan di database (keputusan Denny, 24 Des 2026: pilihan 2), bukan di HP, jadi bisa dibuka dari HP atau laptop mana pun. Siapa yang boleh membuka draf mengikuti izin fitur dan kolom rahasia yang sama dengan data aslinya.
 - **Riwayat draf:** draf dibuat, dilanjutkan, diambil alih, dibuang dengan Mulai baru, dan kedaluwarsa, semuanya tercatat di riwayat dengan sebelum dan sesudah. Perubahan isian digabung per orang per sesi mengisi (dicatat saat orang itu meninggalkan formulir atau diambil alih), bukan per huruf.
 
+## Dipasang di HP
+- Aplikasi bisa dipasang seperti aplikasi biasa (`display: standalone`) dan tetap memakai internet.
+- Tombol "Pasang di HP" ada di layar masuk dan di Akun. Di Chrome tombolnya membuka pertanyaan pasang dari browser. Di iPhone, atau kalau browser belum menawarkan, tombolnya membuka langkah-langkahnya. Tombolnya hilang kalau aplikasi sudah terpasang.
+- Aplikasi yang terpasang tidak punya tombol kembali dari browser, jadi setiap halaman di bawah halaman lain wajib punya `BackLink`.
+- Jarak kiri dan kanan layar memakai `--gutter`, dan yang menempel di bawah menambah `env(safe-area-inset-bottom)`, supaya tidak tertutup lekukan layar atau garis bawah iPhone.
+
 ## Huruf dan ukuran
 - Satu huruf, disimpan di aplikasi: Hanken Grotesk, dengan angka sejajar. Judulnya besar dan tebal.
 - Tulisan minimal 16 px, angka uang lebih besar.

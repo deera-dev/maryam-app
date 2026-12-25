@@ -164,7 +164,7 @@ select throws_ok(
   $$ select public.close_payroll(tests.id('brand', 'a'), tests.payday()) $$, 'WP010', null, 'nothing is paid twice'
 );
 select throws_ok(
-  $$ select public.undo_sewing_card_hand_in(tests.card(1), 'Scanned wrong') $$, 'SC014', null, 'a card on a slip stays handed in'
+  $$ select public.undo_sewing_card_hand_in(tests.card(1), 'Scanned wrong') $$, 'KJ014', null, 'a card on a slip stays handed in'
 );
 select throws_ok(
   $$ select public.void_cash_advance((select id from public.cash_advance_movements where amount = 5000), 'Wrong') $$,

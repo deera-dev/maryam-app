@@ -47,10 +47,17 @@ it.each<[StaffRole, string[]]>([
     ],
   ],
   ['finishing', ['Terima setor', 'Catat kerja', 'Serahkan ke gudang']],
-  ['cashier', ['Jual', 'Retur', 'Tutup kas', 'Stok barang jadi']],
+  ['cashier', ['Jual', 'Retur', 'Tutup kas', 'Stok barang jadi', 'Stok opname']],
   [
     'distribution',
-    ['Kirim barang', 'Stok barang jadi', 'Mutasi stok', 'Stok awal', 'Pesanan baru'],
+    [
+      'Kirim barang',
+      'Stok barang jadi',
+      'Mutasi stok',
+      'Stok awal',
+      'Stok opname',
+      'Pesanan baru',
+    ],
   ],
   [
     'finance',
@@ -94,6 +101,7 @@ it('shows the tasks of every role someone has, once', async () => {
     'Retur',
     'Tutup kas',
     'Stok barang jadi',
+    'Stok opname',
   ])
 })
 
@@ -109,6 +117,7 @@ it('gives only owners and admins the full menu', async () => {
     'Retur',
     'Tutup kas',
     'Stok barang jadi',
+    'Stok opname',
   ])
 })
 

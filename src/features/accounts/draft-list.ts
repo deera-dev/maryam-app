@@ -55,6 +55,12 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
     supply_usage: (id) => ({ to: '/supplies/use', search: { draft: id } }),
     past_model: (id) => ({ to: '/stock/past-models/new', search: { draft: id } }),
     opening_stock: (id) => ({ to: '/stock/openings/new', search: { draft: id } }),
+    stock_count: (id) => ({ to: '/stock/counts/new', search: { draft: id } }),
+    counted_model: (id) => ({ to: '/stock/counts/models/new', search: { draft: id } }),
+    finish_stock_count: (_, countId) => ({
+      to: '/stock/counts/$countId/finish',
+      params: { countId: countId ?? '' },
+    }),
     cutting: (id) => ({ to: '/cutting', search: { draft: id } }),
     cutter: (id, cutterId) =>
       cutterId

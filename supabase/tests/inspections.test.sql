@@ -64,7 +64,7 @@ select public.issue_sewing_cards(tests.id('model', 'one'), tests.today(), 'mediu
   jsonb_build_object('size_id', tests.id('size', 'a'), 'quantity', 8, 'sewing_workshop_id', tests.id('workshop', 'x'))
 ));
 select throws_ok(
-  $$ select tests.inspect(1, tests.line(1, 'black', 'passed', 6)) $$, 'SC012', null, 'a card is inspected after it came back'
+  $$ select tests.inspect(1, tests.line(1, 'black', 'passed', 6)) $$, 'KJ012', null, 'a card is inspected after it came back'
 );
 select public.hand_in_sewing_card(tests.card(1), tests.id('worker', 'sari'), null, tests.today());
 select public.hand_in_sewing_card(tests.card(2), null, tests.id('workshop', 'x'), tests.today());
@@ -106,10 +106,10 @@ select results_eq(
 );
 select is_empty($$ select tests.deductions() $$, 'a repair costs the sewer nothing');
 select throws_ok(
-  $$ select public.undo_sewing_card_hand_in(tests.card(1), 'Wrong') $$, 'SC013', null, 'an inspected card stays handed in'
+  $$ select public.undo_sewing_card_hand_in(tests.card(1), 'Wrong') $$, 'KJ013', null, 'an inspected card stays handed in'
 );
 select throws_ok(
-  $$ select public.set_sewing_card_maker(tests.card(1), null, tests.id('workshop', 'x')) $$, 'SC013', null, 'with its sewer'
+  $$ select public.set_sewing_card_maker(tests.card(1), null, tests.id('workshop', 'x')) $$, 'KJ013', null, 'with its sewer'
 );
 select tests.inspect(1, tests.line(1, 'black', 'passed', 1), tests.line(1, 'black', 'rejected', 1, 'crooked'));
 select is(tests.left_to_inspect(1), '0 0', 'the second round finishes the card');

@@ -7,7 +7,7 @@ import { ListScreen } from '@/shared/list/list-screen'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
 import { RecordRow, rowClasses } from '@/shared/records/record-row'
-import { RoleOnly } from '@/shared/records/role-only'
+import { BackLink, RoleOnly } from '@/shared/records/role-only'
 import { statusFilter } from '@/shared/records/status-filter'
 import { Button } from '@/shared/ui/button'
 import { listCashAccounts } from './cash-account-requests'
@@ -31,6 +31,7 @@ export function CashAccountsPage() {
         screen="cash-accounts"
         icon="wallet"
         title={texts.title}
+        back={<BackLink to="/settings">{messages.settings.title}</BackLink>}
         searchLabel={texts.search}
         sorts={texts.sorts}
         filters={[kindFilter, statusFilter]}

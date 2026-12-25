@@ -177,6 +177,10 @@ create or replace view private.record_names as
   union all
   select id, name from public.sewing_workshops
   union all
+  select items.id, concat_ws(' ', models.code, items.color_name, items.size_name)
+  from private.product_item_names as items
+  join public.product_models as models on models.id = items.product_model_id
+  union all
   select id, name from public.reject_reasons;
 
 create function public.save_reject_reason(
@@ -284,7 +288,7 @@ language plpgsql security definer set search_path = ''
 as $$
 begin
   if private.is_inspected(new.id) then
-    raise exception 'This card was already inspected' using errcode = 'SC013';
+    raise exception 'This card was already inspected' using errcode = 'KJ013';
   end if;
   return new;
 end
@@ -312,7 +316,7 @@ declare
   faults integer;
 begin
   if card.handed_in_on is null then
-    raise exception 'This card was not handed in yet' using errcode = 'SC012';
+    raise exception 'This card was not handed in yet' using errcode = 'KJ012';
   end if;
   if record_inspection.inspected_on is null
     or record_inspection.inspected_on < greatest(card.handed_in_on, (
@@ -630,6 +634,14 @@ as $$
   from public.staff
   where staff.status = 'pending'
     and my_waiting_work.brand_id in (select private.owned_brand_ids())
+  having count(*) > 0
+  union all
+  select 'stock_count'::public.waiting_kind, count(*)::integer
+  from public.stock_counts as counts
+  where counts.brand_id = my_waiting_work.brand_id
+    and counts.finished_at is null
+    and counts.voided_at is null
+    and my_waiting_work.brand_id in (select private.managed_brand_ids())
   having count(*) > 0
   union all
   select 'deduction'::public.waiting_kind, count(*)::integer

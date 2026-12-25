@@ -8,19 +8,26 @@ import type { StockMovement } from './stock-requests'
 
 const texts = messages.stockMovement
 
-function SourceLink({
-  movement,
-  children,
-}: {
-  movement: StockMovement
-  children: ReactNode
-}) {
+type SourceLinkProps = { movement: StockMovement; children: ReactNode }
+
+function SourceLink({ movement, children }: SourceLinkProps) {
   const { source_type, source_id } = movement
   if (source_type === 'opening_stock') {
     return (
       <Link
         to="/stock/openings/$openingId"
         params={{ openingId: source_id }}
+        className={rowClasses}
+      >
+        {children}
+      </Link>
+    )
+  }
+  if (source_type === 'stock_count') {
+    return (
+      <Link
+        to="/stock/counts/$countId"
+        params={{ countId: source_id }}
         className={rowClasses}
       >
         {children}
