@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
-import { expectToFit, openAccount, runSql, signInAsStaff } from './accounts-helpers'
+import { runSql } from '../run-sql'
+import { expectToFit, openAccount, signInAsStaff } from './accounts-helpers'
 
 test('staff report a problem from the account page', async ({ page }, testInfo) => {
   await signInAsStaff(page)
