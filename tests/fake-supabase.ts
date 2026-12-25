@@ -36,6 +36,7 @@ const defaults = {
   signIn: { status: 200, error: '' },
   recordError: { status: 200, id: '30000000-0000-4000-8000-000000000001' },
   offline: false,
+  answers: {} as Record<string, (body: never) => [unknown, number?]>,
 }
 
 function encode(value: unknown) {
@@ -100,9 +101,9 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
     const body = init?.body ? JSON.parse(String(init.body)) : null
     requests.push({ method, path, body, headers: new Headers(init?.headers) })
 
-    const answer = routes[`${method} ${path}`]
+    const answer = state.answers[`${method} ${path}`] ?? routes[`${method} ${path}`]
     if (!answer) throw new Error(`No answer for ${method} ${path}`)
-    const [data, status = 200] = answer()
+    const [data, status = 200] = answer(body as never)
     return status === 204
       ? new Response(null, { status })
       : Response.json(data, { status })

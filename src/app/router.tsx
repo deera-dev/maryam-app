@@ -6,6 +6,7 @@ import {
   type RouterHistory,
 } from '@tanstack/react-router'
 import { AccountGate } from '@/features/accounts/account-gate'
+import { readListSearch } from '@/shared/list/use-list-choices'
 import { Layout } from './layout'
 import { AppShell } from './navigation/app-shell'
 import { HomePage } from './navigation/home-page'
@@ -45,6 +46,23 @@ const routeTree = rootRoute.addChildren([
         getParentRoute: () => shellRoute,
         path: '/tasks/$task',
         component: TaskPage,
+      }),
+      createRoute({
+        getParentRoute: () => shellRoute,
+        path: '/staff',
+        validateSearch: readListSearch,
+        component: lazyRouteComponent(
+          () => import('@/features/staff/staff-page'),
+          'StaffPage',
+        ),
+      }),
+      createRoute({
+        getParentRoute: () => shellRoute,
+        path: '/staff/$staffId',
+        component: lazyRouteComponent(
+          () => import('@/features/staff/staff-detail-page'),
+          'StaffDetailPage',
+        ),
       }),
       createRoute({
         getParentRoute: () => shellRoute,

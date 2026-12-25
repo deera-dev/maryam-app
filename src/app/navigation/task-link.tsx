@@ -2,7 +2,10 @@ import { Link, type LinkProps } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import type { TaskId } from './tasks'
 
-const taskPages: Partial<Record<TaskId, LinkProps['to']>> = {}
+const taskPages: Partial<Record<TaskId, LinkProps['to']>> = {
+  approveStaff: '/staff',
+  staff: '/staff',
+}
 
 type TaskLinkProps = { task: TaskId; className: string; children: ReactNode }
 

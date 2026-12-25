@@ -13,6 +13,10 @@ const badgeVariants = cva('inline-flex rounded-lg px-2.5 py-1 font-bold text-bas
   },
 })
 
-export function StatusBadge({ status }: { status: keyof typeof messages.status }) {
-  return <span className={badgeVariants({ status })}>{messages.status[status]}</span>
+type StatusBadgeProps = { status: keyof typeof messages.status; label?: string }
+
+export function StatusBadge({ status, label }: StatusBadgeProps) {
+  return (
+    <span className={badgeVariants({ status })}>{label ?? messages.status[status]}</span>
+  )
 }

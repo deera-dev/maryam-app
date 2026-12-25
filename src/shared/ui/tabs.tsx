@@ -1,0 +1,27 @@
+import { Tabs as Primitive } from 'radix-ui'
+import type { ReactNode } from 'react'
+
+type TabsProps = { tabs: { id: string; label: string; content: ReactNode }[] }
+
+export function Tabs({ tabs }: TabsProps) {
+  return (
+    <Primitive.Root defaultValue={tabs[0]?.id}>
+      <Primitive.List className="flex border-b">
+        {tabs.map(({ id, label }) => (
+          <Primitive.Trigger
+            key={id}
+            value={id}
+            className="-mb-px min-h-12 min-w-0 flex-1 border-transparent border-b-[3px] px-2 font-semibold text-muted-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50 data-[state=active]:border-primary data-[state=active]:font-bold data-[state=active]:text-primary sm:flex-none sm:px-6"
+          >
+            {label}
+          </Primitive.Trigger>
+        ))}
+      </Primitive.List>
+      {tabs.map(({ id, content }) => (
+        <Primitive.Content key={id} value={id} className="pt-5 outline-none">
+          {content}
+        </Primitive.Content>
+      ))}
+    </Primitive.Root>
+  )
+}

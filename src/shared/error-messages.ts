@@ -11,6 +11,10 @@ const byCode: Record<string, string> = {
   same_password: messages.error.samePassword,
   session_not_found: messages.error.sessionEnded,
   session_expired: messages.error.sessionEnded,
+  '42501': messages.error.notAllowed,
+  SF001: messages.error.staffNeedsRole,
+  SF002: messages.error.staffAlreadyChanged,
+  SF003: messages.error.ownAccess,
 }
 
 const connectionErrors = ['AuthRetryableFetchError', 'FunctionsFetchError']
