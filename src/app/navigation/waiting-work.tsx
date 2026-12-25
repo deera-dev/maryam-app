@@ -2,8 +2,10 @@ import { useQuery } from '@tanstack/react-query'
 import { ChevronRight } from 'lucide-react'
 import type { Database } from '@/lib/database.types'
 import { useClient } from '@/lib/supabase'
+import { cn } from '@/shared/cn'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { messages } from '@/shared/messages'
+import { cardClasses, rowClasses } from '@/shared/records/record-row'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
 import { TaskLink } from './task-link'
@@ -26,8 +28,8 @@ export function WaitingWork() {
   })
 
   return (
-    <section aria-labelledby="waiting" className="flex flex-col gap-2">
-      <h2 id="waiting" className="font-display text-2xl">
+    <section aria-labelledby="waiting" className="flex flex-col gap-3 pt-4">
+      <h2 id="waiting" className="title text-2xl">
         {messages.waiting.title}
       </h2>
       {waiting.data?.length === 0 ? (
@@ -43,15 +45,20 @@ export function WaitingWork() {
         </div>
       ) : null}
       {waiting.data && waiting.data.length > 0 ? (
-        <ul className="panel px-4">
+        <ul className="flex flex-col gap-2">
           {waiting.data.map(({ kind, amount }) => (
-            <li key={kind} className="border-b last:border-b-0">
+            <li key={kind} className={cardClasses}>
               <TaskLink
                 task={waitingTasks[kind]}
-                className="flex min-h-14 items-center justify-between gap-4 py-2 font-semibold outline-none focus-visible:rounded-control focus-visible:ring-[3px] focus-visible:ring-primary/50"
+                className={cn(
+                  rowClasses,
+                  'min-h-17 justify-between font-semibold text-lg',
+                )}
               >
-                <span>
-                  <span className="mr-2.5 font-bold text-2xl text-primary">{amount}</span>
+                <span className="flex min-w-0 items-center gap-3.5">
+                  <span className="title -ml-1 flex size-12 shrink-0 items-center justify-center rounded-full bg-wash text-primary text-xl">
+                    {amount}
+                  </span>
                   {messages.waiting.kinds[kind].replace('{amount} ', ' ')}
                 </span>
                 <ChevronRight aria-hidden className="size-5 text-muted-foreground" />

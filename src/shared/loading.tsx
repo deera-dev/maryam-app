@@ -12,8 +12,8 @@ export function Loading() {
     >
       {placeholders.map((name) => (
         <div key={name} className="flex flex-col gap-2">
-          <div className="h-5 w-32 max-w-full rounded-lg bg-wash" />
-          <div className="h-13 w-full max-w-md rounded-control bg-wash" />
+          <div className="h-5 w-32 max-w-full rounded-full bg-wash" />
+          <div className="h-19 w-full max-w-md rounded-control bg-wash" />
         </div>
       ))}
     </div>

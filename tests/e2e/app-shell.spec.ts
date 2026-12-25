@@ -38,9 +38,9 @@ test('colors follow the phone, light or dark', async ({ page }) => {
   const background = () =>
     page.evaluate(() => getComputedStyle(document.body).backgroundColor)
   await page.emulateMedia({ colorScheme: 'light' })
-  expect(await background()).toBe('rgb(246, 242, 243)')
+  expect(await background()).toBe('rgb(254, 243, 245)')
   await page.emulateMedia({ colorScheme: 'dark' })
-  expect(await background()).toBe('rgb(23, 12, 17)')
+  expect(await background()).toBe('rgb(27, 4, 11)')
 })
 
 test('the browser enforces the security rules without stopping the app', async ({

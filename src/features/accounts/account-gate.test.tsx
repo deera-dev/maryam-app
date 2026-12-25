@@ -17,7 +17,7 @@ it('holds new staff back until someone approves them', async () => {
   expect(screen.getByText('rina')).toBeVisible()
   server.state.account.status = 'active'
   await user.click(screen.getByRole('button', { name: 'Cek lagi' }))
-  expect(await screen.findByRole('heading', { name: 'Beranda' })).toBeVisible()
+  expect(await screen.findByRole('heading', { name: /^Halo/ })).toBeVisible()
 })
 
 it('holds closed accounts back', async () => {
@@ -54,5 +54,5 @@ it('offers a retry when the account cannot be read', async () => {
   expect(screen.getByRole('button', { name: 'Keluar' })).toBeVisible()
   server.state.offline = false
   await user.click(screen.getByRole('button', { name: 'Coba lagi' }))
-  expect(await screen.findByRole('heading', { name: 'Beranda' })).toBeVisible()
+  expect(await screen.findByRole('heading', { name: /^Halo/ })).toBeVisible()
 }, 12_000)

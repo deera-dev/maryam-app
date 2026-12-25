@@ -43,7 +43,7 @@ test('an owner creates an account, and only the developer sets a new password fo
   await page.getByRole('button', { name: 'Simpan' }).click()
   await expect(page.getByRole('heading', { name: 'Ganti kata sandi dulu' })).toBeHidden()
   await page.goto('/')
-  await expectHeading(page, 'Beranda')
+  await expectHeading(page, 'Halo')
   await signOut(page)
 
   await signInAsStaff(page, 'developer')
@@ -60,5 +60,5 @@ test('an owner creates an account, and only the developer sets a new password fo
   await signIn(page, username)
   await expect(page.getByText('Nama pengguna atau kata sandi salah.')).toBeVisible()
   await signIn(page, username, newPassword)
-  await expectHeading(page, 'Beranda')
+  await expectHeading(page, 'Halo')
 })

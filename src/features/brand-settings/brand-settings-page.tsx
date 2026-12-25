@@ -121,7 +121,7 @@ function BrandForm() {
             {...register('session_timeout_minutes')}
           />
           <fieldset className="flex min-w-0 flex-col gap-4 border-t pt-5">
-            <legend className="float-left font-display text-2xl">{texts.prefixes}</legend>
+            <legend className="float-left title text-2xl">{texts.prefixes}</legend>
             <p className="text-muted-foreground">{texts.prefixHint}</p>
             {prefixes.map((field) => (
               <FormField

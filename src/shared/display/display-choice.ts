@@ -21,7 +21,7 @@ export function matchBrowserBar() {
     .querySelector('meta[name="theme-color"]')
     ?.setAttribute(
       'content',
-      getComputedStyle(document.documentElement).getPropertyValue('--satin'),
+      getComputedStyle(document.documentElement).getPropertyValue('--satin-deep'),
     )
 }
 

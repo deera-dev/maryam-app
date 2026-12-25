@@ -1,22 +1,39 @@
-import { cn } from '@/shared/cn'
+import { ArrowRight } from 'lucide-react'
 import { Icon } from '@/shared/icons/icon'
 import { messages } from '@/shared/messages'
+import { taskIcons } from './task-icons'
 import { TaskLink } from './task-link'
-import { clothClasses, taskLooks } from './task-looks'
 import type { TaskId } from './tasks'
 
-export function TaskTile({ task }: { task: TaskId }) {
-  const { icon, cloth } = taskLooks[task]
+export function MainTask({ task }: { task: TaskId }) {
   return (
     <TaskLink
       task={task}
-      className={cn(
-        clothClasses[cloth],
-        'flex min-h-30 flex-col justify-between gap-3 rounded-card border border-on-satin/15 p-4 font-semibold text-lg leading-tight shadow-raised outline-none transition-[scale,border-color] hover:border-on-satin/60 focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] motion-reduce:transition-none lg:min-h-36',
-      )}
+      className="press mt-4 flex min-h-26 w-full max-w-xl items-center gap-4 rounded-[2rem] bg-on-satin py-4 pr-4 pl-6 text-satin-deep shadow-raised outline-none focus-visible:ring-[3px] focus-visible:ring-on-satin/70 focus-visible:ring-offset-2 focus-visible:ring-offset-satin"
     >
-      <Icon name={icon} filled className="size-11 text-thread lg:size-13" />
-      {messages.task[task]}
+      <Icon
+        name={taskIcons[task]}
+        filled
+        className="size-12 [--icon-mark:var(--on-satin)]"
+      />
+      <span className="title min-w-0 flex-1 break-words text-2xl">
+        {messages.task[task]}
+      </span>
+      <span className="flex size-13 shrink-0 items-center justify-center rounded-full bg-satin text-on-satin">
+        <ArrowRight aria-hidden className="size-6" />
+      </span>
+    </TaskLink>
+  )
+}
+
+export function TaskTile({ task }: { task: TaskId }) {
+  return (
+    <TaskLink
+      task={task}
+      className="satin press flex min-h-31 min-w-0 flex-col justify-between gap-3 rounded-[1.875rem] bg-satin p-4.5 font-bold text-lg leading-tight tracking-tight shadow-card outline-none focus-visible:ring-[3px] focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background nth-[4n+1]:bg-satin-deep nth-[4n]:bg-satin-deep nth-[3n+1]:bg-position-[-38rem_-3rem] nth-[3n+2]:bg-position-[-5rem_-26rem] nth-[3n]:bg-position-[-31rem_-19rem] max-sm:last:odd:col-span-2 max-sm:last:odd:min-h-19 max-sm:last:odd:flex-row max-sm:last:odd:items-center max-sm:last:odd:justify-start lg:min-h-38"
+    >
+      <Icon name={taskIcons[task]} filled className="size-11 lg:size-13" />
+      <span className="min-w-0 break-words">{messages.task[task]}</span>
     </TaskLink>
   )
 }

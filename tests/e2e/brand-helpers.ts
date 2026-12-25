@@ -36,7 +36,7 @@ export async function signInAsAdmin(page: Page, subdomain: string) {
     where staff.username = '${username}' and brands.subdomain = '${subdomain}'
   `)
   await page.getByRole('button', { name: 'Cek lagi' }).click()
-  await expectHeading(page, 'Beranda')
+  await expectHeading(page, 'Halo')
 }
 
 export function addMaterials(subdomain: string) {

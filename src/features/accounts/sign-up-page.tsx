@@ -1,13 +1,13 @@
 import { useMutation } from '@tanstack/react-query'
 import { Link, Navigate, useNavigate } from '@tanstack/react-router'
-import { useId } from 'react'
 import { useClient } from '@/lib/supabase'
 import { readErrorCode } from '@/shared/error-messages'
 import { messages } from '@/shared/messages'
 import { ScreenMessage } from '@/shared/screen-message'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
-import { controlClasses, FormField } from '@/shared/ui/form-field'
+import { FormField } from '@/shared/ui/form-field'
+import { SelectField } from '@/shared/ui/select-field'
 import { useRulesForm } from '@/shared/use-rules-form'
 import { AccountForm } from './account-form'
 import { signIn, signUp } from './account-requests'
@@ -19,7 +19,6 @@ export function SignUpPage() {
   const client = useClient()
   const navigate = useNavigate()
   const { session } = useSession()
-  const brandId = useId()
   const brand = brandFromAddress(window.location.hostname)
   const form = useRulesForm(signUpRules, {
     username: '',
@@ -46,22 +45,14 @@ export function SignUpPage() {
     <ScreenMessage title={messages.signUp.title} body={messages.signUp.body}>
       <AccountForm onSubmit={form.handleSubmit((values) => attempt.mutate(values))}>
         {brand ? null : (
-          <div className="flex flex-col gap-2">
-            <label htmlFor={brandId} className="font-medium">
-              {messages.field.brand}
-            </label>
-            <select
-              id={brandId}
-              className={controlClasses}
-              {...form.register('brandSubdomain')}
-            >
-              {sampleBrands.map(({ subdomain, name }) => (
-                <option key={subdomain} value={subdomain}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          </div>
+          <SelectField
+            label={messages.field.brand}
+            choices={sampleBrands.map(({ subdomain, name }) => ({
+              value: subdomain,
+              label: name,
+            }))}
+            {...form.register('brandSubdomain')}
+          />
         )}
         <FormField
           label={messages.field.username}
