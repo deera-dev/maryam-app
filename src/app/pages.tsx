@@ -3,12 +3,6 @@ import { messages } from '@/shared/messages'
 import { RetryMessage } from '@/shared/retry-message'
 import { ScreenMessage } from '@/shared/screen-message'
 import { Button } from '@/shared/ui/button'
-import { useStayHome } from './use-stay-home'
-
-export function HomePage() {
-  useStayHome()
-  return <ScreenMessage title={messages.home.title} body={messages.home.empty} />
-}
 
 export function NotFoundPage() {
   return (

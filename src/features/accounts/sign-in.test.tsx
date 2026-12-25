@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react'
 import type { UserEvent } from '@testing-library/user-event'
 import { expect, it } from 'vitest'
-import { fakeSupabase, openApp } from '../../../tests/fake-supabase'
+import { fakeSupabase, openAccount, openApp } from '../../../tests/fake-supabase'
 import { markActive } from './idle'
 import { hasBrokenLink } from './link-problem'
 
@@ -76,14 +76,14 @@ it('signs out', async () => {
   fakeSupabase().keepSignedIn()
   const user = openApp('/')
   await screen.findByRole('heading', { name: 'Beranda' })
-  await user.click(screen.getByRole('link', { name: 'Akun' }))
+  await openAccount(user)
   await user.click(await screen.findByRole('button', { name: 'Keluar' }))
   expect(await screen.findByRole('heading', { name: 'Masuk' })).toBeVisible()
   expect(screen.queryByText(/Sudah lama tidak dipakai/)).not.toBeInTheDocument()
 })
 
 it('signs out someone who left the app open for too long', async () => {
-  const server = fakeSupabase({ idleMinutes: 30 })
+  const server = fakeSupabase()
   server.keepSignedIn()
   markActive(Date.now() - 31 * 60_000)
   openApp('/')
@@ -93,7 +93,7 @@ it('signs out someone who left the app open for too long', async () => {
 })
 
 it('signs out an idle account even while the internet is down', async () => {
-  const server = fakeSupabase({ idleMinutes: 30 })
+  const server = fakeSupabase()
   server.keepSignedIn()
   openApp('/')
   await screen.findByRole('heading', { name: 'Beranda' })
@@ -105,7 +105,7 @@ it('signs out an idle account even while the internet is down', async () => {
 })
 
 it('keeps someone signed in who was active a moment ago', async () => {
-  fakeSupabase({ idleMinutes: 30 }).keepSignedIn()
+  fakeSupabase().keepSignedIn()
   markActive(Date.now() - 29 * 60_000)
   openApp('/')
   expect(await screen.findByRole('heading', { name: 'Beranda' })).toBeVisible()

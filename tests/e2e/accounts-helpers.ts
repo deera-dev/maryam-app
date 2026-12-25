@@ -66,18 +66,32 @@ export async function signIn(page: Page, username: string, secret = password) {
   await page.getByRole('button', { name: 'Masuk' }).click()
 }
 
-export async function signOut(page: Page) {
+export function approve(username: string, role = 'cashier') {
+  runSql(`
+    update public.staff set status = 'active' where username = '${username}';
+    insert into public.staff_brand_roles (staff_id, brand_id, role)
+    select staff.id, brands.id, '${role}' from public.staff, public.brands
+    where staff.username = '${username}' and brands.subdomain = 'contoh-satu'
+  `)
+}
+
+export async function openAccount(page: Page) {
   await page.getByRole('link', { name: 'Akun' }).click()
-  await page.getByRole('button', { name: 'Keluar' }).click()
+}
+
+export async function signOut(page: Page) {
+  const leave = page.getByRole('button', { name: 'Keluar' })
+  if (await leave.isHidden()) await openAccount(page)
+  await leave.click()
   await expectHeading(page, 'Masuk')
 }
 
-export async function signInAsStaff(page: Page) {
+export async function signInAsStaff(page: Page, role?: string) {
   const username = newUsername()
   await signUp(page, username)
   await page.goto(await linkFromEmail(`${username}@example.test`, 'signup'))
   await expectHeading(page, 'Menunggu disetujui')
-  runSql(`update public.staff set status = 'active' where username = '${username}'`)
+  approve(username, role)
   await page.getByRole('button', { name: 'Cek lagi' }).click()
   await expectHeading(page, 'Beranda')
 }

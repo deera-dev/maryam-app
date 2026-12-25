@@ -1,12 +1,17 @@
 import { expect, test } from '@playwright/test'
-import { expectHeading, expectToFit, signInAsStaff } from './accounts-helpers'
+import {
+  expectHeading,
+  expectToFit,
+  openAccount,
+  signInAsStaff,
+} from './accounts-helpers'
 
 test('the back button closes a sheet first, then goes back, and never leaves home', async ({
   page,
   isMobile,
 }, testInfo) => {
   await signInAsStaff(page)
-  await page.getByRole('link', { name: 'Akun' }).click()
+  await openAccount(page)
   await page.getByRole('button', { name: /Tampilan/ }).click()
   await expect(page.getByRole('dialog')).toBeVisible()
   await expectToFit(page, testInfo, 'theme-sheet')
@@ -25,7 +30,7 @@ test('the back button closes a sheet first, then goes back, and never leaves hom
 
 test('the browser bar follows the chosen colors', async ({ page }) => {
   await signInAsStaff(page)
-  await page.getByRole('link', { name: 'Akun' }).click()
+  await openAccount(page)
   await page.getByRole('button', { name: /Tampilan/ }).click()
   await page.getByRole('button', { name: 'Gelap' }).click()
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
@@ -39,7 +44,7 @@ test('the browser bar follows the chosen colors', async ({ page }) => {
 
 test('large text still fits the screen', async ({ page }, testInfo) => {
   await signInAsStaff(page)
-  await page.getByRole('link', { name: 'Akun' }).click()
+  await openAccount(page)
   await page.getByLabel('Teks besar').check()
   await expectToFit(page, testInfo, 'account-large-text')
   await page.getByRole('button', { name: 'Keluar' }).click()

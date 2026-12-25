@@ -2,15 +2,18 @@ import { useQuery } from '@tanstack/react-query'
 import { Navigate, Outlet } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import { useClient } from '@/lib/supabase'
+import { CurrentStaffProvider, type StaffBrand } from '@/shared/current-staff'
 import { Loading } from '@/shared/loading'
 import { messages } from '@/shared/messages'
 import { RetryMessage } from '@/shared/retry-message'
 import { ScreenMessage } from '@/shared/screen-message'
 import { useBrandColor } from '@/shared/theme/use-brand-color'
 import { Button } from '@/shared/ui/button'
-import { loadAccount } from './account-requests'
+import { idleMinutes, loadAccount } from './account-requests'
+import { useCurrentBrand } from './current-brand'
 import { useIdle } from './idle'
 import { useSession } from './session'
+import { SignOutButton } from './sign-out-button'
 
 export function AccountGate() {
   const { session } = useSession()
@@ -38,10 +41,12 @@ function AccountStatus({ userId }: { userId: string }) {
       <ScreenMessage
         title={messages.account.closedTitle}
         body={messages.account.closedBody}
-      />
+      >
+        <SignOutButton />
+      </ScreenMessage>
     )
   }
-  if (account.data.choices === null) {
+  if (account.data.brands === null) {
     return (
       <ScreenMessage
         title={messages.account.waitingTitle}
@@ -51,17 +56,36 @@ function AccountStatus({ userId }: { userId: string }) {
         <Button pending={account.isFetching} onClick={() => account.refetch()}>
           {messages.account.checkAgain}
         </Button>
+        <SignOutButton />
       </ScreenMessage>
     )
   }
-  return <ActiveAccount {...account.data.choices} />
+  return <ActiveAccount username={account.data.username} brands={account.data.brands} />
 }
 
-type ActiveAccountProps = { idleMinutes: number; brandColor: string | null }
+type ActiveAccountProps = { username: string; brands: StaffBrand[] }
 
-function ActiveAccount({ idleMinutes, brandColor }: ActiveAccountProps) {
-  useBrandColor(brandColor)
-  return useIdle(idleMinutes) ? <IdleAccount /> : <Outlet />
+function ActiveAccount({ username, brands }: ActiveAccountProps) {
+  const { brand, chooseBrand } = useCurrentBrand(brands)
+  useBrandColor(brand?.primary_color ?? null)
+
+  if (useIdle(idleMinutes(brands))) return <IdleAccount />
+  if (!brand) {
+    return (
+      <ScreenMessage
+        title={messages.account.noRoleTitle}
+        body={messages.account.noRoleBody}
+      >
+        <p className="font-bold">{username}</p>
+        <SignOutButton />
+      </ScreenMessage>
+    )
+  }
+  return (
+    <CurrentStaffProvider value={{ username, brand, brands, chooseBrand }}>
+      <Outlet />
+    </CurrentStaffProvider>
+  )
 }
 
 function IdleAccount() {

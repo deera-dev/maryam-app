@@ -1,61 +1,38 @@
-import { Navigate } from '@tanstack/react-router'
-import { Check, ChevronRight } from 'lucide-react'
 import { useId } from 'react'
+import { useCurrentStaff } from '@/shared/current-staff'
 import { themeChoices, useDisplayChoice } from '@/shared/display/display-choice'
 import { messages } from '@/shared/messages'
 import { ScreenMessage } from '@/shared/screen-message'
-import { Button } from '@/shared/ui/button'
-import { Sheet } from '@/shared/ui/sheet'
-import { useSession } from './session'
-
-const rowClasses =
-  'flex min-h-14 w-full items-center justify-between gap-4 border-b py-2 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50'
+import { ChoiceRow, rowClasses } from './choice-row'
+import { SignOutButton } from './sign-out-button'
 
 export function AccountPage() {
-  const { session, signOut } = useSession()
+  const { username, brand, brands, chooseBrand } = useCurrentStaff()
   const { theme, largeText, change } = useDisplayChoice()
   const largeTextId = useId()
 
-  if (session === null) return <Navigate to="/sign-in" replace />
-
   return (
-    <ScreenMessage title={messages.account.title}>
+    <ScreenMessage title={messages.account.title} body={username}>
       <div className="w-full max-w-sm border-t">
-        <Sheet
+        {chooseBrand ? (
+          <ChoiceRow
+            name="brand"
+            title={messages.field.brand}
+            chosen={brand.id}
+            choices={brands.map(({ id, name }) => ({ value: id, label: name }))}
+            onChoose={chooseBrand}
+          />
+        ) : null}
+        <ChoiceRow
           name="theme"
           title={messages.display.theme}
-          trigger={
-            <button type="button" className={rowClasses}>
-              <span className="font-semibold">{messages.display.theme}</span>
-              <span className="flex items-center gap-2 text-muted-foreground">
-                {messages.display.themes[theme]}
-                <ChevronRight aria-hidden className="size-5" />
-              </span>
-            </button>
-          }
-        >
-          {(close) => (
-            <div>
-              {themeChoices.map((choice) => (
-                <button
-                  key={choice}
-                  type="button"
-                  aria-pressed={choice === theme}
-                  className={rowClasses}
-                  onClick={() => {
-                    change({ theme: choice })
-                    close()
-                  }}
-                >
-                  <span className="font-semibold">{messages.display.themes[choice]}</span>
-                  {choice === theme ? (
-                    <Check aria-hidden className="size-6 text-primary" />
-                  ) : null}
-                </button>
-              ))}
-            </div>
-          )}
-        </Sheet>
+          chosen={theme}
+          choices={themeChoices.map((value) => ({
+            value,
+            label: messages.display.themes[value],
+          }))}
+          onChoose={(value) => change({ theme: value })}
+        />
         <label htmlFor={largeTextId} className={rowClasses}>
           <span className="font-semibold">{messages.display.largeText}</span>
           <input
@@ -67,9 +44,7 @@ export function AccountPage() {
           />
         </label>
       </div>
-      <Button variant="outline" onClick={() => signOut()}>
-        {messages.account.signOut}
-      </Button>
+      <SignOutButton />
     </ScreenMessage>
   )
 }

@@ -15,6 +15,8 @@ Alur:
 
 Sudah dibuat: daftar, masuk, lupa kata sandi, menunggu disetujui, dan keluar sendiri (`docs/keputusan/2026-12-25-daftar-dan-masuk.md`). Masuk cukup dengan kata sandi (`docs/keputusan/2026-12-25-kata-sandi-saja.md`). Kodenya di `src/features/accounts/`.
 
+Beranda dan menu per peran: `docs/keputusan/2026-12-25-beranda-dan-menu.md`. Kodenya di `src/app/navigation/`.
+
 Isi lain:
 - Pengaturan brand: nama, logo, warna utama, subdomain, alamat, nomor WhatsApp, catatan kaki dokumen, daftar ukuran dan urutannya, awalan nomor dokumen, kategori uang, fitur aktif, jam dan isi notifikasi harian.
 - Lokasi: gudang bahan, gudang barang jadi, toko.

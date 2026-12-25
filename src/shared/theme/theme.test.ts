@@ -21,6 +21,12 @@ const textOnSurface = [
   ['muted-foreground', 'background'],
   ['muted-foreground', 'field'],
   ['destructive', 'background'],
+  ['foreground', 'tile-1'],
+  ['foreground', 'tile-2'],
+  ['foreground', 'tile-3'],
+  ['foreground', 'tile-4'],
+  ['foreground', 'tile-5'],
+  ['foreground', 'tile-6'],
   ['status-draft-text', 'status-draft'],
   ['status-pending-text', 'status-pending'],
   ['status-progress-text', 'status-progress'],
@@ -56,6 +62,9 @@ it.each([
   const shades = brandShades(color)
   for (const mode of modes) {
     const shade = shades[mode]
+    for (const tile of [1, 2, 3, 4, 5, 6]) {
+      expect(contrast(shade, token(`tile-${tile}`, mode))).toBeGreaterThanOrEqual(3)
+    }
     expect(contrast(shade, token('background', mode))).toBeGreaterThanOrEqual(4.5)
     expect(contrast(shade, token('field', mode))).toBeGreaterThanOrEqual(4.5)
     expect(contrast(token('primary-foreground', mode), shade)).toBeGreaterThanOrEqual(4.5)

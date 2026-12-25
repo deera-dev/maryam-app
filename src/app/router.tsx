@@ -7,7 +7,11 @@ import {
 } from '@tanstack/react-router'
 import { AccountGate } from '@/features/accounts/account-gate'
 import { Layout } from './layout'
-import { ErrorPage, HomePage, NotFoundPage } from './pages'
+import { AppShell } from './navigation/app-shell'
+import { HomePage } from './navigation/home-page'
+import { MenuPage } from './navigation/menu-page'
+import { HistoryPage, TaskPage } from './navigation/soon-page'
+import { ErrorPage, NotFoundPage } from './pages'
 
 const rootRoute = createRootRoute({ component: Layout })
 
@@ -17,18 +21,41 @@ const signedInRoute = createRoute({
   component: AccountGate,
 })
 
+const shellRoute = createRoute({
+  getParentRoute: () => signedInRoute,
+  id: 'shell',
+  component: AppShell,
+})
+
 const routeTree = rootRoute.addChildren([
   signedInRoute.addChildren([
-    createRoute({ getParentRoute: () => signedInRoute, path: '/', component: HomePage }),
+    shellRoute.addChildren([
+      createRoute({ getParentRoute: () => shellRoute, path: '/', component: HomePage }),
+      createRoute({
+        getParentRoute: () => shellRoute,
+        path: '/menu',
+        component: MenuPage,
+      }),
+      createRoute({
+        getParentRoute: () => shellRoute,
+        path: '/history',
+        component: HistoryPage,
+      }),
+      createRoute({
+        getParentRoute: () => shellRoute,
+        path: '/tasks/$task',
+        component: TaskPage,
+      }),
+      createRoute({
+        getParentRoute: () => shellRoute,
+        path: '/account',
+        component: lazyRouteComponent(
+          () => import('@/features/accounts/account-page'),
+          'AccountPage',
+        ),
+      }),
+    ]),
   ]),
-  createRoute({
-    getParentRoute: () => rootRoute,
-    path: '/account',
-    component: lazyRouteComponent(
-      () => import('@/features/accounts/account-page'),
-      'AccountPage',
-    ),
-  }),
   createRoute({
     getParentRoute: () => rootRoute,
     path: '/sign-in',

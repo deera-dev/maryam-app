@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import {
+  approve,
   expectHeading,
   expectToFit,
   linkFromEmail,
@@ -19,7 +20,7 @@ test('new staff sign up, wait for approval, then work', async ({ page }, testInf
   await expectHeading(page, 'Menunggu disetujui')
   await expectToFit(page, testInfo, 'waiting')
 
-  runSql(`update public.staff set status = 'active' where username = '${username}'`)
+  approve(username)
   await page.getByRole('button', { name: 'Cek lagi' }).click()
   await expectHeading(page, 'Beranda')
 

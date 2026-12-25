@@ -16,7 +16,6 @@ export type Database = {
           document_number: string | null
           id: number
           occurred_at: string
-          parent_id: string | null
           permission_granted_by: string | null
           permission_id: string | null
           reason: string | null
@@ -36,7 +35,6 @@ export type Database = {
           document_number?: string | null
           id?: never
           occurred_at?: string
-          parent_id?: string | null
           permission_granted_by?: string | null
           permission_id?: string | null
           reason?: string | null
@@ -55,7 +53,6 @@ export type Database = {
           document_number?: string | null
           id?: never
           occurred_at?: string
-          parent_id?: string | null
           permission_granted_by?: string | null
           permission_id?: string | null
           reason?: string | null
@@ -324,87 +321,6 @@ export type Database = {
           },
         ]
       }
-      form_drafts: {
-        Row: {
-          brand_id: string
-          content: NonNullable<Json>
-          created_at: string
-          editing_at: string | null
-          editing_by: string | null
-          editing_key: string | null
-          form_name: string
-          id: string
-          last_edited_by: string
-          original: Json | null
-          record_id: string | null
-          session_content: NonNullable<Json>
-          started_by: string
-          updated_at: string
-        }
-        ComputedFields: never
-        Insert: {
-          brand_id: string
-          content: NonNullable<Json>
-          created_at?: string
-          editing_at?: string | null
-          editing_by?: string | null
-          editing_key?: string | null
-          form_name: string
-          id: string
-          last_edited_by: string
-          original?: Json | null
-          record_id?: string | null
-          session_content?: NonNullable<Json>
-          started_by: string
-          updated_at?: string
-        }
-        Update: {
-          brand_id?: string
-          content?: NonNullable<Json>
-          created_at?: string
-          editing_at?: string | null
-          editing_by?: string | null
-          editing_key?: string | null
-          form_name?: string
-          id?: string
-          last_edited_by?: string
-          original?: Json | null
-          record_id?: string | null
-          session_content?: NonNullable<Json>
-          started_by?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: 'form_drafts_brand_id_fkey'
-            columns: ['brand_id']
-            isOneToOne: false
-            referencedRelation: 'brands'
-            referencedColumns: ['id']
-          },
-          {
-            foreignKeyName: 'form_drafts_editing_by_fkey'
-            columns: ['editing_by']
-            isOneToOne: false
-            referencedRelation: 'staff'
-            referencedColumns: ['id']
-          },
-          {
-            foreignKeyName: 'form_drafts_last_edited_by_fkey'
-            columns: ['last_edited_by']
-            isOneToOne: false
-            referencedRelation: 'staff'
-            referencedColumns: ['id']
-          },
-          {
-            foreignKeyName: 'form_drafts_started_by_fkey'
-            columns: ['started_by']
-            isOneToOne: false
-            referencedRelation: 'staff'
-            referencedColumns: ['id']
-          },
-        ]
-      }
       locations: {
         Row: {
           address: string | null
@@ -447,64 +363,6 @@ export type Database = {
           },
           {
             foreignKeyName: 'locations_created_by_fkey'
-            columns: ['created_by']
-            isOneToOne: false
-            referencedRelation: 'staff'
-            referencedColumns: ['id']
-          },
-        ]
-      }
-      problem_reports: {
-        Row: {
-          app_version: string | null
-          brand_id: string
-          created_at: string
-          created_by: string
-          description: string
-          device: string | null
-          error_log_id: string | null
-          id: string
-          screen: string | null
-          source: Database['public']['Enums']['problem_report_source']
-          status: Database['public']['Enums']['problem_report_status']
-        }
-        ComputedFields: never
-        Insert: {
-          app_version?: string | null
-          brand_id: string
-          created_at?: string
-          created_by?: string
-          description: string
-          device?: string | null
-          error_log_id?: string | null
-          id?: string
-          screen?: string | null
-          source?: Database['public']['Enums']['problem_report_source']
-          status?: Database['public']['Enums']['problem_report_status']
-        }
-        Update: {
-          app_version?: string | null
-          brand_id?: string
-          created_at?: string
-          created_by?: string
-          description?: string
-          device?: string | null
-          error_log_id?: string | null
-          id?: string
-          screen?: string | null
-          source?: Database['public']['Enums']['problem_report_source']
-          status?: Database['public']['Enums']['problem_report_status']
-        }
-        Relationships: [
-          {
-            foreignKeyName: 'problem_reports_brand_id_fkey'
-            columns: ['brand_id']
-            isOneToOne: false
-            referencedRelation: 'brands'
-            referencedColumns: ['id']
-          },
-          {
-            foreignKeyName: 'problem_reports_created_by_fkey'
             columns: ['created_by']
             isOneToOne: false
             referencedRelation: 'staff'
@@ -659,66 +517,6 @@ export type Database = {
           },
         ]
       }
-      staff_locations: {
-        Row: {
-          brand_id: string
-          company_id: string
-          created_at: string
-          created_by: string | null
-          id: string
-          location_id: string
-          staff_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          brand_id: string
-          company_id: string
-          created_at?: string
-          created_by?: string | null
-          id?: string
-          location_id: string
-          staff_id: string
-        }
-        Update: {
-          brand_id?: string
-          company_id?: string
-          created_at?: string
-          created_by?: string | null
-          id?: string
-          location_id?: string
-          staff_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: 'staff_locations_brand_id_company_id_fkey'
-            columns: ['brand_id', 'company_id']
-            isOneToOne: false
-            referencedRelation: 'brands'
-            referencedColumns: ['id', 'company_id']
-          },
-          {
-            foreignKeyName: 'staff_locations_created_by_fkey'
-            columns: ['created_by']
-            isOneToOne: false
-            referencedRelation: 'staff'
-            referencedColumns: ['id']
-          },
-          {
-            foreignKeyName: 'staff_locations_location_id_brand_id_fkey'
-            columns: ['location_id', 'brand_id']
-            isOneToOne: false
-            referencedRelation: 'locations'
-            referencedColumns: ['id', 'brand_id']
-          },
-          {
-            foreignKeyName: 'staff_locations_staff_id_company_id_fkey'
-            columns: ['staff_id', 'company_id']
-            isOneToOne: false
-            referencedRelation: 'staff'
-            referencedColumns: ['id', 'company_id']
-          },
-        ]
-      }
       staff_permissions: {
         Row: {
           brand_id: string
@@ -777,16 +575,6 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      approve_staff: {
-        Args: {
-          brand_id: string
-          location_ids?: string[]
-          permissions?: Database['public']['Enums']['staff_permission'][]
-          roles: Database['public']['Enums']['staff_role'][]
-          staff_id: string
-        }
-        Returns: undefined
-      }
       begin_sign_in: {
         Args: { ip_address: string; username: string }
         Returns: {
@@ -794,90 +582,11 @@ export type Database = {
           email: string
         }[]
       }
-      close_staff: { Args: { reason?: string; staff_id: string }; Returns: undefined }
-      discard_draft: { Args: { draft_id: string; editing_key: string }; Returns: string }
       finish_sign_in: {
         Args: { ip_address: string; username: string }
         Returns: undefined
       }
-      get_staff: {
-        Args: { brand_id: string; staff_id: string }
-        Returns: {
-          can_change_access: boolean
-          can_change_status: boolean
-          can_give_permissions: boolean
-          created_at: string
-          full_name: string
-          id: string
-          is_owner: boolean
-          location_ids: string[]
-          permissions: Database['public']['Enums']['staff_permission'][]
-          phone: string
-          roles: Database['public']['Enums']['staff_role'][]
-          status: Database['public']['Enums']['staff_status']
-          username: string
-        }[]
-      }
       is_username_available: { Args: { username: string }; Returns: boolean }
-      leave_draft: {
-        Args: { content?: Json; draft_id: string; editing_key: string }
-        Returns: string
-      }
-      list_drafts: {
-        Args: { brand_id: string; only_form?: string }
-        Returns: {
-          editing_by_name: string
-          form_name: string
-          id: string
-          is_own: boolean
-          last_edited_by_name: string
-          record_id: string
-          started_by_name: string
-          updated_at: string
-        }[]
-      }
-      list_record_history: {
-        Args: {
-          after_id?: number
-          page_size?: number
-          record_id: string
-          table_name: string
-        }
-        Returns: {
-          action: Database['public']['Enums']['audit_action']
-          after_data: Json
-          before_data: Json
-          hidden_columns: string[]
-          id: number
-          names: Json
-          occurred_at: string
-          permission_granted_by: string
-          reason: string
-          source_table: string
-          staff_name: string
-        }[]
-      }
-      list_staff: {
-        Args: {
-          after_id?: string
-          brand_id: string
-          only_location_ids?: string[]
-          only_roles?: Database['public']['Enums']['staff_role'][]
-          only_statuses?: Database['public']['Enums']['staff_status'][]
-          page_size?: number
-          search?: string
-          sort?: Database['public']['Enums']['staff_sort']
-        }
-        Returns: {
-          created_at: string
-          full_name: string
-          id: string
-          is_owner: boolean
-          roles: Database['public']['Enums']['staff_role'][]
-          status: Database['public']['Enums']['staff_status']
-          username: string
-        }[]
-      }
       my_account: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -886,76 +595,24 @@ export type Database = {
           username: string
         }[]
       }
-      open_draft: {
-        Args: {
-          brand_id: string
-          draft_id?: string
-          editing_key: string
-          form_name: string
-          mode?: string
-          record_id?: string
-        }
+      my_brands: {
+        Args: Record<PropertyKey, never>
         Returns: {
-          can_edit: boolean
-          content: Json
-          editing_by_name: string
           id: string
-          is_own_session: boolean
-          last_edited_by_name: string
-          original: Json
-          started_by_name: string
-          updated_at: string
+          is_owner: boolean
+          name: string
+          primary_color: string
+          roles: Database['public']['Enums']['staff_role'][]
+          session_timeout_minutes: number
+          subdomain: string
         }[]
       }
-      record_error: {
-        Args: {
-          app_version?: string
-          brand_subdomain?: string
-          message: string
-          screen: string
-          stack?: string
-          times?: number
-        }
-        Returns: string
-      }
-      reopen_staff: {
-        Args: { staff_id: string }
-        Returns: Database['public']['Enums']['staff_status']
-      }
-      report_problem: {
-        Args: {
-          brand_id: string
-          description: string
-          error_log_id?: string
-          screen: string
-        }
-        Returns: string
-      }
-      save_draft: {
-        Args: { content?: Json; draft_id: string; editing_key: string }
-        Returns: string
-      }
-      set_staff_access: {
-        Args: {
-          brand_id: string
-          location_ids?: string[]
-          permissions?: Database['public']['Enums']['staff_permission'][]
-          roles: Database['public']['Enums']['staff_role'][]
-          staff_id: string
-        }
-        Returns: undefined
-      }
-      start_draft: {
-        Args: {
-          brand_id: string
-          content: Json
-          draft_id: string
-          editing_key: string
-          form_name: string
-          original?: Json
-          record_id?: string
-        }
-        Returns: string
+      my_waiting_work: {
+        Args: { brand_id: string }
+        Returns: {
+          amount: number
+          kind: Database['public']['Enums']['waiting_kind']
+        }[]
       }
     }
     Enums: {
@@ -969,8 +626,6 @@ export type Database = {
         | 'delete'
       document_type: 'delivery_note' | 'receipt' | 'payment_slip'
       location_kind: 'fabric_warehouse' | 'finished_goods_warehouse' | 'store'
-      problem_report_source: 'app' | 'whatsapp' | 'daily_lead'
-      problem_report_status: 'new' | 'in_progress' | 'done'
       staff_permission: 'view_cost' | 'edit_price' | 'void_transaction' | 'view_salary'
       staff_role:
         | 'admin'
@@ -981,8 +636,8 @@ export type Database = {
         | 'cashier'
         | 'distribution'
         | 'finance'
-      staff_sort: 'name' | 'newest' | 'oldest'
       staff_status: 'pending' | 'active' | 'closed'
+      waiting_kind: 'staff_approval'
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1111,8 +766,6 @@ export const Constants = {
       ],
       document_type: ['delivery_note', 'receipt', 'payment_slip'],
       location_kind: ['fabric_warehouse', 'finished_goods_warehouse', 'store'],
-      problem_report_source: ['app', 'whatsapp', 'daily_lead'],
-      problem_report_status: ['new', 'in_progress', 'done'],
       staff_permission: ['view_cost', 'edit_price', 'void_transaction', 'view_salary'],
       staff_role: [
         'admin',
@@ -1124,8 +777,8 @@ export const Constants = {
         'distribution',
         'finance',
       ],
-      staff_sort: ['name', 'newest', 'oldest'],
       staff_status: ['pending', 'active', 'closed'],
+      waiting_kind: ['staff_approval'],
     },
   },
 } as const
