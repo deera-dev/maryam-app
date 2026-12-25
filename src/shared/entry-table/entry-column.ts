@@ -13,5 +13,6 @@ export type NumberColumn = ColumnTexts & {
   kind: NumberKind
   hint?: (row: EntryRow) => string | undefined
   unit?: (row: EntryRow) => string | undefined
+  isClosed?: (row: EntryRow) => boolean
 }
 export type EntryColumn = ChoiceColumn | NumberColumn

@@ -100,6 +100,31 @@ export const cutItems = [
   item('white', '2 · Putih', midi, 3),
 ]
 
+const listed = {
+  period_label: null as string | null,
+  fabric_name: 'Wolfis',
+  is_cut: true,
+  opened_location_ids: [] as string[],
+  colorways: [
+    { id: 'black', name: '1 · Hitam', plain_name: 'Hitam', size_ids: ['midi', 'jumbo'] },
+    { id: 'white', name: '2 · Putih', plain_name: 'Putih', size_ids: ['midi'] },
+  ],
+}
+const openingSheet = {
+  sizes: [midi, jumbo],
+  colors: [
+    { id: 'black-color', name: 'Hitam' },
+    { id: 'white-color', name: 'Putih' },
+  ],
+  cutters: [{ id: 'wawan', initials: 'W' }],
+  fabrics: [{ id: 'wolfis', short_code: 'WLF' }],
+  models: [
+    { ...listed, id: 'first', code: 'W-002-WLF', opened_location_ids: ['store'] },
+    { ...listed, id: 'third', code: 'W-003-WLF' },
+    { ...listed, id: 'old', code: 'W-120-WLF', is_cut: false, colorways: [] },
+  ],
+}
+
 export function openStock(path: string, role: StaffRole = 'distribution') {
   const server = fakeMasters('locations', [], { roles: [role] })
   let voided = false
@@ -154,7 +179,8 @@ export function openStock(path: string, role: StaffRole = 'distribution') {
       [{ ...opening(), period_label: null, status: 'recorded' }],
     ],
     'POST /rest/v1/rpc/get_opening_stock': () => [[opening()]],
-    'POST /rest/v1/rpc/record_opening_stock': () => [null, 204],
+    'POST /rest/v1/rpc/get_opening_sheet': () => [openingSheet],
+    'POST /rest/v1/rpc/record_opening_stocks': () => [null, 204],
     'POST /rest/v1/rpc/void_opening_stock': () => {
       voided = true
       return [null, 204]

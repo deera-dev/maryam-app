@@ -39,6 +39,7 @@ export function NumberCell(props: CellProps<NumberColumn>) {
           aria-invalid={problem !== undefined}
           aria-describedby={notes || undefined}
           data-column={column.id}
+          disabled={text === '' && column.isClosed?.(row)}
           inputMode={column.kind === 'quantity' ? 'decimal' : 'numeric'}
           autoComplete="off"
           placeholder={column.hint?.(row) ?? ''}

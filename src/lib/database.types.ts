@@ -3924,6 +3924,7 @@ export type Database = {
         }
         Returns: string
       }
+      can_edit_prices: { Args: { brand_id: string }; Returns: boolean }
       cancel_wage_rates: {
         Args: { brand_id: string; effective_from: string; sewing_workshop_id?: string }
         Returns: undefined
@@ -4071,6 +4072,7 @@ export type Database = {
           wage_level: Database['public']['Enums']['wage_level']
         }[]
       }
+      get_opening_sheet: { Args: { brand_id: string }; Returns: Json }
       get_opening_stock: {
         Args: { stock_opening_id: string }
         Returns: {
@@ -4091,6 +4093,7 @@ export type Database = {
           voided_by_name: string
         }[]
       }
+      get_price_list: { Args: { brand_id: string }; Returns: Json }
       get_product: {
         Args: { product_model_id: string }
         Returns: {
@@ -5414,6 +5417,19 @@ export type Database = {
         }
         Returns: undefined
       }
+      record_opening_stocks: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          location_id: string
+          new_colors?: Json
+          note?: string
+          openings: Json
+          past_models?: Json
+        }
+        Returns: undefined
+      }
       record_past_model: {
         Args: {
           brand_id: string
@@ -5594,6 +5610,10 @@ export type Database = {
           name: string
           name_id: string
         }
+        Returns: undefined
+      }
+      save_price_list: {
+        Args: { brand_id: string; draft_id?: string; editing_key?: string; prices: Json }
         Returns: undefined
       }
       save_product_prices: {

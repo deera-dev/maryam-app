@@ -8,7 +8,7 @@ test.beforeAll(() => {
   runSql(`
     insert into public.suppliers (brand_id, name)
     select brands.id, '${supplier}' from public.brands
-    where not exists (
+    where brands.subdomain like 'contoh-%' and not exists (
       select from public.suppliers where brand_id = brands.id and name = '${supplier}'
     )
   `)
