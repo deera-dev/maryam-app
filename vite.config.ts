@@ -27,7 +27,7 @@ export default defineConfig(({ mode }) => {
     },
     test: {
       environment: 'jsdom',
-      include: ['src/**/*.test.{ts,tsx}', 'config/**/*.test.ts'],
+      include: ['{src,config,supabase/functions}/**/*.test.{ts,tsx}'],
       setupFiles: ['./tests/setup.ts'],
       coverage: {
         include: ['src/**/*.{ts,tsx}', 'config/**/*.ts'],

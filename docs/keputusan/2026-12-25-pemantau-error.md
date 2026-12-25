@@ -17,4 +17,11 @@ Menerapkan PRD 7.5. Keputusan Denny adalah "buatan sendiri", rinciannya di bawah
 
 **Mencari lokasi error di kode:** versi aplikasi memuat kode commit, misal `0.1.0+a1b2c3d`. Source map tidak ikut dipasang di alamat aplikasi. Kalau perlu, buat sendiri dari commit itu dengan variabel build yang sama: `pnpm build --sourcemap hidden`.
 
+**Ringkasan harian lewat email, setiap 07.00 WIB:**
+- Jadwalnya di database (`pg_cron`). Database memanggil Edge Function `daily-summary`, lalu fungsi itu yang mengirim email lewat Resend.
+- Isinya error baru, error lama yang masih terjadi, dan jumlah laporan masalah baru. Isi laporannya tidak ikut dikirim. Kalau tidak ada apa-apa, tidak ada email.
+- Error baru ditandai sudah dikirim setelah emailnya diterima layanan. Kalau gagal, dicoba lagi besok dan tidak ada yang hilang.
+- Error yang 90 hari tidak muncul lagi dihapus.
+- Cara memasangnya di `docs/runbook.md`.
+
 **Pilihan lain:** layanan jadi seperti Sentry. Tidak dipakai, sesuai keputusan Denny.

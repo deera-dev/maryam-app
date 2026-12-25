@@ -29,6 +29,9 @@
     }
   },
   "functions": {
+    "daily-summary": {
+      "verify_jwt": false
+    },
     "sign-in": {
       "verify_jwt": false
     }

@@ -53,6 +53,13 @@ Hanya sekali per perusahaan, dan di production hanya dengan persetujuan Denny.
 2. Di SQL Editor Supabase: `select private.make_owner('nama_pengguna');`
 3. Owner menekan Cek lagi, atau masuk lagi.
 
+## Menyalakan ringkasan error harian
+Sekali per proyek Supabase, setelah migrasinya terpasang.
+1. Pasang Edge Function `daily-summary`, dengan pemeriksaan JWT mati karena fungsi itu memeriksa kuncinya sendiri.
+2. Di **Edge Functions**, **Secrets**, isi `RESEND_API_KEY`, `SUMMARY_FROM` (alamat pengirim), dan `SUMMARY_TO` (email Denny).
+3. Di SQL Editor: `select vault.create_secret('https://<ref proyek>.supabase.co', 'project_url');`
+4. Coba sekarang: `select private.request_daily_summary();`, lalu lihat jawabannya dengan `select status_code, content from net._http_response order by id desc limit 1;`
+
 ## Saat ada error
 1. Lihat ringkasan error harian dan tabel `error_logs`, di SQL Editor Supabase: `select * from private.error_logs order by last_seen_at desc;`
 2. Lihat log Supabase dan Cloudflare.
