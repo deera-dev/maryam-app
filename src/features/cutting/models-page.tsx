@@ -1,4 +1,3 @@
-import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { Plus } from 'lucide-react'
 import { useClient } from '@/lib/supabase'
@@ -9,8 +8,8 @@ import { messages } from '@/shared/messages'
 import { listProductModels } from '@/shared/product-models/model-queries'
 import { RoleOnly } from '@/shared/records/role-only'
 import { inUse, useChoices } from '@/shared/records/use-choices'
+import { useSizes } from '@/shared/records/use-sizes'
 import { Button } from '@/shared/ui/button'
-import { listSizeChoices } from './cutting-requests'
 import { cuttingRecorders, modelReaders } from './model-names'
 import { ModelRow } from './model-row'
 
@@ -29,10 +28,7 @@ function ModelList() {
   const { brand } = useCurrentStaff()
   const cutters = useChoices('cutters')
   const fabrics = useChoices('fabrics')
-  const sizes = useQuery({
-    queryKey: ['sizes', 'choices', brand.id],
-    queryFn: () => listSizeChoices(client, brand.id),
-  })
+  const sizes = useSizes()
 
   return (
     <ListScreen

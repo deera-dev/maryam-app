@@ -2,7 +2,7 @@ begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
 \ir fixtures/finished_goods.psql
-select plan(79);
+select plan(84);
 
 create function tests.stock(
   search text default '', locations uuid[] default '{}', sizes uuid[] default '{}', colors uuid[] default '{}',
@@ -96,6 +96,23 @@ select is(tests.stock(colors => array[tests.id('color', 'white')]), '{"W-001-WLF
 select is(tests.stock('whi'), '{"W-001-WLF 12 4"}', 'a color can be searched');
 select is(tests.stock('w-001'), '{"W-001-WLF 12 4"}', 'so can a code');
 select is(tests.stock('w-009'), '{}', 'nothing else is found');
+
+select is(
+  (select array_agg(code || ' ' || quantity) from public.list_stock_models(tests.id('brand', 'a'))),
+  '{"W-002-WLF 0","W-001-WLF 12"}', 'any model can be picked, the newest first'
+);
+select is(
+  (select array_agg(code || ' ' || quantity) from public.list_stock_models(tests.id('brand', 'a'), in_stock_at => tests.id('location', 'a'))),
+  '{"W-001-WLF 2"}', 'or only those a location has'
+);
+select is(
+  (select array_agg(code) from public.list_stock_models(tests.id('brand', 'a'), 'w-002')), '{W-002-WLF}', 'by their code'
+);
+select is(
+  (select count(*)::integer from public.list_stock_models(tests.id('brand', 'a'), after_id => (
+    select id from public.list_stock_models(tests.id('brand', 'a'), page_size => 1)
+  ))), 1, 'page by page'
+);
 
 select throws_ok($$ select tests.open_stock('x', 'second', '[]') $$, 'ST005', null, 'opening stock needs pieces');
 select throws_ok(
@@ -222,6 +239,9 @@ select throws_ok(
   $$ select public.void_cutting(tests.id('model', 'second'), 'Wrong') $$, 'ST004', null, 'a cut whose goods are in stock stays'
 );
 select throws_ok('select tests.stock()', '42501', null, 'a cutter sees no stock');
+select throws_ok(
+  $$ select * from public.list_stock_models(tests.id('brand', 'a')) $$, '42501', null, 'nor picks models for it'
+);
 select is_empty('select * from public.stock_movements', 'nor its movements');
 select tests.unfinish('batch');
 select lives_ok(

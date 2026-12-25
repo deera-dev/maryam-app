@@ -16,6 +16,7 @@ const recordKeys = [
   'sewing_cards',
   'product_models',
   'purchases',
+  'stock',
   'history',
 ]
 

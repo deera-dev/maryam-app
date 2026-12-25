@@ -98,32 +98,14 @@ export function addStock(subdomain: string) {
   `)
 }
 
-export function addCut(subdomain: string) {
-  addStock(subdomain)
+export function addSewer(subdomain: string) {
   runSql(`
     with brand as (select id from public.brands where subdomain = '${subdomain}'),
-    period as (
-      insert into public.fiscal_periods (brand_id, name, starts_on) select id, '2026', '2026-12-01' from brand
-      returning id, brand_id
-    ), model as (
-      insert into public.product_models
-        (brand_id, fiscal_period_id, cutter_id, sequence_number, main_fabric_id, short_code, code, cut_on)
-      select period.brand_id, period.id, cutters.id, 1, fabrics.id, 'WLF', 'W-001-WLF', '2026-12-20'
-      from period
-      join public.cutters on cutters.brand_id = period.brand_id
-      join public.fabrics on fabrics.brand_id = period.brand_id
-      returning id, brand_id
-    ), rates as (
+    rates as (
       insert into public.wage_rates (brand_id, level, amount, effective_from)
       select brand.id, 'medium', 2000, '2026-12-01' from brand
-    ), sewer as (
-      insert into public.workers (brand_id, code, name, does_sewing) select id, '29', 'Dodi Contoh', true from brand
     )
-    insert into public.cutting_results (brand_id, product_model_id, fabric_colorway_id, size_id, quantity)
-    select model.brand_id, model.id, colorways.id, sizes.id, 10
-    from model
-    join public.fabric_colorways as colorways on colorways.brand_id = model.brand_id
-    join public.sizes on sizes.brand_id = model.brand_id and sizes.name = 'Midi'
+    insert into public.workers (brand_id, code, name, does_sewing) select id, '29', 'Dodi Contoh', true from brand
   `)
 }
 
@@ -154,5 +136,42 @@ export function allowSeeingCosts(subdomain: string) {
     from public.staff_brand_roles as granted
     join public.brands on brands.id = granted.brand_id
     where brands.subdomain = '${subdomain}'
+  `)
+}
+
+export function addPlaces(subdomain: string) {
+  runSql(`
+    insert into public.locations (brand_id, name, kind)
+    select brands.id, place.name, place.kind::public.location_kind
+    from public.brands
+    cross join (values ('Gudang jadi', 'finished_goods_warehouse'), ('Toko 1', 'store')) as place (name, kind)
+    where brands.subdomain = '${subdomain}'
+  `)
+}
+
+export function addCut(subdomain: string) {
+  addStock(subdomain)
+  addPlaces(subdomain)
+  runSql(`
+    with brand as (select id from public.brands where subdomain = '${subdomain}'),
+    period as (
+      insert into public.fiscal_periods (brand_id, name, starts_on)
+      select id, '2026', '2026-01-01' from brand
+      returning id, brand_id
+    ), model as (
+      insert into public.product_models (
+        brand_id, fiscal_period_id, cutter_id, sequence_number, main_fabric_id, short_code, code, cut_on
+      )
+      select period.brand_id, period.id, cutters.id, 1, fabrics.id, 'WLF', 'W-001-WLF', '2026-12-20'
+      from period
+      join public.cutters on cutters.brand_id = period.brand_id
+      join public.fabrics on fabrics.brand_id = period.brand_id
+      returning id, brand_id, main_fabric_id
+    )
+    insert into public.cutting_results (brand_id, product_model_id, fabric_colorway_id, size_id, quantity)
+    select model.brand_id, model.id, colorways.id, sizes.id, 10
+    from model
+    join public.fabric_colorways as colorways on colorways.fabric_id = model.main_fabric_id
+    join public.sizes on sizes.brand_id = model.brand_id
   `)
 }
