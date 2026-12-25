@@ -110,7 +110,7 @@ Contoh:
 |---|---|
 | Data Anda telah berhasil disimpan! | Tersimpan |
 | Terjadi kesalahan, silakan coba lagi | Stok standar tinggal 3 |
-| Mohon maaf, Anda tidak memiliki akses | Butuh izin lihat gaji |
+| Mohon maaf, Anda tidak memiliki akses | Belum ada izin lihat gaji. Minta ke owner. |
 | Silakan pilih ukuran terlebih dahulu | Pilih ukuran |
 
 ## Pesan error (aturan Denny, 24 Des 2026)

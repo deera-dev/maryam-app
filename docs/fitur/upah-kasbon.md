@@ -22,7 +22,7 @@ Dipakai: admin produksi. Minggu 5.
 
 ```
 upah periode     = Σ ((lolos + reject bukan salah jahit) × upah per pcs kode model)
-dibayar          = upah periode − potongan kasbon
+dibayar          = upah periode + Σ tambahan manual − Σ potongan manual − potongan kasbon
 sisa kasbon      = Σ kasbon − Σ potongan − Σ pelunasan
 ```
 
@@ -37,5 +37,6 @@ Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, si
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
 - **Upah penjahit:** cari nama penjahit. Filter periode Sabtu, status (belum dibayar, dibayar), penjahit. Urutkan tanggal, total upah.
 - **Kasbon:** cari nama penjahit. Filter penjahit, status (berjalan, lunas, batal), tanggal. Urutkan tanggal, sisa.
+- **Tambahan dan potongan manual:** cari nama orang, alasan. Filter orang, jenis, pencatat, status (menunggu, dibayar, batal), tanggal. Urutkan terbaru, jumlah.
 
 Selesai kalau upah dan nota tiap penjahit dan pekerja finishing benar dan tes hitungan upah dan kasbon lolos.

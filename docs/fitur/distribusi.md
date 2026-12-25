@@ -15,6 +15,7 @@ Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, si
 
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
 - **Surat jalan:** cari nomor surat jalan, kode model. Filter dari lokasi, ke lokasi, status (dikirim, diterima, selisih), tanggal. Urutkan terbaru.
+- **Pesanan:** cari nomor pesanan, nama pemesan, kode model. Filter jenis (wilayah, online), status (Baru, Dikemas, Dikirim, Diterima, batal), sudah dibayar atau belum, tanggal. Urutkan terbaru, total.
 
 Periode: kode model tampil dengan label periode kecil (misal "27") di dokumen cetak. Kalau kode punya stok di dua periode, staf memilih periodenya dengan satu tekan (PRD 4.4).
 
