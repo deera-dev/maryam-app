@@ -23,7 +23,8 @@ Sekali saja, setelah tempat penyimpanannya dipilih.
 
 | Jenis | Nama | Isi |
 |---|---|---|
-| Secret | `BACKUP_DATABASE_URL` | Alamat **Session pooler** dari tombol Connect di Supabase, dengan nama akun `backup_reader.<ref proyek>` |
+| Secret | `BACKUP_DATABASE_URL` | Alamat **Session pooler** dari tombol Connect di Supabase, ditempel apa adanya |
+| Secret | `BACKUP_DATABASE_PASSWORD` | Kata sandi akun pembaca |
 | Secret | `BACKUP_PASSPHRASE` | Kata sandi berkas |
 | Secret | `BACKUP_STORAGE_URL` | Alamat S3 penyimpanan |
 | Secret | `BACKUP_STORAGE_KEY_ID`, `BACKUP_STORAGE_KEY` | Kunci akses bucket |
