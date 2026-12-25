@@ -10,23 +10,25 @@ import { ChoiceChips } from '@/shared/ui/choice-chips'
 import { FormError } from '@/shared/ui/form-error'
 import { FormField } from '@/shared/ui/form-field'
 import { handIn, type SewingCard } from './card-requests'
+import { type KeptMaker, makerOf, noMaker } from './kept-maker'
 import { describeMaker, MakerField } from './maker-field'
 import { signal } from './scan-signal'
 
 const texts = messages.scan
 const incomplete = { value: 'incomplete', label: texts.incomplete }
 
-type HandInFormProps = { card: SewingCard; onSaved: () => void }
+type HandInFormProps = {
+  card: SewingCard
+  keptMaker: KeptMaker | null
+  onSaved: (maker: KeptMaker) => void
+}
 
-export function HandInForm({ card, onSaved }: HandInFormProps) {
+export function HandInForm({ card, keptMaker, onSaved }: HandInFormProps) {
   const client = useClient()
   const queryClient = useQueryClient()
-  const [maker, setMaker] = useState({
-    worker_id: card.worker_id,
-    sewing_workshop_id: card.sewing_workshop_id,
-    code: card.maker_code,
-    name: card.maker_name,
-  })
+  const [maker, setMaker] = useState<KeptMaker>(
+    () => makerOf(card) ?? keptMaker ?? noMaker,
+  )
   const [day, setDay] = useState(today())
   const [isIncomplete, setIncomplete] = useState(false)
   const [note, setNote] = useState('')
@@ -43,8 +45,8 @@ export function HandInForm({ card, onSaved }: HandInFormProps) {
       }),
     onSuccess: () => {
       signal('saved')
-      toast(texts.saved)
-      onSaved()
+      toast(texts.saved, { description: describeMaker(maker.code, maker.name) })
+      onSaved(maker)
     },
     onError: () => signal('blocked'),
     onSettled: () => refreshRecords(queryClient),

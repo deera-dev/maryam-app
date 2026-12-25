@@ -159,3 +159,27 @@ it('prints a production receipt per size, filled up with empty lines', async () 
   expect(last).toHaveLength(17)
   expect(last?.at(-1)).toHaveTextContent('Total jumlah192Hasil produksi11')
 })
+
+it('splits every size with one number', async () => {
+  const { server, user } = open('/sewing/one/new', 'sewing', {
+    ...modelToSew(),
+    wage_level: 'easy',
+  })
+  await user.type(await screen.findByLabelText('Isi satu ikat'), '8')
+  expect(screen.getByLabelText('Midi')).toHaveValue('8 8 3')
+  await user.selectOptions(
+    screen.getByLabelText('Warna di dalam ikat'),
+    'Satu ikat satu warna',
+  )
+  expect(screen.getByLabelText('Midi · 1 · Hitam')).toHaveValue('8 2')
+  await user.clear(screen.getByLabelText('Midi · 1 · Hitam'))
+  await user.click(save())
+  await waitFor(() =>
+    expect(server.lastBody('issue_sewing_cards')).toMatchObject({
+      cards: [
+        { size_id: 'midi', fabric_colorway_id: 'white', quantity: 8 },
+        { size_id: 'midi', fabric_colorway_id: 'white', quantity: 1 },
+      ],
+    }),
+  )
+})

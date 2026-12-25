@@ -7,19 +7,23 @@ import { listMakers, type MakerRow } from './maker-requests'
 const texts = messages.sewingCard
 
 type MakerFieldProps = {
+  label?: string
+  hint?: string | undefined
   chosen: string | null
   error?: string | undefined
   onPick: (maker: MakerRow) => void
 }
 
-export function MakerField({ chosen, error, onPick }: MakerFieldProps) {
+export function MakerField(props: MakerFieldProps) {
+  const { label = texts.maker, hint, chosen, error, onPick } = props
   const client = useClient()
   const { brand } = useCurrentStaff()
 
   return (
     <PickerField
       name="pick-maker"
-      label={texts.maker}
+      label={label}
+      hint={hint}
       title={texts.pickMaker}
       searchLabel={messages.worker.search}
       chosen={chosen}

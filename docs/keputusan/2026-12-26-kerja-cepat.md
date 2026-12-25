@@ -17,3 +17,15 @@ Yang dihitung: tekan dan ketik dari membuka menu sampai tersimpan, lalu sekali l
 | Kain, alat, kasbon, atau bonus yang dibuat dari layar lain | Setelah simpan pindah ke daftarnya, layar tadi dicari lagi | Kembali sendiri ke layar tadi, isiannya masih ada |
 
 Enter hanya memilih kalau yang cocok tinggal satu. Kalau lebih, Enter pindah ke baris pertama dulu, supaya tidak salah orang atau salah kode.
+
+## Jahit
+| Kerjaan | Sebelum | Sekarang |
+|---|---|---|
+| Bikin kartu | Isi tiap ukuran ditulis sendiri, misal `12 12 9` lima kali | Isi satu ikat ditulis sekali, semua ukuran dan warna langsung dibagi. Yang beda tinggal diubah |
+| Setoran dari penjahit yang sama | Tiap kartu: scan, buka daftar penjahit, cari, pilih, simpan | Pilih penjahitnya sekali, lalu tiap kartu: scan, simpan |
+| Kamera | Menyala dari awal lagi untuk setiap kartu | Tetap siap selama layar setoran dibuka |
+| Periksa dari daftar Menunggu diperiksa | Buka kartunya, simpan, kembali, cari yang berikutnya | Buka, simpan, dan layarnya kembali sendiri |
+
+- Penjahit di kartu selalu menang atas penjahit yang dipilih sekali tadi.
+- Namanya tampil di isian sebelum disimpan dan di pemberitahuan setelahnya. Pilihannya hilang saat layar ditutup.
+- Di laptop, nomor kartu langsung siap diketik atau diisi alat scan.

@@ -1,5 +1,5 @@
-import { Link } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
+import { cn } from '@/shared/cn'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { formatDay, formatNumber } from '@/shared/format'
 import { RecordRows } from '@/shared/list/record-rows'
@@ -10,7 +10,7 @@ import { listCardsToInspect } from './inspection-requests'
 
 const texts = messages.inspection
 
-export function CardsToInspect() {
+export function CardsToInspect({ onOpen }: { onOpen: (number: string) => void }) {
   const client = useClient()
   const { brand } = useCurrentStaff()
 
@@ -24,10 +24,10 @@ export function CardsToInspect() {
         loadPage={(after_id) => listCardsToInspect(client, brand.id, after_id)}
       >
         {(card) => (
-          <Link
-            to="/sewing-cards/$cardId"
-            params={{ cardId: card.id }}
-            className={rowClasses}
+          <button
+            type="button"
+            className={cn(rowClasses, 'w-[calc(100%+2rem)] text-left')}
+            onClick={() => onOpen(card.number)}
           >
             <RecordRow
               name={`${card.model_code} · ${card.size_name}`}
@@ -41,7 +41,7 @@ export function CardsToInspect() {
                 .join(' · ')}
               amount={{ value: formatNumber(card.remaining), unit: 'pcs' }}
             />
-          </Link>
+          </button>
         )}
       </RecordRows>
     </section>

@@ -30,6 +30,7 @@ export function countPieces(
       id,
       looked,
       passed: looked - faulty,
+      isWhole: looked === remaining,
       isValid: looked <= remaining && looked >= faulty,
     }
   })

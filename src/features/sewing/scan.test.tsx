@@ -90,8 +90,52 @@ it('reads the code through the camera', async () => {
   vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
   vi.spyOn(HTMLMediaElement.prototype, 'readyState', 'get').mockReturnValue(4)
 
-  openSewing('/sewing/scan')
+  const { user } = openSewing('/sewing/scan')
   expect(await screen.findByText('QR ini bukan kartu jahit.')).toBeVisible()
   expect(await screen.findByRole('region', { name: 'KJ-2612-0001' })).toBeVisible()
+  expect(screen.getByLabelText('Kamera')).not.toBeVisible()
+  expect(stop).not.toHaveBeenCalled()
+  await user.click(screen.getByRole('button', { name: 'Scan kartu lain' }))
+  expect(await screen.findByLabelText('Kamera')).toBeVisible()
+  user.history.push('/')
   await waitFor(() => expect(stop).toHaveBeenCalled())
+})
+
+it('keeps the sewer for the next cards', async () => {
+  const { server, user } = openSewing('/sewing/scan')
+  await user.click(await screen.findByLabelText('Penjahit yang setor'))
+  await user.click(await screen.findByRole('button', { name: '29 · Sari' }))
+  expect(await screen.findByText(/Dipakai untuk semua kartu berikutnya/)).toBeVisible()
+
+  await typeNumber(user, '2612-0001')
+  expect(await screen.findByLabelText('Penjahit')).toHaveTextContent('29 · Sari')
+  await user.click(screen.getByRole('button', { name: 'Catat setor' }))
+  expect(await screen.findByLabelText('Penjahit yang setor')).toHaveTextContent('Sari')
+  expect(server.lastBody('hand_in_sewing_card')).toMatchObject({ worker_id: 'sari' })
+})
+
+it('inspects from the queue and goes on by itself', async () => {
+  const { server, user } = openSewing('/')
+  server.state.answers['POST /rest/v1/rpc/hand_in_sewing_card']?.(
+    { is_incomplete: false, incomplete_note: '' } as never,
+    new URLSearchParams(),
+  )
+  const waiting = {
+    id: 'first',
+    number: 'KJ-2612-0001',
+    model_code: 'W-001-WLF',
+    size_name: 'Midi',
+    maker_code: '29',
+    maker_name: 'Sari',
+    handed_in_on: '2026-12-25',
+    remaining: 12,
+    is_in_repair: false,
+  }
+  server.state.answers['POST /rest/v1/rpc/list_cards_to_inspect'] = () => [[waiting]]
+  user.history.push('/sewing/scan')
+  const queue = within(await screen.findByRole('list', { name: 'Menunggu diperiksa' }))
+  await user.click(queue.getByRole('button', { name: /W-001-WLF/ }))
+  await user.click(await screen.findByRole('button', { name: 'Catat pemeriksaan' }))
+  expect(await screen.findByLabelText('Nomor kartu')).toBeVisible()
+  expect(server.sent('/rest/v1/rpc/record_inspection')).toHaveLength(1)
 })

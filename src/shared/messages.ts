@@ -920,8 +920,10 @@ export const messages = {
     levelHint: 'Cukup sekali. Setelah itu admin yang bisa mengubahnya.',
     chooseLevel: 'Pilih tingkat',
     bundles: 'Isi tiap ikat',
+    perCard: 'Isi satu ikat',
+    perCardHint: 'Semua ukuran langsung dibagi. Yang beda bisa diubah di bawah.',
     bundlesHint:
-      'Tulis isi tiap ikat, pisah dengan spasi. Misal 12 12 9. Satu ikat jadi satu kartu.',
+      'Atau tulis isi tiap ikat, pisah dengan koma atau spasi. Misal 12,12,9. Satu ikat jadi satu kartu.',
     typedBundles: 'Isi ikat sudah ditulis',
     colors: 'Warna di dalam ikat',
     mixedColors: 'Semua warna jadi satu ikat',
@@ -992,6 +994,8 @@ export const messages = {
     notCard: 'QR ini bukan kartu jahit.',
     notFound: 'Kartu {number} tidak ditemukan.',
     another: 'Scan kartu lain',
+    sewer: 'Penjahit yang setor',
+    sewerHint: 'Dipakai untuk semua kartu berikutnya, sampai diganti.',
     save: 'Catat setor',
     saved: 'Setoran dicatat',
     incomplete: 'Belum selesai semua',
@@ -1269,6 +1273,7 @@ export const messages = {
   },
   printCards: {
     title: 'Cetak kartu jahit',
+    nextModel: 'Kode model berikutnya',
     paper: 'Kertas 60 × 100 mm. Pilih ukuran itu di printer, dan margin nol.',
     print: 'Cetak {amount} kartu',
     nothing: 'Semua kartu model ini sudah pernah dicetak.',

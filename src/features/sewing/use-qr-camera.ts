@@ -9,10 +9,16 @@ const camera = {
   audio: false,
 }
 
-export function useQrCamera(onRead: (text: string) => void) {
+export function useQrCamera(onRead: (text: string) => void, isPaused: boolean) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [state, setState] = useState<CameraState>('starting')
   const report = useEffectEvent(onRead)
+  const isLooking = useEffectEvent(() => !isPaused)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!isPaused && video?.srcObject) video.play().catch(() => undefined)
+  }, [isPaused])
 
   useEffect(() => {
     let stream: MediaStream | null = null
@@ -40,9 +46,9 @@ export function useQrCamera(onRead: (text: string) => void) {
 
       async function look(shown: HTMLVideoElement) {
         if (isStopped) return
-        if (shown.readyState >= shown.HAVE_CURRENT_DATA) {
+        if (isLooking() && shown.readyState >= shown.HAVE_CURRENT_DATA) {
           const text = await read(shown).catch(() => null)
-          if (text && !isStopped) report(text)
+          if (text && !isStopped && isLooking()) report(text)
         }
         timer = window.setTimeout(() => look(shown), readEvery)
       }
