@@ -389,6 +389,14 @@ as $$
     and my_waiting_work.brand_id in (select private.owned_brand_ids())
   having count(*) > 0
   union all
+  select 'stock_count'::public.waiting_kind, count(*)::integer
+  from public.stock_counts as counts
+  where counts.brand_id = my_waiting_work.brand_id
+    and counts.finished_at is null
+    and counts.voided_at is null
+    and my_waiting_work.brand_id in (select private.managed_brand_ids())
+  having count(*) > 0
+  union all
   select 'password_request'::public.waiting_kind, count(*)::integer
   from private.answerable_password_requests(my_waiting_work.brand_id, '{waiting}')
   having count(*) > 0

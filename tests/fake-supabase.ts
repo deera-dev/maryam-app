@@ -34,7 +34,7 @@ const defaults = {
   },
   brands: [sampleBrand()] as StaffBrand[],
   waiting: [] as {
-    kind: 'staff_approval' | 'password_request'
+    kind: 'staff_approval' | 'stock_count' | 'password_request'
     amount: number
   }[],
   signIn: { status: 200, error: '' },

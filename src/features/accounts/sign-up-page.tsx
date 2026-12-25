@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { readErrorCode } from '@/shared/error-messages'
 import { messages } from '@/shared/messages'
+import { BackLink } from '@/shared/records/role-only'
 import { ScreenMessage } from '@/shared/screen-message'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
@@ -42,7 +43,12 @@ export function SignUpPage() {
 
   if (session) return <Navigate to="/" replace />
   return (
-    <ScreenMessage withMark title={messages.signUp.title} body={messages.signUp.body}>
+    <ScreenMessage
+      withMark
+      title={messages.signUp.title}
+      body={messages.signUp.body}
+      back={<BackLink to="/sign-in">{messages.app.back}</BackLink>}
+    >
       <AccountForm onSubmit={form.handleSubmit((values) => attempt.mutate(values))}>
         {brand ? null : (
           <SelectField

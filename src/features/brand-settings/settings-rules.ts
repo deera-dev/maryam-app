@@ -12,6 +12,7 @@ export const prefixFields = {
   receipt: 'receipt_prefix',
   payment_slip: 'payment_slip_prefix',
   purchase: 'purchase_prefix',
+  stock_count: 'stock_count_prefix',
 } as const
 
 export const settingsRules = z
@@ -35,6 +36,7 @@ export const settingsRules = z
     receipt_prefix: prefix,
     payment_slip_prefix: prefix,
     purchase_prefix: prefix,
+    stock_count_prefix: prefix,
   })
   .superRefine((values, context) => {
     const fields = Object.values(prefixFields)

@@ -5,7 +5,7 @@ import { RouteProgress } from '@/shared/ui/route-progress'
 
 export function Layout() {
   return (
-    <div className="before:satin relative isolate flex min-h-dvh flex-col overflow-x-clip px-5 before:absolute before:top-0 before:left-0 before:-z-20 before:h-16 before:w-screen before:bg-satin lg:px-12">
+    <div className="before:satin relative isolate flex min-h-dvh flex-col overflow-x-clip px-(--gutter) before:absolute before:top-0 before:left-0 before:-z-20 before:h-16 before:w-screen before:bg-satin">
       <RouteProgress />
       <header className="flex h-16 items-center text-on-satin">
         <Link

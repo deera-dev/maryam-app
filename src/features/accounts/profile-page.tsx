@@ -7,6 +7,7 @@ import { DraftForm, type DraftKey } from '@/shared/drafts/draft-form'
 import { optionalPhone, requiredText } from '@/shared/form-rules'
 import { LoadingPage } from '@/shared/loading'
 import { messages } from '@/shared/messages'
+import { BackLink } from '@/shared/records/role-only'
 import { RetryPage } from '@/shared/retry-message'
 import { ScreenMessage } from '@/shared/screen-message'
 import { FormField } from '@/shared/ui/form-field'
@@ -68,7 +69,11 @@ export function ProfilePage() {
   if (!profile.data) return <LoadingPage />
 
   return (
-    <ScreenMessage title={messages.profile.title} body={username}>
+    <ScreenMessage
+      title={messages.profile.title}
+      body={username}
+      back={<BackLink to="/account">{messages.account.title}</BackLink>}
+    >
       <DraftForm
         target={{ brandId: brand.id, formName: 'profile', recordId: profile.data.id }}
         rules={profileRules}
