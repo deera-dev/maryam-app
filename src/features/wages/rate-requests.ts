@@ -3,7 +3,8 @@ import type { AppClient } from '@/lib/supabase'
 import type { DraftKey } from '@/shared/drafts/draft-form'
 
 export type RateOwner = { brandId: string; workshopId: string | null }
-type RateRow = Database['public']['Functions']['list_wage_rates']['Returns'][number]
+export type RateRow =
+  Database['public']['Functions']['list_wage_rates']['Returns'][number]
 
 export const ratesKey = ({ brandId, workshopId }: RateOwner) => [
   'wage_rates',
