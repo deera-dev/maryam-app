@@ -11,6 +11,7 @@ const taskPages: Partial<Record<TaskId, LinkProps['to']>> = {
   receiveFabric: '/fabrics/receive',
   fabricLots: '/fabrics/lots',
   buySupply: '/supplies/buy',
+  useSupply: '/supplies/use',
   supplies: '/supplies',
   supplyPurchases: '/supplies/purchases',
   recordCutting: '/cutting',

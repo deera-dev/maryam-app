@@ -3,20 +3,18 @@ import { Link } from '@tanstack/react-router'
 import { Controller, type UseFormReturn } from 'react-hook-form'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
-import { PickerField } from '@/shared/list/picker-field'
 import { messages } from '@/shared/messages'
 import { PaymentFields } from '@/shared/purchases/payment-fields'
 import { ChoiceField } from '@/shared/records/choice-field'
+import { SupplyPicker } from '@/shared/supplies/supply-picker'
+import { getSupply } from '@/shared/supplies/supply-queries'
 import { Button } from '@/shared/ui/button'
 import { FormField } from '@/shared/ui/form-field'
 import { MoneyField } from '@/shared/ui/money-field'
 import { getLastSupplyPurchase } from './buy-requests'
 import type { BuyInput, BuyOutput } from './buy-rules'
-import { formatSupply } from './supply-names'
-import { getSupply, listSupplies } from './supply-requests'
 
 const texts = messages.buySupply
-const noFilters = { levels: [], types: [], statuses: [] }
 
 export function BuyFields(props: { form: UseFormReturn<BuyInput, unknown, BuyOutput> }) {
   const { register, control, watch, getValues, setValue, formState } = props.form
@@ -43,31 +41,12 @@ export function BuyFields(props: { form: UseFormReturn<BuyInput, unknown, BuyOut
 
   return (
     <>
-      <PickerField
-        name="pick-supply"
+      <SupplyPicker
         label={texts.supply}
-        title={texts.pick}
-        searchLabel={messages.supply.search}
         chosen={chosen?.name ?? null}
         error={errors.supply_id?.message}
-        queryKey={['supplies', brand.id]}
-        loadPage={(page) =>
-          listSupplies(client, brand.id, { ...page, sort: 'name', chosen: noFilters })
-        }
-        onPick={({ id }) => pickSupply(id)}
-      >
-        {(row) => (
-          <>
-            <span className="break-words font-bold">{row.name}</span>
-            <span className="text-muted-foreground">
-              {messages.supply.left.replace(
-                '{amount}',
-                formatSupply(row.remaining, row.unit),
-              )}
-            </span>
-          </>
-        )}
-      </PickerField>
+        onPick={pickSupply}
+      />
       {chosen ? null : (
         <Button asChild variant="link" size="inline" className="self-start">
           <Link to="/supplies/new">{texts.newSupply}</Link>

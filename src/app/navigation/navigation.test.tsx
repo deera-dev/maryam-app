@@ -14,7 +14,14 @@ async function linksIn(name: string) {
 it.each<[StaffRole, string[]]>([
   [
     'admin',
-    ['Staf', 'Model dan potongan', 'Atur biaya model', 'Beli alat', 'Alat dan sisanya'],
+    [
+      'Staf',
+      'Model dan potongan',
+      'Atur biaya model',
+      'Beli alat',
+      'Catat pemakaian alat',
+      'Alat dan sisanya',
+    ],
   ],
   [
     'fabric_warehouse',
@@ -68,6 +75,7 @@ it('shows the tasks of every role someone has, once', async () => {
     'Model dan potongan',
     'Atur biaya model',
     'Beli alat',
+    'Catat pemakaian alat',
     'Alat dan sisanya',
     'Jual',
     'Retur',

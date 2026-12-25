@@ -1,6 +1,12 @@
 import { expect, test } from '@playwright/test'
 import { expectToFit } from './accounts-helpers'
-import { addBrand, addStock, signInAsAdmin } from './brand-helpers'
+import {
+  addBrand,
+  addStock,
+  addSupply,
+  allowSeeingCosts,
+  signInAsAdmin,
+} from './brand-helpers'
 
 test('an admin adds two cutters who share a first letter', async ({ page }, testInfo) => {
   await signInAsAdmin(page, addBrand())
@@ -27,12 +33,15 @@ test('an admin adds two cutters who share a first letter', async ({ page }, test
   await expectToFit(page, testInfo, 'cutter-history')
 })
 
-test('an admin records a cut from two lots, then voids it', async ({
+test('an admin records a cut and its supplies, sees the cost, then voids it', async ({
   page,
 }, testInfo) => {
   const subdomain = addBrand()
+  test.setTimeout(60_000)
   addStock(subdomain)
+  addSupply(subdomain)
   await signInAsAdmin(page, subdomain)
+  allowSeeingCosts(subdomain)
   await page.goto('/cutting')
   await page.getByLabel('Tukang potong').selectOption('Wawan')
   await page.getByRole('button', { name: 'Kain yang dipotong' }).click()
@@ -57,6 +66,31 @@ test('an admin records a cut from two lots, then voids it', async ({
   await page.getByRole('tab', { name: 'Riwayat' }).click()
   await expect(page.getByText('Potongan dicatat')).toBeVisible()
   await expectToFit(page, testInfo, 'model-history')
+
+  await page.getByRole('tab', { name: 'Alat' }).click()
+  await page
+    .getByRole('tabpanel')
+    .getByRole('link', { name: 'Catat pemakaian alat' })
+    .click()
+  await page.getByRole('button', { name: 'Alat yang dipakai' }).click()
+  const supplies = page.getByRole('dialog', { name: 'Pilih alat' })
+  await supplies.getByRole('button', { name: /Benang putih/ }).click()
+  await page.getByRole('textbox', { name: 'Benang putih' }).fill('40')
+  await expectToFit(page, testInfo, 'supply-use')
+  await page.getByRole('button', { name: 'Simpan' }).click()
+  await page.getByRole('tab', { name: 'Alat' }).click()
+  await expect(page.getByText('BL-3 · 40 roll · Rp 480.000')).toBeVisible()
+  await expectToFit(page, testInfo, 'model-supplies')
+  await page.getByRole('tab', { name: 'Modal' }).click()
+  await expect(page.getByText('Rp 76.000', { exact: true })).toBeVisible()
+  await expectToFit(page, testInfo, 'model-cost')
+
+  await page.goto('/supplies')
+  await page.getByRole('list', { name: 'Alat' }).getByRole('link').click()
+  await expect(page.getByText('Sisa 80 roll')).toBeVisible()
+  await page.getByRole('tab', { name: 'Pakai' }).click()
+  await expect(page.getByRole('link', { name: /W-001-WLF/ })).toBeVisible()
+  await expectToFit(page, testInfo, 'supply-usages')
 
   await page.goto('/models')
   const models = page

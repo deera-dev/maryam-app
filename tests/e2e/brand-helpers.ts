@@ -97,3 +97,33 @@ export function addStock(subdomain: string) {
     join public.fabric_colorways as colorways on colorways.brand_id = bought.brand_id and colorways.code = '1'
   `)
 }
+
+export function addSupply(subdomain: string) {
+  runSql(`
+    with brand as (select id from public.brands where subdomain = '${subdomain}'),
+    thread as (
+      insert into public.supplies (brand_id, supply_type_id, name, unit)
+      select brand.id, supply_types.id, 'Benang putih', 'roll'
+      from brand join public.supply_types on supply_types.brand_id = brand.id
+      returning id, brand_id
+    ), bought as (
+      insert into public.purchases
+        (brand_id, kind, document_number, supplier_id, purchased_on, payment, due_date, total_price)
+      select brand.id, 'supply', 'BL-3', suppliers.id, '2026-12-01', 'credit', '2027-12-01', 1440000
+      from brand join public.suppliers on suppliers.brand_id = brand.id
+      returning id, brand_id
+    )
+    insert into public.supply_lots (brand_id, purchase_id, supply_id, quantity, total_price)
+    select bought.brand_id, bought.id, thread.id, 120, 1440000 from bought join thread using (brand_id)
+  `)
+}
+
+export function allowSeeingCosts(subdomain: string) {
+  runSql(`
+    insert into public.staff_permissions (company_id, staff_id, brand_id, permission)
+    select granted.company_id, granted.staff_id, granted.brand_id, 'view_cost'
+    from public.staff_brand_roles as granted
+    join public.brands on brands.id = granted.brand_id
+    where brands.subdomain = '${subdomain}'
+  `)
+}
