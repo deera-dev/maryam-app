@@ -9,7 +9,7 @@ export function moveBetweenCells(event: KeyboardEvent<HTMLInputElement>) {
   event.stopPropagation()
   const cell = event.currentTarget
   const inColumn = [...(cell.closest('table')?.querySelectorAll('input') ?? [])].filter(
-    ({ dataset }) => dataset.column === cell.dataset.column,
+    ({ dataset, disabled }) => dataset.column === cell.dataset.column && !disabled,
   )
   const next = inColumn[inColumn.indexOf(cell) + step]
   next?.focus()
@@ -18,7 +18,9 @@ export function moveBetweenCells(event: KeyboardEvent<HTMLInputElement>) {
 
 export function focusNextEmpty(line: HTMLTableRowElement | null | undefined) {
   requestAnimationFrame(() =>
-    [...(line?.querySelectorAll('input') ?? [])].find(({ value }) => !value)?.focus(),
+    [...(line?.querySelectorAll('input') ?? [])]
+      .find(({ value, disabled }) => !value && !disabled)
+      ?.focus(),
   )
 }
 

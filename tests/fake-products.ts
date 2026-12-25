@@ -77,6 +77,27 @@ export function openProducts(
         ? [{ ...row, level: null, quantity: null, places: [] }]
         : [row, twin, older],
     ],
+    'POST /rest/v1/rpc/can_edit_prices': () => [role === 'admin'],
+    'POST /rest/v1/rpc/get_price_list': () => [
+      {
+        sizes: [
+          { id: 'midi', name: 'Midi' },
+          { id: 'jumbo', name: 'Jumbo' },
+          { id: 'kids', name: 'Anak' },
+        ],
+        models: [row, twin, older, { ...older, id: 'newest', code: 'W-003-WLF' }].map(
+          ({ id, code, period_label, main_fabric_name, sizes: priced }) => ({
+            id,
+            code,
+            period_label: code === row.code ? (period_label ?? '26') : null,
+            fabric_name: main_fabric_name,
+            sizes:
+              id === 'newest' ? priced.map((size) => ({ ...size, price: null })) : priced,
+          }),
+        ),
+      },
+    ],
+    'POST /rest/v1/rpc/save_price_list': () => [null, 204],
     'POST /rest/v1/rpc/get_product': () => [[product()]],
     'POST /rest/v1/rpc/set_product_photo': ({
       photo_id,

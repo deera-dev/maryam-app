@@ -1,69 +1,83 @@
-import { Link } from '@tanstack/react-router'
+import { useMemo } from 'react'
 import { Controller, type UseFormReturn } from 'react-hook-form'
-import { managesBrand, useCurrentStaff } from '@/shared/current-staff'
+import { EntryTable } from '@/shared/entry-table/entry-table'
 import { messages } from '@/shared/messages'
 import { inUse } from '@/shared/records/use-choices'
-import { StockModelPicker } from '@/shared/stock/stock-model-picker'
+import { formatPieces } from '@/shared/stock/stock-lines'
 import { useStockLocations } from '@/shared/stock/use-stock-locations'
-import { Button } from '@/shared/ui/button'
 import { SelectField } from '@/shared/ui/select-field'
 import { TextAreaField } from '@/shared/ui/text-area-field'
-import { OpeningPieces } from './opening-pieces'
-import type { OpeningInput, OpeningOutput } from './opening-rules'
+import { MissingCodes } from './missing-codes'
+import { openingColumns } from './opening-columns'
+import { type OpeningInput, type OpeningOutput, readTypedOpenings } from './opening-rules'
+import type { OpeningDirectory } from './opening-sheet'
+import { useOpeningRows } from './use-opening-rows'
 
 const texts = messages.openingStock
 
-type OpeningFieldsProps = { form: UseFormReturn<OpeningInput, unknown, OpeningOutput> }
+export type OpeningForm = UseFormReturn<OpeningInput, unknown, OpeningOutput>
+type OpeningFieldsProps = { form: OpeningForm; directory: OpeningDirectory }
 
-export function OpeningFields({ form }: OpeningFieldsProps) {
-  const { register, control, watch, setValue, formState } = form
-  const { brand } = useCurrentStaff()
+export function OpeningFields({ form, directory }: OpeningFieldsProps) {
+  const { register, control, formState } = form
   const locations = useStockLocations()
-  const modelId = watch('product_model_id')
-
-  function pickModel(id: string) {
-    if (id === modelId) return
-    setValue('product_model_id', id, { shouldValidate: true })
-    setValue('pieces', '{}')
-  }
+  const read = readTypedOpenings(form.watch(), directory)
+  const { value, events } = useOpeningRows(form, directory)
+  const columns = useMemo(() => openingColumns(directory), [directory])
 
   return (
     <>
-      <SelectField
-        label={messages.location.title}
-        error={formState.errors.location_id?.message}
-        choices={[{ value: '', label: messages.form.choose }, ...inUse(locations.data)]}
-        {...register('location_id')}
-      />
-      <StockModelPicker
-        modelId={modelId}
-        error={formState.errors.product_model_id?.message}
-        onPick={pickModel}
-      />
-      {managesBrand(brand) ? (
-        <Button asChild variant="link" size="inline" className="self-start">
-          <Link to="/stock/past-models/new">{texts.newModel}</Link>
-        </Button>
-      ) : null}
-      {modelId ? (
-        <Controller
-          control={control}
-          name="pieces"
-          render={({ field, fieldState }) => (
-            <OpeningPieces
-              modelId={modelId}
-              value={field.value}
-              error={fieldState.error?.message}
-              onChange={field.onChange}
-            />
-          )}
+      <div className="w-full max-w-md">
+        <SelectField
+          label={messages.location.title}
+          error={formState.errors.location_id?.message}
+          choices={[{ value: '', label: messages.form.choose }, ...inUse(locations.data)]}
+          {...register('location_id')}
         />
-      ) : null}
-      <TextAreaField
-        label={messages.purchase.note}
-        error={formState.errors.note?.message}
-        {...register('note')}
+      </div>
+      <p className="max-w-xl text-muted-foreground">{texts.hint}</p>
+      <Controller
+        control={control}
+        name="rows"
+        render={({ field, fieldState }) => (
+          <EntryTable
+            label={texts.table}
+            columns={columns}
+            content={field.value}
+            value={value}
+            problems={read.problems}
+            showsMissing={formState.isSubmitted}
+            error={fieldState.error?.message}
+            note={
+              read.skipped > 0
+                ? messages.entryTable.skipped.replace('{amount}', String(read.skipped))
+                : null
+            }
+            focusRef={field.ref}
+            {...events}
+          />
+        )}
       />
+      <MissingCodes form={form} read={read} />
+      <div className="w-full max-w-md">
+        <TextAreaField
+          label={messages.purchase.note}
+          error={formState.errors.note?.message}
+          {...register('note')}
+        />
+      </div>
+    </>
+  )
+}
+
+export function OpeningTotal({ form, directory }: OpeningFieldsProps) {
+  const { openings, total } = readTypedOpenings(form.watch(), directory)
+  return (
+    <>
+      <span className="font-semibold">
+        {texts.count.replace('{amount}', String(openings.length))}
+      </span>
+      <span className="title break-words text-2xl">{formatPieces(total)}</span>
     </>
   )
 }

@@ -22,7 +22,8 @@ Belum ada, karena finishing belum dibuat. Pintunya sudah siap: `private.receive_
 ## Stok awal
 
 - Satu catatan per kode model per lokasi. Kalau salah, dibatalkan lalu dicatat ulang. Kalau kurang belakangan, dibetulkan lewat stok opname.
-- **Kode lama** dicatat dulu oleh admin atau owner: tukang potong, nomor, bahan utama, dan tanggal potongnya. Tidak perlu hasil potong. Warna dan ukurannya dipilih saat menghitung stok awal.
+- Sejak 26 Desember diisi lewat tabel, banyak kode sekaligus (`2026-12-26-isian-tabel.md`).
+- **Kode lama** didaftarkan oleh admin atau owner: tukang potong, nomor, bahan utama, dan tanggal potongnya. Tidak perlu hasil potong. Warna dan ukurannya dipilih saat menghitung stok awal.
 - Nomor kode lama masuk periode yang sedang berjalan, jadi potongan berikutnya dari tukang potong itu melanjutkan nomornya.
 - Kode lama Doubleco yang berakhiran `_2` mendapat nomor sendiri, dan kode aslinya ditulis di catatan, karena nomor tidak boleh kembar.
 
@@ -53,4 +54,4 @@ Belum ada, karena finishing belum dibuat. Pintunya sudah siap: `private.receive_
 ## Belum termasuk
 
 - Batas minimum dan stok menipis. Satu kode hanya dipotong sekali, jadi stoknya memang pasti habis. Perlu ditanyakan dulu apakah batas minimum per kode masih berguna.
-- Impor stok awal dari Excel, dan modal per pcs untuk kode lama.
+- Modal per pcs untuk kode lama.
