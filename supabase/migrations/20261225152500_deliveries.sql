@@ -52,6 +52,8 @@ create index delivery_note_items_brand_id_idx on public.delivery_note_items (bra
 create index delivery_note_items_delivery_note_id_idx on public.delivery_note_items (delivery_note_id, brand_id);
 create index delivery_note_items_product_item_id_idx on public.delivery_note_items (product_item_id, brand_id);
 create index delivery_note_items_settled_by_idx on public.delivery_note_items (settled_by);
+create index delivery_note_items_open_difference_idx on public.delivery_note_items (brand_id)
+where received_quantity <> sent_quantity and settlement is null;
 
 alter table public.delivery_notes enable row level security;
 alter table public.delivery_note_items enable row level security;

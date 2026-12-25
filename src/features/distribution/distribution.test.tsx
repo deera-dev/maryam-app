@@ -163,3 +163,9 @@ it('tells the history of a delivery', async () => {
   await user.click(await screen.findByRole('tab', { name: 'Riwayat' }))
   expect(await screen.findByText('Jumlah: 5 pcs')).toBeVisible()
 })
+
+it('tells a cashier without a store what to do', async () => {
+  const { server } = openDeliveries('/deliveries/new', 'cashier')
+  server.state.answers['GET /rest/v1/staff_locations'] = () => [[]]
+  expect(await screen.findByText(/Belum ada lokasi untuk akun ini/)).toBeVisible()
+})

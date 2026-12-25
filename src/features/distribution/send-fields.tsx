@@ -24,7 +24,8 @@ export function SendFields({ form }: SendFieldsProps) {
       <SelectField
         label={texts.from}
         error={formState.errors.from_location_id?.message}
-        choices={[choose, ...kept]}
+        choices={[choose, ...kept.choices]}
+        hint={kept.hint}
         {...register('from_location_id')}
       />
       <SelectField

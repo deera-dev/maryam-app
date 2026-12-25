@@ -345,6 +345,7 @@ export const messages = {
     add: 'Tambah lokasi',
     search: 'Cari nama atau alamat',
     empty: 'Belum ada lokasi.',
+    noneKept: 'Belum ada lokasi untuk akun ini. Minta admin mengaturnya di Staf.',
     name: 'Nama lokasi',
     kind: 'Jenis',
     address: 'Alamat',
