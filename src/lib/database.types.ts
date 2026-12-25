@@ -1270,6 +1270,83 @@ export type Database = {
           },
         ]
       }
+      product_items: {
+        Row: {
+          brand_id: string
+          color_id: string | null
+          created_at: string
+          created_by: string | null
+          fabric_colorway_id: string | null
+          id: string
+          product_model_id: string
+          size_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          color_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          fabric_colorway_id?: string | null
+          id?: string
+          product_model_id: string
+          size_id: string
+        }
+        Update: {
+          brand_id?: string
+          color_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          fabric_colorway_id?: string | null
+          id?: string
+          product_model_id?: string
+          size_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'product_items_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'product_items_color_id_brand_id_fkey'
+            columns: ['color_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'colors'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'product_items_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'product_items_fabric_colorway_id_fkey'
+            columns: ['fabric_colorway_id']
+            isOneToOne: false
+            referencedRelation: 'fabric_colorways'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'product_items_product_model_id_brand_id_fkey'
+            columns: ['product_model_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_models'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'product_items_size_id_brand_id_fkey'
+            columns: ['size_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'sizes'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
       product_model_wages: {
         Row: {
           brand_id: string
@@ -2026,6 +2103,161 @@ export type Database = {
           },
         ]
       }
+      stock_movements: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          document_number: string | null
+          id: string
+          location_id: string
+          product_item_id: string
+          quantity: number
+          reversed_movement_id: string | null
+          source_id: string
+          source_type: Database['public']['Enums']['stock_source']
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          document_number?: string | null
+          id?: string
+          location_id: string
+          product_item_id: string
+          quantity: number
+          reversed_movement_id?: string | null
+          source_id: string
+          source_type: Database['public']['Enums']['stock_source']
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          document_number?: string | null
+          id?: string
+          location_id?: string
+          product_item_id?: string
+          quantity?: number
+          reversed_movement_id?: string | null
+          source_id?: string
+          source_type?: Database['public']['Enums']['stock_source']
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'stock_movements_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'stock_movements_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'stock_movements_location_id_brand_id_fkey'
+            columns: ['location_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'locations'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'stock_movements_product_item_id_brand_id_fkey'
+            columns: ['product_item_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_items'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'stock_movements_reversed_movement_id_brand_id_fkey'
+            columns: ['reversed_movement_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'stock_movements'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      stock_openings: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          location_id: string
+          note: string | null
+          product_model_id: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          location_id: string
+          note?: string | null
+          product_model_id: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          location_id?: string
+          note?: string | null
+          product_model_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'stock_openings_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'stock_openings_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'stock_openings_location_id_brand_id_fkey'
+            columns: ['location_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'locations'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'stock_openings_product_model_id_brand_id_fkey'
+            columns: ['product_model_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_models'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'stock_openings_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       suppliers: {
         Row: {
           address: string | null
@@ -2682,6 +2914,26 @@ export type Database = {
           wage_level: Database['public']['Enums']['wage_level']
         }[]
       }
+      get_opening_stock: {
+        Args: { stock_opening_id: string }
+        Returns: {
+          can_void: boolean
+          created_at: string
+          created_by_name: string
+          id: string
+          lines: Json
+          location_name: string
+          model_code: string
+          note: string
+          own_void_until: string
+          period_name: string
+          product_model_id: string
+          quantity: number
+          void_reason: string
+          voided_at: string
+          voided_by_name: string
+        }[]
+      }
       get_product_model: {
         Args: { product_model_id: string }
         Returns: {
@@ -2713,6 +2965,18 @@ export type Database = {
           supply_cost: number
           total_cost: number
           unit_cost: number
+        }[]
+      }
+      get_product_stock: {
+        Args: { product_model_id: string }
+        Returns: {
+          code: string
+          id: string
+          main_fabric_name: string
+          period_name: string
+          places: Json
+          quantity: number
+          set_count: number
         }[]
       }
       get_purchase: {
@@ -2949,6 +3213,18 @@ export type Database = {
           name: string
         }[]
       }
+      list_model_items: {
+        Args: { location_id?: string; product_model_id: string }
+        Returns: {
+          color_id: string
+          color_name: string
+          colorway_id: string
+          id: string
+          quantity: number
+          size_id: string
+          size_name: string
+        }[]
+      }
       list_models_to_sew: {
         Args: {
           after_id?: string
@@ -2981,6 +3257,28 @@ export type Database = {
           archived_at: string
           id: string
           name: string
+        }[]
+      }
+      list_opening_stock: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_location_ids?: string[]
+          only_statuses?: Database['public']['Enums']['transaction_status'][]
+          page_size?: number
+          recorded_from?: string
+          recorded_until?: string
+          search?: string
+        }
+        Returns: {
+          created_at: string
+          created_by_name: string
+          id: string
+          location_name: string
+          model_code: string
+          period_label: string
+          quantity: number
+          status: Database['public']['Enums']['transaction_status']
         }[]
       }
       list_product_models: {
@@ -3135,6 +3433,56 @@ export type Database = {
           roles: Database['public']['Enums']['staff_role'][]
           status: Database['public']['Enums']['staff_status']
           username: string
+        }[]
+      }
+      list_stock: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_color_ids?: string[]
+          only_levels?: Database['public']['Enums']['stock_level'][]
+          only_location_ids?: string[]
+          only_size_ids?: string[]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['stock_sort']
+        }
+        Returns: {
+          changed_at: string
+          code: string
+          id: string
+          main_fabric_name: string
+          period_label: string
+          quantity: number
+          set_count: number
+        }[]
+      }
+      list_stock_movements: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          moved_from?: string
+          moved_until?: string
+          only_location_ids?: string[]
+          only_product_model_id?: string
+          only_sources?: Database['public']['Enums']['stock_source'][]
+          page_size?: number
+          search?: string
+        }
+        Returns: {
+          created_by_name: string
+          document_number: string
+          id: string
+          is_reversal: boolean
+          lines: Json
+          location_name: string
+          model_code: string
+          moved_at: string
+          period_label: string
+          product_model_id: string
+          quantity: number
+          source_id: string
+          source_type: Database['public']['Enums']['stock_source']
         }[]
       }
       list_suppliers: {
@@ -3379,6 +3727,33 @@ export type Database = {
           supplier_id: string
           unit: Database['public']['Enums']['quantity_unit']
           unit_price: number
+        }
+        Returns: string
+      }
+      record_opening_stock: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          location_id: string
+          note?: string
+          pieces: Json
+          product_model_id: string
+          stock_opening_id: string
+        }
+        Returns: undefined
+      }
+      record_past_model: {
+        Args: {
+          brand_id: string
+          cut_on: string
+          cutter_id: string
+          draft_id?: string
+          editing_key?: string
+          main_fabric_id: string
+          note?: string
+          product_model_id: string
+          sequence_number: number
         }
         Returns: string
       }
@@ -3697,6 +4072,10 @@ export type Database = {
         Args: { product_model_id: string; reason: string }
         Returns: undefined
       }
+      void_opening_stock: {
+        Args: { reason: string; stock_opening_id: string }
+        Returns: undefined
+      }
       void_purchase: { Args: { purchase_id: string; reason: string }; Returns: undefined }
       void_sewing_card: {
         Args: { reason: string; sewing_card_id: string }
@@ -3759,10 +4138,13 @@ export type Database = {
       staff_sort: 'name' | 'newest' | 'oldest'
       staff_status: 'pending' | 'active' | 'closed'
       stock_level: 'in_stock' | 'used_up'
+      stock_sort: 'code' | 'quantity' | 'newest'
+      stock_source: 'production' | 'opening_stock' | 'stock_count' | 'delivery_note'
       supplier_sort: 'name' | 'debt'
       supply_level: 'enough' | 'low' | 'used_up'
       supply_sort: 'name' | 'least_stock' | 'newest'
       supply_unit: 'roll' | 'piece' | 'pack' | 'dozen' | 'box' | 'kilogram' | 'meter'
+      transaction_status: 'recorded' | 'voided'
       wage_level: 'easy' | 'medium' | 'hard'
       wage_rate_status: 'upcoming' | 'current' | 'past'
       waiting_kind: 'staff_approval'
@@ -3940,10 +4322,13 @@ export const Constants = {
       staff_sort: ['name', 'newest', 'oldest'],
       staff_status: ['pending', 'active', 'closed'],
       stock_level: ['in_stock', 'used_up'],
+      stock_sort: ['code', 'quantity', 'newest'],
+      stock_source: ['production', 'opening_stock', 'stock_count', 'delivery_note'],
       supplier_sort: ['name', 'debt'],
       supply_level: ['enough', 'low', 'used_up'],
       supply_sort: ['name', 'least_stock', 'newest'],
       supply_unit: ['roll', 'piece', 'pack', 'dozen', 'box', 'kilogram', 'meter'],
+      transaction_status: ['recorded', 'voided'],
       wage_level: ['easy', 'medium', 'hard'],
       wage_rate_status: ['upcoming', 'current', 'past'],
       waiting_kind: ['staff_approval'],

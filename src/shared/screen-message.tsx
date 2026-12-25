@@ -16,7 +16,9 @@ export function ScreenMessage(props: ScreenMessageProps) {
     <section className="pb-10">
       <ScreenHeader title={title} back={back}>
         {withMark ? (
-          <MaryamMark className="pointer-events-none absolute -top-10 -right-6 -z-10 h-44 opacity-25" />
+          <div className="pointer-events-none absolute -top-16 bottom-0 left-(--satin-start,-1.25rem) -z-10 w-screen overflow-hidden rounded-b-[2.5rem] lg:left-(--satin-start,-3rem)">
+            <MaryamMark className="absolute top-4 -right-4 h-44 opacity-20" />
+          </div>
         ) : null}
         {body ? <p className="max-w-xl">{body}</p> : null}
       </ScreenHeader>
