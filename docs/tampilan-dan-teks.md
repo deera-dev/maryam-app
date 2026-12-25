@@ -15,7 +15,7 @@ Target: staf baru bisa mencatat transaksi pertamanya tanpa diajari.
 ## Gaya
 **Arah gaya: A, Kotak besar** (keputusan Denny, 25 Des 2026). Bentuk, huruf, warna, dan jaraknya dikunci di `.interface-design/system.md`. Tombol tugas berupa kotak besar dua kolom.
 
-**Gaya: satin penuh, membulat, dan pekat** (keputusan Denny, 25 Des 2026, alasannya di `docs/keputusan/2026-12-25-satin-penuh.md`). Setiap layar dibuka dengan kain satin berwarna brand, dan semua kotak tugas memakai kain yang sama.
+**Gaya: satin penuh dan membulat, lembut di mode terang dan pekat di mode gelap** (keputusan Denny, 25 Des 2026, alasannya di `docs/keputusan/2026-12-25-satin-penuh.md` dan `2026-12-25-terang-lembut.md`). Setiap layar dibuka dengan kain satin berwarna brand, dan semua kotak tugas memakai kain yang sama.
 
 - Latar sangat terang, isi di panel putih, jarak lega, tombol besar.
 - Warna brand dipakai untuk kain di bagian atas layar, tombol utama, menu aktif, ikon kecil, panel total, dan pemberitahuan "Tersimpan".
