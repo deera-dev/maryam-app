@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react'
 import { loadEnv } from 'vite'
 import { defineConfig } from 'vitest/config'
 import { resolveDeployEnv } from './config/deploy-target.ts'
+import { securityHeadersPlugin } from './config/security-headers.ts'
 import { assertPublishableKey } from './src/lib/env.ts'
 
 const { version } = JSON.parse(
@@ -13,10 +14,11 @@ const { version } = JSON.parse(
 
 export default defineConfig(({ mode }) => {
   Object.assign(process.env, resolveDeployEnv(process.env))
-  assertPublishableKey(loadEnv(mode, process.cwd()).VITE_SUPABASE_PUBLISHABLE_KEY)
+  const env = loadEnv(mode, process.cwd())
+  assertPublishableKey(env.VITE_SUPABASE_PUBLISHABLE_KEY)
   return {
     define: { __APP_VERSION__: JSON.stringify(version) },
-    plugins: [react(), tailwindcss()],
+    plugins: [react(), tailwindcss(), securityHeadersPlugin(env.VITE_SUPABASE_URL)],
     resolve: {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
     },

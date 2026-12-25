@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { config } from 'zod'
 import { App } from '@/app/app'
 import { parseEnv } from '@/lib/env'
 import { createAppClient } from '@/lib/supabase'
@@ -7,6 +8,7 @@ import { applyDisplayChoice, matchBrowserBar } from '@/shared/display/display-ch
 import { applyRememberedBrandColor } from '@/shared/theme/use-brand-color'
 import '@/app/styles.css'
 
+config({ jitless: true })
 applyRememberedBrandColor()
 applyDisplayChoice()
 window
