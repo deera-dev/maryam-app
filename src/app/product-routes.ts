@@ -16,7 +16,7 @@ export const productRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/products/prices',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/products/price-list-page'),
       'PriceListPage',
     ),
