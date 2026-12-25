@@ -19,7 +19,7 @@ export function SelectField({
   return (
     <FieldFrame id={id} {...texts}>
       <select
-        className={cn(controlClasses, 'appearance-none pr-13', className)}
+        className={cn(controlClasses, 'appearance-none pr-11', className)}
         {...describeField(id, texts)}
         {...props}
       >
@@ -31,7 +31,7 @@ export function SelectField({
       </select>
       <ChevronDown
         aria-hidden
-        className="pointer-events-none absolute right-5 bottom-6 size-6 text-primary"
+        className="pointer-events-none absolute right-4 bottom-6 size-6 text-primary"
       />
     </FieldFrame>
   )

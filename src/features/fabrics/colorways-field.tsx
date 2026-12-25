@@ -89,7 +89,7 @@ function ColorwayFields(props: ColorwayFieldsProps) {
 
   const label = row.saved ? texts.archiveColor : texts.removeColor
   return (
-    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-end gap-2">
+    <div className="grid grid-cols-[6.5rem_minmax(0,1fr)_auto] items-center gap-2">
       <FormField
         label={texts.colorNumber}
         autoComplete="off"
