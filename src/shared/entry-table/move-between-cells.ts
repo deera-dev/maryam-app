@@ -4,8 +4,9 @@ const steps: Record<string, number> = { Enter: 1, ArrowDown: 1, ArrowUp: -1 }
 
 export function moveBetweenCells(event: KeyboardEvent<HTMLInputElement>) {
   const step = steps[event.key]
-  if (!step) return
+  if (!step || event.ctrlKey || event.metaKey) return
   event.preventDefault()
+  event.stopPropagation()
   const cell = event.currentTarget
   const inColumn = [...(cell.closest('table')?.querySelectorAll('input') ?? [])].filter(
     ({ dataset }) => dataset.column === cell.dataset.column,

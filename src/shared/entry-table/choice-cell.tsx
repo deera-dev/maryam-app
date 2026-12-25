@@ -40,7 +40,10 @@ export function ChoiceCell(props: ChoiceCellProps) {
 
   function press(event: KeyboardEvent<HTMLInputElement>) {
     const { key } = event
-    if (shown.length === 0) return moveBetweenCells(event)
+    if (shown.length === 0 || event.ctrlKey || event.metaKey) {
+      return moveBetweenCells(event)
+    }
+    if (key === 'Enter') event.stopPropagation()
     if (key === 'ArrowDown' || key === 'ArrowUp') {
       event.preventDefault()
       const step = key === 'ArrowDown' ? 1 : -1
