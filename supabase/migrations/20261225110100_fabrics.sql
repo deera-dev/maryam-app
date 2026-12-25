@@ -170,7 +170,10 @@ cross join unnest(array['Benang', 'Jarum', 'Kancing', 'Label', 'Plastik packing'
 
 insert into public.document_prefixes (brand_id, document_type, prefix)
 select brands.id, 'purchase', 'BL' from public.brands
-on conflict do nothing;
+where not exists (
+  select from public.document_prefixes as taken
+  where taken.brand_id = brands.id and taken.prefix = 'BL'
+);
 
 create or replace view private.record_names as
   select id, coalesce(full_name, username) as name from public.staff
