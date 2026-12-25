@@ -572,6 +572,29 @@ begin
 end
 $$;
 
+create function private.require_cut_colors(product_model_id uuid) returns void
+language plpgsql set search_path = ''
+as $$
+begin
+  if exists (
+    select from (
+      select lots.fabric_colorway_id
+      from public.fabric_usages as usages
+      join public.fabric_lots as lots on lots.id = usages.fabric_lot_id
+      join public.product_models as models on models.id = usages.product_model_id and models.main_fabric_id = lots.fabric_id
+      where usages.product_model_id = require_cut_colors.product_model_id
+    ) as used
+    full join (
+      select results.fabric_colorway_id from public.cutting_results as results
+      where results.product_model_id = require_cut_colors.product_model_id and results.quantity > 0
+    ) as cut using (fabric_colorway_id)
+    where used.fabric_colorway_id is null or cut.fabric_colorway_id is null
+  ) then
+    raise exception 'Every color of the main fabric needs its pieces' using errcode = 'CT004';
+  end if;
+end
+$$;
+
 drop function public.record_cutting(uuid, uuid, uuid, date, uuid, text, jsonb, jsonb, text, uuid, uuid);
 
 create function public.record_cutting(
@@ -656,23 +679,7 @@ begin
     record_cutting.brand_id, record_cutting.product_model_id, cut.colorway_id, cut.size_id, cut.quantity
   from jsonb_to_recordset(record_cutting.results) as cut (colorway_id uuid, size_id uuid, quantity integer);
 
-  if exists (
-    select from (
-      select lots.fabric_colorway_id
-      from public.fabric_usages as usages
-      join public.fabric_lots as lots on lots.id = usages.fabric_lot_id
-      where usages.product_model_id = record_cutting.product_model_id
-        and lots.fabric_id = record_cutting.main_fabric_id
-    ) as used
-    full join (
-      select cut.fabric_colorway_id from public.cutting_results as cut
-      where cut.product_model_id = record_cutting.product_model_id
-    ) as cut using (fabric_colorway_id)
-    where used.fabric_colorway_id is null or cut.fabric_colorway_id is null
-  ) then
-    raise exception 'Every color of the main fabric needs its pieces' using errcode = 'CT004';
-  end if;
-
+  perform private.require_cut_colors(record_cutting.product_model_id);
   perform private.finish_draft(record_cutting.draft_id, record_cutting.editing_key);
   return model.code;
 end
