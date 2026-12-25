@@ -1,9 +1,12 @@
 import { type ErrorComponentProps, Link } from '@tanstack/react-router'
 import { messages } from '@/shared/messages'
+import { RetryMessage } from '@/shared/retry-message'
 import { ScreenMessage } from '@/shared/screen-message'
 import { Button } from '@/shared/ui/button'
+import { useStayHome } from './use-stay-home'
 
 export function HomePage() {
+  useStayHome()
   return <ScreenMessage title={messages.home.title} body={messages.home.empty} />
 }
 
@@ -17,10 +20,9 @@ export function NotFoundPage() {
   )
 }
 
-export function ErrorPage({ reset }: Pick<ErrorComponentProps, 'reset'>) {
-  return (
-    <ScreenMessage title={messages.error.generic}>
-      <Button onClick={reset}>{messages.error.retry}</Button>
-    </ScreenMessage>
-  )
+export function ErrorPage({
+  error,
+  reset,
+}: Pick<ErrorComponentProps, 'error' | 'reset'>) {
+  return <RetryMessage error={error} onRetry={reset} />
 }

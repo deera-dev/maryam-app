@@ -1,0 +1,16 @@
+import { useRouterState } from '@tanstack/react-router'
+import { messages } from '@/shared/messages'
+
+export function RouteProgress() {
+  const moving = useRouterState({ select: ({ status }) => status === 'pending' })
+  if (!moving) return null
+  return (
+    <div
+      role="progressbar"
+      aria-label={messages.app.loading}
+      className="fade-in fill-mode-both fixed inset-x-0 top-0 z-50 h-1 animate-in overflow-hidden delay-300"
+    >
+      <div className="h-full w-1/2 animate-route-progress bg-primary motion-reduce:w-full motion-reduce:animate-none" />
+    </div>
+  )
+}

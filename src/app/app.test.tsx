@@ -30,7 +30,7 @@ it('holds the app back while its settings are incomplete', () => {
 
 it('offers a retry button after an error', async () => {
   const reset = vi.fn()
-  render(<ErrorPage reset={reset} />)
+  render(<ErrorPage error={new Error('example')} reset={reset} />)
   await userEvent.setup().click(screen.getByRole('button', { name: 'Coba lagi' }))
   expect(reset).toHaveBeenCalledOnce()
 })

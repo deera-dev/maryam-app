@@ -77,3 +77,19 @@ export async function signIn(page: Page, username: string, secret = password) {
   await page.getByLabel('Kata sandi', { exact: true }).fill(secret)
   await page.getByRole('button', { name: 'Masuk' }).click()
 }
+
+export async function signOut(page: Page) {
+  await page.getByRole('link', { name: 'Akun' }).click()
+  await page.getByRole('button', { name: 'Keluar' }).click()
+  await expectHeading(page, 'Masuk')
+}
+
+export async function signInAsStaff(page: Page) {
+  const username = newUsername()
+  await signUp(page, username)
+  await page.goto(await linkFromEmail(`${username}@example.test`, 'signup'))
+  await expectHeading(page, 'Menunggu disetujui')
+  runSql(`update public.staff set status = 'active' where username = '${username}'`)
+  await page.getByRole('button', { name: 'Cek lagi' }).click()
+  await expectHeading(page, 'Beranda')
+}

@@ -146,5 +146,5 @@ export function openApp(path: string) {
   })
   const history = createMemoryHistory({ initialEntries: [path] })
   render(createElement(App, { client, history }))
-  return userEvent.setup()
+  return Object.assign(userEvent.setup(), { history })
 }

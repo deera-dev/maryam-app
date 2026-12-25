@@ -7,6 +7,7 @@ import {
   newUsername,
   runSql,
   signIn,
+  signOut,
   signUp,
 } from './accounts-helpers'
 
@@ -23,7 +24,7 @@ test('new staff sign up, wait for approval, then work', async ({ page }, testInf
   await page.getByRole('button', { name: 'Cek lagi' }).click()
   await expectHeading(page, 'Beranda')
 
-  await page.getByRole('button', { name: 'Keluar' }).click()
+  await signOut(page)
   await expectHeading(page, 'Masuk')
   await signIn(page, username)
   await expectHeading(page, 'Beranda')
@@ -52,7 +53,7 @@ test('an owner sets up a code app and needs its code every time', async ({
   await page.getByRole('button', { name: 'Lanjut' }).click()
   await expectHeading(page, 'Beranda')
 
-  await page.getByRole('button', { name: 'Keluar' }).click()
+  await signOut(page)
   await signIn(page, username)
   await expectHeading(page, 'Isi kode verifikasi')
   await expectToFit(page, testInfo, 'code')
@@ -79,7 +80,7 @@ test('a password link also helps staff who never confirmed their email', async (
   await page.getByRole('button', { name: 'Simpan' }).click()
   await expectHeading(page, 'Menunggu disetujui')
 
-  await page.getByRole('button', { name: 'Keluar' }).click()
+  await signOut(page)
   await signIn(page, username, 'another-long-password')
   await expectHeading(page, 'Menunggu disetujui')
 })
