@@ -1,0 +1,44 @@
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { useClient } from '@/lib/supabase'
+import { formatRupiah } from '@/shared/format'
+import { messages } from '@/shared/messages'
+import { formatQuantity } from './fabric-names'
+import type { FabricUnit } from './fabric-requests'
+import { previewPurchase, type QuantityUnit } from './receive-requests'
+import { filledQuantities } from './receive-rules'
+
+type PurchaseTotalProps = {
+  colorways: string
+  unit: QuantityUnit
+  unitPrice: string
+  fabricUnit: FabricUnit
+}
+
+export function PurchaseTotal(props: PurchaseTotalProps) {
+  const client = useClient()
+  const quantities = filledQuantities(props.colorways).map(({ quantity }) => quantity)
+  const purchase = { quantities, unit: props.unit, unit_price: Number(props.unitPrice) }
+  const isComplete =
+    purchase.unit_price > 0 &&
+    quantities.length > 0 &&
+    quantities.every((quantity) => quantity > 0)
+  const total = useQuery({
+    queryKey: ['purchase-total', purchase],
+    queryFn: () => previewPurchase(client, purchase),
+    enabled: isComplete,
+    placeholderData: keepPreviousData,
+  })
+
+  return (
+    <p role="status" className="min-h-8 break-words font-extrabold text-xl">
+      {isComplete && total.data
+        ? messages.receiveFabric.total
+            .replace(
+              '{quantity}',
+              formatQuantity(total.data.total_quantity, props.fabricUnit),
+            )
+            .replace('{price}', formatRupiah(total.data.total_price))
+        : null}
+    </p>
+  )
+}

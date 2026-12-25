@@ -10,6 +10,7 @@ import { fabricHistoryTables } from './fabric-history'
 import { fabricEditors, fabricName, fabricReaders } from './fabric-names'
 import { archiveFabric, getFabric } from './fabric-requests'
 import { FabricStock } from './fabric-stock'
+import { LotsOfFabric } from './lots-of-fabric'
 
 const texts = messages.fabric
 
@@ -28,6 +29,11 @@ export function FabricPage() {
     label: texts.stock,
     content: <FabricStock fabricId={fabricId} unit={fabric.data?.unit ?? 'yard'} />,
   }
+  const lots = {
+    id: 'lots',
+    label: messages.fabricLot.short,
+    content: <LotsOfFabric fabricId={fabricId} />,
+  }
 
   return (
     <RecordPage
@@ -43,7 +49,7 @@ export function FabricPage() {
       load={load}
       archive={(archived) => archiveFabric(client, fabricId, archived)}
       summary={<p className="text-muted-foreground">{fabric.data?.short_code}</p>}
-      leadingTabs={[stock]}
+      leadingTabs={[stock, lots]}
     >
       <FabricForm fabricId={fabricId} onSaved={() => refreshRecords(queryClient)} />
     </RecordPage>

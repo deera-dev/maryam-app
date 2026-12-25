@@ -46,6 +46,7 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
       fabricId
         ? { to: '/fabrics/$fabricId', params: { fabricId } }
         : { to: '/fabrics/new', search: { draft: id } },
+    fabric_purchase: (id) => ({ to: '/fabrics/receive', search: { draft: id } }),
     cash_account: (id, cashAccountId) =>
       cashAccountId
         ? { to: '/settings/cash-accounts/$cashAccountId', params: { cashAccountId } }

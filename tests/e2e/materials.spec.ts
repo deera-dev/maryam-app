@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { expectToFit } from './accounts-helpers'
-import { addBrand, addMaterials, signInAsAdmin } from './brand-helpers'
+import { addBrand, addFabric, addMaterials, signInAsAdmin } from './brand-helpers'
 
 test('an admin adds a supplier and a cash account', async ({ page }, testInfo) => {
   await signInAsAdmin(page, addBrand())
@@ -65,4 +65,47 @@ test('an admin adds a fabric with two colors', async ({ page }, testInfo) => {
   await page.getByRole('tab', { name: 'Riwayat' }).click()
   await expect(page.getByText('Bahan ditambah')).toBeVisible()
   await expectToFit(page, testInfo, 'fabric-history')
+})
+
+test('an admin receives a fabric, then voids the purchase', async ({
+  page,
+}, testInfo) => {
+  const subdomain = addBrand()
+  addFabric(subdomain)
+  await signInAsAdmin(page, subdomain)
+  await page.goto('/fabrics/receive')
+  await page.getByRole('button', { name: 'Bahan', exact: true }).click()
+  const picker = page.getByRole('dialog', { name: 'Pilih bahan' })
+  await expect(picker.getByRole('listitem')).toHaveCount(1)
+  await expectToFit(page, testInfo, 'fabric-picker')
+  await picker.getByRole('button', { name: /Wolfis/ }).click()
+  await page.getByLabel('1 · Hitam').fill('20')
+  await page.getByLabel('2 · Putih').fill('10,5')
+  await page.getByLabel('Harga per yard').fill('20000')
+  await expect(page.getByText('30,5 yard, total Rp 610.000')).toBeVisible()
+  await page.getByLabel('Dibayar dari').selectOption('Rekening contoh')
+  await expectToFit(page, testInfo, 'fabric-receive')
+  await page.getByRole('button', { name: 'Simpan' }).click()
+
+  await expect(page.getByRole('heading', { name: /^BL-/ })).toBeVisible()
+  await expect(page.getByText('Tunai dari Rekening contoh')).toBeVisible()
+  await expectToFit(page, testInfo, 'purchase')
+  await page.goto('/fabrics/lots')
+  const lots = page.getByRole('list', { name: 'Bahan masuk' }).getByRole('listitem')
+  await expect(lots).toHaveCount(2)
+  await expectToFit(page, testInfo, 'fabric-lots')
+  await page.getByRole('button', { name: 'Filter' }).click()
+  await expect(page.getByLabel('Dari tanggal')).toBeVisible()
+  await expectToFit(page, testInfo, 'fabric-lots-filter')
+  await page.keyboard.press('Escape')
+
+  await lots.first().getByRole('link').click()
+  await page.getByRole('button', { name: 'Batalkan pembelian' }).click()
+  const sheet = page.getByRole('dialog', { name: 'Batalkan pembelian' })
+  await sheet.getByLabel('Alasan').fill('Salah jumlah')
+  await expectToFit(page, testInfo, 'purchase-void')
+  await sheet.getByRole('button', { name: 'Batalkan pembelian' }).click()
+  await expect(page.getByText(/Alasan: Salah jumlah/)).toBeVisible()
+  await page.goto('/fabrics/lots')
+  await expect(page.getByText('Belum ada bahan masuk.')).toBeVisible()
 })

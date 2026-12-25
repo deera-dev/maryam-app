@@ -1,0 +1,80 @@
+import { Link } from '@tanstack/react-router'
+import { formatDay, formatDayAndTime, formatNumber, formatRupiah } from '@/shared/format'
+import { messages } from '@/shared/messages'
+import { Button } from '@/shared/ui/button'
+import type { Purchase } from './purchase-requests'
+import { VoidPurchase } from './void-purchase'
+
+const texts = messages.purchase
+const units: Record<string, string> = messages.fabric.units
+
+function describePayment(purchase: Purchase) {
+  return purchase.payment === 'cash'
+    ? texts.paidFrom.replace('{account}', purchase.cash_account_name ?? '')
+    : texts.owedUntil.replace('{date}', formatDay(purchase.due_date ?? ''))
+}
+
+function stamp(text: string, name: string | null, time: string) {
+  return text
+    .replace('{name}', name ?? messages.history.system)
+    .replace('{time}', formatDayAndTime(time))
+}
+
+export function PurchaseContent({ purchase }: { purchase: Purchase }) {
+  const facts = [
+    [texts.supplier, purchase.supplier_name],
+    [texts.date, formatDay(purchase.purchased_on)],
+    [texts.payment, describePayment(purchase)],
+    [texts.noteShort, purchase.note],
+  ].filter(([, value]) => value)
+
+  return (
+    <div className="flex max-w-xl flex-col gap-6">
+      {purchase.total_price === null ? null : (
+        <p className="font-extrabold text-2xl">{formatRupiah(purchase.total_price)}</p>
+      )}
+      <dl className="flex flex-col gap-3">
+        {facts.map(([label, value]) => (
+          <div key={label}>
+            <dt className="text-muted-foreground">{label}</dt>
+            <dd className="break-words font-semibold">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <ul aria-label={texts.items} className="border-t">
+        {purchase.lines.map((line) => (
+          <li key={line.id} className="flex flex-col gap-1 border-b py-3">
+            <span className="break-words font-bold">
+              {[line.name, line.detail].filter(Boolean).join(' · ')}
+            </span>
+            <span className="font-semibold">
+              {`${formatNumber(line.quantity)} ${(units[line.unit] ?? '').toLowerCase()}`}
+            </span>
+            <span className="break-words text-muted-foreground">
+              {[
+                line.code,
+                line.total_price === null ? null : formatRupiah(line.total_price),
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div className="flex flex-col gap-1 text-muted-foreground">
+        <p>{stamp(texts.recordedBy, purchase.created_by_name, purchase.created_at)}</p>
+        {purchase.voided_at ? (
+          <p>
+            {stamp(texts.voidedBy, purchase.voided_by_name, purchase.voided_at)}
+            {'. '}
+            {messages.history.reason.replace('{reason}', purchase.void_reason ?? '')}
+          </p>
+        ) : null}
+      </div>
+      <Button asChild className="self-start">
+        <Link to="/fabrics/receive">{messages.receiveFabric.again}</Link>
+      </Button>
+      <VoidPurchase purchase={purchase} />
+    </div>
+  )
+}

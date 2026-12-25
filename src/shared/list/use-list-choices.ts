@@ -7,6 +7,7 @@ export type ListFilter<FilterId extends string = string> = {
   id: FilterId
   label: string
   options: { value: string; label: string }[]
+  isDates?: boolean
 }
 
 export type ChosenFilters<FilterId extends string> = Record<FilterId, string[]>
@@ -15,6 +16,17 @@ type Kept = { sort?: unknown; filters?: Record<string, unknown> }
 
 export function readListSearch(search: Record<string, unknown>): { q?: string } {
   return search.q ? { q: String(search.q) } : {}
+}
+
+const dateValue = /^$|^\d{4}-\d{2}-\d{2}$/
+
+function keepKnown({ options, isDates }: ListFilter, values: unknown) {
+  if (!Array.isArray(values)) return []
+  if (isDates) {
+    const isRange = values.length === 2 && values.every((value) => dateValue.test(value))
+    return isRange && values.some(Boolean) ? (values as string[]) : []
+  }
+  return options.map(({ value }) => value).filter((value) => values.includes(value))
 }
 
 function readKept(key: string): Kept {
@@ -45,15 +57,7 @@ export function useListChoices<Sort extends string, FilterId extends string>({
 
   const sort = sorts.find((option) => option === kept.sort) ?? sorts[0]
   const chosen = Object.fromEntries(
-    filters.map(({ id, options }) => {
-      const values = kept.filters?.[id]
-      return [
-        id,
-        options
-          .map(({ value }) => value)
-          .filter((value) => Array.isArray(values) && values.includes(value)),
-      ]
-    }),
+    filters.map((filter) => [filter.id, keepKnown(filter, kept.filters?.[filter.id])]),
   ) as ChosenFilters<FilterId>
 
   function keep(next: Kept) {
