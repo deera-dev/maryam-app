@@ -42,10 +42,9 @@ export function StaffDetailPage() {
     )
   }
 
-  const { status, roles, location_ids, permissions, username, phone, created_at } =
-    staff.data
+  const { status, roles, location_ids, permissions, phone, created_at } = staff.data
   const facts = [
-    username,
+    staff.data.full_name ? staff.data.username : null,
     phone,
     messages.staff.signedUp.replace('{date}', formatDay(created_at)),
   ]

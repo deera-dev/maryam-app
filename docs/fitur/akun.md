@@ -8,8 +8,8 @@ Dipakai: semua staf. Dibangun di minggu 1.
 
 Alur:
 1. Staf daftar dengan email, nama pengguna, dan kata sandi.
-2. Muncul di daftar "Menunggu" admin: "2 staf baru minta akses".
-3. Admin memilih peran (dan owner memilih izin khusus kalau perlu), lalu Setujui.
+2. Muncul di daftar "Menunggu" owner: "2 staf baru minta akses".
+3. Owner memilih peran, dan izin khusus kalau perlu, lalu Setujui.
 4. Staf masuk dan langsung melihat beranda perannya. Kasir langsung masuk ke layar kasir.
 5. Pertama kali masuk dengan akun asli, panduan singkat 3 sampai 5 langkah menunjukkan tombol peran itu.
 

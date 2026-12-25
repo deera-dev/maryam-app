@@ -6,14 +6,12 @@ import { openApp } from '../../../tests/fake-supabase'
 const box = (name: string) => screen.getByRole('checkbox', { name })
 const press = (name: string) => screen.getByRole('button', { name })
 
-it('approves new staff with their roles and store', async () => {
+it('lets an owner approve new staff with their roles and store', async () => {
   const server = fakeStaffScreen([
-    sampleStaff({ id: 'new', status: 'pending', roles: [] }),
+    sampleStaff({ id: 'new', status: 'pending', roles: [], can_give_permissions: true }),
   ])
   const user = openApp('/staff/new')
   await screen.findByRole('heading', { name: 'budi' })
-  expect(box('Lihat gaji')).toBeDisabled()
-  expect(screen.getByText('Hanya owner yang bisa mengubah izin khusus.')).toBeVisible()
   await user.click(box('Kasir'))
   await user.click(box('Finishing'))
   await user.click(box('Toko 1'))
@@ -22,13 +20,40 @@ it('approves new staff with their roles and store', async () => {
   expect(await screen.findByText('Disetujui')).toBeVisible()
   expect(await screen.findByRole('button', { name: 'Simpan' })).toBeVisible()
   expect(screen.getByText('Aktif')).toBeVisible()
-  const body = server.lastBody('approve_staff')
-  expect(body).toMatchObject({
+  expect(server.lastBody('approve_staff')).toMatchObject({
     staff_id: 'new',
     roles: ['cashier'],
     location_ids: [storeId],
+    permissions: [],
   })
-  expect(body).not.toHaveProperty('permissions')
+})
+
+it('shows an admin who is waiting, and leaves the decision to the owner', async () => {
+  fakeStaffScreen([
+    sampleStaff({
+      id: 'new',
+      status: 'pending',
+      roles: [],
+      can_change_access: false,
+      can_change_status: false,
+    }),
+  ])
+  openApp('/staff/new')
+  expect(await screen.findByText('Menunggu disetujui owner.')).toBeVisible()
+  expect(screen.queryByRole('button', { name: 'Setujui' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Tolak' })).not.toBeInTheDocument()
+  expect(box('Kasir')).toBeDisabled()
+})
+
+it('lets an admin change roles but not special permissions', async () => {
+  const server = fakeStaffScreen([sampleStaff()])
+  const user = openApp(`/staff/${sampleStaff().id}`)
+  await user.click(await screen.findByRole('checkbox', { name: 'Finishing' }))
+  expect(box('Lihat gaji')).toBeDisabled()
+  expect(screen.getByText('Hanya owner yang bisa mengubah izin khusus.')).toBeVisible()
+  await user.click(press('Simpan'))
+  expect(await screen.findByText('Tersimpan')).toBeVisible()
+  expect(server.lastBody('set_staff_access')).not.toHaveProperty('permissions')
 })
 
 it('explains a refusal and keeps what was chosen', async () => {

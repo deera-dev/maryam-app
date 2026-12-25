@@ -4,6 +4,8 @@ Menerapkan PRD 3.3, 4.1, 4.16, dan 4.17.
 
 ## Staf
 
+- **Keputusan Denny, 25 Desember:** staf punya akun lewat dua cara, daftar sendiri lalu disetujui owner, atau dibuatkan owner. Jadi yang menyetujui dan menolak pendaftar hanya owner. Admin melihat siapa yang menunggu, tapi database menolak kalau admin mencoba memberi peran, menyetujui, atau menolaknya.
+- Admin tetap mengatur peran dan toko staf yang sudah disetujui, dan menutup akunnya.
 - Menyetujui staf menulis peran, toko, izin khusus, dan status sekaligus. Kalau salah satu ditolak, semuanya batal.
 - Izin khusus hanya bisa diisi owner. Admin yang mengirimnya ditolak database, termasuk daftar kosong.
 - Admin mengatur staf di brand-nya saja. Peran di brand lain tidak terlihat dan tidak berubah.

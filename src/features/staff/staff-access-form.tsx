@@ -15,7 +15,8 @@ type StaffAccessFormProps = {
 
 function readOnlyReason({ status, can_change_access }: StaffDetail) {
   if (status === 'closed') return messages.staff.closedHint
-  return can_change_access ? null : messages.staff.ownAccess
+  if (can_change_access) return null
+  return status === 'pending' ? messages.staff.ownerApproves : messages.staff.ownAccess
 }
 
 export function StaffAccessForm({ staff, stores }: StaffAccessFormProps) {

@@ -4,6 +4,7 @@ import {
   expectToFit,
   linkFromEmail,
   newUsername,
+  runSql,
   signIn,
   signInAsStaff,
   signOut,
@@ -14,13 +15,23 @@ function rows(page: Page) {
   return page.getByRole('list', { name: 'Staf' }).getByRole('link')
 }
 
+async function signInAsOwner(page: Page) {
+  const username = newUsername()
+  await signUp(page, username)
+  await page.goto(await linkFromEmail(`${username}@example.test`, 'signup'))
+  await expectHeading(page, 'Menunggu disetujui')
+  runSql(`select private.make_owner('${username}')`)
+  await page.getByRole('button', { name: 'Cek lagi' }).click()
+  await expectHeading(page, 'Beranda')
+}
+
 async function openStaff(page: Page, username: string) {
   await page.goto('/staff')
   await page.getByRole('searchbox', { name: 'Cari nama staf' }).fill(username)
   await expect(rows(page)).toHaveCount(1)
 }
 
-test('an admin approves someone who signed up, who then starts working', async ({
+test('an owner approves someone who signed up, who then starts working', async ({
   page,
 }, testInfo) => {
   const newcomer = newUsername()
@@ -29,7 +40,7 @@ test('an admin approves someone who signed up, who then starts working', async (
   await expectHeading(page, 'Menunggu disetujui')
   await signOut(page)
 
-  await signInAsStaff(page, 'admin')
+  await signInAsOwner(page)
   await page.getByRole('link', { name: /staf baru minta akses/ }).click()
   await expectHeading(page, 'Staf')
   await expect(rows(page).first()).toContainText('Menunggu')
@@ -40,7 +51,7 @@ test('an admin approves someone who signed up, who then starts working', async (
   await expectHeading(page, newcomer)
   await page.getByText('Kasir', { exact: true }).click()
   await page.getByText('Toko 1', { exact: true }).click()
-  await expect(page.getByRole('checkbox', { name: 'Lihat gaji' })).toBeDisabled()
+  await page.getByText('Ubah harga', { exact: true }).click()
   await expectToFit(page, testInfo, 'staff-approve')
   await page.getByRole('button', { name: 'Setujui' }).click()
   await expect(page.getByText('Disetujui', { exact: true })).toBeVisible()
@@ -49,6 +60,7 @@ test('an admin approves someone who signed up, who then starts working', async (
   await expect(page.getByText('Status: Menunggu → Aktif')).toBeVisible()
   await expect(page.getByText('Peran ditambah: Kasir')).toBeVisible()
   await expect(page.getByText('Toko ditambah: Toko 1')).toBeVisible()
+  await expect(page.getByText('Izin diberikan: Ubah harga')).toBeVisible()
   await expectToFit(page, testInfo, 'staff-history')
 
   await signOut(page)
@@ -91,6 +103,14 @@ test('a closed account cannot be used until it is opened again', async ({
   await expectHeading(page, 'Menunggu disetujui')
   await signOut(page)
   await signInAsStaff(page, 'admin')
+  await openStaff(page, username)
+  await rows(page).first().click()
+  await expect(page.getByText('Menunggu disetujui owner.')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Tolak' })).toBeHidden()
+  await expectToFit(page, testInfo, 'staff-admin-view')
+  await signOut(page)
+
+  await signInAsOwner(page)
   await openStaff(page, username)
   await rows(page).first().click()
   await page.getByRole('button', { name: 'Tolak' }).click()

@@ -180,6 +180,7 @@ export const messages = {
     permissions: 'Izin khusus',
     permissionsHint: 'Hanya owner yang bisa mengubah izin khusus.',
     ownerHint: 'Owner bisa membuka semua bagian.',
+    ownerApproves: 'Menunggu disetujui owner.',
     ownAccess: 'Akses sendiri hanya bisa diubah admin lain atau owner.',
     closedHint: 'Akun ini ditutup. Buka lagi dulu untuk mengubah aksesnya.',
     approve: 'Setujui',
