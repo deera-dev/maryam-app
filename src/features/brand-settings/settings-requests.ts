@@ -33,6 +33,7 @@ export async function loadSettings(
     delivery_note_prefix: prefixOf('delivery_note'),
     receipt_prefix: prefixOf('receipt'),
     payment_slip_prefix: prefixOf('payment_slip'),
+    purchase_prefix: prefixOf('purchase'),
   }
 }
 

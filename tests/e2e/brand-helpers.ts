@@ -12,11 +12,15 @@ export function addBrand() {
       returning id
     ), settings as (
       insert into public.brand_settings (brand_id) select id from brand
+    ), types as (
+      insert into public.fabric_types (brand_id, name) select id, 'Polos' from brand
+    ), more_types as (
+      insert into public.supply_types (brand_id, name) select id, 'Benang' from brand
     )
     insert into public.document_prefixes (brand_id, document_type, prefix)
     select brand.id, document.type::public.document_type, document.prefix
     from brand
-    cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'))
+    cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL'))
       as document (type, prefix)
   `)
   return subdomain

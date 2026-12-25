@@ -26,12 +26,14 @@ const labels = {
   delivery_note_prefix: texts.deliveryNote,
   receipt_prefix: texts.receipt,
   payment_slip_prefix: texts.paymentSlip,
+  purchase_prefix: texts.purchase,
 }
 
 const prefixes = [
   'delivery_note_prefix',
   'receipt_prefix',
   'payment_slip_prefix',
+  'purchase_prefix',
 ] as const
 
 const idleChoices = Object.entries(texts.idleChoices)

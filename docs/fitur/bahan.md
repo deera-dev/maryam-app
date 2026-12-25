@@ -8,15 +8,15 @@ Dipakai: gudang bahan. Minggu 2.
 
 Data master:
 - Supplier.
-- Bahan dengan kode vendor, misal `MJF 256 / 2` dari supplier, di mana `/ 2` adalah seri warna atau motif. Seri lain (`/ 1`, `/ 3`) dicatat sebagai bahan sendiri.
+- Bahan dengan kode vendor, misal `MJF 256` dari supplier. Setiap warna atau motifnya dicatat di bawah bahan itu dengan nomor serinya, misal `/ 1`, `/ 2`, jadi lengkapnya `MJF 256 / 2` (keputusan Denny, 25 Des 2026).
 - Jenis bahan dari daftar: motif, polos, puring, brukat, dan lainnya. Admin bisa menambah jenis baru.
-- Singkatan 3 huruf per bahan, dibuat admin saat bahan baru dicatat, unik per brand. Dipakai di kode model.
+- Singkatan 3 huruf per bahan, satu untuk semua warnanya, unik per brand. Terisi otomatis dari nama bahan dan bisa diketik sendiri. Dipakai di kode model.
 - Satuan harga: per yard atau per panel.
 - Warna.
 
 Alur bahan masuk:
-1. Pilih bahan dan supplier, isi jumlah (yard atau panel), harga, tanggal, tunai atau tempo (dengan jatuh tempo).
-2. Simpan. Setiap pembelian jadi satu lot dengan kode sendiri.
+1. Pilih bahan dan supplier, isi jumlah per warna (yard atau panel), harga, tanggal, tunai atau tempo (dengan jatuh tempo).
+2. Simpan. Setiap warna yang diterima jadi satu lot dengan kode sendiri, dalam satu nomor pembelian.
 3. Kalau tunai, kas keluar tercatat otomatis. Kalau tempo, utang tempo tercatat otomatis.
 
 Alur bahan keluar: terjadi dari cutting (4.4). Setiap baris `fabric_usages` selalu menyimpan lot asalnya.
@@ -29,6 +29,10 @@ Yang terlihat:
 Aturan:
 - Jumlah per yard boleh diisi dalam cm, m, atau yard. Disimpan dalam yard, `numeric(12,2)`. 1 yard = 91,44 cm.
 - Sisa lot tidak boleh minus.
+- Harga satu pembelian hanya terlihat oleh yang mencatat, keuangan, owner, dan yang punya izin lihat modal (keputusan Denny, 25 Des 2026).
+- Catatan sendiri bisa dibatalkan 15 menit sejak disimpan **[Default]**. Setelah itu butuh izin batalkan transaksi. Alasan wajib diisi.
+
+Rinciannya di `docs/keputusan/2026-12-25-bahan-dan-pembelian.md`.
 
 Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, siapa, kapan, alasan, pemberi izin) dan tampil di tab Riwayat halaman detail (PRD 4.17).
 

@@ -326,6 +326,49 @@ export type Database = {
           },
         ]
       }
+      colors: {
+        Row: {
+          archived_at: string | null
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+        }
+        Update: {
+          archived_at?: string | null
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'colors_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'colors_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       companies: {
         Row: {
           created_at: string
@@ -449,6 +492,263 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id']
+          },
+        ]
+      }
+      fabric_colorways: {
+        Row: {
+          archived_at: string | null
+          brand_id: string
+          code: string | null
+          color_id: string
+          created_at: string
+          created_by: string | null
+          fabric_id: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          brand_id: string
+          code?: string | null
+          color_id: string
+          created_at?: string
+          created_by?: string | null
+          fabric_id: string
+          id?: string
+        }
+        Update: {
+          archived_at?: string | null
+          brand_id?: string
+          code?: string | null
+          color_id?: string
+          created_at?: string
+          created_by?: string | null
+          fabric_id?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'fabric_colorways_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'fabric_colorways_color_id_brand_id_fkey'
+            columns: ['color_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'colors'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'fabric_colorways_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'fabric_colorways_fabric_id_brand_id_fkey'
+            columns: ['fabric_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'fabrics'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      fabric_lots: {
+        Row: {
+          brand_id: string
+          code: string
+          created_at: string
+          created_by: string | null
+          fabric_colorway_id: string
+          fabric_id: string
+          id: string
+          purchase_id: string
+          quantity: number
+          total_price: number
+          unit_price: number
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          code: string
+          created_at?: string
+          created_by?: string | null
+          fabric_colorway_id: string
+          fabric_id: string
+          id?: string
+          purchase_id: string
+          quantity: number
+          total_price: number
+          unit_price: number
+        }
+        Update: {
+          brand_id?: string
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          fabric_colorway_id?: string
+          fabric_id?: string
+          id?: string
+          purchase_id?: string
+          quantity?: number
+          total_price?: number
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'fabric_lots_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'fabric_lots_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'fabric_lots_fabric_colorway_id_fabric_id_fkey'
+            columns: ['fabric_colorway_id', 'fabric_id']
+            isOneToOne: false
+            referencedRelation: 'fabric_colorways'
+            referencedColumns: ['id', 'fabric_id']
+          },
+          {
+            foreignKeyName: 'fabric_lots_fabric_id_brand_id_fkey'
+            columns: ['fabric_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'fabrics'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'fabric_lots_purchase_id_brand_id_fkey'
+            columns: ['purchase_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'purchases'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      fabric_types: {
+        Row: {
+          archived_at: string | null
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+        }
+        Update: {
+          archived_at?: string | null
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'fabric_types_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'fabric_types_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      fabrics: {
+        Row: {
+          archived_at: string | null
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          fabric_type_id: string
+          id: string
+          name: string
+          short_code: string
+          supplier_id: string
+          unit: Database['public']['Enums']['fabric_unit']
+          vendor_code: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          fabric_type_id: string
+          id?: string
+          name: string
+          short_code: string
+          supplier_id: string
+          unit: Database['public']['Enums']['fabric_unit']
+          vendor_code?: string | null
+        }
+        Update: {
+          archived_at?: string | null
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          fabric_type_id?: string
+          id?: string
+          name?: string
+          short_code?: string
+          supplier_id?: string
+          unit?: Database['public']['Enums']['fabric_unit']
+          vendor_code?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'fabrics_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'fabrics_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'fabrics_fabric_type_id_brand_id_fkey'
+            columns: ['fabric_type_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'fabric_types'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'fabrics_supplier_id_brand_id_fkey'
+            columns: ['supplier_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'suppliers'
+            referencedColumns: ['id', 'brand_id']
           },
         ]
       }
@@ -715,6 +1015,100 @@ export type Database = {
           {
             foreignKeyName: 'problem_reports_created_by_fkey'
             columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      purchases: {
+        Row: {
+          brand_id: string
+          cash_account_id: string | null
+          created_at: string
+          created_by: string | null
+          document_number: string
+          due_date: string | null
+          id: string
+          kind: Database['public']['Enums']['purchase_kind']
+          note: string | null
+          payment: Database['public']['Enums']['purchase_payment']
+          purchased_on: string
+          supplier_id: string
+          total_price: number
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          cash_account_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          document_number: string
+          due_date?: string | null
+          id?: string
+          kind: Database['public']['Enums']['purchase_kind']
+          note?: string | null
+          payment: Database['public']['Enums']['purchase_payment']
+          purchased_on: string
+          supplier_id: string
+          total_price: number
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          brand_id?: string
+          cash_account_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          document_number?: string
+          due_date?: string | null
+          id?: string
+          kind?: Database['public']['Enums']['purchase_kind']
+          note?: string | null
+          payment?: Database['public']['Enums']['purchase_payment']
+          purchased_on?: string
+          supplier_id?: string
+          total_price?: number
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'purchases_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'purchases_cash_account_id_brand_id_fkey'
+            columns: ['cash_account_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'cash_accounts'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'purchases_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'purchases_supplier_id_brand_id_fkey'
+            columns: ['supplier_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'suppliers'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'purchases_voided_by_fkey'
+            columns: ['voided_by']
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id']
@@ -1033,6 +1427,49 @@ export type Database = {
           },
         ]
       }
+      supply_types: {
+        Row: {
+          archived_at: string | null
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+        }
+        Update: {
+          archived_at?: string | null
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'supply_types_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'supply_types_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -1081,6 +1518,56 @@ export type Database = {
       finish_sign_in: {
         Args: { ip_address: string; username: string }
         Returns: undefined
+      }
+      get_fabric_capital: {
+        Args: { brand_id: string; fabric_id?: string }
+        Returns: {
+          total: number
+          unused: number
+          used: number
+        }[]
+      }
+      get_fabric_stock: {
+        Args: { fabric_id: string }
+        Returns: {
+          archived_at: string
+          code: string
+          color_name: string
+          colorway_id: string
+          remaining: number
+        }[]
+      }
+      get_last_fabric_purchase: {
+        Args: { brand_id: string; fabric_id: string }
+        Returns: {
+          cash_account_id: string
+          payment: Database['public']['Enums']['purchase_payment']
+          supplier_id: string
+          unit_price: number
+        }[]
+      }
+      get_purchase: {
+        Args: { purchase_id: string }
+        Returns: {
+          can_void: boolean
+          cash_account_name: string
+          created_at: string
+          created_by_name: string
+          document_number: string
+          due_date: string
+          id: string
+          kind: Database['public']['Enums']['purchase_kind']
+          lines: Json
+          note: string
+          own_void_until: string
+          payment: Database['public']['Enums']['purchase_payment']
+          purchased_on: string
+          supplier_name: string
+          total_price: number
+          void_reason: string
+          voided_at: string
+          voided_by_name: string
+        }[]
       }
       get_staff: {
         Args: { brand_id: string; staff_id: string }
@@ -1136,6 +1623,63 @@ export type Database = {
           updated_at: string
         }[]
       }
+      list_fabric_lots: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_fabric_id?: string
+          only_payments?: Database['public']['Enums']['purchase_payment'][]
+          only_statuses?: Database['public']['Enums']['purchase_status'][]
+          only_stock?: Database['public']['Enums']['stock_level'][]
+          only_supplier_ids?: string[]
+          page_size?: number
+          purchased_from?: string
+          purchased_until?: string
+          search?: string
+          sort?: Database['public']['Enums']['purchase_sort']
+        }
+        Returns: {
+          code: string
+          colorway_name: string
+          fabric_name: string
+          id: string
+          payment: Database['public']['Enums']['purchase_payment']
+          purchase_id: string
+          purchased_on: string
+          quantity: number
+          remaining: number
+          supplier_name: string
+          total_price: number
+          unit: Database['public']['Enums']['fabric_unit']
+          voided_at: string
+        }[]
+      }
+      list_fabrics: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_color_ids?: string[]
+          only_statuses?: Database['public']['Enums']['master_status'][]
+          only_stock?: Database['public']['Enums']['stock_level'][]
+          only_supplier_ids?: string[]
+          only_type_ids?: string[]
+          only_units?: Database['public']['Enums']['fabric_unit'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['fabric_sort']
+        }
+        Returns: {
+          archived_at: string
+          id: string
+          last_purchased_on: string
+          name: string
+          remaining: number
+          short_code: string
+          type_name: string
+          unit: Database['public']['Enums']['fabric_unit']
+          vendor_code: string
+        }[]
+      }
       list_locations: {
         Args: {
           after_id?: string
@@ -1151,6 +1695,22 @@ export type Database = {
           archived_at: string
           id: string
           kind: Database['public']['Enums']['location_kind']
+          name: string
+        }[]
+      }
+      list_names: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          list: Database['public']['Enums']['name_list']
+          only_statuses?: Database['public']['Enums']['master_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['name_sort']
+        }
+        Returns: {
+          archived_at: string
+          id: string
           name: string
         }[]
       }
@@ -1278,6 +1838,17 @@ export type Database = {
         }[]
       }
       order_sizes: { Args: { brand_id: string; size_ids: string[] }; Returns: undefined }
+      preview_fabric_purchase: {
+        Args: {
+          quantities: number[]
+          unit: Database['public']['Enums']['quantity_unit']
+          unit_price: number
+        }
+        Returns: {
+          total_price: number
+          total_quantity: number
+        }[]
+      }
       record_error: {
         Args: {
           app_version?: string
@@ -1286,6 +1857,25 @@ export type Database = {
           screen: string
           stack?: string
           times?: number
+        }
+        Returns: string
+      }
+      record_fabric_purchase: {
+        Args: {
+          brand_id: string
+          cash_account_id?: string
+          colorways: Json
+          draft_id?: string
+          due_date?: string
+          editing_key?: string
+          fabric_id: string
+          note?: string
+          payment: Database['public']['Enums']['purchase_payment']
+          purchase_id: string
+          purchased_on: string
+          supplier_id: string
+          unit: Database['public']['Enums']['quantity_unit']
+          unit_price: number
         }
         Returns: string
       }
@@ -1334,6 +1924,22 @@ export type Database = {
         Args: { content?: Json; draft_id: string; editing_key: string }
         Returns: string
       }
+      save_fabric: {
+        Args: {
+          brand_id: string
+          colorways: Json
+          draft_id?: string
+          editing_key?: string
+          fabric_id: string
+          fabric_type_id: string
+          name: string
+          short_code: string
+          supplier_id: string
+          unit: Database['public']['Enums']['fabric_unit']
+          vendor_code: string
+        }
+        Returns: undefined
+      }
       save_location: {
         Args: {
           address: string
@@ -1343,6 +1949,17 @@ export type Database = {
           kind: Database['public']['Enums']['location_kind']
           location_id: string
           name: string
+        }
+        Returns: undefined
+      }
+      save_name: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          list: Database['public']['Enums']['name_list']
+          name: string
+          name_id: string
         }
         Returns: undefined
       }
@@ -1382,8 +1999,20 @@ export type Database = {
         Args: { archived: boolean; cash_account_id: string }
         Returns: undefined
       }
+      set_fabric_archived: {
+        Args: { archived: boolean; fabric_id: string }
+        Returns: undefined
+      }
       set_location_archived: {
         Args: { archived: boolean; location_id: string }
+        Returns: undefined
+      }
+      set_name_archived: {
+        Args: {
+          archived: boolean
+          list: Database['public']['Enums']['name_list']
+          name_id: string
+        }
         Returns: undefined
       }
       set_size_archived: {
@@ -1416,6 +2045,8 @@ export type Database = {
         }
         Returns: string
       }
+      suggest_short_code: { Args: { brand_id: string; name: string }; Returns: string }
+      void_purchase: { Args: { purchase_id: string; reason: string }; Returns: undefined }
     }
     Enums: {
       audit_action:
@@ -1428,13 +2059,22 @@ export type Database = {
         | 'delete'
       cash_account_kind: 'cash_drawer' | 'bank_account'
       cash_account_sort: 'name' | 'newest'
-      document_type: 'delivery_note' | 'receipt' | 'payment_slip'
+      document_type: 'delivery_note' | 'receipt' | 'payment_slip' | 'purchase'
+      fabric_sort: 'code' | 'name' | 'stock' | 'last_purchase'
+      fabric_unit: 'yard' | 'panel'
       location_kind: 'fabric_warehouse' | 'finished_goods_warehouse' | 'store'
       location_sort: 'name' | 'newest' | 'oldest'
       master_status: 'in_use' | 'archived'
       money_source: 'purchase'
+      name_list: 'fabric_types' | 'colors' | 'supply_types'
+      name_sort: 'name' | 'newest'
       problem_report_source: 'app' | 'whatsapp' | 'daily_lead'
       problem_report_status: 'new' | 'in_progress' | 'done'
+      purchase_kind: 'fabric' | 'supply'
+      purchase_payment: 'cash' | 'credit'
+      purchase_sort: 'newest' | 'oldest' | 'quantity' | 'price'
+      purchase_status: 'kept' | 'voided'
+      quantity_unit: 'yard' | 'meter' | 'centimeter' | 'panel'
       sign_up_answer: 'allowed' | 'too_many_attempts' | 'unknown_brand' | 'username_taken'
       size_sort: 'place' | 'name'
       staff_permission: 'view_cost' | 'edit_price' | 'void_transaction' | 'view_salary'
@@ -1449,6 +2089,7 @@ export type Database = {
         | 'finance'
       staff_sort: 'name' | 'newest' | 'oldest'
       staff_status: 'pending' | 'active' | 'closed'
+      stock_level: 'in_stock' | 'used_up'
       supplier_sort: 'name' | 'debt'
       waiting_kind: 'staff_approval'
     }
@@ -1579,13 +2220,22 @@ export const Constants = {
       ],
       cash_account_kind: ['cash_drawer', 'bank_account'],
       cash_account_sort: ['name', 'newest'],
-      document_type: ['delivery_note', 'receipt', 'payment_slip'],
+      document_type: ['delivery_note', 'receipt', 'payment_slip', 'purchase'],
+      fabric_sort: ['code', 'name', 'stock', 'last_purchase'],
+      fabric_unit: ['yard', 'panel'],
       location_kind: ['fabric_warehouse', 'finished_goods_warehouse', 'store'],
       location_sort: ['name', 'newest', 'oldest'],
       master_status: ['in_use', 'archived'],
       money_source: ['purchase'],
+      name_list: ['fabric_types', 'colors', 'supply_types'],
+      name_sort: ['name', 'newest'],
       problem_report_source: ['app', 'whatsapp', 'daily_lead'],
       problem_report_status: ['new', 'in_progress', 'done'],
+      purchase_kind: ['fabric', 'supply'],
+      purchase_payment: ['cash', 'credit'],
+      purchase_sort: ['newest', 'oldest', 'quantity', 'price'],
+      purchase_status: ['kept', 'voided'],
+      quantity_unit: ['yard', 'meter', 'centimeter', 'panel'],
       sign_up_answer: ['allowed', 'too_many_attempts', 'unknown_brand', 'username_taken'],
       size_sort: ['place', 'name'],
       staff_permission: ['view_cost', 'edit_price', 'void_transaction', 'view_salary'],
@@ -1601,6 +2251,7 @@ export const Constants = {
       ],
       staff_sort: ['name', 'newest', 'oldest'],
       staff_status: ['pending', 'active', 'closed'],
+      stock_level: ['in_stock', 'used_up'],
       supplier_sort: ['name', 'debt'],
       waiting_kind: ['staff_approval'],
     },
