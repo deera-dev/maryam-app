@@ -3,11 +3,14 @@ import { useClient } from '@/lib/supabase'
 import { managesBrand, useCurrentStaff } from '@/shared/current-staff'
 import { formatDay, formatRupiah } from '@/shared/format'
 import { RecordRows } from '@/shared/list/record-rows'
-import { pageSize } from '@/shared/list/use-rows'
 import { messages } from '@/shared/messages'
 import { VoidRecord } from '@/shared/records/void-record'
 import { formatSupply } from '@/shared/supplies/supply-names'
-import { listSupplyUsages, type SupplyUsage } from '@/shared/supplies/usage-queries'
+import {
+  listSupplyUsages,
+  type SupplyUsage,
+  usageFilters,
+} from '@/shared/supplies/usage-queries'
 import { Button } from '@/shared/ui/button'
 import { type ProductModel, voidSupplyUsage } from './model-requests'
 
@@ -28,15 +31,13 @@ export function ModelSupplies({ model }: { model: ProductModel }) {
       ) : null}
       <RecordRows
         label={texts.listTitle}
+        searchLabel={texts.searchSupply}
+        sorts={texts.sorts}
+        filters={usageFilters}
         empty={texts.empty}
         queryKey={['supplies', 'usages', brand.id, 'of-model', model.id]}
-        loadPage={(after_id) =>
-          listSupplyUsages(
-            client,
-            brand.id,
-            { only_product_model_id: model.id },
-            { after_id, page_size: pageSize },
-          )
+        loadPage={(page) =>
+          listSupplyUsages(client, brand.id, page, { only_product_model_id: model.id })
         }
       >
         {(usage) => <UsageRow usage={usage} />}

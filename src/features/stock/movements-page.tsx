@@ -1,15 +1,12 @@
-import type { Database } from '@/lib/database.types'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { ListScreen } from '@/shared/list/list-screen'
-import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
 import { RoleOnly } from '@/shared/records/role-only'
-import { inUse } from '@/shared/records/use-choices'
 import { listStockMovements } from '@/shared/stock/movement-queries'
 import { MovementRow } from '@/shared/stock/movement-row'
 import { stockReaders } from '@/shared/stock/stock-roles'
-import { useStockLocations } from '@/shared/stock/use-stock-locations'
+import { useMovementFilters } from '@/shared/stock/use-movement-filters'
 import { movementTable } from './movement-table'
 
 const texts = messages.stockMovement
@@ -25,7 +22,7 @@ export function MovementsPage() {
 function MovementList() {
   const client = useClient()
   const { brand } = useCurrentStaff()
-  const locations = useStockLocations()
+  const filters = useMovementFilters()
 
   return (
     <ListScreen
@@ -35,28 +32,9 @@ function MovementList() {
       title={texts.title}
       searchLabel={texts.search}
       sorts={texts.sorts}
-      filters={[
-        { id: 'dates', label: texts.date, options: [], isDates: true },
-        {
-          id: 'locations',
-          label: messages.location.title,
-          options: inUse(locations.data),
-        },
-        { id: 'sources', label: texts.source, options: toOptions(texts.sources) },
-      ]}
+      filters={filters}
       queryKey={['stock', 'movements', brand.id]}
-      loadPage={({ search, after_id, page_size, chosen }) => {
-        const [from, until] = chosen.dates
-        return listStockMovements(client, brand.id, {
-          search,
-          after_id,
-          page_size,
-          only_location_ids: chosen.locations,
-          only_sources: chosen.sources as Database['public']['Enums']['stock_source'][],
-          ...(from ? { moved_from: from } : {}),
-          ...(until ? { moved_until: until } : {}),
-        })
-      }}
+      loadPage={(page) => listStockMovements(client, brand.id, page)}
       empty={texts.empty}
       table={movementTable}
     >

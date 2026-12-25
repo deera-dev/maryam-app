@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import { openPayroll } from '../../../tests/fake-payroll'
 
@@ -30,4 +30,25 @@ it('voids an adjustment that still waits', async () => {
   await user.click(sheet.getByRole('button', { name: 'Batalkan' }))
   expect(await screen.findByText('Alasan: Salah orang')).toBeVisible()
   expect(screen.queryByRole('button', { name: 'Batalkan' })).toBeNull()
+})
+
+it('narrows adjustments by day and sorts them by amount', async () => {
+  const { server, user } = openPayroll('/pay-adjustments')
+  await screen.findByRole('list', { name: 'Bonus dan denda' })
+  await user.click(screen.getByRole('button', { name: 'Filter' }))
+  const sheet = within(await screen.findByRole('dialog', { name: 'Filter' }))
+  await user.click(sheet.getByRole('checkbox', { name: 'Potongan' }))
+  await user.type(sheet.getByLabelText('Dari tanggal'), '2026-12-01')
+  await user.type(sheet.getByLabelText('Sampai tanggal'), '2026-12-25')
+  await user.click(sheet.getByRole('button', { name: 'Tampilkan' }))
+  await user.click(await screen.findByRole('button', { name: 'Urutkan: Terbaru' }))
+  await user.click(await screen.findByRole('button', { name: 'Jumlah terbesar' }))
+  await waitFor(() =>
+    expect(server.lastBody('list_pay_adjustments')).toMatchObject({
+      only_directions: ['deduction'],
+      occurred_from: '2026-12-01',
+      occurred_until: '2026-12-25',
+      sort: 'amount',
+    }),
+  )
 })

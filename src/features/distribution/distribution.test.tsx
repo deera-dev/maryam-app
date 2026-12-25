@@ -169,3 +169,13 @@ it('tells a cashier without a store what to do', async () => {
   server.state.answers['GET /rest/v1/staff_locations'] = () => [[]]
   expect(await screen.findByText(/Belum ada lokasi untuk akun ini/)).toBeVisible()
 })
+
+it('sorts deliveries by pieces', async () => {
+  const { server, user } = openDeliveries('/deliveries', 'distribution')
+  await namesShown('Surat jalan')
+  await user.click(screen.getByRole('button', { name: 'Urutkan: Terbaru' }))
+  await user.click(await screen.findByRole('button', { name: 'Pcs terbanyak' }))
+  await waitFor(() =>
+    expect(server.lastBody('list_delivery_notes')).toMatchObject({ sort: 'quantity' }),
+  )
+})

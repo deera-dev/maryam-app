@@ -1,7 +1,7 @@
 begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
-select plan(60);
+select plan(67);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'sewing_card', 'KJ'),
@@ -234,6 +234,11 @@ select tests.sign_in_as('cashier_a');
 select results_eq(
   $$ select tests.lines('{open}') $$, $$ values ('Sari open 7 21000 0 6000 0 0 = 15000 owes 15000') $$, 'an agreed deduction comes off the next wage'
 );
+select is(
+  (select array_agg(transfer_amount) from public.list_payroll(tests.id('brand', 'a'), tests.payday(), sort => 'transfer')),
+  (select array_agg(transfer_amount order by transfer_amount desc) from public.list_payroll(tests.id('brand', 'a'), tests.payday())),
+  'the biggest transfer can go first'
+);
 select public.close_payroll(tests.id('brand', 'a'), tests.payday());
 select throws_ok(
   $$ select public.void_inspection((select id from public.inspections), 'Wrong') $$, 'WP001', null, 'an inspection already deducted stays'
@@ -264,6 +269,39 @@ select results_eq(
     from public.list_cash_advance_movements(tests.id('brand', 'a'), tests.id('worker', 'budi')) $$,
   $$ values ('repayment', 2000::bigint, 5000::bigint, 'Wages'), ('advance', 7000, 7000, null) $$,
   'the book shows the balance after each entry'
+);
+select results_eq(
+  $$ select amount, balance
+    from public.list_cash_advance_movements(tests.id('brand', 'a'), tests.id('worker', 'budi'), sort => 'amount') $$,
+  $$ values (7000::bigint, 7000::bigint), (2000, 5000) $$, 'which stays the same in another order'
+);
+select results_eq(
+  $$ select kind::text, balance from public.list_cash_advance_movements(
+       tests.id('brand', 'a'), tests.id('worker', 'budi'), 'wages', '{repayment}', tests.today()
+     ) $$,
+  $$ values ('repayment', 5000::bigint) $$, 'or with some entries left out'
+);
+select is(
+  (select count(*)::integer from public.list_cash_advance_movements(
+    tests.id('brand', 'a'), tests.id('worker', 'budi'), sort => 'oldest', after_id => (
+      select id from public.list_cash_advance_movements(
+        tests.id('brand', 'a'), tests.id('worker', 'budi'), sort => 'oldest', page_size => 1
+      )
+    )
+  )), 1, 'page by page'
+);
+select is(
+  (select array_agg(amount) from public.list_pay_adjustments(tests.id('brand', 'a'), sort => 'amount')),
+  (select array_agg(amount order by amount desc) from public.list_pay_adjustments(tests.id('brand', 'a'))),
+  'adjustments can go by amount'
+);
+select is(
+  (select array_agg(worker_name) from public.list_pay_adjustments(tests.id('brand', 'a'), sort => 'name')),
+  (select array_agg(worker_name order by lower(worker_name)) from public.list_pay_adjustments(tests.id('brand', 'a'))),
+  'or by name'
+);
+select is_empty(
+  $$ select from public.list_pay_adjustments(tests.id('brand', 'a'), occurred_from => tests.today() + 1) $$, 'or by their day'
 );
 select results_eq(
   $$ select worker_name, direction::text, amount, status::text, slip_number like 'NT-%'

@@ -7,11 +7,7 @@ import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
 import { RoleOnly } from '@/shared/records/role-only'
 import { Button } from '@/shared/ui/button'
-import {
-  type AdjustmentStatus,
-  type Direction,
-  listAdjustments,
-} from './adjustment-requests'
+import { listAdjustments } from './adjustment-requests'
 import { adjustmentStaff } from './adjustment-roles'
 import { AdjustmentRow } from './adjustment-row'
 import { adjustmentTable } from './adjustment-table'
@@ -19,6 +15,7 @@ import { adjustmentTable } from './adjustment-table'
 const texts = messages.payAdjustment
 
 const filters = [
+  { id: 'dates' as const, label: texts.day, options: [], isDates: true },
   {
     id: 'directions' as const,
     label: texts.direction,
@@ -46,15 +43,7 @@ export function AdjustmentsPage() {
         sorts={texts.sorts}
         filters={filters}
         queryKey={['pay_adjustments', brand.id]}
-        loadPage={({ search, after_id, page_size, chosen }) =>
-          listAdjustments(client, brand.id, {
-            search,
-            after_id,
-            page_size,
-            directions: chosen.directions as Direction[],
-            statuses: chosen.statuses as AdjustmentStatus[],
-          })
-        }
+        loadPage={(page) => listAdjustments(client, brand.id, page)}
         empty={texts.empty}
         table={adjustmentTable}
         action={
