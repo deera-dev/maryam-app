@@ -2617,6 +2617,7 @@ export type Database = {
       }
       close_staff: { Args: { reason?: string; staff_id: string }; Returns: undefined }
       discard_draft: { Args: { draft_id: string; editing_key: string }; Returns: string }
+      end_password_requests: { Args: { user_id: string }; Returns: undefined }
       find_similar_workers: {
         Args: {
           account_number?: string

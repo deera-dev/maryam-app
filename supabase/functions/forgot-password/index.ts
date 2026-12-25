@@ -47,7 +47,8 @@ async function finish(token: string, password: string) {
   const { error: finishError } = await database.rpc('finish_password_change', {
     user_id: loginId,
   })
-  return finishError ? giveUp(screen, finishError) : Response.json({})
+  if (finishError) await giveUp(screen, finishError)
+  return Response.json({})
 }
 
 async function handleForgotPassword(request: Request) {

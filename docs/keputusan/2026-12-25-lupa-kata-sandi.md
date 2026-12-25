@@ -13,9 +13,9 @@
 
 **Yang dilihat orangnya:** tidak ada tulisan soal developer. Setelah disetujui tertulis "Permintaanmu sudah disetujui". Riwayat staf tetap mencatat siapa yang menyetujui, dan hanya terlihat di halaman Staf.
 
-**[Default] Batas waktu:** permintaan berlaku 24 jam. Setelah disetujui, kata sandinya harus dibuat dalam 1 jam, sekali pakai. Persetujuan bisa dibatalkan selama belum dipakai.
+**[Default] Batas waktu:** permintaan berlaku 24 jam. Setelah disetujui, kata sandinya harus dibuat dalam 1 jam, sekali pakai. Persetujuan bisa dibatalkan selama belum dipakai, lewat filter Disetujui. Orang yang meminta beberapa kali tampil satu baris, dan Tolak menolak semuanya.
 
-**[Default] Batas percobaan:** 10 permintaan per jam dari satu alamat internet, dan 20 per jam untuk satu nama pengguna. Nama pengguna yang tidak ada mendapat jawaban, kode, dan batas yang sama, jadi halaman ini tidak bisa dipakai mencari nama pengguna.
+**[Default] Batas percobaan:** per jam, 5 permintaan untuk satu nama pengguna dari satu alamat internet, 20 dari satu alamat, dan 60 untuk satu nama pengguna dari semua alamat. Batas terakhir longgar, supaya orang iseng tidak mudah menghalangi pemilik akunnya. Nama pengguna yang tidak ada mendapat jawaban, kode, dan batas yang sama, jadi halaman ini tidak bisa dipakai mencari nama pengguna.
 
 **Di database:**
 - `private.password_requests`: satu baris per permintaan dari akun yang ada, tercatat di riwayat stafnya.

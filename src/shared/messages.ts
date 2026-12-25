@@ -289,6 +289,10 @@ export const messages = {
     reject: 'Tolak',
     rejected: 'Ditolak',
     undo: 'Batalkan',
+    takeBack: 'Batalkan persetujuan',
+    takeBackBody:
+      '{name} belum membuat kata sandi barunya. Kalau ternyata bukan orangnya yang minta, batalkan.',
+    takenBack: 'Persetujuan dibatalkan',
   },
   staffHistory: {
     account: 'Akun didaftarkan',

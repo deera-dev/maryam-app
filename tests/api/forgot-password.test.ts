@@ -106,7 +106,7 @@ test('a forgotten first password is replaced by one only its owner knows', async
 
 test('one address cannot keep asking', async () => {
   const headers = { 'x-forwarded-for': 'one-impatient-phone' }
-  for (let attempt = 0; attempt < 10; attempt++) {
+  for (let attempt = 0; attempt < 20; attempt++) {
     await send({ step: 'ask', username: `someone-${attempt}` }, headers)
   }
   expect(await send({ step: 'ask', username: 'someone' }, headers)).toEqual({

@@ -18,8 +18,7 @@ create table private.password_requests (
 );
 
 create index password_requests_staff_id_status_idx on private.password_requests (staff_id, status);
-create index password_requests_company_id_created_at_idx
-on private.password_requests (company_id, created_at desc);
+create index password_requests_company_id_status_idx on private.password_requests (company_id, status);
 alter table private.password_requests enable row level security;
 
 create trigger write_audit_log after insert or update or delete on private.password_requests
@@ -104,6 +103,7 @@ declare
   new_request_id uuid;
   tries_here integer;
   tries_for_account integer;
+  tries_for_account_here integer;
 begin
   perform pg_advisory_xact_lock(hashtextextended('password_request', 0));
 
@@ -111,12 +111,15 @@ begin
 
   select
     count(*) filter (where tickets.ip_address = begin_password_request.ip_address),
-    count(*) filter (where tickets.username = account)
-  into tries_here, tries_for_account
+    count(*) filter (where tickets.username = account),
+    count(*) filter (
+      where tickets.username = account and tickets.ip_address = begin_password_request.ip_address
+    )
+  into tries_here, tries_for_account, tries_for_account_here
   from private.password_request_tickets as tickets
   where tickets.created_at > now() - interval '1 hour';
 
-  if tries_here >= 10 or tries_for_account >= 20 then
+  if tries_here >= 20 or tries_for_account_here >= 5 or tries_for_account >= 60 then
     return query select false, null::text, null::text;
     return;
   end if;
@@ -201,23 +204,11 @@ begin
 end
 $$;
 
-create or replace function private.reset_staff_password(staff_id uuid) returns uuid
-language plpgsql security definer set search_path = ''
+create function public.end_password_requests(user_id uuid) returns void
+language sql security definer set search_path = ''
 as $$
-declare
-  login_id uuid;
-begin
-  if not private.can_set_password(reset_staff_password.staff_id) then
-    raise exception 'Only the developer sets the password of someone else' using errcode = '42501';
-  end if;
-
-  update public.staff set password_reset_at = now()
-  where staff.id = reset_staff_password.staff_id
-  returning staff.user_id into login_id;
-
-  perform private.end_password_requests(reset_staff_password.staff_id);
-  return login_id;
-end
+  select private.end_password_requests(staff.id) from public.staff
+  where staff.user_id = end_password_requests.user_id
 $$;
 
 create function private.requested_staff_id(request_id uuid) returns uuid
@@ -272,11 +263,14 @@ $$;
 create function private.reject_password_request(request_id uuid) returns void
 language plpgsql security definer set search_path = ''
 as $$
+declare
+  asking_staff_id uuid := private.requested_staff_id(reject_password_request.request_id);
 begin
-  perform private.requested_staff_id(reject_password_request.request_id);
-
   update private.password_requests as requests set status = 'rejected'
-  where requests.id = reject_password_request.request_id
+  from private.password_requests as opened
+  where opened.id = reject_password_request.request_id
+    and requests.staff_id = asking_staff_id
+    and requests.status = opened.status
     and requests.status in ('waiting', 'approved') and requests.expires_at > now();
 
   if not found then
@@ -285,7 +279,10 @@ begin
 end
 $$;
 
-create function private.answerable_password_requests(brand_id uuid) returns table (
+create function private.answerable_password_requests(
+  brand_id uuid,
+  only_statuses public.password_request_status[]
+) returns table (
   id uuid,
   staff_id uuid,
   status public.password_request_status,
@@ -293,18 +290,31 @@ create function private.answerable_password_requests(brand_id uuid) returns tabl
 )
 language sql stable security definer set search_path = ''
 as $$
-  select
-    requests.id,
-    requests.staff_id,
-    private.password_request_state(requests.status, requests.expires_at),
-    requests.created_at
-  from private.password_requests as requests
-  where answerable_password_requests.brand_id in (select private.owned_brand_ids())
-    and requests.company_id = (
-      select brands.company_id from public.brands
-      where brands.id = answerable_password_requests.brand_id
-    )
-    and private.can_answer_password_request(requests.staff_id)
+  with wanted as materialized (
+    select
+      requests.id,
+      requests.staff_id,
+      private.password_request_state(requests.status, requests.expires_at) as status,
+      requests.created_at,
+      row_number() over (
+        partition by requests.staff_id, requests.status order by requests.created_at desc, requests.id desc
+      ) as position
+    from private.password_requests as requests
+    where answerable_password_requests.brand_id in (select private.owned_brand_ids())
+      and requests.company_id = (
+        select brands.company_id from public.brands
+        where brands.id = answerable_password_requests.brand_id
+      )
+      and (
+        requests.status = any (answerable_password_requests.only_statuses)
+        or 'expired' = any (answerable_password_requests.only_statuses)
+      )
+  )
+  select wanted.id, wanted.staff_id, wanted.status, wanted.created_at
+  from wanted
+  where wanted.status = any (answerable_password_requests.only_statuses)
+    and (wanted.status <> 'waiting' or wanted.position = 1)
+    and private.can_answer_password_request(wanted.staff_id)
 $$;
 
 create function public.list_password_requests(
@@ -339,16 +349,15 @@ begin
     select
       requests.*,
       extract(epoch from requests.created_at) * case sort when 'oldest' then 1 else -1 end as sort_key
-    from private.answerable_password_requests(list_password_requests.brand_id) as requests
+    from private.answerable_password_requests(
+      list_password_requests.brand_id,
+      case when cardinality(only_statuses) = 0 then '{waiting}' else only_statuses end
+    ) as requests
   )
   select sorted.id, staff.id, staff.username, staff.full_name, sorted.status, sorted.created_at
   from sorted
   join public.staff on staff.id = sorted.staff_id
   where (staff.username ilike pattern or staff.full_name ilike pattern)
-    and case
-      when cardinality(only_statuses) = 0 then sorted.status = 'waiting'
-      else sorted.status = any (only_statuses)
-    end
     and (
       after_id is null
       or (sorted.sort_key, sorted.id) > (
@@ -381,8 +390,7 @@ as $$
   having count(*) > 0
   union all
   select 'password_request'::public.waiting_kind, count(*)::integer
-  from private.answerable_password_requests(my_waiting_work.brand_id) as requests
-  where requests.status = 'waiting'
+  from private.answerable_password_requests(my_waiting_work.brand_id, '{waiting}')
   having count(*) > 0
 $$;
 
@@ -395,25 +403,27 @@ revoke execute on function
   private.requested_staff_id(uuid),
   private.approve_password_request(uuid, text),
   private.reject_password_request(uuid),
-  private.answerable_password_requests(uuid)
+  private.answerable_password_requests(uuid, public.password_request_status[])
 from public, anon, authenticated;
 grant execute on function
   private.approve_password_request(uuid, text),
   private.reject_password_request(uuid),
-  private.answerable_password_requests(uuid)
+  private.answerable_password_requests(uuid, public.password_request_status[])
 to authenticated;
 
 revoke execute on function
   public.begin_password_request(text, text),
   public.check_password_request(text),
   public.use_password_request(text),
-  public.release_password_request(text)
+  public.release_password_request(text),
+  public.end_password_requests(uuid)
 from public, anon, authenticated;
 grant execute on function
   public.begin_password_request(text, text),
   public.check_password_request(text),
   public.use_password_request(text),
-  public.release_password_request(text)
+  public.release_password_request(text),
+  public.end_password_requests(uuid)
 to service_role;
 
 grant execute on function

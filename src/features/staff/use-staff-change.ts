@@ -8,11 +8,13 @@ const changedByOthers = 'SF002'
 type StaffChange<Input, Output> = {
   change: (client: AppClient, input: Input) => Promise<Output>
   onDone?: (output: Output) => unknown
+  onRefused?: (error: { code?: string }) => unknown
 }
 
 export function useStaffChange<Input = void, Output = unknown>({
   change,
   onDone,
+  onRefused,
 }: StaffChange<Input, Output>) {
   const client = useClient()
   const queryClient = useQueryClient()
@@ -22,6 +24,7 @@ export function useStaffChange<Input = void, Output = unknown>({
     onSuccess: (output) => onDone?.(output),
     onError: (error: { code?: string }) => {
       if (error.code === changedByOthers) announce(describeError(error))
+      onRefused?.(error)
     },
     onSettled: () =>
       Promise.all(

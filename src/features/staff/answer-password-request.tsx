@@ -1,35 +1,26 @@
 import type { ReactNode } from 'react'
-import { z } from 'zod'
 import { cn } from '@/shared/cn'
+import { describeError, readErrorCode } from '@/shared/error-messages'
 import { messages } from '@/shared/messages'
 import { rowClasses } from '@/shared/records/record-row'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
-import { FormField } from '@/shared/ui/form-field'
 import { Sheet } from '@/shared/ui/sheet'
-import { useRulesForm } from '@/shared/use-rules-form'
-import {
-  approvePasswordRequest,
-  type PasswordRequest,
-  rejectPasswordRequest,
-} from './password-request-list'
+import { PasswordRequestForm } from './password-request-form'
+import { type PasswordRequest, rejectPasswordRequest } from './password-request-list'
 import { staffName } from './staff-status'
 import { announce, useStaffChange } from './use-staff-change'
 
 const text = messages.passwordRequest
-const rules = z.object({
-  code: z
-    .string()
-    .trim()
-    .regex(/^\d{4}$/, text.checkCode),
-})
+const alreadyAnswered = 'PW002'
 
 type AnswerPasswordRequestProps = { request: PasswordRequest; children: ReactNode }
 
 export function AnswerPasswordRequest({ request, children }: AnswerPasswordRequestProps) {
-  const takeBack = useStaffChange<string>({
+  const undo = useStaffChange<string>({
     change: rejectPasswordRequest,
-    onDone: () => announce(text.rejected),
+    onDone: () => announce(text.takenBack),
+    onRefused: (error) => announce(describeError(error)),
   })
 
   return (
@@ -42,73 +33,70 @@ export function AnswerPasswordRequest({ request, children }: AnswerPasswordReque
         </button>
       }
     >
-      {(close) => (
-        <AnswerForm
-          request={request}
-          onApproved={(approvedId) => {
+      {(close) => {
+        const answer = {
+          request,
+          onRefused: (error: unknown) => {
+            if (readErrorCode(error) !== alreadyAnswered) return
             close()
-            announce(text.approved, {
-              label: text.undo,
-              onUndo: () => takeBack.mutate(approvedId),
-            })
-          }}
-          onRejected={() => {
-            close()
-            announce(text.rejected)
-          }}
-        />
-      )}
+            announce(describeError(error))
+          },
+        }
+        return request.status === 'approved' ? (
+          <TakeBack
+            {...answer}
+            onDone={() => {
+              close()
+              announce(text.takenBack)
+            }}
+          />
+        ) : (
+          <PasswordRequestForm
+            {...answer}
+            onApproved={(approvedId) => {
+              close()
+              announce(text.approved, {
+                label: text.undo,
+                onUndo: () => undo.mutate(approvedId),
+              })
+            }}
+            onRejected={() => {
+              close()
+              announce(text.rejected)
+            }}
+          />
+        )
+      }}
     </Sheet>
   )
 }
 
-type AnswerFormProps = {
+type TakeBackProps = {
   request: PasswordRequest
-  onApproved: (approvedId: string) => void
-  onRejected: () => void
+  onDone: () => void
+  onRefused: (error: unknown) => void
 }
 
-function AnswerForm({ request, onApproved, onRejected }: AnswerFormProps) {
-  const form = useRulesForm(rules, { code: '' })
-  const approve = useStaffChange<string, string>({
-    change: (client, code) => approvePasswordRequest(client, request.id, code),
-    onDone: onApproved,
-  })
-  const reject = useStaffChange({
+function TakeBack({ request, onDone, onRefused }: TakeBackProps) {
+  const takeBack = useStaffChange({
     change: (client) => rejectPasswordRequest(client, request.id),
-    onDone: onRejected,
+    onDone,
+    onRefused,
   })
 
   return (
-    <form
-      noValidate
-      className="flex flex-col gap-5"
-      onSubmit={form.handleSubmit(({ code }) => approve.mutate(code))}
-    >
-      <p className="break-words">{text.ask.replace('{name}', staffName(request))}</p>
-      <FormField
-        label={text.code}
-        hint={text.codeHint}
-        inputMode="numeric"
-        autoComplete="off"
-        maxLength={4}
-        error={form.formState.errors.code?.message}
-        {...form.register('code')}
-      />
-      <p className="text-muted-foreground">{text.after}</p>
-      <FormError error={approve.error ?? reject.error} />
-      <Button type="submit" pending={approve.isPending} disabled={reject.isPending}>
-        {text.approve}
-      </Button>
+    <div className="flex flex-col gap-5">
+      <p className="break-words">
+        {text.takeBackBody.replace('{name}', staffName(request))}
+      </p>
+      <FormError error={takeBack.error} />
       <Button
-        variant="outline"
-        className="text-destructive"
-        pending={reject.isPending}
-        disabled={approve.isPending}
-        onClick={() => reject.mutate()}
+        variant="destructive"
+        pending={takeBack.isPending}
+        onClick={() => takeBack.mutate()}
       >
-        {text.reject}
+        {text.takeBack}
       </Button>
-    </form>
+    </div>
   )
 }

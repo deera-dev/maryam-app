@@ -80,13 +80,39 @@ it('approves with the code the person reads out, and can take it back', async ()
   )
 })
 
-it('rejects a request, or says that someone already answered', async () => {
+it('says so when someone else already answered, also when an undo comes too late', async () => {
   const { user, refusal } = openRequests()
-  refusal.code = 'PW002'
   const sheet = await openSheet(user)
-  await user.click(sheet.getByRole('button', { name: 'Tolak' }))
-  expect(await sheet.findByRole('alert')).toHaveTextContent('sudah dijawab')
+  await user.type(sheet.getByLabelText('Kode dari orangnya'), '4821')
+  refusal.code = 'PW002'
+  await user.click(sheet.getByRole('button', { name: 'Setujui' }))
+  expect(await screen.findByText(/sudah dijawab/)).toBeVisible()
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+  expect(user.history.location.state.overlay).toBeUndefined()
+
   refusal.code = ''
+  const again = await openSheet(user)
+  await user.type(again.getByLabelText('Kode dari orangnya'), '4821')
+  await user.click(again.getByRole('button', { name: 'Setujui' }))
+  refusal.code = 'PW002'
+  await user.click(await screen.findByRole('button', { name: 'Batalkan' }))
+  expect(await screen.findByText(/sudah dijawab/)).toBeInTheDocument()
+})
+
+it('can take back an approval that is not used yet', async () => {
+  const { user, lastBody } = openRequests([sampleRequest({ status: 'approved' })])
+  await user.click(await screen.findByRole('button', { name: 'Filter' }))
+  await user.click(await screen.findByRole('checkbox', { name: 'Disetujui' }))
+  await user.click(screen.getByRole('button', { name: 'Tampilkan' }))
+  const sheet = await openSheet(user)
+  await user.click(sheet.getByRole('button', { name: 'Batalkan persetujuan' }))
+  expect(await screen.findByText('Persetujuan dibatalkan')).toBeInTheDocument()
+  expect(lastBody('reject_password_request')).toEqual({ request_id: sampleRequest().id })
+})
+
+it('rejects a request', async () => {
+  const { user } = openRequests()
+  const sheet = await openSheet(user)
   await user.click(sheet.getByRole('button', { name: 'Tolak' }))
   expect(await screen.findByText('Ditolak')).toBeVisible()
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())

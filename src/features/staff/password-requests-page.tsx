@@ -68,7 +68,7 @@ function RequestRow({ request }: { request: PasswordRequest }) {
       }
     />
   )
-  if (request.status === 'waiting') {
+  if (request.status === 'waiting' || request.status === 'approved') {
     return <AnswerPasswordRequest request={request}>{row}</AnswerPasswordRequest>
   }
   return (
