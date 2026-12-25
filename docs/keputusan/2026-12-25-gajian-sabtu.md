@@ -12,11 +12,11 @@ Langkah kelima pindahan Doubleco (`2026-12-25-pindahan-doubleco.md`).
 
 ## Kasbon
 - Kasbon baru biasanya ikut upah Sabtu (menambah transfer). Kalau uangnya dikasih saat itu juga, pilih akun kasnya, dan kas langsung keluar.
-- Potongan kasbon diisi sebelum mengunci. Isian awalnya sama dengan nota terakhir. **[Default]** Paling banyak sebesar sisa kasbon dan upah minggu itu, sesuai PRD. Doubleco membolehkan lebih dengan konfirmasi.
+- Potongan kasbon diisi sebelum mengunci. Isian awalnya sama dengan nota terakhir. Paling banyak sebesar sisa kasbon. Lebih dari upah minggu itu boleh setelah dikonfirmasi (keputusan Denny, 26 Des 2026): `2026-12-26-potong-kasbon-di-atas-upah.md`.
 - Sisa kasbon lama dan kasbon yang dihapuskan hanya dicatat owner.
 
 ## Yang tidak bisa minus
-- Yang dibayar tidak pernah kurang dari nol. **[Default]** Kalau potongan lebih besar dari upah dan tambahannya, potongan yang tidak muat menunggu upah berikutnya, urut dari yang paling lama.
+- Yang dibayar tidak pernah kurang dari nol, kecuali karena potongan kasbon yang sudah dikonfirmasi. **[Default]** Kalau potongan lebih besar dari upah dan tambahannya, potongan yang tidak muat menunggu upah berikutnya, urut dari yang paling lama.
 
 ## Belum ada
 - Bayaran tukang sampel masih dicatat sebagai tambahan dengan alasan **sampel**.

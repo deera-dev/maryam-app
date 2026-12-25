@@ -30,7 +30,7 @@ export function SlipContent({ slip }: { slip: Slip }) {
       <SlipAccount slip={slip} />
       {status === 'paid' ? (
         <p>
-          {texts.paidBy
+          {(slip.transfer_amount < 0 ? texts.broughtBy : texts.paidBy)
             .replace('{date}', formatDay(slip.paid_on ?? ''))
             .replace('{account}', slip.cash_account_name ?? '')
             .replace('{name}', slip.paid_by_name ?? messages.history.system)}

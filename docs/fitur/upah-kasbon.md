@@ -17,7 +17,7 @@ Dipakai: admin produksi. Minggu 5.
 - **[Saran]** Pengaman: setiap setoran dan hasil kerja hanya bisa dibayar tepat sekali, karena saat dibayar barisnya ditandai dengan nomor nota upah. Kalau ada yang perlu dibayar sebelum Sabtu, admin tetap bisa membayar lebih awal. Aplikasi mengambil semua setoran yang belum dibayar sampai hari itu, dan sisanya masuk ke Sabtu berikutnya.
 - Upah yang belum dibayar sampai lewat Sabtu muncul di daftar Menunggu admin.
 - Kasbon penjahit dicatat di buku mutasi kasbon: kasbon baru menambah, potongan dan pelunasan mengurangi.
-- Saat bayar upah, potongan kasbon dipilih oleh admin. **[Default]** Potongan tidak boleh lebih dari sisa kasbon dan tidak boleh lebih dari upah periode itu. Isian awal = cicilan terakhir.
+- Saat bayar upah, potongan kasbon dipilih oleh admin. **[Default]** Potongan tidak boleh lebih dari sisa kasbon. Lebih dari upah periode itu boleh setelah dikonfirmasi, dan kelebihannya disetor pekerja ke kas (keputusan Denny, 26 Des 2026). Isian awal = cicilan terakhir.
 - Upah dikunci per minggu jadi nota (RPC `close_payroll`), lalu ditandai dibayar (RPC `pay_wages`) yang mencatat kas keluar. Rinciannya di `docs/keputusan/2026-12-25-gajian-sabtu.md`.
 - Kartu yang sudah disetor bisa dipindah ke Sabtu lain selama belum masuk nota (RPC `move_cards_to_payday`): `docs/keputusan/2026-12-26-pindah-minggu-upah.md`.
 - Nota upah PDF untuk penjahit.
