@@ -32,7 +32,7 @@ Sekali saja, setelah tempat penyimpanannya dipilih.
 | Variable | `BACKUP_STORAGE_REGION` | Wilayah bucket seperti di alamat S3-nya. Kosongkan untuk Cloudflare R2 |
 
 5. Di **Settings**, **Secrets and variables**, **Actions**, **Variables**: `BACKUP_ENABLED` isi `true`.
-6. Buka **Actions**, **Nightly backup**, tekan **Run workflow**. Semua langkahnya harus hijau.
+6. Buka **Actions**, **Nightly backup**, tekan **Run workflow**. Semua langkahnya harus hijau. Jangan bersamaan dengan pemasangan migrasi, karena isi cadangan harus cocok dengan migrasi di kode.
 
 ## Uji pulihkan bulanan
 Setiap malam cadangan sudah dipulihkan otomatis ke database kosong yang langsung dihapus. Uji bulanan memastikan orang juga bisa melakukannya. Jangan pulihkan ke dev, karena isinya data asli.
