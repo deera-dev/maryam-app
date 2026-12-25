@@ -52,6 +52,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Gaji | `salary` | Bayaran staf: pokok, tunjangan, potongan |
 | HPP / modal per pcs | `cogs` / `unit_cost` | Biaya membuat satu pcs: bahan, alat, upah jahit, puring dan bordir, finishing |
 | Rugi reject | `reject_loss` | Bagian modal per pcs yang berasal dari barang reject akhir |
+| Nomor dokumen / awalan | `document_number` / `document_prefix` | Misal SJ-2612-0001. Jenisnya `delivery_note`, `receipt`, `payment_slip` |
 | Buku mutasi | `ledger`, tabel berakhiran `_movements` | Tabel yang mencatat setiap kejadian sebagai satu baris |
 | Stok opname | `stock_count` | Hitung fisik stok, selisih dicatat dengan alasan |
 | Retur | `sales_return` | Barang dikembalikan pembeli |

@@ -23,3 +23,8 @@ insert into public.sizes (brand_id, name, sort_order)
 select brands.id, size.name, size.sort_order
 from public.brands
 cross join (values ('Midi', 1), ('Midi jumbo', 2), ('Standar', 3), ('Jumbo', 4)) as size (name, sort_order);
+
+insert into public.document_prefixes (brand_id, document_type, prefix)
+select brands.id, document.type::public.document_type, document.prefix
+from public.brands
+cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT')) as document (type, prefix);
