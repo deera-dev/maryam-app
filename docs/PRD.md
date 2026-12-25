@@ -528,7 +528,7 @@ Semua berjalan di database. Kolom uang dan modal hanya bisa dicari, difilter, at
 | 4.4 Cutting | Model (satu kali potong) | kode model, singkatan bahan | tukang potong, bahan utama, ukuran, tanggal, status (dipakai, diarsipkan, dibatalkan; status jahit menyusul) | terbaru, terlama, kode, jumlah pcs |
 | 4.5 HPP | Modal per pcs | kode model | status (sementara, final), tanggal potong, ada rugi reject | kode, modal per pcs, rugi reject |
 | 4.6 Jahit | Serah terima jahit | kode model, nomor potongan, nama penjahit | penjahit, status (di penjahit, sebagian setor, selesai), ukuran, ada reject, tanggal | tanggal serah, lama di penjahit, sisa belum setor |
-| 4.6 Jahit | Penjahit | nama | aktif atau arsip, ada kasbon | nama, sisa kasbon |
+| 4.6 Jahit | Pekerja | kode, nama | pekerjaan, aktif atau arsip (ada kasbon menyusul) | kode, nama, terbaru (sisa kasbon menyusul) |
 | 4.7 Upah dan kasbon | Upah penjahit | nama penjahit | periode Sabtu, status (belum dibayar, dibayar), penjahit | tanggal, total upah |
 | 4.7 Upah dan kasbon | Kasbon | nama penjahit | penjahit, status (berjalan, lunas, batal), tanggal | tanggal, sisa |
 | 4.7 Upah dan kasbon | Tambahan dan potongan manual | nama orang, alasan | orang, jenis, pencatat, status (menunggu, dibayar, batal), tanggal | terbaru, jumlah |
@@ -730,7 +730,7 @@ Detail di `docs/tampilan-dan-teks.md`.
 - Warna brand hanya sebagai aksen: bagian atas layar, tombol utama, menu aktif, garis dan ikon kecil. Tulisan tidak diletakkan di atas latar berwarna yang luas.
 - Tabel laporan di laptop boleh lebih padat, asal muat di layar.
 - **Tanpa geser ke samping** (aturan Denny, 24 Des 2026: "ga semua user akan sadar jika ada scroll x nya"). Di HP, tabel tampil sebagai kartu bertumpuk, label filter, tombol ukuran dan warna turun ke baris berikutnya, dan isian per ukuran dan warna disusun ke bawah. Laporan lebar tampil sebagai kartu di HP. Di laptop, staf bisa memilih kolom yang tampil, dan isi lengkapnya lewat Excel atau PDF. Tes otomatis di lebar 360 px menolak halaman yang lebih lebar dari layar. Rinciannya di `docs/tampilan-dan-teks.md`.
-- Warna resmi tiap brand disimpan di pengaturan brand. Aplikasi mengecek kontras sendiri dan sedikit menggelapkan warna yang terlalu pucat. Nuansa terang dan gelap dibuat otomatis dari satu warna. Sambil menunggu kode warna atau logo tajam dari om **[Menunggu om]**, dipakai warna sementara dari palet yang sudah teruji.
+- Warna resmi tiap brand disimpan di pengaturan brand. Aplikasi mengecek kontras sendiri dan sedikit menggelapkan warna yang terlalu pucat. Nuansa terang dan gelap dibuat otomatis dari satu warna. Warna Maryam diambil dari pink di logonya, yang sudah ada di aplikasi Doubleco (Denny, 25 Des 2026).
 - Huruf disimpan di aplikasi sendiri, tidak dari layanan luar. **[Default]** Hanken Grotesk, setelah dicek punya angka sejajar dan huruf tebal lengkap. Huruf khas brand hanya di logo.
 - Tulisan biasa minimal 16 px, angka uang lebih besar. Tombol utama sekitar 52 px. Pilihan "Teks besar" di menu Akun.
 - Terang dan gelap mengikuti pengaturan HP, dengan pilihan Ikut HP, Terang, Gelap di menu Akun. Semua warna hanya lewat token tema (dijaga aturan lint). Kontras dicek di kedua mode. Foto produk, struk, dan PDF selalu berlatar terang.
@@ -893,7 +893,7 @@ Kriteria khusus tiap modul ada di akhir bagian 4.1 sampai 4.14.
 | Nama domain usaha | Alamat dev dan maryam | Minggu 1 |
 | Email usaha khusus aplikasi | Pemilik akun Supabase, Cloudflare, domain, GitHub | Minggu 1 |
 | Satu penanggung jawab | Bertanya, kirim data, setujui hasil | Minggu 1 |
-| Kode warna resmi Maryam atau file logo yang tajam | Warna aksen dan logo | Minggu 1 |
+| Kode warna resmi Maryam atau file logo yang tajam | Warna aksen dan logo | Sudah ada, dari aplikasi Doubleco |
 | Koreksi daftar peran | Peran dan menu | Minggu 1 sampai 2 |
 | Nama PJ harian | Pelatihan dan laporan masalah | Sebelum minggu 9 |
 | Data awal lewat template Excel | Impor | Minggu 1 sampai 4 |

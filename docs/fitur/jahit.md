@@ -29,6 +29,6 @@ Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, si
 
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
 - **Serah terima jahit:** cari kode model, nomor potongan, nama penjahit. Filter penjahit, status (di penjahit, sebagian setor, selesai), ukuran, ada reject, tanggal. Urutkan tanggal serah, lama di penjahit, sisa belum setor.
-- **Penjahit:** cari nama. Filter aktif atau arsip, ada kasbon. Urutkan nama, sisa kasbon.
+- **Pekerja:** cari kode atau nama. Filter pekerjaan (jahit, finishing, sampel), aktif atau arsip. Urutkan kode, nama, terbaru. Filter dan urutan kasbon menyusul bersama buku kasbon.
 
 Selesai kalau posisi setiap potongan terlihat dan sisa di tiap penjahit benar.

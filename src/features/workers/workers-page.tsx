@@ -1,0 +1,74 @@
+import { Link } from '@tanstack/react-router'
+import { Plus } from 'lucide-react'
+import { useClient } from '@/lib/supabase'
+import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
+import { ListScreen } from '@/shared/list/list-screen'
+import { toOptions } from '@/shared/list/to-options'
+import { messages } from '@/shared/messages'
+import { RecordRow, rowClasses } from '@/shared/records/record-row'
+import { RoleOnly } from '@/shared/records/role-only'
+import { statusFilter } from '@/shared/records/status-filter'
+import { Button } from '@/shared/ui/button'
+import { listWorkers } from './worker-requests'
+import { workerEditors, workerReaders } from './worker-roles'
+
+const texts = messages.worker
+
+const kindFilter = {
+  id: 'kinds' as const,
+  label: texts.kind,
+  options: toOptions(texts.kinds),
+}
+
+export function WorkersPage() {
+  const client = useClient()
+  const { brand } = useCurrentStaff()
+
+  return (
+    <RoleOnly title={texts.title} roles={workerReaders}>
+      <ListScreen
+        key={brand.id}
+        screen="workers"
+        icon="people"
+        title={texts.title}
+        searchLabel={texts.search}
+        sorts={texts.sorts}
+        filters={[kindFilter, statusFilter]}
+        queryKey={['workers', brand.id]}
+        loadPage={(page) => listWorkers(client, brand.id, page)}
+        empty={texts.empty}
+        action={
+          holdsRole(brand, workerEditors) ? (
+            <Button asChild className="sm:self-start">
+              <Link to="/workers/new">
+                <Plus aria-hidden className="size-5" />
+                {texts.add}
+              </Link>
+            </Button>
+          ) : null
+        }
+      >
+        {(row) => (
+          <Link
+            to="/workers/$workerId"
+            params={{ workerId: row.id }}
+            className={rowClasses}
+          >
+            <RecordRow
+              name={row.name}
+              detail={[
+                texts.codeIs.replace('{code}', row.code),
+                row.does_sewing && texts.kinds.sewing,
+                row.does_finishing && texts.kinds.finishing,
+                row.makes_samples && texts.kinds.samples,
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+              archived={row.archived_at !== null}
+            />
+          </Link>
+        )}
+      </ListScreen>
+    </RoleOnly>
+  )
+}
