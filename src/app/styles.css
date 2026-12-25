@@ -24,6 +24,18 @@
   --color-shade: var(--shade);
   --color-satin: var(--satin);
   --color-satin-deep: var(--satin-deep);
+  --color-satin-icon: var(--satin-icon);
+  --color-tile: var(--tile);
+  --color-tile-deep: var(--tile-deep);
+  --color-accent: var(--accent);
+  --color-main: var(--main);
+  --color-on-main: var(--on-main);
+  --color-main-mark: var(--main-mark);
+  --color-on-main-mark: var(--on-main-mark);
+  --color-chosen: var(--chosen);
+  --color-on-chosen: var(--on-chosen);
+  --color-current-page: var(--current-page);
+  --color-picked: var(--picked);
   --color-on-satin: var(--on-satin);
   --color-status-draft: var(--status-draft);
   --color-status-draft-text: var(--status-draft-text);
@@ -43,7 +55,7 @@
   --shadow-raised: 0 4px 10px var(--shadow-near), 0 18px 40px var(--shadow-deep);
 }
 
-@property --satin-deep {
+@property --bar {
   syntax: "<color>";
   inherits: true;
   initial-value: #000000;
@@ -62,7 +74,17 @@
   --destructive: light-dark(#b3261e, #ff9a8f);
   --paper: #ffffff;
   --shade: #000000;
-  --on-satin: #ffffff;
+  --on-satin: light-dark(var(--foreground-light), #ffffff);
+  --satin-icon: light-dark(var(--primary-light), #ffffff);
+  --satin-mark: light-dark(#ffffff, var(--satin-deep-dark));
+  --main: light-dark(var(--accent-light), #ffffff);
+  --on-main: light-dark(#ffffff, var(--satin-deep-dark));
+  --main-mark: light-dark(#ffffff, var(--accent-dark));
+  --on-main-mark: light-dark(var(--accent-light), #ffffff);
+  --chosen: light-dark(var(--card-light), var(--accent-dark));
+  --on-chosen: light-dark(var(--primary-light), #ffffff);
+  --current-page: light-dark(var(--wash-light), var(--accent-dark));
+  --picked: light-dark(var(--bar-light), var(--accent-dark));
   --icon-mark: var(--card);
   --shadow-near: light-dark(
     color-mix(in srgb, var(--satin-deep) 8%, transparent),
@@ -122,11 +144,11 @@
 }
 
 [data-sonner-toaster] [data-sonner-toast][data-styled="true"] {
-  @apply satin border-transparent bg-satin px-6 font-bold font-sans text-lg shadow-raised;
+  @apply satin border-transparent action px-6 font-bold font-sans text-lg shadow-raised;
 
   border-radius: 2rem;
 }
 
 [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button] {
-  @apply h-10 rounded-full bg-on-satin px-4 font-bold text-base text-satin-deep;
+  @apply h-10 rounded-full bg-paper px-4 font-bold text-base text-satin-deep;
 }
