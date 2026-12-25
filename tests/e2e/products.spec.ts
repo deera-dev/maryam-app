@@ -52,3 +52,30 @@ test('an admin gives a product its photo and prices, then changes a price', asyn
   await expect(products.getByRole('img', { name: 'W-001-WLF' })).toBeVisible()
   await expectToFit(page, testInfo, 'products')
 })
+
+test('an admin prices the codes without a price in one table', async ({
+  page,
+}, testInfo) => {
+  const subdomain = addBrand()
+  await signInAsAdmin(page, subdomain)
+  allow(subdomain, 'edit_price')
+  addCut(subdomain)
+  await page.goto('/products')
+  await page.getByRole('link', { name: 'Isi harga jual' }).click()
+  await page.getByRole('button', { name: 'Tambah 1 kode tanpa harga' }).click()
+  await expect(page.getByLabel('Kode model, baris 1')).toHaveValue('W-001-WLF')
+  await page.getByLabel('Midi, baris 1').fill('185000')
+  await page.getByLabel('Jumbo, baris 1').fill('195000')
+  await page.getByLabel('Kode model, baris 2').fill('W-999-WLF')
+  await page.getByLabel('Kode model, baris 2').blur()
+  await page.getByLabel('Midi, baris 2').fill('1')
+  await expect(page.getByText('Belum ada di daftar. Cek ejaannya.')).toBeVisible()
+  await expectToFit(page, testInfo, 'price-list')
+  await page.getByRole('button', { name: 'Hapus baris 2' }).click()
+  await expect(page.getByText('2 harga diisi')).toBeVisible()
+  await page.getByRole('button', { name: 'Simpan' }).click()
+
+  const products = page.getByRole('list', { name: 'Produk' })
+  await expect(products).toContainText('mulai Rp 185.000')
+  await expectToFit(page, testInfo, 'products-price-list')
+})

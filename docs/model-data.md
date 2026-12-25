@@ -101,7 +101,7 @@ Aturannya di `docs/keputusan/2026-12-25-potong-dan-kode-model.md`.
 | Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
 |---|---|---|---|
 | `product_models.photo_path` | Folder fotonya di penyimpanan `product-photos`: brand, model, lalu foto. Isinya `large.jpg` dan `small.jpg` | Semua staf brand itu | `set_product_photo`: distribusi, admin, owner |
-| `product_prices` | `product_model_id`, `size_id`, `price` per pcs (kosong artinya belum diisi) | Semua staf brand itu | `save_product_prices`: yang punya izin ubah harga |
+| `product_prices` | `product_model_id`, `size_id`, `price` per pcs (kosong artinya belum diisi) | Semua staf brand itu | `save_product_prices` (satu kode), `save_price_list` (banyak kode): yang punya izin ubah harga |
 
 Daftarnya lewat `list_products`, yang hanya mengirim stok ke peran yang boleh melihat stok. Aturannya di `docs/keputusan/2026-12-25-produk.md`.
 

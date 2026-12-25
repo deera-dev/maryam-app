@@ -15,6 +15,8 @@
 
 **Beli alat:** satu nota berisi banyak alat. Satu baris berisi alat, jumlah, dan total harganya, bukan harga satuan. Satuan alatnya tampil di sebelah jumlah. Baris dengan alat yang sama dijumlahkan jadi satu.
 
+**Harga jual:** satu baris satu kode, satu kolom per ukuran, dibuka dari tombol di daftar Produk. Kotak kosong menampilkan harga yang sekarang dan tidak mengubahnya **[Default]**. Ada tombol untuk memasukkan semua kode tanpa harga, dan untuk menyamakan baris kosong dengan baris 1. Kode yang sama di dua tahun harus dipilih tahunnya. Yang boleh tetap owner dan yang punya izin Ubah harga.
+
 **Di kode:** `src/shared/entry-table`. Setiap fitur memberi daftar kolom dan satu fungsi yang membaca baris jadi data dan daftar salahnya. Isinya satu isian teks di `DraftForm`, jadi draf, ambil alih, dan Mulai baru tetap jalan. Di bawah 1280 px barisnya jadi kartu bertumpuk. Lebarnya ikut layar, bukan `@container`: Chromium 158 menggambar tabelnya setinggi 0 kalau barisnya bertambah di dalam `@container`.
 
-**Di database:** `receive_fabrics` mencatat satu nota, termasuk kain dan warna baru. `buy_supplies` melakukan hal yang sama untuk alat. `record_fabric_purchase` dan `record_supply_purchase` tidak dipakai lagi oleh aplikasi.
+**Di database:** `receive_fabrics` mencatat satu nota, termasuk kain dan warna baru. `buy_supplies` melakukan hal yang sama untuk alat. `save_price_list` menyimpan harga banyak kode, izinnya diperiksa seperti `save_product_prices`. `record_fabric_purchase` dan `record_supply_purchase` tidak dipakai lagi oleh aplikasi.
