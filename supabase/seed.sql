@@ -6,7 +6,7 @@ insert into public.brands (id, company_id, name, subdomain) values
   ('20000000-0000-4000-8000-000000000002', '10000000-0000-4000-8000-000000000001', 'Brand Contoh Dua', 'contoh-dua');
 
 insert into public.brand_settings (brand_id, primary_color) values
-  ('20000000-0000-4000-8000-000000000001', '#6d1f3c'),
+  ('20000000-0000-4000-8000-000000000001', '#be638a'),
   ('20000000-0000-4000-8000-000000000002', '#2f5d62');
 
 insert into public.locations (brand_id, name, kind)
