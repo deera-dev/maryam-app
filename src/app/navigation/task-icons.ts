@@ -4,7 +4,6 @@ import type { TaskId } from './tasks'
 export const taskIcons: Record<TaskId, IconName> = {
   todayReport: 'bars',
   todayCash: 'wallet',
-  approveStaff: 'personApproved',
   staff: 'people',
   passwordRequests: 'lock',
   brandSettings: 'label',
@@ -19,7 +18,6 @@ export const taskIcons: Record<TaskId, IconName> = {
   supplyPurchases: 'receipt',
   useSupply: 'measuringTape',
   recordCutting: 'scissors',
-  handToSewing: 'sewingMachine',
   handToTailor: 'needle',
   workers: 'people',
   sewingCards: 'clipboard',
