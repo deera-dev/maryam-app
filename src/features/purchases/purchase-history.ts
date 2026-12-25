@@ -23,6 +23,15 @@ export const purchaseHistoryTables: HistoryTables = {
       note: { label: texts.noteShort },
     },
   },
+  supply_lots: {
+    added: texts.lotAdded,
+    removed: texts.lotRemoved,
+    columns: {
+      supply_id: { label: messages.supply.title },
+      quantity: { label: texts.quantity, show: (value) => formatNumber(Number(value)) },
+      total_price: { label: texts.total, show: showMoney },
+    },
+  },
   fabric_lots: {
     added: texts.lotAdded,
     removed: texts.lotRemoved,
