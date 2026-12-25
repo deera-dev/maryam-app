@@ -1,9 +1,10 @@
+import { randomUUID } from 'node:crypto'
 import { expect, test } from '@playwright/test'
-import { newUsername, runSql, signInAsStaff } from './accounts-helpers'
+import { runSql, signInAsStaff } from './accounts-helpers'
 
 test('an error in the browser ends up on one row in the database', async ({ page }) => {
   await signInAsStaff(page)
-  const name = newUsername()
+  const name = randomUUID().replace(/\d/g, (digit) => 'ghijklmnop'.charAt(Number(digit)))
   for (let time = 0; time < 2; time++) {
     await page.evaluate((text) => {
       setTimeout(() => {
