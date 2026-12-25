@@ -2,9 +2,9 @@ import { Link } from '@tanstack/react-router'
 import { formatDay, formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { rowClasses } from '@/shared/records/record-row'
+import { formatSupply } from '@/shared/supplies/supply-names'
 import { StatusBadge } from '@/shared/ui/status-badge'
 import type { SupplyPurchase } from './buy-requests'
-import { formatSupply } from './supply-names'
 
 export function PurchaseRow({ purchase }: { purchase: SupplyPurchase }) {
   const facts = [

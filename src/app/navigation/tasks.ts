@@ -7,6 +7,7 @@ import {
   Layers,
   type LucideIcon,
   PackageCheck,
+  PackageMinus,
   PackageOpen,
   PackagePlus,
   ReceiptText,
@@ -44,6 +45,7 @@ export const taskIcons: Record<TaskId, LucideIcon> = {
   fabricLots: PackagePlus,
   suppliers: Store,
   buySupply: ShoppingCart,
+  useSupply: PackageMinus,
   supplies: Spool,
   supplyPurchases: ReceiptText,
   recordCutting: Scissors,
@@ -64,7 +66,7 @@ export const taskIcons: Record<TaskId, LucideIcon> = {
 }
 
 const roleTasks: Record<StaffRole, TaskId[]> = {
-  admin: ['staff', 'productModels', 'modelCosts', 'buySupply', 'supplies'],
+  admin: ['staff', 'productModels', 'modelCosts', 'buySupply', 'useSupply', 'supplies'],
   fabric_warehouse: [
     'receiveFabric',
     'recordCutting',
@@ -93,7 +95,7 @@ const ownerTasks: TaskId[] = ['todayReport', 'todayCash', 'approveStaff']
 const taskGroups: [GroupId, TaskId[]][] = [
   ['reports', ['todayReport', 'todayCash']],
   ['fabric', ['receiveFabric', 'fabrics', 'fabricLots', 'suppliers']],
-  ['supplies', ['buySupply', 'supplies', 'supplyPurchases']],
+  ['supplies', ['buySupply', 'useSupply', 'supplies', 'supplyPurchases']],
   ['production', ['recordCutting', 'productModels', 'modelCosts', 'handToSewing']],
   ['sewing', ['handToTailor', 'receiveSewing', 'recordFinishing', 'handToWarehouse']],
   ['store', ['sell', 'takeReturn', 'closeCash', 'shipGoods', 'newOrder']],

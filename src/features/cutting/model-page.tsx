@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useParams } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
+import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
 import { RecordHistory } from '@/shared/history/record-history'
 import { Loading } from '@/shared/loading'
 import { messages } from '@/shared/messages'
@@ -10,9 +11,11 @@ import { ScreenMessage } from '@/shared/screen-message'
 import { StatusBadge } from '@/shared/ui/status-badge'
 import { Tabs } from '@/shared/ui/tabs'
 import { ModelContent } from './model-content'
+import { ModelCost } from './model-cost'
 import { modelHistoryTables } from './model-history'
 import { modelReaders } from './model-names'
-import { getProductModel } from './model-requests'
+import { getProductModel, getProductModelCost } from './model-requests'
+import { ModelSupplies } from './model-supplies'
 
 const texts = messages.productModel
 
@@ -26,10 +29,15 @@ export function ModelPage() {
 
 function OpenModel() {
   const client = useClient()
+  const { brand } = useCurrentStaff()
   const { modelId = '' } = useParams({ strict: false })
   const model = useQuery({
     queryKey: ['product_models', 'detail', modelId],
     queryFn: () => getProductModel(client, modelId),
+  })
+  const { data: cost } = useQuery({
+    queryKey: ['product_models', 'cost', modelId],
+    queryFn: () => getProductModelCost(client, modelId),
   })
   const back = <BackLink to="/models">{texts.title}</BackLink>
 
@@ -62,6 +70,24 @@ function OpenModel() {
             label: messages.settings.content,
             content: <ModelContent model={model.data} />,
           },
+          ...(holdsRole(brand, ['finance'])
+            ? [
+                {
+                  id: 'supplies',
+                  label: messages.supply.title,
+                  content: <ModelSupplies model={model.data} />,
+                },
+              ]
+            : []),
+          ...(cost
+            ? [
+                {
+                  id: 'cost',
+                  label: messages.productModelCost.title,
+                  content: <ModelCost cost={cost} />,
+                },
+              ]
+            : []),
           {
             id: 'history',
             label: messages.history.title,

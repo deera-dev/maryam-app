@@ -1,9 +1,9 @@
 import { Link } from '@tanstack/react-router'
 import { formatDay, formatNumber, formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
+import type { ProductModelRow } from '@/shared/product-models/model-queries'
 import { rowClasses } from '@/shared/records/record-row'
 import { StatusBadge } from '@/shared/ui/status-badge'
-import type { ProductModelRow } from './model-requests'
 
 const texts = messages.productModel
 
