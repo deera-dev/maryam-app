@@ -1,7 +1,7 @@
 begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
-select plan(57);
+select plan(59);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'sewing_card', 'KJ');
@@ -170,8 +170,16 @@ select is(
 );
 select public.record_sewing_card_prints(array[tests.card(1), tests.card(2)]);
 select results_eq(
-  $$ select right(number, 1), cutter_name, print_count from public.list_sewing_cards_to_print(array[tests.card(1), tests.card(3), tests.card(4)]) $$,
-  $$ values ('1', 'Wawan', 1), ('4', 'Wawan', 0) $$, 'cards are printed, voided ones are not'
+  $$ select right(number, 1), cutter_name, print_count from public.list_sewing_cards_to_print(tests.id('model', 'one')) $$,
+  $$ values ('2', 'Wawan', 1), ('4', 'Wawan', 0), ('5', 'Wawan', 0) $$, 'the cards still out are printed'
+);
+select is(
+  (select array_agg(right(number, 1)) from public.list_sewing_cards_to_print(tests.id('model', 'one'), only_unprinted => true)),
+  array['4', '5'], 'or only the new ones'
+);
+select results_eq(
+  $$ select right(number, 1) from public.list_sewing_cards_to_print(only_sewing_card_id => tests.card(1)) $$,
+  $$ values ('1') $$, 'or a single one'
 );
 select throws_ok(
   $$ select public.save_model_wage(tests.id('model', 'one'), 'hard', null) $$, '42501', null, 'the wage of a model is for managers'

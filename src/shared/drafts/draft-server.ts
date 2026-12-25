@@ -20,6 +20,8 @@ export type FormName =
   | 'sewing_workshop'
   | 'wage_rates'
   | 'workshop_rates'
+  | 'sewing_cards'
+  | 'model_wage'
   | 'cutting'
   | 'supply_usage'
 export type DraftContent = Record<string, string>

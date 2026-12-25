@@ -617,6 +617,8 @@ create function public.get_sewing_card(sewing_card_id uuid) returns table (
   incomplete_note text,
   completed_on date,
   print_count integer,
+  created_at timestamptz,
+  created_by_name text,
   voided_at timestamptz,
   voided_by_name text,
   void_reason text
@@ -654,6 +656,8 @@ begin
     cards.incomplete_note,
     cards.completed_on,
     cards.print_count,
+    cards.created_at,
+    private.staff_name(cards.created_by),
     cards.voided_at,
     private.staff_name(cards.voided_by),
     cards.void_reason
@@ -665,7 +669,11 @@ begin
 end
 $$;
 
-create function public.list_sewing_cards_to_print(sewing_card_ids uuid[]) returns table (
+create function public.list_sewing_cards_to_print(
+  only_product_model_id uuid default null,
+  only_sewing_card_id uuid default null,
+  only_unprinted boolean default false
+) returns table (
   id uuid,
   number text,
   model_code text,
@@ -698,7 +706,11 @@ as $$
   join public.product_models as models on models.id = cards.product_model_id
   join public.cutters on cutters.id = models.cutter_id
   left join public.product_model_wages as wages on wages.product_model_id = cards.product_model_id
-  where cards.id = any (list_sewing_cards_to_print.sewing_card_ids)
+  where (
+      cards.id = list_sewing_cards_to_print.only_sewing_card_id
+      or cards.product_model_id = list_sewing_cards_to_print.only_product_model_id and cards.handed_in_on is null
+    )
+    and (not list_sewing_cards_to_print.only_unprinted or cards.print_count = 0)
     and cards.voided_at is null
     and cards.brand_id in (select private.brand_ids_with_role('{sewing,finance}'))
   order by length(cards.number), cards.number
@@ -939,7 +951,7 @@ grant execute on function
   public.record_sewing_card_prints(uuid[]),
   public.save_model_wage(uuid, public.wage_level, bigint, uuid, uuid),
   public.get_sewing_card(uuid),
-  public.list_sewing_cards_to_print(uuid[]),
+  public.list_sewing_cards_to_print(uuid, uuid, boolean),
   public.list_sewing_cards(
     uuid, text, uuid, uuid[], uuid[], uuid[], public.sewing_card_status[], date, date,
     public.sewing_card_sort, uuid, integer

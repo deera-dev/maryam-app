@@ -2743,6 +2743,8 @@ export type Database = {
         Returns: {
           colors: Json
           completed_on: string
+          created_at: string
+          created_by_name: string
           cutter_name: string
           handed_in_at: string
           handed_in_by_name: string
@@ -3058,7 +3060,11 @@ export type Database = {
         }[]
       }
       list_sewing_cards_to_print: {
-        Args: { sewing_card_ids: string[] }
+        Args: {
+          only_product_model_id?: string
+          only_sewing_card_id?: string
+          only_unprinted?: boolean
+        }
         Returns: {
           colors: Json
           cutter_name: string
