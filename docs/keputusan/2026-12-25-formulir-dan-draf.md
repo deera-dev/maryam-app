@@ -13,4 +13,6 @@ Menerapkan `docs/tampilan-dan-teks.md` bagian Draf otomatis di atas `2026-12-25-
 
 **Pengaturan brand:** nama, warna, alamat, WhatsApp, catatan kaki, batas waktu keluar sendiri, dan awalan nomor dokumen. Nomor WhatsApp yang diawali 0 disimpan dengan 62. Dua awalan boleh ditukar.
 
+**Daftar draf** ada di menu Akun, berisi draf milik sendiri dan draf orang lain yang boleh dibuka. Formulir baru didaftarkan di `src/features/accounts/draft-list.ts` supaya drafnya bisa dibuka dari sana. **[Default]** Semua draf brand itu dimuat sekaligus, lalu dicari dan disaring di HP, karena jumlahnya sedikit dan yang tidak disentuh 14 hari terhapus sendiri. Belum muncul di daftar Menunggu.
+
 **Belum ada di layar:** logo (butuh tempat menyimpan gambar), jam dan isi notifikasi harian (belum ada notifikasinya), kategori uang (ikut modul keuangan), serta subdomain dan fitur aktif (hanya diubah lewat database).

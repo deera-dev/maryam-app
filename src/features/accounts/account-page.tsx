@@ -20,6 +20,10 @@ export function AccountPage() {
           <span className="font-semibold">{messages.profile.title}</span>
           <ChevronRight aria-hidden className="size-5 shrink-0 text-muted-foreground" />
         </Link>
+        <Link to="/account/drafts" className={rowClasses}>
+          <span className="font-semibold">{messages.drafts.title}</span>
+          <ChevronRight aria-hidden className="size-5 shrink-0 text-muted-foreground" />
+        </Link>
         {chooseBrand ? (
           <ChoiceRow
             name="brand"

@@ -64,6 +64,15 @@ const routeTree = rootRoute.addChildren([
           'ProfilePage',
         ),
       }),
+      createRoute({
+        getParentRoute: () => shellRoute,
+        path: '/account/drafts',
+        validateSearch: readListSearch,
+        component: lazyRouteComponent(
+          () => import('@/features/accounts/drafts-page'),
+          'DraftsPage',
+        ),
+      }),
       ...settingsRoutes,
     ]),
   ]),

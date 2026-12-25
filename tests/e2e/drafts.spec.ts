@@ -26,7 +26,12 @@ test('a closed form opens again with everything that was typed', async ({
   await page.getByRole('link', { name: 'Beranda' }).click()
   await expectHeading(page, 'Beranda')
   await expect(page.getByText('Disimpan sebagai draf')).toBeVisible()
-  await openSettings(page)
+  await page.goto('/account/drafts')
+  await expectHeading(page, 'Draf')
+  const drafts = page.getByRole('list', { name: 'Draf' }).getByRole('link')
+  await expect(drafts).toHaveCount(1)
+  await expectToFit(page, testInfo, 'drafts')
+  await drafts.click()
   await expect(page.getByLabel('Alamat')).toHaveValue('Jalan Contoh 1')
   await expectToFit(page, testInfo, 'brand-settings-draft')
 

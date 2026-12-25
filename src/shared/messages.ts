@@ -306,6 +306,23 @@ export const messages = {
     added: 'Ukuran ditambah',
     removed: 'Ukuran dihapus',
   },
+  drafts: {
+    title: 'Draf',
+    search: 'Cari formulir atau nama staf',
+    empty: 'Tidak ada draf. Isian yang belum disimpan muncul di sini.',
+    form: 'Formulir',
+    owner: 'Milik',
+    owners: { mine: 'Milik saya', others: 'Orang lain' },
+    sorts: { newest: 'Terakhir diubah', oldest: 'Paling lama' },
+    forms: {
+      brand_settings: 'Pengaturan brand',
+      location: 'Lokasi',
+      size: 'Ukuran',
+      profile: 'Profil',
+    },
+    newRecord: '{form} baru',
+    lastEdited: '{name}, {time}',
+  },
   draft: {
     others: 'Draf orang lain',
     from: (moment: string, name: string) => `Draf dari ${moment}, terakhir diisi ${name}`,
