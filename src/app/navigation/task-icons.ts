@@ -35,6 +35,7 @@ export const taskIcons: Record<TaskId, IconName> = {
   openingStock: 'warehouse',
   stockCounts: 'clipboard',
   shipGoods: 'box',
+  deliveries: 'receipt',
   newOrder: 'clipboard',
   recordExpense: 'moneyOut',
   payDebt: 'dueDate',

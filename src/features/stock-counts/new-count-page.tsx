@@ -70,7 +70,8 @@ function NewCountForm({ draftId }: { draftId: string | undefined }) {
           <SelectField
             label={messages.location.title}
             error={formState.errors.location_id?.message}
-            choices={[{ value: '', label: messages.form.choose }, ...locations]}
+            choices={[{ value: '', label: messages.form.choose }, ...locations.choices]}
+            hint={locations.hint}
             {...register('location_id')}
           />
           <TextAreaField

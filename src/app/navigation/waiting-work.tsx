@@ -17,6 +17,8 @@ const waitingTasks: Record<WaitingKind, TaskId> = {
   staff_approval: 'approveStaff',
   deduction: 'deductions',
   stock_count: 'stockCounts',
+  incoming_delivery: 'deliveries',
+  delivery_difference: 'deliveries',
 }
 
 export function WaitingWork() {
