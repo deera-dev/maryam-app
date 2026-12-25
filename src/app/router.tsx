@@ -164,5 +164,6 @@ declare module '@tanstack/react-router' {
   interface HistoryState {
     overlay?: string
     staysHome?: boolean
+    comesBack?: boolean
   }
 }
