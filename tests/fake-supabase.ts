@@ -4,11 +4,13 @@ import userEvent, { type UserEvent } from '@testing-library/user-event'
 import { createElement } from 'react'
 import { vi } from 'vitest'
 import { App } from '@/app/app'
+import type { Database } from '@/lib/database.types'
 import { createAppClient } from '@/lib/supabase'
 import type { StaffBrand } from '@/shared/current-staff'
 
 let servers = 0
 export const serverAddress = () => `http://supabase.test:${3000 + servers}`
+export const passwordRequestToken = 'a'.repeat(64)
 const userId = '00000000-0000-4000-8000-000000000001'
 
 export function sampleBrand(changes: Partial<StaffBrand> = {}): StaffBrand {
@@ -33,12 +35,13 @@ const defaults = {
   },
   brands: [sampleBrand()] as StaffBrand[],
   waiting: [] as {
-    kind: 'staff_approval' | 'stock_count' | 'incoming_delivery' | 'delivery_difference'
+    kind: Database['public']['Enums']['waiting_kind']
     amount: number
   }[],
   signIn: { status: 200, error: '' },
   signUp: { status: 201, error: '' },
   changePassword: { status: 200, error: '' },
+  passwordRequest: { status: 200, error: '', state: 'waiting' },
   recordError: { status: 200, id: '30000000-0000-4000-8000-000000000001' },
   offline: false,
   answers: {} as Record<
@@ -92,6 +95,11 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
       if (status !== 200) return [{ error }, status]
       state.account.must_change_password = false
       return [session()]
+    },
+    'POST /functions/v1/forgot-password': () => {
+      const { status, error, state: progress } = state.passwordRequest
+      if (status !== 200) return [{ error }, status]
+      return [{ token: passwordRequestToken, code: '0482', status: progress }]
     },
     'GET /auth/v1/user': () => [user()],
     'POST /auth/v1/logout': () => [null, 204],

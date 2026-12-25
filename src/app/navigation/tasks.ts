@@ -46,6 +46,8 @@ const roleTasks: Record<StaffRole, TaskId[]> = {
 
 const ownerTasks: TaskId[] = ['todayReport', 'todayCash', 'approveStaff']
 
+const ownerOnly = new Set<TaskId>(['passwordRequests'])
+
 const taskGroups: [GroupId, TaskId[]][] = [
   ['reports', ['todayReport', 'todayCash']],
   ['fabric', ['receiveFabric', 'fabrics', 'fabricLots', 'suppliers']],
@@ -76,7 +78,7 @@ const taskGroups: [GroupId, TaskId[]][] = [
       'makePayslip',
     ],
   ],
-  ['settings', ['staff', 'brandSettings']],
+  ['settings', ['staff', 'passwordRequests', 'brandSettings']],
 ]
 
 export function homeTasks({ is_owner, roles }: StaffBrand): TaskId[] {
@@ -93,7 +95,9 @@ export function menuGroups(brand: StaffBrand) {
   return taskGroups
     .map(([group, tasks]) => ({
       group,
-      tasks: managesBrand(brand) ? tasks : tasks.filter((task) => allowed.has(task)),
+      tasks: tasks.filter((task) =>
+        ownerOnly.has(task) ? brand.is_owner : managesBrand(brand) || allowed.has(task),
+      ),
     }))
     .filter(({ tasks }) => tasks.length > 0)
 }

@@ -44,6 +44,9 @@
     },
     "change-password": {
       "verify_jwt": false
+    },
+    "forgot-password": {
+      "verify_jwt": false
     }
   }
 }

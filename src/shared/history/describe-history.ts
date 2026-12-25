@@ -45,7 +45,13 @@ const wholeRecordActions: Partial<Record<HistoryEntry['action'], string>> = {
   void: messages.history.voided,
 }
 
-const unlabelled = new Set(['archived_at', 'voided_at', 'voided_by', 'void_reason'])
+const unlabelled = new Set([
+  'archived_at',
+  'voided_at',
+  'voided_by',
+  'void_reason',
+  'expires_at',
+])
 
 function showValue(value: unknown, column: HistoryColumn, names: Record<string, string>) {
   if (value === null || value === undefined || value === '') return messages.history.empty

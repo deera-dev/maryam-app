@@ -13,7 +13,7 @@ Alur:
 4. Staf masuk dan langsung melihat beranda perannya. Kasir langsung masuk ke layar kasir.
 5. Pertama kali masuk dengan akun asli, panduan singkat 3 sampai 5 langkah menunjukkan tombol peran itu.
 
-Sudah dibuat: daftar, masuk, menunggu disetujui, dan keluar sendiri (`docs/keputusan/2026-12-25-daftar-dan-masuk.md`). Akun cukup dengan nama pengguna (`docs/keputusan/2026-12-25-akun-nama-pengguna.md`) dan kata sandi (`docs/keputusan/2026-12-25-kata-sandi-saja.md`). Di server: Edge Function `sign-up`, `sign-in`, `create-staff`, `set-staff-password`, `change-password`. Kata sandi sementara dari owner wajib diganti saat pertama masuk (`docs/keputusan/2026-12-25-kata-sandi-milik-staf.md`). Kodenya di `src/features/accounts/`.
+Sudah dibuat: daftar, masuk, menunggu disetujui, dan keluar sendiri (`docs/keputusan/2026-12-25-daftar-dan-masuk.md`). Akun cukup dengan nama pengguna (`docs/keputusan/2026-12-25-akun-nama-pengguna.md`) dan kata sandi (`docs/keputusan/2026-12-25-kata-sandi-saja.md`). Di server: Edge Function `sign-up`, `sign-in`, `create-staff`, `set-staff-password`, `change-password`, `forgot-password`. Kata sandi sementara dari owner wajib diganti saat pertama masuk (`docs/keputusan/2026-12-25-kata-sandi-milik-staf.md`). Yang lupa kata sandi meminta dari layar masuk, owner atau developer menyetujui di Staf (`docs/keputusan/2026-12-25-lupa-kata-sandi.md`). Kodenya di `src/features/accounts/`.
 
 Formulir pengaturan brand dan profil, dengan draf otomatis: `docs/keputusan/2026-12-25-formulir-dan-draf.md`. Kodenya di `src/features/brand-settings/` dan `src/shared/drafts/`.
 
@@ -34,6 +34,7 @@ Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, si
 
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
 - **Staf:** cari nama, username. Filter peran, status (aktif, menunggu, arsip), toko. Urutkan nama, tanggal daftar.
+- **Lupa kata sandi:** cari nama, username. Filter status, bawaannya hanya yang menunggu. Urutkan terbaru, terlama.
 - **Riwayat semua data:** cari nama staf, nomor dokumen, kode model. Filter staf, jenis aksi, modul, tanggal, pemberi izin. Urutkan terbaru, terlama.
 
 Selesai kalau:
