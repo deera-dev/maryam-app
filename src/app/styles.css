@@ -19,6 +19,18 @@
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-paper: var(--paper);
+  --color-shade: var(--shade);
+  --color-status-draft: var(--status-draft);
+  --color-status-draft-text: var(--status-draft-text);
+  --color-status-pending: var(--status-pending);
+  --color-status-pending-text: var(--status-pending-text);
+  --color-status-progress: var(--status-progress);
+  --color-status-progress-text: var(--status-progress-text);
+  --color-status-done: var(--status-done);
+  --color-status-done-text: var(--status-done-text);
+  --color-status-voided: var(--status-voided);
+  --color-status-voided-text: var(--status-voided-text);
+  --animate-route-progress: route-progress 1.2s ease-in-out infinite;
   --radius-control: 1rem;
   --radius-card: 1.25rem;
 }
@@ -37,6 +49,31 @@
   --destructive: light-dark(#b3261e, #ff9a8f);
   --border: light-dark(#ebe4e6, #3b3136);
   --paper: #ffffff;
+  --shade: #000000;
+  --status-draft: light-dark(#ece7e9, #3a3236);
+  --status-draft-text: light-dark(#4d4348, #ddd2d7);
+  --status-pending: light-dark(#fbe9b7, #453612);
+  --status-pending-text: light-dark(#5c4300, #f8dc8d);
+  --status-progress: light-dark(#d9e7fb, #17324f);
+  --status-progress-text: light-dark(#123f7a, #b5d3fa);
+  --status-done: light-dark(#d5efdc, #17402a);
+  --status-done-text: light-dark(#0f5128, #a9e5bf);
+  --status-voided: light-dark(#fbdcd9, #541f1b);
+  --status-voided-text: light-dark(#8a1a13, #ffc4bd);
+}
+
+:root[data-text="large"] {
+  font-size: 118.75%;
+}
+
+@keyframes route-progress {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(200%);
+  }
 }
 
 :root[data-theme="light"] {

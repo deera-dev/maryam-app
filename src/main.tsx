@@ -3,10 +3,15 @@ import { createRoot } from 'react-dom/client'
 import { App } from '@/app/app'
 import { parseEnv } from '@/lib/env'
 import { createAppClient } from '@/lib/supabase'
+import { applyDisplayChoice, matchBrowserBar } from '@/shared/display/display-choice'
 import { applyRememberedBrandColor } from '@/shared/theme/use-brand-color'
 import '@/app/styles.css'
 
 applyRememberedBrandColor()
+applyDisplayChoice()
+window
+  .matchMedia('(prefers-color-scheme: dark)')
+  .addEventListener('change', matchBrowserBar)
 
 const env = parseEnv(import.meta.env)
 const client = env ? createAppClient(env) : null

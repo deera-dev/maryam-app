@@ -1,5 +1,5 @@
 export const messages = {
-  app: { name: 'Maryam Premium', loading: 'Sedang dibuka' },
+  app: { name: 'Maryam Premium', loading: 'Sedang dibuka', close: 'Tutup' },
   home: { title: 'Beranda', empty: 'Belum ada tugas' },
   notFound: { title: 'Halaman tidak ada', backHome: 'Ke Beranda' },
   notReady: { title: 'Aplikasi belum siap', body: 'Hubungi admin.' },
@@ -51,6 +51,7 @@ export const messages = {
   },
   newPassword: { title: 'Kata sandi baru', submit: 'Simpan', saved: 'Tersimpan' },
   account: {
+    title: 'Akun',
     signOut: 'Keluar',
     checkAgain: 'Cek lagi',
     waitingTitle: 'Menunggu disetujui',
@@ -71,6 +72,18 @@ export const messages = {
     scanAlt: 'Kotak untuk dipindai aplikasi kode',
     samePhone: 'Aplikasinya di HP ini',
     typeKey: 'Atau tulis kunci ini di aplikasi kode:',
+  },
+  display: {
+    theme: 'Tampilan',
+    themes: { system: 'Ikut HP', light: 'Terang', dark: 'Gelap' },
+    largeText: 'Teks besar',
+  },
+  status: {
+    draft: 'Draf',
+    pending: 'Menunggu',
+    inProgress: 'Diproses',
+    done: 'Selesai',
+    voided: 'Dibatalkan',
   },
   error: {
     generic: 'Ada yang tidak beres. Coba lagi.',

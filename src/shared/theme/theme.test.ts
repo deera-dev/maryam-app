@@ -21,6 +21,11 @@ const textOnSurface = [
   ['muted-foreground', 'background'],
   ['muted-foreground', 'field'],
   ['destructive', 'background'],
+  ['status-draft-text', 'status-draft'],
+  ['status-pending-text', 'status-pending'],
+  ['status-progress-text', 'status-progress'],
+  ['status-done-text', 'status-done'],
+  ['status-voided-text', 'status-voided'],
 ]
 
 it.each(modes.flatMap((mode) => textOnSurface.map((pair) => [mode, ...pair])))(

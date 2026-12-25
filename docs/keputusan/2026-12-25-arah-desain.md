@@ -6,7 +6,8 @@
 
 **Yang ikut diputuskan [Default]:**
 - Huruf Plus Jakarta Sans, dari paket `@fontsource-variable/plus-jakarta-sans` (lisensi OFL), jadi tidak mengunduh dari Google.
-- Mode gelap ikut pengaturan HP. Pilihan Terang dan Gelap menyusul di menu Akun.
+- Mode gelap ikut pengaturan HP. Pilihan Terang, Gelap, dan Teks besar ada di layar Akun, dan diingat di HP itu saja.
+- Tombol kembali di Beranda hanya ditahan di layar sentuh. Di laptop, tombol kembali browser tetap bekerja seperti biasa.
 - Warna brand digelapkan atau dicerahkan otomatis sampai kontrasnya minimal 4,5 banding 1. Tes memeriksa semua pasangan warna di kedua mode.
 - Isian diberi garis tepi, walau contohnya tanpa garis, supaya terlihat di layar HP yang redup.
 
