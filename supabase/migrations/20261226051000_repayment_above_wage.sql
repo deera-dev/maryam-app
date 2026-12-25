@@ -3,6 +3,8 @@ alter table public.wage_payments
   add constraint wage_payments_transfer_amount_check check (transfer_amount + repayment >= 0);
 
 alter table public.planned_repayments add column exceeds_wage boolean not null default false;
+insert into private.secret_columns (table_name, column_name, permission) values
+  ('planned_repayments', 'exceeds_wage', 'view_salary');
 
 create or replace function private.open_pay_lines(brand_id uuid, pays_on date) returns table (
   worker_id uuid,
