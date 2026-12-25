@@ -14,7 +14,7 @@ const roleTasks: Record<StaffRole, TaskId[]> = {
     'suppliers',
     'products',
   ],
-  cutting: ['recordCutting', 'products', 'handToSewing'],
+  cutting: ['recordCutting', 'products'],
   sewing: [
     'handToTailor',
     'receiveSewing',
@@ -44,7 +44,7 @@ const roleTasks: Record<StaffRole, TaskId[]> = {
   ],
 }
 
-const ownerTasks: TaskId[] = ['todayReport', 'todayCash', 'approveStaff']
+const ownerTasks: TaskId[] = ['todayReport', 'todayCash', 'staff']
 
 const ownerOnly = new Set<TaskId>(['passwordRequests'])
 
@@ -53,7 +53,7 @@ const taskGroups: [GroupId, TaskId[]][] = [
   ['reports', ['todayReport', 'todayCash']],
   ['fabric', ['receiveFabric', 'fabrics', 'fabricLots', 'suppliers']],
   ['supplies', ['buySupply', 'useSupply', 'supplies', 'supplyPurchases']],
-  ['production', ['recordCutting', 'products', 'modelCosts', 'handToSewing']],
+  ['production', ['recordCutting', 'modelCosts']],
   [
     'sewing',
     [

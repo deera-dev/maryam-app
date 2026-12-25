@@ -14,7 +14,7 @@ import type { TaskId } from './tasks'
 type WaitingKind = Database['public']['Enums']['waiting_kind']
 
 const waitingTasks: Record<WaitingKind, TaskId> = {
-  staff_approval: 'approveStaff',
+  staff_approval: 'staff',
   password_request: 'passwordRequests',
   deduction: 'deductions',
   unpaid_wage: 'payWages',

@@ -114,10 +114,10 @@ select throws_ok(
   '42501', null, 'prices change only through the function'
 );
 select results_eq(
-  $$ select action::text, after_data ->> 'price', permission_granted_by
+  $$ select action::text, after_data ->> 'size_id' = tests.id('size', 'large')::text, after_data ->> 'price', permission_granted_by
      from public.list_record_history('product_models', tests.id('model', 'first')) where source_table = 'product_prices' $$,
-  $$ values ('update', null, 'owner'), ('create', '275000', 'owner'), ('create', '250000', 'owner') $$,
-  'every change is in the history, with who allowed it'
+  $$ values ('update', true, null, 'owner'), ('create', true, '275000', 'owner'), ('create', false, '250000', 'owner') $$,
+  'every change is in the history, with its size and who allowed it'
 );
 select results_eq(
   $$ select can_edit_photo, can_edit_prices from public.get_product(tests.id('model', 'first')) $$, $$ values (false, true) $$,

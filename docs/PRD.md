@@ -61,10 +61,10 @@ Daftar ini masih contoh dan **[Menunggu om]** untuk dikoreksi sesuai tim Maryam.
 
 | Peran | Pekerjaan utama | Contoh tombol tugas di beranda |
 |---|---|---|
-| Owner | Melihat semua, memberi izin khusus | Laporan hari ini, Kas hari ini, Setujui staf |
+| Owner | Melihat semua, memberi izin khusus | Laporan hari ini, Kas hari ini, Staf |
 | Admin | Mengatur staf dan data master | Staf, Model, Atur biaya model |
 | Gudang bahan | Bahan masuk dan keluar | Terima bahan, Catat potong |
-| Tukang potong / cutting | Catat hasil potong | Catat potong, Serahkan ke jahit |
+| Tukang potong / cutting | Catat hasil potong | Catat potong, Produk |
 | Jahit dan setor | Kirim ke penjahit, terima setoran, upah | Serahkan ke penjahit, Terima setor, Bayar upah |
 | Finishing | Terima setoran, catat hasil kerja per pekerja, lolos dan reject | Terima setor, Catat kerja, Serahkan ke gudang |
 | Kasir | Jual, retur, tutup kas | Jual, Retur, Tutup kas |
