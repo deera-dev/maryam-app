@@ -10,6 +10,9 @@ for (const { name, path, heading } of pages) {
     await page.goto(path)
     await expect(page.getByRole('heading', { name: heading })).toBeVisible()
     await expect(page).toHaveTitle('Maryam Premium')
+    await expect(page.getByRole('link', { name: 'Maryam Premium' })).toBeInViewport({
+      ratio: 1,
+    })
     const width = await page.evaluate(() => ({
       content: document.documentElement.scrollWidth,
       viewport: window.innerWidth,
