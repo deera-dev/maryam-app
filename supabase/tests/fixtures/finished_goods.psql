@@ -1,0 +1,45 @@
+insert into public.locations (id, brand_id, name, kind) values
+  (tests.id('location', 'warehouse'), tests.id('brand', 'a'), 'Warehouse', 'finished_goods_warehouse'),
+  (tests.id('location', 'second'), tests.id('brand', 'a'), 'Store second', 'store'),
+  (tests.id('location', 'fabric'), tests.id('brand', 'a'), 'Fabric room', 'fabric_warehouse');
+insert into auth.users (id, email) values (tests.id('user', 'sender'), 'sender@example.test');
+insert into public.staff (id, company_id, user_id, username, status) values
+  (tests.id('staff', 'sender'), tests.id('company', 'main'), tests.id('user', 'sender'), 'sender', 'active');
+insert into public.staff_brand_roles (company_id, staff_id, brand_id, role) values
+  (tests.id('company', 'main'), tests.id('staff', 'sender'), tests.id('brand', 'a'), 'distribution');
+
+create function tests.goods(color text, quantity integer, size text default 'a', kind text default 'colorway') returns jsonb
+language sql
+as $$
+  select jsonb_build_object(
+    kind || '_id', tests.id(kind, color), 'size_id', tests.id('size', size), 'quantity', quantity
+  )
+$$;
+create function tests.open_stock(
+  opening text, model text, pieces jsonb, location text default 'warehouse', brand text default 'a'
+) returns void language sql
+as $$
+  select public.record_opening_stock(
+    tests.id('opening', opening), tests.id('brand', brand), tests.id('location', location), tests.id('model', model),
+    pieces, ' Shelf two '
+  )
+$$;
+create function tests.on_hand(model text, location text default null) returns text[] language sql
+as $$
+  select array(
+    select concat_ws(' ', color_name, size_name, quantity)
+    from public.list_model_items(tests.id('model', model), case when location is not null then tests.id('location', location) end)
+  )
+$$;
+grant execute on all functions in schema tests to authenticated;
+
+select tests.sign_in_as('no_role');
+select tests.cut(
+  'first',
+  jsonb_build_array(tests.uses('black', 10), tests.uses('white', 5)),
+  jsonb_build_array(
+    tests.pieces('black', 6), tests.pieces('black', 4, 'large'), tests.pieces('white', 5), tests.pieces('white', 3, 'large')
+  )
+);
+select tests.cut('second', jsonb_build_array(tests.uses('white', 2)), jsonb_build_array(tests.pieces('white', 4)));
+reset role;
