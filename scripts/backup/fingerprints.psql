@@ -1,0 +1,10 @@
+select format('select %L, count(*), sum(hashtextextended(rows::text, 0)) from %I.%I as rows', schemas.nspname || '.' || tables.relname, schemas.nspname, tables.relname)
+from pg_class as tables
+join pg_namespace as schemas on schemas.oid = tables.relnamespace
+where tables.relkind = 'r'
+  and (
+    schemas.nspname in ('public', 'private')
+    or (schemas.nspname = 'auth' and tables.relname in ('users', 'identities'))
+  )
+order by schemas.nspname, tables.relname
+\gexec
