@@ -11,12 +11,13 @@ type StockModelPickerProps = {
   modelId: string
   label?: string
   inStockAt?: string
+  picked?: readonly string[]
   error?: string | undefined
   onPick: (modelId: string) => void
 }
 
 export function StockModelPicker(props: StockModelPickerProps) {
-  const { modelId, label = messages.cutting.code, inStockAt, error, onPick } = props
+  const { modelId, label = messages.cutting.code, inStockAt, picked, error } = props
   const client = useClient()
   const { brand } = useCurrentStaff()
   const model = useQuery({
@@ -37,7 +38,8 @@ export function StockModelPicker(props: StockModelPickerProps) {
       loadPage={(page) =>
         listStockModels(client, brand.id, { ...page, in_stock_at: inStockAt })
       }
-      onPick={({ id }) => onPick(id)}
+      picked={picked}
+      onPick={({ id }) => props.onPick(id)}
     >
       {({ code, period_label, main_fabric_name, quantity }) => (
         <>

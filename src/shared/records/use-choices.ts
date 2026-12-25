@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query'
-import { useClient } from '@/lib/supabase'
+import { queryOptions, useQuery, useQueryClient } from '@tanstack/react-query'
+import { type AppClient, useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import type { NameList } from './name-lists'
 
@@ -13,21 +13,39 @@ const cacheKeys: Partial<Record<ChoiceTable, string>> = {
   fabrics: 'fabrics',
 }
 
-export function useChoices(table: ChoiceTable) {
-  const client = useClient()
-  const { brand } = useCurrentStaff()
-  return useQuery({
-    queryKey: [cacheKeys[table] ?? 'names', 'choices', table, brand.id],
+function choicesQuery(client: AppClient, brandId: string, table: ChoiceTable) {
+  return queryOptions({
+    queryKey: [cacheKeys[table] ?? 'names', 'choices', table, brandId],
     queryFn: async () => {
       const { data, error } = await client
         .from(table)
         .select('id, name, archived_at')
-        .eq('brand_id', brand.id)
+        .eq('brand_id', brandId)
         .order('name')
       if (error) throw error
       return data as Choice[]
     },
   })
+}
+
+export function useChoices(table: ChoiceTable) {
+  const client = useClient()
+  const { brand } = useCurrentStaff()
+  return useQuery(choicesQuery(client, brand.id, table))
+}
+
+export function useOnlyChoice() {
+  const client = useClient()
+  const queryClient = useQueryClient()
+  const { brand } = useCurrentStaff()
+
+  return async function findOnlyChoice(table: ChoiceTable) {
+    const choices = await queryClient
+      .ensureQueryData(choicesQuery(client, brand.id, table))
+      .catch(() => [])
+    const [only, ...others] = inUse(choices)
+    return only && others.length === 0 ? only.value : ''
+  }
 }
 
 export function nameOf(choices: Choice[] | undefined, id: string) {

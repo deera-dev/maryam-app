@@ -72,9 +72,9 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Tempat jahit luar, CMT | `sewing_workshop` | Usaha jahit lain yang ikut menjahit potongan, dengan harga sendiri. Tidak ikut gajian Sabtu |
 | Kasbon | `cash_advance` | Pinjaman penjahit atau staf, dipotong saat upah atau gaji |
 | Gaji | `salary` | Bayaran staf: pokok, tunjangan, potongan |
-| HPP / modal per pcs | `cogs` / `unit_cost` | Biaya membuat satu pcs: bahan, alat, upah jahit, puring dan bordir, finishing |
-| Modal sementara | `product_model_cost` | Modal bahan dan alat satu kode model dibagi pcs hasil potong, sebelum upah dan finishing dihitung |
-| Rugi reject | `reject_loss` | Bagian modal per pcs yang berasal dari barang reject akhir |
+| HPP | `cogs` / `unit_cost` | Biaya membuat satu pcs: bahan, alat, upah jahit, puring dan bordir, finishing. Di layar selalu ditulis HPP, bukan modal (keputusan Denny, 26 Des 2026) |
+| HPP sementara | `product_model_cost` | Biaya bahan dan alat satu kode model dibagi pcs hasil potong, sebelum upah dan finishing dihitung |
+| Rugi reject | `reject_loss` | Bagian HPP yang berasal dari barang reject akhir |
 | Nomor dokumen / awalan | `document_number` / `document_prefix` | Misal SJ-2612-0001. Jenisnya `delivery_note`, `receipt`, `payment_slip`, `purchase` |
 | Buku mutasi | `ledger`, tabel berakhiran `_movements` | Tabel yang mencatat setiap kejadian sebagai satu baris |
 | Barang | `product_item` | Satu kode model dalam satu warna dan satu ukuran. Yang dihitung di stok |
@@ -113,7 +113,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Bahan masuk / keluar | `fabric_lot` / `fabric_usage` | Satu pembelian / pemakaian saat potong |
 | Warna bahan, seri warna | `fabric_colorway` | Satu warna dari satu bahan, dengan angka setelah garis miring di kode vendor. Beda dari seri penjualan (`color_set`) |
 | Sisa bahan | `fabric_stock` | Jumlah lot dikurangi yang sudah dipakai |
-| Modal bahan | `fabric_capital` | Total harga bahan yang dibeli, terpakai, dan belum terpakai |
+| Modal bahan | `fabric_capital` | Uang yang tertanam di bahan: total harga yang dibeli, terpakai, dan belum terpakai. Ini tetap disebut modal bahan, karena bukan biaya per pcs |
 | Daftar nama | `name_list` | Data master yang hanya berisi nama: jenis bahan, warna, jenis alat |
 | Model, potongan | `product_model` | Gamis yang punya satu kode model, hasil satu kali potong. Bukan `model` saja, supaya tidak tertukar dengan istilah pemrograman |
 | Warna | `color` | |
@@ -130,7 +130,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Rekening pekerja | `worker_payment_account` | Rekening bank atau dompet digital tempat upah ditransfer |
 | Peran / izin | `role` / `permission` | |
 | Peran staf | `admin`, `fabric_warehouse`, `cutting`, `sewing`, `finishing`, `cashier`, `distribution`, `finance` | Admin, gudang bahan, tukang potong, jahit dan setor, finishing, kasir, distribusi, keuangan. Owner bukan peran, dicatat di `company_owners` |
-| Izin khusus | `view_cost`, `edit_price`, `void_transaction`, `view_salary` | Lihat modal, ubah harga, batalkan transaksi, lihat gaji |
+| Izin khusus | `view_cost`, `edit_price`, `void_transaction`, `view_salary` | Lihat HPP dan modal bahan, ubah harga, batalkan transaksi, lihat gaji |
 | Setujui / tutup / buka lagi akun | `approve_staff` / `close_staff` / `reopen_staff` | |
 | Buatkan akun | `add_staff` | Hanya owner, lewat Edge Function `create-staff` |
 | Ganti kata sandi staf | `reset_staff_password` | Hanya developer, lewat Edge Function `set-staff-password` |

@@ -6,6 +6,7 @@ import { formatNumber, formatRupiah, today } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { refreshRecords } from '@/shared/records/refresh-records'
 import { inUse, useChoices } from '@/shared/records/use-choices'
+import { useLastChoice } from '@/shared/records/use-last-choice'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
 import { FormField } from '@/shared/ui/form-field'
@@ -41,7 +42,8 @@ function PayForm({ lines, onPaid }: { lines: Unpaid[]; onPaid: () => void }) {
   const [chosen, setChosen] = useState('')
   const [day, setDay] = useState(today())
   const [isChecked, setChecked] = useState(false)
-  const account = chosen || (choices.length === 1 ? (choices[0]?.value ?? '') : '')
+  const { likelyChoice, keepChoice } = useLastChoice('wage-account')
+  const account = chosen || likelyChoice(choices)
   const isValid = account !== '' && day !== '' && day <= today()
   const paying = useMutation({
     mutationFn: () =>
@@ -51,6 +53,7 @@ function PayForm({ lines, onPaid }: { lines: Unpaid[]; onPaid: () => void }) {
         paid_on: day,
       }),
     onSuccess: () => {
+      keepChoice(account)
       onPaid()
       toast(texts.paid)
     },

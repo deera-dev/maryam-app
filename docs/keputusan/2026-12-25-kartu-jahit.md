@@ -3,7 +3,7 @@
 Langkah kedua dan ketiga pindahan Doubleco (`2026-12-25-pindahan-doubleco.md`).
 
 ## Kartu
-- Satu ikat jadi satu kartu, satu ukuran. Isi tiap ikat ditulis berderet, misal `12 12 9`, sama seperti di Doubleco.
+- Satu ikat jadi satu kartu, satu ukuran. Isi tiap ikat ditulis berderet, misal `12 12 9`, sama seperti di Doubleco. Sejak 26 Des 2026 cukup tulis isi satu ikat, semua ukuran langsung dibagi (`2026-12-26-kerja-cepat.md`).
 - Isi kartu diambil dari hasil potong, dan jumlahnya tidak bisa melebihi yang tersisa.
 - **[Default]** Satu ikat boleh berisi semua warna atau satu warna, dipilih saat membuat kartu. Kalau semua warna, pcs per warna dibagi menurut sisa tiap warna. Kartu terakhir mengambil sisanya, jadi total per warna selalu pas dengan hasil potong.
 - Nomor kartu `KJ-2612-0001`, mengikuti nomor dokumen lain. QR berisi nomor itu saja, jadi kartu lama Doubleco berbentuk sama.

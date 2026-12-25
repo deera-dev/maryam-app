@@ -1,17 +1,15 @@
-import { useQuery } from '@tanstack/react-query'
-import { useClient } from '@/lib/supabase'
+import { queryOptions, useQuery } from '@tanstack/react-query'
+import { type AppClient, useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 
-export function useStockLocations() {
-  const client = useClient()
-  const { brand } = useCurrentStaff()
-  return useQuery({
-    queryKey: ['locations', 'stock', brand.id],
+export function stockLocationsQuery(client: AppClient, brandId: string) {
+  return queryOptions({
+    queryKey: ['locations', 'stock', brandId],
     queryFn: async () => {
       const { data, error } = await client
         .from('locations')
         .select('id, name, kind, archived_at')
-        .eq('brand_id', brand.id)
+        .eq('brand_id', brandId)
         .neq('kind', 'fabric_warehouse')
         .order('kind')
         .order('name')
@@ -19,4 +17,10 @@ export function useStockLocations() {
       return data
     },
   })
+}
+
+export function useStockLocations() {
+  const client = useClient()
+  const { brand } = useCurrentStaff()
+  return useQuery(stockLocationsQuery(client, brand.id))
 }

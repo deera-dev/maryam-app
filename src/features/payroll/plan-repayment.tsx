@@ -10,6 +10,7 @@ import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
 import { MoneyField } from '@/shared/ui/money-field'
 import { type PayLine, planRepayment } from './payroll-requests'
+import { repaymentLimits } from './repayment-limits'
 
 const texts = messages.payroll
 
@@ -18,9 +19,7 @@ export function PlanRepayment({ line, payday }: { line: PayLine; payday: string 
   const queryClient = useQueryClient()
   const { brand } = useCurrentStaff()
   const [typed, setTyped] = useState(line.repayment ? String(line.repayment) : '')
-  const owed = line.balance_after + line.repayment
-  const wage = line.sewing_wage + line.additions - line.deductions
-  const most = Math.max(Math.min(owed, wage), 0)
+  const { owed, most } = repaymentLimits(line)
   const amount = Number(typed)
   const saving = useMutation({
     mutationFn: () =>

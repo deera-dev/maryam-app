@@ -125,6 +125,7 @@ Setiap isian dan formulir selalu punya draf, supaya kalau tidak sengaja tertutup
 - Semua teks di `src/shared/messages.ts`.
 - Satu kata kerja per tombol: Simpan, Kirim, Bayar, Batal.
 - Istilah gudang dan toko dari `glossary.md`.
+- Biaya per kode model atau per pcs ditulis **HPP**, bukan modal (Denny, 26 Des 2026: "kata yang lebih sering dipakai disini adalah HPP ya"). **Modal bahan** tetap, artinya uang yang masih tertanam di kain. Pencarian utama mengenali keduanya.
 - Error bilang apa yang terjadi.
 - Setelah simpan: "Tersimpan".
 - Dilarang: "Berhasil!", "Mohon maaf", "Silakan", emoji, tanda seru.

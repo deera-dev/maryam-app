@@ -1,4 +1,6 @@
-# Fitur: Modal per pcs (HPP)
+# Fitur: HPP (modal per pcs)
+
+Di layar selalu ditulis HPP. Kata modal di bawah ini artinya sama (`docs/glossary.md`).
 
 Diambil dari `docs/PRD.md` bagian 4.5. Kalau alur atau tabel berubah, perbarui file ini dan PRD di PR yang sama.
 

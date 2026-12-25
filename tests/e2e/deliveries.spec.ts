@@ -29,6 +29,8 @@ test('goods go from the warehouse to a store, one of them missing', async ({
   await page.getByLabel('Dari', { exact: true }).selectOption('Gudang jadi')
   await page.getByLabel('Ke', { exact: true }).selectOption('Toko 1')
   await pickModel('W-001-WLF')
+  await expectToFit(page, testInfo, 'delivery-picker')
+  await page.getByRole('button', { name: 'Selesai, 1 dipilih' }).click()
   await page.getByRole('button', { name: 'Isi semua yang ada' }).click()
   await expect(black.getByLabel('Midi')).toHaveValue('5')
   await expectToFit(page, testInfo, 'delivery-new')
