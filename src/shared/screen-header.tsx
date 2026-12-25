@@ -14,7 +14,7 @@ export function ScreenHeader(props: ScreenHeaderProps) {
   return (
     <header
       className={cn(
-        'relative flex flex-col items-start gap-2 text-on-satin before:satin before:-top-16 before:-z-10 before:absolute before:left-(--satin-start,-1.25rem) before:w-screen before:rounded-b-[2.5rem] before:bg-satin lg:before:left-(--satin-start,-3rem)',
+        'relative flex flex-col items-start gap-2 text-on-satin before:satin before:-top-16 before:-z-10 before:absolute before:left-(--satin-start,calc(var(--gutter)*-1)) before:w-screen before:rounded-b-[2.5rem] before:bg-satin',
         back ? 'pt-0' : 'pt-3',
         holdsSearch ? 'before:-bottom-25' : 'pb-8 before:bottom-0',
       )}

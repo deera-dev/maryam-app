@@ -5,7 +5,7 @@ import { useCurrentStaff } from '@/shared/current-staff'
 import { ListScreen } from '@/shared/list/list-screen'
 import { messages } from '@/shared/messages'
 import { RecordRow, rowClasses } from '@/shared/records/record-row'
-import { RoleOnly } from '@/shared/records/role-only'
+import { BackLink, RoleOnly } from '@/shared/records/role-only'
 import { statusFilter } from '@/shared/records/status-filter'
 import { Button } from '@/shared/ui/button'
 import { listSizes } from './master-requests'
@@ -22,6 +22,7 @@ export function SizesPage() {
         key={brand.id}
         screen="sizes"
         title={texts.title}
+        back={<BackLink to="/settings">{messages.settings.title}</BackLink>}
         searchLabel={texts.search}
         sorts={texts.sorts}
         filters={[statusFilter]}

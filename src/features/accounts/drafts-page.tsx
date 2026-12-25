@@ -7,6 +7,7 @@ import { ListScreen } from '@/shared/list/list-screen'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
 import { rowClasses } from '@/shared/records/record-row'
+import { BackLink } from '@/shared/records/role-only'
 import { listDrafts } from './draft-list'
 
 const texts = messages.drafts
@@ -26,6 +27,7 @@ export function DraftsPage() {
       screen="drafts"
       icon="clipboard"
       title={texts.title}
+      back={<BackLink to="/account">{messages.account.title}</BackLink>}
       searchLabel={texts.search}
       sorts={texts.sorts}
       filters={filters}

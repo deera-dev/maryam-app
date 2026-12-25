@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { messages } from '@/shared/messages'
 import { RecordRow, rowClasses } from '@/shared/records/record-row'
-import { type PageLink, RoleOnly } from '@/shared/records/role-only'
+import { BackLink, type PageLink, RoleOnly } from '@/shared/records/role-only'
 import { ScreenHeader } from '@/shared/screen-header'
 
 const pages: (PageLink & { name: string })[] = [
@@ -33,7 +33,10 @@ export function SettingsPage() {
   return (
     <RoleOnly title={messages.settings.title}>
       <section className="flex flex-col gap-6 pb-6">
-        <ScreenHeader title={messages.settings.title} />
+        <ScreenHeader
+          title={messages.settings.title}
+          back={<BackLink to="/menu">{messages.nav.menu}</BackLink>}
+        />
         <ul className="panel max-w-xl overflow-hidden px-4">
           {pages.map(({ name, ...page }) => (
             <li key={name} className="border-b last:border-b-0">

@@ -1,5 +1,10 @@
 export const messages = {
-  app: { name: 'Maryam Premium', loading: 'Sedang dibuka', close: 'Tutup' },
+  app: {
+    name: 'Maryam Premium',
+    loading: 'Sedang dibuka',
+    close: 'Tutup',
+    back: 'Kembali',
+  },
   home: {
     greeting: 'Halo, {name}',
     question: 'Mau catat apa sekarang?',
@@ -133,6 +138,22 @@ export const messages = {
     firstTitle: 'Ganti kata sandi dulu',
     firstBody:
       'Kata sandi dari owner hanya untuk masuk pertama kali. Buat yang baru, dan jangan beri tahu siapa pun.',
+  },
+  install: {
+    title: 'Pasang di HP',
+    steps: {
+      iphone: [
+        'Di Safari, buka menu halaman, lalu pilih Bagikan.',
+        'Geser ke bawah, pilih Tambah ke Layar Utama.',
+        'Nyalakan Buka sebagai App Web, lalu tekan Tambah.',
+        'Buka ikon Maryam di layar utama, lalu masuk sekali lagi.',
+      ],
+      android: [
+        'Buka menu titik tiga di browser.',
+        'Pilih Instal aplikasi atau Tambahkan ke layar utama.',
+        'Tekan Instal, lalu buka ikon Maryam di layar utama.',
+      ],
+    },
   },
   display: {
     theme: 'Tampilan',
