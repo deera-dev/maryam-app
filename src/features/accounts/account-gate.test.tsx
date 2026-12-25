@@ -34,6 +34,7 @@ it('offers a retry when the account cannot be read', async () => {
   expect(
     await screen.findByRole('heading', { name: /Internet putus/ }, { timeout: 8000 }),
   ).toBeVisible()
+  expect(screen.getByRole('button', { name: 'Keluar' })).toBeVisible()
   server.state.offline = false
   await user.click(screen.getByRole('button', { name: 'Coba lagi' }))
   expect(await screen.findByRole('heading', { name: 'Beranda' })).toBeVisible()

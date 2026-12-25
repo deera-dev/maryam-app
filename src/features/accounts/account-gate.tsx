@@ -31,7 +31,9 @@ function AccountStatus({ userId }: { userId: string }) {
 
   if (account.data === undefined) {
     return account.isError ? (
-      <RetryMessage error={account.error} onRetry={() => account.refetch()} />
+      <RetryMessage error={account.error} onRetry={() => account.refetch()}>
+        <SignOutButton />
+      </RetryMessage>
     ) : (
       <Loading />
     )
