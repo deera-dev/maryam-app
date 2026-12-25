@@ -1384,6 +1384,8 @@ export const messages = {
       balance_differs: 'Sisa kasbonnya tidak sama dengan di Doubleco.',
       slip_differs: 'Isi nota ini tidak sama dengan di Doubleco.',
       open_wage_differs: 'Upah yang belum dikunci tidak sama dengan di Doubleco.',
+      card_wage_differs:
+        'Upah kartu ini tidak cocok dengan tarif atau harga yang berlaku.',
       cards_differ: 'Isi kartu ini tidak sama dengan di Doubleco.',
       cut_differs: 'Hasil potongnya tidak sama dengan di Doubleco.',
     },

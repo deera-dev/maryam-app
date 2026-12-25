@@ -1,6 +1,6 @@
 begin;
 \ir fixtures/two_brands.psql
-select plan(24);
+select plan(25);
 
 insert into public.document_prefixes (brand_id, document_type, prefix)
 select tests.id('brand', name), 'sewing_card', 'KJ' from unnest(array['a', 'b']) as name;
@@ -14,7 +14,7 @@ create function tests.old_data() returns jsonb language sql as $$
       jsonb_build_object('id', tests.id('old', 'gone'), 'code', '901', 'name', 'Gone Example', 'status', 'left', 'inactive_since', '2026-11-01T00:00:00Z', 'created_at', '2026-10-01T00:00:00Z')
     ),
     'cmt_vendors', jsonb_build_array(
-      jsonb_build_object('id', tests.id('old', 'cmt'), 'code', 'cmt 9', 'name', 'Workshop Example', 'is_active', true, 'rate_s', 1000, 'rate_m', 0, 'rate_l', 3000, 'created_at', '2026-12-10T00:00:00Z')
+      jsonb_build_object('id', tests.id('old', 'cmt'), 'code', 'cmt 9', 'name', 'Workshop Example', 'is_active', true, 'rate_s', 1200, 'rate_m', 0, 'rate_l', 3000, 'created_at', '2026-12-10T00:00:00Z')
     ),
     'wage_rates', '[{"wage_category": "S", "amount": 1100, "effective_from": "2026-01-01"}, {"wage_category": "M", "amount": 2100, "effective_from": "2026-01-01"}]'::jsonb,
     'payroll_periods', jsonb_build_array(
@@ -132,6 +132,11 @@ select results_eq(
   array['order_number 101']::text[],
   'a number that cannot be read is found'
 );
+select results_eq(
+  $$ select tests.problems(tests.edited('sewing_cards', 3, '{"wage_rate": 1500}')) $$,
+  array['card_wage_differs KJ-2612-0003']::text[],
+  'a card with a wage of its own is found'
+);
 reset role;
 insert into public.workers (id, brand_id, code, name) values (tests.id('worker', 'new'), tests.id('brand', 'a'), 'T-9', 'Someone else');
 select tests.sign_in_as('owner');
@@ -152,8 +157,8 @@ select results_eq(
 );
 select results_eq(
   $$ select concat_ws('|', level, amount, sewing_workshop_id is null, effective_from) from public.wage_rates
-     where brand_id = tests.id('brand', 'a') order by sewing_workshop_id nulls first, level $$,
-  array['easy|1100|t|2026-01-01', 'medium|2100|t|2026-01-01', 'easy|1000|f|2026-12-05', 'hard|3000|f|2026-12-05'],
+     where brand_id = tests.id('brand', 'a') order by sewing_workshop_id nulls first, level, effective_from $$,
+  array['easy|1100|t|2026-01-01', 'medium|2100|t|2026-01-01', 'easy|1000|f|2026-12-05', 'easy|1200|f|2026-12-10', 'hard|3000|f|2026-12-10'],
   'wage rates and prices come along'
 );
 select results_eq(

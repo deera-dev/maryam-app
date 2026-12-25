@@ -212,19 +212,40 @@ begin
   insert into public.wage_rates (brand_id, sewing_workshop_id, level, amount, effective_from)
   select write_doubleco_masters.brand_id, null, private.level_of(old.wage_category), old.amount, old.effective_from
   from pg_temp.old_rates as old
-  union all
+  on conflict do nothing;
+
+  insert into public.wage_rates (brand_id, sewing_workshop_id, level, amount, effective_from)
+  with paid as (
+    select
+      cards.cmt_vendor_id, private.level_of(cards.wage_category) as level, cards.cmt_rate as amount,
+      least(cards.taken_on, cards.submitted_on) as day,
+      lag(cards.cmt_rate) over (
+        partition by cards.cmt_vendor_id, cards.wage_category
+        order by least(cards.taken_on, cards.submitted_on), cards.number
+      ) as earlier_amount
+    from pg_temp.old_cards as cards where cards.cmt_vendor_id is not null
+  )
+  select write_doubleco_masters.brand_id, paid.cmt_vendor_id, paid.level, paid.amount, paid.day
+  from paid where paid.amount is distinct from paid.earlier_amount
+  on conflict do nothing;
+
+  insert into public.wage_rates (brand_id, sewing_workshop_id, level, amount, effective_from)
   select
     write_doubleco_masters.brand_id, old.id, prices.level::public.wage_level, prices.amount,
-    least(
-      (old.created_at at time zone 'Asia/Jakarta')::date,
-      (select min(cards.taken_on) from pg_temp.old_cards as cards where cards.cmt_vendor_id = old.id)
-    )
+    greatest((old.created_at at time zone 'Asia/Jakarta')::date, last_paid.effective_from + 1, (
+      select max(cards.taken_on) + 1 from pg_temp.old_cards as cards
+      where cards.cmt_vendor_id = old.id and private.level_of(cards.wage_category) = prices.level::public.wage_level
+    ))
   from pg_temp.old_workshops as old
   cross join lateral (
     values ('easy', old.rate_s), ('medium', old.rate_m), ('hard', old.rate_l)
   ) as prices (level, amount)
-  where prices.amount > 0
-  on conflict do nothing;
+  left join lateral (
+    select rates.amount, rates.effective_from from public.wage_rates as rates
+    where rates.sewing_workshop_id = old.id and rates.level = prices.level::public.wage_level
+    order by rates.effective_from desc limit 1
+  ) as last_paid on true
+  where prices.amount > 0 and prices.amount is distinct from last_paid.amount;
 
   insert into public.sizes (brand_id, name, sort_order, created_at, archived_at)
   select
@@ -495,6 +516,13 @@ begin
   from pg_temp.old_cards as cards
   left join private.sewing_card_details as kept on kept.id = cards.id
   where (cards.quantity, cards.submitted_on) is distinct from (kept.quantity, kept.handed_in_on)
+  union all
+  select 'card_wage_differs', cards.number
+  from public.sewing_cards as cards
+  join pg_temp.old_cards as old on old.id = cards.id
+  where cards.wage_payment_id is null
+    and cards.wage_rate is distinct from
+      private.sewing_wage_on(cards.product_model_id, cards.sewing_workshop_id, cards.taken_on)
   union all
   select 'cut_differs', models.code
   from public.product_models as models
