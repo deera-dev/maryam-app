@@ -14,7 +14,8 @@ DATABASE_URL=$address run_psql "$work" dump.psql
 [ -s "$work/content/versions.txt" ] || { echo "The database has no migrations." >&2; exit 1; }
 
 while read -r version; do
-  cp "$root/supabase/migrations/${version}_"*.sql "$work/content/migrations/"
+  cp "$root/supabase/migrations/${version}_"*.sql "$work/content/migrations/" 2> /dev/null ||
+    { echo "The database has migration $version, but the code does not. Finish installing it, then run again." >&2; exit 1; }
 done < "$work/content/versions.txt"
 
 tar -C "$work/content" -c . | crypt --symmetric --cipher-algo AES256 --output "$target"
