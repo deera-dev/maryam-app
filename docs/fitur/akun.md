@@ -15,6 +15,8 @@ Alur:
 
 Sudah dibuat: daftar, masuk, lupa kata sandi, menunggu disetujui, dan keluar sendiri (`docs/keputusan/2026-12-25-daftar-dan-masuk.md`). Masuk cukup dengan kata sandi (`docs/keputusan/2026-12-25-kata-sandi-saja.md`). Kodenya di `src/features/accounts/`.
 
+Formulir pengaturan brand dan profil, dengan draf otomatis: `docs/keputusan/2026-12-25-formulir-dan-draf.md`. Kodenya di `src/features/brand-settings/` dan `src/shared/drafts/`.
+
 Beranda dan menu per peran: `docs/keputusan/2026-12-25-beranda-dan-menu.md`. Kodenya di `src/app/navigation/`.
 
 Layar Staf: `src/features/staff/`, daftar, detail, setujui, peran, toko, izin khusus, tutup dan buka lagi akun, dan tab Riwayat. Aturannya di `docs/keputusan/2026-12-25-staf-daftar-dan-riwayat.md`.

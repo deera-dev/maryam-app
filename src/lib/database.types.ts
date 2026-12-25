@@ -928,6 +928,7 @@ export type Database = {
           updated_at: string
         }[]
       }
+      order_sizes: { Args: { brand_id: string; size_ids: string[] }; Returns: undefined }
       record_error: {
         Args: {
           app_version?: string
@@ -952,9 +953,64 @@ export type Database = {
         }
         Returns: string
       }
+      save_brand_settings: {
+        Args: {
+          address: string
+          brand_id: string
+          document_footer: string
+          draft_id?: string
+          editing_key?: string
+          name: string
+          prefixes: Json
+          primary_color: string
+          session_timeout_minutes: number
+          whatsapp_number: string
+        }
+        Returns: undefined
+      }
       save_draft: {
         Args: { content?: Json; draft_id: string; editing_key: string }
         Returns: string
+      }
+      save_location: {
+        Args: {
+          address: string
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          kind: Database['public']['Enums']['location_kind']
+          location_id: string
+          name: string
+        }
+        Returns: undefined
+      }
+      save_profile: {
+        Args: {
+          birth_date?: string
+          draft_id?: string
+          editing_key?: string
+          full_name: string
+          phone: string
+        }
+        Returns: undefined
+      }
+      save_size: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          name: string
+          size_id: string
+        }
+        Returns: undefined
+      }
+      set_location_archived: {
+        Args: { archived: boolean; location_id: string }
+        Returns: undefined
+      }
+      set_size_archived: {
+        Args: { archived: boolean; size_id: string }
+        Returns: undefined
       }
       set_staff_access: {
         Args: {

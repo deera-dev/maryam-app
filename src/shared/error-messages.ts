@@ -15,6 +15,8 @@ const byCode: Record<string, string> = {
   SF001: messages.error.staffNeedsRole,
   SF002: messages.error.staffAlreadyChanged,
   SF003: messages.error.ownAccess,
+  DR001: messages.error.draftTaken,
+  DR002: messages.error.draftGone,
 }
 
 const connectionErrors = ['AuthRetryableFetchError', 'FunctionsFetchError']
@@ -24,16 +26,21 @@ function readField(error: unknown, field: 'code' | 'name' | 'message') {
   return String((error as Record<string, unknown>)[field])
 }
 
-export function describeError(error: unknown): string {
-  const known = byCode[readField(error, 'code')]
-  if (known) return known
-  if (
+export function readErrorCode(error: unknown) {
+  return readField(error, 'code')
+}
+
+export function isConnectionError(error: unknown) {
+  return (
     connectionErrors.includes(readField(error, 'name')) ||
     /failed to fetch|load failed|networkerror/i.test(readField(error, 'message'))
-  ) {
-    return messages.error.offline
-  }
-  return messages.error.generic
+  )
+}
+
+export function describeError(error: unknown): string {
+  const known = byCode[readErrorCode(error)]
+  if (known) return known
+  return isConnectionError(error) ? messages.error.offline : messages.error.generic
 }
 
 export function isExpectedError(error: unknown) {

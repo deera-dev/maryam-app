@@ -1,3 +1,5 @@
+import { Link } from '@tanstack/react-router'
+import { ChevronRight } from 'lucide-react'
 import { useId } from 'react'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { themeChoices, useDisplayChoice } from '@/shared/display/display-choice'
@@ -14,6 +16,10 @@ export function AccountPage() {
   return (
     <ScreenMessage title={messages.account.title} body={username}>
       <div className="w-full max-w-sm border-t">
+        <Link to="/account/profile" className={rowClasses}>
+          <span className="font-semibold">{messages.profile.title}</span>
+          <ChevronRight aria-hidden className="size-5 shrink-0 text-muted-foreground" />
+        </Link>
         {chooseBrand ? (
           <ChoiceRow
             name="brand"

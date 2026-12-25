@@ -72,6 +72,22 @@ const routeTree = rootRoute.addChildren([
           'AccountPage',
         ),
       }),
+      createRoute({
+        getParentRoute: () => shellRoute,
+        path: '/account/profile',
+        component: lazyRouteComponent(
+          () => import('@/features/accounts/profile-page'),
+          'ProfilePage',
+        ),
+      }),
+      createRoute({
+        getParentRoute: () => shellRoute,
+        path: '/settings/brand',
+        component: lazyRouteComponent(
+          () => import('@/features/brand-settings/brand-settings-page'),
+          'BrandSettingsPage',
+        ),
+      }),
     ]),
   ]),
   createRoute({

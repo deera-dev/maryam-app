@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import type { TaskId } from './tasks'
 
 const taskPages: Partial<Record<TaskId, LinkProps['to']>> = {
+  brandSettings: '/settings/brand',
   approveStaff: '/staff',
   staff: '/staff',
 }

@@ -1,0 +1,152 @@
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useMutation } from '@tanstack/react-query'
+import { useEffect, useState } from 'react'
+import { type DefaultValues, type Path, useForm } from 'react-hook-form'
+import { toast } from 'sonner'
+import { describeError, readErrorCode } from '@/shared/error-messages'
+import { messages } from '@/shared/messages'
+import { Button } from '@/shared/ui/button'
+import { FormError } from '@/shared/ui/form-error'
+import { ConflictNote, ContinuedBar } from './draft-bar'
+import { continueDraft, mergeChanges } from './draft-content'
+import type { DraftFormProps, ReopenForm } from './draft-form'
+import type { DraftContent, DraftServer, OpenedDraft } from './draft-server'
+import { FormBody } from './form-body'
+import { describeStatus, useDraftKeeper } from './use-draft-keeper'
+
+type EditedFormProps<Values extends DraftContent, Output> = DraftFormProps<
+  Values,
+  Output
+> & {
+  server: DraftServer
+  editingKey: string
+  latest: Values
+  draft: OpenedDraft | null
+  onReopen: ReopenForm
+}
+
+export function EditedForm<Values extends DraftContent, Output>(
+  props: EditedFormProps<Values, Output>,
+) {
+  const { target, server, editingKey, latest, draft, rules, labels, duplicate } = props
+  const { load, save, onSaved, onReopen, children } = props
+  const { keeper, status } = useDraftKeeper(server, draft, latest)
+  const [start] = useState(() => continueDraft(latest, draft))
+  const [known, setKnown] = useState(latest)
+  const [conflicts, setConflicts] = useState(start.conflicts)
+  const form = useForm<Values, unknown, Output>({
+    resolver: zodResolver(rules),
+    defaultValues: start.values as DefaultValues<Values>,
+  })
+
+  useEffect(
+    () =>
+      form.subscribe({
+        formState: { values: true },
+        callback: ({ values }) => keeper.change({ ...values }),
+      }),
+    [form, keeper],
+  )
+
+  useEffect(() => {
+    if (status === 'taken') {
+      toast(messages.draft.takenOver)
+      onReopen('watch', keeper.id)
+    }
+    if (status === 'gone') {
+      toast(messages.draft.gone)
+      onReopen('edit')
+    }
+  }, [status, keeper, onReopen])
+
+  async function mergeLatest() {
+    if (!target.recordId) return { clean: true }
+    const newest = await load()
+    const merged = mergeChanges(known, form.getValues(), newest)
+    setKnown(newest)
+    setConflicts(merged.conflicts)
+    for (const field of Object.keys(newest)) {
+      form.setValue(field as Path<Values>, merged.values[field] as never)
+    }
+    return { clean: merged.conflicts.length === 0 }
+  }
+
+  const submit = useMutation({
+    networkMode: 'always',
+    mutationFn: async () => {
+      const key = await keeper.settle()
+      const { clean } = await mergeLatest()
+      if (!clean) return false
+      const values = await rules.parseAsync(form.getValues())
+      await save(values, key.draft_id ? { ...key, editing_key: editingKey } : {})
+      return true
+    },
+    onSuccess: async (saved) => {
+      if (!saved) return
+      keeper.finish()
+      toast(messages.form.saved)
+      await onSaved()
+      onReopen('edit')
+    },
+    onError: (error) => {
+      if (duplicate && readErrorCode(error) === '23505') {
+        form.setError(
+          duplicate.field as unknown as Path<Values>,
+          { message: duplicate.message },
+          { shouldFocus: true },
+        )
+      }
+    },
+  })
+
+  const discard = useMutation({
+    networkMode: 'always',
+    mutationFn: () => keeper.discard(),
+    onSuccess: () => {
+      const typed = { ...form.getValues() }
+      onReopen('edit')
+      toast(messages.draft.discarded, {
+        action: {
+          label: messages.draft.undo,
+          onClick: () => {
+            const draftId = crypto.randomUUID()
+            server
+              .start(draftId, typed, known)
+              .then(() => onReopen('edit', draftId))
+              .catch((error) => toast(describeError(error)))
+          },
+        },
+      })
+    },
+  })
+
+  const isDuplicate = duplicate && readErrorCode(submit.error) === '23505'
+  return (
+    <FormBody
+      onSubmit={form.handleSubmit(() => submit.mutate())}
+      disabled={submit.isPending || discard.isPending}
+      bar={
+        <>
+          {draft ? (
+            <ContinuedBar draft={draft} onDiscard={() => discard.mutate()} />
+          ) : null}
+          <ConflictNote
+            fields={conflicts.map((field) => ({
+              label: labels[field],
+              latest: known[field] ?? '',
+            }))}
+          />
+        </>
+      }
+    >
+      {children(form)}
+      <FormError error={isDuplicate ? null : (submit.error ?? discard.error)} />
+      <Button type="submit" pending={submit.isPending}>
+        {messages.form.save}
+      </Button>
+      <p role="status" className="min-h-6 text-muted-foreground">
+        {describeStatus(status)}
+      </p>
+    </FormBody>
+  )
+}
