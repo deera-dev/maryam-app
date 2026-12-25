@@ -1948,6 +1948,148 @@ export type Database = {
           },
         ]
       }
+      supply_usage_lots: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          quantity: number
+          supply_lot_id: string
+          supply_usage_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          quantity: number
+          supply_lot_id: string
+          supply_usage_id: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          quantity?: number
+          supply_lot_id?: string
+          supply_usage_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'supply_usage_lots_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'supply_usage_lots_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'supply_usage_lots_supply_lot_id_brand_id_fkey'
+            columns: ['supply_lot_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'supply_lots'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'supply_usage_lots_supply_usage_id_brand_id_fkey'
+            columns: ['supply_usage_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'supply_usages'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      supply_usages: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          note: string | null
+          product_model_id: string
+          quantity: number
+          supply_id: string
+          used_on: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          note?: string | null
+          product_model_id: string
+          quantity: number
+          supply_id: string
+          used_on: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          note?: string | null
+          product_model_id?: string
+          quantity?: number
+          supply_id?: string
+          used_on?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'supply_usages_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'supply_usages_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'supply_usages_product_model_id_brand_id_fkey'
+            columns: ['product_model_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_models'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'supply_usages_supply_id_brand_id_fkey'
+            columns: ['supply_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'supplies'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'supply_usages_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -2054,6 +2196,16 @@ export type Database = {
           void_reason: string
           voided_at: string
           voided_by_name: string
+        }[]
+      }
+      get_product_model_cost: {
+        Args: { product_model_id: string }
+        Returns: {
+          fabric_cost: number
+          pieces: number
+          supply_cost: number
+          total_cost: number
+          unit_cost: number
         }[]
       }
       get_purchase: {
@@ -2401,6 +2553,30 @@ export type Database = {
           voided_at: string
         }[]
       }
+      list_supply_usages: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_product_model_id?: string
+          only_supply_id?: string
+          page_size?: number
+        }
+        Returns: {
+          can_void: boolean
+          created_by_name: string
+          id: string
+          model_code: string
+          note: string
+          own_void_until: string
+          product_model_id: string
+          quantity: number
+          sources: Json
+          supply_id: string
+          supply_name: string
+          unit: Database['public']['Enums']['supply_unit']
+          used_on: string
+        }[]
+      }
       my_account: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -2540,6 +2716,18 @@ export type Database = {
           total_price: number
         }
         Returns: string
+      }
+      record_supply_usages: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          note?: string
+          product_model_id: string
+          usages: Json
+          used_on: string
+        }
+        Returns: undefined
       }
       reopen_staff: {
         Args: { staff_id: string }
@@ -2751,6 +2939,10 @@ export type Database = {
         Returns: undefined
       }
       void_purchase: { Args: { purchase_id: string; reason: string }; Returns: undefined }
+      void_supply_usage: {
+        Args: { reason: string; supply_usage_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       audit_action:

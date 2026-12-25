@@ -4,10 +4,11 @@ Diambil dari `docs/PRD.md` bagian 4.3. Kalau alur atau tabel berubah, perbarui f
 
 Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan, arsip, batal dengan alasan, satu kejadian satu RPC). Tanda [Default], [Saran], dan [Menunggu om] artinya sama dengan di PRD.
 
-Dipakai: admin produksi. Minggu 2.
+Dipakai: admin produksi. Minggu 2 (alat dan pembeliannya), minggu 3 (pemakaiannya).
 
 - Catat pembelian alat: nama alat, jumlah, satuan, total harga, supplier, tanggal, tunai atau tempo. Satu pembelian berisi satu alat **[Default]**.
-- Catat pemakaian alat per kode model, misal benang untuk W-001-WLF. Dibuat bersama kode model di minggu 3.
+- Catat pemakaian alat per kode model, misal benang untuk W-001-WLF. Beberapa alat bisa dicatat sekaligus untuk satu kode model. Dicatat admin dan owner **[Default]**.
+- Pemakaian yang salah dibatalkan dengan alasan, aturannya sama dengan pembelian. Potongan yang dibatalkan mengembalikan alatnya juga.
 - Sisa alat. Alat ditandai Menipis kalau sisanya sudah sampai batas minimum, dan Habis kalau nol **[Default: batas minimum diisi per alat, boleh kosong]**.
 - Modal alat per kode model.
 
