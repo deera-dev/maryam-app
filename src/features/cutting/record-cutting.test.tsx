@@ -56,7 +56,7 @@ it('records a cut from the oldest lots, with its pieces per color and size', asy
       ],
     }),
   )
-  await waitFor(() => expect(user.history.location.pathname).toMatch(/^\/models\//))
+  await waitFor(() => expect(user.history.location.pathname).toMatch(/^\/products\//))
 })
 
 it('lets someone divide the lots by hand, and go back', async () => {

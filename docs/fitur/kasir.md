@@ -18,11 +18,10 @@ Alur jual:
    - Kalau satu warna stoknya habis, aplikasi memberi tahu "Seri tidak lengkap: Navy habis", dan kasir bisa menjual seri yang kurang atau memilih satuan.
    - Satuan: pilih warna dan ukuran satu per satu.
 4. Model paling laku hari itu tampil di atas.
-5. Keranjang: jumlah (seri atau pcs), warna, ukuran, harga dari data model. Harga seri kadang sama dengan harga satuan, kadang beda (keterangan Denny, 20 Des 2026), jadi:
-   - Setiap model punya **harga satuan** per pcs (wajib) dan **harga seri** per pcs (boleh kosong).
-   - Penjualan seri memakai harga seri. Kalau harga seri kosong, dipakai harga satuan.
-   - Keranjang dan struk menunjukkan harga mana yang dipakai, misal "Harga seri" atau "Harga satuan".
-   - Ubah harga hanya untuk yang punya izin ubah harga.
+5. Keranjang: jumlah (seri atau pcs), warna, ukuran, harga dari data produk. Harganya sama persis seperti Deera (keputusan Denny, 25 Des 2026), jadi:
+   - Setiap kode model punya **satu harga jual per ukuran**, per pcs. Tidak ada harga seri terpisah: jual satu seri memakai harga ukuran itu untuk setiap pcs.
+   - Kasir bisa mengubah harga barang atau memberi diskon saat jualan, seperti kasir Deera.
+   - Mengubah harga di data produk hanya untuk yang punya izin ubah harga.
 6. Bayar: tunai, transfer, atau QRIS. **[Default]** kalau tunai, isi uang diterima dan tampil kembaliannya.
 7. Simpan (RPC `record_sale`): menulis penjualan, mengurangi stok toko, menambah kas, dalam satu transaksi.
 8. Struk keluar otomatis lewat printer Bluetooth. Struk menampilkan seri sebagai satu baris dengan rincian warna di bawahnya.

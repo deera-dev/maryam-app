@@ -39,6 +39,52 @@ const model = {
   cut_on: '2026-12-20',
   quantity: 9,
 }
+export const stockAnswers = {
+  'POST /rest/v1/rpc/get_product_stock': () => [
+    [
+      {
+        id: 'first',
+        code: 'W-002-WLF',
+        period_name: '2026',
+        main_fabric_name: 'MJF 256 Wolfis',
+        quantity: 9,
+        set_count: 3,
+        places: [
+          {
+            id: 'warehouse',
+            name: 'Gudang barang jadi',
+            quantity: 9,
+            set_count: 3,
+            sizes: [
+              {
+                ...midi,
+                quantity: 8,
+                set_count: 3,
+                colors: [
+                  { id: 'a', name: '1 · Hitam', quantity: 5, is_missing: false },
+                  { id: 'b', name: '2 · Putih', quantity: 3, is_missing: true },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  ],
+  'POST /rest/v1/rpc/count_goods_in_transit': () => [4],
+  'POST /rest/v1/rpc/list_stock_movements': () => [
+    [
+      movement,
+      { ...movement, id: 'out', quantity: -9, is_reversal: true },
+      {
+        ...movement,
+        id: 'made',
+        source_type: 'production',
+        document_number: 'FN-2612-0001',
+      },
+    ],
+  ],
+}
 const item = (color: string, name: string, size: typeof midi, quantity = 0) => ({
   id: `${color}-${size.id}`,
   colorway_id: color,
@@ -95,53 +141,7 @@ export function openStock(path: string, role: StaffRole = 'distribution') {
         { id: 'old', code: 'W-124-WLF' },
       ].filter(({ id }) => query.get('id') === `eq.${id}`),
     ],
-    'POST /rest/v1/rpc/list_stock': () => [
-      [{ ...model, set_count: 3, changed_at: '2026-12-25T07:20:00Z' }],
-    ],
-    'POST /rest/v1/rpc/get_product_stock': () => [
-      [
-        {
-          id: 'first',
-          code: 'W-002-WLF',
-          period_name: '2026',
-          main_fabric_name: 'MJF 256 Wolfis',
-          quantity: 9,
-          set_count: 3,
-          places: [
-            {
-              id: 'warehouse',
-              name: 'Gudang barang jadi',
-              quantity: 9,
-              set_count: 3,
-              sizes: [
-                {
-                  ...midi,
-                  quantity: 8,
-                  set_count: 3,
-                  colors: [
-                    { id: 'a', name: '1 · Hitam', quantity: 5, is_missing: false },
-                    { id: 'b', name: '2 · Putih', quantity: 3, is_missing: true },
-                  ],
-                },
-              ],
-            },
-          ],
-        },
-      ],
-    ],
-    'POST /rest/v1/rpc/count_goods_in_transit': () => [4],
-    'POST /rest/v1/rpc/list_stock_movements': () => [
-      [
-        movement,
-        { ...movement, id: 'out', quantity: -9, is_reversal: true },
-        {
-          ...movement,
-          id: 'made',
-          source_type: 'production',
-          document_number: 'FN-2612-0001',
-        },
-      ],
-    ],
+    ...stockAnswers,
     'POST /rest/v1/rpc/list_stock_models': () => [
       [model, { ...model, id: 'old', code: 'W-124-WLF', quantity: 0 }],
     ],

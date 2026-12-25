@@ -1,19 +1,3 @@
-import type { StaffRole } from '@/shared/current-staff'
-import { choiceAnswers } from './fake-choices'
-import { fakeMasters } from './fake-masters'
-import { openApp } from './fake-supabase'
-
-const row = {
-  id: 'first',
-  code: 'W-002-WLF',
-  period_label: null as string | null,
-  cutter_name: 'Wawan',
-  main_fabric_name: 'MJF 256 Wolfis',
-  cut_on: '2026-12-20',
-  pieces: 1200,
-  unit_cost: null as number | null,
-  status: 'in_use',
-}
 const kept = {
   id: 'first',
   code: 'W-002-WLF',
@@ -74,13 +58,8 @@ const supplyUsage = (price: number | null) => ({
   ],
 })
 
-export function openModels(
-  path: string,
-  role: StaffRole = 'admin',
-  price: number | null = null,
-) {
+export function fakeCut(price: number | null) {
   let model = kept
-  const server = fakeMasters('fabrics', [], { roles: [role] })
   const usage = {
     id: 'usage',
     purchase_id: 'bl-1',
@@ -103,15 +82,7 @@ export function openModels(
     permission_granted_by: null,
   }
   const usages = [supplyUsage(price)]
-  Object.assign(server.state.answers, {
-    ...choiceAnswers,
-    'GET /rest/v1/sizes': () => [[{ id: 'midi', name: 'Midi' }]],
-    'POST /rest/v1/rpc/list_product_models': () => [
-      [
-        row,
-        { ...row, id: 'twin', period_label: '25', unit_cost: 45_000, status: 'archived' },
-      ],
-    ],
+  return {
     'POST /rest/v1/rpc/get_product_model': () => [[{ ...model, usages: [usage] }]],
     'POST /rest/v1/rpc/list_record_history': () => [
       [
@@ -161,6 +132,5 @@ export function openModels(
       }
       return [null, 204]
     },
-  })
-  return { server, user: openApp(path) }
+  }
 }

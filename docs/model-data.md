@@ -24,7 +24,7 @@ Draf awal. Kolom detail ditentukan saat modulnya dibangun, lalu file ini diperba
 | Alat | `purchases` (sama dengan bahan), `supply_lots`, `supply_usages`, `supply_usage_lots` (sudah dibuat) | `supply_usages` per kode model, lot asalnya di `supply_usage_lots` |
 | Produksi | `cutting_results` (sudah dibuat), `sewing_dispatches`, `sewing_submissions`, `finishing_batches`, `finishing_work_logs` (product_model_id, finishing_task_id, worker_id, quantity, rate saat itu) | `sewing_dispatches` punya surat jalan. `sewing_submissions` dan `finishing_batches` mencatat reject dan alasan |
 | Stok | `product_items`, `stock_movements`, `stock_openings`, `stock_counts`, `stock_count_items` (sudah dibuat) | Lihat bagian Stok barang jadi. Selisih opname jadi baris mutasi saat opname selesai |
-| Toko | `sales`, `sale_items` (simpan jenis harga yang dipakai: `color_set` atau `single_piece`), `sales_returns`, `delivery_notes` dan `delivery_note_items` (sudah dibuat), `regional_orders`, **[Saran]** `sales_return_items` (sale_item_id, quantity) dan `regional_order_items` (barang, quantity, price, jenis harga) | `sale_items` per barang (model + warna + ukuran), dengan tanda seri dan nomor grup seri. **[Saran]** `product_model_colors` menentukan isi seri, `product_models` punya `unit_price` (wajib) dan `color_set_price` (boleh kosong) |
+| Toko | `sales`, `sale_items` (simpan jenis jualnya: `color_set` atau `single_piece`, dan harga per pcs yang dipakai), `sales_returns`, `delivery_notes` dan `delivery_note_items` (sudah dibuat), `regional_orders`, **[Saran]** `sales_return_items` (sale_item_id, quantity) dan `regional_order_items` (barang, quantity, price, jenis harga) | `sale_items` per barang (model + warna + ukuran), dengan tanda seri dan nomor grup seri. Isi seri dari `product_items`, harganya dari `product_prices` |
 | Uang | `cash_accounts`, `cash_movements`, `cash_transfers`, `cash_closings`, `payables`, `payable_payments` | `cash_accounts`: laci toko atau rekening. `cash_movements`: akun, kategori, sumber. Pindah dana = dua baris (keluar dan masuk) dalam satu transaksi |
 | Orang | `wage_payments` (satu baris per orang per periode upah), `cash_advance_movements`, `salary_payments`, `salary_components`, **[Saran]** `pay_adjustments` (orang, jenis, direction `addition` atau `deduction`, amount bigint, reason, periode, status `pending`, `paid`, atau `voided`, bukti bayar upah atau gaji yang membayarnya), `pay_adjustment_types` | `cash_advance_movements` untuk penjahit dan staf |
 | Modal | `product_model_costs`, view `product_model_cogs` | `product_model_costs`: puring dan bordir per kode model. Finishing dihitung dari `finishing_work_logs` |
@@ -95,6 +95,15 @@ Sisa per lot dihitung di view `private.fabric_stock` dan `private.supply_stock`.
 | `fabric_usages` | `product_model_id`, `fabric_lot_id`, `quantity` | Gudang bahan, tukang potong, keuangan, admin, owner | `record_cutting` |
 
 Aturannya di `docs/keputusan/2026-12-25-potong-dan-kode-model.md`.
+
+## Produk
+
+| Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
+|---|---|---|---|
+| `product_models.photo_path` | Folder fotonya di penyimpanan `product-photos`: brand, model, lalu foto. Isinya `large.jpg` dan `small.jpg` | Semua staf brand itu | `set_product_photo`: distribusi, admin, owner |
+| `product_prices` | `product_model_id`, `size_id`, `price` per pcs (kosong artinya belum diisi) | Semua staf brand itu | `save_product_prices`: yang punya izin ubah harga |
+
+Daftarnya lewat `list_products`, yang hanya mengirim stok ke peran yang boleh melihat stok. Aturannya di `docs/keputusan/2026-12-25-produk.md`.
 
 ## Stok barang jadi
 

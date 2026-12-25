@@ -1,13 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { runSql } from '../run-sql'
+import { addBrand, addMaterials, addSupply, allow } from '../sample-brand'
 import { expectToFit } from './accounts-helpers'
-import {
-  addBrand,
-  addMaterials,
-  addSupply,
-  allowSeeingCosts,
-  signInAsAdmin,
-} from './brand-helpers'
+import { signInAsAdmin } from './brand-helpers'
 
 function addComparableFabrics(subdomain: string) {
   runSql(`
@@ -64,7 +59,7 @@ test('lists turn into tables that fit every screen', async ({
   addComparableFabrics(subdomain)
   addSupply(subdomain)
   await signInAsAdmin(page, subdomain)
-  allowSeeingCosts(subdomain)
+  allow(subdomain, 'view_cost')
 
   await page.goto('/fabrics')
   await expect(

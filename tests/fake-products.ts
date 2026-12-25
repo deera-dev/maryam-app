@@ -1,0 +1,96 @@
+import type { StaffRole } from '@/shared/current-staff'
+import { choiceAnswers } from './fake-choices'
+import { fakeCut } from './fake-cut'
+import { fakeMasters } from './fake-masters'
+import { stockAnswers } from './fake-stock'
+import { openApp } from './fake-supabase'
+
+const row = {
+  id: 'first',
+  code: 'W-002-WLF',
+  period_label: null as string | null,
+  main_fabric_name: 'MJF 256 Wolfis',
+  cut_on: '2026-12-20',
+  photo_path: 'brand/first/photo' as string | null,
+  status: 'in_use',
+  pieces: 1200,
+  sizes: [
+    { id: 'midi', name: 'Midi', price: 250_000 as number | null },
+    { id: 'jumbo', name: 'Jumbo', price: 275_000 as number | null },
+  ],
+  level: 'in_stock' as string | null,
+  quantity: 9 as number | null,
+  places: [
+    { id: 'warehouse', name: 'Gudang barang jadi', quantity: 7 },
+    { id: 'store', name: 'Toko 1', quantity: 2 },
+  ],
+}
+const twin = {
+  ...row,
+  id: 'twin',
+  period_label: '25',
+  photo_path: null,
+  sizes: [{ id: 'midi', name: 'Midi', price: null }],
+  level: 'not_stocked',
+  quantity: null,
+  places: [],
+}
+
+type Prices = { size_id: string; price: number | null }[]
+
+export function openProducts(
+  path: string,
+  role: StaffRole = 'admin',
+  price: number | null = null,
+) {
+  const server = fakeMasters('fabrics', [], { roles: [role] })
+  let photoPath: string | null = 'brand/first/photo'
+  let sizes = [
+    { id: 'midi', name: 'Midi', price: 250_000 as number | null },
+    { id: 'jumbo', name: 'Jumbo', price: null as number | null },
+  ]
+  const product = () => ({
+    id: 'first',
+    code: 'W-002-WLF',
+    period_name: '2026',
+    main_fabric_name: 'MJF 256 Wolfis',
+    cut_on: '2026-12-20',
+    photo_path: photoPath,
+    archived_at: null,
+    voided_at: null,
+    prices: sizes,
+    can_edit_photo: role === 'admin' || role === 'distribution',
+    can_edit_prices: role === 'admin',
+  })
+  Object.assign(server.state.answers, {
+    ...choiceAnswers,
+    ...fakeCut(price),
+    ...stockAnswers,
+    'GET /rest/v1/sizes': () => [[{ id: 'midi', name: 'Midi' }]],
+    'GET /rest/v1/locations': () => [
+      [{ id: 'store', name: 'Toko 1', kind: 'store', archived_at: null }],
+    ],
+    'POST /rest/v1/rpc/list_products': () => [
+      role === 'cutting'
+        ? [{ ...row, level: null, quantity: null, places: [] }]
+        : [row, twin],
+    ],
+    'POST /rest/v1/rpc/get_product': () => [[product()]],
+    'POST /rest/v1/rpc/set_product_photo': ({
+      photo_id,
+    }: {
+      photo_id: string | null
+    }) => {
+      photoPath = photo_id && `brand/first/${photo_id}`
+      return [null, 204]
+    },
+    'POST /rest/v1/rpc/save_product_prices': ({ prices }: { prices: Prices }) => {
+      sizes = sizes.map((size) => ({
+        ...size,
+        price: prices.find(({ size_id }) => size_id === size.id)?.price ?? null,
+      }))
+      return [null, 204]
+    },
+  })
+  return { server, user: openApp(path) }
+}
