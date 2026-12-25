@@ -1,4 +1,3 @@
-import { plainText } from '@/shared/entry-table/directory'
 import type { EntryColumn } from '@/shared/entry-table/entry-column'
 import {
   addProblem,
@@ -10,6 +9,7 @@ import {
 } from '@/shared/entry-table/entry-rows'
 import { formatNumber } from '@/shared/format'
 import { messages } from '@/shared/messages'
+import { describeUnknownCode } from '@/shared/product-models/model-choices'
 import type { PricedModels } from './priced-models'
 
 const texts = messages.priceList
@@ -44,13 +44,6 @@ export function priceColumns(models: PricedModels): EntryColumn[] {
   ]
 }
 
-function describeUnknown(models: PricedModels, typed: string) {
-  const code = plainText(typed)
-  return models.choices.filter((model) => plainText(model.code) === code).length > 1
-    ? texts.twoYears
-    : messages.entryTable.unknown
-}
-
 export function readPrices(content: string, models: PricedModels) {
   const problems: RowProblems = {}
   const prices = new Map<string, EnteredPrice>()
@@ -63,7 +56,7 @@ export function readPrices(content: string, models: PricedModels) {
     const report = (column: string, text: string, isMissing = false) =>
       addProblem(problems, place, column, { text, isMissing })
     if (!typed.trim()) report('model', messages.check.choose, true)
-    else if (!model) report('model', describeUnknown(models, typed))
+    else if (!model) report('model', describeUnknownCode(models.choices, typed))
 
     const filled = models.sizes.filter(({ id }) => row[id])
     if (filled.length === 0) skipped += 1

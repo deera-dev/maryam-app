@@ -189,6 +189,7 @@ Jumlah kartu tidak disimpan, tapi dijumlah dari isinya. Isinya menunjuk hasil po
 | `buy_supplies` (sudah dibuat) | purchases, supply_lots satu per alat, cash_movements atau payables, nomor pembelian, dan supplies yang baru |
 | `record_supply_usages` (sudah dibuat) | supply_usages satu baris per alat, supply_usage_lots per pembelian asal |
 | `void_supply_usage` (sudah dibuat) | supply_usages ditandai batal, alatnya kembali ke sisa |
+| `record_opening_stocks` (sudah dibuat) | Banyak kode sekaligus: kode lama dan warna baru, lalu `record_opening_stock` untuk tiap kode |
 | `record_opening_stock` (sudah dibuat) | stock_openings, product_items untuk kode lama, stock_movements |
 | `void_opening_stock` (sudah dibuat) | stock_openings ditandai batal, baris balik di stock_movements |
 | `start_stock_count` (sudah dibuat) | stock_counts, nomor opname |

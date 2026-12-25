@@ -4072,6 +4072,7 @@ export type Database = {
           wage_level: Database['public']['Enums']['wage_level']
         }[]
       }
+      get_opening_sheet: { Args: { brand_id: string }; Returns: Json }
       get_opening_stock: {
         Args: { stock_opening_id: string }
         Returns: {
@@ -5387,6 +5388,19 @@ export type Database = {
           pieces: Json
           product_model_id: string
           stock_opening_id: string
+        }
+        Returns: undefined
+      }
+      record_opening_stocks: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          location_id: string
+          new_colors?: Json
+          note?: string
+          openings: Json
+          past_models?: Json
         }
         Returns: undefined
       }

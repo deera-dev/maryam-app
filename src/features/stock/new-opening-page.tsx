@@ -1,25 +1,48 @@
+import { useQuery } from '@tanstack/react-query'
 import { useNavigate, useSearch } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useMemo } from 'react'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { DraftForm } from '@/shared/drafts/draft-form'
+import { writeRows } from '@/shared/entry-table/entry-rows'
+import { Loading } from '@/shared/loading'
 import { messages } from '@/shared/messages'
 import { NewRecordPage } from '@/shared/records/new-record-page'
-import { formatPieces } from '@/shared/stock/stock-lines'
+import { RetryMessage } from '@/shared/retry-message'
 import { stockKeepers } from '@/shared/stock/stock-roles'
-import { addPieces } from '@/shared/stock/typed-pieces'
-import { OpeningFields } from './opening-fields'
-import { recordOpening } from './opening-requests'
+import { OpeningFields, OpeningTotal } from './opening-fields'
+import { recordOpenings } from './opening-requests'
 import { openingRules } from './opening-rules'
+import {
+  buildOpeningDirectory,
+  getOpeningSheet,
+  type OpeningDirectory,
+} from './opening-sheet'
+import { expandModel } from './use-opening-rows'
 
 const texts = messages.openingStock
 
 const labels = {
   location_id: messages.location.title,
-  product_model_id: messages.cutting.code,
-  pieces: texts.pieces,
+  rows: texts.table,
+  old_codes: texts.oldCodes,
+  new_colors: messages.color.title,
   note: messages.purchase.noteShort,
 }
+
+const duplicates = [
+  {
+    field: 'old_codes' as const,
+    message: messages.pastModel.duplicate,
+    constraint: 'product_models',
+  },
+  {
+    field: 'rows' as const,
+    message: messages.color.duplicate,
+    constraint: 'colors_brand_id_name_key',
+  },
+  { field: 'rows' as const, message: texts.duplicate },
+]
 
 export function NewOpeningPage() {
   return (
@@ -31,53 +54,64 @@ export function NewOpeningPage() {
       listTitle={texts.title}
       roles={stockKeepers}
     >
-      {(draftId) => <OpeningForm draftId={draftId} />}
+      {(draftId) => <OpenSheet draftId={draftId} />}
     </NewRecordPage>
   )
 }
 
-function OpeningForm({ draftId }: { draftId: string | undefined }) {
+type OpenSheetProps = { draftId: string | undefined }
+
+function OpenSheet({ draftId }: OpenSheetProps) {
+  const client = useClient()
+  const { brand } = useCurrentStaff()
+  const sheet = useQuery({
+    queryKey: ['stock', 'opening-sheet', brand.id],
+    queryFn: () => getOpeningSheet(client, brand.id),
+  })
+  const directory = useMemo(
+    () => sheet.data && buildOpeningDirectory(sheet.data),
+    [sheet.data],
+  )
+  if (directory) return <SheetForm draftId={draftId} directory={directory} />
+  return sheet.isError ? (
+    <RetryMessage error={sheet.error} onRetry={() => sheet.refetch()} />
+  ) : (
+    <Loading />
+  )
+}
+
+type SheetFormProps = OpenSheetProps & { directory: OpeningDirectory }
+
+function SheetForm({ draftId, directory }: SheetFormProps) {
   const client = useClient()
   const navigate = useNavigate()
   const { brand } = useCurrentStaff()
-  const { model = '' }: { model?: string } = useSearch({ strict: false })
-  const [openingId] = useState(() => crypto.randomUUID())
+  const { model: modelId }: { model?: string } = useSearch({ strict: false })
+  const rules = useMemo(() => openingRules(directory), [directory])
 
   return (
     <DraftForm
       target={{ brandId: brand.id, formName: 'opening_stock', recordId: null }}
       draftId={draftId}
-      rules={openingRules}
+      rules={rules}
       labels={labels}
-      duplicate={{ field: 'product_model_id', message: texts.duplicate }}
-      load={async () => ({
-        location_id: '',
-        product_model_id: model,
-        pieces: '{}',
-        note: '',
-      })}
-      save={(values, draft) =>
-        recordOpening(
-          client,
-          { brand_id: brand.id, stock_opening_id: openingId },
-          values,
-          draft,
-        )
-      }
-      onSaved={() =>
-        navigate({
-          to: '/stock/openings/$openingId',
-          params: { openingId },
-          replace: true,
-        })
-      }
-      total={(form) => (
-        <span className="title text-2xl">
-          {formatPieces(addPieces(form.watch('pieces')))}
-        </span>
-      )}
+      duplicate={duplicates}
+      isWide
+      load={async () => {
+        const model = directory.models.choices.find(({ id }) => id === modelId)
+        return {
+          location_id: '',
+          rows: model ? writeRows(expandModel(model)) : '',
+          old_codes: '',
+          new_colors: '',
+          note: '',
+        }
+      }}
+      save={(values, draft) => recordOpenings(client, brand.id, values, draft)}
+      onSaved={() => navigate({ to: '/stock/openings', replace: true })}
+      total={(form) => <OpeningTotal form={form} directory={directory} />}
     >
-      {(form) => <OpeningFields form={form} />}
+      {(form) => <OpeningFields form={form} directory={directory} />}
     </DraftForm>
   )
 }

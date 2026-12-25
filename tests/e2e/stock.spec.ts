@@ -1,12 +1,6 @@
-import { expect, type Page, test } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import { expectToFit } from './accounts-helpers'
 import { addBrand, addCut, signInAsAdmin } from './brand-helpers'
-
-async function pickModel(page: Page, code: string) {
-  await page.getByRole('button', { name: 'Kode model' }).click()
-  const picker = page.getByRole('dialog', { name: 'Pilih kode model' })
-  await picker.getByRole('button', { name: new RegExp(code) }).click()
-}
 
 test('an admin records opening stock, reads it per set, then takes it back', async ({
   page,
@@ -24,13 +18,17 @@ test('an admin records opening stock, reads it per set, then takes it back', asy
   await page.getByRole('link', { name: 'Catat stok awal' }).last().click()
 
   await page.getByLabel('Lokasi').selectOption('Gudang jadi')
-  await pickModel(page, 'W-001-WLF')
-  const black = page.getByRole('group', { name: '1 · Hitam' })
-  await black.getByLabel('Midi').fill('5')
-  await page.getByRole('group', { name: '2 · Putih' }).getByLabel('Midi').fill('3')
+  await page.getByLabel('Kode model, baris 1').fill('w001')
+  const codes = page.getByRole('listbox', { name: 'Kode model' }).getByRole('option')
+  await codes.click()
+  await page.getByLabel('Midi, baris 1').fill('5')
+  await expect(page.getByLabel('Warna, baris 2')).toHaveValue('2 · Putih')
+  await page.getByLabel('Midi, baris 2').fill('3')
   await expect(page.getByText('8 pcs')).toBeVisible()
   await expectToFit(page, testInfo, 'opening-stock-new')
   await page.getByRole('button', { name: 'Simpan' }).click()
+  const openings = page.getByRole('list', { name: 'Stok awal' })
+  await openings.getByRole('link', { name: /W-001-WLF/ }).click()
   await expect(page.getByRole('heading', { name: 'W-001-WLF' })).toBeVisible()
   await expectToFit(page, testInfo, 'opening-stock')
   await page.getByRole('tab', { name: 'Riwayat' }).click()
@@ -55,11 +53,47 @@ test('an admin records opening stock, reads it per set, then takes it back', asy
   await expectToFit(page, testInfo, 'stock-movements')
 })
 
-test('an old code gets its colors while it is counted', async ({ page }, testInfo) => {
+test('an admin pastes what a store has, old codes included', async ({
+  page,
+}, testInfo) => {
   const subdomain = addBrand()
   addCut(subdomain)
   await signInAsAdmin(page, subdomain)
-  await page.goto('/stock/past-models/new')
+  await page.goto('/stock/openings/new')
+  await page.getByLabel('Lokasi').selectOption('Toko 1')
+  await page.getByRole('button', { name: 'Tempel dari Excel' }).click()
+  const sheet = page.getByRole('dialog', { name: 'Tempel dari Excel' })
+  await sheet
+    .getByLabel('Baris dari Excel')
+    .fill(
+      [
+        'Kode\tWarna\tMidi\tJumbo',
+        'W-001-WLF\tHitam\t4\t1',
+        'W-124-WLF\tHitam\t\t2',
+        '\tMerah bata\t3\t',
+      ].join('\n'),
+    )
+  await sheet.getByRole('button', { name: 'Masukkan 3 baris' }).click()
+  await expect(page.getByLabel('Warna, baris 1')).toHaveValue('1 · Hitam')
+  await expectToFit(page, testInfo, 'opening-stock-pasted')
+  await page.getByRole('button', { name: 'Daftarkan semuanya' }).click()
+  await page.getByLabel('Tanggal potong W-124-WLF').fill('2026-09-01')
+  await expect(page.getByText('10 pcs')).toBeVisible()
+  await expectToFit(page, testInfo, 'opening-stock-old-code')
+  await page.getByRole('button', { name: 'Simpan' }).click()
+
+  const openings = page.getByRole('list', { name: 'Stok awal' })
+  await expect(openings.getByRole('listitem')).toHaveCount(2)
+  await openings.getByRole('link', { name: /W-124-WLF/ }).click()
+  await expect(page.getByText('Jumbo 2')).toBeVisible()
+})
+
+test('a code of another shape is added by hand', async ({ page }, testInfo) => {
+  const subdomain = addBrand()
+  addCut(subdomain)
+  await signInAsAdmin(page, subdomain)
+  await page.goto('/stock/openings/new')
+  await page.getByRole('link', { name: 'Daftarkan kode yang bentuknya lain' }).click()
   await page.getByLabel('Tukang potong').selectOption('Wawan')
   await page.getByLabel('Nomor').fill('124')
   await page.getByLabel('Bahan utama').selectOption('Wolfis')
@@ -67,14 +101,7 @@ test('an old code gets its colors while it is counted', async ({ page }, testInf
   await expectToFit(page, testInfo, 'past-model')
   await page.getByRole('button', { name: 'Simpan' }).click()
 
-  await expect(page.getByRole('button', { name: 'Kode model' })).toContainText(
-    'W-124-WLF',
-  )
-  await page.getByLabel('Lokasi').selectOption('Toko 1')
-  await page.getByLabel('Warna', { exact: true }).selectOption('Hitam')
-  await page.getByRole('group', { name: 'Hitam' }).getByLabel('Jumbo').fill('2')
-  await expectToFit(page, testInfo, 'opening-stock-old-code')
-  await page.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByRole('heading', { name: 'W-124-WLF' })).toBeVisible()
-  await expect(page.getByText('Jumbo 2')).toBeVisible()
+  await page.getByLabel('Kode model, baris 1').fill('w-124-wlf')
+  await page.getByLabel('Kode model, baris 1').press('Enter')
+  await expect(page.getByLabel('Warna, baris 1')).toBeFocused()
 })

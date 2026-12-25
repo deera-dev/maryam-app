@@ -56,14 +56,14 @@ export async function getOpening(
   return data && { ...data, lines: lineRules.parse(data.lines) }
 }
 
-export async function recordOpening(
+export async function recordOpenings(
   client: AppClient,
-  ids: { brand_id: string; stock_opening_id: string },
+  brandId: string,
   values: OpeningOutput,
   draft: DraftKey,
 ) {
-  const { error } = await client.rpc('record_opening_stock', {
-    ...ids,
+  const { error } = await client.rpc('record_opening_stocks', {
+    brand_id: brandId,
     ...values,
     ...draft,
   })
