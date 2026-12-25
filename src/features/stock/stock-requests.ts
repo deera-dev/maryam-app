@@ -64,6 +64,14 @@ export async function listStock(
   return data
 }
 
+export async function countInTransit(client: AppClient, modelId: string) {
+  const { data, error } = await client.rpc('count_goods_in_transit', {
+    product_model_id: modelId,
+  })
+  if (error) throw error
+  return data
+}
+
 export async function getProductStock(
   client: AppClient,
   modelId: string,
