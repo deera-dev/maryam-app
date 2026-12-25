@@ -76,7 +76,7 @@ test('an admin records a cut and its supplies, sees the cost, then voids it', as
   await page.getByRole('tab', { name: 'Potongan' }).click()
   await expect(page.getByText('BL-3 · 40 roll · Rp 480.000')).toBeVisible()
   await expectToFit(page, testInfo, 'product-supplies')
-  await page.getByRole('tab', { name: 'Modal' }).click()
+  await page.getByRole('tab', { name: 'HPP' }).click()
   await expect(page.getByText('Rp 76.000', { exact: true })).toBeVisible()
   await expectToFit(page, testInfo, 'product-cost')
 
