@@ -31,7 +31,7 @@ UptimeRobot: cek alamat dari luar
 | Struk | Web Bluetooth ke printer ESC/POS BLE, Chrome Android |
 | Notifikasi | PWA + Web Push, kunci VAPID sebagai rahasia Edge Function |
 | Tes | Vitest, Playwright, tes SQL (RLS dan fungsi) |
-| Pemantau error | Tabel `log_error` + ringkasan email harian + UptimeRobot |
+| Pemantau error | Tabel `error_logs` + ringkasan email harian + UptimeRobot |
 | Hosting | Vercel Hobby saat pembuatan, Vercel Pro sebelum hari dipakai |
 
 ## Lingkungan
@@ -70,7 +70,7 @@ Lihat PRD bagian 7.3. Ringkasnya: RLS default menolak dan dites, kolom rahasia h
 
 ## Pemantau error
 
-- `log_error`: id staf, brand, layar, versi aplikasi, pesan, potongan stack. Tanpa data pribadi.
+- `error_logs`: id staf, brand, layar, versi aplikasi, pesan, potongan stack. Tanpa data pribadi.
 - Digabung per pesan dan layar. Dibatasi per menit per staf.
 - Antre di HP kalau gagal kirim.
 - Ringkasan error baru setiap hari ke email Denny.

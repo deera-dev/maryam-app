@@ -6,7 +6,7 @@ Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan
 
 Dipakai: staf keuangan dengan izin lihat gaji. Minggu 5.
 
-- Komponen gaji per staf: gaji pokok, tunjangan, potongan (`gaji_komponen`).
+- Komponen gaji per staf: gaji pokok, tunjangan, potongan (`salary_components`).
 - Kasbon staf di buku mutasi kasbon yang sama dengan penjahit, dipotong saat gajian.
 - Gaji karyawan dibayar bulanan (keputusan Denny, 20 Des 2026). **[Default]** Tanggal gajian diatur di pengaturan brand.
 

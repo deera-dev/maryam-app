@@ -13,7 +13,7 @@ Komponen modal per pcs per kode model:
 | Bahan | Cutting dan harga lot asal (4.4) |
 | Alat | Pemakaian alat per kode model (4.3) |
 | Upah jahit | Upah per pcs dari data penjahit dan kode model (4.6, 4.7) |
-| Puring dan bordir | Diisi per kode model di "Atur biaya model" (`biaya_model`) |
+| Puring dan bordir | Diisi per kode model di "Atur biaya model" (`product_model_costs`) |
 | Finishing | Total upah borongan finishing kode model itu (4.8) |
 
 ```

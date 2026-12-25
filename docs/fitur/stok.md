@@ -7,7 +7,7 @@ Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan
 Dipakai: gudang dan toko. Minggu 6.
 
 - Stok per kode model, warna, ukuran, dan lokasi.
-- Stok hanya berubah lewat buku mutasi (`stok_mutasi`): masuk dari finishing, pindah lokasi, jual, retur, penyesuaian opname. Saldo dihitung dari view.
+- Stok hanya berubah lewat buku mutasi (`stock_movements`): masuk dari finishing, pindah lokasi, jual, retur, penyesuaian opname. Saldo dihitung dari view.
 - Stok opname: hitung fisik per lokasi, selisih dicatat sebagai baris penyesuaian dengan alasan.
 - Stok menipis muncul di beranda owner. **[Default: batas minimum per model dan ukuran, diisi admin]**.
 - Barang = kode model + warna + ukuran. Kode barang dibuat per kombinasi itu, jadi barcode bisa ditambah nanti tanpa mengubah data.

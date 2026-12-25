@@ -74,7 +74,7 @@ Daftar ini masih contoh dan **[Menunggu om]** untuk dikoreksi sesuai tim Maryam.
 Aturan peran:
 
 - Peran tetap, dipilih admin. Satu staf boleh punya lebih dari satu peran.
-- Staf terhubung ke brand lewat `staf_brand_peran` (staf, brand, peran). Satu orang bisa punya peran berbeda di dua brand. Peran owner dipasang di tingkat perusahaan, jadi bisa melihat semua brand.
+- Staf terhubung ke brand lewat `staff_brand_roles` (staf, brand, peran). Satu orang bisa punya peran berbeda di dua brand. Peran owner dipasang di tingkat perusahaan, jadi bisa melihat semua brand.
 - **Izin khusus** hanya bisa diberikan owner, dan daftarnya dijaga pendek:
   - lihat modal dan HPP
   - ubah harga
@@ -156,7 +156,7 @@ Alur bahan masuk:
 2. Simpan. Setiap pembelian jadi satu lot dengan kode sendiri.
 3. Kalau tunai, kas keluar tercatat otomatis. Kalau tempo, utang tempo tercatat otomatis.
 
-Alur bahan keluar: terjadi dari cutting (4.4). Setiap baris `bahan_keluar` selalu menyimpan lot asalnya.
+Alur bahan keluar: terjadi dari cutting (4.4). Setiap baris `fabric_usages` selalu menyimpan lot asalnya.
 
 Yang terlihat:
 - Sisa bahan per bahan dan per lot.
@@ -191,14 +191,14 @@ Dipakai: tukang potong / staf cutting. Minggu 3.
 
 Data master:
 - Tukang potong dengan inisial unik per brand. Kalau huruf depan sudah dipakai, tukang potong baru memakai dua huruf, misal WA dan WI. Aplikasi menolak inisial yang sudah dipakai.
-- Model dan bahan per model (`model_bahan`). Satu model biasanya memakai 2 bahan atau lebih.
+- Model dan bahan per model (`product_model_fabrics`). Satu model biasanya memakai 2 bahan atau lebih.
 
 Kode model:
 - Format: inisial tukang potong, nomor urut **per tukang potong**, singkatan bahan utama. Contoh W-002-VCS.
 - Bahan utama otomatis diambil dari bahan dengan pemakaian terbanyak di model itu. Staf bisa menggantinya.
 - Kode vendor lengkap tetap tersimpan di halaman model.
 - Nomor urut dimulai lagi dari 001 setiap tutup buku, setahun sekali (kata Denny, 24 Des 2026). Kode lama dan datanya tetap ada. Satu putaran nomor disebut **periode**, misal Periode 2027.
-- Kode model unik per brand **dalam satu periode**. Model menyimpan `periode_id`. Stok, penjualan, dan laporan selalu menunjuk ke model (id), bukan ke teks kode, jadi data kode lama tidak tercampur dengan kode baru.
+- Kode model unik per brand **dalam satu periode**. Model menyimpan `fiscal_period_id`. Stok, penjualan, dan laporan selalu menunjuk ke model (id), bukan ke teks kode, jadi data kode lama tidak tercampur dengan kode baru.
 - **[Default]** Tutup buku hanya memulai nomor baru. Stok kode periode lama tetap ada dan tetap bisa dijual seperti biasa.
 - Kode yang sama di periode berbeda dibedakan dengan **label periode terpisah** (keputusan Denny, 24 Des 2026: pilihan 2). Teks kode tetap W-002-VCS. Di samping kode tampil label kecil dua angka tahun, misal "27", di aplikasi, struk, nota, surat jalan, dan laporan. Kalau kode yang dipilih atau diketik punya stok di dua periode, kasir dan gudang diminta memilih periodenya dengan satu tekan. **[Default]** Label hanya tampil di daftar pilih kalau kode itu memang kembar, tapi selalu dicetak di dokumen.
 
@@ -231,7 +231,7 @@ Komponen modal per pcs per kode model:
 | Bahan | Cutting dan harga lot asal (4.4) |
 | Alat | Pemakaian alat per kode model (4.3) |
 | Upah jahit | Upah per pcs dari data penjahit dan kode model (4.6, 4.7) |
-| Puring dan bordir | Diisi per kode model di "Atur biaya model" (`biaya_model`) |
+| Puring dan bordir | Diisi per kode model di "Atur biaya model" (`product_model_costs`) |
 | Finishing | Total upah borongan finishing kode model itu (4.8) |
 
 ```
@@ -289,7 +289,7 @@ Dipakai: admin produksi. Minggu 5.
 - Upah yang belum dibayar sampai lewat Sabtu muncul di daftar Menunggu admin.
 - Kasbon penjahit dicatat di buku mutasi kasbon: kasbon baru menambah, potongan dan pelunasan mengurangi.
 - Saat bayar upah, potongan kasbon dipilih oleh admin. **[Default]** Potongan tidak boleh lebih dari sisa kasbon dan tidak boleh lebih dari upah periode itu. Isian awal = cicilan terakhir.
-- Bayar upah (RPC `bayar_upah`) dalam satu transaksi: hitung upah dari setor, potong kasbon, catat kas keluar.
+- Bayar upah (RPC `pay_wages`) dalam satu transaksi: hitung upah dari setor, potong kasbon, catat kas keluar.
 - Nota upah PDF untuk penjahit.
 - **Tambahan dan potongan manual** (permintaan Denny, 24 Des 2026: "walaupun sudah ada angka pasti untuk gaji, ada case tambahan lain misal persenan, bonus atau semacamnya"). Berlaku untuk gaji staf (4.13) dan upah borongan jahit dan finishing (4.7):
   - **[Default]** Jenis tambahan: bonus, persenan, lembur, THR, uang makan, lainnya. Jenis potongan: denda, ganti barang rusak, lainnya. Kasbon tetap lewat buku kasbon, bukan potongan manual. Daftar jenis bisa ditambah admin di pengaturan brand.
@@ -362,7 +362,7 @@ Selesai kalau barang lolos masuk stok gudang lewat buku mutasi stok, reject terc
 Dipakai: gudang dan toko. Minggu 6.
 
 - Stok per kode model, warna, ukuran, dan lokasi.
-- Stok hanya berubah lewat buku mutasi (`stok_mutasi`): masuk dari finishing, pindah lokasi, jual, retur, penyesuaian opname. Saldo dihitung dari view.
+- Stok hanya berubah lewat buku mutasi (`stock_movements`): masuk dari finishing, pindah lokasi, jual, retur, penyesuaian opname. Saldo dihitung dari view.
 - Stok opname: hitung fisik per lokasi, selisih dicatat sebagai baris penyesuaian dengan alasan.
 - Stok menipis muncul di beranda owner. **[Default: batas minimum per model dan ukuran, diisi admin]**.
 - Barang = kode model + warna + ukuran. Kode barang dibuat per kombinasi itu, jadi barcode bisa ditambah nanti tanpa mengubah data.
@@ -392,7 +392,7 @@ Alur jual:
    - Keranjang dan struk menunjukkan harga mana yang dipakai, misal "Harga seri" atau "Harga satuan".
    - Ubah harga hanya untuk yang punya izin ubah harga.
 6. Bayar: tunai, transfer, atau QRIS. **[Default]** kalau tunai, isi uang diterima dan tampil kembaliannya.
-7. Simpan (RPC `jual_barang`): menulis penjualan, mengurangi stok toko, menambah kas, dalam satu transaksi.
+7. Simpan (RPC `record_sale`): menulis penjualan, mengurangi stok toko, menambah kas, dalam satu transaksi.
 8. Struk keluar otomatis lewat printer Bluetooth. Struk menampilkan seri sebagai satu baris dengan rincian warna di bawahnya.
 
 Retur:
@@ -425,17 +425,17 @@ Selesai kalau stok gudang dan toko ikut berubah dengan benar dan surat jalan PDF
 
 Dipakai: staf keuangan. Minggu 8.
 
-- Uang masuk dan keluar per kategori (`kas_mutasi`). Kategori diatur per brand.
+- Uang masuk dan keluar per kategori (`cash_movements`). Kategori diatur per brand.
 - Tercatat sendiri tanpa diketik ulang: penjualan, pesanan, upah, gaji, belanja bahan dan alat tunai, bayar tempo.
 - Catat uang masuk dan keluar lain secara manual (misal listrik).
 - Saldo kas **dipisah per akun** (keputusan Denny, 20 Des 2026):
   - Akun kas: laci kasir tiap toko (tunai) dan tiap rekening bank. Daftarnya diatur admin per brand **[Menunggu om: daftar rekening dan laci]**.
-  - Setiap baris `kas_mutasi` punya akun. Untuk penjualan, akun terisi otomatis dari toko dan cara bayar: tunai ke laci toko itu, transfer dan QRIS ke rekening yang diatur di pengaturan toko. QRIS masuk ke rekening tempat dananya cair.
+  - Setiap baris `cash_movements` punya akun. Untuk penjualan, akun terisi otomatis dari toko dan cara bayar: tunai ke laci toko itu, transfer dan QRIS ke rekening yang diatur di pengaturan toko. QRIS masuk ke rekening tempat dananya cair.
   - Pindah dana antar akun (misal setor tunai dari laci ke bank, ambil uang dari bank untuk laci) dicatat sebagai "Pindah dana": keluar dari satu akun dan masuk ke akun lain dalam satu transaksi, jadi total kas tidak berubah dan tidak masuk laporan untung rugi.
   - Saldo harian dan bulanan per akun dan total semua akun.
   - **[Default]** Biaya admin bank atau potongan QRIS dicatat sebagai kas keluar kategori biaya dari rekening itu.
 - Utang tempo supplier: total, dibayar, sisa, jatuh tempo. Tempo yang jatuh minggu ini muncul di Menunggu.
-- Setiap baris menyimpan asalnya (`sumber_tipe`, `sumber_id`), jadi bisa dibuka sampai ke struk atau nota.
+- Setiap baris menyimpan asalnya (`source_type`, `source_id`), jadi bisa dibuka sampai ke struk atau nota.
 
 Selesai kalau saldo kas sama dengan jumlah baris mutasi dan semua transaksi otomatis tercatat.
 
@@ -443,7 +443,7 @@ Selesai kalau saldo kas sama dengan jumlah baris mutasi dan semua transaksi otom
 
 Dipakai: staf keuangan dengan izin lihat gaji. Minggu 5.
 
-- Komponen gaji per staf: gaji pokok, tunjangan, potongan (`gaji_komponen`).
+- Komponen gaji per staf: gaji pokok, tunjangan, potongan (`salary_components`).
 - Kasbon staf di buku mutasi kasbon yang sama dengan penjahit, dipotong saat gajian.
 - Gaji karyawan dibayar bulanan (keputusan Denny, 20 Des 2026). **[Default]** Tanggal gajian diatur di pengaturan brand.
 
@@ -451,7 +451,7 @@ Dipakai: staf keuangan dengan izin lihat gaji. Minggu 5.
 gaji diterima = gaji pokok + Σ tunjangan − Σ potongan tetap + Σ tambahan manual − Σ potongan manual − potongan kasbon
 ```
 
-- Tunjangan dan potongan tetap tiap bulan ada di `gaji_komponen`. Tambahan dan potongan yang hanya sekali (bonus, persenan, THR, denda) dicatat sebagai tambahan dan potongan manual, aturannya di 4.7.
+- Tunjangan dan potongan tetap tiap bulan ada di `salary_components`. Tambahan dan potongan yang hanya sekali (bonus, persenan, THR, denda) dicatat sebagai tambahan dan potongan manual, aturannya di 4.7.
 - Bayar gaji mencatat kas keluar dalam satu transaksi.
 - Slip gaji PDF, hanya bisa dibuka oleh yang punya izin lihat gaji.
 - Tidak termasuk: absen staf dan hitung pajak.
@@ -502,7 +502,7 @@ Selesai kalau semua laporan bisa diunduh, angkanya cocok dengan buku mutasi, dan
 - **Daftar "Menunggu"** di beranda semua peran: pekerjaan yang menunggu orang itu, misal "3 potongan belum disetor", "2 staf baru minta akses". Sekali tekan langsung ke layarnya. Aturan apa yang dianggap menunggu dihitung di database.
 - **Laporan masalah**: tombol "Laporkan masalah" di menu Akun mencatat laporan beserta layar, brand, versi aplikasi, dan error terakhir. Laporan dari grup WhatsApp dan dari PJ harian dicatat ke daftar yang sama oleh PJ atau Denny, dengan tanda sumbernya. Status Baru, Dikerjakan, Selesai, memakai warna status yang sama dengan seluruh aplikasi. Pelapor dapat notifikasi saat laporannya selesai. Laporan bulanan ke om diambil dari daftar ini.
 - **Impor data awal** dari template Excel (lihat 10.2).
-- **Panduan pertama kali** per peran, 3 sampai 5 langkah, teks dari `teks.ts`, bisa diputar ulang dari menu Akun.
+- **Panduan pertama kali** per peran, 3 sampai 5 langkah, teks dari `messages.ts`, bisa diputar ulang dari menu Akun.
 - **Pemantau error buatan sendiri** (lihat 7.5).
 
 ### 4.16 Cari, filter, dan urutkan per daftar
@@ -573,15 +573,15 @@ Detail tabel ada di `docs/model-data.md`.
 ### 5.1 Aturan data
 
 - Setiap tabel usaha punya `brand_id NOT NULL`, indeks di `brand_id`, RLS aktif, kebijakan baca dan tulis, serta kolom `created_at` dan `created_by`.
-- Nama tabel memakai istilah usaha dalam bahasa Indonesia. Kolom teknis dalam bahasa Inggris (`id`, `brand_id`, `created_at`, `status`).
+- Semua nama tabel, kolom, fungsi, dan isi status memakai bahasa Inggris (keputusan Denny, 25 Des 2026). Padanan istilah usaha ada di `docs/glossary.md`.
 - Uang disimpan sebagai bilangan bulat rupiah (`bigint`), tidak pernah desimal.
 - Yard disimpan `numeric(12,2)`.
 - Waktu disimpan `timestamptz`, ditampilkan dalam WIB.
 - Stok, kas, dan kasbon memakai buku mutasi. Tidak ada angka saldo yang diubah tangan.
-- Setiap baris mutasi menyimpan `sumber_tipe` dan `sumber_id`.
+- Setiap baris mutasi menyimpan `source_type` dan `source_id`.
 - **[Saran]** Kolom yang dicari memakai indeks `pg_trgm` supaya pencarian sebagian kata tetap cepat. Kolom yang sering difilter dan diurutkan diberi indeks gabungan dengan `brand_id`.
 - Nomor dokumen dan kode model unik per brand.
-- Ukuran tidak ditulis mati di kode, tapi dibaca dari tabel `ukuran` milik brand.
+- Ukuran tidak ditulis mati di kode, tapi dibaca dari tabel `sizes` milik brand.
 - **[Default]** Pembulatan rupiah: hasil bagi (misal modal per pcs) dibulatkan ke rupiah terdekat hanya saat ditampilkan atau disimpan sebagai hasil akhir. Perhitungan antara memakai `numeric`.
 
 ### 5.2 Ringkasan rumus
@@ -632,7 +632,7 @@ Detail di `docs/arsitektur.md`.
 | Halaman | TanStack Router |
 | Data | TanStack Query + supabase-js. Kunci query selalu memuat brand |
 | State kecil | Zustand, hanya keranjang kasir dan pilihan tampilan |
-| Form | React Hook Form + Zod. Pesan error di bawah isian, dari `teks.ts` |
+| Form | React Hook Form + Zod. Pesan error di bawah isian, dari `messages.ts` |
 | Rapi kode | Biome (format + lint) |
 | Database, login, file | Supabase server Singapura: Postgres, Auth, RLS, Storage |
 | Logika bisnis | Fungsi Postgres (RPC) dalam satu transaksi |
@@ -642,7 +642,7 @@ Detail di `docs/arsitektur.md`.
 | Struk | Web Bluetooth ke printer ESC/POS BLE di Chrome Android |
 | Notifikasi | PWA + Web Push, dikirim Edge Function terjadwal |
 | Tes | Vitest, Playwright, tes SQL untuk RLS dan fungsi database |
-| Pemantau error | Buatan sendiri (tabel `log_error`), UptimeRobot |
+| Pemantau error | Buatan sendiri (tabel `error_logs`), UptimeRobot |
 | Hosting | Vercel: Hobby selama pembuatan, Pro paling lambat sebelum hari dipakai |
 | Repo | GitHub publik (keputusan 25 Des 2026). Di akun Denny selama pembangunan, lalu dipindah ke organisasi usaha om |
 
@@ -689,7 +689,7 @@ Detail di `docs/arsitektur.md`.
 
 ### 7.5 Pemantau error
 
-- Tabel `log_error` di Supabase, diisi lewat satu fungsi database dari tampilan dan Edge Functions.
+- Tabel `error_logs` di Supabase, diisi lewat satu fungsi database dari tampilan dan Edge Functions.
 - Error yang sama digabung berdasarkan pesan dan layar: tambah jumlah dan waktu terakhir.
 - Isi tanpa data pribadi: id staf, brand, layar, versi aplikasi, pesan, potongan stack. Dibatasi jumlahnya per menit per staf.
 - Kalau gagal terkirim, disimpan sementara di HP lalu dikirim ulang.
@@ -733,10 +733,10 @@ Detail di `docs/tampilan-dan-teks.md`.
 
 ### 8.4 Teks di aplikasi
 
-- Semua teks layar di `src/shared/teks.ts`.
+- Semua teks layar di `src/shared/messages.ts`.
 - Satu kata kerja per tombol: Simpan, Kirim, Bayar, Batal.
 - Istilah gudang dan toko: setor, reject, kasbon, tempo, yard.
-- Pesan error memakai bahasa Indonesia yang sangat sederhana, supaya orang awam langsung paham (aturan Denny, 24 Des 2026). Polanya: apa yang terjadi + apa yang bisa dilakukan, tanpa kode atau istilah teknis. Contoh: "Stok standar tinggal 3. Kurangi jumlahnya." Semua kode error database dan jaringan diubah ke kalimat biasa di satu tempat, dan detail teknisnya dicatat ke `log_error`. Daftar contoh ada di `docs/tampilan-dan-teks.md`.
+- Pesan error memakai bahasa Indonesia yang sangat sederhana, supaya orang awam langsung paham (aturan Denny, 24 Des 2026). Polanya: apa yang terjadi + apa yang bisa dilakukan, tanpa kode atau istilah teknis. Contoh: "Stok standar tinggal 3. Kurangi jumlahnya." Semua kode error database dan jaringan diubah ke kalimat biasa di satu tempat, dan detail teknisnya dicatat ke `error_logs`. Daftar contoh ada di `docs/tampilan-dan-teks.md`.
 - Setelah simpan cukup "Tersimpan".
 - Setiap loading terlihat bersih (aturan Denny, 24 Des 2026): tata letak tidak meloncat, skeleton untuk daftar dan halaman, garis tipis di atas saat pindah halaman, indikator baru muncul setelah sekitar 300 milidetik, tombol yang sedang memproses menampilkan putaran kecil dan tidak bisa ditekan dua kali.
 - Library boleh dipakai kalau sangat membantu, dengan syarat populer, terawat, lisensi jelas, ukuran wajar, dan alasannya dicatat.
@@ -759,7 +759,7 @@ Ringkasan. Versi perintah ada di draf `CLAUDE.md`.
 2. **Branch main + dev + branch fitur pendek.** Satu PR untuk satu fitur atau satu perbaikan, masuk ke dev dulu. Merge hanya kalau cek tipe, lint, tes, tes RLS, dan build lolos. Squash merge. Branch fitur dihapus setelah merge. Rilis ke main di luar jam sibuk toko, dengan catatan di CHANGELOG.
 3. **Perubahan database hanya lewat `supabase/migrations`.** Migrasi yang sudah jalan tidak diedit. Tabel baru wajib `brand_id` + RLS + indeks. Jalankan di dev, buat cadangan, baru production. Hapus atau ganti nama kolom dalam dua tahap. Setelah migrasi, generate ulang tipe TypeScript.
 4. **Tes lengkap.** Setiap fitur wajib tes hitungan, tes tampilan, dan tes alur di PR yang sama. **[Default]** cakupan kode minimal 80%, CI gagal kalau turun. Setiap tabel baru wajib tes RLS. Setiap bug diperbaiki bersama tes yang mencegahnya muncul lagi. Tes tampilan mencari elemen lewat label yang dilihat staf.
-5. **Semua teks layar di satu file** `src/shared/teks.ts`.
+5. **Semua teks layar di satu file** `src/shared/messages.ts`.
 6. **Logika di backend.** Hitungan dan transaksi di fungsi database, Edge Functions hanya untuk kunci rahasia dan layanan luar. CRUD lengkap. Arsip untuk master, batal dengan alasan untuk transaksi. **[Default]** maksimal 200 baris per file. Pakai ulang komponen yang ada. Tanpa komentar di kode. Tipe database digenerate. Tanpa `console.log` dan kode mati di main.
 7. **Keamanan** sesuai bagian 7.3.
 
@@ -841,7 +841,7 @@ Satu modul dianggap selesai kalau semua ini benar:
 - Setiap tabel baru punya trigger riwayat, dan halaman detailnya punya tab Riwayat.
 - Tombol kembali di HP menutup modal dan kembali ke halaman sebelumnya, tidak menutup aplikasi (tes otomatis lolos).
 - Setiap formulir modul punya draf otomatis, dan tes memastikan draf tidak mengubah stok, kas, atau laporan.
-- Semua teks ada di `teks.ts` dan lolos aturan teks.
+- Semua teks ada di `messages.ts` dan lolos aturan teks.
 - Tersambung dengan modul sebelumnya (misal cutting mengurangi sisa bahan).
 - Dicoba di dev dengan dua brand contoh, tanpa kebocoran data antar brand.
 - `docs/fitur/<nama>.md` dan `docs/model-data.md` diperbarui.

@@ -19,7 +19,7 @@ Alur bahan masuk:
 2. Simpan. Setiap pembelian jadi satu lot dengan kode sendiri.
 3. Kalau tunai, kas keluar tercatat otomatis. Kalau tempo, utang tempo tercatat otomatis.
 
-Alur bahan keluar: terjadi dari cutting (4.4). Setiap baris `bahan_keluar` selalu menyimpan lot asalnya.
+Alur bahan keluar: terjadi dari cutting (4.4). Setiap baris `fabric_usages` selalu menyimpan lot asalnya.
 
 Yang terlihat:
 - Sisa bahan per bahan dan per lot.

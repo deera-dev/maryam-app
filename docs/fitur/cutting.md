@@ -8,7 +8,7 @@ Dipakai: tukang potong / staf cutting. Minggu 3.
 
 Data master:
 - Tukang potong dengan inisial unik per brand. Kalau huruf depan sudah dipakai, tukang potong baru memakai dua huruf, misal WA dan WI. Aplikasi menolak inisial yang sudah dipakai.
-- Model dan bahan per model (`model_bahan`). Satu model biasanya memakai 2 bahan atau lebih.
+- Model dan bahan per model (`product_model_fabrics`). Satu model biasanya memakai 2 bahan atau lebih.
 
 Kode model:
 - Format: inisial tukang potong, nomor urut **per tukang potong**, singkatan bahan utama. Contoh W-002-VCS.
