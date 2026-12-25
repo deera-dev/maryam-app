@@ -116,6 +116,8 @@ export function addCut(subdomain: string) {
     ), rates as (
       insert into public.wage_rates (brand_id, level, amount, effective_from)
       select brand.id, 'medium', 2000, '2026-12-01' from brand
+    ), reasons as (
+      insert into public.reject_reasons (brand_id, name, is_sewing_fault) select id, 'Jahitan miring', true from brand
     ), sewer as (
       insert into public.workers (brand_id, code, name, does_sewing) select id, '29', 'Dodi Contoh', true from brand
     )

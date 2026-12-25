@@ -22,6 +22,7 @@ export const taskIcons: Record<TaskId, IconName> = {
   handToTailor: 'needle',
   workers: 'people',
   sewingCards: 'clipboard',
+  deductions: 'priceTag',
   receiveSewing: 'gown',
   payWages: 'coins',
   recordFinishing: 'iron',

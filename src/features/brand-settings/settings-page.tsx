@@ -12,6 +12,7 @@ const pages: (PageLink & { name: string })[] = [
   { to: '/settings/cutters', name: messages.cutter.title },
   { to: '/settings/wage-rates', name: messages.wageRate.title },
   { to: '/settings/workshops', name: messages.workshop.title },
+  { to: '/settings/reject-reasons', name: messages.rejectReason.title },
   {
     to: '/settings/names/$list',
     params: { list: 'fabric_types' },

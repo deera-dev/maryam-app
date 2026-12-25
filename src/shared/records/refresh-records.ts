@@ -14,6 +14,7 @@ const recordKeys = [
   'sewing_workshops',
   'wage_rates',
   'sewing_cards',
+  'reject_reasons',
   'product_models',
   'purchases',
   'history',

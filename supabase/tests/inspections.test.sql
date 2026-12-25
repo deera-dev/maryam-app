@@ -1,7 +1,7 @@
 begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
-select plan(36);
+select plan(35);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'sewing_card', 'KJ');
@@ -21,11 +21,11 @@ insert into public.wage_rates (brand_id, sewing_workshop_id, level, amount, effe
 
 create function tests.card(place integer) returns uuid language sql security definer
 as $$ select id from public.sewing_cards where number like '%-' || lpad(place::text, 4, '0') $$;
-create function tests.line(card integer, colorway text, outcome text, quantity integer, reason text default null)
+create function tests.line(card integer, colorway text, outcome text, pieces integer, reason text default null)
 returns jsonb language sql security definer
 as $$
   select jsonb_build_object(
-    'sewing_card_item_id', items.id, 'outcome', outcome, 'quantity', quantity, 'reject_reason_id', tests.id('reason', reason)
+    'sewing_card_item_id', items.id, 'outcome', outcome, 'quantity', pieces, 'reject_reason_id', tests.id('reason', reason)
   )
   from public.sewing_card_items as items
   join public.cutting_results as results on results.id = items.cutting_result_id

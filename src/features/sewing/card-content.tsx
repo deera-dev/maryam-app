@@ -8,7 +8,7 @@ import { VoidRecord } from '@/shared/records/void-record'
 import { Button } from '@/shared/ui/button'
 import { type SewingCard, voidCard } from './card-requests'
 import { ChangeMaker } from './change-maker'
-import { HandInActions } from './hand-in-actions'
+import { CardInspection } from './inspections/card-inspection'
 import { describeMaker } from './maker-field'
 import { sewingStaff } from './sewing-roles'
 
@@ -56,7 +56,7 @@ export function CardContent({ card }: { card: SewingCard }) {
       {canEdit ? (
         <>
           <div className="flex flex-wrap gap-3">
-            <ChangeMaker card={card} />
+            {card.handed_in_on ? null : <ChangeMaker card={card} />}
             <Button asChild variant="outline">
               <Link to="/print/sewing-cards" search={{ card: card.id }}>
                 {card.print_count > 0 ? texts.printAgain : texts.print}
@@ -71,11 +71,10 @@ export function CardContent({ card }: { card: SewingCard }) {
               ownVoidUntil={null}
               change={(reason) => voidCard(client, card.id, reason)}
             />
-          ) : (
-            <HandInActions card={card} />
-          )}
+          ) : null}
         </>
       ) : null}
+      {card.handed_in_on ? <CardInspection card={card} /> : null}
     </div>
   )
 }

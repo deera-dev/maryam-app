@@ -4,8 +4,8 @@ import { messages } from '@/shared/messages'
 import { Button } from '@/shared/ui/button'
 import type { SewingCard } from './card-requests'
 import { CardStatusBadge } from './card-status'
-import { HandInActions } from './hand-in-actions'
 import { HandInForm } from './hand-in-form'
+import { CardInspection } from './inspections/card-inspection'
 import { describeMaker } from './maker-field'
 
 const texts = messages.scan
@@ -42,7 +42,7 @@ export function ScannedCard({ card, onDone }: ScannedCardProps) {
         </p>
       </div>
       {card.status === 'at_sewer' ? <HandInForm card={card} onSaved={onDone} /> : null}
-      {card.handed_in_on ? <HandInActions card={card} /> : null}
+      {card.handed_in_on ? <CardInspection card={card} /> : null}
       <div className="flex flex-wrap gap-3 border-t pt-4">
         <Button variant="outline" onClick={onDone}>
           {texts.another}
