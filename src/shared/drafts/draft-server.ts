@@ -23,6 +23,8 @@ export type FormName =
   | 'sewing_cards'
   | 'model_wage'
   | 'reject_reason'
+  | 'cash_advance'
+  | 'pay_adjustment'
   | 'cutting'
   | 'supply_usage'
   | 'past_model'

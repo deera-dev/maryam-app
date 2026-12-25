@@ -14,11 +14,15 @@ const recordKeys = [
   'sewing_workshops',
   'wage_rates',
   'sewing_cards',
+  'payroll',
+  'cash_advances',
+  'pay_adjustments',
   'reject_reasons',
   'product_models',
   'purchases',
   'stock',
   'history',
+  'waiting-work',
 ]
 
 export function refreshRecords(queryClient: QueryClient) {

@@ -84,6 +84,8 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
       to: '/settings/workshops/$workshopId',
       params: { workshopId: workshopId ?? '' },
     }),
+    cash_advance: (id) => ({ to: '/cash-advances/new', search: { draft: id } }),
+    pay_adjustment: (id) => ({ to: '/pay-adjustments/new', search: { draft: id } }),
     sewing_cards: (_, modelId) => ({
       to: '/sewing/$modelId/new',
       params: { modelId: modelId ?? '' },
