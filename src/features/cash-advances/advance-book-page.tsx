@@ -60,7 +60,11 @@ function AdvanceBook() {
         <div className="flex flex-wrap gap-3">
           {holdsRole(brand, advanceStaff) ? (
             <Button asChild variant="outline">
-              <Link to="/cash-advances/new" search={{ worker: workerId }}>
+              <Link
+                to="/cash-advances/new"
+                search={{ worker: workerId }}
+                state={{ comesBack: true }}
+              >
                 {texts.add}
               </Link>
             </Button>

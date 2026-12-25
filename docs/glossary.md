@@ -93,6 +93,9 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Retur | `sales_return` | Barang dikembalikan pembeli |
 | Pesanan wilayah | `regional_order` | Pesanan reseller di daerah |
 | Bagian menu | `section` | Satu dari sepuluh menu, berisi beberapa halaman yang sejenis |
+| Pencarian utama, tampil sebagai Cari | `search_everything` | Satu kotak untuk mencari semua data dan fitur |
+| Jenis hasil | `search_kind` | Misal produk, kartu jahit, atau pekerja. Hanya yang boleh dibuka orang itu |
+| Fitur | `feature` | Halaman atau aksi yang bisa dicari, misal Terima bahan |
 | Pintasan | `shortcut` | Tombol besar di Beranda untuk kerja harian satu peran |
 | Menunggu | `waiting_work` | Pekerjaan yang menunggu orang ini, dihitung di database dan tampil di Beranda |
 | Akun kas | `cash_account` | Tempat uang: laci kasir tiap toko atau rekening bank |

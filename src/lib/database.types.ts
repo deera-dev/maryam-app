@@ -5666,6 +5666,27 @@ export type Database = {
         }
         Returns: undefined
       }
+      search_everything: {
+        Args: {
+          brand_id: string
+          kind_words?: Json
+          only_kind?: Database['public']['Enums']['search_kind']
+          page_size?: number
+          search: string
+        }
+        Returns: {
+          code: string
+          detail: string
+          distance: number
+          happened_on: string
+          id: string
+          is_guess: boolean
+          kind: Database['public']['Enums']['search_kind']
+          state: Database['public']['Enums']['search_state']
+          title: string
+          total: number
+        }[]
+      }
       send_goods: {
         Args: {
           brand_id: string
@@ -5889,6 +5910,32 @@ export type Database = {
       purchase_status: 'kept' | 'voided'
       quantity_sort: 'newest' | 'oldest' | 'code' | 'quantity'
       quantity_unit: 'yard' | 'meter' | 'centimeter' | 'panel'
+      search_kind:
+        | 'product'
+        | 'model_to_sew'
+        | 'sewing_card'
+        | 'worker'
+        | 'cash_advance'
+        | 'wage_payment'
+        | 'fabric'
+        | 'fabric_purchase'
+        | 'supply'
+        | 'supply_purchase'
+        | 'supplier'
+        | 'delivery_note'
+        | 'stock_count'
+        | 'stock_opening'
+        | 'staff'
+        | 'sewing_workshop'
+        | 'cutter'
+        | 'location'
+        | 'size'
+        | 'cash_account'
+        | 'reject_reason'
+        | 'fabric_type'
+        | 'color'
+        | 'supply_type'
+      search_state: 'in_use' | 'archived' | 'voided' | 'closed'
       sewing_card_sort: 'newest' | 'oldest' | 'model' | 'last_handed_in'
       sewing_card_status: 'at_sewer' | 'incomplete' | 'handed_in' | 'voided'
       sign_up_answer: 'allowed' | 'too_many_attempts' | 'unknown_brand' | 'username_taken'
@@ -6107,6 +6154,33 @@ export const Constants = {
       purchase_status: ['kept', 'voided'],
       quantity_sort: ['newest', 'oldest', 'code', 'quantity'],
       quantity_unit: ['yard', 'meter', 'centimeter', 'panel'],
+      search_kind: [
+        'product',
+        'model_to_sew',
+        'sewing_card',
+        'worker',
+        'cash_advance',
+        'wage_payment',
+        'fabric',
+        'fabric_purchase',
+        'supply',
+        'supply_purchase',
+        'supplier',
+        'delivery_note',
+        'stock_count',
+        'stock_opening',
+        'staff',
+        'sewing_workshop',
+        'cutter',
+        'location',
+        'size',
+        'cash_account',
+        'reject_reason',
+        'fabric_type',
+        'color',
+        'supply_type',
+      ],
+      search_state: ['in_use', 'archived', 'voided', 'closed'],
       sewing_card_sort: ['newest', 'oldest', 'model', 'last_handed_in'],
       sewing_card_status: ['at_sewer', 'incomplete', 'handed_in', 'voided'],
       sign_up_answer: ['allowed', 'too_many_attempts', 'unknown_brand', 'username_taken'],

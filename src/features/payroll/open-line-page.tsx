@@ -82,12 +82,20 @@ function LineActions({ line, payday }: { line: PayLine; payday: string }) {
       ) : null}
       <div className="flex flex-wrap gap-3">
         <Button asChild variant="outline" size="sm">
-          <Link to="/pay-adjustments/new" search={{ worker: line.worker_id }}>
+          <Link
+            to="/pay-adjustments/new"
+            search={{ worker: line.worker_id }}
+            state={{ comesBack: true }}
+          >
             {messages.payAdjustment.add}
           </Link>
         </Button>
         <Button asChild variant="outline" size="sm">
-          <Link to="/cash-advances/new" search={{ worker: line.worker_id }}>
+          <Link
+            to="/cash-advances/new"
+            search={{ worker: line.worker_id }}
+            state={{ comesBack: true }}
+          >
             {messages.cashAdvance.add}
           </Link>
         </Button>
