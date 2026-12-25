@@ -82,15 +82,3 @@ export async function recordCutting(
   })
   if (error) throw error
 }
-
-export async function listSizeChoices(client: AppClient, brandId: string) {
-  const { data, error } = await client
-    .from('sizes')
-    .select('id, name')
-    .eq('brand_id', brandId)
-    .is('archived_at', null)
-    .order('sort_order')
-    .order('name')
-  if (error) throw error
-  return data
-}

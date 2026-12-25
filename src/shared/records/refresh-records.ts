@@ -15,6 +15,7 @@ const recordKeys = [
   'wage_rates',
   'product_models',
   'purchases',
+  'stock',
   'history',
 ]
 
