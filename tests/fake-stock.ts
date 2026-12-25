@@ -129,6 +129,7 @@ export function openStock(path: string, role: StaffRole = 'distribution') {
         },
       ],
     ],
+    'POST /rest/v1/rpc/count_goods_in_transit': () => [4],
     'POST /rest/v1/rpc/list_stock_movements': () => [
       [
         movement,

@@ -63,7 +63,7 @@ it('lists every movement with a link to where it came from', async () => {
   const sheet = within(await screen.findByRole('dialog', { name: 'Filter' }))
   await user.type(sheet.getByLabelText('Dari tanggal'), '2026-12-01')
   await user.type(sheet.getByLabelText('Sampai tanggal'), '2026-12-25')
-  await user.click(sheet.getByRole('checkbox', { name: 'Kirim barang' }))
+  await user.click(sheet.getByRole('checkbox', { name: 'Surat jalan' }))
   await waitFor(() =>
     expect(server.lastBody('list_stock_movements')).toMatchObject({
       moved_from: '2026-12-01',

@@ -61,6 +61,11 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
       to: '/stock/counts/$countId/finish',
       params: { countId: countId ?? '' },
     }),
+    delivery_note: (id) => ({ to: '/deliveries/new', search: { draft: id } }),
+    receive_delivery: (_, deliveryId) => ({
+      to: '/deliveries/$deliveryId/receive',
+      params: { deliveryId: deliveryId ?? '' },
+    }),
     cutting: (id) => ({ to: '/cutting', search: { draft: id } }),
     cutter: (id, cutterId) =>
       cutterId

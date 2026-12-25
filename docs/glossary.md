@@ -57,6 +57,9 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Satuan | `single_piece` | Penjualan per pcs, bukan per seri |
 | Semi grosir | `semi_wholesale` | Kebanyakan jual per seri, kadang satuan |
 | Surat jalan | `delivery_note` | Dokumen kirim barang ke penjahit atau toko |
+| Barang di surat jalan | `delivery_note_item` | Jumlah dikirim dan jumlah yang datang untuk satu barang |
+| Sedang dikirim | `goods in transit` | Sudah keluar dari lokasi asal, belum diterima di tujuan |
+| Penyelesaian selisih kiriman | `difference_settlement`: `back_at_sender`, `accepted` | Kembali ke stok pengirim, atau diterima apa adanya |
 | Upah | `wage` | Bayaran penjahit per pcs setor |
 | Tingkat upah | `wage_level`: `easy`, `medium`, `hard` | Kesulitan menjahit satu model. Tampil sebagai S, M, L. Bukan ukuran baju |
 | Tarif upah | `wage_rate` | Upah per pcs untuk satu tingkat, berlaku mulai tanggal tertentu |

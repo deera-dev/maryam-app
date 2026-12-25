@@ -24,7 +24,7 @@ Draf awal. Kolom detail ditentukan saat modulnya dibangun, lalu file ini diperba
 | Alat | `purchases` (sama dengan bahan), `supply_lots`, `supply_usages`, `supply_usage_lots` (sudah dibuat) | `supply_usages` per kode model, lot asalnya di `supply_usage_lots` |
 | Produksi | `cutting_results` (sudah dibuat), `sewing_dispatches`, `sewing_submissions`, `finishing_batches`, `finishing_work_logs` (product_model_id, finishing_task_id, worker_id, quantity, rate saat itu) | `sewing_dispatches` punya surat jalan. `sewing_submissions` dan `finishing_batches` mencatat reject dan alasan |
 | Stok | `product_items`, `stock_movements`, `stock_openings`, `stock_counts`, `stock_count_items` (sudah dibuat) | Lihat bagian Stok barang jadi. Selisih opname jadi baris mutasi saat opname selesai |
-| Toko | `sales`, `sale_items` (simpan jenis harga yang dipakai: `color_set` atau `single_piece`), `sales_returns`, `delivery_notes`, `regional_orders`, **[Saran]** `sales_return_items` (sale_item_id, quantity) dan `regional_order_items` (barang, quantity, price, jenis harga) | `sale_items` per barang (model + warna + ukuran), dengan tanda seri dan nomor grup seri. **[Saran]** `product_model_colors` menentukan isi seri, `product_models` punya `unit_price` (wajib) dan `color_set_price` (boleh kosong) |
+| Toko | `sales`, `sale_items` (simpan jenis harga yang dipakai: `color_set` atau `single_piece`), `sales_returns`, `delivery_notes` dan `delivery_note_items` (sudah dibuat), `regional_orders`, **[Saran]** `sales_return_items` (sale_item_id, quantity) dan `regional_order_items` (barang, quantity, price, jenis harga) | `sale_items` per barang (model + warna + ukuran), dengan tanda seri dan nomor grup seri. **[Saran]** `product_model_colors` menentukan isi seri, `product_models` punya `unit_price` (wajib) dan `color_set_price` (boleh kosong) |
 | Uang | `cash_accounts`, `cash_movements`, `cash_transfers`, `cash_closings`, `payables`, `payable_payments` | `cash_accounts`: laci toko atau rekening. `cash_movements`: akun, kategori, sumber. Pindah dana = dua baris (keluar dan masuk) dalam satu transaksi |
 | Orang | `wage_payments` (satu baris per orang per periode upah), `cash_advance_movements`, `salary_payments`, `salary_components`, **[Saran]** `pay_adjustments` (orang, jenis, direction `addition` atau `deduction`, amount bigint, reason, periode, status `pending`, `paid`, atau `voided`, bukti bayar upah atau gaji yang membayarnya), `pay_adjustment_types` | `cash_advance_movements` untuk penjahit dan staf |
 | Modal | `product_model_costs`, view `product_model_cogs` | `product_model_costs`: puring dan bordir per kode model. Finishing dihitung dari `finishing_work_logs` |
@@ -104,6 +104,8 @@ Aturannya di `docs/keputusan/2026-12-25-potong-dan-kode-model.md`.
 | `stock_openings` | `location_id`, `product_model_id`, `note`, status batal | Sama dengan `stock_movements` | Distribusi, admin, owner |
 | `stock_counts` | `location_id`, `document_number`, `note`, selesai dan batal | Sama dengan `stock_movements` | Distribusi, kasir untuk tokonya, admin, owner. Yang menyelesaikan hanya admin dan owner |
 | `stock_count_items` | `product_item_id`, `system_quantity`, `counted_quantity`, `reason`, `reason_note` | Sama dengan `stock_movements` | Sama dengan `stock_counts`, lewat `save_counted_model` |
+| `delivery_notes` | `from_location_id`, `to_location_id`, `document_number`, `note`, diterima dan batal | Sama dengan `stock_movements` | Mengirim: distribusi, admin, owner, kasir dari tokonya. Menerima: kasir toko tujuan, distribusi kalau tujuannya gudang, admin, owner |
+| `delivery_note_items` | `product_item_id`, `sent_quantity`, `received_quantity`, `reason`, `reason_note`, `settlement` | Sama dengan `stock_movements` | Sama dengan `delivery_notes`. Selisih dibereskan admin dan owner |
 
 Saldo per barang per lokasi di view `private.stock_balances`, seri lengkap di `private.stock_sets`. Aturannya di `docs/keputusan/2026-12-25-stok-barang-jadi.md`.
 
@@ -158,6 +160,10 @@ Aturannya di `docs/keputusan/2026-12-25-pekerja-borongan.md` dan `docs/keputusan
 | `save_counted_model`, `remove_counted_model` (sudah dibuat) | stock_count_items |
 | `finish_stock_count` (sudah dibuat) | stock_count_items diberi alasan, stock_movements untuk selisihnya, stock_counts ditandai selesai |
 | `void_stock_count` (sudah dibuat) | stock_counts ditandai batal, baris balik di stock_movements |
+| `send_goods` (sudah dibuat) | delivery_notes, delivery_note_items, stock_movements (keluar dari asal), nomor surat jalan |
+| `receive_goods` (sudah dibuat) | delivery_note_items diisi, stock_movements (masuk ke tujuan), delivery_notes ditandai diterima |
+| `settle_delivery_difference` (sudah dibuat) | delivery_note_items, stock_movements di asal kalau barangnya kembali ke stok pengirim |
+| `void_delivery` (sudah dibuat) | delivery_notes ditandai batal, baris balik di stock_movements |
 | `record_past_model` (sudah dibuat) | product_models tanpa potongan |
 | `void_purchase` (sudah dibuat) | purchases dan payables ditandai batal, baris balik di cash_movements |
 | `void_transaction` **[Saran]** | baris balik di semua buku mutasi terkait, audit_log |

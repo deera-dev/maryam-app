@@ -565,6 +565,170 @@ export type Database = {
           },
         ]
       }
+      delivery_note_items: {
+        Row: {
+          brand_id: string
+          delivery_note_id: string
+          id: string
+          product_item_id: string
+          reason: Database['public']['Enums']['stock_difference_reason'] | null
+          reason_note: string | null
+          received_quantity: number | null
+          sent_quantity: number
+          settled_at: string | null
+          settled_by: string | null
+          settlement: Database['public']['Enums']['difference_settlement'] | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          delivery_note_id: string
+          id?: string
+          product_item_id: string
+          reason?: Database['public']['Enums']['stock_difference_reason'] | null
+          reason_note?: string | null
+          received_quantity?: number | null
+          sent_quantity: number
+          settled_at?: string | null
+          settled_by?: string | null
+          settlement?: Database['public']['Enums']['difference_settlement'] | null
+        }
+        Update: {
+          brand_id?: string
+          delivery_note_id?: string
+          id?: string
+          product_item_id?: string
+          reason?: Database['public']['Enums']['stock_difference_reason'] | null
+          reason_note?: string | null
+          received_quantity?: number | null
+          sent_quantity?: number
+          settled_at?: string | null
+          settled_by?: string | null
+          settlement?: Database['public']['Enums']['difference_settlement'] | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'delivery_note_items_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'delivery_note_items_delivery_note_id_brand_id_fkey'
+            columns: ['delivery_note_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'delivery_notes'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'delivery_note_items_product_item_id_brand_id_fkey'
+            columns: ['product_item_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_items'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'delivery_note_items_settled_by_fkey'
+            columns: ['settled_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      delivery_notes: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          document_number: string
+          from_location_id: string
+          id: string
+          note: string | null
+          received_at: string | null
+          received_by: string | null
+          to_location_id: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          document_number: string
+          from_location_id: string
+          id?: string
+          note?: string | null
+          received_at?: string | null
+          received_by?: string | null
+          to_location_id: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          document_number?: string
+          from_location_id?: string
+          id?: string
+          note?: string | null
+          received_at?: string | null
+          received_by?: string | null
+          to_location_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'delivery_notes_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'delivery_notes_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'delivery_notes_from_location_id_brand_id_fkey'
+            columns: ['from_location_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'locations'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'delivery_notes_received_by_fkey'
+            columns: ['received_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'delivery_notes_to_location_id_brand_id_fkey'
+            columns: ['to_location_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'locations'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'delivery_notes_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       document_numbers: {
         Row: {
           brand_id: string
@@ -2751,6 +2915,7 @@ export type Database = {
         Returns: undefined
       }
       close_staff: { Args: { reason?: string; staff_id: string }; Returns: undefined }
+      count_goods_in_transit: { Args: { product_model_id: string }; Returns: number }
       discard_draft: { Args: { draft_id: string; editing_key: string }; Returns: string }
       find_similar_workers: {
         Args: {
@@ -2780,6 +2945,31 @@ export type Database = {
           stock_count_id: string
         }
         Returns: undefined
+      }
+      get_delivery_note: {
+        Args: { delivery_note_id: string }
+        Returns: {
+          can_receive: boolean
+          can_settle: boolean
+          can_void: boolean
+          created_at: string
+          created_by_name: string
+          document_number: string
+          from_name: string
+          id: string
+          models: Json
+          note: string
+          own_void_until: string
+          quantity: number
+          received_at: string
+          received_by_name: string
+          status: Database['public']['Enums']['delivery_status']
+          to_address: string
+          to_name: string
+          void_reason: string
+          voided_at: string
+          voided_by_name: string
+        }[]
       }
       get_fabric_capital: {
         Args: { brand_id: string; fabric_id?: string }
@@ -2991,6 +3181,29 @@ export type Database = {
           id: string
           initials: string
           name: string
+        }[]
+      }
+      list_delivery_notes: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_from_ids?: string[]
+          only_statuses?: Database['public']['Enums']['delivery_status'][]
+          only_to_ids?: string[]
+          page_size?: number
+          search?: string
+          sent_from?: string
+          sent_until?: string
+        }
+        Returns: {
+          created_at: string
+          created_by_name: string
+          document_number: string
+          from_name: string
+          id: string
+          quantity: number
+          status: Database['public']['Enums']['delivery_status']
+          to_name: string
         }[]
       }
       list_drafts: {
@@ -3522,6 +3735,15 @@ export type Database = {
           total_quantity: number
         }[]
       }
+      receive_goods: {
+        Args: {
+          delivery_note_id: string
+          draft_id?: string
+          editing_key?: string
+          received: Json
+        }
+        Returns: undefined
+      }
       record_cutting: {
         Args: {
           brand_id: string
@@ -3826,6 +4048,19 @@ export type Database = {
         }
         Returns: undefined
       }
+      send_goods: {
+        Args: {
+          brand_id: string
+          delivery_note_id: string
+          draft_id?: string
+          editing_key?: string
+          from_location_id: string
+          note?: string
+          pieces: Json
+          to_location_id: string
+        }
+        Returns: undefined
+      }
       set_cash_account_archived: {
         Args: { archived: boolean; cash_account_id: string }
         Returns: undefined
@@ -3884,6 +4119,14 @@ export type Database = {
         Args: { archived: boolean; worker_id: string }
         Returns: undefined
       }
+      settle_delivery_difference: {
+        Args: {
+          delivery_note_id: string
+          product_item_id: string
+          settlement: Database['public']['Enums']['difference_settlement']
+        }
+        Returns: undefined
+      }
       start_draft: {
         Args: {
           brand_id: string
@@ -3913,6 +4156,10 @@ export type Database = {
         Args: { product_model_id: string; reason: string }
         Returns: undefined
       }
+      void_delivery: {
+        Args: { delivery_note_id: string; reason: string }
+        Returns: undefined
+      }
       void_opening_stock: {
         Args: { reason: string; stock_opening_id: string }
         Returns: undefined
@@ -3938,6 +4185,8 @@ export type Database = {
         | 'delete'
       cash_account_kind: 'cash_drawer' | 'bank_account'
       cash_account_sort: 'name' | 'newest'
+      delivery_status: 'sent' | 'difference' | 'received' | 'voided'
+      difference_settlement: 'back_at_sender' | 'accepted'
       document_type:
         | 'delivery_note'
         | 'receipt'
@@ -3989,7 +4238,11 @@ export type Database = {
       transaction_status: 'recorded' | 'voided'
       wage_level: 'easy' | 'medium' | 'hard'
       wage_rate_status: 'upcoming' | 'current' | 'past'
-      waiting_kind: 'staff_approval' | 'stock_count'
+      waiting_kind:
+        | 'staff_approval'
+        | 'stock_count'
+        | 'incoming_delivery'
+        | 'delivery_difference'
       work_kind: 'sewing' | 'finishing' | 'samples'
       worker_resemblance: 'name' | 'account_number'
       worker_sort: 'code' | 'name' | 'newest'
@@ -4121,6 +4374,8 @@ export const Constants = {
       ],
       cash_account_kind: ['cash_drawer', 'bank_account'],
       cash_account_sort: ['name', 'newest'],
+      delivery_status: ['sent', 'difference', 'received', 'voided'],
+      difference_settlement: ['back_at_sender', 'accepted'],
       document_type: [
         'delivery_note',
         'receipt',
@@ -4174,7 +4429,12 @@ export const Constants = {
       transaction_status: ['recorded', 'voided'],
       wage_level: ['easy', 'medium', 'hard'],
       wage_rate_status: ['upcoming', 'current', 'past'],
-      waiting_kind: ['staff_approval', 'stock_count'],
+      waiting_kind: [
+        'staff_approval',
+        'stock_count',
+        'incoming_delivery',
+        'delivery_difference',
+      ],
       work_kind: ['sewing', 'finishing', 'samples'],
       worker_resemblance: ['name', 'account_number'],
       worker_sort: ['code', 'name', 'newest'],
