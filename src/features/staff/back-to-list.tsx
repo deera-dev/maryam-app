@@ -1,15 +1,6 @@
-import { Link } from '@tanstack/react-router'
-import { ChevronLeft } from 'lucide-react'
 import { messages } from '@/shared/messages'
-import { Button } from '@/shared/ui/button'
+import { BackLink } from '@/shared/records/role-only'
 
 export function BackToList() {
-  return (
-    <Button asChild variant="link" size="inline" className="self-start">
-      <Link to="/staff">
-        <ChevronLeft aria-hidden className="size-5" />
-        {messages.staff.title}
-      </Link>
-    </Button>
-  )
+  return <BackLink to="/staff">{messages.staff.title}</BackLink>
 }

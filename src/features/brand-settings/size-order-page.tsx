@@ -24,8 +24,11 @@ function move(sizes: Size[], index: number, step: 1 | -1) {
 export function SizeOrderPage() {
   return (
     <RoleOnly title={texts.order}>
-      <BackLink to="/settings/sizes">{texts.title}</BackLink>
-      <ScreenMessage title={texts.order} body={texts.orderHint}>
+      <ScreenMessage
+        title={texts.order}
+        body={texts.orderHint}
+        back={<BackLink to="/settings/sizes">{texts.title}</BackLink>}
+      >
         <SizeOrder />
       </ScreenMessage>
     </RoleOnly>
@@ -74,9 +77,12 @@ function SizeOrder() {
   return (
     <div className="flex w-full max-w-md flex-col gap-4">
       <FormError error={order.error} />
-      <ol aria-label={texts.order} className="border-t">
+      <ol aria-label={texts.order} className="panel px-4">
         {sizes.data.map(({ id, name }, index, all) => (
-          <li key={id} className="flex min-h-18 items-center gap-2 border-b py-2">
+          <li
+            key={id}
+            className="flex min-h-18 items-center gap-2 border-b py-2 last:border-b-0"
+          >
             <span className="min-w-0 flex-1 break-words font-bold text-lg">{name}</span>
             <Button
               variant="outline"

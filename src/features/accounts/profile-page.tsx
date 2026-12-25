@@ -5,9 +5,9 @@ import { type AppClient, useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { DraftForm, type DraftKey } from '@/shared/drafts/draft-form'
 import { optionalPhone, requiredText } from '@/shared/form-rules'
-import { Loading } from '@/shared/loading'
+import { LoadingPage } from '@/shared/loading'
 import { messages } from '@/shared/messages'
-import { RetryMessage } from '@/shared/retry-message'
+import { RetryPage } from '@/shared/retry-message'
 import { ScreenMessage } from '@/shared/screen-message'
 import { FormField } from '@/shared/ui/form-field'
 
@@ -63,9 +63,9 @@ export function ProfilePage() {
   })
 
   if (profile.isError) {
-    return <RetryMessage error={profile.error} onRetry={() => profile.refetch()} />
+    return <RetryPage error={profile.error} onRetry={() => profile.refetch()} />
   }
-  if (!profile.data) return <Loading />
+  if (!profile.data) return <LoadingPage />
 
   return (
     <ScreenMessage title={messages.profile.title} body={username}>

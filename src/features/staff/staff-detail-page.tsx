@@ -4,9 +4,10 @@ import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { formatDay } from '@/shared/format'
 import { RecordHistory } from '@/shared/history/record-history'
-import { Loading } from '@/shared/loading'
+import { LoadingPage } from '@/shared/loading'
 import { messages } from '@/shared/messages'
-import { RetryMessage } from '@/shared/retry-message'
+import { RetryPage } from '@/shared/retry-message'
+import { ScreenHeader } from '@/shared/screen-header'
 import { ScreenMessage } from '@/shared/screen-message'
 import { Tabs } from '@/shared/ui/tabs'
 import { BackToList } from './back-to-list'
@@ -31,15 +32,10 @@ export function StaffDetailPage() {
   const failed = [staff, stores].find(
     (query) => query.isError && query.data === undefined,
   )
-  if (failed)
-    return <RetryMessage error={failed.error} onRetry={() => failed.refetch()} />
-  if (staff.data === undefined || stores.data === undefined) return <Loading />
+  if (failed) return <RetryPage error={failed.error} onRetry={() => failed.refetch()} />
+  if (staff.data === undefined || stores.data === undefined) return <LoadingPage />
   if (staff.data === null) {
-    return (
-      <ScreenMessage title={messages.staff.notFound}>
-        <BackToList />
-      </ScreenMessage>
-    )
+    return <ScreenMessage title={messages.staff.notFound} back={<BackToList />} />
   }
 
   const { status, roles, location_ids, permissions, phone, created_at } = staff.data
@@ -49,17 +45,11 @@ export function StaffDetailPage() {
     messages.staff.signedUp.replace('{date}', formatDay(created_at)),
   ]
   return (
-    <section className="flex flex-col gap-5 py-4">
-      <BackToList />
-      <div className="flex flex-col items-start gap-2">
-        <h1 className="max-w-full break-words font-extrabold text-2xl">
-          {staffName(staff.data)}
-        </h1>
-        <p className="max-w-full break-words text-muted-foreground">
-          {facts.filter(Boolean).join(' · ')}
-        </p>
+    <section className="flex flex-col gap-4 pb-6">
+      <ScreenHeader title={staffName(staff.data)} isRecord back={<BackToList />}>
+        <p className="max-w-full break-words">{facts.filter(Boolean).join(' · ')}</p>
         <StaffStatus status={status} />
-      </div>
+      </ScreenHeader>
       <Tabs
         tabs={[
           {

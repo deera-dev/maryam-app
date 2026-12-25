@@ -2,13 +2,9 @@ import { Link } from '@tanstack/react-router'
 import { Plus } from 'lucide-react'
 import { useClient } from '@/lib/supabase'
 import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
-import {
-  fabricEditors,
-  fabricName,
-  fabricReaders,
-  formatQuantity,
-} from '@/shared/fabrics/fabric-names'
+import { fabricEditors, fabricName, fabricReaders } from '@/shared/fabrics/fabric-names'
 import { listFabrics } from '@/shared/fabrics/fabric-queries'
+import { formatNumber } from '@/shared/format'
 import { ListScreen } from '@/shared/list/list-screen'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
@@ -39,6 +35,7 @@ function FabricList() {
     <ListScreen
       key={brand.id}
       screen="fabrics"
+      icon="foldedFabric"
       title={texts.title}
       searchLabel={texts.search}
       sorts={texts.sorts}
@@ -52,10 +49,10 @@ function FabricList() {
       ]}
       queryKey={['fabrics', brand.id]}
       loadPage={(page) => listFabrics(client, brand.id, page)}
-      empty={<p className="py-4">{texts.empty}</p>}
+      empty={texts.empty}
       action={
         holdsRole(brand, fabricEditors) ? (
-          <Button asChild className="self-start">
+          <Button asChild className="sm:self-start">
             <Link to="/fabrics/new">
               <Plus aria-hidden className="size-5" />
               {texts.add}
@@ -72,10 +69,11 @@ function FabricList() {
         >
           <RecordRow
             name={fabricName(row)}
-            detail={[
-              row.short_code,
-              texts.left.replace('{amount}', formatQuantity(row.remaining, row.unit)),
-            ].join(' · ')}
+            code={row.short_code}
+            amount={{
+              value: formatNumber(row.remaining),
+              unit: texts.units[row.unit].toLowerCase(),
+            }}
             archived={row.archived_at !== null}
           />
         </Link>

@@ -1,0 +1,27 @@
+@utility satin {
+  --icon-mark: color-mix(in srgb, var(--shade) 55%, transparent);
+  background-image: url("./satin.webp");
+  background-size: var(--satin-size, max(100%, 50rem)) auto;
+  background-blend-mode: hard-light;
+  color: var(--on-satin);
+}
+
+@utility satin-small {
+  --satin-size: 50rem;
+}
+
+@utility satin-soft {
+  --icon-mark: var(--satin-soft);
+  background-color: var(--satin-soft);
+  background-image: url("./satin-light.webp");
+  background-position: -3rem -2rem;
+  background-size: 20rem auto;
+  background-blend-mode: multiply;
+  color: var(--on-satin-soft);
+}
+
+@utility panel {
+  border-radius: var(--radius-card);
+  background-color: var(--card);
+  box-shadow: var(--shadow-card);
+}

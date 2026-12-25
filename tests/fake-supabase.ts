@@ -16,7 +16,7 @@ export function sampleBrand(changes: Partial<StaffBrand> = {}): StaffBrand {
     id: '20000000-0000-4000-8000-000000000001',
     name: 'Brand Contoh Satu',
     subdomain: 'contoh-satu',
-    primary_color: '#7a4b5d',
+    primary_color: '#6d1f3c',
     session_timeout_minutes: 30,
     is_owner: false,
     roles: ['cashier'],

@@ -31,7 +31,7 @@ export function SearchField({ label, value, onChange }: SearchFieldProps) {
     <div className="relative">
       <Search
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-4 my-auto size-5 text-muted-foreground"
+        className="pointer-events-none absolute inset-y-0 left-4 my-auto size-5 text-primary"
       />
       <input
         type="search"
@@ -40,7 +40,7 @@ export function SearchField({ label, value, onChange }: SearchFieldProps) {
         autoComplete="off"
         spellCheck={false}
         enterKeyHint="search"
-        className={cn(controlClasses, 'pl-12')}
+        className={cn(controlClasses, 'h-14 border-transparent pl-12 shadow-card')}
         value={typed}
         onChange={(event) => setTyped(event.target.value)}
       />

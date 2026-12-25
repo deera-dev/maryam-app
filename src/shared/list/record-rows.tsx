@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { RetryMessage } from '@/shared/retry-message'
+import { EmptyList } from './empty-list'
 import { MoreRows } from './more-rows'
 import { RowSkeleton } from './row-skeleton'
 import { useRows } from './use-rows'
@@ -23,12 +24,12 @@ export function RecordRows<Row extends { id: string }>(props: RecordRowsProps<Ro
       <RowSkeleton />
     )
   }
-  if (list.rows.length === 0) return <p className="py-4">{empty}</p>
+  if (list.rows.length === 0) return <EmptyList>{empty}</EmptyList>
   return (
     <>
-      <ul aria-label={label} className="border-t">
+      <ul aria-label={label} className="panel overflow-hidden px-4">
         {list.rows.map((row) => (
-          <li key={row.id} className="border-b">
+          <li key={row.id} className="border-b last:border-b-0">
             {children(row)}
           </li>
         ))}

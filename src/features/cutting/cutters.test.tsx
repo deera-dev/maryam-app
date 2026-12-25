@@ -19,7 +19,7 @@ function open(path: string, roles: ['admin'] | ['cutting'] = ['admin']) {
 it('is reached from the settings', async () => {
   const { user } = open('/settings')
   await user.click(await screen.findByRole('link', { name: 'Tukang potong' }))
-  expect(await namesShown('Tukang potong')).toEqual(['WawanW'])
+  expect(await namesShown('Tukang potong')).toEqual(['WWawan'])
 })
 
 it('fills in the initials, which can be typed over', async () => {

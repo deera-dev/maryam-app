@@ -25,10 +25,10 @@ export function ModelContent({ model }: { model: ProductModel }) {
 
   return (
     <div className="flex max-w-xl flex-col gap-6">
-      <p className="font-extrabold text-2xl">
+      <p className="font-bold text-2xl">
         {messages.cutting.pieces.replace('{amount}', formatNumber(model.pieces))}
       </p>
-      <dl className="flex flex-col gap-3">
+      <dl className="panel flex flex-col gap-3 p-4">
         {facts.map(([label, value]) => (
           <div key={label}>
             <dt className="text-muted-foreground">{label}</dt>

@@ -7,7 +7,7 @@ import { describeField, FieldFrame, type FieldTexts } from './field-frame'
 type FormFieldProps = ComponentProps<'input'> & FieldTexts
 
 export const controlClasses =
-  'h-13 w-full min-w-0 rounded-control border border-field-border bg-field px-4 font-semibold text-base outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50 disabled:opacity-70 aria-invalid:border-destructive'
+  'h-13 w-full min-w-0 rounded-control border border-field-border bg-field px-4 font-semibold text-lg outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50 disabled:opacity-70 aria-invalid:border-destructive'
 
 export function FormField({ label, hint, error, className, ...props }: FormFieldProps) {
   const id = useId()

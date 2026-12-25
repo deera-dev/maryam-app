@@ -30,15 +30,16 @@ export function SuppliersPage() {
       <ListScreen
         key={brand.id}
         screen="suppliers"
+        icon="shop"
         title={texts.title}
         searchLabel={texts.search}
         sorts={money ? texts.sorts : { name: texts.sorts.name }}
         filters={money ? [statusFilter, debtFilter] : [statusFilter]}
         queryKey={['suppliers', brand.id]}
         loadPage={(page) => listSuppliers(client, brand.id, page)}
-        empty={<p className="py-4">{texts.empty}</p>}
+        empty={texts.empty}
         action={
-          <Button asChild className="self-start">
+          <Button asChild className="sm:self-start">
             <Link to="/suppliers/new">
               <Plus aria-hidden className="size-5" />
               {texts.add}

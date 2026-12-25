@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { formatDay, formatNumber, formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import type { ProductModelRow } from '@/shared/product-models/model-queries'
-import { rowClasses } from '@/shared/records/record-row'
+import { RecordRow, rowClasses } from '@/shared/records/record-row'
 import { StatusBadge } from '@/shared/ui/status-badge'
 
 const texts = messages.productModel
@@ -18,27 +18,16 @@ export function ModelRow({ model }: { model: ProductModelRow }) {
   ]
   return (
     <Link to="/models/$modelId" params={{ modelId: model.id }} className={rowClasses}>
-      <span className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="flex flex-wrap items-center gap-x-2">
-          <span className="break-words font-bold text-lg">{model.code}</span>
-          {model.period_label ? (
-            <span className="text-muted-foreground">
-              <span className="sr-only">{texts.period} </span>
-              {model.period_label}
-            </span>
-          ) : null}
-        </span>
-        <span className="font-semibold">
-          {messages.cutting.pieces.replace('{amount}', formatNumber(model.pieces))}
-        </span>
-        <span className="break-words text-muted-foreground">
-          {facts.filter(Boolean).join(' · ')}
-        </span>
-      </span>
-      {model.status === 'voided' ? <StatusBadge status="voided" /> : null}
-      {model.status === 'archived' ? (
-        <StatusBadge status="draft" label={messages.settings.status.archived} />
-      ) : null}
+      <RecordRow
+        name={[model.code, model.period_label].filter(Boolean).join(' · ')}
+        detail={facts.filter(Boolean).join(' · ')}
+        amount={{
+          value: formatNumber(model.pieces),
+          unit: messages.supply.units.piece.toLowerCase(),
+        }}
+        archived={model.status === 'archived'}
+        badge={model.status === 'voided' ? <StatusBadge status="voided" /> : null}
+      />
     </Link>
   )
 }

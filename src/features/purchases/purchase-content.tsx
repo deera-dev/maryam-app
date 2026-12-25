@@ -5,6 +5,7 @@ import { messages } from '@/shared/messages'
 import { RecordStamps } from '@/shared/records/record-stamps'
 import { VoidRecord } from '@/shared/records/void-record'
 import { Button } from '@/shared/ui/button'
+import { TotalPanel } from '@/shared/ui/total-panel'
 import { type Purchase, voidPurchase } from './purchase-requests'
 
 const texts = messages.purchase
@@ -40,9 +41,9 @@ export function PurchaseContent({ purchase }: { purchase: Purchase }) {
   return (
     <div className="flex max-w-xl flex-col gap-6">
       {purchase.total_price === null ? null : (
-        <p className="font-extrabold text-2xl">{formatRupiah(purchase.total_price)}</p>
+        <TotalPanel label={texts.total} total={formatRupiah(purchase.total_price)} />
       )}
-      <dl className="flex flex-col gap-3">
+      <dl className="panel flex flex-col gap-3 p-4">
         {facts.map(([label, value]) => (
           <div key={label}>
             <dt className="text-muted-foreground">{label}</dt>
@@ -50,9 +51,9 @@ export function PurchaseContent({ purchase }: { purchase: Purchase }) {
           </div>
         ))}
       </dl>
-      <ul aria-label={texts.items} className="border-t">
+      <ul aria-label={texts.items} className="panel px-4">
         {purchase.lines.map((line) => (
-          <li key={line.id} className="flex flex-col gap-1 border-b py-3">
+          <li key={line.id} className="flex flex-col gap-1 border-b py-3 last:border-b-0">
             <span className="break-words font-bold">
               {[line.name, line.detail].filter(Boolean).join(' · ')}
             </span>

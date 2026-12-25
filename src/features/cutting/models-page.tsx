@@ -38,6 +38,7 @@ function ModelList() {
     <ListScreen
       key={brand.id}
       screen="product-models"
+      icon="newGown"
       title={texts.title}
       searchLabel={texts.search}
       sorts={texts.sorts}
@@ -62,10 +63,10 @@ function ModelList() {
       ]}
       queryKey={['product_models', brand.id]}
       loadPage={(page) => listProductModels(client, brand.id, page)}
-      empty={<p className="py-4">{texts.empty}</p>}
+      empty={texts.empty}
       action={
         holdsRole(brand, cuttingRecorders) ? (
-          <Button asChild className="self-start">
+          <Button asChild className="sm:self-start">
             <Link to="/cutting">
               <Plus aria-hidden className="size-5" />
               {messages.cutting.title}

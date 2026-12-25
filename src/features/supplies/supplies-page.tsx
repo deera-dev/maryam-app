@@ -32,6 +32,7 @@ function SupplyList() {
     <ListScreen
       key={brand.id}
       screen="supplies"
+      icon="spool"
       title={texts.title}
       searchLabel={texts.search}
       sorts={texts.sorts}
@@ -42,10 +43,10 @@ function SupplyList() {
       ]}
       queryKey={['supplies', brand.id]}
       loadPage={(page) => listSupplies(client, brand.id, page)}
-      empty={<p className="py-4">{texts.empty}</p>}
+      empty={texts.empty}
       action={
         managesBrand(brand) ? (
-          <Button asChild className="self-start">
+          <Button asChild className="sm:self-start">
             <Link to="/supplies/new">
               <Plus aria-hidden className="size-5" />
               {texts.add}

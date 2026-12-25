@@ -35,7 +35,7 @@ test('the browser bar follows the chosen colors', async ({ page }) => {
   await page.getByRole('button', { name: 'Gelap' }).click()
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
     'content',
-    'rgb(26, 21, 23)',
+    'rgb(55, 16, 30)',
   )
   await page.reload()
   await expectHeading(page, 'Akun')

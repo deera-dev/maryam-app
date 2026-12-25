@@ -5,9 +5,10 @@ import { useCurrentStaff } from '@/shared/current-staff'
 import { formatDay } from '@/shared/format'
 import { ListScreen } from '@/shared/list/list-screen'
 import type { ListFilter } from '@/shared/list/use-list-choices'
-import { Loading } from '@/shared/loading'
+import { LoadingPage } from '@/shared/loading'
 import { messages } from '@/shared/messages'
-import { RetryMessage } from '@/shared/retry-message'
+import { rowClasses } from '@/shared/records/record-row'
+import { RetryPage } from '@/shared/retry-message'
 import { Button } from '@/shared/ui/button'
 import { listStaff, type StaffFilter, type StaffListRow } from './staff-requests'
 import { describeRoles, StaffStatus, staffName, toOptions } from './staff-status'
@@ -20,9 +21,9 @@ export function StaffPage() {
 
   if (stores.data === undefined) {
     return stores.isError ? (
-      <RetryMessage error={stores.error} onRetry={() => stores.refetch()} />
+      <RetryPage error={stores.error} onRetry={() => stores.refetch()} />
     ) : (
-      <Loading />
+      <LoadingPage />
     )
   }
 
@@ -40,6 +41,7 @@ export function StaffPage() {
     <ListScreen
       key={brand.id}
       screen="staff"
+      icon="people"
       title={messages.staff.title}
       action={brand.is_owner ? <CreateStaffLink /> : null}
       searchLabel={messages.staff.search}
@@ -47,7 +49,7 @@ export function StaffPage() {
       filters={filters.filter(({ options }) => options.length > 0)}
       queryKey={['staff', 'list', brand.id]}
       loadPage={(page) => listStaff(client, brand.id, page)}
-      empty={<p className="py-4">{messages.staff.empty}</p>}
+      empty={messages.staff.empty}
     >
       {(staff) => <StaffRow staff={staff} />}
     </ListScreen>
@@ -56,7 +58,7 @@ export function StaffPage() {
 
 function CreateStaffLink() {
   return (
-    <Button asChild className="self-start">
+    <Button asChild className="sm:self-start">
       <Link to="/staff/new">
         <Plus aria-hidden className="size-5" />
         {messages.staff.create}
@@ -67,11 +69,7 @@ function CreateStaffLink() {
 
 function StaffRow({ staff }: { staff: StaffListRow }) {
   return (
-    <Link
-      to="/staff/$staffId"
-      params={{ staffId: staff.id }}
-      className="flex min-h-18 items-center gap-3 py-3 outline-none hover:bg-field focus-visible:ring-[3px] focus-visible:ring-primary/50"
-    >
+    <Link to="/staff/$staffId" params={{ staffId: staff.id }} className={rowClasses}>
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="break-words font-bold text-lg">{staffName(staff)}</span>
         <span className="text-muted-foreground">

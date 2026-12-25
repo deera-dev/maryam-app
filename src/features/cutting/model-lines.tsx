@@ -10,10 +10,10 @@ const texts = messages.productModel
 export function ResultLines({ results }: Pick<ProductModel, 'results'>) {
   return (
     <section className="flex flex-col gap-2">
-      <h2 className="font-extrabold text-xl">{messages.cutting.results}</h2>
-      <ul aria-label={messages.cutting.results} className="border-t">
+      <h2 className="font-display text-2xl">{messages.cutting.results}</h2>
+      <ul aria-label={messages.cutting.results} className="panel overflow-hidden px-4">
         {results.map(({ id, name, quantity, sizes }) => (
-          <li key={id} className="flex flex-col gap-1 border-b py-3">
+          <li key={id} className="flex flex-col gap-1 border-b py-3 last:border-b-0">
             <span className="flex flex-wrap justify-between gap-x-4">
               <span className="min-w-0 break-words font-bold">{name}</span>
               <span className="font-bold">
@@ -35,10 +35,10 @@ export function ResultLines({ results }: Pick<ProductModel, 'results'>) {
 export function UsageLines({ usages }: Pick<ProductModel, 'usages'>) {
   return (
     <section className="flex flex-col gap-2">
-      <h2 className="font-extrabold text-xl">{texts.fabricUsed}</h2>
-      <ul aria-label={texts.fabricUsed} className="border-t">
+      <h2 className="font-display text-2xl">{texts.fabricUsed}</h2>
+      <ul aria-label={texts.fabricUsed} className="panel overflow-hidden px-4">
         {usages.map((usage) => (
-          <li key={usage.id} className="border-b">
+          <li key={usage.id} className="border-b last:border-b-0">
             <Link
               to="/purchases/$purchaseId"
               params={{ purchaseId: usage.purchase_id }}
