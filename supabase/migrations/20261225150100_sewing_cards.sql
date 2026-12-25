@@ -745,7 +745,8 @@ begin
       cards.*,
       case when sort = 'model' then cards.model_code else '' end as text_key,
       case when sort = 'oldest' then 1 else -1 end * extract(epoch from cards.taken_on) as number_key,
-      case when sort = 'newest' then -1 else 1 end * extract(epoch from cards.created_at) as time_key
+      case when sort = 'newest' then -1 else 1 end * extract(epoch from cards.created_at) as time_key,
+      case when sort = 'newest' then -1 else 1 end * split_part(cards.number, '-', 3)::integer as place_key
     from private.sewing_card_details as cards
     where cards.brand_id = list_sewing_cards.brand_id
   )
@@ -783,12 +784,12 @@ begin
     and (taken_until is null or sorted.taken_on <= taken_until)
     and (
       after_id is null
-      or (sorted.text_key, sorted.number_key, sorted.time_key, sorted.id) > (
-        select last_seen.text_key, last_seen.number_key, last_seen.time_key, last_seen.id
+      or (sorted.text_key, sorted.number_key, sorted.time_key, sorted.place_key, sorted.id) > (
+        select last_seen.text_key, last_seen.number_key, last_seen.time_key, last_seen.place_key, last_seen.id
         from sorted as last_seen where last_seen.id = after_id
       )
     )
-  order by sorted.text_key, sorted.number_key, sorted.time_key, sorted.id
+  order by sorted.text_key, sorted.number_key, sorted.time_key, sorted.place_key, sorted.id
   limit least(greatest(page_size, 1), 100);
 end
 $$;
