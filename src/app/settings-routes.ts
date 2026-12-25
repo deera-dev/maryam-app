@@ -1,0 +1,83 @@
+import { createRoute, lazyRouteComponent } from '@tanstack/react-router'
+import { readDraftSearch } from '@/shared/drafts/draft-search'
+import { readListSearch } from '@/shared/list/use-list-choices'
+import { shellRoute } from './shell-routes'
+
+export const settingsRoutes = [
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/brand',
+    component: lazyRouteComponent(
+      () => import('@/features/brand-settings/brand-settings-page'),
+      'BrandSettingsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings',
+    component: lazyRouteComponent(
+      () => import('@/features/brand-settings/settings-page'),
+      'SettingsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/locations',
+    validateSearch: readListSearch,
+    component: lazyRouteComponent(
+      () => import('@/features/brand-settings/locations-page'),
+      'LocationsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/locations/new',
+    validateSearch: readDraftSearch,
+    component: lazyRouteComponent(
+      () => import('@/features/brand-settings/new-location-page'),
+      'NewLocationPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/locations/$locationId',
+    component: lazyRouteComponent(
+      () => import('@/features/brand-settings/location-page'),
+      'LocationPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/sizes',
+    validateSearch: readListSearch,
+    component: lazyRouteComponent(
+      () => import('@/features/brand-settings/sizes-page'),
+      'SizesPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/sizes/new',
+    validateSearch: readDraftSearch,
+    component: lazyRouteComponent(
+      () => import('@/features/brand-settings/new-size-page'),
+      'NewSizePage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/sizes/order',
+    component: lazyRouteComponent(
+      () => import('@/features/brand-settings/size-order-page'),
+      'SizeOrderPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/sizes/$sizeId',
+    component: lazyRouteComponent(
+      () => import('@/features/brand-settings/size-page'),
+      'SizePage',
+    ),
+  }),
+] as const

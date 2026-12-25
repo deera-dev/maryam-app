@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { formatMoment } from '@/shared/format-moment'
+import { formatMoment } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { Button } from '@/shared/ui/button'
 import type { OpenedDraft } from './draft-server'

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { formatMoment } from './format-moment'
+import { formatMoment } from './format'
 
 const now = Date.parse('2026-12-25T10:00:00Z')
 

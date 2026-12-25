@@ -89,6 +89,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Daftar / masuk | `sign_up` / `sign_in` | |
 | Status akun staf | `pending`, `active`, `closed` | Menunggu, aktif, ditutup |
 | Jenis lokasi | `fabric_warehouse`, `finished_goods_warehouse`, `store` | Gudang bahan, gudang barang jadi, toko |
+| Dipakai / diarsipkan | `in_use` / `archived` | Status data master, misal lokasi dan ukuran. Yang diarsipkan tidak muncul di pilihan baru |
 | Menunggu | `pending` | |
 | Nota | `payment_slip` | Bukti bayar upah atau gaji |
 | Draf | `form_draft` | Isian formulir yang belum disimpan |
