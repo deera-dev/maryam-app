@@ -1,6 +1,10 @@
 export const messages = {
   app: { name: 'Maryam Premium', loading: 'Sedang dibuka', close: 'Tutup' },
-  home: { title: 'Beranda', tasks: 'Tugas' },
+  home: {
+    greeting: 'Halo, {name}',
+    question: 'Mau catat apa sekarang?',
+    tasks: 'Tugas',
+  },
   nav: {
     home: 'Beranda',
     history: 'Riwayat',
@@ -46,6 +50,7 @@ export const messages = {
     handToSewing: 'Serahkan ke jahit',
     handToTailor: 'Serahkan ke penjahit',
     workers: 'Pekerja',
+    sewingCards: 'Kartu jahit',
     receiveSewing: 'Terima setor',
     payWages: 'Bayar upah',
     recordFinishing: 'Catat kerja',
@@ -720,7 +725,6 @@ export const messages = {
   sewing: {
     title: 'Serahkan ke penjahit',
     empty: 'Belum ada potongan. Potongan yang dicatat muncul di sini.',
-    allCards: 'Semua kartu jahit',
     sorts: { newest: 'Potongan terbaru' },
     cards: 'Kartu',
     filters: { uncarded: 'Belum semua jadi kartu' },

@@ -27,7 +27,7 @@ export function ScannedCard({ card, onDone }: ScannedCardProps) {
     <section aria-label={card.number} className="panel flex flex-col gap-5 p-4">
       <div className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 flex-col items-start gap-1">
-          <h2 className="break-words font-bold text-2xl">
+          <h2 className="title break-words text-2xl">
             {`${card.model_code} · ${card.size_name}`}
           </h2>
           {facts.filter(Boolean).map((fact) => (
@@ -37,7 +37,7 @@ export function ScannedCard({ card, onDone }: ScannedCardProps) {
           ))}
           <CardStatusBadge status={card.status} />
         </div>
-        <p className="shrink-0 font-bold text-3xl">
+        <p className="title shrink-0 text-3xl">
           {messages.cutting.pieces.replace('{amount}', formatNumber(card.quantity))}
         </p>
       </div>

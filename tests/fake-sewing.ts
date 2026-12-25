@@ -41,6 +41,7 @@ const row = {
 const card = () => ({
   ...row,
   product_model_id: 'one',
+  period_label: '26',
   cutter_name: 'Wawan',
   colors: [
     { id: 'black', name: '1 · Hitam', quantity: 7 },
@@ -88,6 +89,30 @@ export function openSewing(
     'POST /rest/v1/rpc/record_sewing_card_prints': () => [null, 204],
     'POST /rest/v1/rpc/set_sewing_card_maker': () => {
       Object.assign(shown, { maker_code: 'CMT 1', maker_name: 'Jahit Contoh' })
+      return [null, 204]
+    },
+    'GET /rest/v1/sewing_cards': (_: unknown, query: URLSearchParams) => [
+      query.get('number') === 'like.%-2612-0001' ? { id: 'first' } : null,
+    ],
+    'POST /rest/v1/rpc/hand_in_sewing_card': (sent: {
+      is_incomplete: boolean
+      incomplete_note: string
+    }) => {
+      Object.assign(shown, {
+        status: sent.is_incomplete ? 'incomplete' : 'handed_in',
+        handed_in_on: '2026-12-25',
+        maker_code: '29',
+        maker_name: 'Sari',
+        incomplete_note: sent.incomplete_note,
+      })
+      return [null, 204]
+    },
+    'POST /rest/v1/rpc/complete_sewing_card': () => {
+      Object.assign(shown, { status: 'handed_in', completed_on: '2026-12-25' })
+      return [null, 204]
+    },
+    'POST /rest/v1/rpc/undo_sewing_card_hand_in': () => {
+      Object.assign(shown, { status: 'at_sewer', handed_in_on: null })
       return [null, 204]
     },
     'POST /rest/v1/rpc/void_sewing_card': ({ reason }: { reason: string }) => {

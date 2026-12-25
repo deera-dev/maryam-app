@@ -7,7 +7,6 @@ import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
 import { RecordRow, rowClasses } from '@/shared/records/record-row'
 import { RoleOnly } from '@/shared/records/role-only'
-import { Button } from '@/shared/ui/button'
 import { listModelsToSew } from './model-requests'
 import { sewingReaders } from './sewing-roles'
 
@@ -43,11 +42,6 @@ export function ModelsToSewPage() {
         queryKey={['sewing_cards', 'models', brand.id]}
         loadPage={(page) => listModelsToSew(client, brand.id, page)}
         empty={texts.empty}
-        action={
-          <Button asChild variant="outline" className="sm:self-start">
-            <Link to="/sewing-cards">{texts.allCards}</Link>
-          </Button>
-        }
       >
         {(model) => (
           <Link

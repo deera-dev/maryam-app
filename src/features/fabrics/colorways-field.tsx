@@ -24,7 +24,7 @@ export function ColorwaysField({ value, error, onChange }: ColorwaysFieldProps) 
 
   return (
     <fieldset className="flex min-w-0 flex-col gap-4 border-t pt-5">
-      <legend className="float-left font-display text-2xl">{texts.colors}</legend>
+      <legend className="float-left title text-2xl">{texts.colors}</legend>
       <p className="text-muted-foreground">{texts.colorNumberHint}</p>
       {rows.map((row, index) => (
         <ColorwayFields
@@ -89,7 +89,7 @@ function ColorwayFields(props: ColorwayFieldsProps) {
 
   const label = row.saved ? texts.archiveColor : texts.removeColor
   return (
-    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-end gap-2">
+    <div className="grid grid-cols-[6.5rem_minmax(0,1fr)_auto] items-center gap-2">
       <FormField
         label={texts.colorNumber}
         autoComplete="off"

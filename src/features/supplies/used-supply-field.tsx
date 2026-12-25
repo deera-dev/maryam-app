@@ -53,7 +53,7 @@ export function UsedSupplyField({ used, onChange, onRemove }: UsedSupplyFieldPro
       <Button
         variant="outline"
         size="sm"
-        className="mt-8"
+        className="mt-3.5"
         aria-label={messages.cutting.removeFabric.replace('{name}', name)}
         onClick={onRemove}
       >

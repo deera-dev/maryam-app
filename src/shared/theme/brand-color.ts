@@ -1,85 +1,62 @@
+import { type Oklch, toHex, toLinear, toOklch } from './oklch'
+
 export const defaultBrandColor = '#6d1f3c'
 
-const lightWash = '#ede5e8'
-const darkWash = '#33222a'
 const onSatin = '#ffffff'
 const readable = 4.5
-const brightestFold = 0.6
-const darkestSoftFold = 0.83
-
-type Rgb = [number, number, number]
-
-function toRgb(hex: string): Rgb {
-  const value = Number.parseInt(hex.slice(1), 16)
-  return [(value >> 16) & 255, (value >> 8) & 255, value & 255]
-}
-
-function toHex(rgb: Rgb) {
-  return `#${rgb.map((channel) => Math.round(channel).toString(16).padStart(2, '0')).join('')}`
-}
+const fullColor = 0.1
 
 function luminance(hex: string) {
-  const [red, green, blue] = toRgb(hex).map((channel) => {
-    const share = channel / 255
-    return share <= 0.04045 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4
-  }) as Rgb
+  const [red, green, blue] = toLinear(hex)
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue
 }
 
 export function contrast(first: string, second: string) {
-  const [lighter, darker] = [luminance(first), luminance(second)].sort((a, b) => b - a)
-  return ((lighter ?? 0) + 0.05) / ((darker ?? 0) + 0.05)
+  const [lighter = 0, darker = 0] = [luminance(first), luminance(second)].sort(
+    (a, b) => b - a,
+  )
+  return (lighter + 0.05) / (darker + 0.05)
 }
 
-function mix(hex: string, target: 0 | 255, share: number) {
-  return toHex(toRgb(hex).map((channel) => channel + (target - channel) * share) as Rgb)
-}
-
-function shiftUntil(hex: string, target: 0 | 255, isEnough: (shade: string) => boolean) {
-  for (let step = 0; step <= 50; step++) {
-    const shade = mix(hex, target, step / 50)
+function shiftUntil(color: Oklch, step: number, isEnough: (shade: string) => boolean) {
+  let { lightness } = color
+  while (lightness > 0 && lightness < 1) {
+    const shade = toHex({ ...color, lightness })
     if (isEnough(shade)) return shade
+    lightness += step
   }
-  return mix(hex, target, 1)
+  return toHex({ ...color, lightness: step > 0 ? 1 : 0 })
 }
 
-export function satinFold(hex: string) {
-  return toHex(
-    toRgb(hex).map((channel) => {
-      const share = channel / 255
-      return 255 * (1 - 2 * (1 - share) * (1 - brightestFold))
-    }) as Rgb,
-  )
-}
+export function brandTheme(color: string | null | undefined) {
+  const hex = color && /^#[0-9a-f]{6}$/i.test(color) ? color : defaultBrandColor
+  const brand = toOklch(hex)
+  const strength = Math.min(1, brand.chroma / fullColor)
+  const tint = (lightness: number, chroma: number) =>
+    toHex({ ...brand, lightness, chroma: chroma * strength })
+  const vivid = (lightness: number, chroma: number) => ({
+    ...brand,
+    lightness,
+    chroma: Math.max(brand.chroma, chroma * strength),
+  })
+  const satin = (needed: number, chroma: number) =>
+    shiftUntil(vivid(0.7, chroma), -0.005, (shade) => contrast(onSatin, shade) >= needed)
+  const wash = [tint(0.925, 0.03), tint(0.3, 0.085)] as const
+  const deep = [satin(8.6, 0.145), satin(9.4, 0.135)] as const
 
-export function softFold(hex: string) {
-  return mix(hex, 0, 1 - darkestSoftFold)
-}
-
-export function brandShades(hex: string | null | undefined) {
-  const color = hex && /^#[0-9a-f]{6}$/i.test(hex) ? hex : defaultBrandColor
-  const light = shiftUntil(color, 0, (shade) => contrast(shade, lightWash) >= readable)
-  const dark = shiftUntil(color, 255, (shade) => contrast(shade, darkWash) >= 6)
-  const satinLight = shiftUntil(
-    color,
-    0,
-    (shade) => contrast(onSatin, satinFold(shade)) >= 5.5,
-  )
-  const satinDark = shiftUntil(
-    color,
-    0,
-    (shade) => contrast(onSatin, satinFold(shade)) >= 9,
-  )
   return {
-    light,
-    dark,
-    satinLight,
-    satinDark,
-    softLight: shiftUntil(
-      mix(satinLight, 255, 0.84),
-      255,
-      (shade) => contrast(satinLight, softFold(shade)) >= readable,
-    ),
-    softDark: satinDark,
-  }
+    background: [tint(0.973, 0.012), tint(0.155, 0.045)],
+    card: ['#ffffff', tint(0.235, 0.07)],
+    wash,
+    border: [tint(0.88, 0.04), tint(0.36, 0.085)],
+    'field-border': [tint(0.6, 0.08), tint(0.6, 0.1)],
+    foreground: [tint(0.21, 0.055), tint(0.97, 0.012)],
+    'muted-foreground': [tint(0.42, 0.07), tint(0.82, 0.05)],
+    primary: [
+      deep[0],
+      shiftUntil(vivid(0.6, 0.15), 0.01, (shade) => contrast(shade, wash[1]) >= readable),
+    ],
+    satin: [satin(5.5, 0.185), satin(6.4, 0.18)],
+    'satin-deep': deep,
+  } as const
 }

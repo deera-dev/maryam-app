@@ -20,7 +20,7 @@ export function addBrand() {
     insert into public.document_prefixes (brand_id, document_type, prefix)
     select brand.id, document.type::public.document_type, document.prefix
     from brand
-    cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL'))
+    cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL'), ('sewing_card', 'KJ'))
       as document (type, prefix)
   `)
   return subdomain
@@ -36,7 +36,7 @@ export async function signInAsAdmin(page: Page, subdomain: string) {
     where staff.username = '${username}' and brands.subdomain = '${subdomain}'
   `)
   await page.getByRole('button', { name: 'Cek lagi' }).click()
-  await expectHeading(page, 'Beranda')
+  await expectHeading(page, 'Halo')
 }
 
 export function addMaterials(subdomain: string) {
@@ -95,6 +95,35 @@ export function addStock(subdomain: string) {
     select bought.brand_id, bought.id, colorways.fabric_id, colorways.id, bought.document_number, 10, 20000, 200000
     from bought
     join public.fabric_colorways as colorways on colorways.brand_id = bought.brand_id and colorways.code = '1'
+  `)
+}
+
+export function addCut(subdomain: string) {
+  addStock(subdomain)
+  runSql(`
+    with brand as (select id from public.brands where subdomain = '${subdomain}'),
+    period as (
+      insert into public.fiscal_periods (brand_id, name, starts_on) select id, '2026', '2026-12-01' from brand
+      returning id, brand_id
+    ), model as (
+      insert into public.product_models
+        (brand_id, fiscal_period_id, cutter_id, sequence_number, main_fabric_id, short_code, code, cut_on)
+      select period.brand_id, period.id, cutters.id, 1, fabrics.id, 'WLF', 'W-001-WLF', '2026-12-20'
+      from period
+      join public.cutters on cutters.brand_id = period.brand_id
+      join public.fabrics on fabrics.brand_id = period.brand_id
+      returning id, brand_id
+    ), rates as (
+      insert into public.wage_rates (brand_id, level, amount, effective_from)
+      select brand.id, 'medium', 2000, '2026-12-01' from brand
+    ), sewer as (
+      insert into public.workers (brand_id, code, name, does_sewing) select id, '29', 'Dodi Contoh', true from brand
+    )
+    insert into public.cutting_results (brand_id, product_model_id, fabric_colorway_id, size_id, quantity)
+    select model.brand_id, model.id, colorways.id, sizes.id, 10
+    from model
+    join public.fabric_colorways as colorways on colorways.brand_id = model.brand_id
+    join public.sizes on sizes.brand_id = model.brand_id and sizes.name = 'Midi'
   `)
 }
 

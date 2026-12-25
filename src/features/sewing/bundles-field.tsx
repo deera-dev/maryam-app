@@ -37,7 +37,7 @@ export function BundlesField({ model, value, error, onChange }: BundlesFieldProp
 
   return (
     <section aria-labelledby="bundles" className="flex min-w-0 flex-col gap-4">
-      <h2 id="bundles" className="font-display text-2xl">
+      <h2 id="bundles" className="title text-2xl">
         {texts.bundles}
       </h2>
       <p>{texts.bundlesHint}</p>

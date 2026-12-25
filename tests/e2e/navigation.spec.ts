@@ -17,6 +17,7 @@ test('staff see their own tasks and reach every page', async ({ page }, testInfo
   await expect(tasks(page)).toHaveText([
     'Serahkan ke penjahit',
     'Terima setor',
+    'Kartu jahit',
     'Bayar upah',
     'Pekerja',
   ])
@@ -27,7 +28,7 @@ test('staff see their own tasks and reach every page', async ({ page }, testInfo
   await expectHeading(page, 'Serahkan ke penjahit')
   await expectToFit(page, testInfo, 'task')
   await page.goBack()
-  await expectHeading(page, 'Beranda')
+  await expectHeading(page, 'Halo')
   await page.getByRole('link', { name: 'Riwayat' }).click()
   await expectHeading(page, 'Riwayat')
   await expectToFit(page, testInfo, 'history')

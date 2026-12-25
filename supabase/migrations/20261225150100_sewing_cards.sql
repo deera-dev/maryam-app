@@ -677,6 +677,7 @@ create function public.list_sewing_cards_to_print(
   id uuid,
   number text,
   model_code text,
+  period_label text,
   cutter_name text,
   size_name text,
   quantity integer,
@@ -693,6 +694,7 @@ as $$
     cards.id,
     cards.number,
     cards.model_code,
+    right(periods.name, 2),
     cutters.name,
     cards.size_name,
     cards.quantity,
@@ -704,6 +706,7 @@ as $$
     cards.print_count
   from private.sewing_card_details as cards
   join public.product_models as models on models.id = cards.product_model_id
+  join public.fiscal_periods as periods on periods.id = models.fiscal_period_id
   join public.cutters on cutters.id = models.cutter_id
   left join public.product_model_wages as wages on wages.product_model_id = cards.product_model_id
   where (

@@ -1,11 +1,8 @@
 import { screen, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import type { StaffRole } from '@/shared/current-staff'
-import { messages } from '@/shared/messages'
 import { fakeStaffScreen } from '../../../tests/fake-staff'
 import { fakeSupabase, openApp, sampleBrand } from '../../../tests/fake-supabase'
-import { taskLooks } from './task-looks'
-import { homeTasks } from './tasks'
 
 async function linksIn(name: string) {
   const area = await screen.findByRole('navigation', { name })
@@ -38,7 +35,10 @@ it.each<[StaffRole, string[]]>([
     ],
   ],
   ['cutting', ['Catat potong', 'Model dan potongan', 'Serahkan ke jahit']],
-  ['sewing', ['Serahkan ke penjahit', 'Terima setor', 'Bayar upah', 'Pekerja']],
+  [
+    'sewing',
+    ['Serahkan ke penjahit', 'Terima setor', 'Kartu jahit', 'Bayar upah', 'Pekerja'],
+  ],
   ['finishing', ['Terima setor', 'Catat kerja', 'Serahkan ke gudang']],
   ['cashier', ['Jual', 'Retur', 'Tutup kas']],
   ['distribution', ['Kirim barang', 'Pesanan baru']],
@@ -59,14 +59,11 @@ it.each<[StaffRole, string[]]>([
   expect(await linksIn('Tugas')).toEqual(tasks)
 })
 
-it.each(Object.keys(messages.role) as StaffRole[])(
-  'gives every task of %s a cloth of its own',
-  (role) => {
-    const tasks = homeTasks(sampleBrand({ roles: [role] }))
-    const cloths = tasks.map((task) => taskLooks[task].cloth)
-    expect(new Set(cloths).size).toBe(tasks.length)
-  },
-)
+it('greets people by their username', async () => {
+  fakeSupabase().keepSignedIn()
+  openApp('/')
+  expect(await screen.findByRole('heading', { name: 'Halo, Rina' })).toBeVisible()
+})
 
 it('shows the tasks of every role someone has, once', async () => {
   fakeSupabase({

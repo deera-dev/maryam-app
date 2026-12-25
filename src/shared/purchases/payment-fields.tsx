@@ -5,7 +5,7 @@ import { messages } from '@/shared/messages'
 import { ChoiceField } from '@/shared/records/choice-field'
 import { useChoices } from '@/shared/records/use-choices'
 import { FormField } from '@/shared/ui/form-field'
-import { SelectField } from '@/shared/ui/select-field'
+import { SwitchField } from '@/shared/ui/switch-field'
 import { TextAreaField } from '@/shared/ui/text-area-field'
 import type { PurchaseInput } from './purchase-rules'
 
@@ -32,7 +32,7 @@ export function PaymentFields<Values extends PurchaseInput, Output>(props: {
         error={errors.purchased_on?.message}
         {...register('purchased_on')}
       />
-      <SelectField
+      <SwitchField
         label={texts.payment}
         choices={toOptions(texts.payments)}
         {...register('payment')}

@@ -33,7 +33,7 @@ export function ModelCodeFields({ form, preview }: ModelCodeFieldsProps) {
       aria-labelledby="model-code"
       className="flex min-w-0 flex-col gap-4 border-t pt-5"
     >
-      <h2 id="model-code" className="font-display text-2xl">
+      <h2 id="model-code" className="title text-2xl">
         {texts.code}
       </h2>
       <p role="status" className="min-h-8 break-words font-bold text-2xl">

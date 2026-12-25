@@ -15,12 +15,14 @@ Target: staf baru bisa mencatat transaksi pertamanya tanpa diajari.
 ## Gaya
 **Arah gaya: A, Kotak besar** (keputusan Denny, 25 Des 2026). Bentuk, huruf, warna, dan jaraknya dikunci di `.interface-design/system.md`. Tombol tugas berupa kotak besar dua kolom.
 
-**Gaya: Satin dengan warna per tugas** (keputusan Denny, 25 Des 2026, alasannya di `docs/keputusan/2026-12-25-gaya-satin.md`). Setiap layar dibuka dengan kain satin berwarna brand, dan setiap tugas punya warna kain sendiri.
+**Gaya: satin penuh, membulat, dan pekat** (keputusan Denny, 25 Des 2026, alasannya di `docs/keputusan/2026-12-25-satin-penuh.md`). Setiap layar dibuka dengan kain satin berwarna brand, dan semua kotak tugas memakai kain yang sama.
 
 - Latar sangat terang, isi di panel putih, jarak lega, tombol besar.
 - Warna brand dipakai untuk kain di bagian atas layar, tombol utama, menu aktif, ikon kecil, panel total, dan pemberitahuan "Tersimpan".
-- Tulisan di atas kain selalu putih. Isian, daftar, dan tabel tidak pernah di atas kain.
-- Warna dari pengaturan brand, kontras dicek otomatis sampai ke lipatan kain yang paling terang, warna terlalu pucat digelapkan.
+- Tulisan di atas kain selalu putih. Isian, daftar, dan tabel tidak pernah di atas kain, kecuali kotak cari di bagian atas daftar.
+- Tugas pertama di beranda tampil paling besar. Tombol tambah melayang di kanan bawah, dan Simpan selalu terlihat di bawah formulir.
+- Yang ditekan mengecil sedikit lalu membal. Gerakan mati kalau HP diatur mengurangi gerakan.
+- Semua warna, termasuk latar dan garis, dihitung dari satu warna di pengaturan brand. Kontrasnya dites di mode terang dan gelap.
 - Semua warna lewat token tema. Lint menolak warna yang ditulis langsung.
 
 ## Tanpa geser ke samping (aturan Denny, 24 Des 2026)
@@ -66,8 +68,7 @@ Setiap isian dan formulir selalu punya draf, supaya kalau tidak sengaja tertutup
 - **Riwayat draf:** draf dibuat, dilanjutkan, diambil alih, dibuang dengan Mulai baru, dan kedaluwarsa, semuanya tercatat di riwayat dengan sebelum dan sesudah. Perubahan isian digabung per orang per sesi mengisi (dicatat saat orang itu meninggalkan formulir atau diambil alih), bukan per huruf.
 
 ## Huruf dan ukuran
-- Dua huruf, disimpan di aplikasi. Marcellus untuk judul layar, Hanken Grotesk untuk semua yang lain, dengan angka sejajar.
-- Angka dan kode dokumen tidak pernah memakai Marcellus, karena nolnya mirip huruf O.
+- Satu huruf, disimpan di aplikasi: Hanken Grotesk, dengan angka sejajar. Judulnya besar dan tebal.
 - Tulisan minimal 16 px, angka uang lebih besar.
 - Tombol utama 56 px. Semua yang bisa ditekan minimal seukuran ujung jari.
 - Pilihan "Teks besar" di menu Akun.

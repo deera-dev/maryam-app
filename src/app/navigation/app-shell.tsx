@@ -62,19 +62,19 @@ export function AppShell() {
         </ul>
         <TaskList groups={menuGroups(brand)} />
       </nav>
-      <div className="pb-[calc(5rem+env(safe-area-inset-bottom))] lg:max-w-5xl lg:pb-0">
+      <div className="pb-[calc(7rem+env(safe-area-inset-bottom))] lg:max-w-5xl lg:pb-0">
         <Outlet />
       </div>
       <nav
         aria-label={messages.nav.bar}
-        className="fixed inset-x-0 bottom-0 z-30 border-t bg-card shadow-card pb-[env(safe-area-inset-bottom)] lg:hidden"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:hidden"
       >
-        <ul className="mx-auto flex max-w-lg">
+        <ul className="pointer-events-auto mx-auto flex max-w-lg rounded-[2.25rem] bg-card p-1.5 shadow-raised">
           {barItems.map(({ to, label, icon }) => (
             <li key={to} className="min-w-0 flex-1">
               <Link
                 to={to}
-                className="group flex h-17 flex-col items-center justify-center gap-1 text-muted-foreground text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50 focus-visible:ring-inset aria-[current=page]:font-bold aria-[current=page]:text-primary"
+                className="group press flex h-15 flex-col items-center justify-center gap-0.5 rounded-full font-semibold text-muted-foreground text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50 aria-[current=page]:bg-satin aria-[current=page]:font-bold aria-[current=page]:text-on-satin aria-[current=page]:[--icon-mark:var(--satin)]"
               >
                 <NavIcon name={icon} className="size-6.5" />
                 {label}

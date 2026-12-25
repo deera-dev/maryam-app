@@ -7,15 +7,15 @@ export function RowSkeleton() {
     <div
       role="status"
       aria-label={messages.app.loading}
-      className="fade-in panel animate-in fill-mode-both px-4 delay-300"
+      className="fade-in flex animate-in flex-col gap-2.5 fill-mode-both delay-300"
     >
       {placeholders.map((name) => (
         <div
           key={name}
-          className="flex min-h-20 flex-col justify-center gap-2 border-b last:border-b-0"
+          className="panel flex min-h-21 flex-col justify-center gap-2 px-5"
         >
-          <div className="h-5 w-40 max-w-full rounded-lg bg-wash" />
-          <div className="h-4 w-56 max-w-full rounded-lg bg-wash" />
+          <div className="h-5 w-40 max-w-full rounded-full bg-wash" />
+          <div className="h-4 w-56 max-w-full rounded-full bg-wash" />
         </div>
       ))}
     </div>

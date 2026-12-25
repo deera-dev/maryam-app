@@ -184,8 +184,8 @@ select is(
   array['4', '5'], 'or only the new ones'
 );
 select results_eq(
-  $$ select right(number, 1) from public.list_sewing_cards_to_print(only_sewing_card_id => tests.card(1)) $$,
-  $$ values ('1') $$, 'or a single one'
+  $$ select right(number, 1), period_label from public.list_sewing_cards_to_print(only_sewing_card_id => tests.card(1)) $$,
+  $$ values ('1', to_char(tests.today(), 'YY')) $$, 'or a single one'
 );
 select throws_ok(
   $$ select public.save_model_wage(tests.id('model', 'one'), 'hard', null) $$, '42501', null, 'the wage of a model is for managers'

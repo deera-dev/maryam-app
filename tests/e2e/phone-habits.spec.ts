@@ -20,12 +20,12 @@ test('the back button closes a sheet first, then goes back, and never leaves hom
   await expect(page.getByRole('dialog')).toBeHidden()
   await expectHeading(page, 'Akun')
   await page.goBack()
-  await expectHeading(page, 'Beranda')
+  await expectHeading(page, 'Halo')
 
   test.skip(!isMobile, 'only phones keep the app on the home page')
-  await page.getByRole('heading', { name: 'Beranda' }).click()
+  await page.getByRole('heading', { name: 'Halo' }).click()
   await page.goBack()
-  await expectHeading(page, 'Beranda')
+  await expectHeading(page, 'Halo')
 })
 
 test('the browser bar follows the chosen colors', async ({ page }) => {
@@ -35,7 +35,7 @@ test('the browser bar follows the chosen colors', async ({ page }) => {
   await page.getByRole('button', { name: 'Gelap' }).click()
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
     'content',
-    'rgb(55, 16, 30)',
+    'rgb(128, 31, 69)',
   )
   await page.reload()
   await expectHeading(page, 'Akun')

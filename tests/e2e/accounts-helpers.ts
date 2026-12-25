@@ -70,5 +70,5 @@ export async function signInAsStaff(page: Page, role?: string) {
   await signUp(page, username)
   approve(username, role)
   await page.getByRole('button', { name: 'Cek lagi' }).click()
-  await expectHeading(page, 'Beranda')
+  await expectHeading(page, 'Halo')
 }

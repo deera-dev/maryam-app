@@ -5,7 +5,6 @@ import { type DefaultValues, type Path, useForm } from 'react-hook-form'
 import { toast } from 'sonner'
 import { describeError } from '@/shared/error-messages'
 import { messages } from '@/shared/messages'
-import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
 import { ConflictNote, ContinuedBar } from './draft-bar'
 import { continueDraft, mergeChanges } from './draft-content'
@@ -13,6 +12,7 @@ import type { DraftFormProps, ReopenForm } from './draft-form'
 import type { DraftContent, DraftServer, OpenedDraft } from './draft-server'
 import { findDuplicate } from './find-duplicate'
 import { FormBody } from './form-body'
+import { SaveBar } from './save-bar'
 import { describeStatus, useDraftKeeper } from './use-draft-keeper'
 
 type EditedFormProps<Values extends DraftContent, Output> = DraftFormProps<
@@ -143,9 +143,7 @@ export function EditedForm<Values extends DraftContent, Output>(
     >
       {children(form)}
       <FormError error={isDuplicate ? null : (submit.error ?? discard.error)} />
-      <Button type="submit" pending={submit.isPending}>
-        {messages.form.save}
-      </Button>
+      <SaveBar total={props.total?.(form)} pending={submit.isPending} />
       <p role="status" className="min-h-6 text-muted-foreground">
         {describeStatus(status)}
       </p>

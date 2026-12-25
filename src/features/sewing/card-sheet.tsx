@@ -11,7 +11,7 @@ export function CardSheet({ card, brandName, qr }: CardSheetProps) {
   const rows = [
     [texts.day, formatDay(card.taken_on)],
     [texts.cutter, card.cutter_name],
-    [texts.model, card.model_code],
+    [texts.model, `${card.model_code} · ${card.period_label}`],
     [texts.size, card.size_name],
     [
       texts.color,
@@ -30,7 +30,7 @@ export function CardSheet({ card, brandName, qr }: CardSheetProps) {
       className="flex h-[100mm] w-[60mm] shrink-0 break-after-page flex-col overflow-hidden bg-paper p-[4mm] text-shade last:break-after-auto"
     >
       <header className="flex items-center justify-between gap-[2mm] border-current border-b-[0.4mm] pb-[1mm]">
-        <span className="min-w-0 truncate font-display text-[4.4mm] leading-tight">
+        <span className="min-w-0 truncate font-bold text-[4.4mm] leading-tight">
           {brandName}
         </span>
         <span className="flex size-[6mm] shrink-0 items-center justify-center border-[0.4mm] border-current font-bold text-[3.8mm]">

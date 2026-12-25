@@ -3075,6 +3075,7 @@ export type Database = {
           maker_name: string
           model_code: string
           number: string
+          period_label: string
           print_count: number
           quantity: number
           size_name: string

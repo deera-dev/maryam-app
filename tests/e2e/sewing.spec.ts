@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { expectToFit } from './accounts-helpers'
-import { addBrand, signInAsAdmin } from './brand-helpers'
+import { addBrand, addCut, signInAsAdmin } from './brand-helpers'
 
 test('an admin adds a worker with an account', async ({ page }, testInfo) => {
   await signInAsAdmin(page, addBrand())
@@ -59,4 +59,56 @@ test('an admin sets the sewing wages and adds a workshop', async ({ page }, test
   await page.getByRole('tab', { name: 'Harga' }).click()
   await expect(page.getByLabel('S (mudah)')).toBeVisible()
   await expectToFit(page, testInfo, 'workshop-prices')
+})
+
+test('an admin makes sewing cards, prints them and takes one back', async ({
+  page,
+}, testInfo) => {
+  const subdomain = addBrand()
+  addCut(subdomain)
+  await signInAsAdmin(page, subdomain)
+  await page.goto('/sewing')
+  await expectToFit(page, testInfo, 'models-to-sew')
+  await page.getByRole('link', { name: /W-001-WLF/ }).click()
+  await page.getByRole('link', { name: 'Bikin kartu jahit' }).click()
+  await page.getByLabel('Tingkat upah model ini').selectOption('M (sedang)')
+  await page.getByLabel('Midi').fill('12 8')
+  await expect(page.getByText('2 kartu, 20 pcs. Sisa 0 pcs.')).toBeVisible()
+  await expectToFit(page, testInfo, 'issue-cards')
+  await page.getByRole('button', { name: 'Simpan' }).click()
+
+  await expect(page.getByRole('button', { name: 'Cetak 2 kartu' })).toBeVisible()
+  const sheets = page.getByRole('article')
+  await expect(sheets).toHaveCount(2)
+  await expect(sheets.first()).toContainText('1 · Hitam 6, 2 · Putih 6')
+  await expectToFit(page, testInfo, 'print-cards')
+  await page.emulateMedia({ media: 'print' })
+  await expect(page.getByRole('button', { name: 'Cetak 2 kartu' })).toBeHidden()
+  expect(
+    await sheets.first().evaluate((sheet) => sheet.scrollHeight <= sheet.clientHeight),
+  ).toBe(true)
+  await page.emulateMedia({ media: 'screen' })
+  const number = (await sheets.first().getAttribute('aria-label')) ?? ''
+
+  await page.goto('/sewing/scan')
+  await expectToFit(page, testInfo, 'scan')
+  await page.getByLabel('Nomor kartu').fill(number)
+  await page.getByRole('button', { name: 'Buka kartu' }).click()
+  await page.getByRole('button', { name: 'Penjahit' }).click()
+  await page.getByRole('button', { name: '29 · Dodi Contoh' }).click()
+  await expectToFit(page, testInfo, 'hand-in')
+  await page.getByRole('button', { name: 'Catat setor' }).click()
+  const handedIn = page.getByRole('list', { name: 'Setoran hari ini' })
+  await expect(handedIn.getByRole('listitem')).toHaveCount(1)
+  await handedIn.getByRole('link').click()
+  await expect(page.getByText('Rp 2.000')).toBeVisible()
+  await expectToFit(page, testInfo, 'sewing-card')
+  await page.getByRole('tab', { name: 'Riwayat' }).click()
+  await expect(page.getByText('Kartu dibuat')).toBeVisible()
+  await expectToFit(page, testInfo, 'sewing-card-history')
+  await page.goto('/sewing-cards')
+  await expect(
+    page.getByRole('list', { name: 'Kartu jahit' }).getByRole('listitem'),
+  ).toHaveCount(2)
+  await expectToFit(page, testInfo, 'sewing-cards')
 })

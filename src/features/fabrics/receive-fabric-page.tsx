@@ -7,6 +7,7 @@ import { fabricEditors } from '@/shared/fabrics/fabric-names'
 import { messages } from '@/shared/messages'
 import { emptyPurchase, purchaseLabels } from '@/shared/purchases/purchase-rules'
 import { NewRecordPage } from '@/shared/records/new-record-page'
+import { PurchaseTotal } from './purchase-total'
 import { ReceiveFields } from './receive-fields'
 import { recordFabricPurchase } from './receive-requests'
 import { receiveRules } from './receive-rules'
@@ -67,6 +68,7 @@ function ReceiveForm({ draftId }: { draftId: string | undefined }) {
       onSaved={() =>
         navigate({ to: '/purchases/$purchaseId', params: { purchaseId }, replace: true })
       }
+      total={(form) => <PurchaseTotal form={form} />}
     >
       {(form) => <ReceiveFields form={form} />}
     </DraftForm>

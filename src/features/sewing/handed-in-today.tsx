@@ -17,7 +17,7 @@ export function HandedInToday() {
 
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="font-display text-2xl">{texts.today}</h2>
+      <h2 className="title text-2xl">{texts.today}</h2>
       <RecordRows
         label={texts.today}
         empty={texts.nothingToday}
