@@ -1,6 +1,6 @@
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
-import { getFabric } from './fabric-requests'
+import { getFabric } from '@/shared/fabrics/fabric-queries'
 import type { ReceiveForm } from './receive-fields'
 import { getLastPurchase } from './receive-requests'
 

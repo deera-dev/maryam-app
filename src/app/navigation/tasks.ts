@@ -10,7 +10,6 @@ import {
   PackageOpen,
   PackagePlus,
   ReceiptText,
-  Ruler,
   Scissors,
   Settings,
   Shirt,
@@ -38,7 +37,7 @@ export const taskIcons: Record<TaskId, LucideIcon> = {
   approveStaff: UserCheck,
   staff: Users,
   brandSettings: Settings,
-  addModel: Shirt,
+  productModels: Shirt,
   modelCosts: Tag,
   receiveFabric: Layers,
   fabrics: Warehouse,
@@ -47,7 +46,6 @@ export const taskIcons: Record<TaskId, LucideIcon> = {
   buySupply: ShoppingCart,
   supplies: Spool,
   supplyPurchases: ReceiptText,
-  recordUsage: Ruler,
   recordCutting: Scissors,
   handToSewing: PackageOpen,
   handToTailor: PackageOpen,
@@ -66,15 +64,16 @@ export const taskIcons: Record<TaskId, LucideIcon> = {
 }
 
 const roleTasks: Record<StaffRole, TaskId[]> = {
-  admin: ['staff', 'addModel', 'modelCosts', 'buySupply', 'supplies'],
+  admin: ['staff', 'productModels', 'modelCosts', 'buySupply', 'supplies'],
   fabric_warehouse: [
     'receiveFabric',
-    'recordUsage',
+    'recordCutting',
     'fabrics',
     'fabricLots',
     'suppliers',
+    'productModels',
   ],
-  cutting: ['recordCutting', 'handToSewing'],
+  cutting: ['recordCutting', 'productModels', 'handToSewing'],
   sewing: ['handToTailor', 'receiveSewing', 'payWages'],
   finishing: ['receiveSewing', 'recordFinishing', 'handToWarehouse'],
   cashier: ['sell', 'takeReturn', 'closeCash'],
@@ -93,9 +92,9 @@ const ownerTasks: TaskId[] = ['todayReport', 'todayCash', 'approveStaff']
 
 const taskGroups: [GroupId, TaskId[]][] = [
   ['reports', ['todayReport', 'todayCash']],
-  ['fabric', ['receiveFabric', 'recordUsage', 'fabrics', 'fabricLots', 'suppliers']],
+  ['fabric', ['receiveFabric', 'fabrics', 'fabricLots', 'suppliers']],
   ['supplies', ['buySupply', 'supplies', 'supplyPurchases']],
-  ['production', ['addModel', 'modelCosts', 'recordCutting', 'handToSewing']],
+  ['production', ['recordCutting', 'productModels', 'modelCosts', 'handToSewing']],
   ['sewing', ['handToTailor', 'receiveSewing', 'recordFinishing', 'handToWarehouse']],
   ['store', ['sell', 'takeReturn', 'closeCash', 'shipGoods', 'newOrder']],
   ['money', ['recordExpense', 'payDebt', 'payWages', 'makePayslip']],

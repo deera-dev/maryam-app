@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { expectToFit } from './accounts-helpers'
-import { addBrand, signInAsAdmin } from './brand-helpers'
+import { addBrand, addStock, signInAsAdmin } from './brand-helpers'
 
 test('an admin adds two cutters who share a first letter', async ({ page }, testInfo) => {
   await signInAsAdmin(page, addBrand())
@@ -25,4 +25,52 @@ test('an admin adds two cutters who share a first letter', async ({ page }, test
   await page.getByRole('tab', { name: 'Riwayat' }).click()
   await expect(page.getByText('Tukang potong ditambah')).toBeVisible()
   await expectToFit(page, testInfo, 'cutter-history')
+})
+
+test('an admin records a cut from two lots, then voids it', async ({
+  page,
+}, testInfo) => {
+  const subdomain = addBrand()
+  addStock(subdomain)
+  await signInAsAdmin(page, subdomain)
+  await page.goto('/cutting')
+  await page.getByLabel('Tukang potong').selectOption('Wawan')
+  await page.getByRole('button', { name: 'Kain yang dipotong' }).click()
+  const picker = page.getByRole('dialog', { name: 'Pilih bahan' })
+  await picker.getByRole('button', { name: /Wolfis/ }).click()
+  await page.getByRole('textbox', { name: '1 · Hitam' }).fill('14')
+  await expect(page.getByText('Diambil dari BL-1 10 yard, BL-2 4 yard')).toBeVisible()
+  await page.getByLabel('Midi').fill('7')
+  await page.getByLabel('Jumbo').fill('3')
+  await expect(page.getByText('10 pcs')).toBeVisible()
+  await expect(page.getByText('W-001-WLF')).toBeVisible()
+  await expectToFit(page, testInfo, 'cutting')
+  await page.getByRole('button', { name: /Pilih lot sendiri/ }).click()
+  await expect(page.getByLabel(/^BL-1, masuk/)).toHaveValue('10')
+  await expectToFit(page, testInfo, 'cutting-lots')
+  await page.getByRole('button', { name: 'Simpan' }).click()
+
+  await expect(page.getByRole('heading', { name: 'W-001-WLF' })).toBeVisible()
+  const used = page.getByRole('list', { name: 'Kain dipakai' }).getByRole('listitem')
+  await expect(used).toHaveCount(2)
+  await expectToFit(page, testInfo, 'model')
+  await page.getByRole('tab', { name: 'Riwayat' }).click()
+  await expect(page.getByText('Potongan dicatat')).toBeVisible()
+  await expectToFit(page, testInfo, 'model-history')
+
+  await page.goto('/models')
+  const models = page
+    .getByRole('list', { name: 'Model dan potongan' })
+    .getByRole('listitem')
+  await expect(models).toContainText(['W-001-WLF'])
+  await expectToFit(page, testInfo, 'models')
+  await models.getByRole('link').click()
+  await page.getByRole('button', { name: 'Batalkan potongan' }).click()
+  const sheet = page.getByRole('dialog', { name: 'Batalkan potongan' })
+  await sheet.getByLabel('Alasan').fill('Salah catat')
+  await expectToFit(page, testInfo, 'model-void')
+  await sheet.getByRole('button', { name: 'Batalkan potongan' }).click()
+  await expect(page.getByText(/Alasan: Salah catat/)).toBeVisible()
+  await page.goto('/models')
+  await expect(page.getByText('Belum ada potongan.')).toBeVisible()
 })

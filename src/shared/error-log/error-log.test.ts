@@ -1,7 +1,7 @@
 import { screen, waitFor } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { createAppClient } from '@/lib/supabase'
-import { fakeSupabase, openApp } from '../../../tests/fake-supabase'
+import { fakeSupabase, openApp, serverAddress } from '../../../tests/fake-supabase'
 import { recordError, sendErrorsNow, startErrorLog } from './error-log'
 
 const path = '/rest/v1/rpc/record_error'
@@ -17,7 +17,7 @@ function startSignedIn(overrides: Parameters<typeof fakeSupabase>[0] = {}) {
 
 function start() {
   const client = createAppClient({
-    VITE_SUPABASE_URL: 'http://supabase.test',
+    VITE_SUPABASE_URL: serverAddress(),
     VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_example',
   })
   stop = startErrorLog(client)

@@ -1,9 +1,9 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useClient } from '@/lib/supabase'
+import { formatQuantity } from '@/shared/fabrics/fabric-names'
+import type { FabricUnit } from '@/shared/fabrics/fabric-queries'
 import { formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
-import { formatQuantity } from './fabric-names'
-import type { FabricUnit } from './fabric-requests'
 import { previewPurchase, type QuantityUnit } from './receive-requests'
 import { filledQuantities } from './receive-rules'
 

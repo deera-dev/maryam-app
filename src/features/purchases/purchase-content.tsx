@@ -1,9 +1,11 @@
 import { Link } from '@tanstack/react-router'
-import { formatDay, formatDayAndTime, formatNumber, formatRupiah } from '@/shared/format'
+import { useClient } from '@/lib/supabase'
+import { formatDay, formatNumber, formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
+import { RecordStamps } from '@/shared/records/record-stamps'
+import { VoidRecord } from '@/shared/records/void-record'
 import { Button } from '@/shared/ui/button'
-import type { Purchase } from './purchase-requests'
-import { VoidPurchase } from './void-purchase'
+import { type Purchase, voidPurchase } from './purchase-requests'
 
 const texts = messages.purchase
 const units: Record<string, string> = {
@@ -25,13 +27,8 @@ function describePayment(purchase: Purchase) {
     : texts.owedUntil.replace('{date}', formatDay(purchase.due_date ?? ''))
 }
 
-function stamp(text: string, name: string | null, time: string) {
-  return text
-    .replace('{name}', name ?? messages.history.system)
-    .replace('{time}', formatDayAndTime(time))
-}
-
 export function PurchaseContent({ purchase }: { purchase: Purchase }) {
+  const client = useClient()
   const facts = [
     [texts.supplier, purchase.supplier_name],
     [texts.date, formatDay(purchase.purchased_on)],
@@ -78,20 +75,19 @@ export function PurchaseContent({ purchase }: { purchase: Purchase }) {
           </li>
         ))}
       </ul>
-      <div className="flex flex-col gap-1 text-muted-foreground">
-        <p>{stamp(texts.recordedBy, purchase.created_by_name, purchase.created_at)}</p>
-        {purchase.voided_at ? (
-          <p>
-            {stamp(texts.voidedBy, purchase.voided_by_name, purchase.voided_at)}
-            {'. '}
-            {messages.history.reason.replace('{reason}', purchase.void_reason ?? '')}
-          </p>
-        ) : null}
-      </div>
+      <RecordStamps record={purchase} />
       <Button asChild className="self-start">
         <Link to={next.to}>{next.label}</Link>
       </Button>
-      <VoidPurchase purchase={purchase} />
+      {purchase.can_void ? (
+        <VoidRecord
+          name="void-purchase"
+          title={texts.void}
+          body={texts.voidBody}
+          ownVoidUntil={purchase.own_void_until}
+          change={(reason) => voidPurchase(client, purchase.id, reason)}
+        />
+      ) : null}
     </div>
   )
 }

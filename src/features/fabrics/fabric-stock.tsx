@@ -1,12 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
+import { formatQuantity } from '@/shared/fabrics/fabric-names'
+import { type FabricUnit, getFabricStock } from '@/shared/fabrics/fabric-queries'
 import { formatRupiah } from '@/shared/format'
 import { RowSkeleton } from '@/shared/list/row-skeleton'
 import { messages } from '@/shared/messages'
 import { RetryMessage } from '@/shared/retry-message'
-import { formatQuantity } from './fabric-names'
-import { type FabricUnit, getFabricCapital, getFabricStock } from './fabric-requests'
+import { getFabricCapital } from './fabric-requests'
 
 const texts = messages.fabric
 

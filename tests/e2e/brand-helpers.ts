@@ -70,3 +70,30 @@ export function addFabric(subdomain: string) {
     from fabric join public.colors on colors.brand_id = fabric.brand_id
   `)
 }
+
+export function addStock(subdomain: string) {
+  addFabric(subdomain)
+  runSql(`
+    with brand as (select id from public.brands where subdomain = '${subdomain}'),
+    new_cutter as (
+      insert into public.cutters (brand_id, name, initials) select id, 'Wawan', 'W' from brand
+    ), new_sizes as (
+      insert into public.sizes (brand_id, name, sort_order)
+      select brand.id, size.name, size.place
+      from brand cross join (values ('Midi', 1), ('Jumbo', 2)) as size (name, place)
+    ), bought as (
+      insert into public.purchases
+        (brand_id, kind, document_number, supplier_id, purchased_on, payment, due_date, total_price)
+      select brand.id, 'fabric', purchase.code, suppliers.id, purchase.day::date, 'credit', '2027-12-01', 200000
+      from brand
+      join public.suppliers on suppliers.brand_id = brand.id
+      cross join (values ('BL-1', '2026-12-01'), ('BL-2', '2026-12-20')) as purchase (code, day)
+      returning id, brand_id, document_number
+    )
+    insert into public.fabric_lots
+      (brand_id, purchase_id, fabric_id, fabric_colorway_id, code, quantity, unit_price, total_price)
+    select bought.brand_id, bought.id, colorways.fabric_id, colorways.id, bought.document_number, 10, 20000, 200000
+    from bought
+    join public.fabric_colorways as colorways on colorways.brand_id = bought.brand_id and colorways.code = '1'
+  `)
+}

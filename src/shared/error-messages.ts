@@ -19,7 +19,7 @@ const byCode: Record<string, string> = {
   SP001: messages.error.supplyUnitKept,
   PC001: messages.purchase.checkDate,
   PC002: messages.error.purchaseAlreadyVoided,
-  PC003: messages.purchase.checkReason,
+  PC003: messages.void.checkReason,
   PC004: messages.error.purchaseUsed,
   CT001: messages.error.initialsKept,
   CT002: messages.cutting.checkDate,
