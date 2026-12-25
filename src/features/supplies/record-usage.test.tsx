@@ -93,7 +93,7 @@ it('records several supplies for one model', async () => {
       ],
     }),
   )
-  await waitFor(() => expect(user.history.location.pathname).toBe('/models/first'))
+  await waitFor(() => expect(user.history.location.pathname).toBe('/products/first'))
 })
 
 it('starts with the model it was opened from, and lets a supply go', async () => {

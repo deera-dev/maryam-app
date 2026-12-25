@@ -44,7 +44,7 @@ const roleTasks: Record<StaffRole, TaskId[]> = {
   ],
 }
 
-const ownerTasks: TaskId[] = ['todayReport', 'todayCash', 'staff']
+const ownerTasks: TaskId[] = ['products', 'todayReport', 'todayCash', 'staff']
 
 const ownerOnly = new Set<TaskId>(['passwordRequests'])
 
