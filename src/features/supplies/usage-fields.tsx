@@ -10,9 +10,9 @@ import { UsedSupplyField } from './used-supply-field'
 
 const texts = messages.supplyUsage
 
-type UseFieldsProps = { form: UseFormReturn<UsageInput, unknown, UsageOutput> }
+type UsageFieldsProps = { form: UseFormReturn<UsageInput, unknown, UsageOutput> }
 
-export function UseFields({ form }: UseFieldsProps) {
+export function UsageFields({ form }: UsageFieldsProps) {
   const { register, control, formState } = form
   const { errors } = formState
 

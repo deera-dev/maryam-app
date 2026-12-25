@@ -45,8 +45,8 @@ export const supplyRoutes = [
     path: '/supplies/use',
     validateSearch: readUsageSearch,
     component: lazyRouteComponent(
-      () => import('@/features/supplies/use-supplies-page'),
-      'UseSuppliesPage',
+      () => import('@/features/supplies/record-usage-page'),
+      'RecordUsagePage',
     ),
   }),
   createRoute({

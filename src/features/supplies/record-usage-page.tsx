@@ -6,7 +6,7 @@ import { DraftForm, type DraftKey } from '@/shared/drafts/draft-form'
 import { today } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { NewRecordPage } from '@/shared/records/new-record-page'
-import { UseFields } from './use-fields'
+import { UsageFields } from './usage-fields'
 import { type UsageOutput, usageRules } from './used-supplies'
 
 const texts = messages.supplyUsage
@@ -18,7 +18,7 @@ const labels = {
   note: messages.purchase.noteShort,
 }
 
-export function UseSuppliesPage() {
+export function RecordUsagePage() {
   return (
     <NewRecordPage
       title={texts.title}
@@ -64,7 +64,7 @@ function UsageForm({ draftId }: { draftId: string | undefined }) {
         })
       }
     >
-      {(form) => <UseFields form={form} />}
+      {(form) => <UsageFields form={form} />}
     </DraftForm>
   )
 }
