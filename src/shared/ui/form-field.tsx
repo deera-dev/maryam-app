@@ -10,7 +10,7 @@ type FormFieldProps = ComponentProps<'input'> & {
 }
 
 export const controlClasses =
-  'h-13 w-full min-w-0 rounded-md border bg-background px-4 text-base outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive'
+  'h-13 w-full min-w-0 rounded-control border border-field-border bg-field px-4 font-semibold text-base outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50 aria-invalid:border-destructive'
 
 export function FormField({ label, hint, error, className, ...props }: FormFieldProps) {
   const id = useId()
@@ -20,7 +20,7 @@ export function FormField({ label, hint, error, className, ...props }: FormField
 
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="font-medium">
+      <label htmlFor={id} className="font-semibold">
         {label}
       </label>
       <div className="relative">
@@ -35,7 +35,7 @@ export function FormField({ label, hint, error, className, ...props }: FormField
         {isPassword ? (
           <button
             type="button"
-            className="absolute inset-y-0 right-0 flex w-13 items-center justify-center rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="absolute inset-y-0 right-0 flex w-13 items-center justify-center rounded-control outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50"
             aria-label={
               revealed ? messages.field.hidePassword : messages.field.showPassword
             }

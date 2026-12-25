@@ -1,18 +1,19 @@
 import { useEffect, useState } from 'react'
+import { keepOnDevice, readFromDevice } from '@/lib/device-storage'
 
 const lastActiveKey = 'maryam-last-active'
 const checkEvery = 30_000
 
 export function markActive(now = Date.now()) {
-  localStorage.setItem(lastActiveKey, String(now))
+  keepOnDevice(lastActiveKey, String(now))
 }
 
 export function forgetActivity() {
-  localStorage.removeItem(lastActiveKey)
+  keepOnDevice(lastActiveKey, null)
 }
 
 export function isIdle(minutes: number, now = Date.now()) {
-  const lastActive = Number(localStorage.getItem(lastActiveKey))
+  const lastActive = Number(readFromDevice(lastActiveKey))
   return lastActive > 0 && now - lastActive > minutes * 60_000
 }
 

@@ -13,11 +13,11 @@ Target: staf baru bisa mencatat transaksi pertamanya tanpa diajari.
 - Owner: 3 sampai 4 angka di atas: penjualan hari ini, kas, stok menipis. Modal dan HPP hanya untuk yang berizin.
 
 ## Gaya
-**Catatan 24 Des 2026:** gaya di bawah adalah titik awal. Di minggu 1, beberapa arah gaya dijelajahi dengan UI/UX Pro Max, Denny memilih satu, lalu arah itu dikunci di `.interface-design/system.md`. File ini diperbarui supaya selaras.
+**Arah gaya: A, Kotak besar** (keputusan Denny, 25 Des 2026). Bentuk, huruf, warna, dan jaraknya dikunci di `.interface-design/system.md`. Tombol tugas berupa kotak besar dua kolom, masing-masing dengan warna kain muda sendiri.
 
 - Latar putih atau abu sangat terang, jarak lega, tombol besar.
 - Warna brand hanya aksen: bagian atas layar, tombol utama, menu aktif, garis, ikon kecil.
-- Tulisan tidak di atas latar berwarna yang luas.
+- Tulisan tidak di atas latar berwarna yang luas, kecuali warna kain muda di kotak tugas.
 - Warna dari pengaturan brand, kontras dicek otomatis, warna terlalu pucat digelapkan sedikit.
 - Semua warna lewat token tema. Lint menolak warna yang ditulis langsung.
 
@@ -64,9 +64,9 @@ Setiap isian dan formulir selalu punya draf, supaya kalau tidak sengaja tertutup
 - **Riwayat draf:** draf dibuat, dilanjutkan, diambil alih, dibuang dengan Mulai baru, dan kedaluwarsa, semuanya tercatat di riwayat dengan sebelum dan sesudah. Perubahan isian digabung per orang per sesi mengisi (dicatat saat orang itu meninggalkan formulir atau diambil alih), bukan per huruf.
 
 ## Huruf dan ukuran
-- Satu huruf, disimpan di aplikasi. **[Default]** Plus Jakarta Sans, cek angka sejajar dan huruf tebal.
+- Satu huruf, disimpan di aplikasi. Plus Jakarta Sans, dengan angka sejajar.
 - Tulisan minimal 16 px, angka uang lebih besar.
-- Tombol utama sekitar 52 px. Semua yang bisa ditekan minimal seukuran ujung jari.
+- Tombol utama 56 px. Semua yang bisa ditekan minimal seukuran ujung jari.
 - Pilihan "Teks besar" di menu Akun.
 
 ## Terang dan gelap

@@ -18,7 +18,7 @@ export const messages = {
   check: {
     username: 'Isi 3 sampai 30 huruf kecil, angka, titik, atau garis bawah.',
     usernameTaken: 'Nama pengguna ini sudah dipakai. Pakai yang lain.',
-    email: 'Tulis email yang lengkap, misal rina@gmail.com.',
+    email: 'Tulis email yang lengkap, misal rina@contoh.com.',
     password: 'Kata sandi terlalu pendek. Isi paling sedikit 8.',
     passwordTooLong: 'Kata sandi terlalu panjang. Isi paling banyak 72.',
     required: 'Isi dulu bagian ini.',

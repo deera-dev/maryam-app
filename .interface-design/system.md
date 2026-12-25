@@ -1,0 +1,40 @@
+# Sistem tampilan Maryam Premium
+
+Arah **A, Kotak besar**, dipilih Denny 25 Desember 2026. Aturan teks dan perilaku layar ada di `docs/tampilan-dan-teks.md`. File ini mengunci bentuknya.
+
+## Untuk siapa
+Staf gudang, penjahit, dan kasir yang jarang memakai aplikasi, memegang HP satu tangan sambil bekerja. Layar pertama harus langsung menunjukkan apa yang bisa ditekan.
+
+## Bentuk
+- **Tugas adalah kotak besar.** Dua kolom di HP, tinggi minimal 108 px, ikon di atas, tulisan tebal di bawah. Setiap tugas punya warna kain muda sendiri, supaya dikenali dari warnanya.
+- **Selain kotak tugas, datar.** Tidak ada bayangan. Bagian dipisah oleh jarak dan garis tipis.
+- **Sudut:** kotak dan kartu `rounded-card` (20 px), tombol dan isian `rounded-control` (16 px).
+- **Jarak:** kelipatan 4 px. Tepi layar 20 px, antar kotak 12 px, antar bagian 20 sampai 24 px.
+
+## Huruf
+Plus Jakarta Sans, disimpan di aplikasi. Angka selalu sejajar.
+
+| Untuk | Kelas |
+|---|---|
+| Judul layar | `text-2xl font-extrabold` |
+| Angka penting | `text-2xl font-extrabold` |
+| Tombol, kotak tugas | `text-lg font-bold` |
+| Isian, label | `text-base font-semibold` |
+| Isi | `text-base font-medium` |
+
+Tulisan minimal 16 px. Satu-satunya pengecualian label di bar bawah, 14 px.
+
+## Warna
+Semua dari token di `src/app/styles.css`, terang dan gelap sekaligus lewat `light-dark()`. Warna yang ditulis langsung ditolak tes.
+
+- `primary`: warna brand, dari pengaturan brand. `brandShades()` menggelapkan atau mencerahkannya sampai terbaca di kedua mode. Dipakai untuk tombol utama, menu aktif, ikon, dan tautan.
+- `field`: latar isian, dengan garis `field-border` supaya terlihat di layar yang redup.
+- `foreground`, `muted-foreground`, `destructive`, `border`.
+- `paper`: putih di kedua mode, untuk kode yang dipindai, struk, dan foto produk.
+
+Warna brand sekarang masih sementara, menunggu kode warna resmi dari om.
+
+## Tombol
+- Utama: satu per layar, tinggi 56 px, warna brand.
+- Kedua: `outline`. Pindah halaman: `link`.
+- Yang sedang memproses menampilkan putaran kecil dan tidak bisa ditekan lagi.

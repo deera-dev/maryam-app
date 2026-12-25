@@ -61,14 +61,14 @@ function CodeAppSetup({ onDone }: SecondFactorProps) {
       <img
         src={qr_code}
         alt={messages.secondFactor.scanAlt}
-        className="size-52 rounded-md bg-white p-2"
+        className="size-52 rounded-control bg-paper p-2"
       />
       <Button asChild variant="outline">
         <a href={uri}>{messages.secondFactor.samePhone}</a>
       </Button>
       <p className="max-w-full">
         {messages.secondFactor.typeKey}{' '}
-        <span className="break-all font-medium font-mono">{secret}</span>
+        <span className="break-all font-bold tracking-wide">{secret}</span>
       </p>
       <CodeForm factorId={factorId} onDone={onDone} />
     </ScreenMessage>

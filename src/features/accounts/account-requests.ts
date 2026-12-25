@@ -1,6 +1,7 @@
 import { FunctionsHttpError } from '@supabase/supabase-js'
 import type { z } from 'zod'
 import type { AppClient } from '@/lib/supabase'
+import { brandFromAddress } from './brand'
 import type { signInRules, signUpRules } from './form-rules'
 
 const defaultIdleMinutes = 12 * 60
@@ -50,15 +51,22 @@ export async function changePassword(client: AppClient, password: string) {
   if (error) throw error
 }
 
-async function loadIdleMinutes(client: AppClient) {
+async function loadBrandChoices(client: AppClient) {
   const { data, error } = await client
     .from('brand_settings')
-    .select('session_timeout_minutes')
+    .select('session_timeout_minutes, primary_color, brands(subdomain)')
+    .order('created_at')
+    .order('brand_id')
   if (error) throw error
   const limits = data
     .map((brand) => brand.session_timeout_minutes)
     .filter((minutes) => minutes !== null)
-  return limits.length > 0 ? Math.min(...limits) : defaultIdleMinutes
+  const address = brandFromAddress(window.location.hostname)
+  const current = data.find(({ brands }) => brands?.subdomain === address) ?? data[0]
+  return {
+    idleMinutes: limits.length > 0 ? Math.min(...limits) : defaultIdleMinutes,
+    brandColor: current?.primary_color ?? null,
+  }
 }
 
 export async function loadAccount(client: AppClient) {
@@ -66,7 +74,7 @@ export async function loadAccount(client: AppClient) {
   if (error) throw error
   if (!data) return null
   const ready = data.status === 'active' && !data.needs_second_factor
-  return { ...data, idleMinutes: ready ? await loadIdleMinutes(client) : null }
+  return { ...data, choices: ready ? await loadBrandChoices(client) : null }
 }
 
 export async function loadPasswordStep(client: AppClient) {

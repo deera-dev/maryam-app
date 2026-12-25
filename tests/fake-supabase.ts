@@ -22,6 +22,7 @@ const defaults = {
   assurance: 'aal1',
   openedFromEmailMinutesAgo: null as number | null,
   idleMinutes: null as number | null,
+  brandColor: null as string | null,
   takenUsernames: [] as string[],
   signIn: { status: 200, error: '' },
   verify: { status: 200, code: '' },
@@ -84,7 +85,13 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
       return [!state.takenUsernames.includes(username ?? '')]
     },
     'GET /rest/v1/brand_settings': () => [
-      [{ session_timeout_minutes: state.idleMinutes }],
+      [
+        {
+          session_timeout_minutes: state.idleMinutes,
+          primary_color: state.brandColor,
+          brands: { subdomain: 'contoh-satu' },
+        },
+      ],
     ],
   }
 

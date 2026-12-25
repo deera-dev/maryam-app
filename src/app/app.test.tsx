@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
+import { applyRememberedBrandColor } from '@/shared/theme/use-brand-color'
 import { fakeSupabase, openApp } from '../../tests/fake-supabase'
 import { App } from './app'
 import { ErrorPage } from './pages'
@@ -32,4 +33,15 @@ it('offers a retry button after an error', async () => {
   render(<ErrorPage reset={reset} />)
   await userEvent.setup().click(screen.getByRole('button', { name: 'Coba lagi' }))
   expect(reset).toHaveBeenCalledOnce()
+})
+
+it('shows the color of the brand', async () => {
+  fakeSupabase({ brandColor: '#2f5d62' }).keepSignedIn()
+  openApp('/')
+  await screen.findByRole('heading', { name: 'Beranda' })
+  const { style } = document.documentElement
+  expect(style.getPropertyValue('--brand-light')).toBe('#2f5d62')
+  document.documentElement.removeAttribute('style')
+  applyRememberedBrandColor()
+  expect(style.getPropertyValue('--brand-light')).toBe('#2f5d62')
 })
