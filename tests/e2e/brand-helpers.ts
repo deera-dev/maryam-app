@@ -20,7 +20,7 @@ export function addBrand() {
     insert into public.document_prefixes (brand_id, document_type, prefix)
     select brand.id, document.type::public.document_type, document.prefix
     from brand
-    cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL'), ('stock_count', 'SO'))
+    cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL'), ('sewing_card', 'KJ'), ('stock_count', 'SO'))
       as document (type, prefix)
   `)
   return subdomain
@@ -95,6 +95,17 @@ export function addStock(subdomain: string) {
     select bought.brand_id, bought.id, colorways.fabric_id, colorways.id, bought.document_number, 10, 20000, 200000
     from bought
     join public.fabric_colorways as colorways on colorways.brand_id = bought.brand_id and colorways.code = '1'
+  `)
+}
+
+export function addSewer(subdomain: string) {
+  runSql(`
+    with brand as (select id from public.brands where subdomain = '${subdomain}'),
+    rates as (
+      insert into public.wage_rates (brand_id, level, amount, effective_from)
+      select brand.id, 'medium', 2000, '2026-12-01' from brand
+    )
+    insert into public.workers (brand_id, code, name, does_sewing) select id, '29', 'Dodi Contoh', true from brand
   `)
 }
 

@@ -17,6 +17,7 @@ test('staff see their own tasks and reach every page', async ({ page }, testInfo
   await expect(tasks(page)).toHaveText([
     'Serahkan ke penjahit',
     'Terima setor',
+    'Kartu jahit',
     'Bayar upah',
     'Pekerja',
   ])
