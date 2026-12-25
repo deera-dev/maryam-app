@@ -1509,7 +1509,7 @@ export const messages = {
       order_number: 'Nomor perintah potong ini tidak bisa dibaca.',
       cutter_initials: 'Inisial ini dipakai lebih dari satu tukang potong.',
       cutter_initials_taken: 'Inisial ini sudah dipakai tukang potong lain di Maryam.',
-      repeat_fabric: 'Potong ulangnya memakai bahan yang beda.',
+      order_twice: 'Nomor potongnya dipakai dua kali.',
       model_taken: 'Kode model ini sudah ada di Maryam.',
       card: 'Isi kartu ini tidak lengkap.',
       card_taken: 'Nomor kartu ini sudah ada di Maryam.',

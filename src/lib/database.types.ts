@@ -2067,6 +2067,7 @@ export type Database = {
           main_fabric_id: string
           note: string | null
           photo_path: string | null
+          repeat_number: number
           sequence_number: number
           short_code: string
           void_reason: string | null
@@ -2087,6 +2088,7 @@ export type Database = {
           main_fabric_id: string
           note?: string | null
           photo_path?: string | null
+          repeat_number?: number
           sequence_number: number
           short_code: string
           void_reason?: string | null
@@ -2106,6 +2108,7 @@ export type Database = {
           main_fabric_id?: string
           note?: string | null
           photo_path?: string | null
+          repeat_number?: number
           sequence_number?: number
           short_code?: string
           void_reason?: string | null
