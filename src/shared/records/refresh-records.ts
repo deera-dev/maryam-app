@@ -20,6 +20,7 @@ const recordKeys = [
   'reject_reasons',
   'product_models',
   'purchases',
+  'stock',
   'history',
   'waiting-work',
 ]

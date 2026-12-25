@@ -1,6 +1,12 @@
 import { expect, test } from '@playwright/test'
 import { expectToFit } from './accounts-helpers'
-import { addBrand, addCut, addHandedInCard, signInAsAdmin } from './brand-helpers'
+import {
+  addBrand,
+  addCut,
+  addHandedInCard,
+  addSewer,
+  signInAsAdmin,
+} from './brand-helpers'
 
 test('an admin adds a worker with an account', async ({ page }, testInfo) => {
   await signInAsAdmin(page, addBrand())
@@ -66,6 +72,7 @@ test('an admin makes sewing cards, prints them and takes one back', async ({
 }, testInfo) => {
   const subdomain = addBrand()
   addCut(subdomain)
+  addSewer(subdomain)
   await signInAsAdmin(page, subdomain)
   await page.goto('/sewing')
   await expectToFit(page, testInfo, 'models-to-sew')
@@ -131,6 +138,7 @@ test('an admin makes sewing cards, prints them and takes one back', async ({
 test('an admin locks and pays the wages of the week', async ({ page }, testInfo) => {
   const subdomain = addBrand()
   addCut(subdomain)
+  addSewer(subdomain)
   addHandedInCard(subdomain)
   await signInAsAdmin(page, subdomain)
 
