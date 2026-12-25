@@ -23,7 +23,7 @@ Draf awal. Kolom detail ditentukan saat modulnya dibangun, lalu file ini diperba
 | Bahan | `purchases`, `fabric_lots`, `fabric_usages` (sudah dibuat) | `fabric_lots`: satu baris per warna per pembelian. `fabric_usages` selalu menyimpan lot asal |
 | Alat | `purchases` (sama dengan bahan), `supply_lots`, `supply_usages`, `supply_usage_lots` (sudah dibuat) | `supply_usages` per kode model, lot asalnya di `supply_usage_lots` |
 | Produksi | `cutting_results` (sudah dibuat), `sewing_dispatches`, `sewing_submissions`, `finishing_batches`, `finishing_work_logs` (product_model_id, finishing_task_id, worker_id, quantity, rate saat itu) | `sewing_dispatches` punya surat jalan. `sewing_submissions` dan `finishing_batches` mencatat reject dan alasan |
-| Stok | `stock_movements` + view `stock_balances`, **[Saran]** `stock_counts` (location_id, status `open`, `done`, atau `voided`) dan `stock_count_items` (barang, system_quantity, counted_quantity, reason) | Tipe mutasi: `production_in`, `transfer`, `sale`, `sales_return`, `stock_count`. Selisih opname jadi baris mutasi saat opname selesai |
+| Stok | `product_items`, `stock_movements`, `stock_openings` (sudah dibuat), **[Saran]** `stock_counts` (location_id, status `open`, `done`, atau `voided`) dan `stock_count_items` (barang, system_quantity, counted_quantity, reason) | Lihat bagian Stok barang jadi. Selisih opname jadi baris mutasi saat opname selesai |
 | Toko | `sales`, `sale_items` (simpan jenis harga yang dipakai: `color_set` atau `single_piece`), `sales_returns`, `delivery_notes`, `regional_orders`, **[Saran]** `sales_return_items` (sale_item_id, quantity) dan `regional_order_items` (barang, quantity, price, jenis harga) | `sale_items` per barang (model + warna + ukuran), dengan tanda seri dan nomor grup seri. **[Saran]** `product_model_colors` menentukan isi seri, `product_models` punya `unit_price` (wajib) dan `color_set_price` (boleh kosong) |
 | Uang | `cash_accounts`, `cash_movements`, `cash_transfers`, `cash_closings`, `payables`, `payable_payments` | `cash_accounts`: laci toko atau rekening. `cash_movements`: akun, kategori, sumber. Pindah dana = dua baris (keluar dan masuk) dalam satu transaksi |
 | Orang | `wage_payments` (satu baris per orang per periode upah), `cash_advance_movements`, `salary_payments`, `salary_components`, **[Saran]** `pay_adjustments` (orang, jenis, direction `addition` atau `deduction`, amount bigint, reason, periode, status `pending`, `paid`, atau `voided`, bukti bayar upah atau gaji yang membayarnya), `pay_adjustment_types` | `cash_advance_movements` untuk penjahit dan staf |
@@ -95,6 +95,16 @@ Sisa per lot dihitung di view `private.fabric_stock` dan `private.supply_stock`.
 
 Aturannya di `docs/keputusan/2026-12-25-potong-dan-kode-model.md`.
 
+## Stok barang jadi
+
+| Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
+|---|---|---|---|
+| `product_items` | `product_model_id`, `size_id`, dan `fabric_colorway_id` (dari potongan) atau `color_id` (kode lama) | Semua staf brand itu | Trigger di `cutting_results`, `record_opening_stock` |
+| `stock_movements` | `product_item_id`, `location_id`, `quantity` (masuk plus, keluar minus), asal, `document_number`, `reversed_movement_id` | Distribusi, kasir, finishing, keuangan, admin, owner | Hanya fungsi pencatat |
+| `stock_openings` | `location_id`, `product_model_id`, `note`, status batal | Sama dengan `stock_movements` | Distribusi, admin, owner |
+
+Saldo per barang per lokasi di view `private.stock_balances`, seri lengkap di `private.stock_sets`. Aturannya di `docs/keputusan/2026-12-25-stok-barang-jadi.md`.
+
 ## Pekerja
 
 | Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
@@ -140,6 +150,9 @@ Aturannya di `docs/keputusan/2026-12-25-pekerja-borongan.md` dan `docs/keputusan
 | `record_supply_purchase` (sudah dibuat) | purchases, supply_lots, cash_movements atau payables, nomor pembelian |
 | `record_supply_usages` (sudah dibuat) | supply_usages satu baris per alat, supply_usage_lots per pembelian asal |
 | `void_supply_usage` (sudah dibuat) | supply_usages ditandai batal, alatnya kembali ke sisa |
+| `record_opening_stock` (sudah dibuat) | stock_openings, product_items untuk kode lama, stock_movements |
+| `void_opening_stock` (sudah dibuat) | stock_openings ditandai batal, baris balik di stock_movements |
+| `record_past_model` (sudah dibuat) | product_models tanpa potongan |
 | `void_purchase` (sudah dibuat) | purchases dan payables ditandai batal, baris balik di cash_movements |
 | `void_transaction` **[Saran]** | baris balik di semua buku mutasi terkait, audit_log |
 
