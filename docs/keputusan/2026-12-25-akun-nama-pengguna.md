@@ -11,7 +11,7 @@
 
 **Daftar hanya lewat server:** Edge Function `sign-up` membuat login lalu baris `staff` berstatus `pending`. Kalau langkah kedua gagal, login-nya dihapus lagi. Pendaftaran langsung ke Supabase Auth dimatikan, dan kalau pun menyala, akun seperti itu tidak menjadi staf.
 
-**[Default] Batas daftar:** 30 kali per jam dari satu alamat internet, 200 kali sehari dari semua alamat. Satu toko biasanya memakai satu alamat, jadi batasnya cukup untuk seluruh staf mendaftar di hari yang sama. Kalau penuh, owner masih bisa membuatkan akun.
+**[Default] Batas daftar:** 30 percobaan per jam dari satu alamat internet, dan 100 akun baru per jam dari semua alamat. Percobaan yang ditolak tidak dihitung di batas kedua, supaya orang iseng tidak mudah menutup pendaftaran. Satu toko biasanya memakai satu alamat, jadi batasnya cukup untuk seluruh staf mendaftar di hari yang sama. Kalau penuh, owner masih bisa membuatkan akun.
 
 **Dibuatkan owner:** Edge Function `create-staff` memeriksa dulu bahwa pemanggilnya owner brand itu, lalu memanggil `add_staff()` atas nama owner, jadi riwayat mencatat siapa yang membuatnya.
 

@@ -1,12 +1,13 @@
 begin;
 \ir fixtures/two_brands.psql
-select plan(18);
+select plan(19);
 
-create function tests.sign_ups(amount integer, ip_address text, attempted_at timestamptz) returns void
+create function tests.sign_ups(amount integer, ip_address text, was_allowed boolean, attempted_at timestamptz default now())
+returns void
 language sql security definer
 as $$
-  insert into private.sign_up_attempts (ip_address, attempted_at)
-  select sign_ups.ip_address, sign_ups.attempted_at from generate_series(1, amount)
+  insert into private.sign_up_attempts (ip_address, was_allowed, attempted_at)
+  select sign_ups.ip_address, sign_ups.was_allowed, sign_ups.attempted_at from generate_series(1, amount)
 $$;
 grant execute on all functions in schema tests to service_role;
 grant usage on schema tests to service_role;
@@ -48,16 +49,20 @@ select is_empty(
 );
 
 set local role service_role;
-select tests.sign_ups(27, '10.0.0.1', now());
+select tests.sign_ups(27, '10.0.0.1', false);
 select is(
   public.begin_sign_up('budi', 'test-a', '10.0.0.1')::text, 'too_many_attempts', 'one address is held back after 30 tries'
 );
 select is(public.begin_sign_up('budi', 'test-a', '10.0.0.2')::text, 'allowed', 'other addresses go on');
-select tests.sign_ups(30, '10.0.0.3', now() - interval '61 minutes');
+select tests.sign_ups(30, '10.0.0.3', true, now() - interval '61 minutes');
 select is(public.begin_sign_up('budi', 'test-a', '10.0.0.3')::text, 'allowed', 'the address may try again after an hour');
-select tests.sign_ups(140, '10.0.0.4', now() - interval '2 hours');
+select tests.sign_ups(200, '10.0.0.4', false);
 select is(
-  public.begin_sign_up('budi', 'test-a', '10.0.0.5')::text, 'too_many_attempts', 'there is a limit for one day'
+  public.begin_sign_up('budi', 'test-a', '10.0.0.5')::text, 'allowed', 'refused tries do not hold other people back'
+);
+select tests.sign_ups(96, '10.0.0.4', true);
+select is(
+  public.begin_sign_up('budi', 'test-a', '10.0.0.5')::text, 'too_many_attempts', 'new accounts have a limit per hour'
 );
 
 select tests.sign_in_anonymously();

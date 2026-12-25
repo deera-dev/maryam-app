@@ -7,6 +7,7 @@ alter table public.staff add column password_reset_at timestamptz;
 create table private.sign_up_attempts (
   id bigint generated always as identity primary key,
   ip_address text not null,
+  was_allowed boolean not null,
   attempted_at timestamptz not null default now()
 );
 
@@ -32,35 +33,35 @@ returns public.sign_up_answer
 language plpgsql security definer set search_path = ''
 as $$
 declare
+  answer public.sign_up_answer;
   tries_here integer;
-  tries_everywhere integer;
+  allowed_everywhere integer;
 begin
   perform pg_advisory_xact_lock(hashtextextended('sign_up', 0));
 
-  delete from private.sign_up_attempts where attempted_at < now() - interval '1 day';
+  delete from private.sign_up_attempts where attempted_at < now() - interval '1 hour';
 
   select
-    count(*) filter (
-      where attempts.ip_address = begin_sign_up.ip_address
-        and attempts.attempted_at > now() - interval '1 hour'
-    ),
-    count(*)
-  into tries_here, tries_everywhere
+    count(*) filter (where attempts.ip_address = begin_sign_up.ip_address),
+    count(*) filter (where attempts.was_allowed)
+  into tries_here, allowed_everywhere
   from private.sign_up_attempts as attempts;
 
-  if tries_here >= 30 or tries_everywhere >= 200 then
+  if tries_here >= 30 or allowed_everywhere >= 100 then
     return 'too_many_attempts';
   end if;
 
-  insert into private.sign_up_attempts (ip_address) values (begin_sign_up.ip_address);
-
-  return case
+  answer := case
     when private.brand_company_id(begin_sign_up.brand_subdomain) is null then 'unknown_brand'
     when exists (
       select from public.staff where staff.username = begin_sign_up.username
     ) then 'username_taken'
     else 'allowed'
-  end::public.sign_up_answer;
+  end;
+
+  insert into private.sign_up_attempts (ip_address, was_allowed)
+  values (begin_sign_up.ip_address, answer = 'allowed');
+  return answer;
 end
 $$;
 
