@@ -1,0 +1,75 @@
+\set VERBOSITY sqlstate
+\set SHOW_CONTEXT never
+begin;
+set local search_path = '';
+select set_config('app.reason', 'Pindahan dari Doubleco', true) \g /dev/null
+
+create temporary table old_workers (id uuid, code text, name text, phone text, status text, note text, makes_samples boolean, created_at timestamptz, left_at timestamptz);
+create temporary table old_accounts (id uuid, worker_id uuid, kind text, provider text, account_number text, account_holder text, created_at timestamptz, replaced_at timestamptz);
+create temporary table old_workshops (id uuid, code text, name text, is_active boolean, easy bigint, medium bigint, hard bigint, created_at timestamptz);
+create temporary table old_rates (id uuid, category text, amount bigint, effective_from date, created_at timestamptz);
+create temporary table old_slips (id uuid, worker_id uuid, pays_on date, wage bigint, additions bigint, deductions bigint, repayment bigint, new_advances bigint, account_provider text, account_number text, account_holder text, paid_at timestamptz, closed_at timestamptz);
+create temporary table old_additions (id uuid, slip_id uuid, kind text, amount bigint, note text, quantity integer, rate bigint, created_at timestamptz);
+create temporary table old_advances (id uuid, worker_id uuid, kind text, amount bigint, occurred_on date, note text, slip_id uuid, was_handed_over boolean, created_at timestamptz);
+create temporary table left_behind (unpaid_cards integer, cards_at_sewers integer, open_additions integer, open_deductions integer);
+
+\copy pg_temp.old_workers from '/work/workers.csv' csv
+\copy pg_temp.old_accounts from '/work/accounts.csv' csv
+\copy pg_temp.old_workshops from '/work/workshops.csv' csv
+\copy pg_temp.old_rates from '/work/rates.csv' csv
+\copy pg_temp.old_slips from '/work/slips.csv' csv
+\copy pg_temp.old_additions from '/work/additions.csv' csv
+\copy pg_temp.old_advances from '/work/advances.csv' csv
+\copy pg_temp.left_behind from '/work/left-behind.csv' csv
+
+create temporary table target as
+select brands.id from public.brands where brands.subdomain = :'brand';
+create temporary table problems (subject text, problem text);
+
+\i /scripts/doubleco/find-problems.psql
+
+select count(*) as problem_count, count(*) = 0 as is_clean, (select count(*) from pg_temp.target) = 1 as has_brand,
+  coalesce(jsonb_agg(jsonb_build_object('subject', subject, 'note', problem)), '[]') as notes
+from pg_temp.problems \gset
+\if :has_brand
+\else
+  rollback;
+  \! echo "This database has no brand with that subdomain."
+  \quit
+\endif
+\if :is_clean
+\else
+  rollback;
+  \i /scripts/doubleco/write-notes.psql
+  \! echo "Nothing was moved. The rows to fix are in private.doubleco_notes of the Maryam database:"
+  select format('  %s: %s', count(*), note) from private.doubleco_notes group by note order by note;
+  \quit
+\endif
+
+\i /scripts/doubleco/write.psql
+\i /scripts/doubleco/compare.psql
+
+\if :is_equal
+  select jsonb_agg(jsonb_build_object('subject', subject, 'note', note) order by place) as notes from (
+    select place, name as subject, format('%s in Doubleco, %s new here', old_count, new_count) as note from pg_temp.moved
+    union all
+    select 100, 'Stays in Doubleco', format(
+      '%s cards back but unpaid, %s cards at sewers, %s additions and %s deductions of an open week',
+      unpaid_cards, cards_at_sewers, open_additions, open_deductions
+    ) from pg_temp.left_behind
+  ) as summary \gset
+  \if :is_real
+    commit;
+    \echo Moved. Balances and totals are the same as in Doubleco.
+  \else
+    rollback;
+    \echo Only a trial, nothing was kept. Balances and totals would be the same as in Doubleco.
+  \endif
+  \i /scripts/doubleco/write-notes.psql
+  \echo The counts are in private.doubleco_notes of the Maryam database.
+  \! touch /work/finished
+\else
+  \echo Nothing was moved, because these differ from Doubleco:
+  select format('  %s', name) from pg_temp.differences;
+  rollback;
+\endif

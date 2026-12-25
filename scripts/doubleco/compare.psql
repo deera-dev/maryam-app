@@ -1,0 +1,40 @@
+create temporary table differences as
+select 'cash advance balances' as name where exists (
+  select from (
+    select worker_id, sum(case when kind in ('opening_balance', 'advance') then amount else -amount end) as balance
+    from pg_temp.old_advances group by worker_id
+  ) as old
+  where old.balance is distinct from private.advance_balance(old.worker_id)
+)
+union all
+select 'wages paid out' where exists (
+  select from pg_temp.old_slips as old
+  left join public.wage_payments as slips on slips.id = old.id
+  where slips.transfer_amount is distinct from
+    old.wage + old.additions - old.deductions - old.repayment + old.new_advances
+)
+union all
+select 'additions and deductions on a slip' where exists (
+  select from pg_temp.old_slips as old
+  cross join lateral (
+    select
+      coalesce(sum(adjustments.amount) filter (where adjustments.direction = 'addition'), 0) as additions,
+      coalesce(sum(adjustments.amount) filter (where adjustments.direction = 'deduction'), 0) as deductions
+    from public.pay_adjustments as adjustments where adjustments.wage_payment_id = old.id
+  ) as kept
+  where (old.additions, old.deductions) is distinct from (kept.additions, kept.deductions)
+)
+union all
+select 'accounts in use' where exists (
+  select from pg_temp.old_accounts as old
+  where old.replaced_at is null
+    and not exists (
+      select from public.worker_payment_accounts as kept
+      where kept.worker_id = old.worker_id and kept.replaced_at is null
+    )
+)
+union all
+select 'rows in ' || lower(moved.name) from pg_temp.moved
+where moved.new_count > moved.old_count;
+
+select count(*) = 0 as is_equal from pg_temp.differences \gset
