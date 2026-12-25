@@ -35,7 +35,10 @@ const defaults = {
   takenUsernames: [] as string[],
   signIn: { status: 200, error: '' },
   recordError: { status: 200, id: '30000000-0000-4000-8000-000000000001' },
-  reportProblem: { status: 200, id: '40000000-0000-4000-8000-000000000001' },
+  reportProblem: {
+    status: 200,
+    answer: '40000000-0000-4000-8000-000000000001' as unknown,
+  },
   offline: false,
 }
 
@@ -93,7 +96,7 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
       state.recordError.status,
     ],
     'POST /rest/v1/rpc/report_problem': () => [
-      state.reportProblem.id,
+      state.reportProblem.answer,
       state.reportProblem.status,
     ],
   }

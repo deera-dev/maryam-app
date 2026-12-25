@@ -40,7 +40,7 @@ it('asks for a text first', async () => {
 
 it('keeps the text when sending fails', async () => {
   const { user, field, sheet, send } = await openReport({
-    reportProblem: { status: 500, id: '' },
+    reportProblem: { status: 500, answer: { code: 'XX000', message: 'boom' } },
   })
   await user.type(field, 'Tombolnya diam')
   await send()
