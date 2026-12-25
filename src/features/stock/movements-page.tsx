@@ -4,12 +4,12 @@ import { useCurrentStaff } from '@/shared/current-staff'
 import { ListScreen } from '@/shared/list/list-screen'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
-import { RoleOnly } from '@/shared/records/role-only'
+import { BackLink, RoleOnly } from '@/shared/records/role-only'
 import { inUse } from '@/shared/records/use-choices'
+import { listStockMovements } from '@/shared/stock/movement-queries'
+import { MovementRow } from '@/shared/stock/movement-row'
 import { stockReaders } from '@/shared/stock/stock-roles'
 import { useStockLocations } from '@/shared/stock/use-stock-locations'
-import { MovementRow } from './movement-row'
-import { listStockMovements } from './stock-requests'
 
 const texts = messages.stockMovement
 
@@ -32,6 +32,7 @@ function MovementList() {
       screen="stock-movements"
       icon="box"
       title={texts.title}
+      back={<BackLink to="/products">{messages.product.title}</BackLink>}
       searchLabel={texts.search}
       sorts={texts.sorts}
       filters={[

@@ -19,6 +19,7 @@ const recordKeys = [
   'pay_adjustments',
   'reject_reasons',
   'product_models',
+  'products',
   'purchases',
   'stock',
   'history',

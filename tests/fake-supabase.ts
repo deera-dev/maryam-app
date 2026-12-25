@@ -116,7 +116,7 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
     const { origin: asked, pathname: path, searchParams } = new URL(String(input))
     if (state.offline || asked !== origin) throw new TypeError('Failed to fetch')
     const method = init?.method ?? 'GET'
-    const body = init?.body ? JSON.parse(String(init.body)) : null
+    const body = typeof init?.body === 'string' ? JSON.parse(init.body) : null
     requests.push({ method, path, body, headers: new Headers(init?.headers) })
 
     const answer = state.answers[`${method} ${path}`] ?? routes[`${method} ${path}`]

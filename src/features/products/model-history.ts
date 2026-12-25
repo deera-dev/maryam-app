@@ -1,4 +1,4 @@
-import { formatDay, formatNumber } from '@/shared/format'
+import { formatDay, formatNumber, formatRupiah } from '@/shared/format'
 import type { HistoryTables } from '@/shared/history/describe-history'
 import { messages } from '@/shared/messages'
 
@@ -17,6 +17,21 @@ export const modelHistoryTables: HistoryTables = {
       },
       main_fabric_id: { label: messages.cutting.mainFabric },
       note: { label: messages.purchase.noteShort },
+      photo_path: {
+        label: messages.history.changed.replace('{name}', messages.product.photo),
+        labelOnly: true,
+      },
+    },
+  },
+  product_prices: {
+    added: messages.product.prices,
+    removed: messages.product.prices,
+    columns: {
+      size_id: { label: messages.size.title },
+      price: {
+        label: messages.product.prices,
+        show: (value) => formatRupiah(Number(value)),
+      },
     },
   },
   cutting_results: {

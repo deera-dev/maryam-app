@@ -79,6 +79,10 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Barang | `product_item` | Satu kode model dalam satu warna dan satu ukuran. Yang dihitung di stok |
 | Mutasi stok | `stock_movement` | Satu baris barang masuk (plus) atau keluar (minus) di satu lokasi |
 | Asal mutasi stok | `stock_source`: `production`, `opening_stock`, `stock_count`, `delivery_note` | Kejadian yang mengubah stok. Penjualan dan retur menyusul |
+| Produk | `product` | Satu kode model dilihat dari sisi jualnya: foto, harga, ukuran, dan stok. Datanya tetap di `product_models` |
+| Harga jual | `product_price` | Harga per pcs untuk satu ukuran dari satu kode model |
+| Belum masuk stok | `product_level`: `not_stocked` | Kode yang belum pernah ada di gudang barang jadi atau toko. Beda dari `used_up`, yang sudah habis |
+| Yang belum diisi | `product_gap`: `photo`, `price` | Produk tanpa foto, atau yang salah satu ukurannya belum berharga |
 | Stok awal | `stock_opening` | Barang yang sudah ada sebelum aplikasi dipakai |
 | Kode lama | `past_model` | Kode model yang potongannya tidak pernah dicatat di aplikasi |
 | Seri lengkap | `set_count` | Jumlah seri yang semua warnanya ada di satu lokasi |
@@ -155,7 +159,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | `jahit.md` | `sewing` |
 | `upah-kasbon.md` | `workers`, `wages` |
 | `finishing.md` | `finishing` |
-| `stok.md` | `stock` |
+| `stok.md` | `products`, `stock`, `stock-counts` |
 | `kasir.md` | `pos` |
 | `distribusi.md` | `distribution` |
 | `keuangan.md` | `finance` |

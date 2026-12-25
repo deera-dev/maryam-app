@@ -58,8 +58,8 @@ test('goods go from the warehouse to a store, one of them missing', async ({
   await page.getByRole('button', { name: 'Masih di Gudang jadi' }).click()
   await expect(page.getByText(/Kembali ke stok pengirim/)).toBeVisible()
 
-  await page.goto('/stock')
-  const stock = page.getByRole('list', { name: 'Stok barang jadi' })
+  await page.goto('/products')
+  const stock = page.getByRole('list', { name: 'Produk' })
   await expect(stock).toContainText('W-001-WLF')
   await stock.getByRole('link').click()
   await expect(page.getByText('Gudang jadi', { exact: true })).toBeVisible()

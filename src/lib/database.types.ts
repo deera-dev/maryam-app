@@ -2066,6 +2066,7 @@ export type Database = {
           id: string
           main_fabric_id: string
           note: string | null
+          photo_path: string | null
           repeat_number: number
           sequence_number: number
           short_code: string
@@ -2086,6 +2087,7 @@ export type Database = {
           id?: string
           main_fabric_id: string
           note?: string | null
+          photo_path?: string | null
           repeat_number?: number
           sequence_number: number
           short_code: string
@@ -2105,6 +2107,7 @@ export type Database = {
           id?: string
           main_fabric_id?: string
           note?: string | null
+          photo_path?: string | null
           repeat_number?: number
           sequence_number?: number
           short_code?: string
@@ -2154,6 +2157,66 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id']
+          },
+        ]
+      }
+      product_prices: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          price: number | null
+          product_model_id: string
+          size_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          price?: number | null
+          product_model_id: string
+          size_id: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          price?: number | null
+          product_model_id?: string
+          size_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'product_prices_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'product_prices_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'product_prices_product_model_id_brand_id_fkey'
+            columns: ['product_model_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_models'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'product_prices_size_id_brand_id_fkey'
+            columns: ['size_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'sizes'
+            referencedColumns: ['id', 'brand_id']
           },
         ]
       }
@@ -4007,6 +4070,22 @@ export type Database = {
           voided_by_name: string
         }[]
       }
+      get_product: {
+        Args: { product_model_id: string }
+        Returns: {
+          archived_at: string
+          can_edit_photo: boolean
+          can_edit_prices: boolean
+          code: string
+          cut_on: string
+          id: string
+          main_fabric_name: string
+          period_name: string
+          photo_path: string
+          prices: Json
+          voided_at: string
+        }[]
+      }
       get_product_model: {
         Args: { product_model_id: string }
         Returns: {
@@ -4658,6 +4737,39 @@ export type Database = {
           pieces: number
           status: Database['public']['Enums']['product_model_status']
           unit_cost: number
+        }[]
+      }
+      list_products: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          cut_from?: string
+          cut_until?: string
+          only_color_ids?: string[]
+          only_cutter_ids?: string[]
+          only_fabric_ids?: string[]
+          only_gaps?: Database['public']['Enums']['product_gap'][]
+          only_levels?: Database['public']['Enums']['product_level'][]
+          only_location_ids?: string[]
+          only_size_ids?: string[]
+          only_statuses?: Database['public']['Enums']['product_model_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['product_sort']
+        }
+        Returns: {
+          code: string
+          cut_on: string
+          id: string
+          level: Database['public']['Enums']['product_level']
+          main_fabric_name: string
+          period_label: string
+          photo_path: string
+          pieces: number
+          places: Json
+          quantity: number
+          sizes: Json
+          status: Database['public']['Enums']['product_model_status']
         }[]
       }
       list_record_history: {
@@ -5398,6 +5510,15 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_product_prices: {
+        Args: {
+          draft_id?: string
+          editing_key?: string
+          prices: Json
+          product_model_id: string
+        }
+        Returns: undefined
+      }
       save_profile: {
         Args: {
           birth_date?: string
@@ -5540,6 +5661,10 @@ export type Database = {
       }
       set_product_model_archived: {
         Args: { archived: boolean; product_model_id: string }
+        Returns: undefined
+      }
+      set_product_photo: {
+        Args: { photo_id: string; product_model_id: string }
         Returns: undefined
       }
       set_reject_reason_archived: {
@@ -5707,8 +5832,11 @@ export type Database = {
       payment_account_kind: 'bank' | 'e_wallet'
       problem_report_source: 'app' | 'whatsapp' | 'daily_lead'
       problem_report_status: 'new' | 'in_progress' | 'done'
+      product_gap: 'photo' | 'price'
+      product_level: 'in_stock' | 'used_up' | 'not_stocked'
       product_model_sort: 'newest' | 'oldest' | 'code' | 'pieces'
       product_model_status: 'in_use' | 'archived' | 'voided'
+      product_sort: 'newest' | 'oldest' | 'code' | 'quantity'
       purchase_kind: 'fabric' | 'supply'
       purchase_payment: 'cash' | 'credit'
       purchase_sort: 'newest' | 'oldest' | 'quantity' | 'price'
@@ -5919,8 +6047,11 @@ export const Constants = {
       payment_account_kind: ['bank', 'e_wallet'],
       problem_report_source: ['app', 'whatsapp', 'daily_lead'],
       problem_report_status: ['new', 'in_progress', 'done'],
+      product_gap: ['photo', 'price'],
+      product_level: ['in_stock', 'used_up', 'not_stocked'],
       product_model_sort: ['newest', 'oldest', 'code', 'pieces'],
       product_model_status: ['in_use', 'archived', 'voided'],
+      product_sort: ['newest', 'oldest', 'code', 'quantity'],
       purchase_kind: ['fabric', 'supply'],
       purchase_payment: ['cash', 'credit'],
       purchase_sort: ['newest', 'oldest', 'quantity', 'price'],

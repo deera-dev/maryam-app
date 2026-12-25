@@ -58,7 +58,7 @@ function UsageForm({ draftId }: { draftId: string | undefined }) {
       }}
       onSaved={() =>
         navigate({
-          to: '/models/$modelId',
+          to: '/products/$modelId',
           params: { modelId: usedModel.current },
           replace: true,
         })
