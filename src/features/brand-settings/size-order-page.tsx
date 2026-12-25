@@ -4,11 +4,11 @@ import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { Loading } from '@/shared/loading'
 import { messages } from '@/shared/messages'
+import { BackLink, RoleOnly } from '@/shared/records/role-only'
 import { RetryMessage } from '@/shared/retry-message'
 import { ScreenMessage } from '@/shared/screen-message'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
-import { BackLink, ManagerOnly } from './manager-only'
 import { listSizes, orderSizes } from './master-requests'
 
 const texts = messages.size
@@ -23,12 +23,12 @@ function move(sizes: Size[], index: number, step: 1 | -1) {
 
 export function SizeOrderPage() {
   return (
-    <ManagerOnly title={texts.order}>
+    <RoleOnly title={texts.order}>
       <BackLink to="/settings/sizes">{texts.title}</BackLink>
       <ScreenMessage title={texts.order} body={texts.orderHint}>
         <SizeOrder />
       </ScreenMessage>
-    </ManagerOnly>
+    </RoleOnly>
   )
 }
 

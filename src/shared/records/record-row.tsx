@@ -5,13 +5,13 @@ import { StatusBadge } from '@/shared/ui/status-badge'
 export const rowClasses =
   'flex min-h-18 items-center gap-3 py-3 outline-none hover:bg-field focus-visible:ring-[3px] focus-visible:ring-primary/50'
 
-type SettingsRowProps = {
+type RecordRowProps = {
   name: string
   detail?: string | undefined
   archived?: boolean
 }
 
-export function SettingsRow({ name, detail, archived = false }: SettingsRowProps) {
+export function RecordRow({ name, detail, archived = false }: RecordRowProps) {
   return (
     <>
       <span className="flex min-w-0 flex-1 flex-col gap-1">

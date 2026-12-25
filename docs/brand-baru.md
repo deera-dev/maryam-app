@@ -3,7 +3,7 @@
 Tanpa perubahan fitur dan tanpa migrasi, hanya tambah alamat di `wrangler.jsonc`. Brand baru butuh kesepakatan baru dengan om.
 
 1. Tambah baris `brands` di perusahaan yang sama, `brand_settings`, `sizes`, dan `document_prefixes`: nama, logo, warna, ukuran dan urutannya, awalan nomor dokumen, kategori uang, fitur aktif, jam notifikasi harian.
-2. Tambah lokasi brand itu.
+2. Tambah lokasi dan akun kas brand itu.
 3. Tambah subdomain di Cloudflare, misal `ameena.bynamed.com` dan di `wrangler.jsonc` bagian `prod`.
 4. Buat akun staf dan pasang perannya.
 5. Impor data awal dengan template Excel yang sama.

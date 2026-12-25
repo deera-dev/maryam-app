@@ -1,16 +1,16 @@
 import { Link, type LinkProps } from '@tanstack/react-router'
 import { ChevronLeft } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { managesBrand, useCurrentStaff } from '@/shared/current-staff'
+import { holdsRole, type StaffRole, useCurrentStaff } from '@/shared/current-staff'
 import { messages } from '@/shared/messages'
 import { ScreenMessage } from '@/shared/screen-message'
 import { Button } from '@/shared/ui/button'
 
-type ManagerOnlyProps = { title: string; children: ReactNode }
+type RoleOnlyProps = { title: string; roles?: StaffRole[]; children: ReactNode }
 
-export function ManagerOnly({ title, children }: ManagerOnlyProps) {
+export function RoleOnly({ title, roles = [], children }: RoleOnlyProps) {
   const { brand } = useCurrentStaff()
-  if (managesBrand(brand)) return children
+  if (holdsRole(brand, roles)) return children
   return <ScreenMessage title={title} body={messages.error.notAllowed} />
 }
 

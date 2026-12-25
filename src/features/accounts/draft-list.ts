@@ -28,6 +28,14 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
       sizeId
         ? { to: '/settings/sizes/$sizeId', params: { sizeId } }
         : { to: '/settings/sizes/new', search: { draft: id } },
+    supplier: (id, supplierId) =>
+      supplierId
+        ? { to: '/suppliers/$supplierId', params: { supplierId } }
+        : { to: '/suppliers/new', search: { draft: id } },
+    cash_account: (id, cashAccountId) =>
+      cashAccountId
+        ? { to: '/settings/cash-accounts/$cashAccountId', params: { cashAccountId } }
+        : { to: '/settings/cash-accounts/new', search: { draft: id } },
   }
 
 function isFormName(name: string): name is FormName {

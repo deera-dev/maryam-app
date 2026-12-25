@@ -43,6 +43,19 @@ export const settingsHistoryTables: HistoryTables = {
       address: { label: messages.location.address },
     },
   },
+  cash_accounts: {
+    added: messages.cashAccount.added,
+    removed: messages.cashAccount.removed,
+    columns: {
+      name: { label: messages.cashAccount.name },
+      kind: {
+        label: messages.cashAccount.kind,
+        show: (value) =>
+          messages.cashAccount.kinds[value as keyof typeof messages.cashAccount.kinds],
+      },
+      location_id: { label: messages.cashAccount.store },
+    },
+  },
   sizes: {
     added: messages.size.added,
     removed: messages.size.removed,

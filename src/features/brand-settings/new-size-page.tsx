@@ -1,36 +1,26 @@
-import { Link, useNavigate, useSearch } from '@tanstack/react-router'
-import { useCurrentStaff } from '@/shared/current-staff'
-import { OtherDrafts } from '@/shared/drafts/other-drafts'
+import { useNavigate } from '@tanstack/react-router'
 import { messages } from '@/shared/messages'
-import { ScreenMessage } from '@/shared/screen-message'
-import { BackLink, ManagerOnly } from './manager-only'
-import { rowClasses, SettingsRow } from './settings-row'
+import { NewRecordPage } from '@/shared/records/new-record-page'
 import { SizeForm } from './size-form'
-
-const texts = messages.size
 
 export function NewSizePage() {
   const navigate = useNavigate()
-  const { brand } = useCurrentStaff()
-  const { draft }: { draft?: string } = useSearch({ strict: false })
 
   return (
-    <ManagerOnly title={texts.add}>
-      <BackLink to="/settings/sizes">{texts.title}</BackLink>
-      <ScreenMessage title={texts.add}>
+    <NewRecordPage
+      title={messages.size.add}
+      formName="size"
+      page="/settings/sizes/new"
+      listPage="/settings/sizes"
+      listTitle={messages.size.title}
+    >
+      {(draftId) => (
         <SizeForm
           sizeId={null}
-          draftId={draft}
+          draftId={draftId}
           onSaved={() => navigate({ to: '/settings/sizes', replace: true })}
         />
-        <OtherDrafts brandId={brand.id} formName="size">
-          {(id, text) => (
-            <Link to="/settings/sizes/new" search={{ draft: id }} className={rowClasses}>
-              <SettingsRow name={text} />
-            </Link>
-          )}
-        </OtherDrafts>
-      </ScreenMessage>
-    </ManagerOnly>
+      )}
+    </NewRecordPage>
   )
 }

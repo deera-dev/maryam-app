@@ -14,6 +14,7 @@ import {
   Settings,
   Shirt,
   ShoppingBag,
+  Store,
   Tag,
   Truck,
   Undo2,
@@ -36,6 +37,7 @@ export const taskIcons: Record<TaskId, LucideIcon> = {
   addModel: Shirt,
   modelCosts: Tag,
   receiveFabric: Layers,
+  suppliers: Store,
   recordUsage: Ruler,
   recordCutting: Scissors,
   handToSewing: PackageOpen,
@@ -56,20 +58,20 @@ export const taskIcons: Record<TaskId, LucideIcon> = {
 
 const roleTasks: Record<StaffRole, TaskId[]> = {
   admin: ['staff', 'addModel', 'modelCosts'],
-  fabric_warehouse: ['receiveFabric', 'recordUsage'],
+  fabric_warehouse: ['receiveFabric', 'recordUsage', 'suppliers'],
   cutting: ['recordCutting', 'handToSewing'],
   sewing: ['handToTailor', 'receiveSewing', 'payWages'],
   finishing: ['receiveSewing', 'recordFinishing', 'handToWarehouse'],
   cashier: ['sell', 'takeReturn', 'closeCash'],
   distribution: ['shipGoods', 'newOrder'],
-  finance: ['recordExpense', 'payDebt', 'makePayslip'],
+  finance: ['recordExpense', 'payDebt', 'makePayslip', 'suppliers'],
 }
 
 const ownerTasks: TaskId[] = ['todayReport', 'todayCash', 'approveStaff']
 
 const taskGroups: [GroupId, TaskId[]][] = [
   ['reports', ['todayReport', 'todayCash']],
-  ['fabric', ['receiveFabric', 'recordUsage']],
+  ['fabric', ['receiveFabric', 'recordUsage', 'suppliers']],
   ['production', ['addModel', 'modelCosts', 'recordCutting', 'handToSewing']],
   ['sewing', ['handToTailor', 'receiveSewing', 'recordFinishing', 'handToWarehouse']],
   ['store', ['sell', 'takeReturn', 'closeCash', 'shipGoods', 'newOrder']],

@@ -17,6 +17,16 @@ const timeFormat = new Intl.DateTimeFormat('id-ID', {
   timeZone,
 })
 
+const numberFormat = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 })
+
+export function formatNumber(value: number) {
+  return numberFormat.format(value)
+}
+
+export function formatRupiah(value: number) {
+  return `${value < 0 ? '-' : ''}Rp ${formatNumber(Math.abs(value))}`
+}
+
 export function formatDay(value: string) {
   return dayFormat.format(new Date(value))
 }

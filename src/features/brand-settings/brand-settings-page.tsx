@@ -4,12 +4,12 @@ import { useCurrentStaff } from '@/shared/current-staff'
 import { DraftForm } from '@/shared/drafts/draft-form'
 import { RecordHistory } from '@/shared/history/record-history'
 import { messages } from '@/shared/messages'
+import { BackLink, RoleOnly } from '@/shared/records/role-only'
 import { ColorField } from '@/shared/ui/color-field'
 import { FormField } from '@/shared/ui/form-field'
 import { SelectField } from '@/shared/ui/select-field'
 import { Tabs } from '@/shared/ui/tabs'
 import { TextAreaField } from '@/shared/ui/text-area-field'
-import { BackLink, ManagerOnly } from './manager-only'
 import { settingsHistoryTables } from './settings-history'
 import { loadSettings, saveSettings } from './settings-requests'
 import { settingsRules } from './settings-rules'
@@ -41,7 +41,7 @@ const idleChoices = Object.entries(texts.idleChoices)
 export function BrandSettingsPage() {
   const { brand } = useCurrentStaff()
   return (
-    <ManagerOnly title={texts.title}>
+    <RoleOnly title={texts.title}>
       <BackLink to="/settings">{messages.settings.title}</BackLink>
       <section className="flex flex-col gap-5 py-4">
         <h1 className="font-extrabold text-2xl">{texts.title}</h1>
@@ -62,7 +62,7 @@ export function BrandSettingsPage() {
           ]}
         />
       </section>
-    </ManagerOnly>
+    </RoleOnly>
   )
 }
 

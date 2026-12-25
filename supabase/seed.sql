@@ -28,3 +28,15 @@ insert into public.document_prefixes (brand_id, document_type, prefix)
 select brands.id, document.type::public.document_type, document.prefix
 from public.brands
 cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT')) as document (type, prefix);
+
+insert into public.suppliers (brand_id, name, phone)
+select brands.id, supplier.name, supplier.phone
+from public.brands
+cross join (values ('Toko Kain Contoh', '0812 0000 0001'), ('Toko Alat Contoh', null)) as supplier (name, phone);
+
+insert into public.cash_accounts (brand_id, name, kind, location_id)
+select locations.brand_id, 'Laci ' || locations.name, 'cash_drawer', locations.id
+from public.locations where locations.kind = 'store';
+
+insert into public.cash_accounts (brand_id, name, kind)
+select brands.id, 'Rekening contoh', 'bank_account' from public.brands;

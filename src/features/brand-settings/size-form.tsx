@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { DraftForm } from '@/shared/drafts/draft-form'
+import { requiredText } from '@/shared/form-rules'
 import { messages } from '@/shared/messages'
 import { FormField } from '@/shared/ui/form-field'
 import { getSize, saveSize } from './master-requests'
@@ -9,7 +10,7 @@ import { getSize, saveSize } from './master-requests'
 const texts = messages.size
 
 const sizeRules = z.object({
-  name: z.string().trim().min(1, messages.check.required).max(50, messages.check.tooLong),
+  name: requiredText(50),
 })
 
 type SizeFormProps = {

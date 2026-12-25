@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { DraftForm } from '@/shared/drafts/draft-form'
+import { requiredText } from '@/shared/form-rules'
 import { messages } from '@/shared/messages'
 import { FormField } from '@/shared/ui/form-field'
 import { SelectField } from '@/shared/ui/select-field'
@@ -13,11 +14,7 @@ const kinds = ['store', 'fabric_warehouse', 'finished_goods_warehouse'] as const
 const kindChoices = kinds.map((value) => ({ value, label: texts.kinds[value] }))
 
 const locationRules = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(1, messages.check.required)
-    .max(100, messages.check.tooLong),
+  name: requiredText(100),
   kind: z.string().pipe(z.enum(kinds)),
   address: z.string().trim(),
 })

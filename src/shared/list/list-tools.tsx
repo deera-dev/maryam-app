@@ -55,7 +55,7 @@ export function FilterSheet<FilterId extends string>({
 }
 
 type SortSheetProps<Sort extends string> = {
-  sorts: Record<Sort, string>
+  sorts: Partial<Record<Sort, string>>
   chosen: Sort
   onChange: (sort: Sort) => void
 }
