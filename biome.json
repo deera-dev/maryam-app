@@ -38,6 +38,17 @@
         "noUnusedVariables": "error"
       },
       "style": {
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "@tanstack/react-router": {
+                "importNames": ["lazyRouteComponent"],
+                "message": "Use lazyPage, so a page still opens after a deploy."
+              }
+            }
+          }
+        },
         "noExcessiveLinesPerFile": {
           "level": "error",
           "options": {
@@ -48,6 +59,16 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["src/app/lazy-page.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": "off"
+          }
+        }
+      }
+    },
     {
       "includes": ["src/shared/messages.ts", "src/lib/database.types.ts"],
       "linter": {

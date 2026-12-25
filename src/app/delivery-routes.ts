@@ -1,6 +1,7 @@
-import { createRoute, lazyRouteComponent } from '@tanstack/react-router'
+import { createRoute } from '@tanstack/react-router'
 import { readDraftSearch } from '@/shared/drafts/draft-search'
 import { readListSearch } from '@/shared/list/use-list-choices'
+import { lazyPage } from './lazy-page'
 import { shellRoute, signedInRoute } from './shell-routes'
 
 export const deliveryRoutes = [
@@ -8,7 +9,7 @@ export const deliveryRoutes = [
     getParentRoute: () => shellRoute,
     path: '/deliveries',
     validateSearch: readListSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/distribution/deliveries-page'),
       'DeliveriesPage',
     ),
@@ -17,7 +18,7 @@ export const deliveryRoutes = [
     getParentRoute: () => shellRoute,
     path: '/deliveries/new',
     validateSearch: readDraftSearch,
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/distribution/send-goods-page'),
       'SendGoodsPage',
     ),
@@ -25,7 +26,7 @@ export const deliveryRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/deliveries/$deliveryId',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/distribution/delivery-page'),
       'DeliveryPage',
     ),
@@ -33,7 +34,7 @@ export const deliveryRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/deliveries/$deliveryId/receive',
-    component: lazyRouteComponent(
+    component: lazyPage(
       () => import('@/features/distribution/receive-goods-page'),
       'ReceiveGoodsPage',
     ),
@@ -43,7 +44,7 @@ export const deliveryRoutes = [
 export const printDeliveryRoute = createRoute({
   getParentRoute: () => signedInRoute,
   path: '/print/deliveries/$deliveryId',
-  component: lazyRouteComponent(
+  component: lazyPage(
     () => import('@/features/distribution/print-delivery-page'),
     'PrintDeliveryPage',
   ),
