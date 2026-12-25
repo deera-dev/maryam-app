@@ -27,7 +27,7 @@ cross join (values ('Midi', 1), ('Midi jumbo', 2), ('Standar', 3), ('Jumbo', 4))
 insert into public.document_prefixes (brand_id, document_type, prefix)
 select brands.id, document.type::public.document_type, document.prefix
 from public.brands
-cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL'), ('sewing_card', 'KJ')) as document (type, prefix);
+cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL'), ('sewing_card', 'KJ'), ('stock_count', 'SO')) as document (type, prefix);
 
 insert into public.suppliers (brand_id, name, phone)
 select brands.id, supplier.name, supplier.phone

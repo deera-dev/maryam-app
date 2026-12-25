@@ -16,7 +16,7 @@ import { type ChosenFilters, type ListFilter, useListChoices } from './use-list-
 import { pageSize, useRows } from './use-rows'
 
 const floatingClasses =
-  'fixed right-5 bottom-[calc(6.75rem+env(safe-area-inset-bottom))] z-20 lg:static'
+  'fixed right-(--gutter) bottom-[calc(6.75rem+env(safe-area-inset-bottom))] z-20 lg:static'
 
 export type ListPage<Sort extends string, FilterId extends string> = {
   search: string
@@ -33,6 +33,7 @@ type ListScreenProps<
 > = {
   screen: string
   title: string
+  back?: ReactNode
   icon?: IconName
   searchLabel: string
   sorts: Partial<Record<Sort, string>>
@@ -51,6 +52,7 @@ export function ListScreen<
 >({
   screen,
   title,
+  back,
   icon,
   searchLabel,
   sorts,
@@ -84,7 +86,7 @@ export function ListScreen<
 
   return (
     <section className={cn('flex flex-col gap-4 pb-6', action && 'pb-24 lg:pb-6')}>
-      <ScreenHeader title={title} holdsSearch />
+      <ScreenHeader title={title} back={back} holdsSearch />
       <div className="mb-5">
         <SearchField label={searchLabel} value={search} onChange={changeSearch} />
       </div>

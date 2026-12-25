@@ -3,6 +3,7 @@ import { ChevronRight } from 'lucide-react'
 import { useId } from 'react'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { themeChoices, useDisplayChoice } from '@/shared/display/display-choice'
+import { InstallApp } from '@/shared/install/install-app'
 import { messages } from '@/shared/messages'
 import { ReportProblem } from '@/shared/report-problem/report-problem'
 import { ScreenMessage } from '@/shared/screen-message'
@@ -56,6 +57,10 @@ export function AccountPage() {
             className="toggle outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50"
           />
         </label>
+        <InstallApp className={rowClasses}>
+          <span className="font-semibold">{messages.install.title}</span>
+          <ChevronRight aria-hidden className="size-5 shrink-0 text-muted-foreground" />
+        </InstallApp>
         <ReportProblem
           trigger={
             <button type="button" className={rowClasses}>

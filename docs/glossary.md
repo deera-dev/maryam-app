@@ -78,6 +78,9 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Kode lama | `past_model` | Kode model yang potongannya tidak pernah dicatat di aplikasi |
 | Seri lengkap | `set_count` | Jumlah seri yang semua warnanya ada di satu lokasi |
 | Stok opname | `stock_count` | Hitung fisik stok, selisih dicatat dengan alasan |
+| Barang yang dihitung | `stock_count_item` | Jumlah tercatat dan jumlah hitungan satu barang di satu opname |
+| Alasan selisih | `stock_difference_reason`: `lost`, `damaged`, `misrecorded`, `other` | Hilang, rusak, salah catat, atau lainnya dengan penjelasan |
+| Penjaga lokasi | `location keeper` | Distribusi untuk semua lokasi, kasir untuk tokonya sendiri |
 | Retur | `sales_return` | Barang dikembalikan pembeli |
 | Pesanan wilayah | `regional_order` | Pesanan reseller di daerah |
 | Menunggu | `waiting_work` | Pekerjaan yang menunggu orang ini, dihitung di database dan tampil di Beranda |
