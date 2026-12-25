@@ -1,20 +1,13 @@
 import { Link } from '@tanstack/react-router'
-import { formatNumber, formatRupiah } from '@/shared/format'
+import { formatNumber } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { ProductPhoto } from '@/shared/product-models/product-photo'
 import { formatPieces } from '@/shared/stock/stock-lines'
 import { StatusBadge } from '@/shared/ui/status-badge'
+import { describePrices } from './describe-prices'
 import type { ProductRow } from './product-requests'
 
 const texts = messages.product
-
-function describePrices({ sizes }: ProductRow) {
-  const prices = sizes.flatMap(({ price }) => (price === null ? [] : [price]))
-  if (prices.length === 0) return null
-  const lowest = Math.min(...prices)
-  const text = formatRupiah(lowest)
-  return lowest === Math.max(...prices) ? text : texts.fromPrice.replace('{price}', text)
-}
 
 function StockBadge({ product }: { product: ProductRow }) {
   if (product.status === 'voided') return <StatusBadge status="voided" />
@@ -35,7 +28,7 @@ function StockBadge({ product }: { product: ProductRow }) {
 
 export function ProductTile({ product }: { product: ProductRow }) {
   const code = [product.code, product.period_label].filter(Boolean).join(' · ')
-  const price = describePrices(product)
+  const price = describePrices(product.sizes)
   return (
     <Link
       to="/products/$modelId"

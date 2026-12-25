@@ -43,6 +43,7 @@ it('shows every product as a tile with its sizes, price and stock per place', as
   expect(await namesShown('Produk')).toEqual([
     'W-002-WLF9 pcsMidi · Jumbomulai Rp 250.000Gudang barang jadi 7Toko 1 2',
     'W-002-WLF · 25Belum masuk stokMidi',
+    expect.stringMatching(/^W-001-WLF/),
   ])
   expect(await screen.findByRole('img', { name: 'W-002-WLF' })).toBeVisible()
   await user.click(screen.getByRole('button', { name: 'Filter' }))

@@ -12,17 +12,21 @@ import { pageSize, useRows } from './use-rows'
 
 type PickerPage = { search: string; after_id: string | undefined; page_size: number }
 
-type PickerFieldProps<Row extends { id: string }> = {
-  name: string
-  label: string
+type PickerRowsProps<Row extends { id: string }> = {
   title: string
   searchLabel: string
-  chosen: string | null
-  error?: string | undefined
   queryKey: string[]
+  leaveOut?: string
   loadPage: (page: PickerPage) => Promise<Row[]>
   onPick: (row: Row) => void
   children: (row: Row) => ReactNode
+}
+
+type PickerFieldProps<Row extends { id: string }> = PickerRowsProps<Row> & {
+  name: string
+  label: string
+  chosen: string | null
+  error?: string | undefined
 }
 
 export function PickerField<Row extends { id: string }>(props: PickerFieldProps<Row>) {
@@ -66,31 +70,33 @@ export function PickerField<Row extends { id: string }>(props: PickerFieldProps<
   )
 }
 
-function PickerRows<Row extends { id: string }>({
+export function PickerRows<Row extends { id: string }>({
   title,
   searchLabel,
   queryKey,
+  leaveOut,
   loadPage,
   onPick,
   children,
-}: PickerFieldProps<Row>) {
+}: PickerRowsProps<Row>) {
   const [search, setSearch] = useState('')
   const list = useRows<Row>({
     queryKey: [...queryKey, 'picker', search],
     loadPage: (afterId) => loadPage({ search, after_id: afterId, page_size: pageSize }),
   })
+  const rows = list.rows?.filter((row) => row.id !== leaveOut)
 
   return (
     <>
       <SearchField label={searchLabel} value={search} onChange={setSearch} />
-      {list.rows === undefined && list.isError ? (
+      {rows === undefined && list.isError ? (
         <RetryMessage error={list.error} onRetry={() => list.refetch()} />
       ) : null}
-      {list.rows === undefined && !list.isError ? <RowSkeleton /> : null}
-      {list.rows?.length === 0 ? <p>{messages.list.nothing}</p> : null}
-      {list.rows && list.rows.length > 0 ? (
+      {rows === undefined && !list.isError ? <RowSkeleton /> : null}
+      {rows?.length === 0 ? <p>{messages.list.nothing}</p> : null}
+      {rows && rows.length > 0 ? (
         <ul aria-label={title} className="panel overflow-hidden px-4">
-          {list.rows.map((row) => (
+          {rows.map((row) => (
             <li key={row.id} className="border-b last:border-b-0">
               <button
                 type="button"

@@ -34,6 +34,7 @@ const byCode: Record<string, string> = {
   CT004: messages.error.missingPieces,
   CT005: messages.error.cuttingAlreadyVoided,
   PD001: messages.product.photoNotStored,
+  PD002: messages.product.nothingToCopy,
   unreadable_photo: messages.product.photoUnreadable,
   ST001: messages.error.notEnoughStock,
   ST002: messages.error.goodsLeft,

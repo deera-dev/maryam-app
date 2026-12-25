@@ -13,6 +13,7 @@ import { ScreenMessage } from '@/shared/screen-message'
 import { stockReaders } from '@/shared/stock/stock-roles'
 import { StatusBadge } from '@/shared/ui/status-badge'
 import { Tabs } from '@/shared/ui/tabs'
+import { CopyDetails } from './copy-details'
 import { ModelCost } from './model-cost'
 import { modelHistoryTables } from './model-history'
 import { getProductModelCost } from './model-requests'
@@ -96,6 +97,7 @@ function OpenProduct({ modelId }: { modelId: string }) {
         ) : null}
       </ScreenHeader>
       <ProductFacts product={product.data} />
+      <CopyDetails product={product.data} />
       <Tabs tabs={tabs.filter(({ isShown }) => isShown)} />
     </section>
   )
