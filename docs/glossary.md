@@ -87,7 +87,9 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Jenis lokasi | `fabric_warehouse`, `finished_goods_warehouse`, `store` | Gudang bahan, gudang barang jadi, toko |
 | Menunggu | `pending` | |
 | Nota | `payment_slip` | Bukti bayar upah atau gaji |
-| Draf | `form_draft` | |
+| Draf | `form_draft` | Isian formulir yang belum disimpan |
+| Ambil alih | `take_over` | Melanjutkan draf yang sedang diisi orang lain |
+| Mulai baru | `discard` | Membuang draf dan mulai dari formulir kosong |
 
 ## Nama folder fitur
 
