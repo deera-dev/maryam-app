@@ -70,7 +70,7 @@ test('an admin locks and pays the wages of the week', async ({ page }, testInfo)
   await page.getByRole('button', { name: 'Tandai sudah dibayar' }).click()
   await expectToFit(page, testInfo, 'wage-pay')
   await page.getByRole('dialog').getByRole('button', { name: 'Sudah dibayar' }).click()
-  await expect(page.getByText(/^Dibayar .* dari Kas contoh/)).toBeVisible()
+  await expect(page.getByText(/^Dibayar .* dari Rekening contoh/)).toBeVisible()
   await expectToFit(page, testInfo, 'wage-slip-paid')
 
   await page.goto('/payroll')
