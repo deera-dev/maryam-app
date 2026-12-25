@@ -1,6 +1,6 @@
 begin;
 \ir fixtures/two_brands.psql
-select plan(12);
+select plan(13);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'delivery_note', 'SJ'),
@@ -16,6 +16,11 @@ select is(private.next_document_number(tests.id('brand', 'b'), 'delivery_note'),
 
 update public.document_numbers set last_number = 9999 where brand_id = tests.id('brand', 'b');
 select is(private.next_document_number(tests.id('brand', 'b'), 'delivery_note'), 'SJB-' || code || '-10000', 'numbers continue past four digits') from period;
+
+update public.document_prefixes set prefix = 'DN' where prefix = 'SJ';
+update public.document_prefixes set prefix = 'SJ' where prefix = 'ST';
+select is(private.next_document_number(tests.id('brand', 'a'), 'receipt'), 'SJ-' || code || '-0003', 'a prefix that moves to another type never repeats a number') from period;
+update public.document_prefixes set prefix = 'ST' where prefix = 'SJ' and brand_id = tests.id('brand', 'a');
 
 select throws_ok(
   $$ select private.next_document_number(tests.id('brand', 'c'), 'delivery_note') $$,

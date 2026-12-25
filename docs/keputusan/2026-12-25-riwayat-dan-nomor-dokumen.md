@@ -16,7 +16,7 @@ Menerapkan aturan Denny 24 Desember (`2026-12-24-riwayat-lengkap.md`).
 
 **Sidik baris sebelumnya [Saran] tidak dipakai.** Sidik berantai memaksa semua orang yang menyimpan saling menunggu, dan bisa saling mengunci. Bukti kalau riwayat dihapus diam-diam datang dari cadangan malam yang disimpan terpisah.
 
-**Nomor dokumen [Default]:** awalan, tahun dan bulan, lalu nomor urut, misal `SJ-2612-0001`. Nomornya mulai lagi setiap bulan menurut WIB, per brand dan per jenis dokumen.
+**Nomor dokumen [Default]:** awalan, tahun dan bulan, lalu nomor urut, misal `SJ-2612-0001`. Nomornya mulai lagi setiap bulan menurut WIB, per brand dan per awalan. Awalan yang dipindah ke jenis dokumen lain melanjutkan nomornya, jadi tidak ada nomor yang terulang.
 - Awalan ada di `document_prefixes`, bisa diubah owner dan admin. Awal contoh: `SJ` surat jalan, `ST` struk, `NT` nota.
 - Nomor diambil lewat `private.next_document_number()` di dalam transaksi yang menyimpan dokumennya. Orang kedua menunggu sebentar, jadi nomornya tidak pernah sama dan tidak bolong kalau simpan gagal.
 

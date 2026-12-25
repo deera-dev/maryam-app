@@ -15,10 +15,10 @@ create index document_prefixes_created_by_idx on public.document_prefixes (creat
 
 create table public.document_numbers (
   brand_id uuid not null references public.brands (id),
-  document_type public.document_type not null,
+  prefix text not null,
   period text not null check (period ~ '^[0-9]{4}$'),
   last_number integer not null check (last_number > 0),
-  primary key (brand_id, document_type, period)
+  primary key (brand_id, prefix, period)
 );
 
 alter table public.document_prefixes enable row level security;
@@ -58,8 +58,8 @@ begin
     raise exception 'Brand has no prefix for %', next_document_number.document_type using errcode = 'P0002';
   end if;
 
-  insert into public.document_numbers as numbers (brand_id, document_type, period, last_number)
-  values (next_document_number.brand_id, next_document_number.document_type, current_period, 1)
+  insert into public.document_numbers as numbers (brand_id, prefix, period, last_number)
+  values (next_document_number.brand_id, document_prefix, current_period, 1)
   on conflict on constraint document_numbers_pkey
   do update set last_number = numbers.last_number + 1
   returning numbers.last_number into next_number;

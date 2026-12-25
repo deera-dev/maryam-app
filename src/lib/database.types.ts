@@ -251,22 +251,22 @@ export type Database = {
       document_numbers: {
         Row: {
           brand_id: string
-          document_type: Database['public']['Enums']['document_type']
           last_number: number
           period: string
+          prefix: string
         }
         ComputedFields: never
         Insert: {
           brand_id: string
-          document_type: Database['public']['Enums']['document_type']
           last_number: number
           period: string
+          prefix: string
         }
         Update: {
           brand_id?: string
-          document_type?: Database['public']['Enums']['document_type']
           last_number?: number
           period?: string
+          prefix?: string
         }
         Relationships: [
           {
