@@ -19,3 +19,9 @@ it('refuses to be shown inside another site', () => {
   expect(headers['Content-Security-Policy']).toContain("frame-ancestors 'none'")
   expect(headers['X-Frame-Options']).toBe('DENY')
 })
+
+it('leaves the camera to the app, because sewing cards are scanned', () => {
+  const policy = securityHeaders(undefined)['Permissions-Policy']
+  expect(policy).toContain('camera=(self)')
+  expect(policy).toContain('microphone=()')
+})
