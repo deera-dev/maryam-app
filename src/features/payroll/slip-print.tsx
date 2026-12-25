@@ -1,0 +1,97 @@
+import { formatDay, formatNumber, formatRupiah } from '@/shared/format'
+import { messages } from '@/shared/messages'
+import { PrintHeading } from '@/shared/print/print-heading'
+import type { PayLine } from './payroll-requests'
+import type { PayrollExtra } from './report-requests'
+import type { LevelRow } from './week-recap'
+
+const texts = messages.payrollPrint
+const mostExtras = 7
+const taken = new Set(['deduction', 'defect'])
+
+type SlipPrintProps = {
+  line: PayLine
+  payday: string
+  levels: LevelRow[]
+  extras: PayrollExtra[]
+}
+
+type Row = { id: string; label: string; amount: number }
+
+function describeExtra({ kind, title }: PayrollExtra) {
+  const name = messages.payroll.kinds[kind]
+  return title ? `${name}: ${title}` : name
+}
+
+function listExtras(extras: PayrollExtra[]): Row[] {
+  const rows = extras.map((extra) => ({
+    id: extra.id,
+    label: describeExtra(extra),
+    amount: taken.has(extra.kind) ? -extra.amount : extra.amount,
+  }))
+  if (rows.length <= mostExtras) return rows
+  const rest = rows.slice(mostExtras - 1)
+  return [
+    ...rows.slice(0, mostExtras - 1),
+    {
+      id: 'rest',
+      label: texts.others.replace('{amount}', formatNumber(rest.length)),
+      amount: rest.reduce((sum, { amount }) => sum + amount, 0),
+    },
+  ]
+}
+
+export function SlipPrint({ line, payday, levels, extras }: SlipPrintProps) {
+  const rows: Row[] = [
+    ...levels.map(({ level, pieces, wage }) => ({
+      id: level,
+      label: texts.sewn
+        .replace('{level}', messages.printCards.levels[level])
+        .replace('{amount}', formatNumber(pieces)),
+      amount: wage,
+    })),
+    ...listExtras(extras),
+    ...(line.repayment > 0
+      ? [{ id: 'repaid', label: messages.payroll.repayment, amount: -line.repayment }]
+      : []),
+  ]
+
+  return (
+    <section
+      aria-label={`${line.worker_code} · ${line.worker_name}`}
+      className="flex min-w-0 flex-col gap-[2.5mm] overflow-hidden border-[0.1mm] border-current border-dashed p-[6mm] text-[3.2mm]"
+    >
+      <PrintHeading title={texts.slip} detail={line.document_number ?? ''} />
+      <div>
+        <p className="break-words font-bold text-[4.4mm] leading-tight">
+          {line.worker_code} · {line.worker_name}
+        </p>
+        <p>{messages.payroll.saturday.replace('{date}', formatDay(payday))}</p>
+      </div>
+      <dl className="flex flex-col gap-[1mm]">
+        {rows.map(({ id, label, amount }) => (
+          <div key={id} className="flex items-baseline justify-between gap-[3mm]">
+            <dt className="line-clamp-2 min-w-0 break-words">{label}</dt>
+            <dd className="shrink-0 tabular-nums">{formatRupiah(amount)}</dd>
+          </div>
+        ))}
+        <div className="mt-[1mm] flex items-baseline justify-between border-current border-t-[0.3mm] pt-[1.5mm] font-bold text-[4.2mm]">
+          <dt>{messages.payroll.transfer}</dt>
+          <dd className="tabular-nums">{formatRupiah(line.transfer_amount)}</dd>
+        </div>
+        <div className="flex items-baseline justify-between">
+          <dt>{messages.cashAdvance.left}</dt>
+          <dd className="tabular-nums">{formatRupiah(line.balance_after)}</dd>
+        </div>
+      </dl>
+      <p className="mt-auto break-words">
+        {line.account_number
+          ? `${line.account_provider} ${line.account_number}, ${messages.worker.holder.replace('{name}', line.account_holder ?? '')}`
+          : messages.worker.noAccount}
+      </p>
+      <p className="h-[14mm] w-[34mm] border-current border-b-[0.2mm] text-[2.8mm]">
+        {texts.received}
+      </p>
+    </section>
+  )
+}

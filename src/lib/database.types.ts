@@ -3679,6 +3679,16 @@ export type Database = {
           set_count: number
         }[]
       }
+      get_production_receipt: {
+        Args: { product_model_id: string }
+        Returns: {
+          code: string
+          cut_on: string
+          cutter_name: string
+          fabric_names: string
+          sizes: Json
+        }[]
+      }
       get_purchase: {
         Args: { purchase_id: string }
         Returns: {
@@ -4166,6 +4176,27 @@ export type Database = {
           worker_name: string
         }[]
       }
+      list_payroll_days: {
+        Args: { brand_id: string; pays_on: string }
+        Returns: {
+          level: Database['public']['Enums']['wage_level']
+          pieces: number
+          wage: number
+          wage_payment_id: string
+          weekday: number
+          worker_id: string
+        }[]
+      }
+      list_payroll_extras: {
+        Args: { brand_id: string; pays_on: string }
+        Returns: {
+          amount: number
+          id: string
+          kind: Database['public']['Enums']['pay_item_kind']
+          title: string
+          wage_payment_id: string
+        }[]
+      }
       list_product_models: {
         Args: {
           after_id?: string
@@ -4503,6 +4534,24 @@ export type Database = {
           hard: number
           medium: number
           status: Database['public']['Enums']['wage_rate_status']
+        }[]
+      }
+      list_worker_books: {
+        Args: {
+          brand_id: string
+          first_day: string
+          last_day: string
+          only_worker_id?: string
+        }
+        Returns: {
+          account_holder: string
+          account_number: string
+          account_provider: string
+          opening_balance: number
+          weeks: Json
+          worker_code: string
+          worker_id: string
+          worker_name: string
         }[]
       }
       list_workers: {
