@@ -12,8 +12,6 @@ export type StaffBrand = Omit<BrandRow, 'primary_color' | 'session_timeout_minut
 export type CurrentStaff = {
   username: string
   brand: StaffBrand
-  brands: StaffBrand[]
-  chooseBrand: ((brandId: string) => void) | null
 }
 
 const StaffContext = createContext<CurrentStaff | null>(null)

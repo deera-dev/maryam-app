@@ -12,7 +12,7 @@ import { ChoiceRow, rowClasses } from './choice-row'
 import { SignOutButton } from './sign-out-button'
 
 export function AccountPage() {
-  const { username, brand, brands, chooseBrand } = useCurrentStaff()
+  const { username } = useCurrentStaff()
   const { theme, largeText, change } = useDisplayChoice()
   const largeTextId = useId()
 
@@ -28,15 +28,6 @@ export function AccountPage() {
           <ChevronRight aria-hidden className="size-5 shrink-0 text-muted-foreground" />
         </Link>
         <ChangePassword />
-        {chooseBrand ? (
-          <ChoiceRow
-            name="brand"
-            title={messages.field.brand}
-            chosen={brand.id}
-            choices={brands.map(({ id, name }) => ({ value: id, label: name }))}
-            onChoose={chooseBrand}
-          />
-        ) : null}
         <ChoiceRow
           name="theme"
           title={messages.display.theme}
