@@ -1,13 +1,27 @@
 import { createMemoryHistory } from '@tanstack/react-router'
-import { render } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
+import { render, screen, within } from '@testing-library/react'
+import userEvent, { type UserEvent } from '@testing-library/user-event'
 import { createElement } from 'react'
 import { vi } from 'vitest'
 import { App } from '@/app/app'
 import { createAppClient } from '@/lib/supabase'
+import type { StaffBrand } from '@/shared/current-staff'
 
 const url = 'http://supabase.test'
 const userId = '00000000-0000-4000-8000-000000000001'
+
+export function sampleBrand(changes: Partial<StaffBrand> = {}): StaffBrand {
+  return {
+    id: '20000000-0000-4000-8000-000000000001',
+    name: 'Brand Contoh Satu',
+    subdomain: 'contoh-satu',
+    primary_color: '#7a4b5d',
+    session_timeout_minutes: 30,
+    is_owner: false,
+    roles: ['cashier'],
+    ...changes,
+  }
+}
 
 const defaults = {
   account: {
@@ -16,8 +30,8 @@ const defaults = {
     status: 'active' as 'active' | 'pending' | 'closed',
   },
   openedFromEmailMinutesAgo: null as number | null,
-  idleMinutes: null as number | null,
-  brandColor: null as string | null,
+  brands: [sampleBrand()] as StaffBrand[],
+  waiting: [] as { kind: 'staff_approval'; amount: number }[],
   takenUsernames: [] as string[],
   signIn: { status: 200, error: '' },
   offline: false,
@@ -70,15 +84,8 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
       const { username } = (requests.at(-1)?.body ?? {}) as { username?: string }
       return [!state.takenUsernames.includes(username ?? '')]
     },
-    'GET /rest/v1/brand_settings': () => [
-      [
-        {
-          session_timeout_minutes: state.idleMinutes,
-          primary_color: state.brandColor,
-          brands: { subdomain: 'contoh-satu' },
-        },
-      ],
-    ],
+    'POST /rest/v1/rpc/my_brands': () => [state.brands],
+    'POST /rest/v1/rpc/my_waiting_work': () => [state.waiting],
   }
 
   vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -113,4 +120,9 @@ export function openApp(path: string) {
   const history = createMemoryHistory({ initialEntries: [path] })
   render(createElement(App, { client, history }))
   return Object.assign(userEvent.setup(), { history })
+}
+
+export async function openAccount(user: UserEvent) {
+  const bar = await screen.findByRole('navigation', { name: 'Menu bawah' })
+  await user.click(within(bar).getByRole('link', { name: 'Akun' }))
 }

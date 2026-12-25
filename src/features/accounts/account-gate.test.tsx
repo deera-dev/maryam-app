@@ -23,7 +23,7 @@ it('holds closed accounts back', async () => {
   fakeSupabase({ account: { ...account, status: 'closed' } }).keepSignedIn()
   openApp('/')
   expect(await screen.findByRole('heading', { name: 'Akun ditutup' })).toBeVisible()
-  expect(screen.getByRole('link', { name: 'Akun' })).toBeVisible()
+  expect(screen.getByRole('button', { name: 'Keluar' })).toBeVisible()
 })
 
 it('offers a retry when the account cannot be read', async () => {

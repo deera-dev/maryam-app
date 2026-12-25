@@ -20,6 +20,12 @@
   --color-border: var(--border);
   --color-paper: var(--paper);
   --color-shade: var(--shade);
+  --color-tile-1: var(--tile-1);
+  --color-tile-2: var(--tile-2);
+  --color-tile-3: var(--tile-3);
+  --color-tile-4: var(--tile-4);
+  --color-tile-5: var(--tile-5);
+  --color-tile-6: var(--tile-6);
   --color-status-draft: var(--status-draft);
   --color-status-draft-text: var(--status-draft-text);
   --color-status-pending: var(--status-pending);
@@ -50,6 +56,12 @@
   --border: light-dark(#ebe4e6, #3b3136);
   --paper: #ffffff;
   --shade: #000000;
+  --tile-1: light-dark(#f3e6ea, #3d2a32);
+  --tile-2: light-dark(#efe9dc, #3a3325);
+  --tile-3: light-dark(#e4ebe6, #28372e);
+  --tile-4: light-dark(#e3e9f0, #26313d);
+  --tile-5: light-dark(#f0e4da, #40302a);
+  --tile-6: light-dark(#ebe6f1, #332c40);
   --status-draft: light-dark(#ece7e9, #3a3236);
   --status-draft-text: light-dark(#4d4348, #ddd2d7);
   --status-pending: light-dark(#fbe9b7, #453612);

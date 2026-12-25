@@ -45,5 +45,11 @@ Warna brand sekarang masih sementara, menunggu kode warna resmi dari om.
 - `FormField`, `FormError`, `Button`, `RetryMessage`.
 - `Loading` untuk halaman, `RouteProgress` untuk pindah halaman. Keduanya baru terlihat setelah 300 milidetik.
 
+## Navigasi
+- Kerangkanya `AppShell` di `src/app/navigation/`. Di bawah 1024 px: bar bawah Beranda, Riwayat, Akun, dan untuk owner dan admin juga Menu. Mulai 1024 px: menu samping yang selalu tampil.
+- Kotak tugas memakai `tile-1` sampai `tile-6` sesuai urutannya. Tulisan `foreground`, ikon `primary`, dan kontrasnya dites.
+- Daftar tugas, ikon, dan kelompok menu ada di `tasks.ts`. Fitur yang layarnya sudah jadi mendaftarkan alamatnya di `taskPages` dalam `task-link.tsx`. Yang belum, membuka halaman "Bagian ini masih dibuat".
+- Ikonnya sementara dari lucide, menunggu ikon khusus.
+
 ## Pilihan di perangkat
 Ikut HP, Terang, Gelap, dan Teks besar (118,75%) ada di layar Akun dan diingat di HP itu saja. Semua ukuran memakai `rem`, supaya ikut membesar.

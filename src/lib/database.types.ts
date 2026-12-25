@@ -321,87 +321,6 @@ export type Database = {
           },
         ]
       }
-      form_drafts: {
-        Row: {
-          brand_id: string
-          content: NonNullable<Json>
-          created_at: string
-          editing_at: string | null
-          editing_by: string | null
-          editing_key: string | null
-          form_name: string
-          id: string
-          last_edited_by: string
-          original: Json | null
-          record_id: string | null
-          session_content: NonNullable<Json>
-          started_by: string
-          updated_at: string
-        }
-        ComputedFields: never
-        Insert: {
-          brand_id: string
-          content: NonNullable<Json>
-          created_at?: string
-          editing_at?: string | null
-          editing_by?: string | null
-          editing_key?: string | null
-          form_name: string
-          id: string
-          last_edited_by: string
-          original?: Json | null
-          record_id?: string | null
-          session_content?: NonNullable<Json>
-          started_by: string
-          updated_at?: string
-        }
-        Update: {
-          brand_id?: string
-          content?: NonNullable<Json>
-          created_at?: string
-          editing_at?: string | null
-          editing_by?: string | null
-          editing_key?: string | null
-          form_name?: string
-          id?: string
-          last_edited_by?: string
-          original?: Json | null
-          record_id?: string | null
-          session_content?: NonNullable<Json>
-          started_by?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: 'form_drafts_brand_id_fkey'
-            columns: ['brand_id']
-            isOneToOne: false
-            referencedRelation: 'brands'
-            referencedColumns: ['id']
-          },
-          {
-            foreignKeyName: 'form_drafts_editing_by_fkey'
-            columns: ['editing_by']
-            isOneToOne: false
-            referencedRelation: 'staff'
-            referencedColumns: ['id']
-          },
-          {
-            foreignKeyName: 'form_drafts_last_edited_by_fkey'
-            columns: ['last_edited_by']
-            isOneToOne: false
-            referencedRelation: 'staff'
-            referencedColumns: ['id']
-          },
-          {
-            foreignKeyName: 'form_drafts_started_by_fkey'
-            columns: ['started_by']
-            isOneToOne: false
-            referencedRelation: 'staff'
-            referencedColumns: ['id']
-          },
-        ]
-      }
       locations: {
         Row: {
           address: string | null
@@ -663,29 +582,11 @@ export type Database = {
           email: string
         }[]
       }
-      discard_draft: { Args: { draft_id: string; editing_key: string }; Returns: string }
       finish_sign_in: {
         Args: { ip_address: string; username: string }
         Returns: undefined
       }
       is_username_available: { Args: { username: string }; Returns: boolean }
-      leave_draft: {
-        Args: { content?: Json; draft_id: string; editing_key: string }
-        Returns: string
-      }
-      list_drafts: {
-        Args: { brand_id: string; only_form?: string }
-        Returns: {
-          editing_by_name: string
-          form_name: string
-          id: string
-          is_own: boolean
-          last_edited_by_name: string
-          record_id: string
-          started_by_name: string
-          updated_at: string
-        }[]
-      }
       my_account: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -694,42 +595,24 @@ export type Database = {
           username: string
         }[]
       }
-      open_draft: {
-        Args: {
-          brand_id: string
-          draft_id?: string
-          editing_key: string
-          form_name: string
-          mode?: string
-          record_id?: string
-        }
+      my_brands: {
+        Args: Record<PropertyKey, never>
         Returns: {
-          can_edit: boolean
-          content: Json
-          editing_by_name: string
           id: string
-          is_own_session: boolean
-          last_edited_by_name: string
-          original: Json
-          started_by_name: string
-          updated_at: string
+          is_owner: boolean
+          name: string
+          primary_color: string
+          roles: Database['public']['Enums']['staff_role'][]
+          session_timeout_minutes: number
+          subdomain: string
         }[]
       }
-      save_draft: {
-        Args: { content?: Json; draft_id: string; editing_key: string }
-        Returns: string
-      }
-      start_draft: {
-        Args: {
-          brand_id: string
-          content: Json
-          draft_id: string
-          editing_key: string
-          form_name: string
-          original?: Json
-          record_id?: string
-        }
-        Returns: string
+      my_waiting_work: {
+        Args: { brand_id: string }
+        Returns: {
+          amount: number
+          kind: Database['public']['Enums']['waiting_kind']
+        }[]
       }
     }
     Enums: {
@@ -754,6 +637,7 @@ export type Database = {
         | 'distribution'
         | 'finance'
       staff_status: 'pending' | 'active' | 'closed'
+      waiting_kind: 'staff_approval'
     }
     CompositeTypes: {
       [_ in never]: never
@@ -894,6 +778,7 @@ export const Constants = {
         'finance',
       ],
       staff_status: ['pending', 'active', 'closed'],
+      waiting_kind: ['staff_approval'],
     },
   },
 } as const

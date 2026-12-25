@@ -1,0 +1,31 @@
+import { createContext, useContext } from 'react'
+import type { Database } from '@/lib/database.types'
+
+export type StaffRole = Database['public']['Enums']['staff_role']
+type BrandRow = Database['public']['Functions']['my_brands']['Returns'][number]
+
+export type StaffBrand = Omit<BrandRow, 'primary_color' | 'session_timeout_minutes'> & {
+  primary_color: string | null
+  session_timeout_minutes: number | null
+}
+
+export type CurrentStaff = {
+  username: string
+  brand: StaffBrand
+  brands: StaffBrand[]
+  chooseBrand: ((brandId: string) => void) | null
+}
+
+const StaffContext = createContext<CurrentStaff | null>(null)
+
+export const CurrentStaffProvider = StaffContext.Provider
+
+export function useCurrentStaff() {
+  const staff = useContext(StaffContext)
+  if (!staff) throw new Error('useCurrentStaff needs a signed-in staff member')
+  return staff
+}
+
+export function managesBrand({ is_owner, roles }: StaffBrand) {
+  return is_owner || roles.includes('admin')
+}
