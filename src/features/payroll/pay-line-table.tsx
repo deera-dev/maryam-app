@@ -1,0 +1,62 @@
+import type { ListTable } from '@/shared/list/list-table'
+import { messages } from '@/shared/messages'
+import { PayStatusBadge } from './pay-status'
+import type { PayLine } from './payroll-requests'
+
+const texts = messages.payroll
+const rupiah = (label: string) => `${label} (Rp)`
+
+export function payLinePage(line: PayLine, payday: string) {
+  return line.wage_payment_id
+    ? {
+        to: '/payroll/slips/$slipId' as const,
+        params: { slipId: line.wage_payment_id },
+      }
+    : {
+        to: '/payroll/$payday/$workerId' as const,
+        params: { payday, workerId: line.worker_id },
+      }
+}
+
+export function payLineTable(payday: string): ListTable<PayLine, 'name'> {
+  return {
+    label: messages.worker.title,
+    name: ({ worker_code, worker_name }) => `${worker_code} · ${worker_name}`,
+    detail: ({ has_account }) => (has_account ? '' : messages.worker.noAccount),
+    badge: ({ status }) => <PayStatusBadge status={status} />,
+    page: (line) => payLinePage(line, payday),
+    columns: [
+      { id: 'pieces', label: texts.pieces, amount: ({ pieces }) => pieces },
+      {
+        id: 'wage',
+        label: rupiah(texts.sewingWage),
+        amount: ({ sewing_wage }) => sewing_wage,
+      },
+      {
+        id: 'additions',
+        label: rupiah(texts.additions),
+        amount: ({ additions }) => additions || null,
+      },
+      {
+        id: 'deductions',
+        label: rupiah(texts.deductions),
+        amount: ({ deductions }) => deductions || null,
+      },
+      {
+        id: 'repayment',
+        label: rupiah(texts.repayment),
+        amount: ({ repayment }) => repayment || null,
+      },
+      {
+        id: 'new-advances',
+        label: rupiah(texts.newAdvances),
+        amount: ({ new_advances }) => new_advances || null,
+      },
+      {
+        id: 'transfer',
+        label: rupiah(texts.transfer),
+        amount: ({ transfer_amount }) => transfer_amount,
+      },
+    ],
+  }
+}

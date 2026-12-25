@@ -1,7 +1,8 @@
-import { Link, type LinkProps } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import { formatNumber, formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { rowClasses } from '@/shared/records/record-row'
+import { payLinePage } from './pay-line-table'
 import { PayStatusBadge } from './pay-status'
 import type { PayLine } from './payroll-requests'
 
@@ -20,15 +21,8 @@ function describe(line: PayLine) {
 }
 
 export function PayLineRow({ line, payday }: { line: PayLine; payday: string }) {
-  const page: Pick<LinkProps, 'to' | 'params'> = line.wage_payment_id
-    ? { to: '/payroll/slips/$slipId', params: { slipId: line.wage_payment_id } }
-    : {
-        to: '/payroll/$payday/$workerId',
-        params: { payday, workerId: line.worker_id },
-      }
-
   return (
-    <Link {...page} className={rowClasses}>
+    <Link {...payLinePage(line, payday)} className={rowClasses}>
       <span className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="break-words font-bold text-lg leading-tight tracking-tight">
           {line.worker_code} · {line.worker_name}

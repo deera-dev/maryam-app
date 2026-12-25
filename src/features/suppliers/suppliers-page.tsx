@@ -11,6 +11,7 @@ import { statusFilter } from '@/shared/records/status-filter'
 import { Button } from '@/shared/ui/button'
 import { listSuppliers } from './supplier-requests'
 import { supplierRoles } from './supplier-roles'
+import { supplierTable } from './supplier-table'
 
 const texts = messages.supplier
 
@@ -38,6 +39,7 @@ export function SuppliersPage() {
         queryKey={['suppliers', brand.id]}
         loadPage={(page) => listSuppliers(client, brand.id, page)}
         empty={texts.empty}
+        table={supplierTable}
         action={
           <Button asChild className="sm:self-start">
             <Link to="/suppliers/new">

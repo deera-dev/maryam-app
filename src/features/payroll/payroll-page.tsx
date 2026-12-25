@@ -6,6 +6,7 @@ import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
 import { RoleOnly } from '@/shared/records/role-only'
 import { PayLineRow } from './pay-line-row'
+import { payLineTable } from './pay-line-table'
 import { readPayday } from './payday'
 import { listPayroll, type PayStatus } from './payroll-requests'
 import { payrollReaders } from './payroll-roles'
@@ -46,6 +47,7 @@ export function PayrollPage() {
               })
         }
         empty={texts.empty}
+        table={payLineTable(payday)}
         top={
           <>
             <WeekBar payday={payday} />

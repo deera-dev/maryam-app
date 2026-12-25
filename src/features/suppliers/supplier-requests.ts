@@ -5,6 +5,8 @@ import type { ListPage } from '@/shared/list/list-screen'
 
 type Enums = Database['public']['Enums']
 
+export type SupplierRow = Awaited<ReturnType<typeof listSuppliers>>[number]
+
 export async function listSuppliers(
   client: AppClient,
   brandId: string,

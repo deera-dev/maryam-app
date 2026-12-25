@@ -6,6 +6,8 @@ import type { ListPage } from '@/shared/list/list-screen'
 type Enums = Database['public']['Enums']
 export type CashAccountKind = Enums['cash_account_kind']
 
+export type CashAccountRow = Awaited<ReturnType<typeof listCashAccounts>>[number]
+
 export async function listCashAccounts(
   client: AppClient,
   brandId: string,
