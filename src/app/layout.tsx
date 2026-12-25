@@ -1,4 +1,5 @@
 import { Link, Outlet } from '@tanstack/react-router'
+import { MaryamMark } from '@/shared/brand/maryam-mark'
 import { messages } from '@/shared/messages'
 import { RouteProgress } from '@/shared/ui/route-progress'
 
@@ -9,8 +10,9 @@ export function Layout() {
       <header className="flex h-16 items-center text-on-satin print:hidden">
         <Link
           to="/"
-          className="flex h-11 items-center rounded-full font-bold text-lg outline-none focus-visible:ring-[3px] focus-visible:ring-on-satin/70 lg:text-xl"
+          className="flex h-11 items-center gap-2.5 rounded-full font-bold text-lg outline-none focus-visible:ring-[3px] focus-visible:ring-on-satin/70 lg:text-xl"
         >
+          <MaryamMark className="h-7" />
           {messages.app.name}
         </Link>
       </header>

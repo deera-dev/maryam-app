@@ -37,3 +37,47 @@
     }
   }
 }
+
+@utility toggle {
+  position: relative;
+  flex-shrink: 0;
+  width: 3.25rem;
+  height: 2rem;
+  appearance: none;
+  border-radius: 9999px;
+  border: 1px solid var(--field-border);
+  background: var(--wash);
+  transition: background-color 200ms;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0.25rem;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 9999px;
+    background: var(--field-border);
+    translate: 0 -50%;
+    transition:
+      translate 250ms,
+      background-color 200ms;
+  }
+
+  &:checked {
+    border-color: transparent;
+    background: var(--satin);
+  }
+
+  &:checked::before {
+    background: var(--on-satin);
+    translate: 1.25rem -50%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &::before {
+      transition: none;
+    }
+  }
+}
