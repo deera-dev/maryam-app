@@ -1,0 +1,37 @@
+# Deploy
+
+Dua alamat, dua branch, dua database, dari satu repo. Tidak ada yang dicampur.
+
+| | Dev | Production |
+|---|---|---|
+| Alamat | `maryam-dev.bynamed.com` | `maryam.bynamed.com` |
+| Branch | `dev` | `main` |
+| Worker di Cloudflare | `maryam-app-dev` | `maryam-app-prod` |
+| Supabase | `maryam-app-dev` | `maryam-app-prod` |
+
+Setiap branch itu berubah, Cloudflare membangun dan memasang aplikasinya sendiri. Merge `dev` ke `main` hanya oleh Denny.
+
+## Pengaman
+
+- `config/deploy-target.ts` memasangkan branch dengan database. Build dari `dev` selalu memakai database dev, dan build dari branch lain ditolak.
+- Alamat database ada di kode, karena alamat itu memang terlihat di aplikasi. Yang diisi di Cloudflare hanya kunci publik. Kunci rahasia ditolak saat build.
+- Alamat `workers.dev` dan alamat percobaan dimatikan, jadi aplikasi hanya terbuka di dua alamat di atas.
+- Setiap PR mencoba menyiapkan deploy keduanya tanpa benar-benar memasang.
+
+## Menyambungkan pertama kali
+
+Syarat: `bynamed.com` sudah Active di Cloudflare. Untuk production, branch `main` sudah ada.
+
+1. Di Cloudflare: **Workers & Pages**, **Create application**, pilih GitHub, lalu repo `maryam-app`.
+2. Isi seperti tabel ini, satu kali untuk dev dan satu kali untuk production.
+3. Matikan build untuk branch selain branch utamanya.
+
+| Isian | Dev | Production |
+|---|---|---|
+| Nama Worker | `maryam-app-dev` | `maryam-app-prod` |
+| Branch utama | `dev` | `main` |
+| Perintah build | `pnpm build` | `pnpm build` |
+| Perintah deploy | `pnpm deploy:dev` | `pnpm deploy:prod` |
+| Variabel build `VITE_SUPABASE_PUBLISHABLE_KEY` | Kunci `sb_publishable_` dari Supabase dev | Kunci `sb_publishable_` dari Supabase prod |
+
+Subdomain dan sertifikatnya dibuat Cloudflare sendiri saat deploy pertama.
