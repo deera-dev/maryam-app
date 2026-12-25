@@ -5,6 +5,8 @@ import { StatusBadge } from '@/shared/ui/status-badge'
 
 export const cardListClasses =
   'fade-in slide-in-from-bottom-4 flex animate-in flex-col gap-2.5 duration-500 ease-spring motion-reduce:animate-none'
+export const tileListClasses =
+  'fade-in slide-in-from-bottom-4 grid animate-in grid-cols-2 gap-3 duration-500 ease-spring motion-reduce:animate-none sm:grid-cols-3 xl:grid-cols-4'
 export const cardClasses = 'panel press overflow-hidden px-4'
 export const rowClasses =
   '-mx-4 flex min-h-21 items-center gap-3.5 px-4 py-3 outline-none hover:bg-wash focus-visible:ring-[3px] focus-visible:ring-primary/50 focus-visible:ring-inset'
