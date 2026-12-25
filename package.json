@@ -19,13 +19,15 @@
     "test": "vitest run --coverage",
     "test:e2e": "playwright test",
     "test:db": "supabase test db",
-    "db:start": "supabase db start",
+    "test:api": "vitest run --config vitest.api.config.ts",
+    "db:start": "supabase start --exclude studio,realtime,storage-api,imgproxy,logflare,vector,supavisor,postgres-meta",
     "db:reset": "supabase db reset",
     "db:types": "supabase gen types --lang typescript --schema public > src/lib/database.types.ts && biome format --write src/lib/database.types.ts",
     "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.27",
+    "@supabase/supabase-js": "^2.121.0",
     "@tanstack/react-query": "^5.108.9",
     "@tanstack/react-router": "^1.172.1",
     "class-variance-authority": "^0.7.1",
@@ -44,6 +46,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
     "@playwright/test": "^1.66.1",
+    "@supabase/server": "^1.10.0",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",

@@ -55,7 +55,7 @@ UptimeRobot: cek alamat dari luar
 | Aturan "Menunggu" | Buat PDF, Excel, struk dari data yang sudah dihitung |
 | Kolom yang boleh dilihat tiap peran | Simpan pilihan tampilan |
 
-Edge Functions hanya untuk kunci rahasia dan layanan luar: kirim email, kirim Web Push, ringkasan error, tugas terjadwal.
+Edge Functions hanya untuk kunci rahasia dan layanan luar: masuk dengan nama pengguna (`sign-in`), kirim email, kirim Web Push, ringkasan error, tugas terjadwal.
 
 ## Keamanan
 
