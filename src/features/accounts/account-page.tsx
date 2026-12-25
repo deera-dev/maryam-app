@@ -53,7 +53,7 @@ export function AccountPage() {
             type="checkbox"
             checked={largeText}
             onChange={(event) => change({ largeText: event.target.checked })}
-            className="size-6 accent-primary"
+            className="toggle outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50"
           />
         </label>
         <ReportProblem

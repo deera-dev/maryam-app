@@ -1,6 +1,6 @@
 import { type Oklch, toHex, toLinear, toOklch } from './oklch'
 
-export const defaultBrandColor = '#6d1f3c'
+export const defaultBrandColor = '#be638a'
 
 const onSatin = '#ffffff'
 const readable = 4.5
