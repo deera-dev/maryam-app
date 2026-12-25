@@ -92,7 +92,7 @@ it('opens another page from the home page on a phone', async () => {
   fakeSupabase().keepSignedIn()
   const user = openApp('/')
   await waitFor(() => expect(user.history.location.state.staysHome).toBe(true))
-  await user.click(screen.getByRole('link', { name: 'Akun' }))
+  await openAccount(user)
   expect(await screen.findByRole('heading', { name: 'Akun' })).toBeVisible()
   await waitFor(() => expect(user.history.location.pathname).toBe('/account'))
   vi.stubGlobal('matchMedia', () => ({ matches: false }))
