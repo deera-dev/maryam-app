@@ -3,6 +3,7 @@ import type { AppClient } from '@/lib/supabase'
 
 type Functions = Database['public']['Functions']
 export type PayStatus = Database['public']['Enums']['pay_line_status']
+export type PayrollSort = Database['public']['Enums']['payroll_sort']
 export type PayItemKind = Database['public']['Enums']['pay_item_kind']
 
 type Missing<Row, Keys extends keyof Row> = Omit<Row, Keys> & {
@@ -30,18 +31,24 @@ export type Slip = Missing<
   | 'void_reason'
 >
 
-type PayrollChoice = { search?: string; statuses?: PayStatus[]; workerId?: string }
+type PayrollChoice = {
+  search?: string
+  sort?: PayrollSort
+  statuses?: PayStatus[]
+  workerId?: string
+}
 
 export async function listPayroll(
   client: AppClient,
   brandId: string,
   payday: string,
-  { search = '', statuses = [], workerId }: PayrollChoice = {},
+  { search = '', sort = 'name', statuses = [], workerId }: PayrollChoice = {},
 ): Promise<PayLine[]> {
   const { data, error } = await client.rpc('list_payroll', {
     brand_id: brandId,
     pays_on: payday,
     search,
+    sort,
     only_statuses: statuses,
     ...(workerId ? { only_worker_id: workerId } : {}),
   })

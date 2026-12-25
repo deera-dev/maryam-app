@@ -2,7 +2,7 @@ begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
 \ir fixtures/finished_goods.psql
-select plan(67);
+select plan(69);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values (tests.id('brand', 'a'), 'delivery_note', 'SJ');
 insert into public.staff_brand_roles (company_id, staff_id, brand_id, role) values
@@ -212,6 +212,16 @@ select is(
   (select count(*)::integer from public.list_delivery_notes(tests.id('brand', 'a'), after_id => (
     select id from public.list_delivery_notes(tests.id('brand', 'a'), page_size => 1)
   ))), 2, 'page by page'
+);
+select is(
+  (select array_agg(quantity) from public.list_delivery_notes(tests.id('brand', 'a'), sort => 'quantity')),
+  (select array_agg(quantity order by quantity desc) from public.list_delivery_notes(tests.id('brand', 'a'))),
+  'the biggest delivery can go first'
+);
+select is(
+  (select array_agg(document_number) from public.list_delivery_notes(tests.id('brand', 'a'), sort => 'code')),
+  (select array_agg(document_number order by document_number) from public.list_delivery_notes(tests.id('brand', 'a'))),
+  'or they go by number'
 );
 
 select tests.sign_in_as('admin_b');

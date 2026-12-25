@@ -1,7 +1,8 @@
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
 import type { DraftKey } from '@/shared/drafts/draft-form'
-import type { ListPage } from '@/shared/list/list-screen'
+import type { ListPage } from '@/shared/list/use-listed-rows'
+import type { QuantitySort } from '@/shared/stock/movement-queries'
 import type { Bundle } from './bundle-rules'
 
 export type WageLevel = Database['public']['Enums']['wage_level']
@@ -20,12 +21,11 @@ export type ModelToSewRow = Awaited<ReturnType<typeof listModelsToSew>>[number]
 export async function listModelsToSew(
   client: AppClient,
   brandId: string,
-  { search, chosen, after_id, page_size }: ListPage<'newest', 'cards'>,
+  { chosen, after_id, ...page }: ListPage<QuantitySort, 'cards'>,
 ) {
   const { data, error } = await client.rpc('list_models_to_sew', {
     brand_id: brandId,
-    search,
-    page_size,
+    ...page,
     only_uncarded: chosen.cards.includes('uncarded'),
     ...(after_id ? { after_id } : {}),
   })

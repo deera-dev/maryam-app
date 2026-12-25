@@ -1,6 +1,6 @@
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
-import type { ListPage } from '@/shared/list/list-screen'
+import type { ListPage } from '@/shared/list/use-listed-rows'
 
 type Enums = Database['public']['Enums']
 type ListedSupply = Database['public']['Functions']['list_supplies']['Returns'][number]

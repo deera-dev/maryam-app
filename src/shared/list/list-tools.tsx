@@ -14,11 +14,12 @@ type FilterProps<FilterId extends string> = {
 }
 
 export function FilterSheet<FilterId extends string>({
+  name,
   filters,
   chosen,
   onChange,
   onClear,
-}: FilterProps<FilterId>) {
+}: FilterProps<FilterId> & { name: string }) {
   const amount = filters.reduce(
     (total, { id, isDates }) =>
       total + (isDates ? 1 : chosen[id].length) * Number(chosen[id].length > 0),
@@ -26,7 +27,7 @@ export function FilterSheet<FilterId extends string>({
   )
   return (
     <Sheet
-      name="list-filter"
+      name={name}
       title={messages.list.filter}
       trigger={
         <Button variant="outline" size="sm">
@@ -69,19 +70,21 @@ export function FilterSheet<FilterId extends string>({
 }
 
 type SortSheetProps<Sort extends string> = {
+  name: string
   sorts: Partial<Record<Sort, string>>
   chosen: Sort
   onChange: (sort: Sort) => void
 }
 
 export function SortSheet<Sort extends string>({
+  name,
   sorts,
   chosen,
   onChange,
 }: SortSheetProps<Sort>) {
   return (
     <Sheet
-      name="list-sort"
+      name={name}
       title={messages.list.sort}
       trigger={
         <Button

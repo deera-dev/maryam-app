@@ -1,36 +1,38 @@
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
+import type { ListPage } from '@/shared/list/use-listed-rows'
 import { lineRules, type StockLine } from './stock-lines'
 
 type Enums = Database['public']['Enums']
 type ListedMovement =
   Database['public']['Functions']['list_stock_movements']['Returns'][number]
+export type QuantitySort = Enums['quantity_sort']
 type EmptyColumn = 'period_label' | 'document_number' | 'created_by_name'
 
 export type StockMovement = Omit<ListedMovement, EmptyColumn | 'lines'> & {
   [Column in EmptyColumn]: string | null
 } & { lines: StockLine[] }
 
-type MovementFilter = {
-  search?: string
-  after_id: string | undefined
-  page_size: number
-  only_location_ids?: string[]
-  only_sources?: Enums['stock_source'][]
-  moved_from?: string
-  moved_until?: string
-  only_product_model_id?: string
-}
-
 export async function listStockMovements(
   client: AppClient,
   brandId: string,
-  { after_id, ...filter }: MovementFilter,
+  {
+    chosen,
+    after_id,
+    ...page
+  }: ListPage<QuantitySort, 'dates' | 'locations' | 'sources'>,
+  model: { only_product_model_id?: string } = {},
 ): Promise<StockMovement[]> {
+  const [moved_from, moved_until] = chosen.dates
   const { data, error } = await client.rpc('list_stock_movements', {
-    ...filter,
-    brand_id: brandId,
+    ...page,
+    ...model,
     ...(after_id ? { after_id } : {}),
+    ...(moved_from ? { moved_from } : {}),
+    ...(moved_until ? { moved_until } : {}),
+    brand_id: brandId,
+    only_location_ids: chosen.locations,
+    only_sources: chosen.sources as Enums['stock_source'][],
   })
   if (error) throw error
   return data.map((row) => ({ ...row, lines: lineRules.parse(row.lines) }))

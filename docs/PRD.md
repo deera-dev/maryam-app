@@ -529,19 +529,23 @@ Semua berjalan di database. Kolom uang dan modal hanya bisa dicari, difilter, at
 | 4.4 dan 4.9 Produk | Produk (kode model, potongan, dan stoknya) | kode model, warna | stok (masih ada, habis, belum masuk), lokasi, ukuran, warna, belum ada foto atau harga, tanggal potong, tukang potong, bahan utama, status (dipakai, diarsipkan, dibatalkan) | terbaru, terlama, kode, stok terbanyak |
 | 4.5 HPP | Modal per pcs | kode model | status (sementara, final), tanggal potong, ada rugi reject | kode, modal per pcs, rugi reject |
 | 4.6 Jahit | Serah terima jahit | kode model, nomor potongan, nama penjahit | penjahit, status (di penjahit, sebagian setor, selesai), ukuran, ada reject, tanggal | tanggal serah, lama di penjahit, sisa belum setor |
+| 4.6 Jahit | Menunggu diperiksa | nomor kartu, kode model, penjahit | sudah pernah diperiksa atau belum, tanggal setor | setor terlama, setor terbaru, kode model, pcs terbanyak |
+| 4.6 Jahit | Potongan barang rusak | nomor kartu, kode model, penjahit | keputusan, tanggal periksa | terbaru, terlama, nama, potongan terbesar |
 | 4.6 Jahit | Pekerja | kode, nama | pekerjaan, aktif atau arsip (ada kasbon menyusul) | kode, nama, terbaru (sisa kasbon menyusul) |
 | 4.7 Upah dan kasbon | Upah penjahit | nama penjahit | periode Sabtu, status (belum dibayar, dibayar), penjahit | tanggal, total upah |
+| 4.7 Upah dan kasbon | Buku kasbon satu orang | nomor dokumen, kas, catatan | jenis, tanggal | terbaru, terlama, jumlah terbesar |
 | 4.7 Upah dan kasbon | Kasbon | nama penjahit | penjahit, status (berjalan, lunas, batal), tanggal | tanggal, sisa |
 | 4.7 Upah dan kasbon | Tambahan dan potongan manual | nama orang, alasan | orang, jenis, pencatat, status (menunggu, dibayar, batal), tanggal | terbaru, jumlah |
 | 4.8 Finishing | Pekerjaan finishing | kode model, nama pekerja | pekerjaan (buang benang, gosok, label, lipat, seri, pasang kancing), pekerja, status, tanggal | tanggal, jumlah pcs |
 | 4.8 Finishing | Tarif finishing | nama pekerjaan, kode model | pekerjaan, tarif khusus model atau dasar | nama, tarif |
-| 4.9 Stok | Mutasi stok | kode model, nomor dokumen | lokasi, jenis mutasi, tanggal | terbaru |
+| 4.9 Stok | Mutasi stok | kode model, nomor dokumen | lokasi, jenis mutasi, tanggal | terbaru, terlama, kode model, pcs terbanyak |
+| 4.9 Stok | Stok awal | kode model | lokasi, status, tanggal | terbaru, terlama, kode model, pcs terbanyak |
 | 4.9 Stok | Stok opname | nomor opname, kode model | lokasi, status (berjalan, selesai, batal), ada selisih, tanggal | terbaru, jumlah selisih |
 | 4.10 Kasir | Riwayat penjualan | nomor nota, nama pembeli, kode model | toko, kasir, cara bayar (tunai, transfer, QRIS), seri atau satuan, status (lunas, batal), tanggal | terbaru, total |
 | 4.10 Kasir | Pilih barang di kasir | kode model, warna | ukuran, warna, mode Kode atau Foto | paling laku, kode |
 | 4.10 Kasir | Retur | nomor retur, nomor nota, kode model | toko, kasir, status (selesai, batal), tanggal | terbaru, total |
 | 4.10 Kasir | Tutup kas | nama kasir, catatan | toko, kasir, ada selisih, tanggal | terbaru, selisih |
-| 4.11 Distribusi | Surat jalan | nomor surat jalan, kode model | dari lokasi, ke lokasi, status (dikirim, diterima, selisih), tanggal | terbaru |
+| 4.11 Distribusi | Surat jalan | nomor surat jalan, kode model | dari lokasi, ke lokasi, status (dikirim, diterima, selisih), tanggal | terbaru, terlama, nomor, pcs terbanyak |
 | 4.11 Distribusi | Pesanan | nomor pesanan, nama pemesan, kode model | jenis (wilayah, online), status (Baru, Dikemas, Dikirim, Diterima, batal), sudah dibayar atau belum, tanggal | terbaru, total |
 | 4.12 Keuangan | Kas masuk dan keluar | keterangan, nomor dokumen | akun kas (laci toko, rekening), jenis, kategori, tanggal | terbaru, jumlah |
 | 4.12 Keuangan | Tempo dan utang | nama supplier, nomor dokumen | status (belum jatuh tempo, lewat jatuh tempo, lunas), supplier | jatuh tempo, sisa |

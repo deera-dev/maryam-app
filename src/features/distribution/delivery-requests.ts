@@ -2,7 +2,7 @@ import { z } from 'zod'
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
 import type { DraftKey } from '@/shared/drafts/draft-form'
-import type { ListPage } from '@/shared/list/list-screen'
+import type { ListPage } from '@/shared/list/use-listed-rows'
 
 type Functions = Database['public']['Functions']
 type Enums = Database['public']['Enums']
@@ -56,13 +56,14 @@ export type DeliveryRow = Omit<
 export async function listDeliveries(
   client: AppClient,
   brandId: string,
-  page: ListPage<'newest', 'dates' | 'from' | 'to' | 'statuses'>,
+  page: ListPage<Enums['quantity_sort'], 'dates' | 'from' | 'to' | 'statuses'>,
 ): Promise<DeliveryRow[]> {
-  const { search, chosen, after_id, page_size } = page
+  const { search, sort, chosen, after_id, page_size } = page
   const [from, until] = chosen.dates
   const { data, error } = await client.rpc('list_delivery_notes', {
     brand_id: brandId,
     search,
+    sort,
     page_size,
     only_from_ids: chosen.from,
     only_to_ids: chosen.to,

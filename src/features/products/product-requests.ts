@@ -2,7 +2,7 @@ import { z } from 'zod'
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
 import type { DraftKey } from '@/shared/drafts/draft-form'
-import type { ListPage } from '@/shared/list/list-screen'
+import type { ListPage } from '@/shared/list/use-listed-rows'
 import { photoBucket, photoFile } from '@/shared/product-models/product-photo'
 import type { SmallerPhotos } from './shrink-photo'
 

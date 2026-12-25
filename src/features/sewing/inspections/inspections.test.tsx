@@ -3,6 +3,7 @@ import { expect, it } from 'vitest'
 import { fakeMasters } from '../../../../tests/fake-masters'
 import { openSewing } from '../../../../tests/fake-sewing'
 import { openApp } from '../../../../tests/fake-supabase'
+import { tableShown } from '../../../../tests/table-shown'
 
 function openHandedIn() {
   const opened = openSewing('/')
@@ -101,4 +102,42 @@ it('shows deductions to sewing without the choice', async () => {
   openDeductions({ roles: ['sewing'] })
   expect(await screen.findByText('Menunggu owner')).toBeVisible()
   expect(screen.queryByRole('button', { name: 'Potong upah' })).toBeNull()
+})
+
+it('searches, narrows and compares the deductions that were decided', async () => {
+  const { server, user } = openDeductions({ is_owner: true, roles: [] })
+  await user.click(await screen.findByRole('tab', { name: 'Sudah diputuskan' }))
+  await screen.findByRole('list', { name: 'Potongan barang rusak' })
+  expect(server.lastBody('list_deductions')).toMatchObject({
+    only_decisions: ['deduct', 'waive'],
+    sort: 'newest',
+  })
+  await user.click(screen.getByRole('button', { name: 'Filter' }))
+  const sheet = within(await screen.findByRole('dialog', { name: 'Filter' }))
+  await user.click(sheet.getByRole('checkbox', { name: 'Tidak dipotong' }))
+  await user.type(sheet.getByLabelText('Dari tanggal'), '2026-12-01')
+  await user.type(sheet.getByLabelText('Sampai tanggal'), '2026-12-25')
+  await user.click(sheet.getByRole('button', { name: 'Tampilkan' }))
+  await user.type(screen.getByRole('searchbox'), 'sari')
+  await waitFor(() =>
+    expect(server.lastBody('list_deductions')).toMatchObject({
+      search: 'sari',
+      only_decisions: ['waive'],
+      inspected_from: '2026-12-01',
+      inspected_until: '2026-12-25',
+    }),
+  )
+  await user.click(screen.getByRole('button', { name: 'Tabel' }))
+  const { rows } = await tableShown('Potongan barang rusak')
+  expect(rows[0]?.name).toContain('29 · Sari')
+  expect(rows[0]?.cells.slice(0, 4)).toEqual([
+    'Jahitan miring',
+    '25 Des 2026',
+    '2',
+    '4.000',
+  ])
+  await user.click(screen.getByRole('button', { name: 'Urutkan Potongan (Rp)' }))
+  await waitFor(() =>
+    expect(server.lastBody('list_deductions')).toMatchObject({ sort: 'amount' }),
+  )
 })

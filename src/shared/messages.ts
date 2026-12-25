@@ -717,6 +717,7 @@ export const messages = {
   fabricLot: {
     title: 'Bahan masuk',
     search: 'Cari kode, bahan, atau supplier',
+    searchOfFabric: 'Cari kode, warna, atau supplier',
     empty: 'Belum ada bahan masuk.',
     left: 'sisa {amount}',
     remaining: 'Sisa',
@@ -855,6 +856,7 @@ export const messages = {
   supplyPurchase: {
     title: 'Pembelian alat',
     search: 'Cari nomor, alat, atau supplier',
+    searchOfSupply: 'Cari nomor atau supplier',
     empty: 'Belum ada pembelian alat.',
     short: 'Beli',
   },
@@ -863,6 +865,8 @@ export const messages = {
     listTitle: 'Pemakaian alat',
     short: 'Pakai',
     search: 'Cari alat atau kode model',
+    searchModel: 'Cari kode model',
+    searchSupply: 'Cari alat',
     sorts: {
       newest: 'Terbaru',
       oldest: 'Terlama',
@@ -1072,7 +1076,12 @@ export const messages = {
   sewing: {
     title: 'Serahkan ke penjahit',
     empty: 'Belum ada potongan. Potongan yang dicatat muncul di sini.',
-    sorts: { newest: 'Potongan terbaru' },
+    sorts: {
+      newest: 'Potongan terbaru',
+      oldest: 'Potongan terlama',
+      code: 'Kode model',
+      quantity: 'Belum jadi kartu terbanyak',
+    },
     cards: 'Kartu',
     filters: { uncarded: 'Belum semua jadi kartu' },
     uncarded: '{amount} belum jadi kartu',
@@ -1107,6 +1116,7 @@ export const messages = {
   sewingCard: {
     title: 'Kartu jahit',
     search: 'Cari nomor kartu, model, atau penjahit',
+    searchOfModel: 'Cari nomor kartu atau penjahit',
     empty: 'Belum ada kartu jahit.',
     sorts: {
       newest: 'Terbaru',
@@ -1175,6 +1185,14 @@ export const messages = {
   inspection: {
     title: 'Pemeriksaan',
     queue: 'Menunggu diperiksa',
+    sorts: {
+      oldest: 'Setor terlama',
+      newest: 'Setor terbaru',
+      code: 'Kode model',
+      quantity: 'Pcs terbanyak',
+    },
+    progress: 'Pemeriksaan',
+    progresses: { waiting: 'Belum pernah diperiksa', repair: 'Sedang diperbaiki' },
     emptyQueue: 'Semua kartu yang disetor sudah diperiksa.',
     inRepair: 'Sedang diperbaiki',
     looked: 'Diperiksa',
@@ -1211,6 +1229,15 @@ export const messages = {
     waiting: 'Menunggu',
     decided: 'Sudah diputuskan',
     empty: 'Tidak ada usulan potongan.',
+    sorts: {
+      newest: 'Terbaru',
+      oldest: 'Terlama',
+      name: 'Nama A-Z',
+      amount: 'Potongan terbesar',
+    },
+    decision: 'Keputusan',
+    amountInTable: 'Potongan (Rp)',
+    cause: 'Penyebab',
     decisions: {
       pending: 'Menunggu owner',
       deduct: 'Dipotong',
@@ -1230,7 +1257,12 @@ export const messages = {
     weekAfter: 'Minggu berikutnya',
     saturday: 'Sabtu {date}',
     empty: 'Belum ada upah minggu ini. Kartu yang sudah disetor masuk ke sini sendiri.',
-    sorts: { name: 'Nama A-Z' },
+    sorts: {
+      name: 'Nama A-Z',
+      code: 'Kode',
+      transfer: 'Dibayar terbanyak',
+      pieces: 'Pcs terbanyak',
+    },
     statuses: {
       open: 'Belum dikunci',
       unpaid: 'Belum dibayar',
@@ -1342,6 +1374,8 @@ export const messages = {
     add: 'Catat kasbon',
     empty: 'Belum ada kasbon.',
     emptyBook: 'Belum ada catatan kasbon.',
+    searchBook: 'Cari nomor, kas, atau catatan',
+    bookSorts: { newest: 'Terbaru', oldest: 'Terlama', amount: 'Jumlah terbesar' },
     sorts: { newest: 'Terbaru', largest: 'Sisa terbanyak', name: 'Nama A-Z' },
     statuses: { running: 'Berjalan', settled: 'Lunas' },
     left: 'Sisa kasbon',
@@ -1375,9 +1409,14 @@ export const messages = {
   payAdjustment: {
     title: 'Bonus dan denda',
     add: 'Catat bonus atau denda',
-    search: 'Cari nama atau alasan',
+    search: 'Cari nama, kode, atau alasan',
     empty: 'Belum ada bonus atau denda.',
-    sorts: { newest: 'Terbaru' },
+    sorts: {
+      newest: 'Terbaru',
+      oldest: 'Terlama',
+      name: 'Nama A-Z',
+      amount: 'Jumlah terbesar',
+    },
     direction: 'Jenis',
     directions: { addition: 'Tambahan', deduction: 'Potongan' },
     amount: 'Jumlah',
@@ -1479,6 +1518,7 @@ export const messages = {
     title: 'Keluar masuk stok',
     short: 'Mutasi',
     search: 'Cari kode model atau nomor dokumen',
+    searchDocument: 'Cari nomor dokumen',
     empty: 'Belum ada barang masuk atau keluar.',
     source: 'Jenis',
     sources: {
@@ -1488,7 +1528,12 @@ export const messages = {
       delivery_note: 'Surat jalan',
     },
     reversal: '{source} dibatalkan',
-    sorts: { newest: 'Terbaru' },
+    sorts: {
+      newest: 'Terbaru',
+      oldest: 'Terlama',
+      code: 'Kode model',
+      quantity: 'Pcs terbanyak',
+    },
     date: 'Tanggal',
     quantity: 'Pcs',
   },
@@ -1517,6 +1562,12 @@ export const messages = {
     sendAll: 'Isi semua yang ada',
     empty: 'Belum ada surat jalan.',
     search: 'Cari nomor surat jalan atau kode model',
+    sorts: {
+      newest: 'Terbaru',
+      oldest: 'Terlama',
+      code: 'Nomor surat jalan',
+      quantity: 'Pcs terbanyak',
+    },
     route: '{from} ke {to}',
     statuses: {
       sent: 'Dikirim',

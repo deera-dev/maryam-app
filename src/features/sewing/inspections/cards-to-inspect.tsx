@@ -3,12 +3,26 @@ import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { formatDay, formatNumber } from '@/shared/format'
 import { RecordRows } from '@/shared/list/record-rows'
+import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
 import { RecordRow, rowClasses } from '@/shared/records/record-row'
 import { describeMaker } from '../maker-field'
 import { listCardsToInspect } from './inspection-requests'
 
 const texts = messages.inspection
+const filters = [
+  {
+    id: 'progresses' as const,
+    label: texts.progress,
+    options: toOptions(texts.progresses),
+  },
+  {
+    id: 'dates' as const,
+    label: messages.sewingCard.handedInOn,
+    options: [],
+    isDates: true,
+  },
+]
 
 export function CardsToInspect() {
   const client = useClient()
@@ -19,9 +33,12 @@ export function CardsToInspect() {
       <h2 className="title text-2xl">{texts.queue}</h2>
       <RecordRows
         label={texts.queue}
+        searchLabel={messages.sewingCard.search}
+        sorts={texts.sorts}
+        filters={filters}
         empty={texts.emptyQueue}
         queryKey={['sewing_cards', 'to-inspect', brand.id]}
-        loadPage={(after_id) => listCardsToInspect(client, brand.id, after_id)}
+        loadPage={(page) => listCardsToInspect(client, brand.id, page)}
       >
         {(card) => (
           <Link

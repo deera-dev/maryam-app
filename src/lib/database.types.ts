@@ -4330,7 +4330,16 @@ export type Database = {
         Returns: string
       }
       list_cards_to_inspect: {
-        Args: { after_id?: string; brand_id: string; page_size?: number }
+        Args: {
+          after_id?: string
+          brand_id: string
+          handed_in_from?: string
+          handed_in_until?: string
+          only_in_repair?: boolean
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['quantity_sort']
+        }
         Returns: {
           handed_in_on: string
           id: string
@@ -4366,7 +4375,12 @@ export type Database = {
         Args: {
           after_id?: string
           brand_id: string
+          occurred_from?: string
+          occurred_until?: string
+          only_kinds?: Database['public']['Enums']['cash_advance_kind'][]
           page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['amount_sort']
           worker_id: string
         }
         Returns: {
@@ -4422,8 +4436,12 @@ export type Database = {
         Args: {
           after_id?: string
           brand_id: string
+          inspected_from?: string
+          inspected_until?: string
           only_decisions?: Database['public']['Enums']['deduction_decision'][]
           page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['amount_sort']
         }
         Returns: {
           amount: number
@@ -4453,6 +4471,7 @@ export type Database = {
           search?: string
           sent_from?: string
           sent_until?: string
+          sort?: Database['public']['Enums']['quantity_sort']
         }
         Returns: {
           created_at: string
@@ -4577,6 +4596,7 @@ export type Database = {
           only_uncarded?: boolean
           page_size?: number
           search?: string
+          sort?: Database['public']['Enums']['quantity_sort']
         }
         Returns: {
           at_sewers: number
@@ -4614,6 +4634,7 @@ export type Database = {
           recorded_from?: string
           recorded_until?: string
           search?: string
+          sort?: Database['public']['Enums']['quantity_sort']
         }
         Returns: {
           created_at: string
@@ -4648,10 +4669,13 @@ export type Database = {
         Args: {
           after_id?: string
           brand_id: string
+          occurred_from?: string
+          occurred_until?: string
           only_directions?: Database['public']['Enums']['pay_direction'][]
           only_statuses?: Database['public']['Enums']['pay_adjustment_status'][]
           page_size?: number
           search?: string
+          sort?: Database['public']['Enums']['amount_sort']
         }
         Returns: {
           amount: number
@@ -4695,6 +4719,7 @@ export type Database = {
           only_worker_id?: string
           pays_on: string
           search?: string
+          sort?: Database['public']['Enums']['payroll_sort']
         }
         Returns: {
           account_holder: string
@@ -5019,6 +5044,7 @@ export type Database = {
           only_sources?: Database['public']['Enums']['stock_source'][]
           page_size?: number
           search?: string
+          sort?: Database['public']['Enums']['quantity_sort']
         }
         Returns: {
           created_by_name: string
@@ -5895,6 +5921,7 @@ export type Database = {
       }
     }
     Enums: {
+      amount_sort: 'newest' | 'oldest' | 'name' | 'amount'
       audit_action:
         | 'create'
         | 'update'
@@ -5935,6 +5962,7 @@ export type Database = {
       pay_item_kind: 'card' | 'addition' | 'deduction' | 'defect' | 'advance'
       pay_line_status: 'open' | 'unpaid' | 'paid' | 'voided'
       payment_account_kind: 'bank' | 'e_wallet'
+      payroll_sort: 'name' | 'code' | 'transfer' | 'pieces'
       problem_report_source: 'app' | 'whatsapp' | 'daily_lead'
       problem_report_status: 'new' | 'in_progress' | 'done'
       product_gap: 'photo' | 'price'
@@ -5946,6 +5974,7 @@ export type Database = {
       purchase_payment: 'cash' | 'credit'
       purchase_sort: 'newest' | 'oldest' | 'quantity' | 'price'
       purchase_status: 'kept' | 'voided'
+      quantity_sort: 'newest' | 'oldest' | 'code' | 'quantity'
       quantity_unit: 'yard' | 'meter' | 'centimeter' | 'panel'
       search_kind:
         | 'product'
@@ -6134,6 +6163,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      amount_sort: ['newest', 'oldest', 'name', 'amount'],
       audit_action: [
         'create',
         'update',
@@ -6176,6 +6206,7 @@ export const Constants = {
       pay_item_kind: ['card', 'addition', 'deduction', 'defect', 'advance'],
       pay_line_status: ['open', 'unpaid', 'paid', 'voided'],
       payment_account_kind: ['bank', 'e_wallet'],
+      payroll_sort: ['name', 'code', 'transfer', 'pieces'],
       problem_report_source: ['app', 'whatsapp', 'daily_lead'],
       problem_report_status: ['new', 'in_progress', 'done'],
       product_gap: ['photo', 'price'],
@@ -6187,6 +6218,7 @@ export const Constants = {
       purchase_payment: ['cash', 'credit'],
       purchase_sort: ['newest', 'oldest', 'quantity', 'price'],
       purchase_status: ['kept', 'voided'],
+      quantity_sort: ['newest', 'oldest', 'code', 'quantity'],
       quantity_unit: ['yard', 'meter', 'centimeter', 'panel'],
       search_kind: [
         'product',

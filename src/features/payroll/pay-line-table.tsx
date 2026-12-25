@@ -1,7 +1,7 @@
 import type { ListTable } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
 import { PayStatusBadge } from './pay-status'
-import type { PayLine } from './payroll-requests'
+import type { PayLine, PayrollSort } from './payroll-requests'
 
 const texts = messages.payroll
 const rupiah = (label: string) => `${label} (Rp)`
@@ -18,15 +18,21 @@ export function payLinePage(line: PayLine, payday: string) {
       }
 }
 
-export function payLineTable(payday: string): ListTable<PayLine, 'name'> {
+export function payLineTable(payday: string): ListTable<PayLine, PayrollSort> {
   return {
     label: messages.worker.title,
+    sort: 'name',
     name: ({ worker_code, worker_name }) => `${worker_code} · ${worker_name}`,
     detail: ({ has_account }) => (has_account ? '' : messages.worker.noAccount),
     badge: ({ status }) => <PayStatusBadge status={status} />,
     page: (line) => payLinePage(line, payday),
     columns: [
-      { id: 'pieces', label: texts.pieces, amount: ({ pieces }) => pieces },
+      {
+        id: 'pieces',
+        label: texts.pieces,
+        sort: 'pieces',
+        amount: ({ pieces }) => pieces,
+      },
       {
         id: 'wage',
         label: rupiah(texts.sewingWage),
@@ -55,6 +61,7 @@ export function payLineTable(payday: string): ListTable<PayLine, 'name'> {
       {
         id: 'transfer',
         label: rupiah(texts.transfer),
+        sort: 'transfer',
         amount: ({ transfer_amount }) => transfer_amount,
       },
     ],
