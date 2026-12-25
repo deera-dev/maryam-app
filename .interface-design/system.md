@@ -78,7 +78,7 @@ Pilihan nyala atau mati memakai kelas `toggle` pada kotak centang biasa.
 - `StatusBadge`: status selalu bertulisan, warnanya tetap.
 - `FormField`, `SelectField`, `TextAreaField`, `ColorField`, `FormError`, `Button`. `RetryMessage` untuk gagal memuat di dalam halaman, `RetryPage` untuk satu halaman penuh. Label, petunjuk, dan pesan salah semua isian lewat `FieldFrame`.
 - `DraftForm`: dipakai semua formulir data. Satu baris di atas untuk draf (Mulai baru, Ambil alih), `SaveBar` di bawah, lalu keterangan draf. `total` menaruh angka di dalam `SaveBar`.
-- `ListScreen`: semua daftar. Kotak cari, Filter, Urutkan, label filter, muat bertahap, dan hasil kosong sudah di dalamnya.
+- `ListScreen`: semua daftar. Kotak cari, Filter, Urutkan, label filter, muat bertahap, dan hasil kosong sudah di dalamnya. `isGrid` menampilkannya sebagai kotak dua kolom, dipakai Produk.
 - `ChoiceChips`: pilih beberapa dari sedikit pilihan, turun baris kalau tidak muat. `Tabs`: 2 sampai 4 tab pendek.
 - `RecordHistory`: isi tab Riwayat di setiap halaman detail.
 - `LoadingPage` untuk halaman, `Loading` untuk bagian halaman, `RouteProgress` untuk pindah halaman. Semuanya baru terlihat setelah 300 milidetik.

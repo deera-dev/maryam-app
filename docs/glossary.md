@@ -159,7 +159,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | `jahit.md` | `sewing` |
 | `upah-kasbon.md` | `workers`, `wages` |
 | `finishing.md` | `finishing` |
-| `stok.md` | `stock` |
+| `stok.md` | `products`, `stock`, `stock-counts` |
 | `kasir.md` | `pos` |
 | `distribusi.md` | `distribution` |
 | `keuangan.md` | `finance` |
