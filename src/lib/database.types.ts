@@ -566,6 +566,7 @@ export type Database = {
           created_at: string
           full_name: string | null
           id: string
+          password_reset_at: string | null
           phone: string | null
           status: Database['public']['Enums']['staff_status']
           user_id: string | null
@@ -579,6 +580,7 @@ export type Database = {
           created_at?: string
           full_name?: string | null
           id?: string
+          password_reset_at?: string | null
           phone?: string | null
           status?: Database['public']['Enums']['staff_status']
           user_id?: string | null
@@ -591,6 +593,7 @@ export type Database = {
           created_at?: string
           full_name?: string | null
           id?: string
+          password_reset_at?: string | null
           phone?: string | null
           status?: Database['public']['Enums']['staff_status']
           user_id?: string | null
@@ -777,6 +780,21 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_pending_staff: {
+        Args: { brand_subdomain: string; user_id: string; username: string }
+        Returns: undefined
+      }
+      add_staff: {
+        Args: {
+          brand_id: string
+          location_ids?: string[]
+          permissions?: Database['public']['Enums']['staff_permission'][]
+          roles: Database['public']['Enums']['staff_role'][]
+          user_id: string
+          username: string
+        }
+        Returns: string
+      }
       approve_staff: {
         Args: {
           brand_id: string
@@ -794,6 +812,10 @@ export type Database = {
           allowed: boolean
           email: string
         }[]
+      }
+      begin_sign_up: {
+        Args: { brand_subdomain: string; ip_address: string; username: string }
+        Returns: Database['public']['Enums']['sign_up_answer']
       }
       close_staff: { Args: { reason?: string; staff_id: string }; Returns: undefined }
       discard_draft: { Args: { draft_id: string; editing_key: string }; Returns: string }
@@ -820,7 +842,6 @@ export type Database = {
           username: string
         }[]
       }
-      is_username_available: { Args: { username: string }; Returns: boolean }
       leave_draft: {
         Args: { content?: Json; draft_id: string; editing_key: string }
         Returns: string
@@ -986,6 +1007,7 @@ export type Database = {
         }
         Returns: string
       }
+      reset_staff_password: { Args: { staff_id: string }; Returns: string }
       save_brand_settings: {
         Args: {
           address: string
@@ -1083,6 +1105,7 @@ export type Database = {
       master_status: 'in_use' | 'archived'
       problem_report_source: 'app' | 'whatsapp' | 'daily_lead'
       problem_report_status: 'new' | 'in_progress' | 'done'
+      sign_up_answer: 'allowed' | 'too_many_attempts' | 'unknown_brand' | 'username_taken'
       size_sort: 'place' | 'name'
       staff_permission: 'view_cost' | 'edit_price' | 'void_transaction' | 'view_salary'
       staff_role:
@@ -1229,6 +1252,7 @@ export const Constants = {
       master_status: ['in_use', 'archived'],
       problem_report_source: ['app', 'whatsapp', 'daily_lead'],
       problem_report_status: ['new', 'in_progress', 'done'],
+      sign_up_answer: ['allowed', 'too_many_attempts', 'unknown_brand', 'username_taken'],
       size_sort: ['place', 'name'],
       staff_permission: ['view_cost', 'edit_price', 'void_transaction', 'view_salary'],
       staff_role: [
