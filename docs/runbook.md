@@ -41,6 +41,20 @@ Setiap malam cadangan sudah dipulihkan otomatis ke database kosong yang langsung
 3. `BACKUP_PASSPHRASE='...' scripts/backup/check.sh berkas.tar.gpg`
 4. Hapus berkas unduhannya. Catat hasilnya untuk laporan bulanan ke om.
 
+## Memindahkan data lama Doubleco
+Hanya dengan persetujuan Denny. Aturannya di `docs/keputusan/2026-12-25-data-lama-doubleco.md`.
+1. Di GitHub: **Settings**, **Environments**, buat `doubleco`, batasi ke branch `dev`, lalu isi secret ini. Alamatnya **Session pooler** dari tombol Connect di Supabase, ditempel apa adanya.
+
+| Secret | Isi |
+|---|---|
+| `DOUBLECO_DATABASE_URL`, `DOUBLECO_DATABASE_PASSWORD` | Alamat dan kata sandi database Doubleco |
+| `MARYAM_DATABASE_URL`, `MARYAM_DATABASE_PASSWORD` | Alamat dan kata sandi database Maryam yang dituju |
+
+2. Buka **Actions**, **Move Doubleco data**, **Run workflow**. Pilih `try` dan tulis subdomain brand-nya.
+3. Lihat hasilnya di SQL Editor Supabase Maryam: `select subject, note from private.doubleco_notes order by id;`
+4. Kalau cocok, buat cadangan, lalu jalankan lagi dengan `move`.
+5. Setelah selesai, hapus environment `doubleco` supaya alamatnya tidak tertinggal, dan kosongkan `private.doubleco_notes`.
+
 ## Memulihkan data asli
 Hanya dengan persetujuan Denny, dan selalu ke proyek Supabase baru yang kosong, bukan menimpa yang lama.
 1. Buat proyek baru di Singapura, salin alamat **Session pooler** akun `postgres`.

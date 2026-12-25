@@ -5,6 +5,7 @@ on:
     paths:
       - supabase/migrations/**
       - scripts/backup/**
+      - scripts/doubleco/**
       - .github/workflows/backup*.yml
       - package.json
 
@@ -33,3 +34,4 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm supabase db start
       - run: scripts/backup/try-with-samples.sh
+      - run: scripts/doubleco/try-with-samples.sh
