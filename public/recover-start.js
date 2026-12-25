@@ -27,9 +27,15 @@
     document.body.prepend(box)
   }
 
+  const readAddress = (target) => {
+    if (target instanceof HTMLScriptElement) return target.src
+    if (target instanceof HTMLLinkElement && target.rel === 'stylesheet')
+      return target.href
+    return ''
+  }
+
   const isAppFile = (target) =>
-    target instanceof HTMLScriptElement ||
-    (target instanceof HTMLLinkElement && target.rel === 'stylesheet')
+    readAddress(target).startsWith(`${window.location.origin}/assets/`)
 
   const onStarted = () => {
     window.removeEventListener('error', onMissingFile, true)

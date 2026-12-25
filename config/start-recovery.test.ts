@@ -27,8 +27,11 @@ function startApp() {
   new Function(code)()
 }
 
-function failToLoad(tag: 'script' | 'img') {
+const appFile = '/assets/index.js'
+
+function failToLoad(tag: 'script' | 'img', address = appFile) {
   const file = document.createElement(tag)
+  file.src = address
   document.body.append(file)
   file.dispatchEvent(new Event('error'))
 }
@@ -52,6 +55,17 @@ it('stops after five tries and offers a button', () => {
   document.querySelector('button')?.click()
   expect(reload).toHaveBeenCalledOnce()
 })
+
+it.each(['https://static.example.com/beacon.js', '/cdn-cgi/scripts/example.js'])(
+  'leaves the app alone when %s is refused',
+  (address) => {
+    startApp()
+    failToLoad('script', address)
+    vi.advanceTimersByTime(60_000)
+    expect(document.querySelector('[role=status]')).toBeNull()
+    expect(reload).not.toHaveBeenCalled()
+  },
+)
 
 it('leaves an app that started alone', () => {
   sessionStorage.setItem('maryam-start-tries', '2')
