@@ -6,9 +6,10 @@ import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
 import { ChoiceField } from '@/shared/records/choice-field'
 import { nameOf, useChoices } from '@/shared/records/use-choices'
+import { getSupply } from '@/shared/supplies/supply-queries'
 import { FormField } from '@/shared/ui/form-field'
 import { SelectField } from '@/shared/ui/select-field'
-import { getSupply, saveSupply } from './supply-requests'
+import { saveSupply } from './supply-requests'
 import { type SupplyInput, type SupplyOutput, supplyRules } from './supply-rules'
 
 const texts = messages.supply

@@ -33,6 +33,19 @@ export const modelHistoryTables: HistoryTables = {
       },
     },
   },
+  supply_usages: {
+    added: messages.supplyUsage.added,
+    removed: messages.supplyUsage.removed,
+    voided: messages.supplyUsage.voided,
+    isShort: true,
+    columns: {
+      supply_id: { label: messages.supply.title },
+      quantity: {
+        label: messages.purchase.quantity,
+        show: (value) => formatNumber(Number(value)),
+      },
+    },
+  },
   fabric_usages: {
     added: texts.fabricUsed,
     removed: texts.fabricUsed,
