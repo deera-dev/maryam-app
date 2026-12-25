@@ -23,6 +23,7 @@ export function useOverlay(name: string) {
       }
       navigate({
         to: '.',
+        search: true,
         state: (current) => ({ ...current, overlay: name }),
         resetScroll: false,
       })

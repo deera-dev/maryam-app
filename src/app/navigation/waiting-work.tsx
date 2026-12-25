@@ -17,6 +17,7 @@ const waitingTasks: Record<WaitingKind, TaskId> = {
   staff_approval: 'approveStaff',
   deduction: 'deductions',
   unpaid_wage: 'payWages',
+  stock_count: 'stockCounts',
 }
 
 export function WaitingWork() {

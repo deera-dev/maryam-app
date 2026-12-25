@@ -163,7 +163,7 @@ begin
     select from public.sewing_cards as cards
     where cards.product_model_id = new.id and cards.voided_at is null
   ) then
-    raise exception 'This cut already has sewing cards' using errcode = 'SC001';
+    raise exception 'This cut already has sewing cards' using errcode = 'KJ001';
   end if;
   return new;
 end
@@ -201,7 +201,7 @@ declare
   );
 begin
   if rate is null then
-    raise exception 'This level has no wage rate yet' using errcode = 'SC002';
+    raise exception 'This level has no wage rate yet' using errcode = 'KJ002';
   end if;
   return rate;
 end
@@ -246,7 +246,7 @@ begin
       and workshops.brand_id = require_sewer.brand_id
       and workshops.archived_at is null
   ) then
-    raise exception 'This person cannot take sewing' using errcode = 'SC003';
+    raise exception 'This person cannot take sewing' using errcode = 'KJ003';
   end if;
 end
 $$;
@@ -319,10 +319,10 @@ begin
   end if;
   if issue_sewing_cards.taken_on > (now() at time zone 'Asia/Jakarta')::date
     or issue_sewing_cards.taken_on < model.cut_on then
-    raise exception 'Sewing starts between the cut and today' using errcode = 'SC004';
+    raise exception 'Sewing starts between the cut and today' using errcode = 'KJ004';
   end if;
   if coalesce(jsonb_array_length(issue_sewing_cards.cards), 0) not between 1 and 200 then
-    raise exception 'Between 1 and 200 cards can be made at once' using errcode = 'SC005';
+    raise exception 'Between 1 and 200 cards can be made at once' using errcode = 'KJ005';
   end if;
 
   insert into public.product_model_wages (brand_id, product_model_id, level)
@@ -344,7 +344,7 @@ begin
         and results.size_id = entered.size_id
         and (entered.fabric_colorway_id is null or results.fabric_colorway_id = entered.fabric_colorway_id)
     ), 0) then
-      raise exception 'There are not enough cut pieces left' using errcode = 'SC006';
+      raise exception 'There are not enough cut pieces left' using errcode = 'KJ006';
     end if;
 
     insert into public.sewing_cards (
@@ -386,7 +386,7 @@ begin
   for update;
   perform private.require_brand(card.brand_id, '{sewing}');
   if card.voided_at is not null then
-    raise exception 'This card was already voided' using errcode = 'SC007';
+    raise exception 'This card was already voided' using errcode = 'KJ007';
   end if;
   return card;
 end
@@ -418,7 +418,7 @@ declare
 begin
   if card.handed_in_on is not null
     and num_nonnulls(set_sewing_card_maker.worker_id, set_sewing_card_maker.sewing_workshop_id) = 0 then
-    raise exception 'A card that came back needs its sewer' using errcode = 'SC008';
+    raise exception 'A card that came back needs its sewer' using errcode = 'KJ008';
   end if;
   perform private.require_sewer(
     card.brand_id, set_sewing_card_maker.worker_id, set_sewing_card_maker.sewing_workshop_id
@@ -446,15 +446,15 @@ declare
   card public.sewing_cards := private.lock_sewing_card(hand_in_sewing_card.sewing_card_id);
 begin
   if card.handed_in_on is not null then
-    raise exception 'This card was already handed in' using errcode = 'SC009';
+    raise exception 'This card was already handed in' using errcode = 'KJ009';
   end if;
   if num_nonnulls(hand_in_sewing_card.worker_id, hand_in_sewing_card.sewing_workshop_id) <> 1 then
-    raise exception 'A card that came back needs its sewer' using errcode = 'SC008';
+    raise exception 'A card that came back needs its sewer' using errcode = 'KJ008';
   end if;
   if hand_in_sewing_card.handed_in_on is null
     or hand_in_sewing_card.handed_in_on < card.taken_on
     or hand_in_sewing_card.handed_in_on > (now() at time zone 'Asia/Jakarta')::date then
-    raise exception 'A card comes back between the day it was taken and today' using errcode = 'SC010';
+    raise exception 'A card comes back between the day it was taken and today' using errcode = 'KJ010';
   end if;
   if card.worker_id is distinct from hand_in_sewing_card.worker_id
     or card.sewing_workshop_id is distinct from hand_in_sewing_card.sewing_workshop_id then
@@ -485,7 +485,7 @@ declare
   card public.sewing_cards := private.lock_sewing_card(complete_sewing_card.sewing_card_id);
 begin
   if not card.is_incomplete or card.completed_on is not null then
-    raise exception 'This card has nothing left to come back' using errcode = 'SC011';
+    raise exception 'This card has nothing left to come back' using errcode = 'KJ011';
   end if;
   update public.sewing_cards as current_card
   set completed_on = (now() at time zone 'Asia/Jakarta')::date
@@ -500,7 +500,7 @@ declare
   card public.sewing_cards := private.lock_sewing_card(undo_sewing_card_hand_in.sewing_card_id);
 begin
   if card.handed_in_on is null then
-    raise exception 'This card was not handed in yet' using errcode = 'SC012';
+    raise exception 'This card was not handed in yet' using errcode = 'KJ012';
   end if;
   perform private.require_reason(undo_sewing_card_hand_in.reason);
   update public.sewing_cards as current_card set
@@ -522,7 +522,7 @@ declare
   given_reason text;
 begin
   if card.handed_in_on is not null then
-    raise exception 'Undo the hand-in before voiding the card' using errcode = 'SC009';
+    raise exception 'Undo the hand-in before voiding the card' using errcode = 'KJ009';
   end if;
   given_reason := private.require_reason(void_sewing_card.reason);
   update public.sewing_cards as current_card set

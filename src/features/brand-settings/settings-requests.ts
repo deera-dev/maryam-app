@@ -34,6 +34,7 @@ export async function loadSettings(
     receipt_prefix: prefixOf('receipt'),
     payment_slip_prefix: prefixOf('payment_slip'),
     purchase_prefix: prefixOf('purchase'),
+    stock_count_prefix: prefixOf('stock_count'),
   }
 }
 

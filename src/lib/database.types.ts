@@ -2648,6 +2648,157 @@ export type Database = {
           },
         ]
       }
+      stock_count_items: {
+        Row: {
+          brand_id: string
+          counted_at: string
+          counted_by: string | null
+          counted_quantity: number
+          id: string
+          product_item_id: string
+          reason: Database['public']['Enums']['stock_difference_reason'] | null
+          reason_note: string | null
+          stock_count_id: string
+          system_quantity: number
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          counted_at?: string
+          counted_by?: string | null
+          counted_quantity: number
+          id?: string
+          product_item_id: string
+          reason?: Database['public']['Enums']['stock_difference_reason'] | null
+          reason_note?: string | null
+          stock_count_id: string
+          system_quantity: number
+        }
+        Update: {
+          brand_id?: string
+          counted_at?: string
+          counted_by?: string | null
+          counted_quantity?: number
+          id?: string
+          product_item_id?: string
+          reason?: Database['public']['Enums']['stock_difference_reason'] | null
+          reason_note?: string | null
+          stock_count_id?: string
+          system_quantity?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'stock_count_items_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'stock_count_items_counted_by_fkey'
+            columns: ['counted_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'stock_count_items_product_item_id_brand_id_fkey'
+            columns: ['product_item_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_items'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'stock_count_items_stock_count_id_brand_id_fkey'
+            columns: ['stock_count_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'stock_counts'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      stock_counts: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          document_number: string
+          finished_at: string | null
+          finished_by: string | null
+          id: string
+          location_id: string
+          note: string | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          document_number: string
+          finished_at?: string | null
+          finished_by?: string | null
+          id?: string
+          location_id: string
+          note?: string | null
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          document_number?: string
+          finished_at?: string | null
+          finished_by?: string | null
+          id?: string
+          location_id?: string
+          note?: string | null
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'stock_counts_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'stock_counts_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'stock_counts_finished_by_fkey'
+            columns: ['finished_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'stock_counts_location_id_brand_id_fkey'
+            columns: ['location_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'locations'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'stock_counts_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       stock_movements: {
         Row: {
           brand_id: string
@@ -3550,6 +3701,15 @@ export type Database = {
         Args: { ip_address: string; username: string }
         Returns: undefined
       }
+      finish_stock_count: {
+        Args: {
+          draft_id?: string
+          editing_key?: string
+          reasons: Json
+          stock_count_id: string
+        }
+        Returns: undefined
+      }
       get_card_inspection: {
         Args: { sewing_card_id: string }
         Returns: {
@@ -3762,6 +3922,29 @@ export type Database = {
           roles: Database['public']['Enums']['staff_role'][]
           status: Database['public']['Enums']['staff_status']
           username: string
+        }[]
+      }
+      get_stock_count: {
+        Args: { stock_count_id: string }
+        Returns: {
+          can_count: boolean
+          can_finish: boolean
+          can_void: boolean
+          created_at: string
+          created_by_name: string
+          document_number: string
+          finished_at: string
+          finished_by_name: string
+          id: string
+          location_id: string
+          location_name: string
+          models: Json
+          note: string
+          own_void_until: string
+          status: Database['public']['Enums']['stock_count_status']
+          void_reason: string
+          voided_at: string
+          voided_by_name: string
         }[]
       }
       get_supply_stock: {
@@ -4389,6 +4572,30 @@ export type Database = {
           set_count: number
         }[]
       }
+      list_stock_counts: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_location_ids?: string[]
+          only_statuses?: Database['public']['Enums']['stock_count_status'][]
+          only_with_difference?: boolean
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['stock_count_sort']
+          started_from?: string
+          started_until?: string
+        }
+        Returns: {
+          created_at: string
+          created_by_name: string
+          difference: number
+          document_number: string
+          id: string
+          location_name: string
+          model_count: number
+          status: Database['public']['Enums']['stock_count_status']
+        }[]
+      }
       list_stock_models: {
         Args: {
           after_id?: string
@@ -4797,6 +5004,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      remove_counted_model: {
+        Args: { product_model_id: string; stock_count_id: string }
+        Returns: undefined
+      }
       reopen_staff: {
         Args: { staff_id: string }
         Returns: Database['public']['Enums']['staff_status']
@@ -4835,6 +5046,16 @@ export type Database = {
           kind: Database['public']['Enums']['cash_account_kind']
           location_id?: string
           name: string
+        }
+        Returns: undefined
+      }
+      save_counted_model: {
+        Args: {
+          draft_id?: string
+          editing_key?: string
+          pieces: Json
+          product_model_id: string
+          stock_count_id: string
         }
         Returns: undefined
       }
@@ -5083,6 +5304,17 @@ export type Database = {
         }
         Returns: string
       }
+      start_stock_count: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          location_id: string
+          note?: string
+          stock_count_id: string
+        }
+        Returns: undefined
+      }
       suggest_initials: { Args: { brand_id: string; name: string }; Returns: string }
       suggest_short_code: { Args: { brand_id: string; name: string }; Returns: string }
       undo_sewing_card_hand_in: {
@@ -5118,6 +5350,10 @@ export type Database = {
         Args: { reason: string; sewing_card_id: string }
         Returns: undefined
       }
+      void_stock_count: {
+        Args: { reason: string; stock_count_id: string }
+        Returns: undefined
+      }
       void_supply_usage: {
         Args: { reason: string; supply_usage_id: string }
         Returns: undefined
@@ -5148,6 +5384,7 @@ export type Database = {
         | 'payment_slip'
         | 'purchase'
         | 'sewing_card'
+        | 'stock_count'
         | 'cash_advance'
       fabric_sort: 'code' | 'name' | 'stock' | 'last_purchase'
       fabric_unit: 'yard' | 'panel'
@@ -5188,6 +5425,9 @@ export type Database = {
         | 'finance'
       staff_sort: 'name' | 'newest' | 'oldest'
       staff_status: 'pending' | 'active' | 'closed'
+      stock_count_sort: 'newest' | 'difference'
+      stock_count_status: 'open' | 'finished' | 'voided'
+      stock_difference_reason: 'lost' | 'damaged' | 'misrecorded' | 'other'
       stock_level: 'in_stock' | 'used_up'
       stock_sort: 'code' | 'quantity' | 'newest'
       stock_source: 'production' | 'opening_stock' | 'stock_count' | 'delivery_note'
@@ -5198,7 +5438,7 @@ export type Database = {
       transaction_status: 'recorded' | 'voided'
       wage_level: 'easy' | 'medium' | 'hard'
       wage_rate_status: 'upcoming' | 'current' | 'past'
-      waiting_kind: 'staff_approval' | 'deduction' | 'unpaid_wage'
+      waiting_kind: 'staff_approval' | 'stock_count' | 'deduction' | 'unpaid_wage'
       work_kind: 'sewing' | 'finishing' | 'samples'
       worker_resemblance: 'name' | 'account_number'
       worker_sort: 'code' | 'name' | 'newest'
@@ -5340,6 +5580,7 @@ export const Constants = {
         'payment_slip',
         'purchase',
         'sewing_card',
+        'stock_count',
         'cash_advance',
       ],
       fabric_sort: ['code', 'name', 'stock', 'last_purchase'],
@@ -5382,6 +5623,9 @@ export const Constants = {
       ],
       staff_sort: ['name', 'newest', 'oldest'],
       staff_status: ['pending', 'active', 'closed'],
+      stock_count_sort: ['newest', 'difference'],
+      stock_count_status: ['open', 'finished', 'voided'],
+      stock_difference_reason: ['lost', 'damaged', 'misrecorded', 'other'],
       stock_level: ['in_stock', 'used_up'],
       stock_sort: ['code', 'quantity', 'newest'],
       stock_source: ['production', 'opening_stock', 'stock_count', 'delivery_note'],
@@ -5392,7 +5636,7 @@ export const Constants = {
       transaction_status: ['recorded', 'voided'],
       wage_level: ['easy', 'medium', 'hard'],
       wage_rate_status: ['upcoming', 'current', 'past'],
-      waiting_kind: ['staff_approval', 'deduction', 'unpaid_wage'],
+      waiting_kind: ['staff_approval', 'stock_count', 'deduction', 'unpaid_wage'],
       work_kind: ['sewing', 'finishing', 'samples'],
       worker_resemblance: ['name', 'account_number'],
       worker_sort: ['code', 'name', 'newest'],

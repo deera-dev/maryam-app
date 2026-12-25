@@ -1,6 +1,8 @@
 import { useMutation } from '@tanstack/react-query'
 import { Link, Navigate } from '@tanstack/react-router'
+import { Download } from 'lucide-react'
 import { useClient } from '@/lib/supabase'
+import { InstallApp } from '@/shared/install/install-app'
 import { messages } from '@/shared/messages'
 import { ScreenMessage } from '@/shared/screen-message'
 import { Button } from '@/shared/ui/button'
@@ -57,6 +59,10 @@ export function SignInPage() {
           <Link to="/sign-up">{messages.signIn.signUp}</Link>
         </Button>
       </p>
+      <InstallApp className="press flex h-12 items-center gap-2 rounded-full bg-wash px-5 font-bold outline-none hover:bg-border focus-visible:ring-[3px] focus-visible:ring-primary/50">
+        <Download aria-hidden className="size-5" />
+        {messages.install.title}
+      </InstallApp>
     </ScreenMessage>
   )
 }

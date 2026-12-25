@@ -71,7 +71,7 @@ select tests.cut(
 select throws_ok($$ select tests.issue('one', tests.bundle(5)) $$, '42501', null, 'the cutting table hands out no cards');
 
 select tests.sign_in_as('cashier_a');
-select throws_ok($$ select tests.issue('one', tests.bundle(5)) $$, 'SC002', null, 'a card needs its wage');
+select throws_ok($$ select tests.issue('one', tests.bundle(5)) $$, 'KJ002', null, 'a card needs its wage');
 
 select tests.sign_in_as('admin_a');
 select public.save_wage_rates(tests.id('brand', 'a'), tests.today(), 1000, 2000, 3000);
@@ -87,24 +87,24 @@ select is(tests.colors(1), '1:6 2:3', 'a mixed bundle takes the colors by their 
 select is(tests.colors(2), '2:4', 'a bundle can hold one color');
 select is(tests.colors(3), '1:14 2:3', 'the last bundle takes what is left');
 select is(tests.wage(1), 2000::bigint, 'a card keeps the wage of its level');
-select throws_ok($$ select tests.issue('one', tests.bundle(1)) $$, 'SC006', null, 'no more cards than cut pieces');
-select throws_ok($$ select tests.issue('one', tests.bundle(10, size => 'large')) $$, 'SC006', null, 'counted per size');
-select throws_ok($$ select tests.issue('one', tests.bundle(0, size => 'large')) $$, 'SC006', null, 'an empty bundle is no card');
+select throws_ok($$ select tests.issue('one', tests.bundle(1)) $$, 'KJ006', null, 'no more cards than cut pieces');
+select throws_ok($$ select tests.issue('one', tests.bundle(10, size => 'large')) $$, 'KJ006', null, 'counted per size');
+select throws_ok($$ select tests.issue('one', tests.bundle(0, size => 'large')) $$, 'KJ006', null, 'an empty bundle is no card');
 select throws_ok(
-  $$ select tests.issue('one', tests.bundle(9, size => 'large', worker => 'gone')) $$, 'SC003', null, 'a worker who left takes no card'
+  $$ select tests.issue('one', tests.bundle(9, size => 'large', worker => 'gone')) $$, 'KJ003', null, 'a worker who left takes no card'
 );
 select throws_ok(
-  $$ select tests.issue('one', tests.bundle(9, size => 'large', worker => 'packer')) $$, 'SC003', null, 'nor does one who does not sew'
+  $$ select tests.issue('one', tests.bundle(9, size => 'large', worker => 'packer')) $$, 'KJ003', null, 'nor does one who does not sew'
 );
 select throws_ok(
-  $$ select tests.issue('one', tests.bundle(9, size => 'large', worker => 'b')) $$, 'SC003', null, 'nor one of another brand'
+  $$ select tests.issue('one', tests.bundle(9, size => 'large', worker => 'b')) $$, 'KJ003', null, 'nor one of another brand'
 );
 select throws_ok(
   $$ select public.issue_sewing_cards(tests.id('model', 'one'), tests.today() + 1, 'medium', jsonb_build_array(tests.bundle(1))) $$,
-  'SC004', null, 'sewing does not start tomorrow'
+  'KJ004', null, 'sewing does not start tomorrow'
 );
 select throws_ok(
-  $$ select public.issue_sewing_cards(tests.id('model', 'one'), tests.today(), 'medium', '[]') $$, 'SC005', null, 'nothing to make is an error'
+  $$ select public.issue_sewing_cards(tests.id('model', 'one'), tests.today(), 'medium', '[]') $$, 'KJ005', null, 'nothing to make is an error'
 );
 select tests.issue('one', tests.bundle(5, size => 'large', workshop => 'x'), tests.bundle(4, size => 'large', worker => 'tuti'));
 select is(tests.wage(4), 2500::bigint, 'an outside workshop has its own price');
@@ -120,38 +120,38 @@ select results_eq(
   $$ select code, uncarded from public.list_models_to_sew(tests.id('brand', 'a')) $$, $$ values ('W-001-WLF', 0) $$, 'but stays in the list'
 );
 
-select throws_ok($$ select tests.hand_in(1, null) $$, 'SC008', null, 'a card comes back from someone');
-select throws_ok($$ select tests.hand_in(1, 'sari', 'x') $$, 'SC008', null, 'and from one place only');
-select throws_ok($$ select tests.hand_in(1, days => 1) $$, 'SC010', null, 'not tomorrow');
-select throws_ok($$ select tests.hand_in(1, days => -1) $$, 'SC010', null, 'not before it was taken');
+select throws_ok($$ select tests.hand_in(1, null) $$, 'KJ008', null, 'a card comes back from someone');
+select throws_ok($$ select tests.hand_in(1, 'sari', 'x') $$, 'KJ008', null, 'and from one place only');
+select throws_ok($$ select tests.hand_in(1, days => 1) $$, 'KJ010', null, 'not tomorrow');
+select throws_ok($$ select tests.hand_in(1, days => -1) $$, 'KJ010', null, 'not before it was taken');
 select lives_ok($$ select tests.hand_in(1, is_incomplete => true, note => ' Two sleeves ') $$, 'a card comes back with a part missing');
 select results_eq(
   $$ select status::text, maker_code, quantity, wage_rate, incomplete_note, handed_in_by_name from public.get_sewing_card(tests.card(1)) $$,
   $$ values ('incomplete', '29', 9, 2000::bigint, 'Two sleeves', 'cashier_a') $$, 'the card tells who brought it'
 );
-select throws_ok($$ select tests.hand_in(1) $$, 'SC009', null, 'a card is handed in once');
-select throws_ok($$ select public.void_sewing_card(tests.card(1), 'Wrong') $$, 'SC009', null, 'a card that came back is not voided');
+select throws_ok($$ select tests.hand_in(1) $$, 'KJ009', null, 'a card is handed in once');
+select throws_ok($$ select public.void_sewing_card(tests.card(1), 'Wrong') $$, 'KJ009', null, 'a card that came back is not voided');
 select throws_ok(
-  $$ select public.set_sewing_card_maker(tests.card(1), null, null) $$, 'SC008', null, 'nor does it lose its sewer'
+  $$ select public.set_sewing_card_maker(tests.card(1), null, null) $$, 'KJ008', null, 'nor does it lose its sewer'
 );
 select public.complete_sewing_card(tests.card(1));
 select results_eq(
   $$ select status::text, completed_on from public.get_sewing_card(tests.card(1)) $$,
   $$ values ('handed_in', tests.today()) $$, 'the rest came in'
 );
-select throws_ok($$ select public.complete_sewing_card(tests.card(1)) $$, 'SC011', null, 'only once');
+select throws_ok($$ select public.complete_sewing_card(tests.card(1)) $$, 'KJ011', null, 'only once');
 select tests.hand_in(2, null, 'x');
 select is(tests.wage(2), 2500::bigint, 'the wage follows the one who brings it');
 select throws_ok($$ select public.undo_sewing_card_hand_in(tests.card(2), ' ') $$, 'PC003', null, 'undoing needs a reason');
 select public.undo_sewing_card_hand_in(tests.card(2), 'Wrong scan');
 select is((select status::text from public.get_sewing_card(tests.card(2))), 'at_sewer', 'a wrong scan is undone');
-select throws_ok($$ select public.undo_sewing_card_hand_in(tests.card(2), 'Again') $$, 'SC012', null, 'only a card that came back');
+select throws_ok($$ select public.undo_sewing_card_hand_in(tests.card(2), 'Again') $$, 'KJ012', null, 'only a card that came back');
 select public.set_sewing_card_maker(tests.card(2), tests.id('worker', 'tuti'), null);
 select results_eq(
   $$ select maker_name, wage_rate from public.get_sewing_card(tests.card(2)) $$, $$ values ('Tuti', 2000::bigint) $$, 'the sewer can be corrected'
 );
 select public.void_sewing_card(tests.card(3), 'Miscounted');
-select throws_ok($$ select tests.hand_in(3) $$, 'SC007', null, 'a voided card is over');
+select throws_ok($$ select tests.hand_in(3) $$, 'KJ007', null, 'a voided card is over');
 select is(
   (select uncarded from public.list_models_to_sew(tests.id('brand', 'a'))), 17, 'its pieces can go on another card'
 );
@@ -199,7 +199,7 @@ select is(tests.wage(1), 3000::bigint, 'without one the level counts again');
 select public.save_wage_rates(tests.id('brand', 'a'), tests.today(), 1000, 2000, 3100);
 select is(array[tests.wage(1), tests.wage(4)], array[3100, 3500]::bigint[], 'a wage corrected the same day corrects its cards');
 select tests.sign_in_as('no_role');
-select throws_ok($$ select public.void_cutting(tests.id('model', 'one'), 'Wrong') $$, 'SC001', null, 'a cut with cards stays');
+select throws_ok($$ select public.void_cutting(tests.id('model', 'one'), 'Wrong') $$, 'KJ001', null, 'a cut with cards stays');
 
 select tests.sign_in_as('finance_a_b');
 select is(cardinality(tests.shown()), 4, 'finance reads the cards');

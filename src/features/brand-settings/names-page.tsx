@@ -6,7 +6,7 @@ import { ListScreen } from '@/shared/list/list-screen'
 import { messages } from '@/shared/messages'
 import { nameLists, readNameList } from '@/shared/records/name-lists'
 import { RecordRow, rowClasses } from '@/shared/records/record-row'
-import { RoleOnly } from '@/shared/records/role-only'
+import { BackLink, RoleOnly } from '@/shared/records/role-only'
 import { statusFilter } from '@/shared/records/status-filter'
 import { Button } from '@/shared/ui/button'
 import { listNames } from './name-requests'
@@ -23,6 +23,7 @@ export function NamesPage() {
         key={`${brand.id}:${list}`}
         screen={list}
         title={texts.title}
+        back={<BackLink to="/settings">{messages.settings.title}</BackLink>}
         searchLabel={texts.search}
         sorts={messages.names.sorts}
         filters={[statusFilter]}

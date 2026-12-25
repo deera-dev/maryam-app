@@ -20,7 +20,7 @@ type AppProps = { client: AppClient | null; history?: RouterHistory }
 export function App({ client, history }: AppProps) {
   if (!client) {
     return (
-      <main className="relative isolate min-h-dvh overflow-x-clip px-5 pt-16 lg:px-12">
+      <main className="relative isolate min-h-dvh overflow-x-clip px-(--gutter) pt-16">
         <ScreenMessage title={messages.notReady.title} body={messages.notReady.body} />
       </main>
     )

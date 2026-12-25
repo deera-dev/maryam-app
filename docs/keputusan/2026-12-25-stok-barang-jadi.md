@@ -26,6 +26,16 @@ Belum ada, karena finishing belum dibuat. Pintunya sudah siap: `private.receive_
 - Nomor kode lama masuk periode yang sedang berjalan, jadi potongan berikutnya dari tukang potong itu melanjutkan nomornya.
 - Kode lama Doubleco yang berakhiran `_2` mendapat nomor sendiri, dan kode aslinya ditulis di catatan, karena nomor tidak boleh kembar.
 
+## Stok opname
+
+- Satu opname untuk satu lokasi, dan satu lokasi hanya punya satu opname yang berjalan. Kode model disimpan satu per satu.
+- Jumlah yang tercatat tidak ditampilkan di layar hitung, supaya hitungannya tidak ikut catatan. Barang yang stoknya tercatat tapi tidak diisi ditolak.
+- Selisih dihitung dari stok saat kode itu disimpan. Barang yang masuk atau keluar setelahnya tidak merusak hasilnya, karena yang dicatat selisihnya, bukan jumlah akhirnya.
+- Stok baru berubah saat opname diselesaikan. **[Default]** Yang menyelesaikan admin atau owner, bukan yang memegang barangnya.
+- **[Default]** Distribusi menghitung semua lokasi, kasir hanya tokonya sendiri (dari lokasi di data staf).
+- Alasan selisih dipilih dari daftar pendek supaya bisa dijumlahkan di laporan. Pilihan Lainnya wajib diberi penjelasan.
+- Nomor opname berawalan SO, bisa diganti di pengaturan brand.
+
 ## Seri
 
 - Satu seri = satu pcs tiap warna dalam satu ukuran, di satu lokasi. Jumlah seri lengkap = stok warna yang paling sedikit. Seri yang warnanya terpisah di dua lokasi tidak dihitung lengkap.
