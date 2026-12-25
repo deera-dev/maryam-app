@@ -52,7 +52,9 @@ export function SignInPage() {
           {messages.signIn.submit}
         </Button>
       </AccountForm>
-      <p className="text-muted-foreground">{messages.signIn.forgotPassword}</p>
+      <Button asChild variant="link" size="inline">
+        <Link to="/forgot-password">{messages.signIn.forgotPassword}</Link>
+      </Button>
       <p className="flex flex-wrap items-center gap-x-2">
         {messages.signIn.noAccount}
         <Button asChild variant="link" size="inline">

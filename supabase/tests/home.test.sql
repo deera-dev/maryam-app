@@ -1,6 +1,6 @@
 begin;
 \ir fixtures/two_brands.psql
-select plan(12);
+select plan(13);
 
 update public.brand_settings set primary_color = '#2f5d62', session_timeout_minutes = 30
 where brand_id = tests.id('brand', 'a');
@@ -62,6 +62,13 @@ select tests.sign_in_as('cashier_a');
 select is_empty(
   $$ select * from public.my_waiting_work(tests.id('brand', 'a')) $$,
   'staff who cannot approve are not bothered with it'
+);
+
+reset role;
+select is_empty(
+  $$ select kind from unnest(enum_range(null::public.waiting_kind)) as kind
+     where position(quote_literal(kind) in pg_get_functiondef('public.my_waiting_work(uuid)'::regprocedure)) = 0 $$,
+  'no kind of waiting work was lost when the list was replaced'
 );
 
 select * from finish();

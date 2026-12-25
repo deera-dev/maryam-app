@@ -19,12 +19,17 @@ async function handleSetPassword(request: Request, { supabase }: SupabaseContext
   if (error?.code === '42501') return refuse(403, 'not_allowed')
   if (error) return giveUp('set-staff-password', error)
 
-  const { error: changeError } = await createAdminClient().auth.admin.updateUserById(
-    loginId,
-    { password },
-  )
+  const database = createAdminClient()
+  const { error: changeError } = await database.auth.admin.updateUserById(loginId, {
+    password,
+  })
   if (changeError?.code === 'weak_password') return refuse(400, 'weak_password')
   if (changeError) return giveUp('set-staff-password', changeError)
+
+  const { error: endError } = await database.rpc('end_password_requests', {
+    user_id: loginId,
+  })
+  if (endError) await giveUp('set-staff-password', endError)
   return Response.json({})
 }
 
