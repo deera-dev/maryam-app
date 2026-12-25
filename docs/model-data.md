@@ -169,6 +169,10 @@ Jumlah kartu tidak disimpan, tapi dijumlah dari isinya. Isinya menunjuk hasil po
 | Bahan (per lot) | bahan masuk | bahan keluar di cutting |
 | Alat (per pembelian) | alat dibeli | alat dipakai kode model |
 
+## Pencarian utama
+
+`search_everything` mencari di semua data sekaligus. Isinya dari view `private.searchable_records`: satu baris per data, dengan jenis, kode, nama, keterangan, dan kata tambahan. Jenis yang boleh dibuka tiap peran ada di satu tempat, `private.searchable_kinds`, dan sama dengan peran halamannya. Harga, upah, dan rekening tidak ikut dikirim. Data baru yang punya halaman ditambahkan ke view, ke `searchable_kinds`, dan ke tes `search_everything.test.sql`.
+
 ## Contoh RPC
 
 | RPC | Yang ditulis dalam satu transaksi |
