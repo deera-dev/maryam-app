@@ -397,6 +397,7 @@ Alur jual:
    - Setiap kode model punya **satu harga jual per ukuran**, per pcs. Tidak ada harga seri terpisah: jual satu seri memakai harga ukuran itu untuk setiap pcs.
    - Kasir bisa mengubah harga barang atau memberi diskon saat jualan, seperti kasir Deera.
    - Mengubah harga di data produk hanya untuk yang punya izin ubah harga.
+   - Harga banyak kode diisi sekaligus di Produk, tombol **Isi harga jual**: satu baris satu kode, satu kolom per ukuran, diketik atau ditempel dari Excel. Kotak yang dikosongkan tidak mengubah harga yang sekarang.
 6. Bayar: tunai, transfer, atau QRIS. **[Default]** kalau tunai, isi uang diterima dan tampil kembaliannya.
 7. Simpan (RPC `record_sale`): menulis penjualan, mengurangi stok toko, menambah kas, dalam satu transaksi.
 8. Struk keluar otomatis lewat printer Bluetooth. Struk menampilkan seri sebagai satu baris dengan rincian warna di bawahnya.

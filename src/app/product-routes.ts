@@ -15,6 +15,14 @@ export const productRoutes = [
   }),
   createRoute({
     getParentRoute: () => shellRoute,
+    path: '/products/prices',
+    component: lazyRouteComponent(
+      () => import('@/features/products/price-list-page'),
+      'PriceListPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
     path: '/products/$modelId',
     component: lazyPage(() => import('@/features/products/product-page'), 'ProductPage'),
   }),

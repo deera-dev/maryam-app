@@ -35,6 +35,7 @@ export type FormName =
   | 'delivery_note'
   | 'receive_delivery'
   | 'product_prices'
+  | 'price_list'
 export type DraftContent = Record<string, string>
 export type DraftTarget = {
   brandId: string
