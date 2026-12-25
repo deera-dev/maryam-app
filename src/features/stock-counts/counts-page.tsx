@@ -7,7 +7,7 @@ import { ListScreen } from '@/shared/list/list-screen'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
 import { RecordRow, rowClasses } from '@/shared/records/record-row'
-import { BackLink, RoleOnly } from '@/shared/records/role-only'
+import { RoleOnly } from '@/shared/records/role-only'
 import { inUse } from '@/shared/records/use-choices'
 import { locationKeepers, stockReaders } from '@/shared/stock/stock-roles'
 import { useStockLocations } from '@/shared/stock/use-stock-locations'
@@ -36,7 +36,6 @@ function CountList() {
       screen="stock-counts"
       icon="clipboard"
       title={texts.title}
-      back={<BackLink to="/products">{messages.product.title}</BackLink>}
       searchLabel={texts.search}
       sorts={texts.sorts}
       filters={[

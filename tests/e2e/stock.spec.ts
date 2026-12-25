@@ -18,7 +18,7 @@ test('an admin records opening stock, reads it per set, then takes it back', asy
   await page.goto('/products')
   await expect(page.getByText('Belum masuk stok')).toBeVisible()
   await page
-    .getByRole('navigation', { name: 'Stok' })
+    .getByRole('navigation', { name: 'Isi menu Produk' })
     .getByRole('link', { name: 'Stok awal' })
     .click()
   await page.getByRole('link', { name: 'Catat stok awal' }).last().click()

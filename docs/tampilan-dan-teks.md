@@ -3,8 +3,10 @@
 Target: staf baru bisa mencatat transaksi pertamanya tanpa diajari.
 
 ## Navigasi
-- HP: beranda per peran berisi 3 sampai 6 tombol tugas besar. Bar bawah: Beranda, Riwayat, Akun.
-- HP dan tablet tegak, owner dan admin: tambah item Menu di bar bawah (daftar lengkap per kelompok, bisa dicari).
+- Menu punya sepuluh bagian: Produk, Bahan, Alat, Supplier, Potong, Jahit, Upah, Kirim barang, Staf, Pengaturan (keputusan Denny, 25 Des 2026, `docs/keputusan/2026-12-25-sepuluh-menu.md`). Setiap orang hanya melihat yang boleh dibukanya.
+- Setiap menu dan halaman utama punya satu kalimat soal fungsinya. Aksi seperti Terima bahan jadi tombol di dalam menunya, bukan menu sendiri.
+- Yang layarnya belum jadi tidak ditampilkan.
+- HP dan tablet tegak: beranda per peran berisi 2 sampai 6 pintasan besar. Bar bawah: Beranda, Menu, Akun. Menu bisa dicari sampai ke halaman di dalamnya.
 - Tablet mendatar dan laptop: menu samping selalu tampil.
 - Kasir langsung masuk ke layar kasir.
 

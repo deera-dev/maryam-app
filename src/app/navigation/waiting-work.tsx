@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { Link } from '@tanstack/react-router'
 import { ChevronRight } from 'lucide-react'
 import type { Database } from '@/lib/database.types'
 import { useClient } from '@/lib/supabase'
@@ -8,12 +9,11 @@ import { messages } from '@/shared/messages'
 import { cardClasses, rowClasses } from '@/shared/records/record-row'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
-import { TaskLink } from './task-link'
-import type { TaskId } from './tasks'
+import { appPages, type PageId } from './app-pages'
 
 type WaitingKind = Database['public']['Enums']['waiting_kind']
 
-const waitingTasks: Record<WaitingKind, TaskId> = {
+const waitingPages: Record<WaitingKind, PageId> = {
   staff_approval: 'staff',
   password_request: 'passwordRequests',
   deduction: 'deductions',
@@ -56,8 +56,8 @@ export function WaitingWork() {
         <ul className="flex flex-col gap-2">
           {waiting.data.map(({ kind, amount }) => (
             <li key={kind} className={cardClasses}>
-              <TaskLink
-                task={waitingTasks[kind]}
+              <Link
+                to={appPages[waitingPages[kind]].to}
                 className={cn(
                   rowClasses,
                   'min-h-17 justify-between font-semibold text-lg',
@@ -70,7 +70,7 @@ export function WaitingWork() {
                   {messages.waiting.kinds[kind].replace('{amount} ', ' ')}
                 </span>
                 <ChevronRight aria-hidden className="size-5 text-muted-foreground" />
-              </TaskLink>
+              </Link>
             </li>
           ))}
         </ul>
