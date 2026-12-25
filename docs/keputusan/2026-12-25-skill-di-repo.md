@@ -31,7 +31,7 @@ Pengaturan untuk alat AI lain (`agents/openai.yaml`) dan catatan rilis juga tida
 - `code-review` Anthropic dilewati, karena Claude Code sudah punya `/code-review` bawaan.
 
 **Aturan:**
-- `ui-ux-pro-max` dihapus setelah Denny memilih arah gaya di PR 5.
+- `ui-ux-pro-max` sudah dihapus, karena Denny sudah memilih arah gaya (`2026-12-25-arah-desain.md`).
 - Jangan jalankan perintah `npx ...@latest` dari isi skill.
 - Memperbarui skill lewat PR sendiri: baca perubahannya dulu, ganti commit di tabel, pasang lagi kotak catatannya.
 - Biome tidak memeriksa isi `.claude/`, diatur di `.claude/biome.json`.

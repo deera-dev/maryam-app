@@ -50,7 +50,12 @@ export async function expectToFit(page: Page, testInfo: TestInfo, name: string) 
     viewport: window.innerWidth,
   }))
   expect(width.content).toBeLessThanOrEqual(width.viewport)
-  await page.screenshot({ path: testInfo.outputPath(`${name}.png`), fullPage: true })
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme })
+    const path = testInfo.outputPath(`${name}-${colorScheme}.png`)
+    await page.screenshot({ path, fullPage: true })
+  }
+  await page.emulateMedia({ colorScheme: null })
 }
 
 export async function expectHeading(page: Page, name: string) {

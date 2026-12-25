@@ -33,3 +33,13 @@ test('the back button returns to the page before', async ({ page }) => {
   await page.goBack()
   await expectHeading(page, 'Masuk')
 })
+
+test('colors follow the phone, light or dark', async ({ page }) => {
+  await page.goto('/sign-in')
+  const background = () =>
+    page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+  await page.emulateMedia({ colorScheme: 'light' })
+  expect(await background()).toBe('rgb(255, 255, 255)')
+  await page.emulateMedia({ colorScheme: 'dark' })
+  expect(await background()).toBe('rgb(26, 21, 23)')
+})

@@ -6,6 +6,7 @@ import { Loading } from '@/shared/loading'
 import { messages } from '@/shared/messages'
 import { RetryMessage } from '@/shared/retry-message'
 import { ScreenMessage } from '@/shared/screen-message'
+import { useBrandColor } from '@/shared/theme/use-brand-color'
 import { Button } from '@/shared/ui/button'
 import { loadAccount } from './account-requests'
 import { useIdle } from './idle'
@@ -53,13 +54,16 @@ function AccountStatus({ userId }: { userId: string }) {
       </ScreenMessage>
     )
   }
-  if (account.data.idleMinutes === null) {
+  if (account.data.choices === null) {
     return <SecondFactor onDone={() => queryClient.invalidateQueries({ queryKey })} />
   }
-  return <ActiveAccount idleMinutes={account.data.idleMinutes} />
+  return <ActiveAccount {...account.data.choices} />
 }
 
-function ActiveAccount({ idleMinutes }: { idleMinutes: number }) {
+type ActiveAccountProps = { idleMinutes: number; brandColor: string | null }
+
+function ActiveAccount({ idleMinutes, brandColor }: ActiveAccountProps) {
+  useBrandColor(brandColor)
   return useIdle(idleMinutes) ? <IdleAccount /> : <Outlet />
 }
 

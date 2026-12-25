@@ -5,16 +5,16 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/shared/cn'
 
 const buttonVariants = cva(
-  'inline-flex shrink-0 items-center justify-center gap-2 rounded-md font-medium outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-bold outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-primary/50 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
         default: 'bg-primary text-primary-foreground hover:bg-primary/90',
-        outline: 'border bg-background hover:bg-foreground/5',
-        link: 'underline underline-offset-4',
+        outline: 'border border-field-border bg-background hover:bg-field',
+        link: 'text-primary underline underline-offset-4',
       },
       size: {
-        default: 'h-13 px-6',
+        default: 'h-14 px-6 text-lg',
         sm: 'h-11 px-4',
         inline: 'h-11',
       },
