@@ -19,6 +19,7 @@ Dipakai: admin produksi. Minggu 5.
 - Kasbon penjahit dicatat di buku mutasi kasbon: kasbon baru menambah, potongan dan pelunasan mengurangi.
 - Saat bayar upah, potongan kasbon dipilih oleh admin. **[Default]** Potongan tidak boleh lebih dari sisa kasbon dan tidak boleh lebih dari upah periode itu. Isian awal = cicilan terakhir.
 - Upah dikunci per minggu jadi nota (RPC `close_payroll`), lalu ditandai dibayar (RPC `pay_wages`) yang mencatat kas keluar. Rinciannya di `docs/keputusan/2026-12-25-gajian-sabtu.md`.
+- Kartu yang sudah disetor bisa dipindah ke Sabtu lain selama belum masuk nota (RPC `move_cards_to_payday`): `docs/keputusan/2026-12-26-pindah-minggu-upah.md`.
 - Nota upah PDF untuk penjahit.
 
 ```

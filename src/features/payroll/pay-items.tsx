@@ -1,26 +1,17 @@
-import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import { useClient } from '@/lib/supabase'
 import { cn } from '@/shared/cn'
-import { useCurrentStaff } from '@/shared/current-staff'
 import { formatDay, formatNumber, formatRupiah } from '@/shared/format'
 import { RowSkeleton } from '@/shared/list/row-skeleton'
 import { messages } from '@/shared/messages'
 import { cardClasses, cardListClasses, rowClasses } from '@/shared/records/record-row'
 import { RetryMessage } from '@/shared/retry-message'
-import { listPayItems, type PayItem } from './payroll-requests'
+import type { PayItem } from './payroll-requests'
+import { type PayItemsOf, usePayItems } from './use-pay-items'
 
 const texts = messages.payroll
 
-type PayItemsProps = { workerId: string; payday: string; slipId?: string }
-
-export function PayItems(props: PayItemsProps) {
-  const client = useClient()
-  const { brand } = useCurrentStaff()
-  const items = useQuery({
-    queryKey: ['payroll', 'items', brand.id, props],
-    queryFn: () => listPayItems(client, brand.id, props),
-  })
+export function PayItems(props: PayItemsOf) {
+  const items = usePayItems(props)
 
   if (items.data === undefined) {
     return items.isError ? (

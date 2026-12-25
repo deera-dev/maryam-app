@@ -11,6 +11,7 @@ import { ScreenHeader } from '@/shared/screen-header'
 import { ScreenMessage } from '@/shared/screen-message'
 import { Button } from '@/shared/ui/button'
 import { LockWages } from './lock-wages'
+import { MoveCards } from './move-cards'
 import { PayBreakdown } from './pay-breakdown'
 import { PayItems } from './pay-items'
 import { readPayday } from './payday'
@@ -99,6 +100,7 @@ function LineActions({ line, payday }: { line: PayLine; payday: string }) {
             {messages.cashAdvance.add}
           </Link>
         </Button>
+        <MoveCards workerId={line.worker_id} payday={payday} />
       </div>
       <div className="flex flex-col gap-2">
         <LockWages

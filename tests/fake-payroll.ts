@@ -29,6 +29,7 @@ export function openPayroll(path: string, role: StaffRole = 'sewing', isOwner = 
     repayment: 0,
     owed: 25_000,
     adjustment: 'waiting',
+    movedTo: null as string | null,
     movementVoided: false,
   }
   const line = () => ({
@@ -105,6 +106,11 @@ export function openPayroll(path: string, role: StaffRole = 'sewing', isOwner = 
     ...fakeReports(() => (state.status === 'open' ? null : 'slip')),
     'POST /rest/v1/rpc/plan_repayment': ({ amount }: Body) =>
       become({ repayment: Number(amount) })(),
+    'POST /rest/v1/rpc/move_cards_to_payday': ({ pays_on }: Body) =>
+      become({ movedTo: String(pays_on) })(),
+    'POST /rest/v1/rpc/list_moved_cards': () => [
+      state.movedTo ? [{ pays_on: state.movedTo, cards: 1 }] : [],
+    ],
     'POST /rest/v1/rpc/close_payroll': () => {
       state.status = 'unpaid'
       return [1]
