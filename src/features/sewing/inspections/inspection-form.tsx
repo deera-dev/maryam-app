@@ -20,10 +20,11 @@ type InspectionFormProps = {
   handedInOn: string
   colors: CardColor[]
   reasons: Reason[]
+  onFinished?: (() => void) | undefined
 }
 
 export function InspectionForm(props: InspectionFormProps) {
-  const { cardId, handedInOn, reasons } = props
+  const { cardId, handedInOn, reasons, onFinished } = props
   const colors = props.colors.filter(({ remaining }) => remaining > 0)
   const client = useClient()
   const queryClient = useQueryClient()
@@ -44,6 +45,7 @@ export function InspectionForm(props: InspectionFormProps) {
     onSuccess: () => {
       signal('saved')
       toast(texts.saved)
+      if (counted.every(({ isWhole }) => isWhole)) onFinished?.()
     },
     onError: () => signal('blocked'),
     onSettled: () => refreshRecords(queryClient),

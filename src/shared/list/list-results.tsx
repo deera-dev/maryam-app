@@ -52,13 +52,7 @@ export function ListResults<
     return (
       <div className="flex flex-col items-start gap-4 py-6">
         <p>{messages.list.nothing}</p>
-        <Button
-          variant="outline"
-          onClick={() => {
-            choices.clearFilters()
-            choices.changeSearch('')
-          }}
-        >
+        <Button variant="outline" onClick={choices.clearAll}>
           {messages.list.clear}
         </Button>
       </div>

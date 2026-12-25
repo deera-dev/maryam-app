@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { useRef, useState } from 'react'
+import { type ComponentProps, useRef, useState } from 'react'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { Loading } from '@/shared/loading'
@@ -12,6 +12,8 @@ import { isCardCode, readCardPlace } from './card-number'
 import { findCard } from './card-requests'
 import { HandedInToday } from './handed-in-today'
 import { CardsToInspect } from './inspections/cards-to-inspect'
+import type { KeptMaker } from './kept-maker'
+import { describeMaker, MakerField } from './maker-field'
 import { NumberForm } from './number-form'
 import { QrCamera } from './qr-camera'
 import { signal } from './scan-signal'
@@ -24,20 +26,35 @@ const outOfView = 4000
 export function ScanPage() {
   return (
     <RoleOnly title={texts.title} roles={sewingStaff}>
-      <section className="flex flex-col gap-6 pb-6">
-        <ScreenHeader title={texts.title} />
-        <div className="flex max-w-xl flex-col gap-6">
-          <Scanner />
-          <CardsToInspect />
-          <HandedInToday />
-        </div>
-      </section>
+      <Scan />
     </RoleOnly>
   )
 }
 
-function Scanner() {
+function Scan() {
   const [place, setPlace] = useState<string | null>(null)
+
+  return (
+    <section className="flex flex-col gap-6 pb-6">
+      <ScreenHeader title={texts.title} />
+      <div className="flex max-w-xl flex-col gap-6">
+        <Scanner place={place} onOpen={setPlace} />
+        <CardsToInspect
+          onOpen={(number) => {
+            setPlace(readCardPlace(number))
+            window.scrollTo({ top: 0 })
+          }}
+        />
+        <HandedInToday />
+      </div>
+    </section>
+  )
+}
+
+type ScannerProps = { place: string | null; onOpen: (place: string | null) => void }
+
+function Scanner({ place, onOpen }: ScannerProps) {
+  const [maker, setMaker] = useState<KeptMaker | null>(null)
   const [isStrange, setStrange] = useState(false)
   const lastSeen = useRef({ text: '', at: 0 })
 
@@ -49,34 +66,53 @@ function Scanner() {
     const found = isCardCode(text) ? readCardPlace(text) : null
     setStrange(!found)
     signal(found ? 'found' : 'blocked')
-    if (found) setPlace(found)
+    if (found) onOpen(found)
   }
 
   function close() {
     lastSeen.current.at = Date.now()
-    setPlace(null)
+    onOpen(null)
   }
 
-  if (place) return <FoundCard key={place} place={place} onDone={close} />
   return (
     <>
-      <QrCamera onRead={read} />
-      {isStrange ? (
+      {place ? (
+        <FoundCard
+          key={place}
+          place={place}
+          keptMaker={maker}
+          onKeepMaker={setMaker}
+          onDone={close}
+        />
+      ) : (
+        <MakerField
+          label={texts.sewer}
+          hint={maker ? texts.sewerHint : undefined}
+          chosen={maker ? describeMaker(maker.code, maker.name) : null}
+          onPick={setMaker}
+        />
+      )}
+      <QrCamera isPaused={place !== null} onRead={read} />
+      {isStrange && !place ? (
         <p role="alert" className="text-destructive">
           {texts.notCard}
         </p>
       ) : null}
-      <NumberForm
-        onOpen={(typed) => {
-          setStrange(false)
-          setPlace(typed)
-        }}
-      />
+      {place ? null : (
+        <NumberForm
+          onOpen={(typed) => {
+            setStrange(false)
+            onOpen(typed)
+          }}
+        />
+      )}
     </>
   )
 }
 
-function FoundCard({ place, onDone }: { place: string; onDone: () => void }) {
+type FoundCardProps = Omit<ComponentProps<typeof ScannedCard>, 'card'> & { place: string }
+
+function FoundCard({ place, ...props }: FoundCardProps) {
   const client = useClient()
   const { brand } = useCurrentStaff()
   const card = useQuery({
@@ -84,7 +120,7 @@ function FoundCard({ place, onDone }: { place: string; onDone: () => void }) {
     queryFn: () => findCard(client, brand.id, place),
   })
 
-  if (card.data) return <ScannedCard card={card.data} onDone={onDone} />
+  if (card.data) return <ScannedCard card={card.data} {...props} />
   if (card.data === undefined && !card.isError) return <Loading />
   return (
     <div className="flex flex-col items-start gap-4">
@@ -93,7 +129,7 @@ function FoundCard({ place, onDone }: { place: string; onDone: () => void }) {
       ) : (
         <p role="alert">{texts.notFound.replace('{number}', place)}</p>
       )}
-      <Button variant="outline" onClick={onDone}>
+      <Button variant="outline" onClick={props.onDone}>
         {texts.another}
       </Button>
     </div>

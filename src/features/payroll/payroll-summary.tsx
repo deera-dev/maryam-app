@@ -8,6 +8,7 @@ import { LockWages } from './lock-wages'
 import { PayWages } from './pay-wages'
 import { listPayroll } from './payroll-requests'
 import { payrollStaff } from './payroll-roles'
+import { PlanRepayments } from './plan-repayments'
 import { WeekReports } from './week-reports'
 
 const texts = messages.payroll
@@ -32,7 +33,10 @@ export function PayrollSummary({ payday }: { payday: string }) {
         total={formatRupiah(total)}
       />
       {open.length > 0 && holdsRole(brand, payrollStaff) ? (
-        <LockWages payday={payday} lines={open} />
+        <>
+          <PlanRepayments payday={payday} lines={open} />
+          <LockWages payday={payday} lines={open} />
+        </>
       ) : null}
       {unpaid.length > 0 ? <PayWages lines={unpaid} /> : null}
       <WeekReports payday={payday} lines={lines.data} />

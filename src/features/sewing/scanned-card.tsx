@@ -6,13 +6,20 @@ import type { SewingCard } from './card-requests'
 import { CardStatusBadge } from './card-status'
 import { HandInForm } from './hand-in-form'
 import { CardInspection } from './inspections/card-inspection'
+import type { KeptMaker } from './kept-maker'
 import { describeMaker } from './maker-field'
 
 const texts = messages.scan
 
-type ScannedCardProps = { card: SewingCard; onDone: () => void }
+type ScannedCardProps = {
+  card: SewingCard
+  keptMaker: KeptMaker | null
+  onKeepMaker: (maker: KeptMaker) => void
+  onDone: () => void
+}
 
-export function ScannedCard({ card, onDone }: ScannedCardProps) {
+export function ScannedCard(props: ScannedCardProps) {
+  const { card, keptMaker, onKeepMaker, onDone } = props
   const colors = card.colors.map(({ name }) => name).join(', ')
   const facts = [
     card.number,
@@ -41,8 +48,17 @@ export function ScannedCard({ card, onDone }: ScannedCardProps) {
           {messages.cutting.pieces.replace('{amount}', formatNumber(card.quantity))}
         </p>
       </div>
-      {card.status === 'at_sewer' ? <HandInForm card={card} onSaved={onDone} /> : null}
-      {card.handed_in_on ? <CardInspection card={card} /> : null}
+      {card.status === 'at_sewer' ? (
+        <HandInForm
+          card={card}
+          keptMaker={keptMaker}
+          onSaved={(maker) => {
+            onKeepMaker(maker)
+            onDone()
+          }}
+        />
+      ) : null}
+      {card.handed_in_on ? <CardInspection card={card} onFinished={onDone} /> : null}
       <div className="flex flex-wrap gap-3 border-t pt-4">
         <Button variant="outline" onClick={onDone}>
           {texts.another}

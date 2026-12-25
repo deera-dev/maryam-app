@@ -12,6 +12,7 @@ it('sends goods that the origin has', async () => {
   await user.click(screen.getByRole('button', { name: 'Kode model' }))
   const sheet = within(await screen.findByRole('dialog', { name: 'Pilih kode model' }))
   await user.click(await sheet.findByRole('button', { name: /W-002-WLF/ }))
+  await user.click(sheet.getByRole('button', { name: 'Selesai, 1 dipilih' }))
   expect(server.lastBody('list_stock_models')).toMatchObject({ in_stock_at: 'warehouse' })
 
   const black = within(await screen.findByRole('group', { name: '1 · Hitam' }))
@@ -47,10 +48,11 @@ it('takes a model out of a delivery again', async () => {
   expect(
     within(origin).queryByRole('option', { name: 'Gudang barang jadi' }),
   ).not.toBeInTheDocument()
-  await user.selectOptions(origin, 'Toko 1')
+  expect(origin).toHaveValue('store')
   await user.click(screen.getByRole('button', { name: 'Kode model' }))
   const sheet = within(await screen.findByRole('dialog', { name: 'Pilih kode model' }))
   await user.click(await sheet.findByRole('button', { name: /W-002-WLF/ }))
+  await user.click(sheet.getByRole('button', { name: 'Selesai, 1 dipilih' }))
   await user.click(await screen.findByRole('button', { name: 'Keluarkan W-002-WLF' }))
   expect(screen.queryByRole('group', { name: '1 · Hitam' })).not.toBeInTheDocument()
 })

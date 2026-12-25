@@ -60,6 +60,7 @@ async function pickSupply(user: User, name: string, label = 'Alat yang dipakai')
   await user.click(await screen.findByRole('button', { name: label }))
   const sheet = within(await screen.findByRole('dialog', { name: 'Pilih alat' }))
   await user.click(await sheet.findByRole('button', { name: new RegExp(name) }))
+  await user.click(sheet.getByRole('button', { name: /^Selesai/ }))
   return screen.findByLabelText(name)
 }
 

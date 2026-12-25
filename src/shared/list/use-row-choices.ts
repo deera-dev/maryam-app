@@ -26,5 +26,9 @@ export function useRowChoices<Sort extends string, FilterId extends string>({
     changeFilter: (id: FilterId, values: string[]) =>
       setKept((current) => ({ ...current, [id]: values })),
     clearFilters: () => setKept({}),
+    clearAll: () => {
+      setKept({})
+      changeSearch('')
+    },
   }
 }
