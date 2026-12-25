@@ -83,7 +83,7 @@ export function readOpenings(content: string, context: OpeningContext) {
     const filled = directory.sizes.flatMap(({ id }) => {
       const typed = (row[id] ?? '').trim()
       if (typed === '' || /^0+$/.test(typed)) return []
-      if (!wholeNumber.test(typed)) report(id, texts.checkPieces)
+      if (!wholeNumber.test(typed)) report(id, messages.cutting.checkPieces)
       return [{ size_id: id, quantity: wholeNumber.test(typed) ? Number(typed) : 0 }]
     })
     if (filled.length === 0) skipped += 1
