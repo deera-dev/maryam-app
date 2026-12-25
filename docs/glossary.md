@@ -34,7 +34,8 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Sisa alat | `supply_stock` | Jumlah yang dibeli dikurangi yang sudah dipakai |
 | Cukup, menipis, habis | `supply_level`: `enough`, `low`, `used_up` | Menipis artinya sisa sudah sama dengan atau di bawah batas minimum |
 | Batas minimum | `supply.minimum_quantity` | Diisi per alat, boleh kosong |
-| Tukang potong | `cutter` | Orang yang memotong kain. Punya inisial unik |
+| Tukang potong | `cutter` | Orang yang memotong kain, bukan akun staf |
+| Inisial | `cutter.initials` | 1 atau 2 huruf di depan kode model, unik per brand |
 | Cutting / potong | `cutting` | Tahap memotong kain |
 | Kode model | `model_code` | Kode satu potongan, misal W-002-VCS: inisial, nomor urut per tukang potong, singkatan bahan utama |
 | Ukuran | `size` | Midi, midi jumbo, standar, jumbo (daftar per brand) |

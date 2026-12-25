@@ -9,6 +9,7 @@ const recordKeys = [
   'names',
   'fabrics',
   'supplies',
+  'cutters',
   'purchases',
   'history',
 ]

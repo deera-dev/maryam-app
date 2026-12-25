@@ -1,0 +1,56 @@
+import { Link } from '@tanstack/react-router'
+import { Plus } from 'lucide-react'
+import { useClient } from '@/lib/supabase'
+import { useCurrentStaff } from '@/shared/current-staff'
+import { ListScreen } from '@/shared/list/list-screen'
+import { messages } from '@/shared/messages'
+import { RecordRow, rowClasses } from '@/shared/records/record-row'
+import { RoleOnly } from '@/shared/records/role-only'
+import { statusFilter } from '@/shared/records/status-filter'
+import { Button } from '@/shared/ui/button'
+import { listCutters } from './cutter-requests'
+
+const texts = messages.cutter
+
+export function CuttersPage() {
+  const client = useClient()
+  const { brand } = useCurrentStaff()
+
+  return (
+    <RoleOnly title={texts.title}>
+      <ListScreen
+        key={brand.id}
+        screen="cutters"
+        title={texts.title}
+        searchLabel={texts.search}
+        sorts={messages.names.sorts}
+        filters={[statusFilter]}
+        queryKey={['cutters', brand.id]}
+        loadPage={(page) => listCutters(client, brand.id, page)}
+        empty={<p className="py-4">{texts.empty}</p>}
+        action={
+          <Button asChild className="self-start">
+            <Link to="/settings/cutters/new">
+              <Plus aria-hidden className="size-5" />
+              {texts.add}
+            </Link>
+          </Button>
+        }
+      >
+        {(row) => (
+          <Link
+            to="/settings/cutters/$cutterId"
+            params={{ cutterId: row.id }}
+            className={rowClasses}
+          >
+            <RecordRow
+              name={row.name}
+              detail={row.initials}
+              archived={row.archived_at !== null}
+            />
+          </Link>
+        )}
+      </ListScreen>
+    </RoleOnly>
+  )
+}

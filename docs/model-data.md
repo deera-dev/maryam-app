@@ -81,6 +81,14 @@ Aturannya di `docs/keputusan/2026-12-25-supplier-dan-akun-kas.md`.
 
 Sisa per lot dihitung di view `private.fabric_stock` dan `private.supply_stock`. Kolom harga tidak punya hak baca, hanya dikirim lewat `get_purchase`, `list_fabric_lots`, `list_supply_purchases`, dan `get_fabric_capital`. Aturannya di `docs/keputusan/2026-12-25-bahan-dan-pembelian.md`.
 
+## Tukang potong
+
+| Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
+|---|---|---|---|
+| `cutters` | `name`, `initials` (1 atau 2 huruf, unik per brand) | Semua staf brand itu | Admin dan owner |
+
+Aturannya di `docs/keputusan/2026-12-25-potong-dan-kode-model.md`.
+
 ## Kode model
 
 `<inisial>-<nomor 3 digit>-<singkatan bahan utama>`, contoh `W-002-VCS`.

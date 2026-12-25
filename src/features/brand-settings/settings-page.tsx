@@ -8,6 +8,7 @@ const pages: (PageLink & { name: string })[] = [
   { to: '/settings/locations', name: messages.settings.locations },
   { to: '/settings/sizes', name: messages.settings.sizes },
   { to: '/settings/cash-accounts', name: messages.cashAccount.title },
+  { to: '/settings/cutters', name: messages.cutter.title },
   {
     to: '/settings/names/$list',
     params: { list: 'fabric_types' },

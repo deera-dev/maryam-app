@@ -449,6 +449,52 @@ export type Database = {
           },
         ]
       }
+      cutters: {
+        Row: {
+          archived_at: string | null
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          initials: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          initials: string
+          name: string
+        }
+        Update: {
+          archived_at?: string | null
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          initials?: string
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'cutters_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cutters_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       document_numbers: {
         Row: {
           brand_id: string
@@ -1783,6 +1829,22 @@ export type Database = {
           name: string
         }[]
       }
+      list_cutters: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_statuses?: Database['public']['Enums']['master_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['name_sort']
+        }
+        Returns: {
+          archived_at: string
+          id: string
+          initials: string
+          name: string
+        }[]
+      }
       list_drafts: {
         Args: { brand_id: string; only_form?: string }
         Returns: {
@@ -2163,6 +2225,17 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_cutter: {
+        Args: {
+          brand_id: string
+          cutter_id: string
+          draft_id?: string
+          editing_key?: string
+          initials: string
+          name: string
+        }
+        Returns: undefined
+      }
       save_draft: {
         Args: { content?: Json; draft_id: string; editing_key: string }
         Returns: string
@@ -2256,6 +2329,10 @@ export type Database = {
         Args: { archived: boolean; cash_account_id: string }
         Returns: undefined
       }
+      set_cutter_archived: {
+        Args: { archived: boolean; cutter_id: string }
+        Returns: undefined
+      }
       set_fabric_archived: {
         Args: { archived: boolean; fabric_id: string }
         Returns: undefined
@@ -2306,6 +2383,7 @@ export type Database = {
         }
         Returns: string
       }
+      suggest_initials: { Args: { brand_id: string; name: string }; Returns: string }
       suggest_short_code: { Args: { brand_id: string; name: string }; Returns: string }
       void_purchase: { Args: { purchase_id: string; reason: string }; Returns: undefined }
     }

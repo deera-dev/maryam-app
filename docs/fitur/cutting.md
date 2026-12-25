@@ -11,6 +11,7 @@ Data master:
 - Model dan bahan per model (`product_model_fabrics`). Satu model biasanya memakai 2 bahan atau lebih.
 
 Kode model:
+- Satu kode untuk satu kali potong (keputusan Denny, 25 Des 2026). Desain yang dipotong lagi mendapat kode baru.
 - Format: inisial tukang potong, nomor urut **per tukang potong**, singkatan bahan utama. Contoh W-002-VCS.
 - Bahan utama otomatis diambil dari bahan dengan pemakaian terbanyak di model itu. Staf bisa menggantinya.
 - Kode vendor lengkap tetap tersimpan di halaman model.
@@ -40,6 +41,7 @@ Tanpa geser ke samping: isian hasil potong per warna dan ukuran di HP disusun ke
 Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, siapa, kapan, alasan, pemberi izin) dan tampil di tab Riwayat halaman detail (PRD 4.17).
 
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
+- **Tukang potong:** cari nama, inisial. Filter aktif atau arsip. Urutkan nama, terbaru.
 - **Model:** cari kode model, singkatan bahan. Filter tukang potong, bahan utama, aktif atau arsip. Urutkan kode, terbaru.
 - **Potongan:** cari kode model, nomor potongan. Filter tukang potong, ukuran, status (belum diserahkan, di penjahit, selesai), tanggal. Urutkan tanggal, jumlah pcs.
 
