@@ -26,6 +26,8 @@ export type FormName =
   | 'cash_advance'
   | 'pay_adjustment'
   | 'cutting'
+  | 'work_order'
+  | 'ordered_cutting'
   | 'supply_usage'
   | 'past_model'
   | 'opening_stock'

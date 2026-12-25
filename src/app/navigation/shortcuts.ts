@@ -6,12 +6,13 @@ const roleShortcuts: Record<StaffRole, PageId[]> = {
   fabric_warehouse: [
     'receiveFabric',
     'recordCutting',
+    'workOrders',
     'fabrics',
     'fabricLots',
     'suppliers',
     'products',
   ],
-  cutting: ['recordCutting', 'products', 'fabrics'],
+  cutting: ['recordCutting', 'workOrders', 'products', 'fabrics'],
   sewing: [
     'handToTailor',
     'receiveSewing',

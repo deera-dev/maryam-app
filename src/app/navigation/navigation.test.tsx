@@ -31,6 +31,7 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
       shortcuts: [
         'Terima bahan',
         'Catat potong',
+        'Kartu WO',
         'Bahan',
         'Bahan masuk',
         'Supplier',
@@ -42,7 +43,7 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
   [
     'cutting',
     {
-      shortcuts: ['Catat potong', 'Produk', 'Bahan'],
+      shortcuts: ['Catat potong', 'Kartu WO', 'Produk', 'Bahan'],
       menu: ['Produk', 'Bahan', 'Potong'],
     },
   ],

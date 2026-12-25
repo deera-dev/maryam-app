@@ -10,6 +10,7 @@ const recordKeys = [
   'fabrics',
   'supplies',
   'cutters',
+  'work_orders',
   'workers',
   'sewing_workshops',
   'wage_rates',

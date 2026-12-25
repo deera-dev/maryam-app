@@ -5,6 +5,7 @@ import { supplierRoles } from '@/features/suppliers/supplier-roles'
 import { workerEditors } from '@/features/workers/worker-roles'
 import { fabricEditors } from '@/shared/fabrics/fabric-names'
 import { messages } from '@/shared/messages'
+import { cuttingRecorders } from '@/shared/product-models/model-roles'
 import { locationKeepers, stockKeepers } from '@/shared/stock/stock-roles'
 import { appPages, type PageId } from '../navigation/app-pages'
 import type { Feature, PlaceId } from './features'
@@ -14,6 +15,13 @@ const texts = messages.search
 type Place = Pick<Feature, 'to' | 'name' | 'roles'> & { id: PlaceId; page: PageId }
 
 const places: Place[] = [
+  {
+    id: 'newWorkOrder',
+    to: '/cutting/orders/new',
+    name: messages.workOrder.add,
+    page: 'workOrders',
+    roles: cuttingRecorders,
+  },
   {
     id: 'newFabric',
     to: '/fabrics/new',

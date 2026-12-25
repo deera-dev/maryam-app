@@ -4,11 +4,11 @@ import { toast } from 'sonner'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { messages } from '@/shared/messages'
+import { storePhoto } from '@/shared/product-models/store-photo'
 import { refreshRecords } from '@/shared/records/refresh-records'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
-import { changePhoto, type Product, setPhoto } from './product-requests'
-import { shrinkPhoto } from './shrink-photo'
+import { type Product, setPhoto } from './product-requests'
 
 const texts = messages.product
 
@@ -26,8 +26,9 @@ export function PhotoChooser({ product, onChanged }: PhotoChooserProps) {
     networkMode: 'always',
     mutationFn: async (file: File | null) => {
       if (!file) return setPhoto(client, product.id, null)
-      const photos = await shrinkPhoto(file)
-      return changePhoto(client, { brandId: brand.id, modelId: product.id }, photos)
+      const owner = { brandId: brand.id, recordId: product.id }
+      const { photoId } = await storePhoto(client, owner, file)
+      return setPhoto(client, product.id, photoId)
     },
     onSuccess: () => {
       onChanged?.()

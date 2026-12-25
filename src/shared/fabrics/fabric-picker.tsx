@@ -15,6 +15,7 @@ const noFilters = {
 }
 
 type FabricPickerProps = {
+  name?: string
   label: string
   chosen: string | null
   error?: string | undefined
@@ -27,8 +28,8 @@ export function FabricPicker({ onPick, ...props }: FabricPickerProps) {
 
   return (
     <PickerField
-      {...props}
       name="pick-fabric"
+      {...props}
       title={messages.receiveFabric.pick}
       searchLabel={messages.fabric.search}
       queryKey={['fabrics', brand.id]}

@@ -23,7 +23,7 @@ const sections: Record<SectionId, Section> = {
     actions: ['buySupply', 'useSupply'],
   },
   suppliers: { icon: 'shop', pages: ['suppliers'] },
-  cutting: { icon: 'scissors', pages: ['recordCutting'] },
+  cutting: { icon: 'scissors', pages: ['workOrders'], actions: ['recordCutting'] },
   sewing: { icon: 'needle', pages: ['handToTailor', 'sewingCards', 'receiveSewing'] },
   wages: {
     icon: 'coins',

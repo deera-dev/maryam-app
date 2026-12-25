@@ -3,8 +3,6 @@ import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
 import type { DraftKey } from '@/shared/drafts/draft-form'
 import type { ListPage } from '@/shared/list/use-listed-rows'
-import { photoBucket, photoFile } from '@/shared/product-models/product-photo'
-import type { SmallerPhotos } from './shrink-photo'
 
 type Enums = Database['public']['Enums']
 type Functions = Database['public']['Functions']
@@ -82,26 +80,6 @@ export async function getProduct(
     .maybeSingle()
   if (error) throw error
   return data && { ...data, prices: priceRules.parse(data.prices) }
-}
-
-type PhotoOwner = { brandId: string; modelId: string }
-
-export async function changePhoto(
-  client: AppClient,
-  { brandId, modelId }: PhotoOwner,
-  photos: SmallerPhotos,
-) {
-  const photoId = crypto.randomUUID()
-  const files = client.storage.from(photoBucket)
-  for (const width of ['large', 'small'] as const) {
-    const path = photoFile(`${brandId}/${modelId}/${photoId}`, width)
-    const { error } = await files.upload(path, photos[width], {
-      contentType: 'image/jpeg',
-      cacheControl: '31536000',
-    })
-    if (error) throw error
-  }
-  await setPhoto(client, modelId, photoId)
 }
 
 export async function setPhoto(

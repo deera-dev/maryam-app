@@ -21,6 +21,7 @@ const waitingPages: Record<WaitingKind, PageId> = {
   stock_count: 'stockCounts',
   incoming_delivery: 'deliveries',
   delivery_difference: 'deliveries',
+  uncut_work_order: 'workOrders',
 }
 
 export function WaitingWork() {

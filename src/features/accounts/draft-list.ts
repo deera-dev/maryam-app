@@ -67,6 +67,14 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
       params: { deliveryId: deliveryId ?? '' },
     }),
     cutting: (id) => ({ to: '/cutting', search: { draft: id } }),
+    work_order: (id, orderId) =>
+      orderId
+        ? { to: '/cutting/orders/$orderId/edit', params: { orderId } }
+        : { to: '/cutting/orders/new', search: { draft: id } },
+    ordered_cutting: (_, orderId) => ({
+      to: '/cutting/orders/$orderId/cut',
+      params: { orderId: orderId ?? '' },
+    }),
     cutter: (id, cutterId) =>
       cutterId
         ? { to: '/settings/cutters/$cutterId', params: { cutterId } }

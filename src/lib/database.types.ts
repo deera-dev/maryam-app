@@ -2073,6 +2073,7 @@ export type Database = {
           void_reason: string | null
           voided_at: string | null
           voided_by: string | null
+          work_order_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -2094,6 +2095,7 @@ export type Database = {
           void_reason?: string | null
           voided_at?: string | null
           voided_by?: string | null
+          work_order_id?: string | null
         }
         Update: {
           archived_at?: string | null
@@ -2114,6 +2116,7 @@ export type Database = {
           void_reason?: string | null
           voided_at?: string | null
           voided_by?: string | null
+          work_order_id?: string | null
         }
         Relationships: [
           {
@@ -2157,6 +2160,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'product_models_work_order_id_brand_id_fkey'
+            columns: ['work_order_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'work_orders'
+            referencedColumns: ['id', 'brand_id']
           },
         ]
       }
@@ -3730,6 +3740,227 @@ export type Database = {
           },
         ]
       }
+      work_order_combinations: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          fabric_id: string
+          id: string
+          work_order_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          fabric_id: string
+          id?: string
+          work_order_id: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          fabric_id?: string
+          id?: string
+          work_order_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'work_order_combinations_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'work_order_combinations_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'work_order_combinations_fabric_id_brand_id_fkey'
+            columns: ['fabric_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'fabrics'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'work_order_combinations_work_order_id_brand_id_fkey'
+            columns: ['work_order_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'work_orders'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      work_order_sizes: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          size_id: string
+          work_order_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          size_id: string
+          work_order_id: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          size_id?: string
+          work_order_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'work_order_sizes_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'work_order_sizes_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'work_order_sizes_size_id_brand_id_fkey'
+            columns: ['size_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'sizes'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'work_order_sizes_work_order_id_brand_id_fkey'
+            columns: ['work_order_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'work_orders'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      work_orders: {
+        Row: {
+          brand_id: string
+          change_note: string | null
+          code: string
+          created_at: string
+          created_by: string | null
+          cutter_id: string
+          fiscal_period_id: string
+          id: string
+          main_fabric_id: string
+          note: string | null
+          ordered_on: string
+          pattern_code: string | null
+          photo_path: string | null
+          sequence_number: number
+          short_code: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          change_note?: string | null
+          code: string
+          created_at?: string
+          created_by?: string | null
+          cutter_id: string
+          fiscal_period_id: string
+          id?: string
+          main_fabric_id: string
+          note?: string | null
+          ordered_on: string
+          pattern_code?: string | null
+          photo_path?: string | null
+          sequence_number: number
+          short_code: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          brand_id?: string
+          change_note?: string | null
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          cutter_id?: string
+          fiscal_period_id?: string
+          id?: string
+          main_fabric_id?: string
+          note?: string | null
+          ordered_on?: string
+          pattern_code?: string | null
+          photo_path?: string | null
+          sequence_number?: number
+          short_code?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'work_orders_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'work_orders_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'work_orders_cutter_id_brand_id_fkey'
+            columns: ['cutter_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'cutters'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'work_orders_fiscal_period_id_brand_id_fkey'
+            columns: ['fiscal_period_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'fiscal_periods'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'work_orders_main_fabric_id_brand_id_fkey'
+            columns: ['main_fabric_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'fabrics'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'work_orders_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       worker_payment_accounts: {
         Row: {
           account_holder: string
@@ -4297,6 +4528,33 @@ export type Database = {
           worker_name: string
         }[]
       }
+      get_work_order: {
+        Args: { work_order_id: string }
+        Returns: {
+          change_note: string
+          code: string
+          combinations: Json
+          created_at: string
+          created_by_name: string
+          cutter_id: string
+          cutter_name: string
+          id: string
+          main_fabric_id: string
+          main_fabric_name: string
+          note: string
+          ordered_on: string
+          own_short_code: string
+          pattern_code: string
+          period_name: string
+          photo_path: string
+          product_model_id: string
+          sizes: Json
+          status: Database['public']['Enums']['work_order_status']
+          void_reason: string
+          voided_at: string
+          voided_by_name: string
+        }[]
+      }
       hand_in_sewing_card: {
         Args: {
           handed_in_on: string
@@ -4662,6 +4920,7 @@ export type Database = {
           username: string
         }[]
       }
+      list_pattern_codes: { Args: { brand_id: string }; Returns: string[] }
       list_pay_adjustments: {
         Args: {
           after_id?: string
@@ -5170,6 +5429,34 @@ export type Database = {
           status: Database['public']['Enums']['wage_rate_status']
         }[]
       }
+      list_work_orders: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_changed?: boolean
+          only_cutter_ids?: string[]
+          only_fabric_ids?: string[]
+          only_size_ids?: string[]
+          only_statuses?: Database['public']['Enums']['work_order_status'][]
+          ordered_from?: string
+          ordered_until?: string
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['work_order_sort']
+        }
+        Returns: {
+          code: string
+          cutter_name: string
+          id: string
+          is_changed: boolean
+          main_fabric_name: string
+          ordered_on: string
+          pattern_code: string
+          photo_path: string
+          sizes: Json
+          status: Database['public']['Enums']['work_order_status']
+        }[]
+      }
       list_worker_books: {
         Args: {
           brand_id: string
@@ -5311,6 +5598,16 @@ export type Database = {
           yards: number
         }[]
       }
+      preview_work_order_code: {
+        Args: {
+          brand_id: string
+          cutter_id: string
+          main_fabric_id: string
+          short_code?: string
+          work_order_id?: string
+        }
+        Returns: string
+      }
       receive_fabrics: {
         Args: {
           brand_id: string
@@ -5364,6 +5661,7 @@ export type Database = {
           results: Json
           short_code: string
           usages: Json
+          work_order_id?: string
         }
         Returns: string
       }
@@ -5688,6 +5986,25 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_work_order: {
+        Args: {
+          brand_id: string
+          change_note?: string
+          combination_fabric_ids: string[]
+          cutter_id: string
+          draft_id?: string
+          editing_key?: string
+          main_fabric_id: string
+          note?: string
+          ordered_on: string
+          pattern_code?: string
+          photo_path?: string
+          short_code?: string
+          size_ids: string[]
+          work_order_id: string
+        }
+        Returns: string
+      }
       save_worker: {
         Args: {
           account_holder?: string
@@ -5899,6 +6216,10 @@ export type Database = {
         Args: { reason: string; wage_payment_id: string }
         Returns: undefined
       }
+      void_work_order: {
+        Args: { reason: string; work_order_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       amount_sort: 'newest' | 'oldest' | 'name' | 'amount'
@@ -5958,6 +6279,7 @@ export type Database = {
       quantity_unit: 'yard' | 'meter' | 'centimeter' | 'panel'
       search_kind:
         | 'product'
+        | 'work_order'
         | 'model_to_sew'
         | 'sewing_card'
         | 'worker'
@@ -6019,7 +6341,10 @@ export type Database = {
         | 'delivery_difference'
         | 'unpaid_wage'
         | 'password_request'
+        | 'uncut_work_order'
       work_kind: 'sewing' | 'finishing' | 'samples'
+      work_order_sort: 'uncut_first' | 'newest' | 'oldest' | 'code'
+      work_order_status: 'uncut' | 'cut' | 'voided'
       worker_resemblance: 'name' | 'account_number'
       worker_sort: 'code' | 'name' | 'newest'
     }
@@ -6202,6 +6527,7 @@ export const Constants = {
       quantity_unit: ['yard', 'meter', 'centimeter', 'panel'],
       search_kind: [
         'product',
+        'work_order',
         'model_to_sew',
         'sewing_card',
         'worker',
@@ -6265,8 +6591,11 @@ export const Constants = {
         'delivery_difference',
         'unpaid_wage',
         'password_request',
+        'uncut_work_order',
       ],
       work_kind: ['sewing', 'finishing', 'samples'],
+      work_order_sort: ['uncut_first', 'newest', 'oldest', 'code'],
+      work_order_status: ['uncut', 'cut', 'voided'],
       worker_resemblance: ['name', 'account_number'],
       worker_sort: ['code', 'name', 'newest'],
     },

@@ -25,6 +25,16 @@ async function openPhoto(client: AppClient, path: string, width: PhotoWidth) {
   return readAsAddress(data)
 }
 
+export function useProductPhoto(path: string | null, width: PhotoWidth) {
+  const client = useClient()
+  return useQuery({
+    queryKey: ['product-photo', path, width],
+    queryFn: () => openPhoto(client, path ?? '', width),
+    enabled: path !== null,
+    staleTime: Number.POSITIVE_INFINITY,
+  })
+}
+
 type ProductPhotoProps = {
   code: string
   path: string | null
@@ -35,13 +45,7 @@ type ProductPhotoProps = {
 
 export function ProductPhoto(props: ProductPhotoProps) {
   const { code, path, width, className, imageClassName } = props
-  const client = useClient()
-  const photo = useQuery({
-    queryKey: ['product-photo', path, width],
-    queryFn: () => openPhoto(client, path ?? '', width),
-    enabled: path !== null,
-    staleTime: Number.POSITIVE_INFINITY,
-  })
+  const photo = useProductPhoto(path, width)
 
   if (photo.data) {
     return (

@@ -18,6 +18,10 @@ export const recordPlaces: Record<SearchKind, RecordPlace> = {
     icon: 'gown',
     link: (modelId) => ({ to: '/products/$modelId', params: { modelId } }),
   },
+  work_order: {
+    icon: 'clipboard',
+    link: (orderId) => ({ to: '/cutting/orders/$orderId', params: { orderId } }),
+  },
   model_to_sew: {
     icon: 'needle',
     link: (modelId) => ({ to: '/sewing/$modelId', params: { modelId } }),
