@@ -1,6 +1,6 @@
 begin;
 \ir fixtures/two_brands.psql
-select plan(65);
+select plan(71);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'purchase', 'BL'), (tests.id('brand', 'b'), 'purchase', 'BL');
@@ -173,6 +173,15 @@ select results_eq(
   $$ values ('Lace', 4.00), ('Wolfis', 15.50) $$, 'and show what is left'
 );
 select results_eq(
+  $$ select supplier_name, colors, last_price, unused_capital from public.list_fabrics(tests.id('brand', 'a'), 'wolfis') $$,
+  $$ values ('House a', '[{"name": "1 Black", "remaining": 10.00}, {"name": "2 White", "remaining": 5.50}]'::jsonb, 20000::bigint, null::bigint) $$,
+  'with the colors and the last price next to it, but no capital'
+);
+select results_eq(
+  $$ select right(code, 6), price_per_unit from public.list_fabric_lots(tests.id('brand', 'a')) $$,
+  $$ values ('0002-1', 50000::bigint), ('0001-1', 20000::bigint), ('0001-2', 20000::bigint) $$, 'lots show the price of one unit'
+);
+select results_eq(
   $$ select code, color_name, remaining from public.get_fabric_stock(tests.id('fabric', 'wolfis')) $$,
   $$ values ('1', 'Black', 10.00), ('2', 'White', 5.50) $$, 'what is left is known per color'
 );
@@ -192,6 +201,13 @@ select results_eq(
   $$ values (null::bigint, false, null::text) $$, 'a colleague sees no price'
 );
 select is(tests.codes(sort => 'price'), '{0001-1,0001-2,0002-1}', 'and cannot find it out by sorting');
+select is_empty(
+  $$ select id from public.list_fabric_lots(tests.id('brand', 'a')) where price_per_unit is not null $$, 'nor from the price of one unit'
+);
+select is_empty(
+  $$ select id from public.list_fabrics(tests.id('brand', 'a')) where coalesce(last_price, unused_capital) is not null $$,
+  'nor from the list of fabrics'
+);
 select is(
   (select unit_price from public.get_last_fabric_purchase(tests.id('brand', 'a'), tests.id('fabric', 'wolfis'))), null,
   'nor from the next purchase'
@@ -240,6 +256,14 @@ select tests.sign_in_as('owner');
 select results_eq(
   $$ select * from public.get_fabric_capital(tests.id('brand', 'a')) $$,
   $$ values (200000::bigint, 0::bigint, 200000::bigint) $$, 'the owner sees the capital, without voided purchases'
+);
+select results_eq(
+  $$ select name, last_price, unused_capital from public.list_fabrics(tests.id('brand', 'a')) $$,
+  $$ values ('Lace', 50000::bigint, 200000::bigint), ('Wolfis', null::bigint, 0::bigint) $$, 'per fabric too, and a voided price is forgotten'
+);
+select results_eq(
+  $$ select name, remaining from public.list_fabrics(tests.id('brand', 'a'), sort => 'stock') $$,
+  $$ values ('Lace', 4.00), ('Wolfis', 0::numeric) $$, 'in the chosen order'
 );
 select public.void_purchase(tests.id('purchase', 'credit'), 'Sent back');
 select results_eq('select * from tests.money()', 'values (0::bigint, 0::bigint)', 'an owner can void any purchase, and its debt goes with it');

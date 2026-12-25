@@ -1,0 +1,66 @@
+import { Link } from '@tanstack/react-router'
+import { isNumberColumn, joinFacts, type ListTable, type TableColumn } from './list-table'
+
+type TableNameProps<Row, Sort extends string> = {
+  table: ListTable<Row, Sort>
+  columns: TableColumn<Row, Sort>[]
+  row: Row
+}
+
+export function TableName<Row, Sort extends string>({
+  table,
+  columns,
+  row,
+}: TableNameProps<Row, Sort>) {
+  const page = table.page(row)
+  const detail = table.detail?.(row)
+  const badge = table.badge?.(row)
+  const facts = columns.flatMap((column) => {
+    const text = isNumberColumn(column) ? null : column.text(row)
+    if (!text || isNumberColumn(column)) return []
+    const { id, hasOwnLine = false } = column
+    return [{ id, hasOwnLine, text: column.isNamed ? `${column.label} ${text}` : text }]
+  })
+  const short = joinFacts([
+    detail,
+    ...facts.filter(({ hasOwnLine }) => !hasOwnLine).map(({ text }) => text),
+  ])
+
+  return (
+    <th
+      scope="row"
+      className="col-span-full flex min-w-0 flex-col items-start gap-1 text-left font-medium @4xl:table-cell @4xl:border-b @4xl:py-3.5 @4xl:pr-3 @4xl:pl-5 @4xl:align-top @4xl:group-last:border-b-0"
+    >
+      <span className="flex w-full items-start justify-between gap-3 @4xl:flex-col @4xl:gap-1.5">
+        {page ? (
+          <Link
+            {...page}
+            className="min-w-0 break-words font-bold text-lg leading-tight tracking-tight outline-none after:absolute after:inset-0 focus-visible:after:ring-[3px] focus-visible:after:ring-primary/50 focus-visible:after:ring-inset"
+          >
+            {table.name(row)}
+          </Link>
+        ) : (
+          <span className="min-w-0 break-words font-bold text-lg leading-tight tracking-tight">
+            {table.name(row)}
+          </span>
+        )}
+        {badge ? <span className="shrink-0">{badge}</span> : null}
+      </span>
+      {short ? (
+        <span className="break-words text-muted-foreground @4xl:hidden">{short}</span>
+      ) : null}
+      {detail ? (
+        <span className="hidden break-words text-muted-foreground @4xl:block">
+          {detail}
+        </span>
+      ) : null}
+      {facts
+        .filter(({ hasOwnLine }) => hasOwnLine)
+        .map(({ id, text }) => (
+          <span key={id} className="break-words @4xl:hidden">
+            {text}
+          </span>
+        ))}
+    </th>
+  )
+}

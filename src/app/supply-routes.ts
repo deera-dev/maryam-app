@@ -52,6 +52,15 @@ export const supplyRoutes = [
   }),
   createRoute({
     getParentRoute: () => shellRoute,
+    path: '/supplies/usages',
+    validateSearch: readListSearch,
+    component: lazyRouteComponent(
+      () => import('@/features/supplies/supply-usages-page'),
+      'SupplyUsagesPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
     path: '/supplies/$supplyId',
     component: lazyRouteComponent(
       () => import('@/features/supplies/supply-page'),

@@ -3,6 +3,13 @@ import type { AppClient } from '@/lib/supabase'
 import type { ListPage } from '@/shared/list/list-screen'
 
 type Enums = Database['public']['Enums']
+type ListedSupply = Database['public']['Functions']['list_supplies']['Returns'][number]
+type EmptyColumn =
+  'code' | 'minimum_quantity' | 'last_price' | 'last_purchased_on' | 'archived_at'
+
+export type SupplyRow = Omit<ListedSupply, EmptyColumn> & {
+  [Column in EmptyColumn]: ListedSupply[Column] | null
+}
 
 export async function listSupplies(
   client: AppClient,
@@ -12,7 +19,7 @@ export async function listSupplies(
     after_id,
     ...page
   }: ListPage<Enums['supply_sort'], 'levels' | 'types' | 'statuses'>,
-) {
+): Promise<SupplyRow[]> {
   const { data, error } = await client.rpc('list_supplies', {
     ...page,
     ...(after_id ? { after_id } : {}),

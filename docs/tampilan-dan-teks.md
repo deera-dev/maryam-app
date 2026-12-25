@@ -32,7 +32,7 @@ Target: staf baru bisa mencatat transaksi pertamanya tanpa diajari.
 Tidak boleh ada tampilan yang harus digeser ke samping, terutama di HP, karena tidak semua orang sadar ada isi yang tersembunyi di samping.
 
 - **Halaman:** lebar isi tidak pernah melebihi layar, mulai dari HP 360 px.
-- **Tabel di HP:** tampil sebagai kartu bertumpuk, satu kartu per baris. Isinya 2 sampai 4 data terpenting, misal kode, jumlah, dan status. Ketuk kartu untuk membuka detail lengkap. Tabel biasa baru dipakai di tablet mendatar dan laptop, dan kolomnya harus muat di layar.
+- **Tabel di HP:** daftar tampil sebagai kartu bertumpuk, satu kartu per baris, dan bisa diganti ke tabel lewat tombol Tabel (lihat Tampilan tabel). Tabel di HP tidak pernah digeser: nama dan keterangannya satu baris penuh, lalu angkanya di bawahnya dalam 2 sampai 3 kolom yang sejajar dengan judul kolom di atas.
 - **Laporan lebar:** di HP tampil sebagai kartu atau ringkasan per baris. **[Default]** Di laptop, kalau kolomnya terlalu banyak, staf memilih kolom yang tampil lewat tombol Kolom. Isi lengkap tetap bisa diunduh lewat Excel atau PDF.
 - **Label filter, tombol ukuran, dan warna:** turun ke baris berikutnya kalau tidak muat, tidak membentuk satu baris yang digeser.
 - **Tab:** paling banyak 3 sampai 4 tab pendek yang muat di layar. Kalau lebih, pakai pilihan dari daftar.
@@ -180,6 +180,18 @@ Setiap daftar punya cari, filter, dan urutkan, dengan pola yang sama di semua la
 - Pilihan diingat per staf per layar.
 - Hasil kosong: "Tidak ada yang cocok" dan tombol Hapus filter.
 - Data dimuat bertahap saat digulir, dengan skeleton di baris yang sedang dimuat.
+
+### Tampilan tabel (permintaan Denny, 25 Des 2026)
+
+Daftar yang punya angka untuk dibandingkan punya tombol Tabel di sebelah Urutkan. Tombolnya bertulisan tampilan yang akan dibuka: Tabel, lalu Daftar untuk kembali.
+
+- Cari, filter, urutan, dan muat bertahap sama persis di kedua tampilan.
+- Pilihannya diingat per staf di perangkat itu, dan berlaku untuk semua daftar yang punya tabel.
+- Angka yang dibandingkan ada di barisnya, tanpa membuka halaman detail. Baris tetap bisa ditekan untuk membuka detailnya.
+- Kolom yang kosong di semua baris tidak tampil. Jadi harga dan modal hanya muncul untuk yang boleh melihatnya, karena databasenya mengirim kosong ke yang lain.
+- Uang di dalam tabel ditulis tanpa Rp, dan judul kolomnya memakai "(Rp)".
+- Judul kolom yang punya urutan bisa ditekan untuk mengurutkan.
+- Daftar baru mendaftarkan kolomnya lewat `table` di `ListScreen` atau `RecordRows`. Bentuknya di `src/shared/list/list-table.ts`.
 
 ## Kode model dan periode
 

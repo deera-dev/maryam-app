@@ -13,6 +13,7 @@ import { RoleOnly } from '@/shared/records/role-only'
 import { statusFilter } from '@/shared/records/status-filter'
 import { inUse, useChoices } from '@/shared/records/use-choices'
 import { Button } from '@/shared/ui/button'
+import { fabricTable } from './fabric-table'
 
 const texts = messages.fabric
 
@@ -30,6 +31,7 @@ function FabricList() {
   const types = useChoices('fabric_types')
   const suppliers = useChoices('suppliers')
   const colors = useChoices('colors')
+  const canEdit = holdsRole(brand, fabricEditors)
 
   return (
     <ListScreen
@@ -50,9 +52,10 @@ function FabricList() {
       queryKey={['fabrics', brand.id]}
       loadPage={(page) => listFabrics(client, brand.id, page)}
       empty={texts.empty}
-      action={
-        holdsRole(brand, fabricEditors) ? (
-          <Button asChild className="sm:self-start">
+      table={fabricTable}
+      tools={
+        canEdit ? (
+          <Button asChild variant="outline" size="sm">
             <Link to="/fabrics/new">
               <Plus aria-hidden className="size-5" />
               {texts.add}

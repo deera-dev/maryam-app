@@ -1,16 +1,26 @@
+import { z } from 'zod'
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
 import type { ListPage } from '@/shared/list/list-screen'
 
 type Enums = Database['public']['Enums']
 export type FabricUnit = Enums['fabric_unit']
+type ListedFabric = Database['public']['Functions']['list_fabrics']['Returns'][number]
+type EmptyColumn =
+  'vendor_code' | 'last_price' | 'unused_capital' | 'last_purchased_on' | 'archived_at'
 type FabricFilter = 'types' | 'suppliers' | 'colors' | 'units' | 'stock' | 'statuses'
+
+const colorRules = z.array(z.object({ name: z.string(), remaining: z.number() }))
+
+export type FabricRow = Omit<ListedFabric, EmptyColumn | 'colors'> & {
+  [Column in EmptyColumn]: ListedFabric[Column] | null
+} & { colors: z.infer<typeof colorRules> }
 
 export async function listFabrics(
   client: AppClient,
   brandId: string,
   { chosen, after_id, ...page }: ListPage<Enums['fabric_sort'], FabricFilter>,
-) {
+): Promise<FabricRow[]> {
   const { data, error } = await client.rpc('list_fabrics', {
     ...page,
     ...(after_id ? { after_id } : {}),
@@ -23,7 +33,7 @@ export async function listFabrics(
     only_statuses: chosen.statuses as Enums['master_status'][],
   })
   if (error) throw error
-  return data
+  return data.map((row) => ({ ...row, colors: colorRules.parse(row.colors) }))
 }
 
 export async function getFabric(client: AppClient, fabricId: string) {

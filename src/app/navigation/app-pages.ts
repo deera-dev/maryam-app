@@ -77,6 +77,12 @@ export const appPages: Record<PageId, AppPage> = {
     icon: 'receipt',
     roles: ['finance'],
   },
+  supplyUsages: {
+    to: '/supplies/usages',
+    name: messages.supplyUsage.listTitle,
+    icon: 'history',
+    roles: ['finance'],
+  },
   buySupply: {
     to: '/supplies/buy',
     name: messages.buySupply.title,

@@ -5,6 +5,7 @@ import { pageSize } from '@/shared/list/use-rows'
 import { messages } from '@/shared/messages'
 import { listPurchasesOfSupply } from './buy-requests'
 import { PurchaseRow } from './purchase-row'
+import { purchaseTable } from './purchase-table'
 
 export function PurchasesOfSupply({ supplyId }: { supplyId: string }) {
   const client = useClient()
@@ -14,6 +15,7 @@ export function PurchasesOfSupply({ supplyId }: { supplyId: string }) {
     <RecordRows
       label={messages.supplyPurchase.title}
       empty={messages.supplyPurchase.empty}
+      table={purchaseTable}
       queryKey={['purchases', 'supplies', brand.id, 'of-supply', supplyId]}
       loadPage={(after_id) =>
         listPurchasesOfSupply(client, brand.id, supplyId, {

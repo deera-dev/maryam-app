@@ -1,6 +1,6 @@
 begin;
 \ir fixtures/two_brands.psql
-select plan(48);
+select plan(52);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'purchase', 'BL'), (tests.id('brand', 'b'), 'purchase', 'BL');
@@ -105,6 +105,14 @@ select results_eq(
 select tests.save('thread', 'White thread', code => 'BNG', minimum => 120);
 select is(tests.supplies(only_levels => '{low}'), '{"White thread"}', 'a supply at its minimum is running low');
 select results_eq(
+  $$ select minimum_quantity, last_price, last_purchased_on from public.list_supplies(tests.id('brand', 'a'), 'white') $$,
+  $$ values (120.00, 12000::bigint, tests.today()) $$, 'next to its minimum and its last price'
+);
+select results_eq(
+  $$ select price_per_unit from public.list_supply_purchases(tests.id('brand', 'a')) $$,
+  'values (12000::bigint), (25000::bigint)', 'purchases show the price of one unit'
+);
+select results_eq(
   $$ select remaining, level::text from public.get_supply_stock(tests.id('supply', 'thread')) $$,
   $$ values (120.00, 'low') $$, 'which its own page shows too'
 );
@@ -137,6 +145,12 @@ select tests.sign_in_as('admin_b');
 select results_eq(
   $$ select total_price from public.list_supply_purchases(tests.id('brand', 'a')) $$,
   'values (null::bigint), (null::bigint)', 'another admin sees no price'
+);
+select is_empty(
+  $$ select id from public.list_supply_purchases(tests.id('brand', 'a')) where price_per_unit is not null $$, 'nor the price of one unit'
+);
+select is_empty(
+  $$ select id from public.list_supplies(tests.id('brand', 'a')) where last_price is not null $$, 'nor the last price of a supply'
 );
 select tests.sign_in_as('finance_a_b');
 select is((select total_price from public.get_purchase(tests.id('purchase', 'needle'))), 50000::bigint, 'finance sees every price');

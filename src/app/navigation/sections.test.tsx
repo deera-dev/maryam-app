@@ -51,6 +51,7 @@ it('keeps the pages of one part together, with its actions as buttons', async ()
   expect(await namesIn('navigation', 'Isi menu Alat')).toEqual([
     'Alat',
     'Pembelian alat',
+    'Pemakaian alat',
     'Beli alat',
     'Catat pemakaian alat',
   ])
@@ -60,7 +61,11 @@ it('keeps the pages of one part together, with its actions as buttons', async ()
 it('leaves out the links someone may not use', async () => {
   signInAs(['finance'])
   openApp('/supplies')
-  expect(await namesIn('navigation', 'Isi menu Alat')).toEqual(['Alat', 'Pembelian alat'])
+  expect(await namesIn('navigation', 'Isi menu Alat')).toEqual([
+    'Alat',
+    'Pembelian alat',
+    'Pemakaian alat',
+  ])
 })
 
 it.each([

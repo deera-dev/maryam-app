@@ -5,6 +5,7 @@ import { today } from '@/shared/format'
 import { choiceAnswers } from '../../../tests/fake-choices'
 import { fakeMasters, namesShown } from '../../../tests/fake-masters'
 import { openApp } from '../../../tests/fake-supabase'
+import { tableShown } from '../../../tests/table-shown'
 
 const thread = () => ({
   id: 'white',
@@ -14,6 +15,9 @@ const thread = () => ({
   minimum_quantity: 20.5,
   supply_type_id: 'thread',
   remaining: 12,
+  type_name: 'Benang',
+  last_price: 12_000,
+  last_purchased_on: '2026-12-20',
   level: 'low',
   archived_at: null,
 })
@@ -27,6 +31,7 @@ const purchase = {
   supplier_name: 'Toko Kain',
   purchased_on: '2026-12-20',
   payment: 'credit',
+  price_per_unit: 12_000,
   total_price: 1_440_000,
   voided_at: null as string | null,
 }
@@ -63,6 +68,18 @@ it('lists supplies with a warning when they run low', async () => {
       only_type_ids: ['thread'],
     }),
   )
+})
+
+it('compares supplies and their purchases in a table', async () => {
+  localStorage.setItem('maryam-list-view:rina', 'table')
+  const { user } = open('/supplies')
+  const supplies = await tableShown('Alat')
+  expect(supplies.rows[0]?.name).toContain('Menipis')
+  expect(supplies.rows[0]?.cells).toEqual(['12 roll', '20,5', '12.000', '20 Des 2026'])
+  await user.click(screen.getByRole('link', { name: 'Benang putih' }))
+  const purchases = await tableShown('Pembelian alat')
+  expect(purchases.rows[0]?.cells.slice(2)).toEqual(['120 roll', '12.000', '1.440.000'])
+  expect(purchases.rows[1]?.name).toContain('Dibatalkan')
 })
 
 it('adds a supply without a minimum', async () => {

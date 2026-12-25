@@ -19,7 +19,7 @@ const sections: Record<SectionId, Section> = {
   },
   supplies: {
     icon: 'spool',
-    pages: ['supplies', 'supplyPurchases'],
+    pages: ['supplies', 'supplyPurchases', 'supplyUsages'],
     actions: ['buySupply', 'useSupply'],
   },
   suppliers: { icon: 'shop', pages: ['suppliers'] },

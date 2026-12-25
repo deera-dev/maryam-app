@@ -9,6 +9,7 @@ export const fakeFabric = (id: string, name: string, unit = 'yard') => ({
   vendor_code: null,
   short_code: name.slice(0, 3).toUpperCase(),
   remaining: 18,
+  colors: [],
   archived_at: null as string | null,
   fabric_colorways: [],
 })

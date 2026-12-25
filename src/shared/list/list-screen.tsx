@@ -3,20 +3,19 @@ import type { ReactNode } from 'react'
 import { cn } from '@/shared/cn'
 import type { IconName } from '@/shared/icons/shapes'
 import { messages } from '@/shared/messages'
-import {
-  cardClasses,
-  cardListClasses,
-  tileListClasses,
-} from '@/shared/records/record-row'
 import { RetryMessage } from '@/shared/retry-message'
 import { ScreenHeader } from '@/shared/screen-header'
 import { Button } from '@/shared/ui/button'
 import { EmptyList } from './empty-list'
+import { ListRows } from './list-rows'
+import type { ListTable } from './list-table'
 import { ActiveFilters, FilterSheet, SortSheet } from './list-tools'
 import { MoreRows } from './more-rows'
 import { RowSkeleton } from './row-skeleton'
 import { SearchField } from './search-field'
+import { TableSwitch } from './table-switch'
 import { type ChosenFilters, type ListFilter, useListChoices } from './use-list-choices'
+import { useListView } from './use-list-view'
 import { pageSize, useRows } from './use-rows'
 
 const floatingClasses =
@@ -46,7 +45,9 @@ type ListScreenProps<
   loadPage: (page: ListPage<Sort, FilterId>) => Promise<Row[]>
   empty: ReactNode
   action?: ReactNode
+  tools?: ReactNode
   top?: ReactNode
+  table?: ListTable<Row, NoInfer<Sort>>
   isGrid?: boolean
   children: (row: Row) => ReactNode
 }
@@ -67,7 +68,9 @@ export function ListScreen<
   loadPage,
   empty,
   action,
+  tools,
   top,
+  table,
   isGrid = false,
   children,
 }: ListScreenProps<Row, Sort, FilterId>) {
@@ -78,6 +81,7 @@ export function ListScreen<
   })
   const { search, chosen, changeSearch, clearFilters } = choices
   const sort = choices.sort as Sort
+  const { isTable, changeView } = useListView()
   const list = useRows<Row>({
     queryKey: [...queryKey, { search, sort, chosen }],
     loadPage: (afterId) =>
@@ -102,6 +106,8 @@ export function ListScreen<
       <div className="flex flex-wrap gap-2">
         <FilterSheet {...filterProps} />
         <SortSheet sorts={sorts} chosen={sort} onChange={choices.changeSort} />
+        {table ? <TableSwitch isTable={isTable} onChange={changeView} /> : null}
+        {tools}
       </div>
       <ActiveFilters {...filterProps} />
       {action ? <div className={floatingClasses}>{action}</div> : null}
@@ -127,17 +133,17 @@ export function ListScreen<
         <EmptyList icon={icon}>{empty}</EmptyList>
       ) : null}
       {rows && rows.length > 0 ? (
-        <ul
-          aria-label={title}
-          aria-busy={list.isPlaceholderData}
-          className={isGrid ? tileListClasses : cardListClasses}
+        <ListRows
+          label={title}
+          rows={rows}
+          isBusy={list.isPlaceholderData}
+          table={isTable ? table : null}
+          sort={sort}
+          onSort={choices.changeSort}
+          isGrid={isGrid}
         >
-          {rows.map((row) => (
-            <li key={row.id} className={isGrid ? 'flex min-w-0' : cardClasses}>
-              {children(row)}
-            </li>
-          ))}
-        </ul>
+          {children}
+        </ListRows>
       ) : null}
       <MoreRows {...list} />
     </section>

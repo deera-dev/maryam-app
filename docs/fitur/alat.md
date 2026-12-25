@@ -22,5 +22,7 @@ Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, si
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
 - **Alat:** cari nama, kode. Filter jenis, aktif atau arsip, stok menipis. Urutkan nama, sisa paling sedikit, terbaru.
 - **Pembelian alat:** cari nomor, nama alat, supplier. Filter supplier, tanggal, tunai atau tempo. Urutkan tanggal, total.
+- **Pemakaian alat:** cari nama alat, kode model. Filter tanggal. Urutkan tanggal, jumlah, modal.
+- Ketiganya ada di menu Alat: Alat, Pembelian alat, dan Pemakaian alat.
 
 Selesai kalau pemakaian alat masuk ke modal kode model dan pembelian masuk ke keuangan.
