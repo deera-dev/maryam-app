@@ -1,20 +1,10 @@
-import { FunctionsHttpError } from '@supabase/supabase-js'
 import type { z } from 'zod'
+import { callFunction } from '@/lib/call-function'
 import type { AppClient } from '@/lib/supabase'
 import type { StaffBrand } from '@/shared/current-staff'
 import type { signInRules, signUpRules } from './form-rules'
 
 const defaultIdleMinutes = 12 * 60
-
-async function callFunction(client: AppClient, name: string, body: object) {
-  const { data, error } = await client.functions.invoke(name, { body })
-  if (error instanceof FunctionsHttpError) {
-    const refusal = await error.context.json().catch(() => null)
-    throw Object.assign(new Error(`${name} refused`), { code: refusal?.error })
-  }
-  if (error) throw error
-  return data
-}
 
 export async function signIn(
   client: AppClient,

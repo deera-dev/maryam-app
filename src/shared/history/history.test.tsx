@@ -30,6 +30,7 @@ const tables = {
       price: { label: 'Harga', show: (value: unknown) => `Rp ${value}` },
       supplier_id: { label: 'Supplier' },
       is_sold_out: { label: 'Habis' },
+      checked_at: { label: 'Sudah dicek', labelOnly: true },
     },
   },
 }
@@ -58,6 +59,14 @@ it.each<[string, Partial<HistoryEntry>, string[]]>([
     'a column without a label, never its technical name',
     { before_data: { internal_flag: 1 }, after_data: { internal_flag: 2 } },
     ['Data lain diubah'],
+  ],
+  [
+    'a moment that only needs its name',
+    {
+      before_data: { checked_at: null },
+      after_data: { checked_at: '2026-12-24T07:20:00Z' },
+    },
+    ['Sudah dicek'],
   ],
   [
     'archiving',

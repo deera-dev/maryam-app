@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, Plus } from 'lucide-react'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { formatDay } from '@/shared/format'
@@ -8,6 +8,7 @@ import type { ListFilter } from '@/shared/list/use-list-choices'
 import { Loading } from '@/shared/loading'
 import { messages } from '@/shared/messages'
 import { RetryMessage } from '@/shared/retry-message'
+import { Button } from '@/shared/ui/button'
 import { listStaff, type StaffFilter, type StaffListRow } from './staff-requests'
 import { describeRoles, StaffStatus, staffName, toOptions } from './staff-status'
 import { useStores } from './use-stores'
@@ -40,6 +41,7 @@ export function StaffPage() {
       key={brand.id}
       screen="staff"
       title={messages.staff.title}
+      action={brand.is_owner ? <CreateStaffLink /> : null}
       searchLabel={messages.staff.search}
       sorts={messages.staff.sorts}
       filters={filters.filter(({ options }) => options.length > 0)}
@@ -49,6 +51,17 @@ export function StaffPage() {
     >
       {(staff) => <StaffRow staff={staff} />}
     </ListScreen>
+  )
+}
+
+function CreateStaffLink() {
+  return (
+    <Button asChild className="self-start">
+      <Link to="/staff/new">
+        <Plus aria-hidden className="size-5" />
+        {messages.staff.create}
+      </Link>
+    </Button>
   )
 }
 

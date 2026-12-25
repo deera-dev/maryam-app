@@ -22,7 +22,11 @@ export type HistoryEntry = Omit<
   permission_granted_by: string | null
 }
 
-type HistoryColumn = { label: string; show?: (value: unknown) => string }
+type HistoryColumn = {
+  label: string
+  show?: (value: unknown) => string
+  labelOnly?: boolean
+}
 
 export type HistoryTables = Record<
   string,
@@ -75,6 +79,10 @@ export function describeEntry(entry: HistoryEntry, tables: HistoryTables): strin
   if (wholeRecord) lines.push(wholeRecord)
   for (const [name, column] of Object.entries(table.columns)) {
     if (!(name in after)) continue
+    if (column.labelOnly) {
+      lines.push(column.label)
+      continue
+    }
     const values = [before[name], after[name]].map((value) =>
       showValue(value, column, entry.names),
     )

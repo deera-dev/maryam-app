@@ -2,10 +2,9 @@ import { type FormEvent, useState } from 'react'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { messages } from '@/shared/messages'
 import { Button } from '@/shared/ui/button'
-import { ChoiceChips } from '@/shared/ui/choice-chips'
 import { FormError } from '@/shared/ui/form-error'
+import { AccessFields } from './access-fields'
 import { type StaffAccess, type StaffDetail, saveStaffAccess } from './staff-requests'
-import { toOptions } from './staff-status'
 import { announce, useStaffChange } from './use-staff-change'
 
 type StaffAccessFormProps = {
@@ -40,11 +39,6 @@ export function StaffAccessForm({ staff, stores }: StaffAccessFormProps) {
   const reason = readOnlyReason(staff)
   const disabled = reason !== null
 
-  function choose<Part extends keyof StaffAccess>(part: Part) {
-    return (values: string[]) =>
-      setAccess((current) => ({ ...current, [part]: values as StaffAccess[Part] }))
-  }
-
   function submit(event: FormEvent) {
     event.preventDefault()
     save.mutate(access)
@@ -53,33 +47,14 @@ export function StaffAccessForm({ staff, stores }: StaffAccessFormProps) {
   return (
     <form onSubmit={submit} className="flex max-w-xl flex-col gap-6">
       {reason ? <p>{reason}</p> : null}
-      <ChoiceChips
-        label={messages.staff.roles}
-        options={toOptions(messages.role)}
-        chosen={access.roles}
-        onChange={choose('roles')}
+      <AccessFields
+        access={access}
+        onChange={setAccess}
+        stores={stores}
         disabled={disabled}
-        hint={staff.is_owner ? messages.staff.ownerHint : undefined}
+        isOwner={staff.is_owner}
+        canGivePermissions={staff.can_give_permissions}
       />
-      {stores.length > 0 ? (
-        <ChoiceChips
-          label={messages.staff.stores}
-          options={stores}
-          chosen={access.location_ids}
-          onChange={choose('location_ids')}
-          disabled={disabled}
-        />
-      ) : null}
-      {staff.is_owner ? null : (
-        <ChoiceChips
-          label={messages.staff.permissions}
-          options={toOptions(messages.permission)}
-          chosen={access.permissions}
-          onChange={choose('permissions')}
-          disabled={disabled || !staff.can_give_permissions}
-          hint={staff.can_give_permissions ? undefined : messages.staff.permissionsHint}
-        />
-      )}
       <FormError error={save.error} />
       {disabled ? null : (
         <Button type="submit" pending={save.isPending}>

@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { Link, useParams } from '@tanstack/react-router'
-import { ChevronLeft } from 'lucide-react'
+import { useParams } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { formatDay } from '@/shared/format'
@@ -9,9 +8,10 @@ import { Loading } from '@/shared/loading'
 import { messages } from '@/shared/messages'
 import { RetryMessage } from '@/shared/retry-message'
 import { ScreenMessage } from '@/shared/screen-message'
-import { Button } from '@/shared/ui/button'
 import { Tabs } from '@/shared/ui/tabs'
+import { BackToList } from './back-to-list'
 import { ChangeStaffStatus } from './close-staff'
+import { SetPassword } from './set-password'
 import { StaffAccessForm } from './staff-access-form'
 import { staffHistoryTables } from './staff-history'
 import { getStaff } from './staff-requests'
@@ -78,7 +78,10 @@ export function StaffDetailPage() {
                   staff={staff.data}
                   stores={stores.data}
                 />
-                <ChangeStaffStatus staff={staff.data} />
+                <div className="flex flex-col items-start gap-3">
+                  <SetPassword staff={staff.data} />
+                  <ChangeStaffStatus staff={staff.data} />
+                </div>
               </div>
             ),
           },
@@ -97,16 +100,5 @@ export function StaffDetailPage() {
         ]}
       />
     </section>
-  )
-}
-
-function BackToList() {
-  return (
-    <Button asChild variant="link" size="inline" className="self-start">
-      <Link to="/staff">
-        <ChevronLeft aria-hidden className="size-5" />
-        {messages.staff.title}
-      </Link>
-    </Button>
   )
 }

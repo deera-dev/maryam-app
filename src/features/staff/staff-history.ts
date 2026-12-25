@@ -21,6 +21,7 @@ export const staffHistoryTables: HistoryTables = {
         label: messages.staff.statusLabel,
         show: nameFrom(messages.staff.status),
       },
+      password_reset_at: { label: text.passwordSet, labelOnly: true },
     },
   },
   company_owners: { added: text.ownerGiven, removed: text.ownerTaken, columns: {} },

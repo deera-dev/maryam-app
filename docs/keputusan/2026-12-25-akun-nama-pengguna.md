@@ -17,6 +17,10 @@
 
 **Ganti kata sandi staf:** Edge Function `set-staff-password`. Semua sesi staf itu berakhir. Waktunya dicatat di `staff.password_reset_at`, jadi muncul di riwayat, tanpa kata sandinya. Dicatat sebelum kata sandinya diganti: lebih baik ada catatan yang gagal daripada penggantian tanpa catatan. Owner tidak bisa mengganti kata sandi owner lain. Caranya ada di runbook.
 
+**Layarnya di Staf:** tombol "Buat akun" di daftar Staf, dan "Ganti kata sandi" di detail staf. Dua-duanya hanya terlihat oleh owner. Akun yang sudah ditutup juga hanya bisa dibuka lagi oleh owner, jadi tombolnya tidak tampil untuk admin.
+
+**Kata sandi tidak pernah ditampilkan atau disimpan setelah dikirim:** isian yang gagal tetap ada selama formnya terbuka, lalu hilang. Kata sandi tidak masuk draf, riwayat, catatan error, atau penyimpanan HP.
+
 **Yang disadari:** owner tahu kata sandi pertama staf yang dibuatkannya. Staf belum bisa mengganti kata sandinya sendiri dari aplikasi.
 
 **Pilihan lain:** memakai nama pengguna sebagai alamat, misal `rina@staff.invalid`. Tidak dipakai, karena mudah ditebak dan harus ikut diganti kalau nama penggunanya berubah.
