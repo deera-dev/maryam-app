@@ -128,6 +128,7 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 - Draf di tabel `form_drafts`, bisa dibuka staf yang perannya boleh membuka fitur itu. Kolom rahasia ikut izin. Tidak ada draf di localStorage.
 - Satu orang mengisi dalam satu waktu: tanda "Sedang diisi oleh" dan tombol Ambil alih.
 - Tanpa kata sandi di draf. Satu komponen draf dipakai ulang di semua formulir.
+- Formulir baru didaftarkan di `private.draft_forms` (peran dan isian rahasia). Fungsi simpannya memanggil `private.finish_draft()` di transaksi yang sama.
 
 ## Loading
 - Daftar dan halaman: skeleton. Tombol: putaran kecil di dalam tombol. Pindah halaman: garis tipis di atas.

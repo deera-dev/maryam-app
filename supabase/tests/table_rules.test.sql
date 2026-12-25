@@ -66,7 +66,7 @@ select is_empty(
        and t.relname not in ('audit_log', 'document_numbers')
        and not exists (
          select 1 from pg_trigger g
-         where g.tgrelid = t.oid and g.tgfoid = 'private.write_audit_log'::regproc
+         where g.tgrelid = t.oid and g.tgfoid in ('private.write_audit_log'::regproc, 'private.write_draft_log'::regproc)
            and g.tgtype & 28 = 28 and g.tgenabled = 'O'
        ) $$,
   'every business table records its history'
