@@ -6,11 +6,12 @@ Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan
 
 Dipakai: admin produksi. Minggu 5.
 
-- Upah dihitung otomatis dari setoran, tergantung penyebab reject (keputusan Denny, 20 Des 2026):
-  - Barang lolos dibayar.
-  - Reject bukan salah jahit (noda kain, salah potong) tetap dibayar.
-  - Reject salah jahit tidak dibayar dulu. Barang dikembalikan untuk diperbaiki dan dibayar saat setor ulang dan lolos.
-- **[Default]** Kalau reject salah jahit baru ketahuan di finishing: barang dikembalikan ke penjahit lewat serah terima. Kalau upahnya belum dibayar, barang itu tidak masuk upah. Kalau sudah dibayar, upahnya dipotong di periode berikutnya dan dibayar lagi saat lolos setelah diperbaiki.
+- Upah dihitung otomatis dari kartu yang disetor, ikut cara Doubleco (keputusan Denny, 25 Des 2026, menggantikan keputusan 20 Des 2026):
+  - Kartu yang sudah disetor dibayar penuh Sabtu itu, walau belum diperiksa.
+  - Rusak yang masih bisa diperbaiki kembali ke penjahit yang sama, tanpa tambahan upah.
+  - Rusak permanen karena salah jahit jadi usulan potongan: jumlah rusak × upah di kartu. Owner memutuskan dipotong atau tidak. Yang dipotong masuk gajian berikutnya.
+  - **[Default]** Rusak permanen yang bukan salah jahit (noda kain, salah potong) tidak jadi usulan potongan.
+- Rusak yang baru ketahuan di finishing memakai aturan yang sama, walau upahnya sudah dibayar.
 - Laporan reject per penyebab dan per penjahit, supaya om bisa melihat misalnya banyak masalah dari kain supplier tertentu.
 - Upah borongan (penjahit dan finishing) dibayar mingguan, setiap Sabtu (keputusan Denny, 20 Des 2026). **[Default]** Hari tutup upah bisa diganti di pengaturan brand.
 - **[Saran]** Pengaman: setiap setoran dan hasil kerja hanya bisa dibayar tepat sekali, karena saat dibayar barisnya ditandai dengan nomor nota upah. Kalau ada yang perlu dibayar sebelum Sabtu, admin tetap bisa membayar lebih awal. Aplikasi mengambil semua setoran yang belum dibayar sampai hari itu, dan sisanya masuk ke Sabtu berikutnya.
@@ -21,8 +22,8 @@ Dipakai: admin produksi. Minggu 5.
 - Nota upah PDF untuk penjahit.
 
 ```
-upah periode     = Σ ((lolos + reject bukan salah jahit) × upah per pcs kode model)
-dibayar          = upah periode + Σ tambahan manual − Σ potongan manual − potongan kasbon
+upah periode     = Σ (pcs di kartu yang disetor × upah per pcs di kartu)
+dibayar          = upah periode + Σ tambahan manual − Σ potongan manual − Σ potongan rusak yang disetujui owner − potongan kasbon
 sisa kasbon      = Σ kasbon − Σ potongan − Σ pelunasan
 ```
 

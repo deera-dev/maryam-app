@@ -46,8 +46,8 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Serahkan / Terima | `hand_over` / `receive` | Dua tekan saat barang pindah tahap |
 | Setor | `sewing_submission` | Penjahit mengembalikan barang yang sudah dijahit |
 | Reject | `reject` | Barang gagal cek, dicatat dengan alasan |
-| Salah jahit | `is_sewing_fault = true` | Penyebab reject dari penjahit. Barang diperbaiki dulu, dibayar setelah lolos |
-| Bukan salah jahit | `is_sewing_fault = false` | Penyebab reject dari kain atau potongan. Upah tetap dibayar |
+| Salah jahit | `is_sewing_fault = true` | Penyebab reject dari penjahit. Yang rusak permanen bisa dipotong dari upah kalau owner setuju |
+| Bukan salah jahit | `is_sewing_fault = false` | Penyebab reject dari kain atau potongan. Tidak dipotong dari upah |
 | Lolos | `passed` | Barang yang lulus cek finishing |
 | Finishing | `finishing` | Pekerjaan setelah jahit: buang benang, gosok, label, lipat, seri, pasang kancing, packing |
 | Pekerjaan finishing | `finishing_task` | Satu jenis kerja finishing dengan harga borongan per pcs |
