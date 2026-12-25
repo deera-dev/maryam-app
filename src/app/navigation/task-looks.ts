@@ -24,6 +24,7 @@ export const taskLooks: Record<TaskId, TaskLook> = {
   handToSewing: { icon: 'sewingMachine', cloth: 6 },
   handToTailor: { icon: 'needle', cloth: 1 },
   receiveSewing: { icon: 'gown', cloth: 5 },
+  workers: { icon: 'people', cloth: 6 },
   payWages: { icon: 'coins', cloth: 3 },
   recordFinishing: { icon: 'iron', cloth: 2 },
   handToWarehouse: { icon: 'warehouse', cloth: 3 },

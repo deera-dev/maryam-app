@@ -1948,6 +1948,129 @@ export type Database = {
           },
         ]
       }
+      worker_payment_accounts: {
+        Row: {
+          account_holder: string
+          account_number: string
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: Database['public']['Enums']['payment_account_kind']
+          provider: string
+          replaced_at: string | null
+          worker_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_holder: string
+          account_number: string
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind: Database['public']['Enums']['payment_account_kind']
+          provider: string
+          replaced_at?: string | null
+          worker_id: string
+        }
+        Update: {
+          account_holder?: string
+          account_number?: string
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: Database['public']['Enums']['payment_account_kind']
+          provider?: string
+          replaced_at?: string | null
+          worker_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'worker_payment_accounts_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'worker_payment_accounts_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'worker_payment_accounts_worker_id_brand_id_fkey'
+            columns: ['worker_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'workers'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      workers: {
+        Row: {
+          archived_at: string | null
+          brand_id: string
+          code: string
+          created_at: string
+          created_by: string | null
+          does_finishing: boolean
+          does_sewing: boolean
+          id: string
+          makes_samples: boolean
+          name: string
+          note: string | null
+          phone: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          brand_id: string
+          code: string
+          created_at?: string
+          created_by?: string | null
+          does_finishing?: boolean
+          does_sewing?: boolean
+          id?: string
+          makes_samples?: boolean
+          name: string
+          note?: string | null
+          phone?: string | null
+        }
+        Update: {
+          archived_at?: string | null
+          brand_id?: string
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          does_finishing?: boolean
+          does_sewing?: boolean
+          id?: string
+          makes_samples?: boolean
+          name?: string
+          note?: string | null
+          phone?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'workers_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'workers_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -1992,6 +2115,20 @@ export type Database = {
       }
       close_staff: { Args: { reason?: string; staff_id: string }; Returns: undefined }
       discard_draft: { Args: { draft_id: string; editing_key: string }; Returns: string }
+      find_similar_workers: {
+        Args: {
+          account_number?: string
+          brand_id: string
+          name?: string
+          worker_id?: string
+        }
+        Returns: {
+          id: string
+          resemblance: Database['public']['Enums']['worker_resemblance']
+          worker_code: string
+          worker_name: string
+        }[]
+      }
       finish_daily_summary: { Args: { until: string }; Returns: undefined }
       finish_password_change: { Args: { user_id: string }; Returns: undefined }
       finish_sign_in: {
@@ -2401,6 +2538,27 @@ export type Database = {
           voided_at: string
         }[]
       }
+      list_workers: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_kinds?: Database['public']['Enums']['work_kind'][]
+          only_statuses?: Database['public']['Enums']['master_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['worker_sort']
+        }
+        Returns: {
+          archived_at: string
+          code: string
+          does_finishing: boolean
+          does_sewing: boolean
+          id: string
+          makes_samples: boolean
+          name: string
+          phone: string
+        }[]
+      }
       my_account: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -2682,6 +2840,26 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_worker: {
+        Args: {
+          account_holder?: string
+          account_kind?: Database['public']['Enums']['payment_account_kind']
+          account_number?: string
+          brand_id: string
+          code: string
+          does_finishing: boolean
+          does_sewing: boolean
+          draft_id?: string
+          editing_key?: string
+          makes_samples: boolean
+          name: string
+          note: string
+          phone: string
+          provider?: string
+          worker_id: string
+        }
+        Returns: undefined
+      }
       set_cash_account_archived: {
         Args: { archived: boolean; cash_account_id: string }
         Returns: undefined
@@ -2732,6 +2910,10 @@ export type Database = {
         Args: { archived: boolean; supply_id: string }
         Returns: undefined
       }
+      set_worker_archived: {
+        Args: { archived: boolean; worker_id: string }
+        Returns: undefined
+      }
       start_draft: {
         Args: {
           brand_id: string
@@ -2772,6 +2954,7 @@ export type Database = {
       money_source: 'purchase'
       name_list: 'fabric_types' | 'colors' | 'supply_types'
       name_sort: 'name' | 'newest'
+      payment_account_kind: 'bank' | 'e_wallet'
       problem_report_source: 'app' | 'whatsapp' | 'daily_lead'
       problem_report_status: 'new' | 'in_progress' | 'done'
       product_model_sort: 'newest' | 'oldest' | 'code' | 'pieces'
@@ -2801,6 +2984,9 @@ export type Database = {
       supply_sort: 'name' | 'least_stock' | 'newest'
       supply_unit: 'roll' | 'piece' | 'pack' | 'dozen' | 'box' | 'kilogram' | 'meter'
       waiting_kind: 'staff_approval'
+      work_kind: 'sewing' | 'finishing' | 'samples'
+      worker_resemblance: 'name' | 'account_number'
+      worker_sort: 'code' | 'name' | 'newest'
     }
     CompositeTypes: {
       [_ in never]: never
@@ -2938,6 +3124,7 @@ export const Constants = {
       money_source: ['purchase'],
       name_list: ['fabric_types', 'colors', 'supply_types'],
       name_sort: ['name', 'newest'],
+      payment_account_kind: ['bank', 'e_wallet'],
       problem_report_source: ['app', 'whatsapp', 'daily_lead'],
       problem_report_status: ['new', 'in_progress', 'done'],
       product_model_sort: ['newest', 'oldest', 'code', 'pieces'],
@@ -2968,6 +3155,9 @@ export const Constants = {
       supply_sort: ['name', 'least_stock', 'newest'],
       supply_unit: ['roll', 'piece', 'pack', 'dozen', 'box', 'kilogram', 'meter'],
       waiting_kind: ['staff_approval'],
+      work_kind: ['sewing', 'finishing', 'samples'],
+      worker_resemblance: ['name', 'account_number'],
+      worker_sort: ['code', 'name', 'newest'],
     },
   },
 } as const

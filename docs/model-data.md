@@ -19,7 +19,7 @@ Draf awal. Kolom detail ditentukan saat modulnya dibangun, lalu file ini diperba
 |---|---|---|
 | Dasar (sudah dibuat) | `companies`, `company_owners`, `company_developers`, `brands`, `brand_settings`, `locations`, `staff`, `staff_brand_roles`, `sizes` | Owner di tingkat perusahaan, lihat bagian Tabel dasar |
 | Izin (sudah dibuat) | `staff_permissions` (staff_id, brand_id, permission, granted_by, granted_at) | Izin: `view_cost`, `edit_price`, `void_transaction`, `view_salary`. Hanya owner yang boleh menulis |
-| Master | **[Saran]** `reject_reasons` (name, is_sewing_fault boolean), `suppliers`, `fabrics`, `fabric_types`, `colors`, `supplies`, `cutters`, `tailors` **[Saran: digabung jadi `workers` dengan `work_type` `sewing` atau `finishing`]**, `finishing_tasks`, `finishing_rates` (finishing_task_id, product_model_id opsional, rate, effective_from), **[Saran]** `sewing_rates` (product_model_id, rate, effective_from), `product_models`, `fiscal_periods` (sudah dibuat) | `fabrics` dan warnanya di `fabric_colorways`: lihat bagian Bahan dan pembelian. `cutters`: inisial unik per brand |
+| Master | **[Saran]** `reject_reasons` (name, is_sewing_fault boolean), `suppliers`, `fabrics`, `fabric_types`, `colors`, `supplies`, `cutters`, `workers` (sudah dibuat), `finishing_tasks`, `finishing_rates` (finishing_task_id, product_model_id opsional, rate, effective_from), **[Saran]** `sewing_rates` (product_model_id, rate, effective_from), `product_models`, `fiscal_periods` (sudah dibuat) | `fabrics` dan warnanya di `fabric_colorways`: lihat bagian Bahan dan pembelian. `cutters`: inisial unik per brand |
 | Bahan | `purchases`, `fabric_lots`, `fabric_usages` (sudah dibuat) | `fabric_lots`: satu baris per warna per pembelian. `fabric_usages` selalu menyimpan lot asal |
 | Alat | `purchases` (sama dengan bahan), `supply_lots` (sudah dibuat), `supply_usages` | `supply_usages` per kode model, selalu menyimpan lot asal |
 | Produksi | `cutting_results` (sudah dibuat), `sewing_dispatches`, `sewing_submissions`, `finishing_batches`, `finishing_work_logs` (product_model_id, finishing_task_id, worker_id, quantity, rate saat itu) | `sewing_dispatches` punya surat jalan. `sewing_submissions` dan `finishing_batches` mencatat reject dan alasan |
@@ -92,6 +92,15 @@ Sisa per lot dihitung di view `private.fabric_stock` dan `private.supply_stock`.
 | `fabric_usages` | `product_model_id`, `fabric_lot_id`, `quantity` | Gudang bahan, tukang potong, keuangan, admin, owner | `record_cutting` |
 
 Aturannya di `docs/keputusan/2026-12-25-potong-dan-kode-model.md`.
+
+## Pekerja
+
+| Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
+|---|---|---|---|
+| `workers` | `code` (unik di antara yang tidak diarsip), `name`, `phone`, `note`, `does_sewing`, `does_finishing`, `makes_samples` | Jahit, keuangan, admin, owner | `save_worker`, `set_worker_archived`: jahit, admin, owner |
+| `worker_payment_accounts` | `worker_id`, `kind` (`bank`, `e_wallet`), `provider`, `account_number`, `account_holder`, `replaced_at` (kosong untuk yang berlaku) | Jahit, keuangan, admin, owner | `save_worker` |
+
+Aturannya di `docs/keputusan/2026-12-25-pekerja-borongan.md`.
 
 ## Kode model
 
