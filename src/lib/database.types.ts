@@ -16,6 +16,7 @@ export type Database = {
           document_number: string | null
           id: number
           occurred_at: string
+          parent_id: string | null
           permission_granted_by: string | null
           permission_id: string | null
           reason: string | null
@@ -35,6 +36,7 @@ export type Database = {
           document_number?: string | null
           id?: never
           occurred_at?: string
+          parent_id?: string | null
           permission_granted_by?: string | null
           permission_id?: string | null
           reason?: string | null
@@ -53,6 +55,7 @@ export type Database = {
           document_number?: string | null
           id?: never
           occurred_at?: string
+          parent_id?: string | null
           permission_granted_by?: string | null
           permission_id?: string | null
           reason?: string | null
@@ -656,6 +659,66 @@ export type Database = {
           },
         ]
       }
+      staff_locations: {
+        Row: {
+          brand_id: string
+          company_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          location_id: string
+          staff_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          location_id: string
+          staff_id: string
+        }
+        Update: {
+          brand_id?: string
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          location_id?: string
+          staff_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'staff_locations_brand_id_company_id_fkey'
+            columns: ['brand_id', 'company_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id', 'company_id']
+          },
+          {
+            foreignKeyName: 'staff_locations_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'staff_locations_location_id_brand_id_fkey'
+            columns: ['location_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'locations'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'staff_locations_staff_id_company_id_fkey'
+            columns: ['staff_id', 'company_id']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id', 'company_id']
+          },
+        ]
+      }
       staff_permissions: {
         Row: {
           brand_id: string
@@ -714,6 +777,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      approve_staff: {
+        Args: {
+          brand_id: string
+          location_ids?: string[]
+          permissions?: Database['public']['Enums']['staff_permission'][]
+          roles: Database['public']['Enums']['staff_role'][]
+          staff_id: string
+        }
+        Returns: undefined
+      }
       begin_sign_in: {
         Args: { ip_address: string; username: string }
         Returns: {
@@ -721,10 +794,29 @@ export type Database = {
           email: string
         }[]
       }
+      close_staff: { Args: { reason?: string; staff_id: string }; Returns: undefined }
       discard_draft: { Args: { draft_id: string; editing_key: string }; Returns: string }
       finish_sign_in: {
         Args: { ip_address: string; username: string }
         Returns: undefined
+      }
+      get_staff: {
+        Args: { brand_id: string; staff_id: string }
+        Returns: {
+          can_change_access: boolean
+          can_change_status: boolean
+          can_give_permissions: boolean
+          created_at: string
+          full_name: string
+          id: string
+          is_owner: boolean
+          location_ids: string[]
+          permissions: Database['public']['Enums']['staff_permission'][]
+          phone: string
+          roles: Database['public']['Enums']['staff_role'][]
+          status: Database['public']['Enums']['staff_status']
+          username: string
+        }[]
       }
       is_username_available: { Args: { username: string }; Returns: boolean }
       leave_draft: {
@@ -742,6 +834,48 @@ export type Database = {
           record_id: string
           started_by_name: string
           updated_at: string
+        }[]
+      }
+      list_record_history: {
+        Args: {
+          after_id?: number
+          page_size?: number
+          record_id: string
+          table_name: string
+        }
+        Returns: {
+          action: Database['public']['Enums']['audit_action']
+          after_data: Json
+          before_data: Json
+          hidden_columns: string[]
+          id: number
+          names: Json
+          occurred_at: string
+          permission_granted_by: string
+          reason: string
+          source_table: string
+          staff_name: string
+        }[]
+      }
+      list_staff: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_location_ids?: string[]
+          only_roles?: Database['public']['Enums']['staff_role'][]
+          only_statuses?: Database['public']['Enums']['staff_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['staff_sort']
+        }
+        Returns: {
+          created_at: string
+          full_name: string
+          id: string
+          is_owner: boolean
+          roles: Database['public']['Enums']['staff_role'][]
+          status: Database['public']['Enums']['staff_status']
+          username: string
         }[]
       }
       my_account: {
@@ -803,6 +937,10 @@ export type Database = {
         }
         Returns: string
       }
+      reopen_staff: {
+        Args: { staff_id: string }
+        Returns: Database['public']['Enums']['staff_status']
+      }
       report_problem: {
         Args: {
           brand_id: string
@@ -815,6 +953,16 @@ export type Database = {
       save_draft: {
         Args: { content?: Json; draft_id: string; editing_key: string }
         Returns: string
+      }
+      set_staff_access: {
+        Args: {
+          brand_id: string
+          location_ids?: string[]
+          permissions?: Database['public']['Enums']['staff_permission'][]
+          roles: Database['public']['Enums']['staff_role'][]
+          staff_id: string
+        }
+        Returns: undefined
       }
       start_draft: {
         Args: {
@@ -852,6 +1000,7 @@ export type Database = {
         | 'cashier'
         | 'distribution'
         | 'finance'
+      staff_sort: 'name' | 'newest' | 'oldest'
       staff_status: 'pending' | 'active' | 'closed'
       waiting_kind: 'staff_approval'
     }
@@ -995,6 +1144,7 @@ export const Constants = {
         'distribution',
         'finance',
       ],
+      staff_sort: ['name', 'newest', 'oldest'],
       staff_status: ['pending', 'active', 'closed'],
       waiting_kind: ['staff_approval'],
     },
