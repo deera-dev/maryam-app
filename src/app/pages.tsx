@@ -1,6 +1,6 @@
 import { type ErrorComponentProps, Link } from '@tanstack/react-router'
 import { messages } from '@/shared/messages'
-import { RetryMessage } from '@/shared/retry-message'
+import { RetryPage } from '@/shared/retry-message'
 import { ScreenMessage } from '@/shared/screen-message'
 import { Button } from '@/shared/ui/button'
 
@@ -18,5 +18,5 @@ export function ErrorPage({
   error,
   reset,
 }: Pick<ErrorComponentProps, 'error' | 'reset'>) {
-  return <RetryMessage error={error} onRetry={reset} />
+  return <RetryPage error={error} onRetry={reset} />
 }

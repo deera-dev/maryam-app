@@ -3,9 +3,9 @@ import { Navigate, Outlet } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import { useClient } from '@/lib/supabase'
 import { CurrentStaffProvider, type StaffBrand } from '@/shared/current-staff'
-import { Loading } from '@/shared/loading'
+import { LoadingPage } from '@/shared/loading'
 import { messages } from '@/shared/messages'
-import { RetryMessage } from '@/shared/retry-message'
+import { RetryPage } from '@/shared/retry-message'
 import { ScreenMessage } from '@/shared/screen-message'
 import { useBrandColor } from '@/shared/theme/use-brand-color'
 import { Button } from '@/shared/ui/button'
@@ -18,7 +18,7 @@ import { SignOutButton } from './sign-out-button'
 
 export function AccountGate() {
   const { session } = useSession()
-  if (session === undefined) return <Loading />
+  if (session === undefined) return <LoadingPage />
   if (session === null) return <Navigate to="/sign-in" replace />
   return <AccountStatus userId={session.user.id} />
 }
@@ -32,11 +32,11 @@ function AccountStatus({ userId }: { userId: string }) {
 
   if (account.data === undefined) {
     return account.isError ? (
-      <RetryMessage error={account.error} onRetry={() => account.refetch()}>
+      <RetryPage error={account.error} onRetry={() => account.refetch()}>
         <SignOutButton />
-      </RetryMessage>
+      </RetryPage>
     ) : (
-      <Loading />
+      <LoadingPage />
     )
   }
   if (account.data === null || account.data.status === 'closed') {
@@ -109,5 +109,5 @@ function IdleAccount() {
     signOut('idle')
   }, [signOut])
 
-  return <Loading />
+  return <LoadingPage />
 }

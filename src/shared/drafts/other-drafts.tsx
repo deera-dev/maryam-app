@@ -29,9 +29,9 @@ export function OtherDrafts({ brandId, formName, children }: OtherDraftsProps) {
   return (
     <section className="w-full max-w-md">
       <h2 className="font-semibold text-muted-foreground">{messages.draft.others}</h2>
-      <ul className="mt-1 border-t">
+      <ul className="panel mt-2 overflow-hidden px-4">
         {drafts.data.map(({ id, last_edited_by_name, updated_at }) => (
-          <li key={id} className="border-b">
+          <li key={id} className="border-b last:border-b-0">
             {children(id, `${last_edited_by_name}, ${formatMoment(updated_at)}`)}
           </li>
         ))}

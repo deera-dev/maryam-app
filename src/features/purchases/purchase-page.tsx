@@ -2,10 +2,11 @@ import { useQuery } from '@tanstack/react-query'
 import { useParams } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { RecordHistory } from '@/shared/history/record-history'
-import { Loading } from '@/shared/loading'
+import { LoadingPage } from '@/shared/loading'
 import { messages } from '@/shared/messages'
 import { BackLink } from '@/shared/records/role-only'
-import { RetryMessage } from '@/shared/retry-message'
+import { RetryPage } from '@/shared/retry-message'
+import { ScreenHeader } from '@/shared/screen-header'
 import { ScreenMessage } from '@/shared/screen-message'
 import { StatusBadge } from '@/shared/ui/status-badge'
 import { Tabs } from '@/shared/ui/tabs'
@@ -29,21 +30,19 @@ export function PurchasePage() {
 
   if (purchase.data === undefined) {
     return purchase.isError ? (
-      <RetryMessage error={purchase.error} onRetry={() => purchase.refetch()} />
+      <RetryPage error={purchase.error} onRetry={() => purchase.refetch()} />
     ) : (
-      <Loading />
+      <LoadingPage />
     )
   }
   if (purchase.data === null) {
-    return <ScreenMessage title={messages.settings.notFound}>{back}</ScreenMessage>
+    return <ScreenMessage title={messages.settings.notFound} back={back} />
   }
   return (
-    <section className="flex flex-col gap-5 py-4">
-      {back}
-      <div className="flex flex-col items-start gap-2">
-        <h1 className="font-extrabold text-2xl">{purchase.data.document_number}</h1>
+    <section className="flex flex-col gap-4 pb-6">
+      <ScreenHeader title={purchase.data.document_number} isRecord back={back}>
         {purchase.data.voided_at ? <StatusBadge status="voided" /> : null}
-      </div>
+      </ScreenHeader>
       <Tabs
         tabs={[
           {

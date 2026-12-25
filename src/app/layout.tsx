@@ -4,10 +4,13 @@ import { RouteProgress } from '@/shared/ui/route-progress'
 
 export function Layout() {
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col px-5">
+    <div className="before:satin relative isolate flex min-h-dvh flex-col overflow-x-clip px-5 before:absolute before:top-0 before:left-0 before:-z-20 before:h-36 before:w-screen before:bg-satin lg:px-12">
       <RouteProgress />
-      <header className="flex h-16 items-center border-b">
-        <Link to="/" className="flex h-11 items-center font-extrabold text-xl">
+      <header className="flex h-16 items-center text-on-satin">
+        <Link
+          to="/"
+          className="flex h-11 items-center rounded-control font-display text-xl outline-none focus-visible:ring-[3px] focus-visible:ring-on-satin/70 lg:text-2xl"
+        >
           {messages.app.name}
         </Link>
       </header>

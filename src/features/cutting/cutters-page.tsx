@@ -22,14 +22,15 @@ export function CuttersPage() {
         key={brand.id}
         screen="cutters"
         title={texts.title}
+        icon="scissors"
         searchLabel={texts.search}
         sorts={messages.names.sorts}
         filters={[statusFilter]}
         queryKey={['cutters', brand.id]}
         loadPage={(page) => listCutters(client, brand.id, page)}
-        empty={<p className="py-4">{texts.empty}</p>}
+        empty={texts.empty}
         action={
-          <Button asChild className="self-start">
+          <Button asChild className="sm:self-start">
             <Link to="/settings/cutters/new">
               <Plus aria-hidden className="size-5" />
               {texts.add}
@@ -45,7 +46,7 @@ export function CuttersPage() {
           >
             <RecordRow
               name={row.name}
-              detail={row.initials}
+              code={row.initials}
               archived={row.archived_at !== null}
             />
           </Link>

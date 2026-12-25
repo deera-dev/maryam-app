@@ -2,10 +2,11 @@ import { useQuery } from '@tanstack/react-query'
 import { useParams } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { RecordHistory } from '@/shared/history/record-history'
-import { Loading } from '@/shared/loading'
+import { LoadingPage } from '@/shared/loading'
 import { messages } from '@/shared/messages'
 import { BackLink, RoleOnly } from '@/shared/records/role-only'
-import { RetryMessage } from '@/shared/retry-message'
+import { RetryPage } from '@/shared/retry-message'
+import { ScreenHeader } from '@/shared/screen-header'
 import { ScreenMessage } from '@/shared/screen-message'
 import { StatusBadge } from '@/shared/ui/status-badge'
 import { Tabs } from '@/shared/ui/tabs'
@@ -35,26 +36,24 @@ function OpenModel() {
 
   if (model.data === undefined) {
     return model.isError ? (
-      <RetryMessage error={model.error} onRetry={() => model.refetch()} />
+      <RetryPage error={model.error} onRetry={() => model.refetch()} />
     ) : (
-      <Loading />
+      <LoadingPage />
     )
   }
   if (model.data === null) {
-    return <ScreenMessage title={messages.settings.notFound}>{back}</ScreenMessage>
+    return <ScreenMessage title={messages.settings.notFound} back={back} />
   }
   const { code, period_name, voided_at, archived_at } = model.data
   return (
-    <section className="flex flex-col gap-5 py-4">
-      {back}
-      <div className="flex flex-col items-start gap-2">
-        <h1 className="max-w-full break-words font-extrabold text-2xl">{code}</h1>
-        <p className="text-muted-foreground">{`${texts.period} ${period_name}`}</p>
+    <section className="flex flex-col gap-4 pb-6">
+      <ScreenHeader title={code} isRecord back={back}>
+        <p>{`${texts.period} ${period_name}`}</p>
         {voided_at ? <StatusBadge status="voided" /> : null}
         {archived_at && !voided_at ? (
           <StatusBadge status="draft" label={messages.settings.status.archived} />
         ) : null}
-      </div>
+      </ScreenHeader>
       <Tabs
         tabs={[
           {

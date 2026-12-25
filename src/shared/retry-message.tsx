@@ -10,10 +10,26 @@ type RetryMessageProps = {
   children?: ReactNode
 }
 
-export function RetryMessage({ error, onRetry, children }: RetryMessageProps) {
+function RetryButton({ onRetry }: Pick<RetryMessageProps, 'onRetry'>) {
+  return <Button onClick={() => onRetry()}>{messages.error.retry}</Button>
+}
+
+export function RetryMessage({ error, onRetry }: RetryMessageProps) {
+  return (
+    <div
+      role="alert"
+      className="panel flex w-full max-w-xl flex-col items-start gap-4 p-5"
+    >
+      <h2 className="font-bold text-lg">{describeError(error)}</h2>
+      <RetryButton onRetry={onRetry} />
+    </div>
+  )
+}
+
+export function RetryPage({ error, onRetry, children }: RetryMessageProps) {
   return (
     <ScreenMessage title={describeError(error)}>
-      <Button onClick={() => onRetry()}>{messages.error.retry}</Button>
+      <RetryButton onRetry={onRetry} />
       {children}
     </ScreenMessage>
   )

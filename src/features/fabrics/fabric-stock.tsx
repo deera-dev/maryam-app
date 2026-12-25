@@ -32,16 +32,18 @@ export function FabricStock({ fabricId, unit }: FabricStockProps) {
   )
   return (
     <div className="flex max-w-xl flex-col gap-6">
-      <ul aria-label={texts.stock} className="border-t">
+      <ul aria-label={texts.stock} className="panel px-4">
         {shown.map(({ colorway_id, code, color_name, remaining }) => (
           <li
             key={colorway_id}
-            className="flex min-h-14 items-center justify-between gap-4 border-b py-3"
+            className="flex min-h-14 items-center justify-between gap-4 border-b py-3 last:border-b-0"
           >
             <span className="min-w-0 break-words font-semibold">
               {[code, color_name].filter(Boolean).join(' · ')}
             </span>
-            <span className="shrink-0 font-bold">{formatQuantity(remaining, unit)}</span>
+            <span className="shrink-0 font-bold text-lg">
+              {formatQuantity(remaining, unit)}
+            </span>
           </li>
         ))}
       </ul>
@@ -65,10 +67,10 @@ function FabricCapital({ fabricId }: { fabricId: string }) {
   ][]
   return (
     <section aria-labelledby="capital" className="flex flex-col gap-2">
-      <h2 id="capital" className="font-extrabold text-xl">
+      <h2 id="capital" className="font-display text-2xl">
         {texts.capital}
       </h2>
-      <dl>
+      <dl className="panel px-4 py-2">
         {parts.map(([part, label]) => (
           <div key={part} className="flex flex-wrap justify-between gap-x-4 py-1">
             <dt>{label}</dt>

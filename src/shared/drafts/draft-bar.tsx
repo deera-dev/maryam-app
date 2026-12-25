@@ -8,7 +8,7 @@ type BarProps = { children: ReactNode; action: string; onAction: () => void }
 
 function Bar({ children, action, onAction }: BarProps) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-control bg-field py-2 pr-2 pl-4">
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 panel py-2 pr-2 pl-4">
       <p className="min-w-0 flex-1 basis-40 font-semibold">{children}</p>
       <Button variant="outline" size="sm" onClick={onAction}>
         {action}
@@ -47,7 +47,7 @@ export function WatchedBar(props: { draft: OpenedDraft; onTakeOver: () => void }
 export function ConflictNote(props: { fields: { label: string; latest: string }[] }) {
   if (props.fields.length === 0) return null
   return (
-    <div role="alert" className="rounded-control border border-field-border px-4 py-3">
+    <div role="alert" className="panel border border-field-border px-4 py-3">
       <p className="font-semibold">{messages.draft.changedElsewhere}</p>
       <ul className="mt-1">
         {props.fields.map(({ label, latest }) => (
