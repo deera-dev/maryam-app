@@ -8,7 +8,7 @@ Dipakai: gudang dan toko. Minggu 6.
 
 - Stok per kode model, warna, ukuran, dan lokasi.
 - Stok hanya berubah lewat buku mutasi (`stock_movements`): masuk dari finishing, pindah lokasi, jual, retur, penyesuaian opname. Saldo dihitung dari view.
-- Stok opname: hitung fisik per lokasi, selisih dicatat sebagai baris penyesuaian dengan alasan.
+- Stok opname: hitung fisik per lokasi, satu kode model sekali simpan, jadi bisa dihitung beberapa orang. Stok yang tercatat tidak ditampilkan di layar hitung. Admin atau owner menyelesaikan opname dan memilih alasan tiap selisih (hilang, rusak, salah catat, lainnya), lalu selisihnya jadi baris penyesuaian.
 - Stok awal: barang yang sudah ada dicatat per kode model per lokasi. Kode yang potongannya tidak pernah dicatat didaftarkan dulu sebagai kode lama.
 - Stok menipis muncul di beranda owner. **[Default: batas minimum per model dan ukuran, diisi admin]**.
 - Barang = kode model + warna + ukuran. Kode barang dibuat per kombinasi itu, jadi barcode bisa ditambah nanti tanpa mengubah data.
