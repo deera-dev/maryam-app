@@ -56,6 +56,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:start
       - run: pnpm test:db
+      - run: pnpm test:api
       - run: pnpm supabase db advisors --fail-on warn
       - run: pnpm db:types
       - run: git diff --exit-code src/lib/database.types.ts

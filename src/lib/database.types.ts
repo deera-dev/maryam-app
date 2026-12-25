@@ -575,7 +575,27 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      begin_sign_in: {
+        Args: { ip_address: string; username: string }
+        Returns: {
+          allowed: boolean
+          email: string
+        }[]
+      }
+      finish_sign_in: {
+        Args: { ip_address: string; username: string }
+        Returns: undefined
+      }
+      is_username_available: { Args: { username: string }; Returns: boolean }
+      my_account: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          full_name: string
+          needs_second_factor: boolean
+          status: Database['public']['Enums']['staff_status']
+          username: string
+        }[]
+      }
     }
     Enums: {
       audit_action:

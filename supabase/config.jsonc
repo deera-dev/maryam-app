@@ -11,5 +11,27 @@
       "enabled": true,
       "sql_paths": ["./seed.sql"]
     }
+  },
+  "auth": {
+    "site_url": "http://127.0.0.1:4173",
+    "additional_redirect_urls": ["http://127.0.0.1:4173/**", "http://localhost:5173/**"],
+    "minimum_password_length": 8,
+    "email": {
+      "enabled": true,
+      "enable_confirmations": true,
+      "max_frequency": "1s"
+    },
+    "mfa": {
+      "max_enrolled_factors": 5,
+      "totp": {
+        "enroll_enabled": true,
+        "verify_enabled": true
+      }
+    }
+  },
+  "functions": {
+    "sign-in": {
+      "verify_jwt": false
+    }
   }
 }

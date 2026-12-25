@@ -19,5 +19,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "tests", "config", "*.config.ts"]
+  "include": ["src", "tests", "config", "supabase/functions", "*.config.ts"]
 }

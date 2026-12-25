@@ -35,3 +35,17 @@ Syarat: `bynamed.com` sudah Active di Cloudflare. Untuk production, branch `main
 | Variabel build `VITE_SUPABASE_PUBLISHABLE_KEY` | Kunci `sb_publishable_` dari Supabase dev | Kunci `sb_publishable_` dari Supabase prod |
 
 Subdomain dan sertifikatnya dibuat Cloudflare sendiri saat deploy pertama.
+
+## Pengaturan Supabase
+
+Edge Function dan pengaturan Auth tidak ikut deploy Cloudflare. `supabase/config.jsonc` hanya berlaku untuk database lokal, jadi isian ini dipasang sendiri di dashboard tiap proyek.
+
+| Tempat | Isian |
+|---|---|
+| Authentication, URL Configuration | Site URL `https://` alamat di tabel atas, Redirect URL alamat yang sama ditambah `/**` |
+| Authentication, Email | Confirm email menyala, panjang kata sandi minimal 8 |
+| Authentication, Multi-Factor | TOTP menyala |
+| Authentication, Rate Limits | Enable IP address forwarding menyala, supaya batas masuk dihitung per orang |
+| Authentication, SMTP | Layanan email aplikasi, karena pengirim bawaan sangat dibatasi |
+
+Edge Function `sign-in` dipasang setelah migrasinya, dengan pemeriksaan JWT mati karena fungsi itu memeriksa kunci publiknya sendiri.
