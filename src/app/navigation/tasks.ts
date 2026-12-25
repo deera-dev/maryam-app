@@ -21,6 +21,7 @@ import {
   UserCheck,
   Users,
   Wallet,
+  Warehouse,
 } from 'lucide-react'
 import { managesBrand, type StaffBrand, type StaffRole } from '@/shared/current-staff'
 import type { messages } from '@/shared/messages'
@@ -37,6 +38,7 @@ export const taskIcons: Record<TaskId, LucideIcon> = {
   addModel: Shirt,
   modelCosts: Tag,
   receiveFabric: Layers,
+  fabrics: Warehouse,
   suppliers: Store,
   recordUsage: Ruler,
   recordCutting: Scissors,
@@ -58,7 +60,7 @@ export const taskIcons: Record<TaskId, LucideIcon> = {
 
 const roleTasks: Record<StaffRole, TaskId[]> = {
   admin: ['staff', 'addModel', 'modelCosts'],
-  fabric_warehouse: ['receiveFabric', 'recordUsage', 'suppliers'],
+  fabric_warehouse: ['receiveFabric', 'recordUsage', 'fabrics', 'suppliers'],
   cutting: ['recordCutting', 'handToSewing'],
   sewing: ['handToTailor', 'receiveSewing', 'payWages'],
   finishing: ['receiveSewing', 'recordFinishing', 'handToWarehouse'],
@@ -71,7 +73,7 @@ const ownerTasks: TaskId[] = ['todayReport', 'todayCash', 'approveStaff']
 
 const taskGroups: [GroupId, TaskId[]][] = [
   ['reports', ['todayReport', 'todayCash']],
-  ['fabric', ['receiveFabric', 'recordUsage', 'suppliers']],
+  ['fabric', ['receiveFabric', 'recordUsage', 'fabrics', 'suppliers']],
   ['production', ['addModel', 'modelCosts', 'recordCutting', 'handToSewing']],
   ['sewing', ['handToTailor', 'receiveSewing', 'recordFinishing', 'handToWarehouse']],
   ['store', ['sell', 'takeReturn', 'closeCash', 'shipGoods', 'newOrder']],

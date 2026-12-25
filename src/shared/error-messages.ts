@@ -13,6 +13,8 @@ const byCode: Record<string, string> = {
   SF001: messages.error.staffNeedsRole,
   SF002: messages.error.staffAlreadyChanged,
   SF003: messages.error.ownAccess,
+  FB001: messages.error.fabricUnitKept,
+  FB002: messages.fabric.checkColors,
   DR001: messages.error.draftTaken,
   DR002: messages.error.draftGone,
 }

@@ -10,8 +10,8 @@ export function NewCashAccountPage() {
     <NewRecordPage
       title={messages.cashAccount.add}
       formName="cash_account"
-      page="/settings/cash-accounts/new"
-      listPage="/settings/cash-accounts"
+      page={{ to: '/settings/cash-accounts/new' }}
+      listPage={{ to: '/settings/cash-accounts' }}
       listTitle={messages.cashAccount.title}
     >
       {(draftId) => (

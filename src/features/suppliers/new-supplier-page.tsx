@@ -11,8 +11,8 @@ export function NewSupplierPage() {
     <NewRecordPage
       title={messages.supplier.add}
       formName="supplier"
-      page="/suppliers/new"
-      listPage="/suppliers"
+      page={{ to: '/suppliers/new' }}
+      listPage={{ to: '/suppliers' }}
       listTitle={messages.supplier.title}
       roles={supplierRoles}
     >

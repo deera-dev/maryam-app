@@ -2,7 +2,16 @@ import type { Json } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
 
 export type FormName =
-  'brand_settings' | 'location' | 'size' | 'profile' | 'supplier' | 'cash_account'
+  | 'brand_settings'
+  | 'location'
+  | 'size'
+  | 'profile'
+  | 'supplier'
+  | 'cash_account'
+  | 'fabric_type'
+  | 'color'
+  | 'supply_type'
+  | 'fabric'
 export type DraftContent = Record<string, string>
 export type DraftTarget = {
   brandId: string

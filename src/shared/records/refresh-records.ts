@@ -6,6 +6,8 @@ const recordKeys = [
   'stores',
   'suppliers',
   'cash_accounts',
+  'names',
+  'fabrics',
   'history',
 ]
 

@@ -10,8 +10,8 @@ export function NewLocationPage() {
     <NewRecordPage
       title={messages.location.add}
       formName="location"
-      page="/settings/locations/new"
-      listPage="/settings/locations"
+      page={{ to: '/settings/locations/new' }}
+      listPage={{ to: '/settings/locations' }}
       listTitle={messages.location.title}
     >
       {(draftId) => (

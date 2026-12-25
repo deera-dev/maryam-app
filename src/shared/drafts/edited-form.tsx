@@ -3,7 +3,7 @@ import { useMutation } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { type DefaultValues, type Path, useForm } from 'react-hook-form'
 import { toast } from 'sonner'
-import { describeError, readErrorCode } from '@/shared/error-messages'
+import { describeError } from '@/shared/error-messages'
 import { messages } from '@/shared/messages'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
@@ -11,6 +11,7 @@ import { ConflictNote, ContinuedBar } from './draft-bar'
 import { continueDraft, mergeChanges } from './draft-content'
 import type { DraftFormProps, ReopenForm } from './draft-form'
 import type { DraftContent, DraftServer, OpenedDraft } from './draft-server'
+import { findDuplicate } from './find-duplicate'
 import { FormBody } from './form-body'
 import { describeStatus, useDraftKeeper } from './use-draft-keeper'
 
@@ -28,7 +29,7 @@ type EditedFormProps<Values extends DraftContent, Output> = DraftFormProps<
 export function EditedForm<Values extends DraftContent, Output>(
   props: EditedFormProps<Values, Output>,
 ) {
-  const { target, server, editingKey, latest, draft, rules, labels, duplicate } = props
+  const { target, server, editingKey, latest, draft, rules, labels, describe } = props
   const { load, save, onSaved, onReopen, children } = props
   const { keeper, status } = useDraftKeeper(server, draft, latest)
   const [start] = useState(() => continueDraft(latest, draft))
@@ -89,7 +90,8 @@ export function EditedForm<Values extends DraftContent, Output>(
       onReopen('edit')
     },
     onError: (error) => {
-      if (duplicate && readErrorCode(error) === '23505') {
+      const duplicate = findDuplicate(error, props.duplicate)
+      if (duplicate) {
         form.setError(
           duplicate.field as unknown as Path<Values>,
           { message: duplicate.message },
@@ -120,7 +122,7 @@ export function EditedForm<Values extends DraftContent, Output>(
     },
   })
 
-  const isDuplicate = duplicate && readErrorCode(submit.error) === '23505'
+  const isDuplicate = findDuplicate(submit.error, props.duplicate) !== undefined
   return (
     <FormBody
       onSubmit={form.handleSubmit(() => submit.mutate())}
@@ -133,7 +135,7 @@ export function EditedForm<Values extends DraftContent, Output>(
           <ConflictNote
             fields={conflicts.map((field) => ({
               label: labels[field],
-              latest: known[field] ?? '',
+              latest: describe?.[field]?.(known[field] ?? '') ?? known[field] ?? '',
             }))}
           />
         </>

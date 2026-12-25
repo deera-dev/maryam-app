@@ -3,6 +3,7 @@ import type { AppClient } from '@/lib/supabase'
 import type { FormName } from '@/shared/drafts/draft-server'
 import type { ListPage } from '@/shared/list/list-screen'
 import { messages } from '@/shared/messages'
+import type { NameList } from '@/shared/records/name-lists'
 
 export type DraftRow = {
   id: string
@@ -15,6 +16,12 @@ export type DraftRow = {
   updatedAt: string
 }
 type DraftSort = keyof typeof messages.drafts.sorts
+
+function nameLink(list: NameList, id: string, nameId: string | null): DraftRow['link'] {
+  return nameId
+    ? { to: '/settings/names/$list/$nameId', params: { list, nameId } }
+    : { to: '/settings/names/$list/new', params: { list }, search: { draft: id } }
+}
 
 const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow['link']> =
   {
@@ -32,6 +39,13 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
       supplierId
         ? { to: '/suppliers/$supplierId', params: { supplierId } }
         : { to: '/suppliers/new', search: { draft: id } },
+    fabric_type: (id, nameId) => nameLink('fabric_types', id, nameId),
+    color: (id, nameId) => nameLink('colors', id, nameId),
+    supply_type: (id, nameId) => nameLink('supply_types', id, nameId),
+    fabric: (id, fabricId) =>
+      fabricId
+        ? { to: '/fabrics/$fabricId', params: { fabricId } }
+        : { to: '/fabrics/new', search: { draft: id } },
     cash_account: (id, cashAccountId) =>
       cashAccountId
         ? { to: '/settings/cash-accounts/$cashAccountId', params: { cashAccountId } }

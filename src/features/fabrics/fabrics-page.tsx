@@ -1,0 +1,80 @@
+import { Link } from '@tanstack/react-router'
+import { Plus } from 'lucide-react'
+import { useClient } from '@/lib/supabase'
+import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
+import { ListScreen } from '@/shared/list/list-screen'
+import { toOptions } from '@/shared/list/to-options'
+import { messages } from '@/shared/messages'
+import { RecordRow, rowClasses } from '@/shared/records/record-row'
+import { RoleOnly } from '@/shared/records/role-only'
+import { statusFilter } from '@/shared/records/status-filter'
+import { inUse, useChoices } from '@/shared/records/use-choices'
+import { Button } from '@/shared/ui/button'
+import { fabricEditors, fabricName, fabricReaders, formatQuantity } from './fabric-names'
+import { listFabrics } from './fabric-requests'
+
+const texts = messages.fabric
+
+export function FabricsPage() {
+  return (
+    <RoleOnly title={texts.title} roles={fabricReaders}>
+      <FabricList />
+    </RoleOnly>
+  )
+}
+
+function FabricList() {
+  const client = useClient()
+  const { brand } = useCurrentStaff()
+  const types = useChoices('fabric_types')
+  const suppliers = useChoices('suppliers')
+  const colors = useChoices('colors')
+
+  return (
+    <ListScreen
+      key={brand.id}
+      screen="fabrics"
+      title={texts.title}
+      searchLabel={texts.search}
+      sorts={texts.sorts}
+      filters={[
+        { id: 'stock', label: texts.stock, options: toOptions(texts.stockLevels) },
+        { id: 'types', label: texts.type, options: inUse(types.data) },
+        { id: 'colors', label: messages.color.title, options: inUse(colors.data) },
+        { id: 'suppliers', label: texts.supplier, options: inUse(suppliers.data) },
+        { id: 'units', label: texts.unit, options: toOptions(texts.units) },
+        statusFilter,
+      ]}
+      queryKey={['fabrics', brand.id]}
+      loadPage={(page) => listFabrics(client, brand.id, page)}
+      empty={<p className="py-4">{texts.empty}</p>}
+      action={
+        holdsRole(brand, fabricEditors) ? (
+          <Button asChild className="self-start">
+            <Link to="/fabrics/new">
+              <Plus aria-hidden className="size-5" />
+              {texts.add}
+            </Link>
+          </Button>
+        ) : null
+      }
+    >
+      {(row) => (
+        <Link
+          to="/fabrics/$fabricId"
+          params={{ fabricId: row.id }}
+          className={rowClasses}
+        >
+          <RecordRow
+            name={fabricName(row)}
+            detail={[
+              row.short_code,
+              texts.left.replace('{amount}', formatQuantity(row.remaining, row.unit)),
+            ].join(' · ')}
+            archived={row.archived_at !== null}
+          />
+        </Link>
+      )}
+    </ListScreen>
+  )
+}

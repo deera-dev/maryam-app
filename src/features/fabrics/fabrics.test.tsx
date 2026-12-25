@@ -1,0 +1,136 @@
+import { screen, waitFor, within } from '@testing-library/react'
+import { expect, it } from 'vitest'
+import type { StaffRole } from '@/shared/current-staff'
+import { choiceAnswers } from '../../../tests/fake-choices'
+import { fakeMasters, namesShown } from '../../../tests/fake-masters'
+import { openApp } from '../../../tests/fake-supabase'
+
+const wolfis = () => ({
+  id: 'wolfis',
+  name: 'Wolfis',
+  vendor_code: 'MJF 256',
+  short_code: 'WLF',
+  unit: 'yard',
+  supplier_id: 'cotton',
+  fabric_type_id: 'plain',
+  remaining: 15.5,
+  archived_at: null as string | null,
+  fabric_colorways: [
+    { id: 'w1', code: '1', color_id: 'black', archived_at: null },
+    { id: 'w2', code: '2', color_id: 'white', archived_at: 'x' },
+  ],
+})
+
+function open(path: string, role: StaffRole = 'fabric_warehouse') {
+  const server = fakeMasters('fabrics', [wolfis()], { roles: [role] })
+  Object.assign(server.state.answers, {
+    ...choiceAnswers,
+    'POST /rest/v1/rpc/suggest_short_code': () => ['LNN'],
+    'POST /rest/v1/rpc/get_fabric_stock': () => [
+      [
+        { colorway_id: 'w1', code: '1', color_name: 'Hitam', remaining: 15.5 },
+        {
+          colorway_id: 'w2',
+          code: '2',
+          color_name: 'Putih',
+          remaining: 0,
+          archived_at: 'x',
+        },
+      ].map((row) => ({ archived_at: null, ...row })),
+    ],
+    'POST /rest/v1/rpc/get_fabric_capital': () => [[]],
+  })
+  return { server, user: openApp(path) }
+}
+
+it('lists fabrics with what is left, and narrows them', async () => {
+  const { server, user } = open('/')
+  const [link] = await screen.findAllByRole('link', { name: 'Bahan dan sisanya' })
+  if (link) await user.click(link)
+  expect(await namesShown('Bahan')).toEqual(['MJF 256 WolfisWLF · Sisa 15,5 yard'])
+  await user.click(screen.getByRole('button', { name: 'Filter' }))
+  const sheet = within(await screen.findByRole('dialog', { name: 'Filter' }))
+  await user.click(sheet.getByRole('checkbox', { name: 'Hitam' }))
+  await user.click(sheet.getByRole('checkbox', { name: 'Habis' }))
+  await waitFor(() =>
+    expect(server.lastBody('list_fabrics')).toMatchObject({
+      only_color_ids: ['black'],
+      only_stock: ['used_up'],
+      only_units: [],
+    }),
+  )
+  expect(sheet.queryByText('Toko Lama')).not.toBeInTheDocument()
+})
+
+it('adds a fabric with its colors and suggests a short code', async () => {
+  const { server, user } = open('/fabrics/new')
+  await user.type(await screen.findByLabelText('Nama bahan'), 'Linen')
+  await user.tab()
+  await waitFor(() => expect(screen.getByLabelText('Singkatan')).toHaveValue('LNN'))
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  expect(await screen.findByText('Pilih warnanya. Isi minimal satu.')).toBeVisible()
+  expect(screen.getByLabelText('Supplier')).toHaveAccessibleDescription('Pilih dulu.')
+
+  await user.selectOptions(screen.getByLabelText('Supplier'), 'Toko Kain')
+  await user.selectOptions(screen.getByLabelText('Jenis bahan'), 'Polos')
+  await user.clear(screen.getByLabelText('Singkatan'))
+  await user.type(screen.getByLabelText('Singkatan'), 'lin')
+  await user.selectOptions(screen.getByLabelText('Warna'), 'Hitam')
+  await user.click(screen.getByRole('button', { name: 'Tambah warna' }))
+  await user.type(screen.getAllByLabelText('Nomor')[1] as HTMLElement, '7')
+  await user.click(screen.getByRole('button', { name: 'Hapus warna 2' }))
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  await waitFor(() =>
+    expect(server.lastBody('save_fabric')).toMatchObject({
+      name: 'Linen',
+      short_code: 'LIN',
+      supplier_id: 'cotton',
+      unit: 'yard',
+      colorways: [{ code: '', color_id: 'black', archived: false }],
+    }),
+  )
+  expect(await namesShown('Bahan')).toHaveLength(1)
+})
+
+it.each([
+  ['fabrics_short_code_key', 'Singkatan', /Singkatan ini sudah dipakai/],
+  ['fabrics_vendor_code_key', 'Kode dari supplier (boleh kosong)', /Kode ini sudah ada/],
+])('says which part is taken: %s', async (constraint, field, text) => {
+  const { server, user } = open('/fabrics/wolfis')
+  server.refuseWith([{ code: '23505', message: `violates "${constraint}"` }, 409])
+  await user.click(await screen.findByRole('tab', { name: 'Isi' }))
+  await user.type(await screen.findByLabelText('Nama bahan'), ' baru')
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  await waitFor(() =>
+    expect(screen.getByLabelText(field)).toHaveAccessibleDescription(text),
+  )
+})
+
+it('shows what is left per color, and archives a saved color', async () => {
+  const { server, user } = open('/fabrics/wolfis')
+  expect(await namesShown('Sisa')).toEqual(['1 · Hitam15,5 yard'])
+  expect(screen.queryByText('Modal bahan')).not.toBeInTheDocument()
+  await user.click(screen.getByRole('tab', { name: 'Isi' }))
+  await user.click(await screen.findByRole('button', { name: 'Pulihkan' }))
+  await user.click(screen.getByRole('button', { name: 'Arsipkan warna 1' }))
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  await waitFor(() =>
+    expect(server.lastBody('save_fabric')).toMatchObject({
+      fabric_id: 'wolfis',
+      colorways: [
+        { id: 'w1', archived: true },
+        { id: 'w2', archived: false },
+      ],
+    }),
+  )
+})
+
+it('shows the capital to who may see it, and no form to finance', async () => {
+  const { server } = open('/fabrics/wolfis', 'finance')
+  server.state.answers['POST /rest/v1/rpc/get_fabric_capital'] = () => [
+    [{ total: 310_000, used: 0, unused: 310_000 }],
+  ]
+  const capital = within(await screen.findByRole('region', { name: 'Modal bahan' }))
+  expect(capital.getAllByText('Rp 310.000')).toHaveLength(2)
+  expect(screen.queryByRole('tab', { name: 'Isi' })).not.toBeInTheDocument()
+})
