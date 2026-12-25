@@ -5,7 +5,7 @@
 **Aturan:**
 - Daftar cukup nama pengguna dan kata sandi. Setelah daftar, orangnya langsung masuk dan melihat "Menunggu disetujui".
 - Hanya owner yang menyetujui dan membuatkan akun. Yang mengganti kata sandi staf hanya developer, lihat `2026-12-25-tingkat-developer.md`. Aturan persetujuannya ada di `2026-12-25-staf-daftar-dan-riwayat.md`.
-- "Lupa kata sandi" lewat email dihapus. Layar masuk mengarahkan ke owner, yang meneruskannya ke developer.
+- "Lupa kata sandi" lewat email dihapus. Gantinya permintaan yang disetujui owner atau developer, lihat `2026-12-25-lupa-kata-sandi.md`.
 
 **Alamat di belakang:** Supabase Auth tetap butuh alamat email. Server membuat `<id acak>@staff.invalid`. Akhiran `.invalid` dijamin tidak pernah ada, jadi tidak ada email yang bisa terkirim ke orang lain. Alamatnya tidak memuat nama pengguna, supaya tidak bisa ditebak untuk masuk tanpa lewat batas percobaan. Akun lama yang punya email asli tetap jalan, karena alamatnya dicari dari nama pengguna.
 

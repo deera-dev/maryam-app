@@ -46,6 +46,15 @@ const routeTree = rootRoute.addChildren([
       }),
       createRoute({
         getParentRoute: () => shellRoute,
+        path: '/staff/password-requests',
+        validateSearch: readListSearch,
+        component: lazyRouteComponent(
+          () => import('@/features/staff/password-requests-page'),
+          'PasswordRequestsPage',
+        ),
+      }),
+      createRoute({
+        getParentRoute: () => shellRoute,
         path: '/staff/new',
         component: lazyRouteComponent(
           () => import('@/features/staff/new-staff-page'),
@@ -106,6 +115,14 @@ const routeTree = rootRoute.addChildren([
     component: lazyRouteComponent(
       () => import('@/features/accounts/sign-up-page'),
       'SignUpPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/forgot-password',
+    component: lazyRouteComponent(
+      () => import('@/features/accounts/forgot-password-page'),
+      'ForgotPasswordPage',
     ),
   }),
 ])

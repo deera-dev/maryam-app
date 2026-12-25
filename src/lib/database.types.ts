@@ -2573,6 +2573,10 @@ export type Database = {
         }
         Returns: string
       }
+      approve_password_request: {
+        Args: { code: string; request_id: string }
+        Returns: string
+      }
       approve_staff: {
         Args: {
           brand_id: string
@@ -2584,6 +2588,14 @@ export type Database = {
         Returns: undefined
       }
       begin_daily_summary: { Args: { summary_key: string }; Returns: Json }
+      begin_password_request: {
+        Args: { ip_address: string; username: string }
+        Returns: {
+          allowed: boolean
+          code: string
+          token: string
+        }[]
+      }
       begin_sign_in: {
         Args: { ip_address: string; username: string }
         Returns: {
@@ -2598,6 +2610,10 @@ export type Database = {
       cancel_wage_rates: {
         Args: { brand_id: string; effective_from: string; sewing_workshop_id?: string }
         Returns: undefined
+      }
+      check_password_request: {
+        Args: { token: string }
+        Returns: Database['public']['Enums']['password_request_status']
       }
       close_staff: { Args: { reason?: string; staff_id: string }; Returns: undefined }
       discard_draft: { Args: { draft_id: string; editing_key: string }; Returns: string }
@@ -2946,6 +2962,24 @@ export type Database = {
           period_label: string
           quantity: number
           status: Database['public']['Enums']['transaction_status']
+        }[]
+      }
+      list_password_requests: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_statuses?: Database['public']['Enums']['password_request_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['password_request_sort']
+        }
+        Returns: {
+          created_at: string
+          full_name: string
+          id: string
+          staff_id: string
+          status: Database['public']['Enums']['password_request_status']
+          username: string
         }[]
       }
       list_product_models: {
@@ -3401,6 +3435,8 @@ export type Database = {
         }
         Returns: undefined
       }
+      reject_password_request: { Args: { request_id: string }; Returns: undefined }
+      release_password_request: { Args: { token: string }; Returns: undefined }
       reopen_staff: {
         Args: { staff_id: string }
         Returns: Database['public']['Enums']['staff_status']
@@ -3660,6 +3696,7 @@ export type Database = {
       }
       suggest_initials: { Args: { brand_id: string; name: string }; Returns: string }
       suggest_short_code: { Args: { brand_id: string; name: string }; Returns: string }
+      use_password_request: { Args: { token: string }; Returns: string }
       void_cutting: {
         Args: { product_model_id: string; reason: string }
         Returns: undefined
@@ -3694,6 +3731,8 @@ export type Database = {
       money_source: 'purchase'
       name_list: 'fabric_types' | 'colors' | 'supply_types'
       name_sort: 'name' | 'newest'
+      password_request_sort: 'newest' | 'oldest'
+      password_request_status: 'waiting' | 'approved' | 'rejected' | 'used' | 'expired'
       payment_account_kind: 'bank' | 'e_wallet'
       problem_report_source: 'app' | 'whatsapp' | 'daily_lead'
       problem_report_status: 'new' | 'in_progress' | 'done'
@@ -3728,7 +3767,7 @@ export type Database = {
       transaction_status: 'recorded' | 'voided'
       wage_level: 'easy' | 'medium' | 'hard'
       wage_rate_status: 'upcoming' | 'current' | 'past'
-      waiting_kind: 'staff_approval'
+      waiting_kind: 'staff_approval' | 'password_request'
       work_kind: 'sewing' | 'finishing' | 'samples'
       worker_resemblance: 'name' | 'account_number'
       worker_sort: 'code' | 'name' | 'newest'
@@ -3869,6 +3908,8 @@ export const Constants = {
       money_source: ['purchase'],
       name_list: ['fabric_types', 'colors', 'supply_types'],
       name_sort: ['name', 'newest'],
+      password_request_sort: ['newest', 'oldest'],
+      password_request_status: ['waiting', 'approved', 'rejected', 'used', 'expired'],
       payment_account_kind: ['bank', 'e_wallet'],
       problem_report_source: ['app', 'whatsapp', 'daily_lead'],
       problem_report_status: ['new', 'in_progress', 'done'],
@@ -3904,7 +3945,7 @@ export const Constants = {
       transaction_status: ['recorded', 'voided'],
       wage_level: ['easy', 'medium', 'hard'],
       wage_rate_status: ['upcoming', 'current', 'past'],
-      waiting_kind: ['staff_approval'],
+      waiting_kind: ['staff_approval', 'password_request'],
       work_kind: ['sewing', 'finishing', 'samples'],
       worker_resemblance: ['name', 'account_number'],
       worker_sort: ['code', 'name', 'newest'],

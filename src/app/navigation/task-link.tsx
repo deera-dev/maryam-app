@@ -6,6 +6,7 @@ const taskPages: Partial<Record<TaskId, LinkProps['to']>> = {
   brandSettings: '/settings',
   approveStaff: '/staff',
   staff: '/staff',
+  passwordRequests: '/staff/password-requests',
   suppliers: '/suppliers',
   fabrics: '/fabrics',
   receiveFabric: '/fabrics/receive',

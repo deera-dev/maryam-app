@@ -25,6 +25,16 @@ export const staffHistoryTables: HistoryTables = {
       must_change_password: { label: text.mustChangePassword },
     },
   },
+  password_requests: {
+    added: text.passwordRequested,
+    removed: text.passwordRequest,
+    columns: {
+      status: {
+        label: text.passwordRequest,
+        show: nameFrom(messages.passwordRequest.status),
+      },
+    },
+  },
   company_owners: { added: text.ownerGiven, removed: text.ownerTaken, columns: {} },
   company_developers: {
     added: text.developerGiven,

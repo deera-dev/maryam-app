@@ -6,6 +6,7 @@ export const taskIcons: Record<TaskId, IconName> = {
   todayCash: 'wallet',
   approveStaff: 'personApproved',
   staff: 'people',
+  passwordRequests: 'lock',
   brandSettings: 'label',
   productModels: 'newGown',
   modelCosts: 'priceTag',
