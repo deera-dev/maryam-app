@@ -19,6 +19,7 @@ export const cardHistoryTables: HistoryTables = {
       is_incomplete: { label: texts.isIncomplete },
       incomplete_note: { label: texts.incompleteNote },
       completed_on: { label: texts.completedOn, show: showDay },
+      pays_on: { label: messages.payroll.week, show: showDay },
       print_count: { label: texts.printed },
     },
   },
