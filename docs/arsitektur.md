@@ -40,7 +40,7 @@ UptimeRobot: cek alamat dari luar
 |---|---|---|
 | Alamat | dev.<domain> | maryam.<domain> |
 | Branch | dev | main |
-| Supabase | Proyek sendiri, data contoh, paket gratis | Proyek sendiri, data asli, Pro sebelum hari dipakai |
+| Supabase | `maryam-app-dev`, data contoh, paket gratis | `maryam-app-prod`, data asli, Pro sebelum hari dipakai |
 
 - Supabase gratis berhenti sendiri kalau lama tidak dipakai dan tidak punya cadangan harian. Production wajib Pro sebelum data asli masuk.
 - Di dev, brand dipilih dari menu khusus dev.

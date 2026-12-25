@@ -78,6 +78,10 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Staf | `staff` | Bentuk tunggal dan jamaknya sama |
 | Pekerja | `worker` | Penjahit atau pekerja finishing, bukan staf |
 | Peran / izin | `role` / `permission` | |
+| Peran staf | `admin`, `fabric_warehouse`, `cutting`, `sewing`, `finishing`, `cashier`, `distribution`, `finance` | Admin, gudang bahan, tukang potong, jahit dan setor, finishing, kasir, distribusi, keuangan. Owner bukan peran, dicatat di `company_owners` |
+| Izin khusus | `view_cost`, `edit_price`, `void_transaction`, `view_salary` | Lihat modal, ubah harga, batalkan transaksi, lihat gaji |
+| Status akun staf | `pending`, `active`, `closed` | Menunggu, aktif, ditutup |
+| Jenis lokasi | `fabric_warehouse`, `finished_goods_warehouse`, `store` | Gudang bahan, gudang barang jadi, toko |
 | Menunggu | `pending` | |
 | Nota | `payment_slip` | Bukti bayar upah atau gaji |
 | Draf | `form_draft` | |

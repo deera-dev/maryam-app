@@ -74,7 +74,7 @@ Daftar ini masih contoh dan **[Menunggu om]** untuk dikoreksi sesuai tim Maryam.
 Aturan peran:
 
 - Peran tetap, dipilih admin. Satu staf boleh punya lebih dari satu peran.
-- Staf terhubung ke brand lewat `staff_brand_roles` (staf, brand, peran). Satu orang bisa punya peran berbeda di dua brand. Peran owner dipasang di tingkat perusahaan, jadi bisa melihat semua brand.
+- Staf terhubung ke brand lewat `staff_brand_roles` (staf, brand, peran). Satu orang bisa punya peran berbeda di dua brand. Owner dicatat di `company_owners`, di tingkat perusahaan, jadi bisa melihat semua brand.
 - **Izin khusus** hanya bisa diberikan owner, dan daftarnya dijaga pendek:
   - lihat modal dan HPP
   - ubah harga

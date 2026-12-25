@@ -27,7 +27,7 @@ Pengaturan untuk alat AI lain (`agents/openai.yaml`) dan catatan rilis juga tida
 **Belum dipasang:**
 - Pemeriksa otomatis Impeccable. Alat ini mengunduh dan menjalankan program jadi dari internet, dan program itulah yang mengirim data pemakaian. Panduan critique, audit, dan polish tetap bisa dipakai. Diputuskan Denny sebelum PR 5.
 - Plugin `typescript-lsp`, `security-guidance`, dan `playwright`. Dipasang Denny di akun Claude, bukan lewat repo.
-- Supabase MCP. Menunggu proyek `maryam-dev` dibuat.
+- Supabase MCP. Proyek dev sudah ada, namanya `maryam-app-dev`. Koneksinya hanya dipakai untuk dev.
 - `code-review` Anthropic dilewati, karena Claude Code sudah punya `/code-review` bawaan.
 
 **Aturan:**
