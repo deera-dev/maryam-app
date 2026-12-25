@@ -13,6 +13,7 @@ import { HistoryPage, TaskPage } from './navigation/soon-page'
 import { ErrorPage, NotFoundPage } from './pages'
 import { settingsRoutes } from './settings-routes'
 import { rootRoute, shellRoute, signedInRoute } from './shell-routes'
+import { stockRoutes } from './stock-routes'
 import { supplyRoutes } from './supply-routes'
 
 const routeTree = rootRoute.addChildren([
@@ -87,6 +88,7 @@ const routeTree = rootRoute.addChildren([
       ...materialRoutes,
       ...supplyRoutes,
       ...cuttingRoutes,
+      ...stockRoutes,
       ...settingsRoutes,
     ]),
   ]),

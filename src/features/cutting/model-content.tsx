@@ -36,8 +36,14 @@ export function ModelContent({ model }: { model: ProductModel }) {
           </div>
         ))}
       </dl>
-      <ResultLines results={model.results} />
-      <UsageLines usages={model.usages} />
+      {model.results.length > 0 ? (
+        <>
+          <ResultLines results={model.results} />
+          <UsageLines usages={model.usages} />
+        </>
+      ) : (
+        <p>{messages.pastModel.onlyCode}</p>
+      )}
       <RecordStamps record={model} />
       {holdsRole(brand, cuttingRecorders) ? (
         <Button asChild className="self-start">

@@ -12,6 +12,7 @@ const recordKeys = [
   'cutters',
   'product_models',
   'purchases',
+  'stock',
   'history',
 ]
 
