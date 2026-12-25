@@ -1,4 +1,5 @@
 import { useNavigate, useSearch } from '@tanstack/react-router'
+import { useRef } from 'react'
 import { Controller, type UseFormReturn } from 'react-hook-form'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
@@ -48,6 +49,7 @@ function CountedModelForm({ draftId }: { draftId: string | undefined }) {
   const navigate = useNavigate()
   const { brand } = useCurrentStaff()
   const { count = '', model = '' }: CountSearch = useSearch({ strict: false })
+  const savedCount = useRef(count)
 
   return (
     <DraftForm
@@ -70,13 +72,15 @@ function CountedModelForm({ draftId }: { draftId: string | undefined }) {
       }}
       save={async (values, draft) => {
         await saveCountedModel(client, values, draft)
-        await navigate({
+        savedCount.current = values.stock_count_id
+      }}
+      onSaved={() =>
+        navigate({
           to: '/stock/counts/$countId',
-          params: { countId: values.stock_count_id },
+          params: { countId: savedCount.current },
           replace: true,
         })
-      }}
-      onSaved={() => undefined}
+      }
       total={(form) => (
         <span className="title text-2xl">
           {formatPieces(addPieces(form.watch('pieces')))}
@@ -97,8 +101,8 @@ function CountedFields({ form }: CountedFieldsProps) {
 
   function pickModel(id: string) {
     if (id === modelId) return
-    setValue('product_model_id', id, { shouldValidate: true })
     setValue('pieces', typedBefore(stockCount.data?.models.find((row) => row.id === id)))
+    setValue('product_model_id', id, { shouldValidate: true })
   }
 
   return (

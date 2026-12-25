@@ -12,8 +12,8 @@ import { inUse } from '@/shared/records/use-choices'
 import { locationKeepers, stockReaders } from '@/shared/stock/stock-roles'
 import { useStockLocations } from '@/shared/stock/use-stock-locations'
 import { Button } from '@/shared/ui/button'
-import { CountStatus } from './count-status'
 import { listStockCounts } from './count-requests'
+import { CountStatus } from './count-status'
 
 const texts = messages.stockCount
 
@@ -91,11 +91,14 @@ function CountList() {
             ]
               .filter(Boolean)
               .join(' · ')}
-            amount={{
-              value: formatNumber(row.difference),
-              unit: texts.difference.toLowerCase(),
-            }}
-            badge={row.status === 'finished' ? null : <CountStatus status={row.status} />}
+            {...(row.status === 'finished'
+              ? {
+                  amount: {
+                    value: formatNumber(row.difference),
+                    unit: texts.difference.toLowerCase(),
+                  },
+                }
+              : { badge: <CountStatus status={row.status} /> })}
           />
         </Link>
       )}

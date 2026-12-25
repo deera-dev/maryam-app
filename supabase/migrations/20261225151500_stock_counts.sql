@@ -188,6 +188,23 @@ begin
 end
 $$;
 
+create function private.counted_lines(location_id uuid, product_model_id uuid, pieces jsonb) returns jsonb
+language sql stable set search_path = ''
+as $$
+  select jsonb_agg(jsonb_build_object(
+    'product_item_id', items.id,
+    'system_quantity', coalesce((
+      select balances.quantity from private.stock_balances as balances
+      where balances.product_item_id = items.id and balances.location_id = counted_lines.location_id
+    ), 0),
+    'counted_quantity', coalesce(piece.quantity, 0)
+  ))
+  from public.product_items as items
+  left join jsonb_to_recordset(counted_lines.pieces) as piece (product_item_id uuid, quantity integer)
+    on piece.product_item_id = items.id
+  where items.product_model_id = counted_lines.product_model_id
+$$;
+
 create function public.save_counted_model(
   stock_count_id uuid,
   product_model_id uuid,
@@ -199,6 +216,7 @@ language plpgsql security definer set search_path = ''
 as $$
 declare
   stock_count public.stock_counts := private.lock_open_count(save_counted_model.stock_count_id);
+  lines jsonb;
 begin
   perform private.require_location_keeper(stock_count.brand_id, stock_count.location_id);
   perform private.lock_kept_model(stock_count.brand_id, save_counted_model.product_model_id);
@@ -232,27 +250,18 @@ begin
     raise exception 'Some recorded goods were not counted' using errcode = 'SC002';
   end if;
 
-  insert into public.stock_count_items as counted (
+  lines := private.counted_lines(stock_count.location_id, save_counted_model.product_model_id, save_counted_model.pieces);
+  delete from public.stock_count_items as counted
+  using jsonb_to_recordset(lines) as line (product_item_id uuid, system_quantity integer, counted_quantity integer)
+  where counted.stock_count_id = stock_count.id
+    and counted.product_item_id = line.product_item_id
+    and (counted.system_quantity, counted.counted_quantity) <> (line.system_quantity, line.counted_quantity);
+  insert into public.stock_count_items (
     brand_id, stock_count_id, product_item_id, system_quantity, counted_quantity
   )
-  select
-    items.brand_id,
-    stock_count.id,
-    items.id,
-    coalesce((
-      select balances.quantity from private.stock_balances as balances
-      where balances.product_item_id = items.id and balances.location_id = stock_count.location_id
-    ), 0),
-    coalesce(piece.quantity, 0)
-  from public.product_items as items
-  left join jsonb_to_recordset(save_counted_model.pieces) as piece (product_item_id uuid, quantity integer)
-    on piece.product_item_id = items.id
-  where items.product_model_id = save_counted_model.product_model_id
-  on conflict on constraint stock_count_items_stock_count_id_product_item_id_key do update set
-    system_quantity = excluded.system_quantity,
-    counted_quantity = excluded.counted_quantity,
-    counted_at = now(),
-    counted_by = private.current_staff_id();
+  select stock_count.brand_id, stock_count.id, line.product_item_id, line.system_quantity, line.counted_quantity
+  from jsonb_to_recordset(lines) as line (product_item_id uuid, system_quantity integer, counted_quantity integer)
+  on conflict do nothing;
 
   perform private.finish_draft(save_counted_model.draft_id, save_counted_model.editing_key);
 end

@@ -13,7 +13,10 @@ import type { TaskId } from './tasks'
 
 type WaitingKind = Database['public']['Enums']['waiting_kind']
 
-const waitingTasks: Record<WaitingKind, TaskId> = { staff_approval: 'approveStaff' }
+const waitingTasks: Record<WaitingKind, TaskId> = {
+  staff_approval: 'approveStaff',
+  stock_count: 'stockCounts',
+}
 
 export function WaitingWork() {
   const client = useClient()

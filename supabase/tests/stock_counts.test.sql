@@ -2,7 +2,7 @@ begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
 \ir fixtures/finished_goods.psql
-select plan(61);
+select plan(63);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values (tests.id('brand', 'a'), 'stock_count', 'SO');
 insert into public.staff_brand_roles (company_id, staff_id, brand_id, role) values
@@ -82,6 +82,15 @@ select lives_ok(
   )) $$, 'every recorded color and size is counted'
 );
 select is(tests.counts(), '{"Warehouse open 1 3"}', 'the difference is known right away');
+select lives_ok(
+  $$ select tests.save_count('one', jsonb_build_array(
+    tests.counted('black', 5), tests.counted('white', 3), tests.counted('black', 0, 'large')
+  )) $$, 'a model can be counted again'
+);
+select is(tests.counts(), '{"Warehouse open 1 2"}', 'and the last count holds');
+select tests.save_count('one', jsonb_build_array(
+  tests.counted('black', 4), tests.counted('white', 3), tests.counted('black', 0, 'large')
+));
 select results_eq(
   $$ select model ->> 'code', (model ->> 'counted')::integer, (model ->> 'difference')::integer,
        item.value ->> 'color_name', item.value ->> 'size_name', (item.value ->> 'recorded')::integer, (item.value ->> 'counted')::integer

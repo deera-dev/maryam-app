@@ -22,14 +22,8 @@ export const countHistory: HistoryTables = {
       product_item_id: { label: texts.item },
       system_quantity: { label: texts.recorded, show: showPieces },
       counted_quantity: { label: texts.countedAmount, show: showPieces },
-      reason: {
-        label: messages.void.reason,
-        show: (value) =>
-          messages.stockDifference.reasons[
-            value as keyof typeof messages.stockDifference.reasons
-          ],
-      },
-      reason_note: { label: messages.purchase.noteShort },
+      reason: { label: texts.reasonFilled, labelOnly: true },
+      reason_note: { label: texts.noteFilled, labelOnly: true },
     },
   },
 }
