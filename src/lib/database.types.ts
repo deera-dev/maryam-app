@@ -1542,6 +1542,58 @@ export type Database = {
           },
         ]
       }
+      sewing_workshops: {
+        Row: {
+          archived_at: string | null
+          brand_id: string
+          code: string
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          note: string | null
+          phone: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          brand_id: string
+          code: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          note?: string | null
+          phone?: string | null
+        }
+        Update: {
+          archived_at?: string | null
+          brand_id?: string
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          note?: string | null
+          phone?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'sewing_workshops_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sewing_workshops_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       sizes: {
         Row: {
           archived_at: string | null
@@ -2322,6 +2374,62 @@ export type Database = {
           },
         ]
       }
+      wage_rates: {
+        Row: {
+          amount: number
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          effective_from: string
+          id: string
+          level: Database['public']['Enums']['wage_level']
+          sewing_workshop_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          effective_from: string
+          id?: string
+          level: Database['public']['Enums']['wage_level']
+          sewing_workshop_id?: string | null
+        }
+        Update: {
+          amount?: number
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          effective_from?: string
+          id?: string
+          level?: Database['public']['Enums']['wage_level']
+          sewing_workshop_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'wage_rates_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'wage_rates_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'wage_rates_sewing_workshop_id_brand_id_fkey'
+            columns: ['sewing_workshop_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'sewing_workshops'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
       worker_payment_accounts: {
         Row: {
           account_holder: string
@@ -2486,6 +2594,10 @@ export type Database = {
       begin_sign_up: {
         Args: { brand_subdomain: string; ip_address: string; username: string }
         Returns: Database['public']['Enums']['sign_up_answer']
+      }
+      cancel_wage_rates: {
+        Args: { brand_id: string; effective_from: string; sewing_workshop_id?: string }
+        Returns: undefined
       }
       close_staff: { Args: { reason?: string; staff_id: string }; Returns: undefined }
       discard_draft: { Args: { draft_id: string; editing_key: string }; Returns: string }
@@ -2883,6 +2995,23 @@ export type Database = {
           staff_name: string
         }[]
       }
+      list_sewing_workshops: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_statuses?: Database['public']['Enums']['master_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['name_sort']
+        }
+        Returns: {
+          archived_at: string
+          code: string
+          id: string
+          name: string
+          phone: string
+        }[]
+      }
       list_sizes: {
         Args: {
           after_id?: string
@@ -3077,6 +3206,16 @@ export type Database = {
           supply_name: string
           unit: Database['public']['Enums']['supply_unit']
           used_on: string
+        }[]
+      }
+      list_wage_rates: {
+        Args: { brand_id: string; sewing_workshop_id?: string }
+        Returns: {
+          easy: number
+          effective_from: string
+          hard: number
+          medium: number
+          status: Database['public']['Enums']['wage_rate_status']
         }[]
       }
       list_workers: {
@@ -3384,6 +3523,19 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_sewing_workshop: {
+        Args: {
+          brand_id: string
+          code: string
+          draft_id?: string
+          editing_key?: string
+          name: string
+          note: string
+          phone: string
+          sewing_workshop_id: string
+        }
+        Returns: undefined
+      }
       save_size: {
         Args: {
           brand_id: string
@@ -3417,6 +3569,19 @@ export type Database = {
           supply_id: string
           supply_type_id: string
           unit: Database['public']['Enums']['supply_unit']
+        }
+        Returns: undefined
+      }
+      save_wage_rates: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          easy: number
+          editing_key?: string
+          effective_from: string
+          hard: number
+          medium: number
+          sewing_workshop_id?: string
         }
         Returns: undefined
       }
@@ -3466,6 +3631,10 @@ export type Database = {
       }
       set_product_model_archived: {
         Args: { archived: boolean; product_model_id: string }
+        Returns: undefined
+      }
+      set_sewing_workshop_archived: {
+        Args: { archived: boolean; sewing_workshop_id: string }
         Returns: undefined
       }
       set_size_archived: {
@@ -3574,6 +3743,8 @@ export type Database = {
       supply_sort: 'name' | 'least_stock' | 'newest'
       supply_unit: 'roll' | 'piece' | 'pack' | 'dozen' | 'box' | 'kilogram' | 'meter'
       transaction_status: 'recorded' | 'voided'
+      wage_level: 'easy' | 'medium' | 'hard'
+      wage_rate_status: 'upcoming' | 'current' | 'past'
       waiting_kind: 'staff_approval'
       work_kind: 'sewing' | 'finishing' | 'samples'
       worker_resemblance: 'name' | 'account_number'
@@ -3748,6 +3919,8 @@ export const Constants = {
       supply_sort: ['name', 'least_stock', 'newest'],
       supply_unit: ['roll', 'piece', 'pack', 'dozen', 'box', 'kilogram', 'meter'],
       transaction_status: ['recorded', 'voided'],
+      wage_level: ['easy', 'medium', 'hard'],
+      wage_rate_status: ['upcoming', 'current', 'past'],
       waiting_kind: ['staff_approval'],
       work_kind: ['sewing', 'finishing', 'samples'],
       worker_resemblance: ['name', 'account_number'],

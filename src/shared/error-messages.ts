@@ -37,6 +37,8 @@ const byCode: Record<string, string> = {
   ST006: messages.error.locationInStock,
   ST007: messages.error.noStockLocation,
   ST008: messages.error.openingAlreadyVoided,
+  WG001: messages.wageRate.checkDay,
+  WG002: messages.wageRate.alreadyUsed,
   DR001: messages.error.draftTaken,
   DR002: messages.error.draftGone,
 }

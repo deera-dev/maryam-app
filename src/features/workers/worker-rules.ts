@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { optionalPhone, requiredText } from '@/shared/form-rules'
+import { optionalPhone, requiredText, workerCode } from '@/shared/form-rules'
 import { messages } from '@/shared/messages'
 
 const texts = messages.worker
@@ -18,9 +18,7 @@ const optionalText = (longest: number) =>
 
 export const workerRules = z
   .object({
-    code: requiredText(20)
-      .toUpperCase()
-      .regex(/^[A-Z0-9][A-Z0-9 ./-]*$/, texts.checkCode),
+    code: workerCode,
     name: requiredText(100),
     kinds: z
       .string()
