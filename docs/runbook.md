@@ -28,6 +28,7 @@ Sekali saja, setelah tempat penyimpanannya dipilih.
 | Secret | `BACKUP_STORAGE_URL` | Alamat S3 penyimpanan |
 | Secret | `BACKUP_STORAGE_KEY_ID`, `BACKUP_STORAGE_KEY` | Kunci akses bucket |
 | Variable | `BACKUP_BUCKET` | Nama bucket |
+| Variable | `BACKUP_STORAGE_REGION` | Wilayah bucket seperti di alamat S3-nya. Kosongkan untuk Cloudflare R2 |
 
 5. Di **Settings**, **Secrets and variables**, **Actions**, **Variables**: `BACKUP_ENABLED` isi `true`.
 6. Buka **Actions**, **Nightly backup**, tekan **Run workflow**. Semua langkahnya harus hijau.

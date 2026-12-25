@@ -35,6 +35,7 @@ jobs:
       - run: scripts/backup/store.sh "$RUNNER_TEMP/backup.tar.gpg" "$RUNNER_TEMP/stored.tar.gpg"
         env:
           BACKUP_BUCKET: ${{ vars.BACKUP_BUCKET }}
+          AWS_DEFAULT_REGION: ${{ vars.BACKUP_STORAGE_REGION }}
           AWS_ENDPOINT_URL: ${{ secrets.BACKUP_STORAGE_URL }}
           AWS_ACCESS_KEY_ID: ${{ secrets.BACKUP_STORAGE_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_STORAGE_KEY }}
