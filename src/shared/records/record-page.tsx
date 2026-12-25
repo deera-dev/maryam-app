@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query'
-import type { LinkProps } from '@tanstack/react-router'
 import type { ComponentProps, ReactNode } from 'react'
 import type { StaffRole } from '@/shared/current-staff'
 import type { HistoryTables } from '@/shared/history/describe-history'
@@ -11,21 +10,26 @@ import { ScreenMessage } from '@/shared/screen-message'
 import { StatusBadge } from '@/shared/ui/status-badge'
 import { Tabs } from '@/shared/ui/tabs'
 import { ArchiveButton } from './archive-button'
-import { BackLink, RoleOnly } from './role-only'
+import { BackLink, type PageLink, RoleOnly } from './role-only'
 
 const texts = messages.settings
+
+type RecordTabs = ComponentProps<typeof Tabs>['tabs']
 
 type RecordPageProps = {
   table: string
   recordId: string
   title: string
-  listPage: LinkProps['to']
+  listPage: PageLink
   roles?: StaffRole[]
   historyTables: HistoryTables
   duplicateText: string
   load: () => Promise<{ name: string; archived_at: string | null } | null>
   archive: (archived: boolean) => Promise<unknown>
-  extraTabs?: ComponentProps<typeof Tabs>['tabs']
+  canEdit?: boolean
+  summary?: ReactNode
+  leadingTabs?: RecordTabs
+  extraTabs?: RecordTabs
   children: ReactNode
 }
 
@@ -38,9 +42,10 @@ export function RecordPage(props: RecordPageProps) {
 }
 
 function OpenRecord(props: RecordPageProps) {
-  const { table, recordId, title, listPage, extraTabs = [] } = props
+  const { table, recordId, title, listPage, canEdit = true } = props
+  const { leadingTabs = [], extraTabs = [] } = props
   const record = useQuery({ queryKey: [table, 'detail', recordId], queryFn: props.load })
-  const back = <BackLink to={listPage}>{title}</BackLink>
+  const back = <BackLink {...listPage}>{title}</BackLink>
 
   if (record.isError && record.data === undefined) {
     return <RetryMessage error={record.error} onRetry={() => record.refetch()} />
@@ -72,10 +77,12 @@ function OpenRecord(props: RecordPageProps) {
         {archived_at ? (
           <StatusBadge status="draft" label={texts.status.archived} />
         ) : null}
+        {props.summary}
       </div>
       <Tabs
         tabs={[
-          { id: 'content', label: texts.content, content },
+          ...leadingTabs,
+          ...(canEdit ? [{ id: 'content', label: texts.content, content }] : []),
           ...extraTabs,
           { id: 'history', label: messages.history.title, content: history },
         ]}

@@ -9,6 +9,8 @@ export function requiredText(longest: number) {
     .max(longest, messages.check.tooLong)
 }
 
+export const requiredChoice = z.string().min(1, messages.check.choose)
+
 export const optionalPhone = z
   .string()
   .trim()

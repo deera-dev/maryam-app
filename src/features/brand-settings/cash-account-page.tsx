@@ -21,7 +21,7 @@ export function CashAccountPage() {
       table="cash_accounts"
       recordId={cashAccountId}
       title={texts.title}
-      listPage="/settings/cash-accounts"
+      listPage={{ to: '/settings/cash-accounts' }}
       historyTables={settingsHistoryTables}
       duplicateText={texts.duplicate}
       load={() => getCashAccount(client, cashAccountId)}

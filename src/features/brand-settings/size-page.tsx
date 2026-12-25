@@ -21,7 +21,7 @@ export function SizePage() {
       table="sizes"
       recordId={sizeId}
       title={texts.title}
-      listPage="/settings/sizes"
+      listPage={{ to: '/settings/sizes' }}
       historyTables={settingsHistoryTables}
       duplicateText={texts.duplicate}
       load={() => getSize(client, sizeId)}

@@ -30,7 +30,7 @@ export function SupplierPage() {
       table="suppliers"
       recordId={supplierId}
       title={texts.title}
-      listPage="/suppliers"
+      listPage={{ to: '/suppliers' }}
       roles={supplierRoles}
       historyTables={supplierHistoryTables}
       duplicateText={texts.duplicate}

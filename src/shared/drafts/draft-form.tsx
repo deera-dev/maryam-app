@@ -19,6 +19,12 @@ import { WatchedForm } from './watched-form'
 
 export type DraftKey = { draft_id?: string; editing_key?: string }
 
+export type DuplicateField<Values> = {
+  field: keyof Values & string
+  message: string
+  constraint?: string
+}
+
 export type DraftFormProps<Values extends DraftContent, Output> = {
   target: DraftTarget
   draftId?: string | undefined
@@ -27,7 +33,8 @@ export type DraftFormProps<Values extends DraftContent, Output> = {
   load: () => Promise<Values>
   save: (values: Output, draft: DraftKey) => Promise<unknown>
   onSaved: () => unknown
-  duplicate?: { field: keyof Values & string; message: string }
+  duplicate?: DuplicateField<Values> | DuplicateField<Values>[]
+  describe?: Partial<Record<keyof Values & string, (value: string) => string>>
   children: (form: UseFormReturn<Values, unknown, Output>) => ReactNode
 }
 

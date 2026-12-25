@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { expectToFit } from './accounts-helpers'
-import { addBrand, signInAsAdmin } from './brand-helpers'
+import { addBrand, addMaterials, signInAsAdmin } from './brand-helpers'
 
 test('an admin adds a supplier and a cash account', async ({ page }, testInfo) => {
   await signInAsAdmin(page, addBrand())
@@ -30,4 +30,39 @@ test('an admin adds a supplier and a cash account', async ({ page }, testInfo) =
   const accounts = page.getByRole('list', { name: 'Akun kas' }).getByRole('listitem')
   await expect(accounts).toHaveCount(1)
   await expectToFit(page, testInfo, 'cash-account-list')
+})
+
+test('an admin adds a fabric with two colors', async ({ page }, testInfo) => {
+  const subdomain = addBrand()
+  addMaterials(subdomain)
+  await signInAsAdmin(page, subdomain)
+  await page.goto('/settings/names/colors')
+  await expect(page.getByRole('list', { name: 'Warna' })).toBeVisible()
+  await expectToFit(page, testInfo, 'colors')
+
+  await page.goto('/fabrics/new')
+  await page.getByLabel('Nama bahan', { exact: true }).fill('Wolfis')
+  await page.getByLabel('Singkatan').focus()
+  await expect(page.getByLabel('Singkatan')).toHaveValue('WLF')
+  await page.getByLabel('Supplier', { exact: true }).selectOption('Toko Kain')
+  await page.getByLabel('Kode dari supplier').fill('MJF 256')
+  await page.getByLabel('Jenis bahan', { exact: true }).selectOption('Polos')
+  await page.getByLabel('Nomor').fill('1')
+  await page.getByLabel('Warna', { exact: true }).selectOption('Hitam')
+  await page.getByRole('button', { name: 'Tambah warna' }).click()
+  await page.getByLabel('Nomor').nth(1).fill('2')
+  await page.getByLabel('Warna', { exact: true }).nth(1).selectOption('Putih')
+  await expectToFit(page, testInfo, 'fabric-new')
+  await page.getByRole('button', { name: 'Simpan' }).click()
+
+  const fabrics = page.getByRole('list', { name: 'Bahan' }).getByRole('listitem')
+  await expect(fabrics).toContainText(['MJF 256 Wolfis'])
+  await expectToFit(page, testInfo, 'fabric-list')
+  await fabrics.getByRole('link').click()
+  const stock = page.getByRole('list', { name: 'Sisa' }).getByRole('listitem')
+  await expect(stock).toHaveText(['1 · Hitam0 yard', '2 · Putih0 yard'])
+  await expectToFit(page, testInfo, 'fabric-stock')
+  await page.getByRole('tab', { name: 'Riwayat' }).click()
+  await expect(page.getByText('Bahan ditambah')).toBeVisible()
+  await expectToFit(page, testInfo, 'fabric-history')
 })

@@ -10,8 +10,8 @@ export function NewSizePage() {
     <NewRecordPage
       title={messages.size.add}
       formName="size"
-      page="/settings/sizes/new"
-      listPage="/settings/sizes"
+      page={{ to: '/settings/sizes/new' }}
+      listPage={{ to: '/settings/sizes' }}
       listTitle={messages.size.title}
     >
       {(draftId) => (

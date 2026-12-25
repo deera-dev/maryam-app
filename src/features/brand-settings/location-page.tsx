@@ -21,7 +21,7 @@ export function LocationPage() {
       table="locations"
       recordId={locationId}
       title={texts.title}
-      listPage="/settings/locations"
+      listPage={{ to: '/settings/locations' }}
       historyTables={settingsHistoryTables}
       duplicateText={texts.duplicate}
       load={() => getLocation(client, locationId)}

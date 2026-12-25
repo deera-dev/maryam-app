@@ -14,10 +14,12 @@ export function RoleOnly({ title, roles = [], children }: RoleOnlyProps) {
   return <ScreenMessage title={title} body={messages.error.notAllowed} />
 }
 
-export function BackLink({ to, children }: { to: LinkProps['to']; children: ReactNode }) {
+export type PageLink = Pick<LinkProps, 'to' | 'params'>
+
+export function BackLink({ children, ...page }: PageLink & { children: ReactNode }) {
   return (
     <Button asChild variant="link" size="inline" className="self-start">
-      <Link to={to}>
+      <Link {...page}>
         <ChevronLeft aria-hidden className="size-5" />
         {children}
       </Link>

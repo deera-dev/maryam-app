@@ -30,4 +30,56 @@ export const materialRoutes = [
       'SupplierPage',
     ),
   }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/fabrics',
+    validateSearch: readListSearch,
+    component: lazyRouteComponent(
+      () => import('@/features/fabrics/fabrics-page'),
+      'FabricsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/fabrics/new',
+    validateSearch: readDraftSearch,
+    component: lazyRouteComponent(
+      () => import('@/features/fabrics/new-fabric-page'),
+      'NewFabricPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/fabrics/$fabricId',
+    component: lazyRouteComponent(
+      () => import('@/features/fabrics/fabric-page'),
+      'FabricPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/names/$list',
+    validateSearch: readListSearch,
+    component: lazyRouteComponent(
+      () => import('@/features/brand-settings/names-page'),
+      'NamesPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/names/$list/new',
+    validateSearch: readDraftSearch,
+    component: lazyRouteComponent(
+      () => import('@/features/brand-settings/new-name-page'),
+      'NewNamePage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/names/$list/$nameId',
+    component: lazyRouteComponent(
+      () => import('@/features/brand-settings/name-page'),
+      'NamePage',
+    ),
+  }),
 ] as const

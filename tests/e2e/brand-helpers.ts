@@ -38,3 +38,17 @@ export async function signInAsAdmin(page: Page, subdomain: string) {
   await page.getByRole('button', { name: 'Cek lagi' }).click()
   await expectHeading(page, 'Beranda')
 }
+
+export function addMaterials(subdomain: string) {
+  runSql(`
+    with brand as (select id from public.brands where subdomain = '${subdomain}'),
+    new_supplier as (
+      insert into public.suppliers (brand_id, name) select id, 'Toko Kain' from brand
+    ), new_account as (
+      insert into public.cash_accounts (brand_id, name, kind)
+      select id, 'Rekening contoh', 'bank_account' from brand
+    )
+    insert into public.colors (brand_id, name)
+    select brand.id, color.name from brand cross join unnest(array['Hitam', 'Putih']) as color (name)
+  `)
+}
