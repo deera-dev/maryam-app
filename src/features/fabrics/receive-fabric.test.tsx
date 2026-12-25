@@ -1,83 +1,35 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import { today } from '@/shared/format'
-import { choiceAnswers } from '../../../tests/fake-choices'
-import { fakeMasters, namesShown } from '../../../tests/fake-masters'
-import { openApp } from '../../../tests/fake-supabase'
-import { tableShown } from '../../../tests/table-shown'
-
-const lot = (changes: Record<string, unknown> = {}) => ({
-  id: 'lot-1',
-  purchase_id: 'bl-1',
-  code: 'BL-2612-0001-1',
-  fabric_name: 'MJF 256 Wolfis',
-  colorway_name: '1 Hitam',
-  unit: 'yard',
-  quantity: 20,
-  remaining: 20,
-  supplier_name: 'Toko Kain',
-  purchased_on: '2026-12-20',
-  payment: 'cash',
-  price_per_unit: 20_000,
-  total_price: 400_000,
-  voided_at: null,
-  ...changes,
-})
-
-function open(path: string, unit: 'yard' | 'panel' = 'yard', last: unknown = null) {
-  const wolfis = {
-    id: 'wolfis',
-    name: 'Wolfis',
-    vendor_code: 'MJF 256',
-    unit,
-    supplier_id: 'cotton',
-    remaining: 15.5,
-    colors: [],
-    archived_at: null,
-    fabric_colorways: [],
-  }
-  const server = fakeMasters('fabrics', [wolfis], { roles: ['fabric_warehouse'] })
-  const colorway = { code: '1', color_name: 'Hitam', remaining: 0, archived_at: null }
-  Object.assign(server.state.answers, {
-    ...choiceAnswers,
-    'POST /rest/v1/rpc/get_fabric_stock': () => [
-      [
-        { ...colorway, colorway_id: 'w1' },
-        { ...colorway, colorway_id: 'w2', code: '2', color_name: 'Putih' },
-        { ...colorway, colorway_id: 'w3', color_name: 'Merah', archived_at: 'x' },
-      ],
-    ],
-    'POST /rest/v1/rpc/get_last_fabric_purchase': () => [last ? [last] : []],
-    'POST /rest/v1/rpc/preview_fabric_purchase': () => [
-      { total_quantity: 30.5, total_price: 610_000 },
-    ],
-    'POST /rest/v1/rpc/record_fabric_purchase': () => ['BL-2612-0001'],
-    'POST /rest/v1/rpc/get_purchase': () => [[]],
-    'POST /rest/v1/rpc/list_fabric_lots': () => [
-      [lot(), lot({ id: 'lot-2', remaining: 5, payment: 'credit', total_price: null })],
-    ],
-    'POST /rest/v1/rpc/get_fabric_capital': () => [[]],
-  })
-  return { server, user: openApp(path) }
-}
+import { openFabrics } from '../../../tests/fake-fabrics'
+import type { openApp } from '../../../tests/fake-supabase'
 
 async function pickWolfis(user: ReturnType<typeof openApp>) {
-  await user.click(await screen.findByRole('button', { name: 'Bahan' }))
-  const sheet = within(await screen.findByRole('dialog', { name: 'Pilih bahan' }))
-  await user.click(await sheet.findByRole('button', { name: /MJF 256 Wolfis/ }))
+  await user.type(await screen.findByLabelText('Bahan, baris 1'), 'wolf')
+  await user.click(await screen.findByRole('option', { name: /MJF 256 Wolfis/ }))
+}
+
+const paste = async (user: ReturnType<typeof openApp>, label: string, text: string) => {
+  await user.click(await screen.findByLabelText(label))
+  await user.paste(text)
 }
 
 it('receives a fabric in several colors, paid from a cash account', async () => {
-  const { server, user } = open('/fabrics/receive')
+  const { server, user } = openFabrics('/fabrics/receive')
   await user.click(await screen.findByRole('button', { name: 'Simpan' }))
-  expect(await screen.findAllByText('Pilih dulu.')).not.toHaveLength(0)
+  expect(await screen.findByText('Isi dulu tabelnya.')).toBeVisible()
 
   await pickWolfis(user)
-  await user.type(await screen.findByLabelText('1 · Hitam'), '20')
-  await user.type(screen.getByLabelText('2 · Putih'), '10,5')
-  expect(screen.queryByLabelText(/Merah/)).not.toBeInTheDocument()
-  await user.type(screen.getByLabelText('Harga per yard'), '20000')
-  expect(screen.getByLabelText('Harga per yard')).toHaveValue('Rp 20.000')
+  await waitFor(() => expect(screen.getByLabelText('Jumlah, baris 1')).toHaveFocus())
+  expect(screen.getByLabelText('Warna, baris 1')).toHaveValue('1 · Hitam')
+  expect(screen.getByLabelText('Warna, baris 2')).toHaveValue('2 · Putih')
+  expect(screen.getByLabelText('Warna, baris 3')).toHaveValue('')
+  await user.keyboard('20{Enter}10,5')
+  expect(screen.getByLabelText('Jumlah, baris 2')).toHaveValue('10,5')
+  await user.type(screen.getByLabelText('Harga per yard, baris 1'), '20000')
+  expect(screen.getByLabelText('Harga per yard, baris 1')).toHaveValue('20.000')
+  await user.tab()
+  expect(screen.getByLabelText('Harga per yard, baris 2')).toHaveValue('20.000')
   expect(await screen.findByText('Total 30,5 yard')).toBeVisible()
   expect(screen.getByText('Rp 610.000')).toBeVisible()
   expect(screen.getByLabelText('Supplier')).toHaveValue('cotton')
@@ -85,17 +37,21 @@ it('receives a fabric in several colors, paid from a cash account', async () => 
   await user.click(screen.getByRole('button', { name: 'Simpan' }))
 
   await waitFor(() =>
-    expect(server.lastBody('record_fabric_purchase')).toMatchObject({
-      fabric_id: 'wolfis',
+    expect(server.lastBody('receive_fabrics')).toMatchObject({
       supplier_id: 'cotton',
       purchased_on: today(),
-      unit: 'yard',
-      unit_price: 20_000,
       payment: 'cash',
       cash_account_id: 'bank',
-      colorways: [
-        { colorway_id: 'w1', quantity: 20 },
-        { colorway_id: 'w2', quantity: 10.5 },
+      new_fabrics: [],
+      lines: [
+        {
+          fabric_id: 'wolfis',
+          colorway_id: 'w1',
+          quantity: 20,
+          unit: 'yard',
+          unit_price: 20_000,
+        },
+        { colorway_id: 'w2', quantity: 10.5, unit_price: 20_000 },
       ],
     }),
   )
@@ -103,7 +59,7 @@ it('receives a fabric in several colors, paid from a cash account', async () => 
 })
 
 it('starts from the last purchase, and asks for a due date on credit', async () => {
-  const { server, user } = open('/fabrics/receive', 'panel', {
+  const { server, user } = openFabrics('/fabrics/receive', 'panel', {
     supplier_id: 'cotton',
     payment: 'credit',
     cash_account_id: null,
@@ -111,66 +67,101 @@ it('starts from the last purchase, and asks for a due date on credit', async () 
   })
   await pickWolfis(user)
   await waitFor(() =>
-    expect(screen.getByLabelText('Harga per panel')).toHaveValue('Rp 95.000'),
+    expect(screen.getByLabelText('Harga per panel, baris 2')).toHaveValue('95.000'),
   )
-  expect(screen.queryByLabelText('Diukur dalam')).not.toBeInTheDocument()
   expect(screen.queryByLabelText('Dibayar dari')).not.toBeInTheDocument()
-  await user.type(await screen.findByLabelText('1 · Hitam'), '2,5')
+  await user.type(screen.getByLabelText('Jumlah, baris 1'), '2,5')
   await user.type(screen.getByLabelText('Jatuh tempo'), today())
-  await user.click(screen.getByRole('button', { name: 'Simpan' }))
   expect(await screen.findByText('Isi jumlah panel tanpa koma.')).toBeVisible()
+  expect(screen.getByText(/^1 baris belum diisi jumlahnya/)).toBeVisible()
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  expect(await screen.findByText('1 baris perlu dibetulkan.')).toBeVisible()
 
-  await user.clear(screen.getByLabelText('1 · Hitam'))
-  await user.type(screen.getByLabelText('1 · Hitam'), '3')
+  await user.clear(screen.getByLabelText('Jumlah, baris 1'))
+  await user.type(screen.getByLabelText('Jumlah, baris 1'), '3')
   await user.click(screen.getByRole('button', { name: 'Simpan' }))
   await waitFor(() =>
-    expect(server.lastBody('record_fabric_purchase')).toMatchObject({
-      unit: 'panel',
+    expect(server.lastBody('receive_fabrics')).toMatchObject({
       payment: 'credit',
       due_date: today(),
-      colorways: [{ colorway_id: 'w1', quantity: 3 }],
+      lines: [{ colorway_id: 'w1', quantity: 3, unit: 'panel' }],
     }),
   )
-  expect(server.lastBody('record_fabric_purchase')).not.toHaveProperty('cash_account_id')
+  expect(server.lastBody('receive_fabrics')).not.toHaveProperty('cash_account_id')
 })
 
-it('lists what came in, and narrows it by date', async () => {
-  const { server, user } = open('/fabrics/lots')
-  const [paid, owed] = await namesShown('Bahan masuk')
-  expect(paid).toContain('Rp 400.000')
-  expect(owed).toContain('20 yard, sisa 5 yard')
-  expect(owed).toContain('Tempo')
+it('takes a table from Excel, and registers what is new on the way', async () => {
+  const { server, user } = openFabrics('/fabrics/receive')
+  await paste(
+    user,
+    'Bahan, baris 1',
+    [
+      'Kain\tWarna\tQty\tHarga',
+      'wolfis\thitam\t45.5\tRp 20.000',
+      '\tMerah\t10\t20.000',
+      'Voal Premium\t1 Moka\t30\tdua puluh',
+    ].join('\r\n'),
+  )
+  expect(screen.getByLabelText('Bahan, baris 2')).toHaveValue('MJF 256 Wolfis')
+  expect(screen.getByLabelText('Harga per yard, baris 3')).toHaveValue('dua puluh')
+  expect(screen.getAllByText('Belum ada di daftar. Cek ejaannya.')).toHaveLength(2)
+  const missing = within(screen.getByRole('region', { name: 'Belum ada di daftar' }))
+  expect(missing.getByText('Voal Premium')).toBeVisible()
+  await user.click(
+    missing.getByRole('button', { name: 'Daftarkan Warna Merah di MJF 256 Wolfis' }),
+  )
+  await user.click(missing.getByRole('button', { name: 'Daftarkan Voal Premium' }))
+  expect(
+    screen.queryByRole('region', { name: 'Belum ada di daftar' }),
+  ).not.toBeInTheDocument()
 
-  await user.click(screen.getByRole('button', { name: 'Filter' }))
-  const sheet = within(await screen.findByRole('dialog', { name: 'Filter' }))
-  await user.type(sheet.getByLabelText('Dari tanggal'), '2026-12-01')
-  await user.type(sheet.getByLabelText('Sampai tanggal'), '2026-12-24')
-  await user.click(sheet.getByRole('checkbox', { name: 'Tempo' }))
-  await waitFor(() =>
-    expect(server.lastBody('list_fabric_lots')).toMatchObject({
-      purchased_from: '2026-12-01',
-      purchased_until: '2026-12-24',
-      only_payments: ['credit'],
+  const added = within(screen.getByRole('group', { name: 'Bahan baru: Voal Premium' }))
+  await waitFor(() => expect(added.getByLabelText('Singkatan')).toHaveValue('VLP'))
+  await user.selectOptions(screen.getByLabelText('Supplier'), 'Toko Kain')
+  await user.selectOptions(screen.getByLabelText('Dibayar dari'), 'Rekening contoh')
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  expect(await screen.findByText('1 baris perlu dibetulkan.')).toBeVisible()
+  expect(screen.getByText('Lengkapi dulu bahan barunya.')).toBeVisible()
+  await user.selectOptions(added.getByLabelText('Jenis bahan'), 'Polos')
+  await user.clear(screen.getByLabelText('Harga per yard, baris 3'))
+  await user.type(screen.getByLabelText('Harga per yard, baris 3'), '25000')
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+
+  await waitFor(() => expect(server.lastBody('receive_fabrics')).toBeDefined())
+  const { lines, new_fabrics } = server.lastBody('receive_fabrics') as {
+    lines: Record<string, unknown>[]
+    new_fabrics: Record<string, unknown>[]
+  }
+  expect(new_fabrics).toEqual([
+    expect.objectContaining({
+      name: 'Voal Premium',
+      fabric_type_id: 'plain',
+      short_code: 'VLP',
+      unit: 'yard',
     }),
-  )
-  await user.keyboard('{Escape}')
-  const dates = await screen.findByRole('button', { name: /Hapus filter .*Des 2026/ })
-  await user.click(dates)
-  await waitFor(() =>
-    expect(server.lastBody('list_fabric_lots')).not.toHaveProperty('purchased_from'),
-  )
-})
-
-it('shows what came in of one fabric', async () => {
-  const { server, user } = open('/fabrics/wolfis')
-  await user.click(await screen.findByRole('tab', { name: 'Masuk' }))
-  expect(await namesShown('Bahan masuk')).toHaveLength(2)
-  expect(server.lastBody('list_fabric_lots')).toMatchObject({ only_fabric_id: 'wolfis' })
-  await user.click(screen.getByRole('button', { name: 'Tabel' }))
-  const { headings, rows } = await tableShown('Bahan masuk')
-  expect(headings.slice(3)).toEqual(['Masuk', 'Sisa', 'Harga satuan (Rp)', 'Total (Rp)'])
-  expect(rows.map(({ cells }) => cells)).toEqual([
-    ['Toko Kain', '20 Des 2026', '20 yard', '20 yard', '20.000', '400.000'],
-    ['Toko Kain', '20 Des 2026 · Tempo', '20 yard', '5 yard', '20.000', '-'],
   ])
+  expect(lines).toEqual([
+    expect.objectContaining({ colorway_id: 'w1', quantity: 45.5 }),
+    expect.objectContaining({ fabric_id: 'wolfis', color_code: '', color_name: 'Merah' }),
+    expect.objectContaining({
+      fabric_id: new_fabrics[0]?.id,
+      color_code: '1',
+      color_name: 'Moka',
+      unit_price: 25_000,
+    }),
+  ])
+})
+
+it('takes rows from the paste sheet, and drops a row again', async () => {
+  const { user } = openFabrics('/fabrics/receive')
+  await user.click(await screen.findByRole('button', { name: 'Tempel dari Excel' }))
+  const sheet = within(await screen.findByRole('dialog', { name: 'Tempel dari Excel' }))
+  expect(sheet.getByRole('button', { name: 'Masukkan 0 baris' })).toBeDisabled()
+  await user.click(sheet.getByLabelText('Baris dari Excel'))
+  await user.paste('Wolfis\t1\t20\t20000\nWolfis\t1\t5\t21000')
+  await user.click(sheet.getByRole('button', { name: 'Masukkan 2 baris' }))
+  expect(await screen.findByText(/Samakan harganya/)).toBeVisible()
+  await user.click(screen.getByRole('button', { name: 'Hapus baris 2' }))
+  expect(screen.queryByText(/Samakan harganya/)).not.toBeInTheDocument()
+  expect(screen.getByLabelText('Bahan, baris 2')).toHaveValue('')
 })

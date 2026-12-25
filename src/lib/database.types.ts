@@ -5260,6 +5260,31 @@ export type Database = {
           total_quantity: number
         }[]
       }
+      preview_fabric_receipt: {
+        Args: { lines: Json }
+        Returns: {
+          panels: number
+          total_price: number
+          yards: number
+        }[]
+      }
+      receive_fabrics: {
+        Args: {
+          brand_id: string
+          cash_account_id?: string
+          draft_id?: string
+          due_date?: string
+          editing_key?: string
+          lines: Json
+          new_fabrics?: Json
+          note?: string
+          payment: Database['public']['Enums']['purchase_payment']
+          purchase_id: string
+          purchased_on: string
+          supplier_id: string
+        }
+        Returns: string
+      }
       receive_goods: {
         Args: {
           delivery_note_id: string
@@ -5777,6 +5802,10 @@ export type Database = {
       }
       suggest_initials: { Args: { brand_id: string; name: string }; Returns: string }
       suggest_short_code: { Args: { brand_id: string; name: string }; Returns: string }
+      suggest_short_codes: {
+        Args: { brand_id: string; names: string[]; taken?: string[] }
+        Returns: string[]
+      }
       undo_sewing_card_hand_in: {
         Args: { reason: string; sewing_card_id: string }
         Returns: undefined

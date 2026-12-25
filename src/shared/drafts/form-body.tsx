@@ -1,16 +1,22 @@
 import type { ComponentProps, ReactNode } from 'react'
+import { cn } from '@/shared/cn'
 import { messages } from '@/shared/messages'
 import { moveToNextField } from './next-field'
 
-type FormBodyProps = ComponentProps<'form'> & { bar: ReactNode; disabled: boolean }
+type FormBodyProps = ComponentProps<'form'> & {
+  bar: ReactNode
+  disabled: boolean
+  isWide: boolean | undefined
+}
 
-export function FormBody({ bar, disabled, children, ...props }: FormBodyProps) {
+export function FormBody(props: FormBodyProps) {
+  const { bar, disabled, isWide = false, children, ...rest } = props
   return (
     <form
       noValidate
-      className="flex w-full max-w-md flex-col gap-5"
+      className={cn('flex w-full flex-col gap-5', !isWide && 'max-w-md')}
       onKeyDown={moveToNextField}
-      {...props}
+      {...rest}
     >
       {bar}
       <fieldset disabled={disabled} className="flex min-w-0 flex-col gap-5">

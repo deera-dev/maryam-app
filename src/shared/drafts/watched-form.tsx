@@ -26,6 +26,7 @@ export function WatchedForm<Values extends DraftContent, Output>({
   draft,
   onReopen,
   rules,
+  isWide,
   children,
 }: WatchedFormProps<Values, Output>) {
   const watched = useQuery({
@@ -49,6 +50,7 @@ export function WatchedForm<Values extends DraftContent, Output>({
   return (
     <FormBody
       disabled
+      isWide={isWide}
       bar={
         <WatchedBar
           draft={shown ?? draft}

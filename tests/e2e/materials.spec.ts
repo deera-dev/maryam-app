@@ -74,14 +74,18 @@ test('an admin receives a fabric, then voids the purchase', async ({
   addFabric(subdomain)
   await signInAsAdmin(page, subdomain)
   await page.goto('/fabrics/receive')
-  await page.getByRole('button', { name: 'Bahan', exact: true }).click()
-  const picker = page.getByRole('dialog', { name: 'Pilih bahan' })
-  await expect(picker.getByRole('listitem')).toHaveCount(1)
-  await expectToFit(page, testInfo, 'fabric-picker')
-  await picker.getByRole('button', { name: /Wolfis/ }).click()
-  await page.getByLabel('1 · Hitam').fill('20')
-  await page.getByLabel('2 · Putih').fill('10,5')
-  await page.getByLabel('Harga per yard').fill('20000')
+  await page.getByLabel('Bahan, baris 1').fill('wolf')
+  const choices = page.getByRole('listbox', { name: 'Bahan' }).getByRole('option')
+  await expect(choices).toHaveCount(1)
+  await expectToFit(page, testInfo, 'fabric-choices')
+  await choices.click()
+  await expect(page.getByLabel('Warna, baris 2')).toHaveValue('2 · Putih')
+  await page.getByLabel('Jumlah, baris 1').fill('20')
+  await page.getByLabel('Jumlah, baris 1').press('Enter')
+  await expect(page.getByLabel('Jumlah, baris 2')).toBeFocused()
+  await page.getByLabel('Jumlah, baris 2').fill('10,5')
+  await page.getByLabel('Harga per yard, baris 1').fill('20000')
+  await page.getByLabel('Harga per yard, baris 1').blur()
   await expect(page.getByText('Total 30,5 yard')).toBeVisible()
   await expect(page.getByText('Rp 610.000')).toBeVisible()
   await page.getByLabel('Dibayar dari').selectOption('Rekening contoh')
@@ -109,6 +113,46 @@ test('an admin receives a fabric, then voids the purchase', async ({
   await expect(page.getByText(/Alasan: Salah jumlah/)).toBeVisible()
   await page.goto('/fabrics/lots')
   await expect(page.getByText('Belum ada bahan masuk.')).toBeVisible()
+})
+
+test('an admin pastes a delivery from Excel with a new fabric', async ({
+  page,
+}, testInfo) => {
+  const subdomain = addBrand()
+  addFabric(subdomain)
+  await signInAsAdmin(page, subdomain)
+  await page.goto('/fabrics/receive')
+  await page.getByRole('button', { name: 'Tempel dari Excel' }).click()
+  const sheet = page.getByRole('dialog', { name: 'Tempel dari Excel' })
+  await sheet
+    .getByLabel('Baris dari Excel')
+    .fill(
+      [
+        'Bahan\tWarna\tJumlah\tHarga',
+        'Wolfis\tHitam\t45,5\tRp 20.000',
+        '\tMerah bata\t1.250\t20.000',
+        'Voal premium yang namanya panjang\t1 Moka\t30\t25.000',
+      ].join('\n'),
+    )
+  await expectToFit(page, testInfo, 'fabric-paste')
+  await sheet.getByRole('button', { name: 'Masukkan 3 baris' }).click()
+  await expect(page.getByLabel('Bahan, baris 2')).toHaveValue('MJF 256 Wolfis')
+  await expect(page.getByText(/Tanpa titik ribuan/)).toBeVisible()
+  await expectToFit(page, testInfo, 'fabric-pasted')
+  await page.getByRole('button', { name: 'Daftarkan semuanya' }).click()
+  await expect(page.getByLabel('Singkatan')).toHaveValue(/^[A-Z]{3}$/)
+  await page.getByLabel('Jenis bahan').selectOption('Polos')
+  await page.getByLabel('Jumlah, baris 2').fill('10')
+  await page.getByLabel('Supplier', { exact: true }).selectOption('Toko Kain')
+  await page.getByLabel('Dibayar dari').selectOption('Rekening contoh')
+  await expectToFit(page, testInfo, 'fabric-new-on-the-way')
+  await page.getByRole('button', { name: 'Simpan' }).click()
+
+  await expect(page.getByRole('heading', { name: /^BL-/ })).toBeVisible()
+  await expect(page.getByText('Rp 1.860.000')).toBeVisible()
+  await page.goto('/fabrics')
+  const fabrics = page.getByRole('list', { name: 'Bahan' }).getByRole('listitem')
+  await expect(fabrics).toHaveCount(2)
 })
 
 test('an admin adds a supply and buys it', async ({ page }, testInfo) => {
