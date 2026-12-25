@@ -5,7 +5,7 @@ import { fakeMasters, namesShown } from '../../../tests/fake-masters'
 import { openApp } from '../../../tests/fake-supabase'
 import { tableShown } from '../../../tests/table-shown'
 
-it('keeps what is left, bought and used on one page', async () => {
+it('keeps what is left, bought and used one tap apart', async () => {
   const server = fakeMasters('supplies', [])
   Object.assign(server.state.answers, choiceAnswers)
   server.state.answers['POST /rest/v1/rpc/list_supply_purchases'] = () => [[]]
@@ -31,16 +31,15 @@ it('keeps what is left, bought and used on one page', async () => {
   ]
   const user = openApp('/supplies')
   expect(await screen.findByText('Belum ada alat.')).toBeVisible()
-  const tabs = within(screen.getByRole('navigation', { name: 'Alat' }))
-  expect(tabs.getByRole('link', { name: 'Sisa' })).toHaveAttribute('aria-current', 'page')
-  await user.click(tabs.getByRole('link', { name: 'Dibeli' }))
+  const tabs = within(screen.getByRole('navigation', { name: 'Isi menu Alat' }))
+  expect(tabs.getByRole('link', { name: 'Alat' })).toHaveAttribute('aria-current', 'page')
+  await user.click(tabs.getByRole('link', { name: 'Pembelian alat' }))
   expect(await screen.findByText('Belum ada pembelian alat.')).toBeVisible()
-  expect(screen.getAllByRole('link', { name: 'Beli alat' })).toHaveLength(2)
-  await user.click(screen.getByRole('link', { name: 'Dipakai' }))
+  expect(screen.getAllByRole('link', { name: 'Beli alat' })).toHaveLength(1)
+  await user.click(screen.getByRole('link', { name: 'Pemakaian alat' }))
   expect(await namesShown('Pemakaian alat')).toEqual([
     'W-001-WLFBenang putih · 4,5 roll · 21 Des 2026',
   ])
-  expect(screen.getByRole('link', { name: 'Catat pemakaian' })).toBeVisible()
   await user.click(screen.getByRole('button', { name: 'Tabel' }))
   expect((await tableShown('Pemakaian alat')).rows[0]?.cells).toEqual([
     'Benang putih',

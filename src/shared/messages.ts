@@ -67,6 +67,7 @@ export const messages = {
     receiveFabric: 'Catat kain yang baru datang.',
     supplies: 'Semua alat dan sisanya.',
     supplyPurchases: 'Alat yang pernah dibeli.',
+    supplyUsages: 'Alat yang terpakai, untuk kode model apa saja.',
     buySupply: 'Catat alat yang baru dibeli.',
     useSupply: 'Catat alat yang dipakai untuk satu kode model.',
     suppliers: 'Penjual bahan dan alat, kontak dan utangnya.',
@@ -690,14 +691,11 @@ export const messages = {
     search: 'Cari nomor, alat, atau supplier',
     empty: 'Belum ada pembelian alat.',
     short: 'Beli',
-    tab: 'Dibeli',
   },
   supplyUsage: {
     title: 'Catat pemakaian alat',
     listTitle: 'Pemakaian alat',
-    record: 'Catat pemakaian',
     short: 'Pakai',
-    tab: 'Dipakai',
     search: 'Cari alat atau kode model',
     sorts: {
       newest: 'Terbaru',

@@ -6,7 +6,7 @@
 |---|---|---|
 | Produk | Produk, Stok opname, Keluar masuk stok, Stok awal | |
 | Bahan | Bahan, Bahan masuk | Terima bahan |
-| Alat | Alat, Pembelian alat | Beli alat, Catat pemakaian alat |
+| Alat | Alat, Pembelian alat, Pemakaian alat | Beli alat, Catat pemakaian alat |
 | Supplier | Supplier | |
 | Potong | Catat potong | |
 | Jahit | Serahkan ke penjahit, Kartu jahit, Terima setoran | |

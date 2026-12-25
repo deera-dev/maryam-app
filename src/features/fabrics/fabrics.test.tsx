@@ -71,16 +71,16 @@ it('lists fabrics with what is left, and narrows them', async () => {
   expect(sheet.queryByText('Toko Lama')).not.toBeInTheDocument()
 })
 
-it('keeps what is left and what came in on one page', async () => {
+it('keeps what is left and what came in one tap apart', async () => {
   const { server, user } = open('/fabrics')
   server.state.answers['POST /rest/v1/rpc/list_fabric_lots'] = () => [[]]
   expect(await namesShown('Bahan')).toHaveLength(1)
-  expect(screen.getAllByRole('link', { name: 'Terima bahan' })).toHaveLength(2)
+  expect(screen.getAllByRole('link', { name: 'Terima bahan' })).toHaveLength(1)
   expect(screen.getByRole('link', { name: 'Tambah bahan' })).toBeVisible()
-  const tabs = within(screen.getByRole('navigation', { name: 'Bahan' }))
-  await user.click(tabs.getByRole('link', { name: 'Masuk' }))
+  const tabs = within(screen.getByRole('navigation', { name: 'Isi menu Bahan' }))
+  await user.click(tabs.getByRole('link', { name: 'Bahan masuk' }))
   expect(await screen.findByText('Belum ada bahan masuk.')).toBeVisible()
-  expect(screen.getByRole('heading', { level: 1, name: 'Bahan' })).toBeVisible()
+  expect(screen.getByRole('heading', { level: 1, name: 'Bahan masuk' })).toBeVisible()
   expect(user.history.location.pathname).toBe('/fabrics/lots')
 })
 

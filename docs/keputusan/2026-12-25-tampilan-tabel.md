@@ -6,6 +6,6 @@
 - Tombol Tabel di setiap daftar yang punya angka untuk dibandingkan. Kartu tetap jadi tampilan awal **[Default]**.
 - Satu pilihan untuk semua daftar, diingat di perangkat itu **[Default]**.
 - Di HP tabelnya tetap muat tanpa digeser: nama satu baris penuh, angka di bawahnya dalam kolom sejajar. Ini mengganti aturan "di HP selalu kartu", tapi tidak mengubah aturan tanpa geser ke samping.
-- Bahan jadi satu halaman (Sisa, Masuk) dan Alat jadi satu halaman (Sisa, Dibeli, Dipakai), sesuai susunan 10 menu yang dipilih Denny. Alamat lama tetap jalan.
+- Daftar yang satu urusan jadi satu menu, pindahnya lewat deretan tombol di bawah judul: Bahan (Bahan, Bahan masuk) dan Alat (Alat, Pembelian alat, Pemakaian alat), sesuai `2026-12-25-sepuluh-menu.md`. Pemakaian alat baru punya daftar sendiri di sini. Alamat lama tetap jalan.
 
 **Di database:** `list_fabrics` juga mengirim nama supplier, sisa per warna, harga terakhir, dan modal sisa. `list_supplies` mengirim batas minimum, harga terakhir, dan tanggal beli terakhir. Bahan masuk dan pembelian alat mengirim harga satuan. `list_supply_usages` bisa dicari, difilter tanggal, dan diurutkan. Izinnya tidak berubah: harga lewat `private.sees_price`, modal lewat izin lihat modal, dan yang tidak berhak menerima kosong.

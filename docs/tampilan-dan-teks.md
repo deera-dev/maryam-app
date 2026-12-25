@@ -193,10 +193,6 @@ Daftar yang punya angka untuk dibandingkan punya tombol Tabel di sebelah Urutkan
 - Judul kolom yang punya urutan bisa ditekan untuk mengurutkan.
 - Daftar baru mendaftarkan kolomnya lewat `table` di `ListScreen` atau `RecordRows`. Bentuknya di `src/shared/list/list-table.ts`.
 
-### Satu halaman, beberapa daftar
-
-Daftar yang masih satu urusan ada di satu halaman dengan tab: Bahan (Sisa, Masuk) dan Alat (Sisa, Dibeli, Dipakai). Setiap tab punya alamat sendiri, jadi tautan lama dan tombol kembali tetap jalan. Komponennya `PageTabs`.
-
 ## Kode model dan periode
 
 Kode model ditulis apa adanya, misal W-002-VCS. Label periode dua angka tahun ("27") tampil kecil di samping kode: selalu di dokumen cetak, dan di layar kalau kode itu kembar dengan periode lain.

@@ -78,17 +78,17 @@ test('lists turn into tables that fit every screen', async ({
     page.getByRole('button', { name: 'Urutkan: Sisa terbanyak' }),
   ).toBeVisible()
 
-  await page.getByRole('link', { name: 'Masuk', exact: true }).click()
+  await page.getByRole('link', { name: 'Bahan masuk', exact: true }).click()
   await expect(page.getByRole('table', { name: 'Bahan masuk' })).toBeVisible()
   await expectToFit(page, testInfo, 'lots-table')
 
   await page.goto('/supplies')
   await expect(page.getByRole('table', { name: 'Alat' })).toBeVisible()
   await expectToFit(page, testInfo, 'supplies-table')
-  await page.getByRole('link', { name: 'Dibeli' }).click()
+  await page.getByRole('link', { name: 'Pembelian alat' }).click()
   await expect(page.getByRole('table', { name: 'Pembelian alat' })).toBeVisible()
   await expectToFit(page, testInfo, 'purchases-table')
-  await page.getByRole('link', { name: 'Dipakai' }).click()
+  await page.getByRole('link', { name: 'Pemakaian alat', exact: true }).click()
   await expect(page.getByText('Belum ada alat yang dicatat dipakai.')).toBeVisible()
   await expectToFit(page, testInfo, 'usages-empty')
 
