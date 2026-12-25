@@ -21,6 +21,8 @@ export function NumberCell(props: CellProps<NumberColumn>) {
   const id = useId()
   const text = row[column.id] ?? ''
   const isMoney = column.kind === 'money'
+  const unit = column.unit?.(row)
+  const notes = [unit && `${id}-unit`, problem && id].filter(Boolean).join(' ')
 
   return (
     <CellFrame
@@ -30,23 +32,33 @@ export function NumberCell(props: CellProps<NumberColumn>) {
       problem={problem}
       noteId={id}
     >
-      <input
-        className={cn(cellInputClasses, 'xl:text-right')}
-        aria-label={name}
-        aria-invalid={problem !== undefined}
-        aria-describedby={problem ? id : undefined}
-        data-column={column.id}
-        inputMode={column.kind === 'quantity' ? 'decimal' : 'numeric'}
-        autoComplete="off"
-        placeholder={column.hint?.(row) ?? ''}
-        value={isMoney ? showMoney(text) : text}
-        onChange={({ target }) =>
-          onType(isMoney ? readMoney(target.value) : target.value)
-        }
-        onPaste={onPaste}
-        onBlur={onLeave}
-        onKeyDown={moveBetweenCells}
-      />
+      <div className="flex items-center gap-2">
+        <input
+          className={cn(cellInputClasses, 'xl:text-right')}
+          aria-label={name}
+          aria-invalid={problem !== undefined}
+          aria-describedby={notes || undefined}
+          data-column={column.id}
+          inputMode={column.kind === 'quantity' ? 'decimal' : 'numeric'}
+          autoComplete="off"
+          placeholder={column.hint?.(row) ?? ''}
+          value={isMoney ? showMoney(text) : text}
+          onChange={({ target }) =>
+            onType(isMoney ? readMoney(target.value) : target.value)
+          }
+          onPaste={onPaste}
+          onBlur={onLeave}
+          onKeyDown={moveBetweenCells}
+        />
+        {unit ? (
+          <span
+            id={`${id}-unit`}
+            className="shrink-0 pb-1 text-muted-foreground xl:pr-3 xl:pb-0"
+          >
+            {unit}
+          </span>
+        ) : null}
+      </div>
     </CellFrame>
   )
 }

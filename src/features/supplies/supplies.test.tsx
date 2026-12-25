@@ -1,7 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import type { StaffRole } from '@/shared/current-staff'
-import { today } from '@/shared/format'
 import { choiceAnswers } from '../../../tests/fake-choices'
 import { fakeMasters, namesShown } from '../../../tests/fake-masters'
 import { openApp } from '../../../tests/fake-supabase'
@@ -44,11 +43,6 @@ function open(path: string, role: StaffRole = 'admin') {
     'POST /rest/v1/rpc/list_supply_purchases': () => [
       [purchase, { ...purchase, id: 'lot-2', total_price: null, voided_at: 'x' }],
     ],
-    'POST /rest/v1/rpc/get_last_supply_purchase': () => [
-      [{ supplier_id: 'cotton', payment: 'cash', cash_account_id: 'bank' }],
-    ],
-    'POST /rest/v1/rpc/record_supply_purchase': () => ['BL-2612-0002'],
-    'POST /rest/v1/rpc/get_purchase': () => [[]],
   })
   return { server, user: openApp(path) }
 }
@@ -126,31 +120,6 @@ it('shows finance what is left and what was bought, without the form', async () 
   expect(voided).toContain('Dibatalkan')
   expect(screen.queryByRole('tab', { name: 'Isi' })).not.toBeInTheDocument()
   expect(screen.queryByRole('link', { name: 'Beli alat' })).not.toBeInTheDocument()
-})
-
-it('buys a supply, starting from the last purchase', async () => {
-  const { server, user } = open('/supplies/buy')
-  await user.click(await screen.findByRole('button', { name: 'Alat' }))
-  const sheet = within(await screen.findByRole('dialog', { name: 'Pilih alat' }))
-  await user.click(await sheet.findByRole('button', { name: /Benang putih/ }))
-  await waitFor(() => expect(screen.getByLabelText('Dibayar dari')).toHaveValue('bank'))
-  await user.click(screen.getByRole('button', { name: 'Simpan' }))
-  expect(await screen.findByText('Isi harganya.')).toBeVisible()
-  await user.type(await screen.findByLabelText('Jumlah (roll)'), '120')
-  await user.type(screen.getByLabelText('Total harga'), '1440000')
-  await user.click(screen.getByRole('button', { name: 'Simpan' }))
-  await waitFor(() =>
-    expect(server.lastBody('record_supply_purchase')).toMatchObject({
-      supply_id: 'white',
-      supplier_id: 'cotton',
-      quantity: 120,
-      total_price: 1_440_000,
-      payment: 'cash',
-      cash_account_id: 'bank',
-      purchased_on: today(),
-    }),
-  )
-  expect(user.history.location.pathname).toMatch(/^\/purchases\//)
 })
 
 it('lists every supply purchase, and narrows them', async () => {

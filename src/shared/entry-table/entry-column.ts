@@ -12,5 +12,6 @@ export type ChoiceColumn = ColumnTexts & {
 export type NumberColumn = ColumnTexts & {
   kind: NumberKind
   hint?: (row: EntryRow) => string | undefined
+  unit?: (row: EntryRow) => string | undefined
 }
 export type EntryColumn = ChoiceColumn | NumberColumn

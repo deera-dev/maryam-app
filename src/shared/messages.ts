@@ -841,10 +841,14 @@ export const messages = {
     title: 'Beli alat',
     supply: 'Alat',
     pick: 'Pilih alat',
-    newSupply: 'Alatnya belum ada di pilihan',
-    quantityIn: 'Jumlah ({unit})',
+    table: 'Alat yang dibeli',
+    hint: 'Satu nota bisa berisi banyak alat. Total harga diisi harga semuanya, bukan harga satuan.',
     totalPrice: 'Total harga',
-    totalPriceHint: 'Harga semuanya, bukan harga satuan.',
+    count: '{amount} alat',
+    unknownSupply:
+      'Kalau salah ketik, betulkan di tabel. Kalau memang alat baru, daftarkan.',
+    newSupply: 'Alat baru: {name}',
+    checkNew: 'Lengkapi dulu alat barunya.',
     again: 'Beli alat lagi',
   },
   supplyPurchase: {

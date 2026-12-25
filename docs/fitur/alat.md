@@ -6,7 +6,7 @@ Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan
 
 Dipakai: admin produksi. Minggu 2 (alat dan pembeliannya), minggu 3 (pemakaiannya).
 
-- Catat pembelian alat: nama alat, jumlah, satuan, total harga, supplier, tanggal, tunai atau tempo. Satu pembelian berisi satu alat **[Default]**.
+- Catat pembelian alat: nama alat, jumlah, satuan, total harga, supplier, tanggal, tunai atau tempo. Satu pembelian boleh berisi banyak alat dari satu supplier dengan satu cara bayar. Diisi lewat tabel yang bisa ditempel dari Excel, lalu disimpan sekali. Alat yang belum ada bisa didaftarkan dari situ juga.
 - Catat pemakaian alat per kode model, misal benang untuk W-001-WLF. Beberapa alat bisa dicatat sekaligus untuk satu kode model. Dicatat admin dan owner **[Default]**.
 - Pemakaian yang salah dibatalkan dengan alasan, aturannya sama dengan pembelian. Potongan yang dibatalkan mengembalikan alatnya juga.
 - Sisa alat. Alat ditandai Menipis kalau sisanya sudah sampai batas minimum, dan Habis kalau nol **[Default: batas minimum diisi per alat, boleh kosong]**.
