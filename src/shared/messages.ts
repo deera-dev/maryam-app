@@ -342,6 +342,14 @@ export const messages = {
     changedElsewhere: 'Datanya sudah diubah orang lain. Isinya sekarang:',
     empty: 'kosong',
   },
+  reportProblem: {
+    title: 'Laporkan masalah',
+    description: 'Apa yang terjadi?',
+    hint: 'Misal: tombol Simpan ditekan, tapi tidak terjadi apa-apa.',
+    submit: 'Kirim',
+    sent: 'Laporan terkirim',
+    tooLong: 'Terlalu panjang. Isi paling banyak 1.000 huruf.',
+  },
   error: {
     generic: 'Ada yang tidak beres. Coba lagi.',
     retry: 'Coba lagi',
