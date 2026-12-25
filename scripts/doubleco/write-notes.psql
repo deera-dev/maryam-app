@@ -1,5 +1,0 @@
-begin;
-delete from private.doubleco_notes;
-insert into private.doubleco_notes (subject, note)
-select subject, note from jsonb_to_recordset(:'notes') as entry (subject text, note text);
-commit;

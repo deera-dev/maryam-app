@@ -57,14 +57,7 @@ CMT luar tetap di luar gajian Sabtu. Harganya ikut masuk modal per pcs.
 
 ## Data lama
 
-Data Doubleco ada di Supabase lain yang tidak tersambung ke sini. Data asli tidak boleh masuk repo, tes, contoh, atau catatan proses. Impornya dibuat bisa diulang dan dicoba dengan data buatan. Data asli dipindah setelah Denny bilang ya.
-
-Yang perlu diputuskan setelah datanya terlihat:
-
-1. **Kode lama.** Nomor lama yang ikut dimasukkan membuat nomor berikutnya melanjutkan sendiri, karena nomor baru = nomor terbesar tukang potong itu di periode berjalan ditambah satu.
-2. **Potong ulang (`_2`).** Nomornya tidak bisa kembar dengan potongan pertamanya, karena nomor unik per tukang potong per periode. Pilihannya: semua kode lama masuk periode yang sudah ditutup, atau yang `_2` mendapat nomor sendiri dan kode lamanya disimpan di catatan.
-3. **Kartu lama tanpa warna.** Warnanya tidak pernah dicatat, jadi kartu itu tidak bisa jadi stok per warna. Upah dan kasbonnya tetap bisa dipindah utuh.
-4. **Bahan.** Doubleco tidak mencatat pembelian bahan, jadi modal bahan potongan lama kosong.
+Cara memindahkan dan yang diputuskan ada di `2026-12-25-data-lama-doubleco.md`.
 
 ## Urutan PR
 

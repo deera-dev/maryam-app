@@ -5,7 +5,6 @@ on:
     paths:
       - supabase/migrations/**
       - scripts/backup/**
-      - scripts/doubleco/**
       - .github/workflows/backup*.yml
       - package.json
 
@@ -35,4 +34,3 @@ jobs:
       - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329,55320-55329
       - run: pnpm supabase db start
       - run: scripts/backup/try-with-samples.sh
-      - run: scripts/doubleco/try-with-samples.sh
