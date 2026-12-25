@@ -83,9 +83,10 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Peran staf | `admin`, `fabric_warehouse`, `cutting`, `sewing`, `finishing`, `cashier`, `distribution`, `finance` | Admin, gudang bahan, tukang potong, jahit dan setor, finishing, kasir, distribusi, keuangan. Owner bukan peran, dicatat di `company_owners` |
 | Izin khusus | `view_cost`, `edit_price`, `void_transaction`, `view_salary` | Lihat modal, ubah harga, batalkan transaksi, lihat gaji |
 | Setujui / tutup / buka lagi akun | `approve_staff` / `close_staff` / `reopen_staff` | |
+| Buatkan akun / ganti kata sandi staf | `add_staff` / `reset_staff_password` | Hanya owner, lewat Edge Function `create-staff` dan `set-staff-password` |
 | Hak akses staf | `staff_access` | Gabungan peran, toko, dan izin khusus satu staf di satu brand |
 | Kolom rahasia | `secret_columns` | Kolom yang nilainya disembunyikan di riwayat untuk yang tidak punya izinnya |
-| Nama pengguna | `username` | Dipakai untuk masuk. Email hanya untuk konfirmasi dan lupa kata sandi |
+| Nama pengguna | `username` | Dipakai untuk masuk. Akun tidak memakai email |
 | Daftar / masuk | `sign_up` / `sign_in` | |
 | Status akun staf | `pending`, `active`, `closed` | Menunggu, aktif, ditutup |
 | Jenis lokasi | `fabric_warehouse`, `finished_goods_warehouse`, `store` | Gudang bahan, gudang barang jadi, toko |

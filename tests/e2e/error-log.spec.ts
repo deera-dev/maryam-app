@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { expect, test } from '@playwright/test'
-import { runSql, signInAsStaff } from './accounts-helpers'
+import { runSql } from '../run-sql'
+import { signInAsStaff } from './accounts-helpers'
 
 test('an error in the browser ends up on one row in the database', async ({ page }) => {
   await signInAsStaff(page)

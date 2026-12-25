@@ -43,10 +43,9 @@ Edge Function dan pengaturan Auth tidak ikut deploy Cloudflare. `supabase/config
 
 | Tempat | Isian |
 |---|---|
-| Authentication, URL Configuration | Site URL `https://` alamat di tabel atas, Redirect URL alamat yang sama ditambah `/**` |
-| Authentication, Email | Confirm email menyala, panjang kata sandi minimal 8 |
+| Authentication, Sign In / Providers | **Allow new users to sign up** mati, karena pendaftaran hanya lewat Edge Function `sign-up` |
+| Authentication, Sign In / Providers, Email | Menyala, panjang kata sandi minimal 8 |
 | Authentication, Rate Limits | Enable IP address forwarding menyala, supaya batas masuk dihitung per orang |
-| Authentication, SMTP | Layanan email aplikasi, karena pengirim bawaan sangat dibatasi |
 | Edge Functions, Secrets | `RESEND_API_KEY` dan `SUMMARY_TO`, untuk ringkasan error harian. Buat API key Resend terpisah untuk production |
 
-Edge Function `sign-in` dipasang setelah migrasinya, dengan pemeriksaan JWT mati karena fungsi itu memeriksa kunci publiknya sendiri. Langkah ringkasan harian ada di `docs/runbook.md`, dan dijalankan di dev maupun production.
+Edge Function `sign-in`, `sign-up`, `create-staff`, dan `set-staff-password` dipasang setelah migrasinya, dengan pemeriksaan JWT mati karena masing-masing memeriksa kunci publik atau sesi pemanggilnya sendiri. Langkah ringkasan harian ada di `docs/runbook.md`, dan dijalankan di dev maupun production.

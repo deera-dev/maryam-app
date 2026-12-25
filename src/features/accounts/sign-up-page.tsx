@@ -1,27 +1,27 @@
 import { useMutation } from '@tanstack/react-query'
-import { Link, Navigate } from '@tanstack/react-router'
+import { Link, Navigate, useNavigate } from '@tanstack/react-router'
 import { useId } from 'react'
 import { useClient } from '@/lib/supabase'
+import { readErrorCode } from '@/shared/error-messages'
 import { messages } from '@/shared/messages'
 import { ScreenMessage } from '@/shared/screen-message'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
 import { controlClasses, FormField } from '@/shared/ui/form-field'
 import { AccountForm } from './account-form'
-import { isUsernameAvailable, signUp } from './account-requests'
+import { signIn, signUp } from './account-requests'
 import { brandFromAddress, sampleBrands } from './brand'
-import { CheckEmail } from './check-email'
 import { signUpRules } from './form-rules'
 import { useSession } from './session'
 import { useRulesForm } from './use-rules-form'
 
 export function SignUpPage() {
   const client = useClient()
+  const navigate = useNavigate()
   const { session } = useSession()
   const brandId = useId()
   const brand = brandFromAddress(window.location.hostname)
   const form = useRulesForm(signUpRules, {
-    email: '',
     username: '',
     password: '',
     brandSubdomain: brand ?? sampleBrands[0]?.subdomain ?? '',
@@ -30,30 +30,20 @@ export function SignUpPage() {
 
   const attempt = useMutation({
     mutationFn: async (values: Parameters<typeof signUp>[1]) => {
-      if (!(await isUsernameAvailable(client, values.username))) {
-        form.setError(
-          'username',
-          { message: messages.check.usernameTaken },
-          { shouldFocus: true },
-        )
-        return null
+      try {
+        await signUp(client, values)
+      } catch (error) {
+        if (readErrorCode(error) !== 'username_taken') throw error
+        const message = messages.check.usernameTaken
+        return form.setError('username', { message }, { shouldFocus: true })
       }
-      await signUp(client, values)
-      return values.email
+      await signIn(client, values).catch(() => navigate({ to: '/sign-in' }))
     },
   })
 
   if (session) return <Navigate to="/" replace />
-  if (attempt.data) {
-    return (
-      <CheckEmail body={messages.signUp.checkEmailBody} email={attempt.data}>
-        <p className="text-muted-foreground">{messages.signUp.noEmail}</p>
-      </CheckEmail>
-    )
-  }
-
   return (
-    <ScreenMessage title={messages.signUp.title}>
+    <ScreenMessage title={messages.signUp.title} body={messages.signUp.body}>
       <AccountForm onSubmit={form.handleSubmit((values) => attempt.mutate(values))}>
         {brand ? null : (
           <div className="flex flex-col gap-2">
@@ -73,13 +63,6 @@ export function SignUpPage() {
             </select>
           </div>
         )}
-        <FormField
-          label={messages.field.email}
-          type="email"
-          autoComplete="email"
-          error={errors.email?.message}
-          {...form.register('email')}
-        />
         <FormField
           label={messages.field.username}
           hint={messages.field.usernameHint}

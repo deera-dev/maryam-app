@@ -4,7 +4,6 @@ import { expectHeading, expectToFit } from './accounts-helpers'
 const pages = [
   { name: 'sign-in', path: '/', heading: 'Masuk' },
   { name: 'sign-up', path: '/sign-up', heading: 'Daftar' },
-  { name: 'forgot-password', path: '/forgot-password', heading: 'Lupa kata sandi' },
   { name: 'not-found', path: '/unknown', heading: 'Halaman tidak ada' },
 ]
 

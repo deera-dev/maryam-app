@@ -5,31 +5,47 @@ import { fakeSupabase, openApp } from '../../../tests/fake-supabase'
 import { brandFromAddress } from './brand'
 
 async function fillSignUp(user: UserEvent, username: string, password: string) {
-  await user.type(await screen.findByLabelText('Email'), 'rina@example.test')
-  await user.type(screen.getByLabelText('Nama pengguna'), username)
+  await user.type(await screen.findByLabelText('Nama pengguna'), username)
   await user.type(screen.getByLabelText('Kata sandi'), password)
   await user.click(screen.getByRole('button', { name: 'Daftar' }))
 }
 
-it('signs up staff for the chosen brand and points them to their email', async () => {
+it('signs up staff for the chosen brand and lets them wait for approval', async () => {
   const server = fakeSupabase()
   const user = openApp('/sign-up')
   await user.selectOptions(await screen.findByLabelText('Brand'), 'Brand Contoh Dua')
   await fillSignUp(user, 'Rina.S', 'a-long-password')
-  expect(await screen.findByRole('heading', { name: 'Cek email' })).toBeVisible()
-  expect(screen.getByText('rina@example.test')).toBeVisible()
-  expect(server.sent('/auth/v1/signup')[0]?.body).toMatchObject({
-    email: 'rina@example.test',
-    data: { username: 'rina.s', brand_subdomain: 'contoh-dua' },
+  expect(await screen.findByRole('heading', { name: 'Menunggu disetujui' })).toBeVisible()
+  expect(server.sent('/functions/v1/sign-up')[0]?.body).toEqual({
+    username: 'rina.s',
+    password: 'a-long-password',
+    brand_subdomain: 'contoh-dua',
   })
 })
 
 it('asks for another username when it is taken', async () => {
-  const server = fakeSupabase({ takenUsernames: ['rina'] })
+  const server = fakeSupabase({ signUp: { status: 409, error: 'username_taken' } })
   const user = openApp('/sign-up')
   await fillSignUp(user, 'rina', 'a-long-password')
   expect(await screen.findByText(/sudah dipakai/)).toBeVisible()
-  expect(server.sent('/auth/v1/signup')).toEqual([])
+  expect(screen.getByLabelText('Nama pengguna')).toHaveFocus()
+  expect(server.sent('/functions/v1/sign-in')).toEqual([])
+})
+
+it('says what to do when too many people signed up from here', async () => {
+  fakeSupabase({ signUp: { status: 429, error: 'too_many_sign_ups' } })
+  const user = openApp('/sign-up')
+  await fillSignUp(user, 'rina', 'a-long-password')
+  expect(await screen.findByRole('alert')).toHaveTextContent(
+    /minta owner membuatkan akun/,
+  )
+})
+
+it('leads to the sign-in page when the account is made but signing in fails', async () => {
+  fakeSupabase({ signIn: { status: 500, error: 'unavailable' } })
+  const user = openApp('/sign-up')
+  await fillSignUp(user, 'rina', 'a-long-password')
+  expect(await screen.findByRole('heading', { name: 'Masuk' })).toBeVisible()
 })
 
 it('explains what is wrong under each field', async () => {

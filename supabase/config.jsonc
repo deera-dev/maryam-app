@@ -13,16 +13,14 @@
     }
   },
   "auth": {
+    "enable_signup": false,
     "site_url": "http://127.0.0.1:4173",
-    "additional_redirect_urls": ["http://127.0.0.1:4173/**", "http://localhost:5173/**"],
     "minimum_password_length": 8,
     "email": {
       "enabled": true,
-      "enable_confirmations": true,
-      "max_frequency": "1s"
+      "enable_confirmations": true
     },
     "rate_limit": {
-      "email_sent": 1000,
       "sign_in_sign_ups": 1000,
       "token_refresh": 1000,
       "token_verifications": 1000
@@ -33,6 +31,15 @@
       "verify_jwt": false
     },
     "sign-in": {
+      "verify_jwt": false
+    },
+    "sign-up": {
+      "verify_jwt": false
+    },
+    "create-staff": {
+      "verify_jwt": false
+    },
+    "set-staff-password": {
       "verify_jwt": false
     }
   }

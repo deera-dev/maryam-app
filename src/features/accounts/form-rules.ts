@@ -6,15 +6,12 @@ const password = z
   .min(8, messages.check.password)
   .max(72, messages.check.passwordTooLong)
 
-const email = z.string().trim().pipe(z.email(messages.check.email))
-
 export const signInRules = z.object({
   username: z.string().trim().min(1, messages.check.required),
   password: z.string().min(1, messages.check.required),
 })
 
 export const signUpRules = z.object({
-  email,
   username: z
     .string()
     .trim()
@@ -23,7 +20,3 @@ export const signUpRules = z.object({
   password,
   brandSubdomain: z.string().min(1, messages.check.required),
 })
-
-export const forgotPasswordRules = z.object({ email })
-
-export const newPasswordRules = z.object({ password })

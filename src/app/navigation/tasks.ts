@@ -55,7 +55,7 @@ export const taskIcons: Record<TaskId, LucideIcon> = {
 }
 
 const roleTasks: Record<StaffRole, TaskId[]> = {
-  admin: ['approveStaff', 'addModel', 'modelCosts'],
+  admin: ['staff', 'addModel', 'modelCosts'],
   fabric_warehouse: ['receiveFabric', 'recordUsage'],
   cutting: ['recordCutting', 'handToSewing'],
   sewing: ['handToTailor', 'receiveSewing', 'payWages'],

@@ -1,11 +1,6 @@
 import type { Page } from '@playwright/test'
-import {
-  expectHeading,
-  linkFromEmail,
-  newUsername,
-  runSql,
-  signUp,
-} from './accounts-helpers'
+import { runSql } from '../run-sql'
+import { expectHeading, newUsername, signUp } from './accounts-helpers'
 
 export function addBrand() {
   const subdomain = newUsername()
@@ -30,8 +25,6 @@ export function addBrand() {
 export async function signInAsAdmin(page: Page, subdomain: string) {
   const username = newUsername()
   await signUp(page, username)
-  await page.goto(await linkFromEmail(`${username}@example.test`, 'signup'))
-  await expectHeading(page, 'Menunggu disetujui')
   runSql(`
     update public.staff set status = 'active' where username = '${username}';
     insert into public.staff_brand_roles (company_id, staff_id, brand_id, role)

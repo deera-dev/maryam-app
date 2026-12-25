@@ -11,9 +11,8 @@ import {
 } from 'react'
 import { useClient } from '@/lib/supabase'
 import { forgetActivity } from './idle'
-import { hasBrokenLink } from './link-problem'
 
-type SignInNotice = 'idle' | 'brokenLink'
+type SignInNotice = 'idle'
 
 type SessionState = {
   session: Session | null | undefined
@@ -27,9 +26,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const client = useClient()
   const queryClient = useQueryClient()
   const [session, setSession] = useState<Session | null>()
-  const [notice, setNotice] = useState<SignInNotice | null>(() =>
-    hasBrokenLink() ? 'brokenLink' : null,
-  )
+  const [notice, setNotice] = useState<SignInNotice | null>(null)
 
   useEffect(() => {
     const { data } = client.auth.onAuthStateChange((_event, current) => {

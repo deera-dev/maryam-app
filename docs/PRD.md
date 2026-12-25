@@ -62,7 +62,7 @@ Daftar ini masih contoh dan **[Menunggu om]** untuk dikoreksi sesuai tim Maryam.
 | Peran | Pekerjaan utama | Contoh tombol tugas di beranda |
 |---|---|---|
 | Owner | Melihat semua, memberi izin khusus | Laporan hari ini, Kas hari ini, Setujui staf |
-| Admin | Menyetujui staf, mengatur data master | Setujui staf, Tambah model, Atur biaya model |
+| Admin | Mengatur staf dan data master | Staf, Tambah model, Atur biaya model |
 | Gudang bahan | Bahan masuk dan keluar | Terima bahan, Catat pemakaian |
 | Tukang potong / cutting | Catat hasil potong | Catat potong, Serahkan ke jahit |
 | Jahit dan setor | Kirim ke penjahit, terima setoran, upah | Serahkan ke penjahit, Terima setor, Bayar upah |
@@ -84,12 +84,13 @@ Aturan peran:
 
 ### 3.3 Daftar dan masuk
 
-- Staf daftar sendiri lewat email. Akun baru berstatus menunggu dan belum bisa membuka apa pun.
-- Owner menyetujui, lalu memilih peran dan izinnya (keputusan Denny, 25 Des 2026). Admin mengatur peran staf yang sudah disetujui.
-- Setelah disetujui, staf masuk dengan **nama pengguna dan kata sandi**.
+- Ada dua cara punya akun (keputusan Denny, 25 Des 2026):
+  - Staf daftar sendiri dengan nama pengguna dan kata sandi. Akunnya menunggu dan belum bisa membuka apa pun sampai owner menyetujui dan memilih peran serta izinnya.
+  - Owner membuatkan akun: nama pengguna, kata sandi pertama, dan perannya. Akunnya langsung bisa dipakai.
+- Akun tidak memakai email. Hanya owner yang menyetujui, membuatkan akun, dan mengganti kata sandi staf yang lupa. Admin mengatur peran staf yang sudah disetujui.
+- Staf masuk dengan **nama pengguna dan kata sandi**.
 - Nama, nomor HP, foto profil, dan tanggal lahir diisi lewat edit profil dan tidak wajib.
-- Email aplikasi (konfirmasi, lupa kata sandi) dikirim lewat layanan email terpisah, karena pengirim bawaan Supabase dibatasi.
-- **[Saran]** Supabase Auth tetap memakai email di belakang. Nama pengguna dipetakan ke email lewat fungsi di server, dan pesan error login tidak membedakan "nama pengguna tidak ada" dan "kata sandi salah".
+- Supabase Auth tetap butuh alamat di belakang. Server membuat alamat acak yang tidak bisa menerima email, dan memetakan nama pengguna ke alamat itu. Pesan error login tidak membedakan "nama pengguna tidak ada" dan "kata sandi salah".
 - Semua staf, termasuk owner dan admin, masuk cukup dengan kata sandi, tanpa verifikasi dua langkah (keputusan Denny, 25 Des 2026).
 - Login dibatasi jumlah percobaannya. Sesi habis kalau lama tidak dipakai. **[Default]** batas waktu sesi diatur di pengaturan brand.
 - Admin bisa menutup akun. Akun yang ditutup tidak bisa masuk, tapi datanya tetap ada di laporan.
@@ -120,8 +121,8 @@ Aturan yang berlaku untuk semua modul:
 Dipakai: semua staf. Dibangun di minggu 1.
 
 Alur:
-1. Staf daftar dengan email, nama pengguna, dan kata sandi.
-2. Muncul di daftar "Menunggu" owner: "2 staf baru minta akses".
+1. Staf daftar dengan nama pengguna dan kata sandi, atau owner membuatkan akunnya.
+2. Yang daftar sendiri muncul di daftar "Menunggu" owner: "2 staf baru minta akses".
 3. Owner memilih peran, dan izin khusus kalau perlu, lalu Setujui.
 4. Staf masuk dan langsung melihat beranda perannya. Kasir langsung masuk ke layar kasir.
 5. Pertama kali masuk dengan akun asli, panduan singkat 3 sampai 5 langkah menunjukkan tombol peran itu.
@@ -778,7 +779,7 @@ Modul lengkap satu per satu, mengikuti urutan produksi. Setiap modul selesai len
 
 | Minggu | Modul | Hasil yang bisa dilihat om |
 |---|---|---|
-| 1 | Fondasi: repo, CI, Supabase dev, daftar dan setujui staf, peran dan izin, pengaturan brand dan tema, navigasi, pantau error, cadangan | Bisa login, admin menyetujui staf, beranda per peran |
+| 1 | Fondasi: repo, CI, Supabase dev, daftar dan setujui staf, peran dan izin, pengaturan brand dan tema, navigasi, pantau error, cadangan | Bisa login, owner menyetujui staf, beranda per peran |
 | 2 | Bahan dan purchasing alat: vendor, bahan (kode vendor, jenis, singkatan), pembelian per lot, stok bahan, alat | Bahan masuk tercatat per lot, stok bahan terlihat |
 | 3 | Cutting dan HPP bahan: model, bahan per model, kode model, catat potong dengan lot tertua | Potongan W-002-VCS dengan HPP bahannya |
 | 4 | Jahit dan finishing: serah terima, setor, reject | Posisi setiap potongan terlihat, daftar Menunggu jalan |

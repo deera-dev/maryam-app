@@ -4,6 +4,7 @@ import {
   expectToFit,
   newUsername,
   signInAsStaff,
+  signOut,
   signUp,
 } from './accounts-helpers'
 
@@ -31,14 +32,15 @@ test('staff see their own tasks and reach every page', async ({ page }, testInfo
   await expectToFit(page, testInfo, 'history')
 })
 
-test('an owner or admin gets the full menu where the screen has room', async ({
+test('an owner gets the full menu where the screen has room', async ({
   page,
   isMobile,
 }, testInfo) => {
   await signUp(page, newUsername())
-  await signInAsStaff(page, 'admin')
+  await signOut(page)
+  await signInAsStaff(page, 'owner')
   await expect(page.getByRole('link', { name: /staf baru minta akses/ })).toBeVisible()
-  await expectToFit(page, testInfo, 'home-admin')
+  await expectToFit(page, testInfo, 'home-owner')
   await expect(page.getByRole('navigation', { name: 'Menu samping' })).toBeVisible({
     visible: !isMobile,
   })

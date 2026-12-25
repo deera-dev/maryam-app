@@ -3,7 +3,6 @@ import { readLocalSupabase } from './tests/local-supabase'
 
 const baseURL = 'http://127.0.0.1:4173'
 const local = readLocalSupabase()
-process.env.LOCAL_MAILPIT_URL = local.MAILPIT_URL
 const phone = devices['Pixel 7']
 
 export default defineConfig({

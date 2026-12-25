@@ -1,43 +1,16 @@
-import { randomUUID } from 'node:crypto'
-import { createClient } from '@supabase/supabase-js'
 import { expect, inject, test } from 'vitest'
+import { callFunction, connect, password, signUp } from './staff'
 
-const password = 'a-long-enough-password'
-const apiUrl = inject('apiUrl')
-const admin = createClient(apiUrl, inject('secretKey'), {
-  auth: { persistSession: false, autoRefreshToken: false },
-})
-
-async function createStaff({ confirmed = true } = {}) {
-  const username = `t${randomUUID().replaceAll('-', '').slice(0, 12)}`
-  const { error } = await admin.auth.admin.createUser({
-    email: `${username}@example.test`,
-    password,
-    email_confirm: confirmed,
-    user_metadata: { username, brand_subdomain: 'contoh-satu' },
-  })
-  if (error) throw error
-  return username
-}
-
-async function signIn(body: unknown, key = inject('publishableKey')) {
-  const response = await fetch(`${apiUrl}/functions/v1/sign-in`, {
-    method: 'POST',
-    headers: { apikey: key, 'content-type': 'application/json' },
-    body: JSON.stringify(body),
-  })
-  return { status: response.status, body: await response.json() }
-}
+const signIn = (body: Record<string, unknown> | null, key = inject('publishableKey')) =>
+  callFunction('sign-in', body, { apikey: key, 'x-forwarded-for': 'one-address' })
 
 test('a username and password give a working session', async () => {
-  const username = await createStaff()
+  const username = await signUp()
   const { status, body } = await signIn({ username: username.toUpperCase(), password })
   expect(status).toBe(200)
   expect(Object.keys(body).sort()).toEqual(['access_token', 'refresh_token'])
 
-  const staff = createClient(apiUrl, inject('publishableKey'), {
-    auth: { persistSession: false, autoRefreshToken: false },
-  })
+  const staff = connect()
   const { error } = await staff.auth.setSession(body)
   expect(error).toBeNull()
   const account = await staff.rpc('my_account').single()
@@ -45,7 +18,7 @@ test('a username and password give a working session', async () => {
 })
 
 test('a wrong password and an unknown username get the same answer', async () => {
-  const username = await createStaff()
+  const username = await signUp()
   const wrongPassword = await signIn({ username, password: 'something-else' })
   const unknownUsername = await signIn({
     username: `x${username}`.slice(0, 20),
@@ -55,20 +28,8 @@ test('a wrong password and an unknown username get the same answer', async () =>
   expect(unknownUsername).toEqual(wrongPassword)
 })
 
-test('an unconfirmed email is only mentioned to someone who knows the password', async () => {
-  const username = await createStaff({ confirmed: false })
-  expect(await signIn({ username, password: 'something-else' })).toEqual({
-    status: 401,
-    body: { error: 'invalid_credentials' },
-  })
-  expect(await signIn({ username, password })).toEqual({
-    status: 403,
-    body: { error: 'email_not_confirmed' },
-  })
-})
-
 test('too many wrong tries hold the account back, even with the right password', async () => {
-  const username = await createStaff()
+  const username = await signUp()
   for (let attempt = 0; attempt < 5; attempt++) {
     await signIn({ username, password: 'something-else' })
   }
@@ -79,7 +40,7 @@ test('too many wrong tries hold the account back, even with the right password',
 })
 
 test('signing in clears earlier wrong tries', async () => {
-  const username = await createStaff()
+  const username = await signUp()
   for (let round = 0; round < 2; round++) {
     for (let attempt = 0; attempt < 4; attempt++) {
       await signIn({ username, password: 'something-else' })

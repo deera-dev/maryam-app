@@ -92,22 +92,6 @@ const routeTree = rootRoute.addChildren([
       'SignUpPage',
     ),
   }),
-  createRoute({
-    getParentRoute: () => rootRoute,
-    path: '/forgot-password',
-    component: lazyRouteComponent(
-      () => import('@/features/accounts/forgot-password-page'),
-      'ForgotPasswordPage',
-    ),
-  }),
-  createRoute({
-    getParentRoute: () => rootRoute,
-    path: '/new-password',
-    component: lazyRouteComponent(
-      () => import('@/features/accounts/new-password-page'),
-      'NewPasswordPage',
-    ),
-  }),
 ])
 
 export function createAppRouter(history?: RouterHistory) {

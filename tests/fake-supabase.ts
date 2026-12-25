@@ -29,11 +29,10 @@ const defaults = {
     full_name: null as string | null,
     status: 'active' as 'active' | 'pending' | 'closed',
   },
-  openedFromEmailMinutesAgo: null as number | null,
   brands: [sampleBrand()] as StaffBrand[],
   waiting: [] as { kind: 'staff_approval'; amount: number }[],
-  takenUsernames: [] as string[],
   signIn: { status: 200, error: '' },
+  signUp: { status: 201, error: '' },
   recordError: { status: 200, id: '30000000-0000-4000-8000-000000000001' },
   offline: false,
   answers: {} as Record<string, (body: never) => [unknown, number?]>,
@@ -51,17 +50,13 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
   const user = () => ({
     id: userId,
     aud: 'authenticated',
-    email: 'rina@example.test',
     app_metadata: {},
     user_metadata: {},
     created_at: '2026-12-25T00:00:00Z',
   })
   const session = () => {
     const expires = Math.floor(Date.now() / 1000) + 3600
-    const minutes = state.openedFromEmailMinutesAgo
-    const opened = Math.floor(Date.now() / 1000) - (minutes ?? 0) * 60
-    const amr = [{ method: minutes === null ? 'password' : 'otp', timestamp: opened }]
-    const claims = { sub: userId, exp: expires, aal: 'aal1', amr }
+    const claims = { sub: userId, exp: expires, aal: 'aal1' }
     return {
       access_token: `${encode({ alg: 'HS256', typ: 'JWT' })}.${encode(claims)}.c2ln`,
       refresh_token: 'refresh',
@@ -77,16 +72,13 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
       state.signIn.status === 200
         ? [session()]
         : [{ error: state.signIn.error }, state.signIn.status],
+    'POST /functions/v1/sign-up': () => {
+      state.account.status = 'pending'
+      return [{ error: state.signUp.error }, state.signUp.status]
+    },
     'GET /auth/v1/user': () => [user()],
-    'PUT /auth/v1/user': () => [user()],
-    'POST /auth/v1/signup': () => [user()],
-    'POST /auth/v1/recover': () => [{}],
     'POST /auth/v1/logout': () => [null, 204],
     'POST /rest/v1/rpc/my_account': () => [[state.account]],
-    'POST /rest/v1/rpc/is_username_available': () => {
-      const { username } = (requests.at(-1)?.body ?? {}) as { username?: string }
-      return [!state.takenUsernames.includes(username ?? '')]
-    },
     'POST /rest/v1/rpc/record_error': () => [
       state.recordError.id,
       state.recordError.status,

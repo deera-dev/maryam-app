@@ -55,9 +55,8 @@ select is_empty(
 select is_empty(
   $$ select oid::regprocedure from pg_proc
      where pronamespace in ('public'::regnamespace, 'private'::regnamespace)
-       and has_function_privilege('anon', oid, 'execute')
-       and proname <> 'is_username_available' $$,
-  'visitors who are not signed in can only check a username'
+       and has_function_privilege('anon', oid, 'execute') $$,
+  'visitors who are not signed in can call nothing'
 );
 
 select is_empty(
