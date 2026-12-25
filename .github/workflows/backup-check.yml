@@ -22,6 +22,7 @@ jobs:
     env:
       BACKUP_PASSPHRASE: only-for-sample-data
     steps:
+      - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329,55320-55329
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -31,6 +32,6 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329,55320-55329
+      - run: sudo ss -tanp '( sport >= :54320 and sport <= :54329 )'
       - run: pnpm supabase db start
       - run: scripts/backup/try-with-samples.sh
