@@ -118,3 +118,13 @@ it('stays closed for other staff', async () => {
   openPayroll('/payroll', 'cashier')
   expect(await screen.findByText(messages.error.notAllowed)).toBeVisible()
 })
+
+it('puts the biggest transfer first', async () => {
+  const { server, user } = openPayroll('/payroll/2026-12-26')
+  await screen.findByRole('list', { name: 'Bayar upah' })
+  await user.click(screen.getByRole('button', { name: 'Urutkan: Nama A-Z' }))
+  await user.click(await screen.findByRole('button', { name: 'Dibayar terbanyak' }))
+  await waitFor(() =>
+    expect(server.lastBody('list_payroll')).toMatchObject({ sort: 'transfer' }),
+  )
+})

@@ -1,7 +1,7 @@
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
 import type { DraftKey } from '@/shared/drafts/draft-form'
-import type { ListPage } from '@/shared/list/list-screen'
+import type { ListPage } from '@/shared/list/use-listed-rows'
 import { paymentOf } from '@/shared/purchases/purchase-rules'
 import type { BuyOutput } from './buy-rules'
 
@@ -44,10 +44,12 @@ export async function listSupplyPurchases(
   client: AppClient,
   brandId: string,
   { chosen, after_id, ...page }: ListPage<Enums['purchase_sort'], PurchaseFilter>,
+  supply: { only_supply_id?: string } = {},
 ) {
   const [purchased_from, purchased_until] = chosen.dates
   const { data, error } = await client.rpc('list_supply_purchases', {
     ...page,
+    ...supply,
     ...(after_id ? { after_id } : {}),
     ...(purchased_from ? { purchased_from } : {}),
     ...(purchased_until ? { purchased_until } : {}),
@@ -55,22 +57,6 @@ export async function listSupplyPurchases(
     only_supplier_ids: chosen.suppliers,
     only_payments: chosen.payments as Enums['purchase_payment'][],
     only_statuses: chosen.statuses as Enums['purchase_status'][],
-  })
-  if (error) throw error
-  return data
-}
-
-export async function listPurchasesOfSupply(
-  client: AppClient,
-  brandId: string,
-  supplyId: string,
-  page: { after_id: string | undefined; page_size: number },
-) {
-  const { data, error } = await client.rpc('list_supply_purchases', {
-    brand_id: brandId,
-    only_supply_id: supplyId,
-    page_size: page.page_size,
-    ...(page.after_id ? { after_id: page.after_id } : {}),
   })
   if (error) throw error
   return data

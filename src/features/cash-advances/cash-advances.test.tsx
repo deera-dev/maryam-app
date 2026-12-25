@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import { openPayroll } from '../../../tests/fake-payroll'
 
@@ -63,4 +63,25 @@ it('shows the book and voids a mistake', async () => {
     cash_advance_movement_id: 'lent',
     reason: 'Salah tulis',
   })
+})
+
+it('narrows and sorts the book of one worker', async () => {
+  const { server, user } = openPayroll('/cash-advances/sari')
+  await screen.findByRole('list', { name: 'Buku kasbon' })
+  await user.click(screen.getByRole('button', { name: 'Filter' }))
+  const sheet = within(await screen.findByRole('dialog', { name: 'Filter' }))
+  await user.click(sheet.getByRole('checkbox', { name: 'Pelunasan' }))
+  await user.type(sheet.getByLabelText('Dari tanggal'), '2026-12-01')
+  await user.type(sheet.getByLabelText('Sampai tanggal'), '2026-12-25')
+  await user.click(sheet.getByRole('button', { name: 'Tampilkan' }))
+  await user.click(await screen.findByRole('button', { name: 'Urutkan: Terbaru' }))
+  await user.click(await screen.findByRole('button', { name: 'Jumlah terbesar' }))
+  await waitFor(() =>
+    expect(server.lastBody('list_cash_advance_movements')).toMatchObject({
+      only_kinds: ['repayment'],
+      occurred_from: '2026-12-01',
+      occurred_until: '2026-12-25',
+      sort: 'amount',
+    }),
+  )
 })

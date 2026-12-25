@@ -180,6 +180,9 @@ Setiap daftar punya cari, filter, dan urutkan, dengan pola yang sama di semua la
 - Pilihan diingat per staf per layar.
 - Hasil kosong: "Tidak ada yang cocok" dan tombol Hapus filter.
 - Data dimuat bertahap saat digulir, dengan skeleton di baris yang sedang dimuat.
+- Daftar di dalam halaman detail (misal bahan masuk dari satu bahan) memakai pola yang sama lewat `RecordRows`. Pilihannya hanya berlaku selama halaman itu terbuka, dan alatnya belum tampil kalau daftarnya masih kosong.
+- `ListScreen` dan `RecordRows` mewajibkan `searchLabel`, `sorts`, dan `filters`. Daftar baru minimal punya dua urutan.
+- Tab Riwayat, isi satu dokumen, dan urutan ukuran tetap apa adanya, karena urutannya bagian dari artinya.
 
 ### Tampilan tabel (permintaan Denny, 25 Des 2026)
 

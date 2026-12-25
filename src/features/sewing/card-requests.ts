@@ -1,6 +1,6 @@
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
-import type { ListPage } from '@/shared/list/list-screen'
+import type { ListPage } from '@/shared/list/use-listed-rows'
 import type { WageLevel } from './model-requests'
 
 type Enums = Database['public']['Enums']

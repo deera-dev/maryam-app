@@ -38,11 +38,12 @@ export function PayrollPage() {
         sorts={texts.sorts}
         filters={[statusFilter]}
         queryKey={['payroll', 'lines', brand.id, payday]}
-        loadPage={({ search, chosen, after_id }) =>
+        loadPage={({ search, sort, chosen, after_id }) =>
           after_id
             ? Promise.resolve([])
             : listPayroll(client, brand.id, payday, {
                 search,
+                sort,
                 statuses: chosen.statuses as PayStatus[],
               })
         }

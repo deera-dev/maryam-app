@@ -1,14 +1,15 @@
 import { formatDayAndTime } from '@/shared/format'
 import { joinFacts, type ListTable } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
-import type { StockMovement } from '@/shared/stock/movement-queries'
+import type { QuantitySort, StockMovement } from '@/shared/stock/movement-queries'
 import { describeSource, sourcePage } from '@/shared/stock/movement-source'
 import { describeSizes } from '@/shared/stock/stock-lines'
 
 const texts = messages.stockMovement
 
-export const movementTable: ListTable<StockMovement, 'newest'> = {
+export const movementTable: ListTable<StockMovement, QuantitySort> = {
   label: messages.cutting.code,
+  sort: 'code',
   name: ({ model_code, period_label }) => joinFacts([model_code, period_label]),
   detail: ({ document_number }) => document_number ?? '',
   page: sourcePage,
@@ -40,6 +41,7 @@ export const movementTable: ListTable<StockMovement, 'newest'> = {
     {
       id: 'quantity',
       label: texts.quantity,
+      sort: 'quantity',
       amount: ({ quantity }) => quantity,
       isSigned: true,
     },

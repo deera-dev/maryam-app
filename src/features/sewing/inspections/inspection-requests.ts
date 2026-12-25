@@ -1,5 +1,6 @@
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
+import type { ListPage } from '@/shared/list/use-listed-rows'
 
 type Enums = Database['public']['Enums']
 export type Outcome = Enums['inspection_outcome']
@@ -70,11 +71,17 @@ export async function voidInspection(client: AppClient, id: string, reason: stri
 export async function listCardsToInspect(
   client: AppClient,
   brandId: string,
-  after_id: string | undefined,
+  { chosen, after_id, ...page }: ListPage<Enums['quantity_sort'], 'progresses' | 'dates'>,
 ) {
+  const [handed_in_from, handed_in_until] = chosen.dates
+  const [progress, other] = chosen.progresses
   const { data, error } = await client.rpc('list_cards_to_inspect', {
-    brand_id: brandId,
+    ...page,
     ...(after_id ? { after_id } : {}),
+    ...(progress && !other ? { only_in_repair: progress === 'repair' } : {}),
+    ...(handed_in_from ? { handed_in_from } : {}),
+    ...(handed_in_until ? { handed_in_until } : {}),
+    brand_id: brandId,
   })
   if (error) throw error
   return data
@@ -84,16 +91,24 @@ export async function listDeductions(
   client: AppClient,
   brandId: string,
   decisions: Decision[],
-  after_id: string | undefined,
+  { chosen, after_id, ...page }: ListPage<Enums['amount_sort'], 'decisions' | 'dates'>,
 ) {
+  const [inspected_from, inspected_until] = chosen.dates
   const { data, error } = await client.rpc('list_deductions', {
-    brand_id: brandId,
-    only_decisions: decisions,
+    ...page,
     ...(after_id ? { after_id } : {}),
+    ...(inspected_from ? { inspected_from } : {}),
+    ...(inspected_until ? { inspected_until } : {}),
+    brand_id: brandId,
+    only_decisions: chosen.decisions?.length
+      ? (chosen.decisions as Decision[])
+      : decisions,
   })
   if (error) throw error
   return data
 }
+
+export type Deduction = Awaited<ReturnType<typeof listDeductions>>[number]
 
 export async function decideDeduction(client: AppClient, id: string, decision: Decision) {
   const { error } = await client.rpc('decide_deduction', {

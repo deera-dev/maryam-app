@@ -40,7 +40,7 @@ function DeliveryList() {
       icon="box"
       title={texts.title}
       searchLabel={texts.search}
-      sorts={messages.stockMovement.sorts}
+      sorts={texts.sorts}
       filters={[
         { id: 'dates', label: messages.stockMovement.date, options: [], isDates: true },
         { id: 'from', label: texts.from, options: locations },

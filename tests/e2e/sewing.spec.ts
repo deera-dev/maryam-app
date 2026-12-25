@@ -93,7 +93,7 @@ test('an admin makes sewing cards, prints them and takes one back', async ({
 
   await page.goto('/sewing/scan')
   await expectToFit(page, testInfo, 'scan')
-  await page.getByLabel('Nomor kartu').fill(number)
+  await page.getByLabel('Nomor kartu', { exact: true }).fill(number)
   await page.getByRole('button', { name: 'Buka kartu' }).click()
   await page.getByRole('button', { name: 'Penjahit' }).click()
   await page.getByRole('button', { name: '29 · Dodi Contoh' }).click()
@@ -101,6 +101,12 @@ test('an admin makes sewing cards, prints them and takes one back', async ({
   await page.getByRole('button', { name: 'Catat setor' }).click()
   const handedIn = page.getByRole('list', { name: 'Setoran hari ini' })
   await expect(handedIn.getByRole('listitem')).toHaveCount(1)
+  await expectToFit(page, testInfo, 'scan-lists')
+  await page.getByRole('button', { name: 'Urutkan: Setor terlama' }).click()
+  await page.getByRole('button', { name: 'Pcs terbanyak' }).click()
+  await expect(
+    page.getByRole('list', { name: 'Menunggu diperiksa' }).getByRole('listitem'),
+  ).toHaveCount(1)
   await handedIn.getByRole('link').click()
   await expect(page.getByText('Rp 2.000')).toBeVisible()
   await expectToFit(page, testInfo, 'sewing-card')
@@ -119,6 +125,16 @@ test('an admin makes sewing cards, prints them and takes one back', async ({
   await page.goto('/deductions')
   await expect(page.getByText('29 · Dodi Contoh')).toBeVisible()
   await expectToFit(page, testInfo, 'deductions')
+  const search = page.getByRole('searchbox')
+  await search.fill('zzz')
+  await expect(page.getByText('Tidak ada yang cocok')).toBeVisible()
+  await search.fill('dodi')
+  await page.getByRole('button', { name: 'Tabel' }).click()
+  await expect(
+    page.getByRole('table', { name: 'Potongan barang rusak' }).getByRole('row'),
+  ).toHaveCount(2)
+  await expectToFit(page, testInfo, 'deductions-table')
+  await page.getByRole('button', { name: 'Daftar', exact: true }).click()
   await page.goto('/settings/reject-reasons')
   await expect(page.getByRole('link', { name: /Jahitan miring/ })).toBeVisible()
   await expectToFit(page, testInfo, 'reject-reasons')

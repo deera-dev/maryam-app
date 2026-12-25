@@ -2,12 +2,13 @@ import { formatDay } from '@/shared/format'
 import type { ListTable } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
 import { AdjustmentActions, AdjustmentStatusBadge } from './adjustment-actions'
-import type { Adjustment } from './adjustment-requests'
+import type { Adjustment, AdjustmentSort } from './adjustment-requests'
 
 const texts = messages.payAdjustment
 
-export const adjustmentTable: ListTable<Adjustment, 'newest'> = {
+export const adjustmentTable: ListTable<Adjustment, AdjustmentSort> = {
   label: messages.worker.title,
+  sort: 'name',
   name: ({ worker_code, worker_name }) => `${worker_code} · ${worker_name}`,
   badge: ({ status }) => <AdjustmentStatusBadge status={status} />,
   page: () => null,
@@ -19,7 +20,12 @@ export const adjustmentTable: ListTable<Adjustment, 'newest'> = {
       text: ({ reason }) => reason,
       hasOwnLine: true,
     },
-    { id: 'day', label: texts.day, text: ({ occurred_on }) => formatDay(occurred_on) },
+    {
+      id: 'day',
+      label: texts.day,
+      sort: 'newest',
+      text: ({ occurred_on }) => formatDay(occurred_on),
+    },
     {
       id: 'recorder',
       label: messages.supplyUsage.recordedBy,
@@ -34,6 +40,7 @@ export const adjustmentTable: ListTable<Adjustment, 'newest'> = {
     {
       id: 'amount',
       label: texts.amountInTable,
+      sort: 'amount',
       amount: ({ direction, amount }) => (direction === 'addition' ? amount : -amount),
       isSigned: true,
     },
