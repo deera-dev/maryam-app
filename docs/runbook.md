@@ -54,6 +54,14 @@ Hanya sekali per perusahaan, dan di production hanya dengan persetujuan Denny.
 2. Di SQL Editor Supabase: `select private.make_owner('nama_pengguna');`
 3. Owner menekan Cek lagi, atau masuk lagi.
 
+## Akun developer
+Developer adalah owner yang juga boleh mengganti kata sandi orang lain. Hanya untuk Denny, dan di production hanya dengan persetujuan Denny.
+1. Orangnya sudah punya akun di aplikasi.
+2. Di SQL Editor Supabase: `select private.make_developer('nama_pengguna');`
+3. Developer memuat ulang aplikasinya.
+
+Mencabutnya, dengan akunnya tetap jadi owner: `delete from public.company_developers where staff_id = (select id from public.staff where username = 'nama_pengguna');`
+
 ## Menyalakan ringkasan error harian
 Sekali per proyek Supabase, setelah migrasinya terpasang.
 1. Pasang Edge Function `daily-summary`, dengan pemeriksaan JWT mati karena fungsi itu memeriksa kuncinya sendiri.
@@ -62,11 +70,11 @@ Sekali per proyek Supabase, setelah migrasinya terpasang.
 4. Coba sekarang: `select private.request_daily_summary();`, lalu lihat jawabannya dengan `select status_code, content from net._http_response order by id desc limit 1;`
 
 ## Kata sandi lupa
+Pastikan dulu yang meminta memang orangnya, lewat telepon atau bertemu langsung.
 - **Masih ingat, cuma mau ganti:** buka Akun, "Ganti kata sandi".
-- **Staf:** owner mengganti kata sandinya dari aplikasi. Semua perangkat staf itu langsung keluar, dan riwayat mencatat siapa yang menggantinya.
-- **Owner:** tidak bisa dari aplikasi, supaya satu owner tidak bisa mengambil akun owner lain.
-  1. Pastikan dulu yang meminta memang orangnya, lewat telepon atau bertemu langsung.
-  2. Di SQL Editor Supabase, isi nama pengguna dan kata sandi barunya:
+- **Staf dan owner:** developer mengganti kata sandinya dari aplikasi, di Staf, pilih orangnya, **Ganti kata sandi**. Semua perangkat orang itu langsung keluar, dan riwayat mencatat siapa yang menggantinya. Owner dan admin tidak bisa.
+- **Developer:** tidak bisa dari aplikasi.
+  1. Di SQL Editor Supabase, isi nama pengguna dan kata sandi barunya:
      ```sql
      with login as (
        update auth.users
@@ -76,7 +84,7 @@ Sekali per proyek Supabase, setelah migrasinya terpasang.
      )
      delete from auth.sessions where user_id in (select id from login);
      ```
-  3. Hapus query itu dari SQL Editor, karena berisi kata sandi.
+  2. Hapus query itu dari SQL Editor, karena berisi kata sandi.
 
 ## Saat ada error
 1. Lihat ringkasan error harian dan tabel `error_logs`, di SQL Editor Supabase: `select * from private.error_logs order by last_seen_at desc;`

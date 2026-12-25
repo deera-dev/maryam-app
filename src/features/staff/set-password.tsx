@@ -1,6 +1,5 @@
 import { z } from 'zod'
 import { newPasswordRule } from '@/shared/credential-rules'
-import { useCurrentStaff } from '@/shared/current-staff'
 import { messages } from '@/shared/messages'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
@@ -14,8 +13,7 @@ import { announce, useStaffChange } from './use-staff-change'
 const rules = z.object({ password: newPasswordRule })
 
 export function SetPassword({ staff }: { staff: StaffDetail }) {
-  const { brand } = useCurrentStaff()
-  if (!brand.is_owner || staff.is_owner || staff.status === 'closed') return null
+  if (!staff.can_set_password) return null
 
   return (
     <Sheet

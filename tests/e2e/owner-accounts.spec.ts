@@ -9,7 +9,7 @@ import {
   signOut,
 } from './accounts-helpers'
 
-test('an owner creates an account, and later sets a new password for it', async ({
+test('an owner creates an account, and only the developer sets a new password for it', async ({
   page,
 }, testInfo) => {
   const username = newUsername()
@@ -28,6 +28,8 @@ test('an owner creates an account, and later sets a new password for it', async 
   await expectHeading(page, username)
   await expect(page.getByText('Aktif', { exact: true })).toBeVisible()
   await expectToFit(page, testInfo, 'staff-created')
+  await expect(page.getByRole('button', { name: 'Tutup akun' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Ganti kata sandi' })).toBeHidden()
   const address = page.url()
 
   await signOut(page)
@@ -35,7 +37,7 @@ test('an owner creates an account, and later sets a new password for it', async 
   await expectHeading(page, 'Beranda')
   await signOut(page)
 
-  await signInAsStaff(page, 'owner')
+  await signInAsStaff(page, 'developer')
   await page.goto(address)
   await page.getByRole('button', { name: 'Ganti kata sandi' }).click()
   await page.getByLabel('Kata sandi baru', { exact: true }).fill(newPassword)

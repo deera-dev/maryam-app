@@ -4,8 +4,8 @@
 
 **Aturan:**
 - Daftar cukup nama pengguna dan kata sandi. Setelah daftar, orangnya langsung masuk dan melihat "Menunggu disetujui".
-- Hanya owner yang menyetujui, membuatkan akun, dan mengganti kata sandi staf. Aturan persetujuannya ada di `2026-12-25-staf-daftar-dan-riwayat.md`.
-- "Lupa kata sandi" lewat email dihapus. Layar masuk mengarahkan ke owner.
+- Hanya owner yang menyetujui dan membuatkan akun. Yang mengganti kata sandi staf hanya developer, lihat `2026-12-25-tingkat-developer.md`. Aturan persetujuannya ada di `2026-12-25-staf-daftar-dan-riwayat.md`.
+- "Lupa kata sandi" lewat email dihapus. Layar masuk mengarahkan ke owner, yang meneruskannya ke developer.
 
 **Alamat di belakang:** Supabase Auth tetap butuh alamat email. Server membuat `<id acak>@staff.invalid`. Akhiran `.invalid` dijamin tidak pernah ada, jadi tidak ada email yang bisa terkirim ke orang lain. Alamatnya tidak memuat nama pengguna, supaya tidak bisa ditebak untuk masuk tanpa lewat batas percobaan. Akun lama yang punya email asli tetap jalan, karena alamatnya dicari dari nama pengguna.
 
@@ -17,7 +17,7 @@
 
 **Ganti kata sandi staf:** Edge Function `set-staff-password`. Semua sesi staf itu berakhir. Waktunya dicatat di `staff.password_reset_at`, jadi muncul di riwayat, tanpa kata sandinya. Dicatat sebelum kata sandinya diganti: lebih baik ada catatan yang gagal daripada penggantian tanpa catatan. Owner tidak bisa mengganti kata sandi owner lain. Caranya ada di runbook.
 
-**Layarnya di Staf:** tombol "Buat akun" di daftar Staf, dan "Ganti kata sandi" di detail staf. Dua-duanya hanya terlihat oleh owner. Akun yang sudah ditutup juga hanya bisa dibuka lagi oleh owner, jadi tombolnya tidak tampil untuk admin.
+**Layarnya di Staf:** tombol "Buat akun" di daftar Staf hanya terlihat oleh owner, dan "Ganti kata sandi" di detail staf hanya oleh developer. Akun yang sudah ditutup juga hanya bisa dibuka lagi oleh owner, jadi tombolnya tidak tampil untuk admin.
 
 **Kata sandi tidak pernah ditampilkan atau disimpan setelah dikirim:** isian yang gagal tetap ada selama formnya terbuka, lalu hilang. Kata sandi tidak masuk draf, riwayat, catatan error, atau penyimpanan HP.
 

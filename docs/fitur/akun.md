@@ -19,7 +19,7 @@ Formulir pengaturan brand dan profil, dengan draf otomatis: `docs/keputusan/2026
 
 Beranda dan menu per peran: `docs/keputusan/2026-12-25-beranda-dan-menu.md`. Kodenya di `src/app/navigation/`.
 
-Layar Staf: `src/features/staff/`, daftar, detail, setujui, peran, toko, izin khusus, tutup dan buka lagi akun, buat akun, ganti kata sandi, dan tab Riwayat. Aturannya di `docs/keputusan/2026-12-25-staf-daftar-dan-riwayat.md`.
+Layar Staf: `src/features/staff/`, daftar, detail, setujui, peran, toko, izin khusus, tutup dan buka lagi akun, buat akun, ganti kata sandi (hanya developer, `docs/keputusan/2026-12-25-tingkat-developer.md`), dan tab Riwayat. Aturannya di `docs/keputusan/2026-12-25-staf-daftar-dan-riwayat.md`.
 
 Layar Pengaturan: `src/features/brand-settings/`, isinya Pengaturan brand, Lokasi, dan Ukuran. Aturannya di `docs/keputusan/2026-12-25-lokasi-dan-ukuran.md`.
 

@@ -80,8 +80,8 @@ it('keeps creating accounts and setting passwords away from admins', async () =>
   ).not.toBeInTheDocument()
 })
 
-it('lets an owner set a new password, and explains a refusal', async () => {
-  const server = fakeStaffScreen([sampleStaff()], [], true)
+it('lets the developer set a new password, and explains a refusal', async () => {
+  const server = fakeStaffScreen([sampleStaff({ can_set_password: true })], [], true)
   server.refusals.code = 'weak_password'
   const user = openApp(`/staff/${sampleStaff().id}`)
   await user.click(await screen.findByRole('button', { name: 'Ganti kata sandi' }))
@@ -101,23 +101,31 @@ it('lets an owner set a new password, and explains a refusal', async () => {
   })
 })
 
-it('offers no new password for an owner or a closed account', async () => {
-  fakeStaffScreen(
-    [
-      sampleStaff({ id: 'owner', is_owner: true, can_change_status: false }),
-      sampleStaff({ id: 'closed', status: 'closed' }),
-    ],
-    [],
-    true,
-  )
-  const { history } = openApp('/staff/owner')
-  expect(await screen.findByText('Owner bisa membuka semua bagian.')).toBeVisible()
+it('never offers an owner to set a password', async () => {
+  fakeStaffScreen([sampleStaff()], [], true)
+  openApp(`/staff/${sampleStaff().id}`)
+  expect(await screen.findByRole('button', { name: 'Tutup akun' })).toBeVisible()
   expect(
     screen.queryByRole('button', { name: 'Ganti kata sandi' }),
   ).not.toBeInTheDocument()
-  history.push('/staff/closed')
-  expect(await screen.findByRole('button', { name: 'Buka lagi akun' })).toBeVisible()
+})
+
+it('shows an owner who the developer is, without a way to change it', async () => {
+  const developer = sampleStaff({
+    id: 'developer',
+    is_owner: true,
+    is_developer: true,
+    roles: [],
+    can_change_status: false,
+    can_change_access: false,
+  })
+  fakeStaffScreen([developer], [], true)
+  const user = openApp('/staff')
+  const row = await screen.findByRole('link', { name: /Developer/ })
+  expect(row).not.toHaveTextContent('Owner')
+  await user.click(row)
   expect(
-    screen.queryByRole('button', { name: 'Ganti kata sandi' }),
-  ).not.toBeInTheDocument()
+    await screen.findByText('Akses developer tidak bisa diubah dari aplikasi.'),
+  ).toBeVisible()
+  expect(screen.queryByRole('button', { name: 'Simpan' })).not.toBeInTheDocument()
 })

@@ -25,6 +25,11 @@ export const staffHistoryTables: HistoryTables = {
     },
   },
   company_owners: { added: text.ownerGiven, removed: text.ownerTaken, columns: {} },
+  company_developers: {
+    added: text.developerGiven,
+    removed: text.developerTaken,
+    columns: {},
+  },
   staff_brand_roles: {
     added: text.roleGiven,
     removed: text.roleTaken,

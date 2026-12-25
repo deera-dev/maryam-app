@@ -15,3 +15,12 @@ Daftar akun dan pemiliknya. Tanpa kata sandi, kunci, atau kode. Kata sandi disim
 | Claude | Akun baru atas nama Denny, khusus proyek ini | Denny | Saat pindah |
 
 Semua akun pemilik, admin, dan infrastruktur memakai verifikasi dua langkah.
+
+## Tingkat di dalam aplikasi
+
+| Tingkat | Siapa | Bedanya | Cara memberinya |
+|---|---|---|---|
+| Developer | Denny | Semua yang owner bisa, ditambah mengganti kata sandi orang lain | SQL, `docs/runbook.md` |
+| Owner | Om | Semua brand, menyetujui dan membuatkan akun, izin khusus. Tidak bisa mengganti kata sandi staf | SQL, `docs/runbook.md` |
+| Admin | Dipilih owner | Mengatur peran dan toko staf di brand-nya | Layar Staf |
+| Peran lain | Dipilih owner atau admin | Sesuai perannya | Layar Staf |

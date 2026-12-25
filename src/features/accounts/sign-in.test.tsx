@@ -112,5 +112,5 @@ it('keeps someone signed in who was active a moment ago', async () => {
 it('says who can help with a forgotten password', async () => {
   fakeSupabase()
   openApp('/sign-in')
-  expect(await screen.findByText(/Lupa kata sandi\? Minta owner/)).toBeVisible()
+  expect(await screen.findByText(/Lupa kata sandi\? Kabari owner/)).toBeVisible()
 })

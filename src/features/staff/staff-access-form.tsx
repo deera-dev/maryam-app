@@ -12,9 +12,10 @@ type StaffAccessFormProps = {
   stores: { value: string; label: string }[]
 }
 
-function readOnlyReason({ status, can_change_access }: StaffDetail) {
+function readOnlyReason({ status, is_developer, can_change_access }: StaffDetail) {
   if (status === 'closed') return messages.staff.closedHint
   if (can_change_access) return null
+  if (is_developer) return messages.staff.developerAccess
   return status === 'pending' ? messages.staff.ownerApproves : messages.staff.ownAccess
 }
 

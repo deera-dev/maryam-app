@@ -12,12 +12,14 @@ export function sampleStaff(changes: Partial<StaffDetail> = {}): StaffDetail {
     status: 'active',
     created_at: '2026-12-24T20:00:00Z',
     is_owner: false,
+    is_developer: false,
     roles: ['cashier'],
     location_ids: [],
     permissions: [],
     can_change_status: true,
     can_change_access: true,
     can_give_permissions: false,
+    can_set_password: false,
     ...changes,
   }
 }

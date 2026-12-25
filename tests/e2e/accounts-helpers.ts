@@ -43,7 +43,9 @@ export async function signIn(page: Page, username: string, secret = password) {
 }
 
 export function approve(username: string, role = 'cashier') {
-  if (role === 'owner') return runSql(`select private.make_owner('${username}')`)
+  if (role === 'owner' || role === 'developer') {
+    return runSql(`select private.make_${role}('${username}')`)
+  }
   runSql(`
     update public.staff set status = 'active' where username = '${username}';
     insert into public.staff_brand_roles (company_id, staff_id, brand_id, role)

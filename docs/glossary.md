@@ -9,6 +9,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Brand | `brand` | Merek gamis. Maryam sekarang, Ameena dan Chaira nanti |
 | Lokasi | `location` | Gudang bahan, gudang barang jadi, atau toko milik satu brand |
 | Owner | `owner` | Pemilik usaha, satu untuk semua brand |
+| Developer | `developer` | Pembuat aplikasi. Bisa semua yang owner bisa, ditambah mengganti kata sandi orang lain. Dicatat di `company_developers`, hanya lewat SQL |
 | PJ harian | - | Penanggung jawab harian dari tim om |
 | Hari dipakai | `go_live` | Hari aplikasi mulai dipakai untuk kerja harian dengan data asli |
 | Supplier / vendor | `supplier` | Penjual bahan |
@@ -91,7 +92,8 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Peran staf | `admin`, `fabric_warehouse`, `cutting`, `sewing`, `finishing`, `cashier`, `distribution`, `finance` | Admin, gudang bahan, tukang potong, jahit dan setor, finishing, kasir, distribusi, keuangan. Owner bukan peran, dicatat di `company_owners` |
 | Izin khusus | `view_cost`, `edit_price`, `void_transaction`, `view_salary` | Lihat modal, ubah harga, batalkan transaksi, lihat gaji |
 | Setujui / tutup / buka lagi akun | `approve_staff` / `close_staff` / `reopen_staff` | |
-| Buatkan akun / ganti kata sandi staf | `add_staff` / `reset_staff_password` | Hanya owner, lewat Edge Function `create-staff` dan `set-staff-password` |
+| Buatkan akun | `add_staff` | Hanya owner, lewat Edge Function `create-staff` |
+| Ganti kata sandi staf | `reset_staff_password` | Hanya developer, lewat Edge Function `set-staff-password` |
 | Hak akses staf | `staff_access` | Gabungan peran, toko, dan izin khusus satu staf di satu brand |
 | Kolom rahasia | `secret_columns` | Kolom yang nilainya disembunyikan di riwayat untuk yang tidak punya izinnya |
 | Nama pengguna | `username` | Dipakai untuk masuk. Akun tidak memakai email |
