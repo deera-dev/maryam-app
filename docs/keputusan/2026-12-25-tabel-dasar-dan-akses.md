@@ -19,6 +19,5 @@
 **Belum termasuk, menyusul di PR-nya:**
 - Menyetujui staf dan menutup akun. Sampai saat itu status staf tidak bisa diubah dari aplikasi.
 - Awalan nomor dokumen bersama nomor dokumen, kategori uang bersama modul keuangan.
-- Verifikasi dua langkah untuk owner dan admin, bersama daftar dan masuk.
 
 **Pilihan lain:** owner dicatat sebagai peran di setiap brand. Tidak dipakai, karena brand baru bisa lupa diberi owner.

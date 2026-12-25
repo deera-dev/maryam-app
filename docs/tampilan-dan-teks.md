@@ -59,7 +59,7 @@ Setiap isian dan formulir selalu punya draf, supaya kalau tidak sengaja tertutup
 - **Satu orang mengisi dalam satu waktu.** **[Default]** Kalau draf sedang dibuka orang lain dalam 2 menit terakhir, muncul "Sedang diisi oleh Rina" dan isian hanya bisa dilihat. Tombol Ambil alih tersedia. Rina mendapat pemberitahuan dan isiannya yang terakhir sudah tersimpan sebelum diambil alih.
 - **Draf ubah data:** draf terikat ke data itu. Kalau data aslinya sudah diubah orang lain, aplikasi memberi tahu dan menampilkan isian mana yang berbeda.
 - **Tombol kembali dan tutup:** karena isian sudah tersimpan sebagai draf, keluar dari formulir tidak lagi bertanya. Aplikasi hanya menampilkan pemberitahuan singkat "Disimpan sebagai draf".
-- Kata sandi dan kode verifikasi tidak pernah disimpan di draf.
+- Kata sandi tidak pernah disimpan di draf.
 - Draf disimpan di database (keputusan Denny, 24 Des 2026: pilihan 2), bukan di HP, jadi bisa dibuka dari HP atau laptop mana pun. Siapa yang boleh membuka draf mengikuti izin fitur dan kolom rahasia yang sama dengan data aslinya.
 - **Riwayat draf:** draf dibuat, dilanjutkan, diambil alih, dibuang dengan Mulai baru, dan kedaluwarsa, semuanya tercatat di riwayat dengan sebelum dan sesudah. Perubahan isian digabung per orang per sesi mengisi (dicatat saat orang itu meninggalkan formulir atau diambil alih), bukan per huruf.
 

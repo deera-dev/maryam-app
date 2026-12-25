@@ -9,7 +9,6 @@ const byCode: Record<string, string> = {
   email_address_invalid: messages.error.emailRefused,
   weak_password: messages.error.weakPassword,
   same_password: messages.error.samePassword,
-  mfa_verification_failed: messages.error.wrongCode,
   session_not_found: messages.error.sessionEnded,
   session_expired: messages.error.sessionEnded,
 }

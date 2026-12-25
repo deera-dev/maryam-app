@@ -90,7 +90,7 @@ Aturan peran:
 - Nama, nomor HP, foto profil, dan tanggal lahir diisi lewat edit profil dan tidak wajib.
 - Email aplikasi (konfirmasi, lupa kata sandi) dikirim lewat layanan email terpisah, karena pengirim bawaan Supabase dibatasi.
 - **[Saran]** Supabase Auth tetap memakai email di belakang. Nama pengguna dipetakan ke email lewat fungsi di server, dan pesan error login tidak membedakan "nama pengguna tidak ada" dan "kata sandi salah".
-- Owner dan admin wajib verifikasi dua langkah.
+- Semua staf, termasuk owner dan admin, masuk cukup dengan kata sandi, tanpa verifikasi dua langkah (keputusan Denny, 25 Des 2026).
 - Login dibatasi jumlah percobaannya. Sesi habis kalau lama tidak dipakai. **[Default]** batas waktu sesi diatur di pengaturan brand.
 - Admin bisa menutup akun. Akun yang ditutup tidak bisa masuk, tapi datanya tetap ada di laporan.
 
@@ -561,7 +561,7 @@ Aturan Denny, 24 Des 2026: "saya juga mau semuanya ada historynya lengkap, jika 
 - **Daftar Riwayat untuk owner** dengan cari, filter (staf, jenis aksi, modul, tanggal, pemberi izin), dan urutkan.
 - **Kolom rahasia tetap rahasia.** Nilai modal, HPP, upah, dan gaji di riwayat hanya tampil untuk yang punya izin melihatnya. Yang lain melihat "diubah" tanpa angka.
 - **Draf ikut dicatat** (aturan Denny, 24 Des 2026: "historynya tercatat lengkap untuk keperluan audit"): siapa memulai, siapa melanjutkan, siapa mengambil alih, sebelum dan sesudah per sesi mengisi.
-- **Tidak dicatat:** kata sandi dan kode verifikasi.
+- **Tidak dicatat:** kata sandi.
 - **[Default]** Riwayat disimpan selamanya. Ukurannya dipantau di laporan bulanan, dan kalau suatu saat terlalu besar, riwayat lebih dari 3 tahun dipindah ke file cadangan, tidak dihapus.
 
 Selesai kalau setiap tabel usaha punya trigger riwayat, tab Riwayat tampil di setiap detail, dan tes membuktikan riwayat tidak bisa diubah atau dihapus serta kolom rahasia tidak bocor.
@@ -666,7 +666,7 @@ Detail di `docs/arsitektur.md`.
 - Setiap peran hanya menerima kolom yang boleh dilihatnya, lewat view atau fungsi database.
 - Kolom modal, HPP, upah, dan gaji tidak pernah dikirim ke peran yang tidak berhak, jadi tidak terlihat juga di devtools (tab Network).
 - Kunci `service_role` hanya di Edge Functions dan GitHub Actions, tidak pernah di kode tampilan.
-- Owner dan admin wajib verifikasi dua langkah. Semua akun infrastruktur juga.
+- Aplikasi memakai kata sandi saja, tanpa verifikasi dua langkah (keputusan Denny, 25 Des 2026). Akun infrastruktur tetap memakainya.
 - Login dibatasi percobaannya, dan sesi habis kalau lama tidak dipakai.
 - Semua perubahan data tercatat di `audit_log` lewat trigger, hanya bisa ditambah, tidak bisa diubah atau dihapus (lihat 4.17).
 - Cadangan harian dan salinan malam, uji pulihkan sebulan sekali.

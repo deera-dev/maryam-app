@@ -12,7 +12,6 @@ export const messages = {
     passwordHint: 'Paling sedikit 8 huruf atau angka.',
     showPassword: 'Lihat kata sandi',
     hidePassword: 'Tutup kata sandi',
-    code: 'Kode 6 angka',
     brand: 'Brand',
   },
   check: {
@@ -22,7 +21,6 @@ export const messages = {
     password: 'Kata sandi terlalu pendek. Isi paling sedikit 8.',
     passwordTooLong: 'Kata sandi terlalu panjang. Isi paling banyak 72.',
     required: 'Isi dulu bagian ini.',
-    code: 'Isi 6 angka dari aplikasi kode.',
   },
   signIn: {
     title: 'Masuk',
@@ -59,20 +57,6 @@ export const messages = {
     closedTitle: 'Akun ditutup',
     closedBody: 'Hubungi admin kalau ini keliru.',
   },
-  secondFactor: {
-    title: 'Isi kode verifikasi',
-    body: 'Buka aplikasi kode di HP, lalu tulis 6 angkanya.',
-    submit: 'Lanjut',
-    lost: 'HP-nya hilang atau ganti? Hubungi admin.',
-    setupTitle: 'Pasang verifikasi dua langkah',
-    setupBody:
-      'Akun owner dan admin butuh kode dari HP setiap masuk. Pasang dulu Google Authenticator atau aplikasi sejenis.',
-    setupStart: 'Mulai',
-    scan: 'Pindai kotak ini dengan aplikasi kode.',
-    scanAlt: 'Kotak untuk dipindai aplikasi kode',
-    samePhone: 'Aplikasinya di HP ini',
-    typeKey: 'Atau tulis kunci ini di aplikasi kode:',
-  },
   display: {
     theme: 'Tampilan',
     themes: { system: 'Ikut HP', light: 'Terang', dark: 'Gelap' },
@@ -97,7 +81,6 @@ export const messages = {
     emailRefused: 'Email ini tidak bisa dipakai. Cek lagi tulisannya.',
     weakPassword: 'Kata sandi mudah ditebak. Pakai yang lain.',
     samePassword: 'Kata sandi ini sama dengan yang lama. Pakai yang lain.',
-    wrongCode: 'Kode salah. Tulis kode yang sedang tampil di aplikasi kode.',
     sessionEnded: 'Waktunya habis. Masuk lagi.',
   },
 } as const

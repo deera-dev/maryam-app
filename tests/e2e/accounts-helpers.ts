@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { createHmac, randomUUID } from 'node:crypto'
+import { randomUUID } from 'node:crypto'
 import { expect, type Page, type TestInfo } from '@playwright/test'
 
 export const password = 'a-long-enough-password'
@@ -28,20 +28,6 @@ export async function linkFromEmail(address: string, kind: 'signup' | 'recovery'
     expect(link).toContain(`type=${kind}`)
   }).toPass({ timeout: 15_000 })
   return link
-}
-
-export function codeFromKey(key: string, now = Date.now()) {
-  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'
-  const bits = [...key]
-    .map((c) => alphabet.indexOf(c).toString(2).padStart(5, '0'))
-    .join('')
-  const bytes = bits.match(/.{8}/g)?.map((byte) => Number.parseInt(byte, 2)) ?? []
-  const counter = Buffer.alloc(8)
-  counter.writeBigUInt64BE(BigInt(Math.floor(now / 30_000)))
-  const digest = createHmac('sha1', Buffer.from(bytes)).update(counter).digest()
-  const offset = (digest.at(-1) ?? 0) & 15
-  const number = (digest.readUInt32BE(offset) & 0x7fffffff) % 1_000_000
-  return String(number).padStart(6, '0')
 }
 
 export async function expectToFit(page: Page, testInfo: TestInfo, name: string) {

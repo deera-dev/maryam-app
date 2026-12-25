@@ -26,18 +26,6 @@ it('saves the new password', async () => {
   expect(changes[0]?.body).toMatchObject({ password: 'a-new-password' })
 })
 
-it('asks for the code first when the account has a code app', async () => {
-  const server = fakeSupabase({
-    openedFromEmailMinutesAgo: 1,
-    factors: [{ id: 'my-factor', factor_type: 'totp', status: 'verified' }],
-  })
-  server.keepSignedIn()
-  const user = openApp('/new-password')
-  await user.type(await screen.findByLabelText('Kode 6 angka'), '123456')
-  await user.click(screen.getByRole('button', { name: 'Lanjut' }))
-  expect(await screen.findByLabelText('Kata sandi baru')).toBeVisible()
-})
-
 it('needs a link from the email', async () => {
   fakeSupabase()
   openApp('/new-password')

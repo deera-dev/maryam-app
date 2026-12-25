@@ -9,23 +9,17 @@ import { createAppClient } from '@/lib/supabase'
 const url = 'http://supabase.test'
 const userId = '00000000-0000-4000-8000-000000000001'
 
-type Factor = { id: string; factor_type: 'totp'; status: 'verified' | 'unverified' }
-
 const defaults = {
   account: {
     username: 'rina',
     full_name: null as string | null,
     status: 'active' as 'active' | 'pending' | 'closed',
-    needs_second_factor: false,
   },
-  factors: [] as Factor[],
-  assurance: 'aal1',
   openedFromEmailMinutesAgo: null as number | null,
   idleMinutes: null as number | null,
   brandColor: null as string | null,
   takenUsernames: [] as string[],
   signIn: { status: 200, error: '' },
-  verify: { status: 200, code: '' },
   offline: false,
 }
 
@@ -44,14 +38,13 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
     app_metadata: {},
     user_metadata: {},
     created_at: '2026-12-25T00:00:00Z',
-    factors: state.factors,
   })
   const session = () => {
     const expires = Math.floor(Date.now() / 1000) + 3600
     const minutes = state.openedFromEmailMinutesAgo
     const opened = Math.floor(Date.now() / 1000) - (minutes ?? 0) * 60
     const amr = [{ method: minutes === null ? 'password' : 'otp', timestamp: opened }]
-    const claims = { sub: userId, exp: expires, aal: state.assurance, amr }
+    const claims = { sub: userId, exp: expires, aal: 'aal1', amr }
     return {
       access_token: `${encode({ alg: 'HS256', typ: 'JWT' })}.${encode(claims)}.c2ln`,
       refresh_token: 'refresh',
@@ -72,13 +65,6 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
     'POST /auth/v1/signup': () => [user()],
     'POST /auth/v1/recover': () => [{}],
     'POST /auth/v1/logout': () => [null, 204],
-    'POST /auth/v1/factors': () => [
-      {
-        id: 'new-factor',
-        type: 'totp',
-        totp: { qr_code: '<svg/>', secret: 'KEY234', uri: 'otpauth://totp/x' },
-      },
-    ],
     'POST /rest/v1/rpc/my_account': () => [[state.account]],
     'POST /rest/v1/rpc/is_username_available': () => {
       const { username } = (requests.at(-1)?.body ?? {}) as { username?: string }
@@ -102,26 +88,6 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
     const body = init?.body ? JSON.parse(String(init.body)) : null
     requests.push({ method, path, body, headers: new Headers(init?.headers) })
 
-    if (method === 'DELETE' && path.startsWith('/auth/v1/factors/')) {
-      state.factors = state.factors.filter(({ id }) => !path.endsWith(id))
-      return Response.json({ id: path.split('/').at(-1) })
-    }
-    if (path.endsWith('/challenge'))
-      return Response.json({ id: 'challenge', type: 'totp' })
-    if (path.endsWith('/verify')) {
-      if (state.verify.status !== 200) {
-        return Response.json(
-          { code: state.verify.code, message: 'refused' },
-          {
-            status: state.verify.status,
-            headers: { 'x-supabase-api-version': '2024-01-01' },
-          },
-        )
-      }
-      state.assurance = 'aal2'
-      state.account.needs_second_factor = false
-      return Response.json(session())
-    }
     const answer = routes[`${method} ${path}`]
     if (!answer) throw new Error(`No answer for ${method} ${path}`)
     const [data, status = 200] = answer()

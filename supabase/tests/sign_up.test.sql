@@ -38,10 +38,10 @@ select is(public.is_username_available('RINA.toko'), false, 'a used username is 
 select is(public.is_username_available('budi'), true, 'an unused username is available');
 select throws_ok($$ select public.my_account() $$, '42501', null, 'visitors have no account');
 
-select tests.sign_in_as('rina', 'aal1');
+select tests.sign_in_as('rina');
 select results_eq(
-  'select username, status::text, needs_second_factor from public.my_account()',
-  $$ values ('rina.toko', 'pending', false) $$,
+  'select username, status::text from public.my_account()',
+  $$ values ('rina.toko', 'pending') $$,
   'waiting staff can see their own status'
 );
 select is_empty('select id from public.staff', 'waiting staff still cannot open the staff table');

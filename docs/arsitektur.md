@@ -59,7 +59,7 @@ Edge Functions hanya untuk kunci rahasia dan layanan luar: masuk dengan nama pen
 
 ## Keamanan
 
-Lihat PRD bagian 7.3. Ringkasnya: RLS default menolak dan dites, kolom rahasia hanya lewat view atau fungsi berizin, `service_role` tidak pernah di frontend, 2FA owner dan admin, riwayat lengkap (PRD 4.17), CSP, Dependabot, rahasia tidak di repo.
+Lihat PRD bagian 7.3. Ringkasnya: RLS default menolak dan dites, kolom rahasia hanya lewat view atau fungsi berizin, `service_role` tidak pernah di frontend, riwayat lengkap (PRD 4.17), CSP, Dependabot, rahasia tidak di repo.
 
 ## Cadangan
 

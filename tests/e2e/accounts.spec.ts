@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test'
 import {
-  codeFromKey,
   expectHeading,
   expectToFit,
   linkFromEmail,
@@ -30,35 +29,17 @@ test('new staff sign up, wait for approval, then work', async ({ page }, testInf
   await expectHeading(page, 'Beranda')
 })
 
-test('an owner sets up a code app and needs its code every time', async ({
-  page,
-}, testInfo) => {
+test('an owner gets in with only a password', async ({ page }) => {
   const username = newUsername()
   await signUp(page, username)
   await page.goto(await linkFromEmail(`${username}@example.test`, 'signup'))
   await expectHeading(page, 'Menunggu disetujui')
-
   runSql(`select private.make_owner('${username}')`)
   await page.getByRole('button', { name: 'Cek lagi' }).click()
-  await expectHeading(page, 'Pasang verifikasi dua langkah')
-  await page.getByRole('button', { name: 'Mulai' }).click()
-  const square = page.getByRole('img', { name: 'Kotak untuk dipindai aplikasi kode' })
-  await expect(square).toBeVisible()
-  expect(
-    await square.evaluate((image: HTMLImageElement) => image.naturalWidth),
-  ).toBeGreaterThan(0)
-  const key = await page.getByText(/^[A-Z2-7]{32}$/).innerText()
-  await expectToFit(page, testInfo, 'code-app-setup')
-  await page.getByLabel('Kode 6 angka').fill(codeFromKey(key))
-  await page.getByRole('button', { name: 'Lanjut' }).click()
   await expectHeading(page, 'Beranda')
 
   await signOut(page)
   await signIn(page, username)
-  await expectHeading(page, 'Isi kode verifikasi')
-  await expectToFit(page, testInfo, 'code')
-  await page.getByLabel('Kode 6 angka').fill(codeFromKey(key))
-  await page.getByRole('button', { name: 'Lanjut' }).click()
   await expectHeading(page, 'Beranda')
 })
 

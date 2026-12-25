@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery } from '@tanstack/react-query'
 import { Navigate, useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { useClient } from '@/lib/supabase'
@@ -10,32 +10,32 @@ import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
 import { FormField } from '@/shared/ui/form-field'
 import { AccountForm } from './account-form'
-import { changePassword, loadPasswordStep } from './account-requests'
+import { cameFromEmailLink, changePassword } from './account-requests'
 import { newPasswordRules } from './form-rules'
-import { SecondFactor } from './second-factor'
 import { useSession } from './session'
 import { useRulesForm } from './use-rules-form'
 
 export function NewPasswordPage() {
   const client = useClient()
   const { session } = useSession()
-  const queryClient = useQueryClient()
-  const step = useQuery({
-    queryKey: ['password-step'],
-    queryFn: () => loadPasswordStep(client),
+  const openedFromEmail = useQuery({
+    queryKey: ['came-from-email-link'],
+    queryFn: () => cameFromEmailLink(client),
     enabled: !!session,
     gcTime: 0,
   })
 
   if (session === null) return <Navigate to="/sign-in" replace />
-  if (step.isError) {
-    return <RetryMessage error={step.error} onRetry={() => step.refetch()} />
+  if (openedFromEmail.isError) {
+    return (
+      <RetryMessage
+        error={openedFromEmail.error}
+        onRetry={() => openedFromEmail.refetch()}
+      />
+    )
   }
-  if (step.data === undefined) return <Loading />
-  if (step.data === 'refused') return <Navigate to="/" replace />
-  if (step.data === 'code') {
-    return <SecondFactor onDone={() => queryClient.invalidateQueries()} />
-  }
+  if (openedFromEmail.data === undefined) return <Loading />
+  if (!openedFromEmail.data) return <Navigate to="/" replace />
   return <NewPasswordForm />
 }
 

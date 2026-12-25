@@ -12,15 +12,15 @@ Menerapkan bagian 3.3 dan 7.3 PRD.
 - Nama pengguna yang tidak ada dan kata sandi yang salah mendapat jawaban yang sama. Email yang belum dikonfirmasi hanya diberitahukan ke orang yang kata sandinya benar.
 - **[Default]** Batas percobaan per 15 menit: 5 kali per nama pengguna dari satu alamat internet, 30 kali per nama pengguna dari semua alamat. Batas kedua lebih longgar supaya orang iseng tidak mudah mengunci akun orang lain. Berhasil masuk mengosongkan hitungan di alamat itu.
 
-**Verifikasi dua langkah:**
-- Owner dan admin yang belum mengisi kode verifikasi tidak bisa membaca atau menulis data apa pun. Database yang menolak, lewat `private.current_staff_id()`, bukan hanya layar.
-- `my_account()` tetap bisa dibuka, supaya layar tahu harus menampilkan "menunggu disetujui" atau "isi kode verifikasi".
+**Verifikasi dua langkah:** pernah dibuat untuk owner dan admin, lalu dicopot hari itu juga. Lihat `2026-12-25-kata-sandi-saja.md`.
+
+**Status akun:** `my_account()` tetap bisa dibuka staf yang belum disetujui, supaya layar tahu harus menampilkan "Menunggu disetujui".
 
 **Layar:**
 - Alamat halamannya bahasa Inggris (`/sign-in`, `/sign-up`, `/forgot-password`, `/new-password`), sama dengan nama di kode.
 - Brand saat mendaftar dibaca dari alamat aplikasi. Di alamat dev dan di komputer lokal muncul pilihan brand contoh.
 - "Lupa kata sandi" juga dipakai kalau tautan konfirmasi hilang atau kedaluwarsa, karena membuka tautannya sekaligus mengonfirmasi email. Jadi tidak perlu tombol kirim ulang.
-- Kata sandi hanya bisa diganti paling lama satu jam setelah tautan di email dibuka, supaya HP yang tertinggal tidak bisa dipakai menggantinya. Setelah diganti, akun itu keluar dari perangkat lain. Kalau akunnya punya verifikasi dua langkah, kodenya diminta dulu.
+- Kata sandi hanya bisa diganti paling lama satu jam setelah tautan di email dibuka, supaya HP yang tertinggal tidak bisa dipakai menggantinya. Setelah diganti, akun itu keluar dari perangkat lain.
 - **[Default]** Aplikasi keluar sendiri setelah 12 jam tidak dipakai. Kalau brand mengisi `session_timeout_minutes`, angka itu yang dipakai, dan yang terkecil kalau stafnya ada di dua brand. Penghitungnya ada di perangkat, jadi ini pengaman untuk HP yang tertinggal, bukan pengganti menutup akun.
 - Nama perangkat dan versi aplikasi hanya dikirim ke database, untuk riwayat.
 

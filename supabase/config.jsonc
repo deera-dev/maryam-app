@@ -26,13 +26,6 @@
       "sign_in_sign_ups": 1000,
       "token_refresh": 1000,
       "token_verifications": 1000
-    },
-    "mfa": {
-      "max_enrolled_factors": 5,
-      "totp": {
-        "enroll_enabled": true,
-        "verify_enabled": true
-      }
     }
   },
   "functions": {
