@@ -11,6 +11,7 @@ import { RoleOnly } from '@/shared/records/role-only'
 import { Button } from '@/shared/ui/button'
 import { type AdvanceStatus, listAdvances } from './advance-requests'
 import { advanceReaders, advanceStaff } from './advance-roles'
+import { advanceTable } from './advance-table'
 
 const texts = messages.cashAdvance
 
@@ -42,6 +43,7 @@ export function AdvancesPage() {
           })
         }
         empty={texts.empty}
+        table={advanceTable}
         action={
           holdsRole(brand, advanceStaff) ? (
             <Button asChild className="sm:self-start">

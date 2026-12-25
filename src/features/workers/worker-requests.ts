@@ -6,6 +6,8 @@ import { accountOf, type WorkerOutput } from './worker-rules'
 
 type Enums = Database['public']['Enums']
 
+export type WorkerRow = Awaited<ReturnType<typeof listWorkers>>[number]
+
 export async function listWorkers(
   client: AppClient,
   brandId: string,

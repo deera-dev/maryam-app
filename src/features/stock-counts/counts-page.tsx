@@ -14,6 +14,7 @@ import { useStockLocations } from '@/shared/stock/use-stock-locations'
 import { Button } from '@/shared/ui/button'
 import { listStockCounts } from './count-requests'
 import { CountStatus } from './count-status'
+import { countTable } from './count-table'
 
 const texts = messages.stockCount
 
@@ -64,6 +65,7 @@ function CountList() {
       queryKey={['stock', 'counts', brand.id]}
       loadPage={(page) => listStockCounts(client, brand.id, page)}
       empty={texts.empty}
+      table={countTable}
       action={
         holdsRole(brand, locationKeepers) ? (
           <Button asChild className="sm:self-start">

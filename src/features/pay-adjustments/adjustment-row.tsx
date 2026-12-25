@@ -1,17 +1,9 @@
-import { Link } from '@tanstack/react-router'
-import { useClient } from '@/lib/supabase'
 import { formatDay, formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
-import { VoidRecord } from '@/shared/records/void-record'
-import { Button } from '@/shared/ui/button'
-import { StatusBadge } from '@/shared/ui/status-badge'
-import { type Adjustment, voidAdjustment } from './adjustment-requests'
-
-const texts = messages.payAdjustment
-const looks = { waiting: 'pending', used: 'done', voided: 'voided' } as const
+import { AdjustmentActions, AdjustmentStatusBadge } from './adjustment-actions'
+import type { Adjustment } from './adjustment-requests'
 
 export function AdjustmentRow({ adjustment }: { adjustment: Adjustment }) {
-  const client = useClient()
   const { status, direction, amount, void_reason } = adjustment
 
   return (
@@ -30,31 +22,13 @@ export function AdjustmentRow({ adjustment }: { adjustment: Adjustment }) {
           .filter(Boolean)
           .join(' · ')}
       </span>
-      <StatusBadge status={looks[status]} label={texts.statuses[status]} />
+      <AdjustmentStatusBadge status={status} />
       {void_reason ? (
         <span className="break-words text-muted-foreground">
           {messages.history.reason.replace('{reason}', void_reason)}
         </span>
       ) : null}
-      {adjustment.wage_payment_id ? (
-        <Button asChild variant="link" size="inline">
-          <Link
-            to="/payroll/slips/$slipId"
-            params={{ slipId: adjustment.wage_payment_id }}
-          >
-            {adjustment.slip_number}
-          </Link>
-        </Button>
-      ) : null}
-      {status === 'waiting' ? (
-        <VoidRecord
-          name={`void-${adjustment.id}`}
-          title={texts.void}
-          body={texts.voidBody}
-          ownVoidUntil={null}
-          change={(reason) => voidAdjustment(client, adjustment.id, reason)}
-        />
-      ) : null}
+      <AdjustmentActions adjustment={adjustment} />
     </div>
   )
 }

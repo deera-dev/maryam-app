@@ -14,6 +14,7 @@ import { useStockLocations } from '@/shared/stock/use-stock-locations'
 import { Button } from '@/shared/ui/button'
 import { StatusBadge } from '@/shared/ui/status-badge'
 import { listOpenings } from './opening-requests'
+import { openingTable } from './opening-table'
 
 const texts = messages.openingStock
 
@@ -54,6 +55,7 @@ function OpeningList() {
       queryKey={['stock', 'openings', brand.id]}
       loadPage={(page) => listOpenings(client, brand.id, page)}
       empty={texts.empty}
+      table={openingTable}
       action={
         holdsRole(brand, stockKeepers) ? (
           <Button asChild className="sm:self-start">

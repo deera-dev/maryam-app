@@ -15,7 +15,7 @@ Menerapkan bagian 3.3 dan 7.3 PRD.
 
 **Layar:**
 - Alamat halamannya bahasa Inggris (`/sign-in`, `/sign-up`), sama dengan nama di kode.
-- Brand saat mendaftar dibaca dari alamat aplikasi. Di alamat dev dan di komputer lokal muncul pilihan brand contoh.
+- Brand saat mendaftar dibaca dari alamat aplikasi, tanpa pilihan di layar. Lihat `2026-12-26-satu-brand.md`.
 - **[Default]** Aplikasi keluar sendiri setelah 12 jam tidak dipakai. Kalau brand mengisi `session_timeout_minutes`, angka itu yang dipakai, dan yang terkecil kalau stafnya ada di dua brand. Penghitungnya ada di perangkat, jadi ini pengaman untuk HP yang tertinggal, bukan pengganti menutup akun.
 - Nama perangkat dan versi aplikasi hanya dikirim ke database, untuk riwayat.
 

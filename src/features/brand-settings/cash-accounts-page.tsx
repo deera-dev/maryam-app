@@ -11,6 +11,7 @@ import { BackLink, RoleOnly } from '@/shared/records/role-only'
 import { statusFilter } from '@/shared/records/status-filter'
 import { Button } from '@/shared/ui/button'
 import { listCashAccounts } from './cash-account-requests'
+import { cashAccountTable } from './cash-account-table'
 
 const texts = messages.cashAccount
 
@@ -38,6 +39,7 @@ export function CashAccountsPage() {
         queryKey={['cash_accounts', brand.id]}
         loadPage={(page) => listCashAccounts(client, brand.id, page)}
         empty={texts.empty}
+        table={cashAccountTable}
         action={
           <Button asChild className="sm:self-start">
             <Link to="/settings/cash-accounts/new">

@@ -10,6 +10,7 @@ import { listStockMovements } from '@/shared/stock/movement-queries'
 import { MovementRow } from '@/shared/stock/movement-row'
 import { stockReaders } from '@/shared/stock/stock-roles'
 import { useStockLocations } from '@/shared/stock/use-stock-locations'
+import { movementTable } from './movement-table'
 
 const texts = messages.stockMovement
 
@@ -57,6 +58,7 @@ function MovementList() {
         })
       }}
       empty={texts.empty}
+      table={movementTable}
     >
       {(movement) => <MovementRow movement={movement} />}
     </ListScreen>

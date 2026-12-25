@@ -27,6 +27,7 @@ export type ListTable<Row, Sort extends string = string> = {
   detail?: (row: Row) => string
   badge?: (row: Row) => ReactNode
   page: (row: Row) => RowPage | null
+  action?: (row: Row) => ReactNode
   columns: TableColumn<Row, Sort>[]
 }
 
