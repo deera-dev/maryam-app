@@ -19,7 +19,7 @@ it('shows a cut, and voids it with a reason', async () => {
   expect(screen.queryByRole('button', { name: 'Arsipkan' })).not.toBeInTheDocument()
   expect(screen.queryByRole('heading', { name: 'Alat' })).not.toBeInTheDocument()
   expect(screen.queryByRole('tab', { name: 'Stok' })).not.toBeInTheDocument()
-  expect(screen.queryByRole('tab', { name: 'Modal' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('tab', { name: 'HPP' })).not.toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Batalkan potongan' }))
   const sheet = within(await screen.findByRole('dialog', { name: 'Batalkan potongan' }))
   await user.type(sheet.getByLabelText('Alasan'), 'Salah warna')
@@ -75,7 +75,7 @@ it('shows the supplies of a cut with their purchase, and voids one', async () =>
 
 it('adds up the cost of a cut for who may see it', async () => {
   const { user } = openProducts('/products/first', 'finance', 290_000)
-  await openTab(user, 'Modal')
+  await openTab(user, 'HPP')
   expect(screen.getByText('Rp 77.000')).toBeVisible()
   expect(screen.getByText('Rp 480.000')).toBeVisible()
   expect(screen.getByText('Rp 770.000')).toBeVisible()

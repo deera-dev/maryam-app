@@ -42,7 +42,7 @@ Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, si
 
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
 - **Tukang potong:** cari nama, inisial. Filter aktif atau arsip. Urutkan nama, terbaru.
-- **Model:** tampil di menu **Produk** (`docs/fitur/stok.md`), karena satu kode untuk satu kali potong dan daftarnya sama. Rincian potongan ada di tab Potongan halaman produk, modalnya di tab Modal. Filter status jahit (belum diserahkan, di penjahit, selesai) menyusul.
+- **Model:** tampil di menu **Produk** (`docs/fitur/stok.md`), karena satu kode untuk satu kali potong dan daftarnya sama. Rincian potongan ada di tab Potongan halaman produk, HPP-nya di tab HPP. Filter status jahit (belum diserahkan, di penjahit, selesai) menyusul.
 
 Rinciannya di `docs/keputusan/2026-12-25-potong-dan-kode-model.md`.
 
