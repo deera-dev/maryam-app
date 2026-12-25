@@ -42,7 +42,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Bahan utama | `main_fabric` | Bahan dengan pemakaian terbanyak di satu potongan. Singkatannya masuk kode model |
 | Hasil potong | `cutting_result` | Jumlah pcs per warna dan ukuran dari satu potongan |
 | Ukuran | `size` | Midi, midi jumbo, standar, jumbo (daftar per brand) |
-| Penjahit | `tailor` | Orang yang menjahit potongan, biasanya di luar |
+| Penjahit | `worker` dengan `does_sewing` | Orang yang menjahit potongan, biasanya di luar |
 | Serahkan / Terima | `hand_over` / `receive` | Dua tekan saat barang pindah tahap |
 | Setor | `sewing_submission` | Penjahit mengembalikan barang yang sudah dijahit |
 | Reject | `reject` | Barang gagal cek, dicatat dengan alasan |
@@ -96,7 +96,8 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Baris balik | `reversed_movement_id` | Baris kas yang membatalkan baris lain |
 | Asal uang | `money_source` | Kejadian yang menulis kas atau utang, misal pembelian |
 | Staf | `staff` | Bentuk tunggal dan jamaknya sama |
-| Pekerja | `worker` | Penjahit atau pekerja finishing, bukan staf |
+| Pekerja | `worker` | Penjahit, pekerja finishing, atau pembuat sampel. Bukan staf |
+| Rekening pekerja | `worker_payment_account` | Rekening bank atau dompet digital tempat upah ditransfer |
 | Peran / izin | `role` / `permission` | |
 | Peran staf | `admin`, `fabric_warehouse`, `cutting`, `sewing`, `finishing`, `cashier`, `distribution`, `finance` | Admin, gudang bahan, tukang potong, jahit dan setor, finishing, kasir, distribusi, keuangan. Owner bukan peran, dicatat di `company_owners` |
 | Izin khusus | `view_cost`, `edit_price`, `void_transaction`, `view_salary` | Lihat modal, ubah harga, batalkan transaksi, lihat gaji |
@@ -130,7 +131,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | `cutting.md` | `cutting` |
 | `hpp.md` | `cogs` |
 | `jahit.md` | `sewing` |
-| `upah-kasbon.md` | `wages` |
+| `upah-kasbon.md` | `workers`, `wages` |
 | `finishing.md` | `finishing` |
 | `stok.md` | `stock` |
 | `kasir.md` | `pos` |
