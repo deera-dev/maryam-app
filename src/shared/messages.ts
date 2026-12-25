@@ -47,7 +47,6 @@ export const messages = {
   task: {
     todayReport: 'Laporan hari ini',
     todayCash: 'Kas hari ini',
-    approveStaff: 'Setujui staf',
     staff: 'Staf',
     passwordRequests: 'Lupa kata sandi',
     brandSettings: 'Pengaturan brand',
@@ -62,7 +61,6 @@ export const messages = {
     supplies: 'Alat dan sisanya',
     supplyPurchases: 'Pembelian alat',
     recordCutting: 'Catat potong',
-    handToSewing: 'Serahkan ke jahit',
     handToTailor: 'Serahkan ke penjahit',
     workers: 'Pekerja',
     sewingCards: 'Kartu jahit',

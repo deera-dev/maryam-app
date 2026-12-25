@@ -4,7 +4,6 @@ import type { TaskId } from './tasks'
 
 const taskPages: Partial<Record<TaskId, LinkProps['to']>> = {
   brandSettings: '/settings',
-  approveStaff: '/staff',
   staff: '/staff',
   passwordRequests: '/staff/password-requests',
   suppliers: '/suppliers',

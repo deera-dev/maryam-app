@@ -33,7 +33,7 @@ it.each<[StaffRole, string[]]>([
       'Model dan potongan',
     ],
   ],
-  ['cutting', ['Catat potong', 'Model dan potongan', 'Serahkan ke jahit']],
+  ['cutting', ['Catat potong', 'Model dan potongan']],
   [
     'sewing',
     [
@@ -93,7 +93,6 @@ it('shows the tasks of every role someone has, once', async () => {
   expect(await linksIn('Tugas')).toEqual([
     'Laporan hari ini',
     'Kas hari ini',
-    'Setujui staf',
     'Staf',
     'Model dan potongan',
     'Atur biaya model',
