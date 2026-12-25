@@ -56,7 +56,7 @@ Hanya sekali per perusahaan, dan di production hanya dengan persetujuan Denny.
 ## Menyalakan ringkasan error harian
 Sekali per proyek Supabase, setelah migrasinya terpasang.
 1. Pasang Edge Function `daily-summary`, dengan pemeriksaan JWT mati karena fungsi itu memeriksa kuncinya sendiri.
-2. Di **Edge Functions**, **Secrets**, isi `RESEND_API_KEY`, `SUMMARY_FROM` (alamat pengirim), dan `SUMMARY_TO` (email Denny).
+2. Di **Edge Functions**, **Secrets**, isi `RESEND_API_KEY`, `SUMMARY_FROM` (alamat pengirim di `mail.bynamed.com`), dan `SUMMARY_TO` (email Denny).
 3. Di SQL Editor: `select vault.create_secret('https://<ref proyek>.supabase.co', 'project_url');`
 4. Coba sekarang: `select private.request_daily_summary();`, lalu lihat jawabannya dengan `select status_code, content from net._http_response order by id desc limit 1;`
 
