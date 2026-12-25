@@ -40,7 +40,7 @@ export function ProductStock({ modelId }: { modelId: string }) {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-4">
-        {quantity > 0 ? (
+        {places.length > 1 ? (
           <p className="title text-2xl">
             {`${formatPieces(quantity)} · ${formatSets(set_count)}`}
           </p>

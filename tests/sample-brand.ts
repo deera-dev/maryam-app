@@ -140,10 +140,12 @@ export function addSupply(subdomain: string) {
   `)
 }
 
-export function allowSeeingCosts(subdomain: string) {
+type Permission = 'view_cost' | 'edit_price'
+
+export function allow(subdomain: string, permission: Permission) {
   runSql(`
     insert into public.staff_permissions (company_id, staff_id, brand_id, permission)
-    select granted.company_id, granted.staff_id, granted.brand_id, 'view_cost'
+    select granted.company_id, granted.staff_id, granted.brand_id, '${permission}'
     from public.staff_brand_roles as granted
     join public.brands on brands.id = granted.brand_id
     where brands.subdomain = '${subdomain}'

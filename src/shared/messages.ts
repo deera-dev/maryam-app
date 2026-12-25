@@ -725,7 +725,7 @@ export const messages = {
   product: {
     title: 'Produk',
     search: 'Cari kode atau warna',
-    empty: 'Belum ada produk. Mulai dari catat potong.',
+    empty: 'Belum ada produk. Kodenya muncul di sini setelah potongannya dicatat.',
     level: 'Stok',
     levels: {
       in_stock: 'Masih ada',
