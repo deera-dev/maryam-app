@@ -33,7 +33,7 @@ async function prepareQz(client: AppClient) {
 async function connect(client: AppClient) {
   const qz = await loadQz(client)
   if (!qz.websocket.isActive()) {
-    await qz.websocket.connect({ host: 'localhost', retries: 0, delay: 0 })
+    await qz.websocket.connect({ host: 'localhost', usingSecure: true })
   }
   return qz
 }
