@@ -29,15 +29,16 @@ export function CashAccountsPage() {
       <ListScreen
         key={brand.id}
         screen="cash-accounts"
+        icon="wallet"
         title={texts.title}
         searchLabel={texts.search}
         sorts={texts.sorts}
         filters={[kindFilter, statusFilter]}
         queryKey={['cash_accounts', brand.id]}
         loadPage={(page) => listCashAccounts(client, brand.id, page)}
-        empty={<p className="py-4">{texts.empty}</p>}
+        empty={texts.empty}
         action={
-          <Button asChild className="self-start">
+          <Button asChild className="sm:self-start">
             <Link to="/settings/cash-accounts/new">
               <Plus aria-hidden className="size-5" />
               {texts.add}

@@ -6,6 +6,7 @@ import { formatMoment } from '@/shared/format'
 import { ListScreen } from '@/shared/list/list-screen'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
+import { rowClasses } from '@/shared/records/record-row'
 import { listDrafts } from './draft-list'
 
 const texts = messages.drafts
@@ -23,19 +24,17 @@ export function DraftsPage() {
     <ListScreen
       key={brand.id}
       screen="drafts"
+      icon="clipboard"
       title={texts.title}
       searchLabel={texts.search}
       sorts={texts.sorts}
       filters={filters}
       queryKey={['drafts', brand.id]}
       loadPage={(page) => listDrafts(client, brand.id, page)}
-      empty={<p className="py-4">{texts.empty}</p>}
+      empty={texts.empty}
     >
       {({ title, link, lastEditedBy, editingBy, updatedAt }) => (
-        <Link
-          {...link}
-          className="flex min-h-18 items-center gap-3 py-3 outline-none hover:bg-field focus-visible:ring-[3px] focus-visible:ring-primary/50"
-        >
+        <Link {...link} className={rowClasses}>
           <span className="flex min-w-0 flex-1 flex-col gap-1">
             <span className="break-words font-bold text-lg">{title}</span>
             <span className="break-words text-muted-foreground">

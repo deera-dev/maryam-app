@@ -95,13 +95,13 @@ export function SortSheet<Sort extends string>({
       }
     >
       {(close) => (
-        <div>
+        <div className="panel overflow-hidden px-4 *:last:border-b-0">
           {(Object.keys(sorts) as Sort[]).map((sort) => (
             <button
               key={sort}
               type="button"
               aria-pressed={sort === chosen}
-              className="flex min-h-14 w-full items-center justify-between gap-4 border-b py-2 text-left font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50"
+              className="-mx-4 flex min-h-15 w-[calc(100%+2rem)] items-center justify-between gap-4 border-b px-4 py-2 text-left font-semibold outline-none hover:bg-wash focus-visible:ring-[3px] focus-visible:ring-primary/50 focus-visible:ring-inset"
               onClick={() => {
                 onChange(sort)
                 close()
@@ -145,7 +145,7 @@ export function ActiveFilters<FilterId extends string>({
           key={`${id}:${value}`}
           variant="outline"
           size="sm"
-          className="max-w-full shrink bg-field font-semibold"
+          className="max-w-full shrink bg-wash font-semibold"
           aria-label={messages.list.removeFilter.replace('{name}', label)}
           onClick={() => onChange(id, rest)}
         >

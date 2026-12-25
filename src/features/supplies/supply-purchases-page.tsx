@@ -29,16 +29,17 @@ function PurchaseList() {
     <ListScreen
       key={brand.id}
       screen="supply-purchases"
+      icon="receipt"
       title={texts.title}
       searchLabel={texts.search}
       sorts={messages.purchase.sorts}
       filters={[filters.dates, filters.payments, filters.suppliers, filters.statuses]}
       queryKey={['purchases', 'supplies', brand.id]}
       loadPage={(page) => listSupplyPurchases(client, brand.id, page)}
-      empty={<p className="py-4">{texts.empty}</p>}
+      empty={texts.empty}
       action={
         managesBrand(brand) ? (
-          <Button asChild className="self-start">
+          <Button asChild className="sm:self-start">
             <Link to="/supplies/buy">
               <Plus aria-hidden className="size-5" />
               {messages.buySupply.title}

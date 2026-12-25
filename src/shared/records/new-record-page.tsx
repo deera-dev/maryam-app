@@ -24,8 +24,7 @@ export function NewRecordPage(props: NewRecordPageProps) {
 
   return (
     <RoleOnly title={title} roles={roles}>
-      <BackLink {...listPage}>{listTitle}</BackLink>
-      <ScreenMessage title={title}>
+      <ScreenMessage title={title} back={<BackLink {...listPage}>{listTitle}</BackLink>}>
         {props.children(draft)}
         <OtherDrafts brandId={brand.id} formName={formName}>
           {(id, text) => (

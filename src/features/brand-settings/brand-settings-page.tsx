@@ -5,6 +5,7 @@ import { DraftForm } from '@/shared/drafts/draft-form'
 import { RecordHistory } from '@/shared/history/record-history'
 import { messages } from '@/shared/messages'
 import { BackLink, RoleOnly } from '@/shared/records/role-only'
+import { ScreenHeader } from '@/shared/screen-header'
 import { ColorField } from '@/shared/ui/color-field'
 import { FormField } from '@/shared/ui/form-field'
 import { SelectField } from '@/shared/ui/select-field'
@@ -44,9 +45,11 @@ export function BrandSettingsPage() {
   const { brand } = useCurrentStaff()
   return (
     <RoleOnly title={texts.title}>
-      <BackLink to="/settings">{messages.settings.title}</BackLink>
-      <section className="flex flex-col gap-5 py-4">
-        <h1 className="font-extrabold text-2xl">{texts.title}</h1>
+      <section className="flex flex-col gap-4 pb-6">
+        <ScreenHeader
+          title={texts.title}
+          back={<BackLink to="/settings">{messages.settings.title}</BackLink>}
+        />
         <Tabs
           tabs={[
             { id: 'content', label: messages.settings.content, content: <BrandForm /> },
@@ -118,9 +121,7 @@ function BrandForm() {
             {...register('session_timeout_minutes')}
           />
           <fieldset className="flex min-w-0 flex-col gap-4 border-t pt-5">
-            <legend className="float-left font-extrabold text-xl">
-              {texts.prefixes}
-            </legend>
+            <legend className="float-left font-display text-2xl">{texts.prefixes}</legend>
             <p className="text-muted-foreground">{texts.prefixHint}</p>
             {prefixes.map((field) => (
               <FormField

@@ -123,8 +123,8 @@ it('lists models, with the year only where a code is used twice', async () => {
   const [link] = await screen.findAllByRole('link', { name: 'Model dan potongan' })
   if (link) await user.click(link)
   expect(await namesShown('Model dan potongan')).toEqual([
-    'W-002-WLF1.200 pcsMJF 256 Wolfis · Wawan · 20 Des 2026',
-    'W-002-WLFPeriode 251.200 pcsMJF 256 Wolfis · Wawan · 20 Des 2026 · Modal bahan Rp 45.000 per pcsDiarsipkan',
+    'W-002-WLFMJF 256 Wolfis · Wawan · 20 Des 20261.200pcs',
+    'W-002-WLF · 25MJF 256 Wolfis · Wawan · 20 Des 2026 · Modal bahan Rp 45.000 per pcsDiarsipkan1.200pcs',
   ])
   await user.click(screen.getByRole('button', { name: 'Filter' }))
   const sheet = within(await screen.findByRole('dialog', { name: 'Filter' }))

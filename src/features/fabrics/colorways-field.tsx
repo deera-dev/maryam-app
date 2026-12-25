@@ -24,7 +24,7 @@ export function ColorwaysField({ value, error, onChange }: ColorwaysFieldProps) 
 
   return (
     <fieldset className="flex min-w-0 flex-col gap-4 border-t pt-5">
-      <legend className="float-left font-extrabold text-xl">{texts.colors}</legend>
+      <legend className="float-left font-display text-2xl">{texts.colors}</legend>
       <p className="text-muted-foreground">{texts.colorNumberHint}</p>
       {rows.map((row, index) => (
         <ColorwayFields

@@ -27,13 +27,13 @@ export function WaitingWork() {
 
   return (
     <section aria-labelledby="waiting" className="flex flex-col gap-2">
-      <h2 id="waiting" className="font-bold text-lg">
+      <h2 id="waiting" className="font-display text-2xl">
         {messages.waiting.title}
       </h2>
       {waiting.data?.length === 0 ? (
         <p className="text-muted-foreground">{messages.waiting.empty}</p>
       ) : null}
-      {waiting.isPending ? <div className="h-14 rounded-control bg-field" /> : null}
+      {waiting.isPending ? <div className="h-14 rounded-card bg-wash" /> : null}
       {waiting.isError && !waiting.data ? (
         <div className="flex flex-col items-start gap-3">
           <FormError error={waiting.error} />
@@ -43,14 +43,17 @@ export function WaitingWork() {
         </div>
       ) : null}
       {waiting.data && waiting.data.length > 0 ? (
-        <ul>
+        <ul className="panel px-4">
           {waiting.data.map(({ kind, amount }) => (
-            <li key={kind} className="border-t last:border-b">
+            <li key={kind} className="border-b last:border-b-0">
               <TaskLink
                 task={waitingTasks[kind]}
-                className="flex min-h-14 items-center justify-between gap-4 py-2 font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50"
+                className="flex min-h-14 items-center justify-between gap-4 py-2 font-semibold outline-none focus-visible:rounded-control focus-visible:ring-[3px] focus-visible:ring-primary/50"
               >
-                {messages.waiting.kinds[kind].replace('{amount}', String(amount))}
+                <span>
+                  <span className="mr-2.5 font-bold text-2xl text-primary">{amount}</span>
+                  {messages.waiting.kinds[kind].replace('{amount} ', ' ')}
+                </span>
                 <ChevronRight aria-hidden className="size-5 text-muted-foreground" />
               </TaskLink>
             </li>

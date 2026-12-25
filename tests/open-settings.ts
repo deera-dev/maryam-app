@@ -9,7 +9,7 @@ export function openSettings(drafts = fakeDrafts()) {
   const saved = {
     name: 'Brand Contoh Satu',
     brand_settings: {
-      primary_color: '#7a4b5d',
+      primary_color: '#6d1f3c',
       address: 'Blok A',
       whatsapp_number: null as string | null,
       document_footer: null,

@@ -1,8 +1,11 @@
-export const defaultBrandColor = '#7a4b5d'
+export const defaultBrandColor = '#6d1f3c'
 
-const lightField = '#f6f1f3'
-const darkField = '#2a2226'
+const lightWash = '#ede5e8'
+const darkWash = '#33222a'
+const onSatin = '#ffffff'
 const readable = 4.5
+const brightestFold = 0.6
+const darkestSoftFold = 0.83
 
 type Rgb = [number, number, number]
 
@@ -28,22 +31,55 @@ export function contrast(first: string, second: string) {
   return ((lighter ?? 0) + 0.05) / ((darker ?? 0) + 0.05)
 }
 
-function shiftUntilReadable(hex: string, surface: string, target: 0 | 255) {
-  const original = toRgb(hex)
+function mix(hex: string, target: 0 | 255, share: number) {
+  return toHex(toRgb(hex).map((channel) => channel + (target - channel) * share) as Rgb)
+}
+
+function shiftUntil(hex: string, target: 0 | 255, isEnough: (shade: string) => boolean) {
   for (let step = 0; step <= 50; step++) {
-    const share = step / 50
-    const shifted = toHex(
-      original.map((channel) => channel + (target - channel) * share) as Rgb,
-    )
-    if (contrast(shifted, surface) >= readable) return shifted
+    const shade = mix(hex, target, step / 50)
+    if (isEnough(shade)) return shade
   }
-  return target === 0 ? '#000000' : '#ffffff'
+  return mix(hex, target, 1)
+}
+
+export function satinFold(hex: string) {
+  return toHex(
+    toRgb(hex).map((channel) => {
+      const share = channel / 255
+      return 255 * (1 - 2 * (1 - share) * (1 - brightestFold))
+    }) as Rgb,
+  )
+}
+
+export function softFold(hex: string) {
+  return mix(hex, 0, 1 - darkestSoftFold)
 }
 
 export function brandShades(hex: string | null | undefined) {
   const color = hex && /^#[0-9a-f]{6}$/i.test(hex) ? hex : defaultBrandColor
+  const light = shiftUntil(color, 0, (shade) => contrast(shade, lightWash) >= readable)
+  const dark = shiftUntil(color, 255, (shade) => contrast(shade, darkWash) >= 6)
+  const satinLight = shiftUntil(
+    color,
+    0,
+    (shade) => contrast(onSatin, satinFold(shade)) >= 5.5,
+  )
+  const satinDark = shiftUntil(
+    color,
+    0,
+    (shade) => contrast(onSatin, satinFold(shade)) >= 9,
+  )
   return {
-    light: shiftUntilReadable(color, lightField, 0),
-    dark: shiftUntilReadable(color, darkField, 255),
+    light,
+    dark,
+    satinLight,
+    satinDark,
+    softLight: shiftUntil(
+      mix(satinLight, 255, 0.84),
+      255,
+      (shade) => contrast(satinLight, softFold(shade)) >= readable,
+    ),
+    softDark: satinDark,
   }
 }

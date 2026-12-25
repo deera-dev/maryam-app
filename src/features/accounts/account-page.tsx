@@ -17,7 +17,7 @@ export function AccountPage() {
 
   return (
     <ScreenMessage title={messages.account.title} body={username}>
-      <div className="w-full max-w-sm border-t">
+      <div className="panel w-full max-w-md overflow-hidden px-4 *:last:border-b-0">
         <Link to="/account/profile" className={rowClasses}>
           <span className="font-semibold">{messages.profile.title}</span>
           <ChevronRight aria-hidden className="size-5 shrink-0 text-muted-foreground" />

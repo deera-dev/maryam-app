@@ -48,7 +48,7 @@ export function ResultsField(props: ResultsFieldProps) {
       aria-labelledby="cutting-results"
       className="flex min-w-0 flex-col gap-4 border-t pt-5"
     >
-      <h2 id="cutting-results" className="font-extrabold text-xl">
+      <h2 id="cutting-results" className="font-display text-2xl">
         {texts.results}
       </h2>
       {sizes.data?.length === 0 ? <p>{texts.noSizes}</p> : null}
@@ -83,7 +83,7 @@ export function ResultsField(props: ResultsFieldProps) {
           {error}
         </p>
       ) : null}
-      <p role="status" className="font-extrabold text-xl">
+      <p role="status" className="font-bold text-2xl">
         {texts.pieces.replace('{amount}', formatNumber(total))}
       </p>
     </section>
