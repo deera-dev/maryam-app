@@ -86,6 +86,10 @@ const byCode: Record<string, string> = {
   IN003: messages.inspection.checkPieces,
   IN004: messages.error.inspectionVoided,
   IN005: messages.error.laterInspection,
+  no_bluetooth: messages.error.noBluetooth,
+  not_a_label_printer: messages.error.notALabelPrinter,
+  label_printer_away: messages.error.labelPrinterAway,
+  qz_away: messages.error.qzAway,
   DR001: messages.error.draftTaken,
   DR002: messages.error.draftGone,
 }

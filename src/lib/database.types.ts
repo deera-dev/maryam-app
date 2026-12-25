@@ -1865,6 +1865,39 @@ export type Database = {
           },
         ]
       }
+      print_offsets: {
+        Row: {
+          brand_id: string
+          id: string
+          left_mm: number
+          paper: Database['public']['Enums']['printed_paper']
+          top_mm: number
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          id?: string
+          left_mm: number
+          paper: Database['public']['Enums']['printed_paper']
+          top_mm: number
+        }
+        Update: {
+          brand_id?: string
+          id?: string
+          left_mm?: number
+          paper?: Database['public']['Enums']['printed_paper']
+          top_mm?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'print_offsets_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       problem_reports: {
         Row: {
           app_version: string | null
@@ -5616,6 +5649,15 @@ export type Database = {
         Args: { brand_id: string; draft_id?: string; editing_key?: string; prices: Json }
         Returns: undefined
       }
+      save_print_offset: {
+        Args: {
+          brand_id: string
+          left_mm: number
+          paper: Database['public']['Enums']['printed_paper']
+          top_mm: number
+        }
+        Returns: undefined
+      }
       save_product_prices: {
         Args: {
           draft_id?: string
@@ -5963,6 +6005,7 @@ export type Database = {
       pay_line_status: 'open' | 'unpaid' | 'paid' | 'voided'
       payment_account_kind: 'bank' | 'e_wallet'
       payroll_sort: 'name' | 'code' | 'transfer' | 'pieces'
+      printed_paper: 'sewing_card' | 'work_order_card' | 'production_receipt'
       problem_report_source: 'app' | 'whatsapp' | 'daily_lead'
       problem_report_status: 'new' | 'in_progress' | 'done'
       product_gap: 'photo' | 'price'
@@ -6207,6 +6250,7 @@ export const Constants = {
       pay_line_status: ['open', 'unpaid', 'paid', 'voided'],
       payment_account_kind: ['bank', 'e_wallet'],
       payroll_sort: ['name', 'code', 'transfer', 'pieces'],
+      printed_paper: ['sewing_card', 'work_order_card', 'production_receipt'],
       problem_report_source: ['app', 'whatsapp', 'daily_lead'],
       problem_report_status: ['new', 'in_progress', 'done'],
       product_gap: ['photo', 'price'],

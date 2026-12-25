@@ -5,6 +5,7 @@ import { formatNumber } from '@/shared/format'
 import type { ListTable } from '@/shared/list/list-table'
 import { RecordRows } from '@/shared/list/record-rows'
 import { messages } from '@/shared/messages'
+import { PrintLabel } from '@/shared/print/label/print-label'
 import { Button } from '@/shared/ui/button'
 import { type CardRow, listCards } from './card-requests'
 import { SewingCardRow } from './card-row'
@@ -42,7 +43,7 @@ export function ModelCards({ model }: { model: ModelToSew }) {
           </div>
         ))}
       </dl>
-      {(canIssue && uncarded > 0) || hasCards ? (
+      {canIssue || hasCards ? (
         <div className="flex flex-wrap gap-3">
           {canIssue && uncarded > 0 ? (
             <Button asChild>
@@ -64,6 +65,9 @@ export function ModelCards({ model }: { model: ModelToSew }) {
                 {messages.productionReceipt.open}
               </Link>
             </Button>
+          ) : null}
+          {canIssue ? (
+            <PrintLabel code={model.code} sizes={model.sizes.map(({ name }) => name)} />
           ) : null}
         </div>
       ) : null}

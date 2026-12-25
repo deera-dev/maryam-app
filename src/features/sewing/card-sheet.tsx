@@ -26,6 +26,7 @@ export function CardSheet({ card, brandName, qr }: CardSheetProps) {
 
   return (
     <article
+      data-print-sheet
       aria-label={card.number}
       className="flex h-[100mm] w-[60mm] shrink-0 break-after-page flex-col overflow-hidden bg-paper p-[4mm] text-shade last:break-after-auto"
     >
