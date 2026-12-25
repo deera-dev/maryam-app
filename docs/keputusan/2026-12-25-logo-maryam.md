@@ -12,5 +12,5 @@
 - Cetakan nanti memakai `MaryamMark` yang sama, satu warna hitam.
 
 **Yang ikut diputuskan [Default]:**
-- **Aplikasi yang dipasang ke layar utama tetap terbuka di browser** (`display: browser` di `manifest.webmanifest`), supaya kebiasaan tombol kembali HP tidak berubah.
+- ~~Aplikasi yang dipasang ke layar utama tetap terbuka di browser.~~ Diganti pada hari yang sama, lihat `2026-12-25-pasang-di-hp.md`.
 - **"Teks besar" jadi tombol geser**, supaya seragam dengan gaya barunya.

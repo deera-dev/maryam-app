@@ -45,7 +45,7 @@ export function AppShell() {
   const barItems = [home, history, ...(managesBrand(brand) ? [menu] : []), account]
 
   return (
-    <div className="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-10 lg:[--satin-start:-22.5rem]">
+    <div className="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-10 lg:[--satin-start:calc(-19.5rem-var(--gutter))]">
       <nav
         aria-label={messages.nav.side}
         className="panel hidden flex-col gap-1 self-start p-3 lg:mt-1 lg:mb-10 lg:flex"
@@ -67,7 +67,7 @@ export function AppShell() {
       </div>
       <nav
         aria-label={messages.nav.bar}
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:hidden"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-[calc(var(--gutter)-0.25rem)] pb-[calc(1rem+env(safe-area-inset-bottom))] lg:hidden"
       >
         <ul className="pointer-events-auto mx-auto flex max-w-lg rounded-[2.25rem] bg-card p-1.5 shadow-raised">
           {barItems.map(({ to, label, icon }) => (

@@ -21,7 +21,7 @@ export function Sheet({ name, title, trigger, children }: SheetProps) {
         <Dialog.Overlay className="fade-in fixed inset-0 z-40 animate-in bg-shade/60" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="slide-in-from-bottom-16 sm:-translate-1/2 fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] animate-in ease-spring flex-col duration-500 gap-4 overflow-y-auto rounded-t-[2.25rem] bg-background p-5 pt-6 pb-8 outline-none motion-reduce:animate-none sm:inset-auto sm:top-1/2 sm:left-1/2 sm:w-full sm:max-w-md sm:rounded-card"
+          className="slide-in-from-bottom-16 sm:-translate-1/2 fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] animate-in ease-spring flex-col duration-500 gap-4 overflow-y-auto rounded-t-[2.25rem] bg-background px-(--gutter) pt-6 pb-[calc(2rem+env(safe-area-inset-bottom))] outline-none motion-reduce:animate-none sm:inset-auto sm:top-1/2 sm:left-1/2 sm:w-full sm:max-w-md sm:rounded-card sm:px-5"
         >
           <div className="flex items-center justify-between gap-4">
             <Dialog.Title className="title text-2xl">{title}</Dialog.Title>
