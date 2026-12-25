@@ -495,6 +495,76 @@ export type Database = {
           },
         ]
       }
+      cutting_results: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          fabric_colorway_id: string
+          id: string
+          product_model_id: string
+          quantity: number
+          size_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          fabric_colorway_id: string
+          id?: string
+          product_model_id: string
+          quantity: number
+          size_id: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          fabric_colorway_id?: string
+          id?: string
+          product_model_id?: string
+          quantity?: number
+          size_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'cutting_results_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cutting_results_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cutting_results_fabric_colorway_id_fkey'
+            columns: ['fabric_colorway_id']
+            isOneToOne: false
+            referencedRelation: 'fabric_colorways'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cutting_results_product_model_id_brand_id_fkey'
+            columns: ['product_model_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_models'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'cutting_results_size_id_brand_id_fkey'
+            columns: ['size_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'sizes'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
       document_numbers: {
         Row: {
           brand_id: string
@@ -753,6 +823,66 @@ export type Database = {
           },
         ]
       }
+      fabric_usages: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          fabric_lot_id: string
+          id: string
+          product_model_id: string
+          quantity: number
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          fabric_lot_id: string
+          id?: string
+          product_model_id: string
+          quantity: number
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          fabric_lot_id?: string
+          id?: string
+          product_model_id?: string
+          quantity?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'fabric_usages_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'fabric_usages_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'fabric_usages_fabric_lot_id_brand_id_fkey'
+            columns: ['fabric_lot_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'fabric_lots'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'fabric_usages_product_model_id_brand_id_fkey'
+            columns: ['product_model_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_models'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
       fabrics: {
         Row: {
           archived_at: string | null
@@ -822,6 +952,52 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'suppliers'
             referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      fiscal_periods: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          ends_on: string | null
+          id: string
+          name: string
+          starts_on: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          ends_on?: string | null
+          id?: string
+          name: string
+          starts_on: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          ends_on?: string | null
+          id?: string
+          name?: string
+          starts_on?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'fiscal_periods_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'fiscal_periods_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
           },
         ]
       }
@@ -1088,6 +1264,107 @@ export type Database = {
           {
             foreignKeyName: 'problem_reports_created_by_fkey'
             columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      product_models: {
+        Row: {
+          archived_at: string | null
+          brand_id: string
+          code: string
+          created_at: string
+          created_by: string | null
+          cut_on: string
+          cutter_id: string
+          fiscal_period_id: string
+          id: string
+          main_fabric_id: string
+          note: string | null
+          sequence_number: number
+          short_code: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          brand_id: string
+          code: string
+          created_at?: string
+          created_by?: string | null
+          cut_on: string
+          cutter_id: string
+          fiscal_period_id: string
+          id?: string
+          main_fabric_id: string
+          note?: string | null
+          sequence_number: number
+          short_code: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          archived_at?: string | null
+          brand_id?: string
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          cut_on?: string
+          cutter_id?: string
+          fiscal_period_id?: string
+          id?: string
+          main_fabric_id?: string
+          note?: string | null
+          sequence_number?: number
+          short_code?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'product_models_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'product_models_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'product_models_cutter_id_brand_id_fkey'
+            columns: ['cutter_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'cutters'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'product_models_fiscal_period_id_brand_id_fkey'
+            columns: ['fiscal_period_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'fiscal_periods'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'product_models_main_fabric_id_brand_id_fkey'
+            columns: ['main_fabric_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'fabrics'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'product_models_voided_by_fkey'
+            columns: ['voided_by']
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id']
@@ -1756,6 +2033,29 @@ export type Database = {
           supplier_id: string
         }[]
       }
+      get_product_model: {
+        Args: { product_model_id: string }
+        Returns: {
+          archived_at: string
+          can_void: boolean
+          code: string
+          created_at: string
+          created_by_name: string
+          cut_on: string
+          cutter_name: string
+          id: string
+          main_fabric_name: string
+          note: string
+          own_void_until: string
+          period_name: string
+          pieces: number
+          results: Json
+          usages: Json
+          void_reason: string
+          voided_at: string
+          voided_by_name: string
+        }[]
+      }
       get_purchase: {
         Args: { purchase_id: string }
         Returns: {
@@ -1949,6 +2249,32 @@ export type Database = {
           name: string
         }[]
       }
+      list_product_models: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          cut_from?: string
+          cut_until?: string
+          only_cutter_ids?: string[]
+          only_fabric_ids?: string[]
+          only_size_ids?: string[]
+          only_statuses?: Database['public']['Enums']['product_model_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['product_model_sort']
+        }
+        Returns: {
+          code: string
+          cut_on: string
+          cutter_name: string
+          id: string
+          main_fabric_name: string
+          period_label: string
+          pieces: number
+          status: Database['public']['Enums']['product_model_status']
+          unit_cost: number
+        }[]
+      }
       list_record_history: {
         Args: {
           after_id?: number
@@ -2125,6 +2451,21 @@ export type Database = {
         }[]
       }
       order_sizes: { Args: { brand_id: string; size_ids: string[] }; Returns: undefined }
+      preview_cutting: {
+        Args: {
+          brand_id: string
+          cutter_id?: string
+          main_fabric_id?: string
+          short_code?: string
+          usages: Json
+        }
+        Returns: {
+          code: string
+          colorways: Json
+          fabric_id: string
+          fabric_short_code: string
+        }[]
+      }
       preview_fabric_purchase: {
         Args: {
           quantities: number[]
@@ -2135,6 +2476,22 @@ export type Database = {
           total_price: number
           total_quantity: number
         }[]
+      }
+      record_cutting: {
+        Args: {
+          brand_id: string
+          cut_on: string
+          cutter_id: string
+          draft_id?: string
+          editing_key?: string
+          main_fabric_id: string
+          note?: string
+          product_model_id: string
+          results: Json
+          short_code: string
+          usages: Json
+        }
+        Returns: string
       }
       record_error: {
         Args: {
@@ -2349,6 +2706,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      set_product_model_archived: {
+        Args: { archived: boolean; product_model_id: string }
+        Returns: undefined
+      }
       set_size_archived: {
         Args: { archived: boolean; size_id: string }
         Returns: undefined
@@ -2385,6 +2746,10 @@ export type Database = {
       }
       suggest_initials: { Args: { brand_id: string; name: string }; Returns: string }
       suggest_short_code: { Args: { brand_id: string; name: string }; Returns: string }
+      void_cutting: {
+        Args: { product_model_id: string; reason: string }
+        Returns: undefined
+      }
       void_purchase: { Args: { purchase_id: string; reason: string }; Returns: undefined }
     }
     Enums: {
@@ -2409,6 +2774,8 @@ export type Database = {
       name_sort: 'name' | 'newest'
       problem_report_source: 'app' | 'whatsapp' | 'daily_lead'
       problem_report_status: 'new' | 'in_progress' | 'done'
+      product_model_sort: 'newest' | 'oldest' | 'code' | 'pieces'
+      product_model_status: 'in_use' | 'archived' | 'voided'
       purchase_kind: 'fabric' | 'supply'
       purchase_payment: 'cash' | 'credit'
       purchase_sort: 'newest' | 'oldest' | 'quantity' | 'price'
@@ -2573,6 +2940,8 @@ export const Constants = {
       name_sort: ['name', 'newest'],
       problem_report_source: ['app', 'whatsapp', 'daily_lead'],
       problem_report_status: ['new', 'in_progress', 'done'],
+      product_model_sort: ['newest', 'oldest', 'code', 'pieces'],
+      product_model_status: ['in_use', 'archived', 'voided'],
       purchase_kind: ['fabric', 'supply'],
       purchase_payment: ['cash', 'credit'],
       purchase_sort: ['newest', 'oldest', 'quantity', 'price'],

@@ -45,6 +45,7 @@ Sebelumnya setiap seri warna dicatat sebagai bahan sendiri dengan singkatan send
 - **[Default]** "Sebentar" artinya 15 menit sejak disimpan, dan hanya untuk catatan sendiri. Setelah itu butuh izin Batalkan transaksi. Lamanya ada di satu tempat, `private.own_void_until()`.
 - Alasan wajib diisi.
 - Kas dikembalikan lewat baris balik bertanggal hari pembatalan. Utangnya ikut batal.
+- Pembelian yang kainnya sudah dipotong ditolak, lihat `2026-12-25-potong-dan-kode-model.md`. Sisa per lot dihitung di view `private.fabric_stock`.
 
 ## Siapa melihat harga
 
@@ -61,5 +62,4 @@ Sebelumnya setiap seri warna dicatat sebagai bahan sendiri dengan singkatan send
 
 ## Belum termasuk
 
-- Sisa bahan baru berkurang setelah cutting ada (minggu 3). Tempatnya satu, view `private.fabric_stock`. Saat itu pembatalan juga harus ditolak kalau lotnya sudah dipakai.
 - Impor bahan dari Excel.

@@ -62,8 +62,8 @@ Daftar ini masih contoh dan **[Menunggu om]** untuk dikoreksi sesuai tim Maryam.
 | Peran | Pekerjaan utama | Contoh tombol tugas di beranda |
 |---|---|---|
 | Owner | Melihat semua, memberi izin khusus | Laporan hari ini, Kas hari ini, Setujui staf |
-| Admin | Mengatur staf dan data master | Staf, Tambah model, Atur biaya model |
-| Gudang bahan | Bahan masuk dan keluar | Terima bahan, Catat pemakaian |
+| Admin | Mengatur staf dan data master | Staf, Model, Atur biaya model |
+| Gudang bahan | Bahan masuk dan keluar | Terima bahan, Catat potong |
 | Tukang potong / cutting | Catat hasil potong | Catat potong, Serahkan ke jahit |
 | Jahit dan setor | Kirim ke penjahit, terima setoran, upah | Serahkan ke penjahit, Terima setor, Bayar upah |
 | Finishing | Terima setoran, catat hasil kerja per pekerja, lolos dan reject | Terima setor, Catat kerja, Serahkan ke gudang |
@@ -194,7 +194,7 @@ Dipakai: tukang potong / staf cutting. Minggu 3.
 
 Data master:
 - Tukang potong dengan inisial unik per brand. Kalau huruf depan sudah dipakai, tukang potong baru memakai dua huruf, misal WA dan WI. Aplikasi menolak inisial yang sudah dipakai.
-- Model dan bahan per model (`product_model_fabrics`). Satu model biasanya memakai 2 bahan atau lebih.
+- Model (`product_models`), dibuat saat potongannya dicatat. Satu model biasanya memakai 2 bahan atau lebih.
 
 Kode model:
 - Satu kode untuk satu kali potong (keputusan Denny, 25 Des 2026). Desain yang dipotong lagi mendapat kode baru.
@@ -207,8 +207,8 @@ Kode model:
 - Kode yang sama di periode berbeda dibedakan dengan **label periode terpisah** (keputusan Denny, 24 Des 2026: pilihan 2). Teks kode tetap W-002-VCS. Di samping kode tampil label kecil dua angka tahun, misal "27", di aplikasi, struk, nota, surat jalan, dan laporan. Kalau kode yang dipilih atau diketik punya stok di dua periode, kasir dan gudang diminta memilih periodenya dengan satu tekan. **[Default]** Label hanya tampil di daftar pilih kalau kode itu memang kembar, tapi selalu dicetak di dokumen.
 
 Alur catat potong:
-1. Pilih tukang potong dan model (atau buat potongan baru, kode model dibuat otomatis).
-2. Untuk setiap bahan yang terpakai, isi jumlahnya. Bahan per yard boleh dalam cm, m, atau yard. Bahan per panel diisi jumlah panel.
+1. Pilih tukang potong. Kode model dibuat otomatis.
+2. Untuk setiap bahan yang terpakai, isi jumlahnya per warna. Bahan per yard boleh dalam cm, m, atau yard. Bahan per panel diisi jumlah panel.
 3. Aplikasi memilihkan lot paling lama yang masih ada sisanya. Staf tinggal tekan Simpan, atau ganti lot kalau kain yang dipotong berbeda.
 4. Kalau satu potongan memakai kain dari dua lot, yard-nya dibagi ke keduanya. **[Default]** aplikasi membagi otomatis saat lot pertama tidak cukup, staf bisa mengubah.
 5. Isi hasil potong per warna dan ukuran (midi, midi jumbo, standar, jumbo; daftar ukuran dibaca dari pengaturan brand).
@@ -523,8 +523,7 @@ Semua berjalan di database. Kolom uang dan modal hanya bisa dicari, difilter, at
 | 4.3 Alat | Alat | nama, kode | jenis, aktif atau arsip, stok menipis | nama, sisa |
 | 4.3 Alat | Pembelian alat | nomor, nama alat, supplier | supplier, tanggal, tunai atau tempo | tanggal, total |
 | 4.4 Cutting | Tukang potong | nama, inisial | aktif atau arsip | nama, terbaru |
-| 4.4 Cutting | Model | kode model, singkatan bahan | tukang potong, bahan utama, aktif atau arsip | kode, terbaru |
-| 4.4 Cutting | Potongan | kode model, nomor potongan | tukang potong, ukuran, status (belum diserahkan, di penjahit, selesai), tanggal | tanggal, jumlah pcs |
+| 4.4 Cutting | Model (satu kali potong) | kode model, singkatan bahan | tukang potong, bahan utama, ukuran, tanggal, status (dipakai, diarsipkan, dibatalkan; status jahit menyusul) | terbaru, terlama, kode, jumlah pcs |
 | 4.5 HPP | Modal per pcs | kode model | status (sementara, final), tanggal potong, ada rugi reject | kode, modal per pcs, rugi reject |
 | 4.6 Jahit | Serah terima jahit | kode model, nomor potongan, nama penjahit | penjahit, status (di penjahit, sebagian setor, selesai), ukuran, ada reject, tanggal | tanggal serah, lama di penjahit, sisa belum setor |
 | 4.6 Jahit | Penjahit | nama | aktif atau arsip, ada kasbon | nama, sisa kasbon |
