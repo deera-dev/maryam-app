@@ -17,7 +17,7 @@ Draf awal. Kolom detail ditentukan saat modulnya dibangun, lalu file ini diperba
 
 | Kelompok | Tabel | Catatan |
 |---|---|---|
-| Dasar (sudah dibuat) | `companies`, `company_owners`, `brands`, `brand_settings`, `locations`, `staff`, `staff_brand_roles`, `sizes` | Owner di tingkat perusahaan, lihat bagian Tabel dasar |
+| Dasar (sudah dibuat) | `companies`, `company_owners`, `company_developers`, `brands`, `brand_settings`, `locations`, `staff`, `staff_brand_roles`, `sizes` | Owner di tingkat perusahaan, lihat bagian Tabel dasar |
 | Izin (sudah dibuat) | `staff_permissions` (staff_id, brand_id, permission, granted_by, granted_at) | Izin: `view_cost`, `edit_price`, `void_transaction`, `view_salary`. Hanya owner yang boleh menulis |
 | Master | **[Saran]** `reject_reasons` (name, is_sewing_fault boolean), `suppliers`, `fabrics`, `fabric_types`, `colors`, `supplies`, `cutters`, `tailors` **[Saran: digabung jadi `workers` dengan `work_type` `sewing` atau `finishing`]**, `finishing_tasks`, `finishing_rates` (finishing_task_id, product_model_id opsional, rate, effective_from), **[Saran]** `sewing_rates` (product_model_id, rate, effective_from), `product_models`, `product_model_fabrics`, **[Saran]** `fiscal_periods` | `fabrics` dan warnanya di `fabric_colorways`: lihat bagian Bahan dan pembelian. `cutters`: inisial unik per brand |
 | Bahan | `purchases`, `fabric_lots` (sudah dibuat), `fabric_usages` | `fabric_lots`: satu baris per warna per pembelian. `fabric_usages` selalu menyimpan lot asal |
@@ -40,6 +40,7 @@ Draf awal. Kolom detail ditentukan saat modulnya dibangun, lalu file ini diperba
 |---|---|---|
 | `companies` | Usaha pemilik brand | Tidak ada |
 | `company_owners` | Staf yang jadi owner perusahaan | Tidak ada |
+| `company_developers` | Owner yang juga developer, diisi hanya lewat `private.make_developer()` | Tidak ada |
 | `brands` | `name`, `subdomain`, `archived_at` | Owner dan admin, hanya nama |
 | `brand_settings` | Satu baris per brand: logo, warna, alamat, WhatsApp, catatan kaki, fitur aktif, jam notifikasi, batas waktu sesi | Owner dan admin, kecuali fitur aktif |
 | `locations` | `kind`: `fabric_warehouse`, `finished_goods_warehouse`, `store` | Owner dan admin |

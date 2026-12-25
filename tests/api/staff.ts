@@ -49,8 +49,8 @@ export async function signInAs(username: string, secret = password) {
   return { client, token: `Bearer ${data.session?.access_token}` }
 }
 
-export async function newOwner() {
+export async function newOwner(level: 'owner' | 'developer' = 'owner') {
   const username = await signUp()
-  runSql(`select private.make_owner('${username}')`)
+  runSql(`select private.make_${level}('${username}')`)
   return { username, ...(await signInAs(username)) }
 }

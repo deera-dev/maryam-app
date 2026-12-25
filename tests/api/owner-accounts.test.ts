@@ -10,8 +10,10 @@ import {
 } from './staff'
 
 let owner: Awaited<ReturnType<typeof newOwner>>
+let developer: typeof owner
 beforeAll(async () => {
   owner = await newOwner()
+  developer = await newOwner('developer')
 })
 
 const create = (token: string, changes: Record<string, unknown> = {}) =>
@@ -53,27 +55,29 @@ test('a refused account leaves nothing behind', async () => {
   })
 })
 
-test('only owners create accounts and set passwords', async () => {
+test('only owners create accounts, and only the developer sets passwords', async () => {
   const username = newUsername()
   const { body } = await create(owner.token, { username, roles: ['admin'] })
   const admin = await signInAs(username)
   const refused = { status: 403, body: { error: 'not_allowed' } }
   expect(await create(admin.token)).toEqual(refused)
-  expect(
-    await callFunction(
-      'set-staff-password',
-      { staff_id: body.staff_id, password },
-      { authorization: admin.token },
-    ),
-  ).toEqual(refused)
+  for (const { token } of [admin, owner]) {
+    expect(
+      await callFunction(
+        'set-staff-password',
+        { staff_id: body.staff_id, password },
+        { authorization: token },
+      ),
+    ).toEqual(refused)
+  }
   expect((await callFunction('create-staff', {})).status).toBe(401)
   expect((await callFunction('set-staff-password', {})).status).toBe(401)
 })
 
-test('a new password from the owner replaces the old one and ends open sessions', async () => {
+test('a new password from the developer replaces the old one and ends open sessions', async () => {
   const username = await signUp()
   const elsewhere = await signInAs(username)
-  const { data: person } = await owner.client
+  const { data: person } = await developer.client
     .from('staff')
     .select('id')
     .eq('username', username)
@@ -82,7 +86,7 @@ test('a new password from the owner replaces the old one and ends open sessions'
   const changed = await callFunction(
     'set-staff-password',
     { staff_id: person?.id, password: 'another-long-password' },
-    { authorization: owner.token },
+    { authorization: developer.token },
   )
   expect(changed).toEqual({ status: 200, body: {} })
   expect((await elsewhere.client.auth.refreshSession()).error).not.toBeNull()
@@ -90,8 +94,8 @@ test('a new password from the owner replaces the old one and ends open sessions'
   await expect(signInAs(username, 'another-long-password')).resolves.toBeDefined()
 })
 
-test('an owner cannot take over the account of an owner', async () => {
-  const other = await newOwner()
+test('nobody can take over the account of a developer', async () => {
+  const other = await newOwner('developer')
   const { data: person } = await other.client
     .from('staff')
     .select('id')
@@ -100,7 +104,7 @@ test('an owner cannot take over the account of an owner', async () => {
   const { status } = await callFunction(
     'set-staff-password',
     { staff_id: person?.id, password: 'another-long-password' },
-    { authorization: owner.token },
+    { authorization: developer.token },
   )
   expect(status).toBe(403)
 })

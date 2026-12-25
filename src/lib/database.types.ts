@@ -388,6 +388,33 @@ export type Database = {
         }
         Relationships: []
       }
+      company_developers: {
+        Row: {
+          company_id: string
+          created_at: string
+          staff_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_id: string
+          created_at?: string
+          staff_id: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          staff_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'company_developers_company_id_staff_id_fkey'
+            columns: ['company_id', 'staff_id']
+            isOneToOne: true
+            referencedRelation: 'company_owners'
+            referencedColumns: ['company_id', 'staff_id']
+          },
+        ]
+      }
       company_owners: {
         Row: {
           company_id: string
@@ -1575,9 +1602,11 @@ export type Database = {
           can_change_access: boolean
           can_change_status: boolean
           can_give_permissions: boolean
+          can_set_password: boolean
           created_at: string
           full_name: string
           id: string
+          is_developer: boolean
           is_owner: boolean
           location_ids: string[]
           permissions: Database['public']['Enums']['staff_permission'][]
@@ -1765,6 +1794,7 @@ export type Database = {
           created_at: string
           full_name: string
           id: string
+          is_developer: boolean
           is_owner: boolean
           roles: Database['public']['Enums']['staff_role'][]
           status: Database['public']['Enums']['staff_status']

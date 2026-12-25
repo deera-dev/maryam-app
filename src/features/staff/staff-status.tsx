@@ -21,10 +21,12 @@ export function staffName({
 
 export function describeRoles({
   is_owner,
+  is_developer,
   roles,
-}: Pick<StaffListRow, 'is_owner' | 'roles'>) {
+}: Pick<StaffListRow, 'is_owner' | 'is_developer' | 'roles'>) {
   const names = [
-    ...(is_owner ? [messages.staff.owner] : []),
+    ...(is_developer ? [messages.staff.developer] : []),
+    ...(is_owner && !is_developer ? [messages.staff.owner] : []),
     ...roles.map((role) => messages.role[role]),
   ]
   return names.join(', ') || messages.staff.noRole
