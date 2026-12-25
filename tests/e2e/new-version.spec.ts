@@ -27,6 +27,24 @@ test('the app starts by itself while a new version is still arriving', async ({
   expect(requests).toBe(3)
 })
 
+test('a script added by the hosting does not restart the app', async ({ page }) => {
+  await page.route('**/sign-in', async (route) => {
+    const response = await route.fetch()
+    const html = await response.text()
+    const added = '<script defer src="https://static.example.com/beacon.js"></script>'
+    await route.fulfill({ response, body: html.replace('</body>', `${added}</body>`) })
+  })
+  let opened = 0
+  page.on('domcontentloaded', () => {
+    opened += 1
+  })
+  await page.goto('/sign-in')
+  await expectHeading(page, 'Masuk')
+  await page.waitForTimeout(3000)
+  await expect(page.getByText('Sebentar, aplikasinya dibuka lagi.')).toBeHidden()
+  expect(opened).toBe(1)
+})
+
 test('a page of the old version opens in the new one', async ({ page }) => {
   await page.goto('/sign-in')
   await expectHeading(page, 'Masuk')
