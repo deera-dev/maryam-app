@@ -9,11 +9,11 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: 'satin bg-satin shadow-raised hover:bg-satin-deep',
+        default: 'satin action shadow-raised hover:brightness-95',
         outline: 'bg-wash hover:bg-border',
         destructive: 'bg-destructive text-background hover:bg-destructive/90',
         link: 'text-primary underline underline-offset-4',
-        onSatin: 'bg-on-satin text-satin-deep shadow-raised hover:bg-on-satin/90',
+        onSatin: 'bg-main text-on-main shadow-raised hover:brightness-95',
         back: '-ml-1 text-on-satin focus-visible:ring-on-satin/70',
       },
       size: {

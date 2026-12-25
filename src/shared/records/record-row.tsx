@@ -29,7 +29,7 @@ export function RecordRow({
   return (
     <>
       {code ? (
-        <span className="satin -ml-1 flex size-15 shrink-0 items-center justify-center rounded-[1.25rem] bg-satin font-bold text-lg">
+        <span className="satin -ml-1 flex size-15 shrink-0 items-center justify-center rounded-[1.25rem] bg-tile tile-lift font-bold text-lg">
           {code}
         </span>
       ) : null}
