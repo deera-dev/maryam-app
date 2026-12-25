@@ -33,6 +33,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Alat masuk | `supply_lot` | Isi satu pembelian alat, dengan sisanya sendiri |
 | Sisa alat | `supply_stock` | Jumlah yang dibeli dikurangi yang sudah dipakai |
 | Cukup, menipis, habis | `supply_level`: `enough`, `low`, `used_up` | Menipis artinya sisa sudah sama dengan atau di bawah batas minimum |
+| Pemakaian alat | `supply_usage` | Alat yang dipakai untuk satu kode model |
 | Batas minimum | `supply.minimum_quantity` | Diisi per alat, boleh kosong |
 | Tukang potong | `cutter` | Orang yang memotong kain, bukan akun staf |
 | Inisial | `cutter.initials` | 1 atau 2 huruf di depan kode model, unik per brand |
@@ -60,6 +61,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Kasbon | `cash_advance` | Pinjaman penjahit atau staf, dipotong saat upah atau gaji |
 | Gaji | `salary` | Bayaran staf: pokok, tunjangan, potongan |
 | HPP / modal per pcs | `cogs` / `unit_cost` | Biaya membuat satu pcs: bahan, alat, upah jahit, puring dan bordir, finishing |
+| Modal sementara | `product_model_cost` | Modal bahan dan alat satu kode model dibagi pcs hasil potong, sebelum upah dan finishing dihitung |
 | Rugi reject | `reject_loss` | Bagian modal per pcs yang berasal dari barang reject akhir |
 | Nomor dokumen / awalan | `document_number` / `document_prefix` | Misal SJ-2612-0001. Jenisnya `delivery_note`, `receipt`, `payment_slip`, `purchase` |
 | Buku mutasi | `ledger`, tabel berakhiran `_movements` | Tabel yang mencatat setiap kejadian sebagai satu baris |

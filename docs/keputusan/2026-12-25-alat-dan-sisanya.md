@@ -16,6 +16,8 @@ Menerapkan PRD 4.3. Kepala pembelian, uang, nomor, dan pembatalannya sama dengan
 - Yang diisi total harganya. Harga per satuan dihitung database dan tampil di halaman pembelian.
 - Setelah alatnya dipilih, supplier dan cara bayar terisi dari pembelian terakhir alat itu.
 
+Pemakaian alat dan modalnya per kode model ada di `2026-12-25-potong-dan-kode-model.md`.
+
 ## Siapa boleh apa
 
 | Siapa | Alat dan sisanya | Mencatat | Harga |
@@ -27,5 +29,4 @@ Menerapkan PRD 4.3. Kepala pembelian, uang, nomor, dan pembatalannya sama dengan
 
 ## Belum termasuk
 
-- Pemakaian alat dan modal alat per kode model (minggu 3). Sisa baru berkurang setelah itu, lewat view `private.supply_stock`.
 - Alat yang menipis di bagian Menunggu di Beranda.
