@@ -8,9 +8,9 @@ type BarProps = { children: ReactNode; action: string; onAction: () => void }
 
 function Bar({ children, action, onAction }: BarProps) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 panel py-2 pr-2 pl-4">
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-card bg-wash py-3 pr-3 pl-5">
       <p className="min-w-0 flex-1 basis-40 font-semibold">{children}</p>
-      <Button variant="outline" size="sm" onClick={onAction}>
+      <Button size="sm" onClick={onAction}>
         {action}
       </Button>
     </div>

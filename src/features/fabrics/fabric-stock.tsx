@@ -67,7 +67,7 @@ function FabricCapital({ fabricId }: { fabricId: string }) {
   ][]
   return (
     <section aria-labelledby="capital" className="flex flex-col gap-2">
-      <h2 id="capital" className="font-display text-2xl">
+      <h2 id="capital" className="title text-2xl">
         {texts.capital}
       </h2>
       <dl className="panel px-4 py-2">

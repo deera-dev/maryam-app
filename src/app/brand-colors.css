@@ -1,0 +1,35 @@
+:root {
+  --background-light: #fef3f5;
+  --background-dark: #1b040b;
+  --card-light: #ffffff;
+  --card-dark: #370c1c;
+  --wash-light: #f9dee5;
+  --wash-dark: #4e172b;
+  --border-light: #efcdd5;
+  --border-dark: #60273a;
+  --field-border-light: #a86c7d;
+  --field-border-dark: #b1667c;
+  --foreground-light: #2c0b16;
+  --foreground-dark: #fdf2f4;
+  --muted-foreground-light: #6c3c4a;
+  --muted-foreground-dark: #e1b7c2;
+  --primary-light: #8c214c;
+  --primary-dark: #e16c92;
+  --satin-light: #bd2d67;
+  --satin-dark: #b0235d;
+  --satin-deep-light: #8c214c;
+  --satin-deep-dark: #801f45;
+  --background: light-dark(var(--background-light), var(--background-dark));
+  --card: light-dark(var(--card-light), var(--card-dark));
+  --wash: light-dark(var(--wash-light), var(--wash-dark));
+  --border: light-dark(var(--border-light), var(--border-dark));
+  --field-border: light-dark(var(--field-border-light), var(--field-border-dark));
+  --foreground: light-dark(var(--foreground-light), var(--foreground-dark));
+  --muted-foreground: light-dark(
+    var(--muted-foreground-light),
+    var(--muted-foreground-dark)
+  );
+  --primary: light-dark(var(--primary-light), var(--primary-dark));
+  --satin: light-dark(var(--satin-light), var(--satin-dark));
+  --satin-deep: light-dark(var(--satin-deep-light), var(--satin-deep-dark));
+}

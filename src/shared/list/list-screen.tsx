@@ -1,7 +1,9 @@
 import type { QueryKey } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
+import { cn } from '@/shared/cn'
 import type { IconName } from '@/shared/icons/shapes'
 import { messages } from '@/shared/messages'
+import { cardClasses, cardListClasses } from '@/shared/records/record-row'
 import { RetryMessage } from '@/shared/retry-message'
 import { ScreenHeader } from '@/shared/screen-header'
 import { Button } from '@/shared/ui/button'
@@ -12,6 +14,9 @@ import { RowSkeleton } from './row-skeleton'
 import { SearchField } from './search-field'
 import { type ChosenFilters, type ListFilter, useListChoices } from './use-list-choices'
 import { pageSize, useRows } from './use-rows'
+
+const floatingClasses =
+  'fixed right-5 bottom-[calc(6.75rem+env(safe-area-inset-bottom))] z-20 lg:static'
 
 export type ListPage<Sort extends string, FilterId extends string> = {
   search: string
@@ -78,15 +83,17 @@ export function ListScreen<
   }
 
   return (
-    <section className="flex flex-col gap-4 pb-6">
-      <ScreenHeader title={title} overlap="field" />
-      <SearchField label={searchLabel} value={search} onChange={changeSearch} />
+    <section className={cn('flex flex-col gap-4 pb-6', action && 'pb-24 lg:pb-6')}>
+      <ScreenHeader title={title} holdsSearch />
+      <div className="mb-5">
+        <SearchField label={searchLabel} value={search} onChange={changeSearch} />
+      </div>
       <div className="flex flex-wrap gap-2">
         <FilterSheet {...filterProps} />
         <SortSheet sorts={sorts} chosen={sort} onChange={choices.changeSort} />
       </div>
       <ActiveFilters {...filterProps} />
-      {action}
+      {action ? <div className={floatingClasses}>{action}</div> : null}
       {rows === undefined && list.isError ? (
         <RetryMessage error={list.error} onRetry={() => list.refetch()} />
       ) : null}
@@ -112,10 +119,10 @@ export function ListScreen<
         <ul
           aria-label={title}
           aria-busy={list.isPlaceholderData}
-          className="panel overflow-hidden px-4"
+          className={cardListClasses}
         >
           {rows.map((row) => (
-            <li key={row.id} className="border-b last:border-b-0">
+            <li key={row.id} className={cardClasses}>
               {children(row)}
             </li>
           ))}

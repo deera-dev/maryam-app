@@ -3,8 +3,7 @@ import { type ReactNode, useId, useState } from 'react'
 import { cn } from '@/shared/cn'
 import { messages } from '@/shared/messages'
 import { RetryMessage } from '@/shared/retry-message'
-import { FieldFrame } from '@/shared/ui/field-frame'
-import { controlClasses } from '@/shared/ui/form-field'
+import { controlClasses, FieldFrame } from '@/shared/ui/field-frame'
 import { Sheet } from '@/shared/ui/sheet'
 import { MoreRows } from './more-rows'
 import { RowSkeleton } from './row-skeleton'
@@ -41,8 +40,7 @@ export function PickerField<Row extends { id: string }>(props: PickerFieldProps<
             aria-describedby={error ? `${id}-note` : undefined}
             className={cn(
               controlClasses,
-              'flex h-auto min-h-13 items-center justify-between gap-3 py-2 text-left',
-              error && 'border-destructive',
+              'flex h-auto min-h-19 items-end justify-between gap-3 pt-9 pb-3 text-left',
             )}
           >
             <span
@@ -50,7 +48,7 @@ export function PickerField<Row extends { id: string }>(props: PickerFieldProps<
             >
               {chosen ?? title}
             </span>
-            <ChevronDown aria-hidden className="size-5 shrink-0" />
+            <ChevronDown aria-hidden className="mb-0.5 size-6 shrink-0 text-primary" />
           </button>
         }
       >

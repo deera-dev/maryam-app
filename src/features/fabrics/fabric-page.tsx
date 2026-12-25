@@ -49,7 +49,7 @@ export function FabricPage() {
       duplicateText={texts.duplicateRestore}
       load={load}
       archive={(archived) => archiveFabric(client, fabricId, archived)}
-      summary={<p className="font-display text-lg">{fabric.data?.short_code}</p>}
+      summary={<p className="title text-lg">{fabric.data?.short_code}</p>}
       leadingTabs={[stock, lots]}
     >
       <FabricForm fabricId={fabricId} onSaved={() => refreshRecords(queryClient)} />

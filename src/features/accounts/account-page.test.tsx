@@ -47,7 +47,7 @@ it('closes a sheet with the back button before leaving the page', async () => {
   expect(screen.getByRole('heading', { name: 'Akun' })).toBeVisible()
 
   act(() => user.history.back())
-  expect(await screen.findByRole('heading', { name: 'Beranda' })).toBeVisible()
+  expect(await screen.findByRole('heading', { name: /^Halo/ })).toBeVisible()
 })
 
 it('leaves the page alone when the close button is tapped twice', async () => {
@@ -72,18 +72,18 @@ it('needs one back press after a sheet was closed by hand', async () => {
   await user.click(await screen.findByRole('button', { name: 'Tutup' }))
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
   act(() => user.history.back())
-  expect(await screen.findByRole('heading', { name: 'Beranda' })).toBeVisible()
+  expect(await screen.findByRole('heading', { name: /^Halo/ })).toBeVisible()
 })
 
 it('stays on the home page when back is pressed on a phone', async () => {
   vi.stubGlobal('matchMedia', () => ({ matches: true }))
   fakeSupabase().keepSignedIn()
   const user = openApp('/')
-  await screen.findByRole('heading', { name: 'Beranda' })
+  await screen.findByRole('heading', { name: /^Halo/ })
   await waitFor(() => expect(user.history.length).toBe(2))
   act(() => user.history.back())
   await waitFor(() => expect(user.history.location.state.staysHome).toBe(true))
-  expect(screen.getByRole('heading', { name: 'Beranda' })).toBeVisible()
+  expect(screen.getByRole('heading', { name: /^Halo/ })).toBeVisible()
   vi.stubGlobal('matchMedia', () => ({ matches: false }))
 })
 
