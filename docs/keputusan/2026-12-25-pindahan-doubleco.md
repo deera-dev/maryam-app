@@ -29,9 +29,9 @@ Tukang potong, bahan, warna, ukuran, riwayat perubahan, dan akun sudah ada di Ma
 
 | Hal | Doubleco | Rencana Maryam | Yang diikuti |
 |---|---|---|---|
-| Upah barang salah jahit | Kartu yang disetor dibayar penuh. Rusak permanen jadi potongan kalau owner setuju | Belum dibayar sampai diperbaiki dan lolos (keputusan Denny, 20 Des 2026) | **Menunggu jawaban Denny.** Tabel kartu dan pemeriksaan menyimpan data yang cukup untuk dua cara |
-| Dasar upah | Tingkat S, M, L, atau upah khusus per WO | Upah per pcs per kode model | Dua-duanya: kode model diberi tingkat, atau upah khusus |
-| Cicilan kasbon | Boleh melebihi sisa kasbon atau upah minggu itu, setelah dikonfirmasi | Tidak boleh **[Default]** | Doubleco, karena aturan Maryam ini belum pernah ditanyakan dan Doubleco dibuat dari cara kerja kepala produksi |
+| Upah barang salah jahit | Kartu yang disetor dibayar penuh. Rusak permanen jadi potongan kalau owner setuju | Belum dibayar sampai diperbaiki dan lolos (keputusan Denny, 20 Des 2026) | Doubleco, keputusan Denny 25 Des 2026. Lihat `2026-12-25-upah-jahit-ikut-doubleco.md` |
+| Dasar upah | Tingkat S, M, L, atau upah khusus per WO | Upah per pcs per kode model | **Usul, belum ditanyakan:** dua-duanya. Kode model diberi tingkat, atau upah khusus |
+| Cicilan kasbon | Boleh melebihi sisa kasbon atau upah minggu itu, setelah dikonfirmasi | Tidak boleh **[Default]** | **Usul, belum ditanyakan:** ikut Doubleco, karena dibuat dari cara kerja kepala produksi |
 | Kasbon baru | Ikut transfer Sabtu, atau diserahkan langsung | Tidak diatur | Doubleco. Yang diserahkan langsung mencatat kas keluar hari itu |
 | Kapan nama penjahit dicatat | Saat kartu kembali. Saat dibagikan, namanya ditulis tangan di kartu | Saat barang diserahkan | Boleh dicatat saat diserahkan, wajib terisi saat setor. Kartu yang belum ada namanya tampil sebagai "Penjahit belum dicatat" |
 | Warna di kartu | Sejak akhir Oktober kartu dihitung per iketan per ukuran, tanpa warna | Stok dan seri butuh warna | Satu kartu satu ukuran, isinya satu warna atau lebih, diambil dari hasil potong |
@@ -57,7 +57,7 @@ CMT luar tetap di luar gajian Sabtu. Harganya ikut masuk modal per pcs.
 
 ## Data lama
 
-Data asli tidak boleh masuk repo, tes, atau contoh. Impornya dibuat bisa diulang dan dicoba dengan data buatan. Data asli dipindah setelah Denny bilang ya.
+Data Doubleco ada di Supabase lain yang tidak tersambung ke sini. Data asli tidak boleh masuk repo, tes, contoh, atau catatan proses. Impornya dibuat bisa diulang dan dicoba dengan data buatan. Data asli dipindah setelah Denny bilang ya.
 
 Yang perlu diputuskan setelah datanya terlihat:
 
@@ -73,6 +73,6 @@ Yang perlu diputuskan setelah datanya terlihat:
 3. Scan setor dan sisa yang menyusul.
 4. Pemeriksaan dan alasan reject.
 5. Kasbon.
-6. Gajian Sabtu dan daftar transfer. Menunggu jawaban soal upah salah jahit.
+6. Gajian Sabtu dan daftar transfer.
 7. THP, rekap setoran, buku penjahit, dan ekspor.
 8. Impor data lama.
