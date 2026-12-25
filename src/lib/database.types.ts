@@ -838,6 +838,24 @@ export type Database = {
           updated_at: string
         }[]
       }
+      list_locations: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_kinds?: Database['public']['Enums']['location_kind'][]
+          only_statuses?: Database['public']['Enums']['master_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['location_sort']
+        }
+        Returns: {
+          address: string
+          archived_at: string
+          id: string
+          kind: Database['public']['Enums']['location_kind']
+          name: string
+        }[]
+      }
       list_record_history: {
         Args: {
           after_id?: number
@@ -857,6 +875,21 @@ export type Database = {
           reason: string
           source_table: string
           staff_name: string
+        }[]
+      }
+      list_sizes: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_statuses?: Database['public']['Enums']['master_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['size_sort']
+        }
+        Returns: {
+          archived_at: string
+          id: string
+          name: string
         }[]
       }
       list_staff: {
@@ -1046,8 +1079,11 @@ export type Database = {
         | 'delete'
       document_type: 'delivery_note' | 'receipt' | 'payment_slip'
       location_kind: 'fabric_warehouse' | 'finished_goods_warehouse' | 'store'
+      location_sort: 'name' | 'newest' | 'oldest'
+      master_status: 'in_use' | 'archived'
       problem_report_source: 'app' | 'whatsapp' | 'daily_lead'
       problem_report_status: 'new' | 'in_progress' | 'done'
+      size_sort: 'place' | 'name'
       staff_permission: 'view_cost' | 'edit_price' | 'void_transaction' | 'view_salary'
       staff_role:
         | 'admin'
@@ -1189,8 +1225,11 @@ export const Constants = {
       ],
       document_type: ['delivery_note', 'receipt', 'payment_slip'],
       location_kind: ['fabric_warehouse', 'finished_goods_warehouse', 'store'],
+      location_sort: ['name', 'newest', 'oldest'],
+      master_status: ['in_use', 'archived'],
       problem_report_source: ['app', 'whatsapp', 'daily_lead'],
       problem_report_status: ['new', 'in_progress', 'done'],
+      size_sort: ['place', 'name'],
       staff_permission: ['view_cost', 'edit_price', 'void_transaction', 'view_salary'],
       staff_role: [
         'admin',

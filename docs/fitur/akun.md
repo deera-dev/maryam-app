@@ -21,6 +21,8 @@ Beranda dan menu per peran: `docs/keputusan/2026-12-25-beranda-dan-menu.md`. Kod
 
 Layar Staf: `src/features/staff/`, daftar, detail, setujui, peran, toko, izin khusus, tutup dan buka lagi akun, dan tab Riwayat. Aturannya di `docs/keputusan/2026-12-25-staf-daftar-dan-riwayat.md`.
 
+Layar Pengaturan: `src/features/brand-settings/`, isinya Pengaturan brand, Lokasi, dan Ukuran. Aturannya di `docs/keputusan/2026-12-25-lokasi-dan-ukuran.md`.
+
 Isi lain:
 - Pengaturan brand: nama, logo, warna utama, subdomain, alamat, nomor WhatsApp, catatan kaki dokumen, daftar ukuran dan urutannya, awalan nomor dokumen, kategori uang, fitur aktif, jam dan isi notifikasi harian.
 - Lokasi: gudang bahan, gudang barang jadi, toko.

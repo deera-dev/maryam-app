@@ -1,32 +1,16 @@
 import {
-  createRootRoute,
   createRoute,
   createRouter,
   lazyRouteComponent,
   type RouterHistory,
 } from '@tanstack/react-router'
-import { AccountGate } from '@/features/accounts/account-gate'
 import { readListSearch } from '@/shared/list/use-list-choices'
-import { Layout } from './layout'
-import { AppShell } from './navigation/app-shell'
 import { HomePage } from './navigation/home-page'
 import { MenuPage } from './navigation/menu-page'
 import { HistoryPage, TaskPage } from './navigation/soon-page'
 import { ErrorPage, NotFoundPage } from './pages'
-
-const rootRoute = createRootRoute({ component: Layout })
-
-const signedInRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  id: 'signed-in',
-  component: AccountGate,
-})
-
-const shellRoute = createRoute({
-  getParentRoute: () => signedInRoute,
-  id: 'shell',
-  component: AppShell,
-})
+import { settingsRoutes } from './settings-routes'
+import { rootRoute, shellRoute, signedInRoute } from './shell-routes'
 
 const routeTree = rootRoute.addChildren([
   signedInRoute.addChildren([
@@ -82,12 +66,14 @@ const routeTree = rootRoute.addChildren([
       }),
       createRoute({
         getParentRoute: () => shellRoute,
-        path: '/settings/brand',
+        path: '/account/drafts',
+        validateSearch: readListSearch,
         component: lazyRouteComponent(
-          () => import('@/features/brand-settings/brand-settings-page'),
-          'BrandSettingsPage',
+          () => import('@/features/accounts/drafts-page'),
+          'DraftsPage',
         ),
       }),
+      ...settingsRoutes,
     ]),
   ]),
   createRoute({

@@ -53,6 +53,8 @@ Draf awal. Kolom detail ditentukan saat modulnya dibangun, lalu file ini diperba
 
 Status akun dan hak akses staf ditulis lewat RPC, satu transaksi per kejadian: `approve_staff`, `set_staff_access`, `close_staff`, `reopen_staff`. Dibaca lewat `list_staff` dan `get_staff`, selalu dengan brand yang sedang dibuka. Aturannya di `docs/keputusan/2026-12-25-staf-daftar-dan-riwayat.md`.
 
+Lokasi dan ukuran ditulis lewat `save_location`, `set_location_archived`, `save_size`, `set_size_archived`, dan `order_sizes`, dibaca lewat `list_locations` dan `list_sizes`. Aturannya di `docs/keputusan/2026-12-25-lokasi-dan-ukuran.md`.
+
 ## Kode model
 
 `<inisial>-<nomor 3 digit>-<singkatan bahan utama>`, contoh `W-002-VCS`.

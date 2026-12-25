@@ -1,50 +1,9 @@
 import { expect, type Page, test } from '@playwright/test'
-import {
-  expectHeading,
-  expectToFit,
-  linkFromEmail,
-  newUsername,
-  runSql,
-  signUp,
-} from './accounts-helpers'
+import { expectHeading, expectToFit } from './accounts-helpers'
+import { addBrand, signInAsAdmin } from './brand-helpers'
 
 const name = (page: Page) => page.getByLabel('Nama brand')
 const status = (page: Page) => page.locator('form').getByRole('status')
-
-function addBrand() {
-  const subdomain = newUsername()
-  runSql(`
-    with brand as (
-      insert into public.brands (company_id, name, subdomain)
-      select company_id, 'Brand Tes', '${subdomain}' from public.brands
-      where subdomain = 'contoh-satu'
-      returning id
-    ), settings as (
-      insert into public.brand_settings (brand_id) select id from brand
-    )
-    insert into public.document_prefixes (brand_id, document_type, prefix)
-    select brand.id, document.type::public.document_type, document.prefix
-    from brand
-    cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'))
-      as document (type, prefix)
-  `)
-  return subdomain
-}
-
-async function signInAsAdmin(page: Page, subdomain: string) {
-  const username = newUsername()
-  await signUp(page, username)
-  await page.goto(await linkFromEmail(`${username}@example.test`, 'signup'))
-  await expectHeading(page, 'Menunggu disetujui')
-  runSql(`
-    update public.staff set status = 'active' where username = '${username}';
-    insert into public.staff_brand_roles (company_id, staff_id, brand_id, role)
-    select brands.company_id, staff.id, brands.id, 'admin' from public.staff, public.brands
-    where staff.username = '${username}' and brands.subdomain = '${subdomain}'
-  `)
-  await page.getByRole('button', { name: 'Cek lagi' }).click()
-  await expectHeading(page, 'Beranda')
-}
 
 async function openSettings(page: Page) {
   await page.goto('/settings/brand')
@@ -67,7 +26,12 @@ test('a closed form opens again with everything that was typed', async ({
   await page.getByRole('link', { name: 'Beranda' }).click()
   await expectHeading(page, 'Beranda')
   await expect(page.getByText('Disimpan sebagai draf')).toBeVisible()
-  await openSettings(page)
+  await page.goto('/account/drafts')
+  await expectHeading(page, 'Draf')
+  const drafts = page.getByRole('list', { name: 'Draf' }).getByRole('link')
+  await expect(drafts).toHaveCount(1)
+  await expectToFit(page, testInfo, 'drafts')
+  await drafts.click()
   await expect(page.getByLabel('Alamat')).toHaveValue('Jalan Contoh 1')
   await expectToFit(page, testInfo, 'brand-settings-draft')
 
