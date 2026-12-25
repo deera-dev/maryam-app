@@ -24,12 +24,7 @@ Kerangka awal. Lengkapi saat fondasi dibangun.
 Hanya sekali per perusahaan, dan di production hanya dengan persetujuan Denny.
 1. Orangnya mendaftar lewat aplikasi seperti staf biasa, lalu mengonfirmasi emailnya.
 2. Di SQL Editor Supabase: `select private.make_owner('nama_pengguna');`
-3. Owner masuk lagi dan memasang verifikasi dua langkah.
-
-## HP verifikasi dua langkah hilang
-1. Pastikan dulu yang meminta memang orangnya, lewat telepon atau bertemu langsung.
-2. Di dashboard Supabase: **Authentication**, **Users**, pilih orangnya, lalu hapus faktor verifikasinya.
-3. Orangnya masuk lagi dan memasang verifikasi baru. Sampai terpasang, akunnya tidak bisa membuka data.
+3. Owner menekan Cek lagi, atau masuk lagi.
 
 ## Saat ada error
 1. Lihat ringkasan error harian dan tabel `error_logs`.

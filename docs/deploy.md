@@ -44,7 +44,6 @@ Edge Function dan pengaturan Auth tidak ikut deploy Cloudflare. `supabase/config
 |---|---|
 | Authentication, URL Configuration | Site URL `https://` alamat di tabel atas, Redirect URL alamat yang sama ditambah `/**` |
 | Authentication, Email | Confirm email menyala, panjang kata sandi minimal 8 |
-| Authentication, Multi-Factor | TOTP menyala |
 | Authentication, Rate Limits | Enable IP address forwarding menyala, supaya batas masuk dihitung per orang |
 | Authentication, SMTP | Layanan email aplikasi, karena pengirim bawaan sangat dibatasi |
 

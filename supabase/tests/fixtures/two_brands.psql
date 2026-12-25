@@ -5,7 +5,7 @@ create function tests.id(kind text, name text) returns uuid
 language sql immutable
 as $$ select extensions.uuid_generate_v5(extensions.uuid_ns_url(), kind || ':' || name) $$;
 
-create function tests.sign_in_as(name text, assurance_level text default 'aal2') returns void
+create function tests.sign_in_as(name text) returns void
 language plpgsql
 as $$
 begin
@@ -13,8 +13,7 @@ begin
     'request.jwt.claims',
     json_build_object(
       'sub', tests.id('user', name),
-      'role', 'authenticated',
-      'aal', assurance_level
+      'role', 'authenticated'
     )::text,
     true
   );

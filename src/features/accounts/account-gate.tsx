@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { Navigate, Outlet } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import { useClient } from '@/lib/supabase'
@@ -10,7 +10,6 @@ import { useBrandColor } from '@/shared/theme/use-brand-color'
 import { Button } from '@/shared/ui/button'
 import { loadAccount } from './account-requests'
 import { useIdle } from './idle'
-import { SecondFactor } from './second-factor'
 import { useSession } from './session'
 
 export function AccountGate() {
@@ -22,9 +21,10 @@ export function AccountGate() {
 
 function AccountStatus({ userId }: { userId: string }) {
   const client = useClient()
-  const queryClient = useQueryClient()
-  const queryKey = ['account', userId]
-  const account = useQuery({ queryKey, queryFn: () => loadAccount(client) })
+  const account = useQuery({
+    queryKey: ['account', userId],
+    queryFn: () => loadAccount(client),
+  })
 
   if (account.data === undefined) {
     return account.isError ? (
@@ -41,7 +41,7 @@ function AccountStatus({ userId }: { userId: string }) {
       />
     )
   }
-  if (account.data.status === 'pending') {
+  if (account.data.choices === null) {
     return (
       <ScreenMessage
         title={messages.account.waitingTitle}
@@ -53,9 +53,6 @@ function AccountStatus({ userId }: { userId: string }) {
         </Button>
       </ScreenMessage>
     )
-  }
-  if (account.data.choices === null) {
-    return <SecondFactor onDone={() => queryClient.invalidateQueries({ queryKey })} />
   }
   return <ActiveAccount {...account.data.choices} />
 }

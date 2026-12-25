@@ -13,7 +13,7 @@ Alur:
 4. Staf masuk dan langsung melihat beranda perannya. Kasir langsung masuk ke layar kasir.
 5. Pertama kali masuk dengan akun asli, panduan singkat 3 sampai 5 langkah menunjukkan tombol peran itu.
 
-Sudah dibuat: daftar, masuk, lupa kata sandi, menunggu disetujui, verifikasi dua langkah, dan keluar sendiri (`docs/keputusan/2026-12-25-daftar-dan-masuk.md`). Kodenya di `src/features/accounts/`.
+Sudah dibuat: daftar, masuk, lupa kata sandi, menunggu disetujui, dan keluar sendiri (`docs/keputusan/2026-12-25-daftar-dan-masuk.md`). Masuk cukup dengan kata sandi (`docs/keputusan/2026-12-25-kata-sandi-saja.md`). Kodenya di `src/features/accounts/`.
 
 Isi lain:
 - Pengaturan brand: nama, logo, warna utama, subdomain, alamat, nomor WhatsApp, catatan kaki dokumen, daftar ukuran dan urutannya, awalan nomor dokumen, kategori uang, fitur aktif, jam dan isi notifikasi harian.

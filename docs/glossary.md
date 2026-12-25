@@ -83,7 +83,6 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Izin khusus | `view_cost`, `edit_price`, `void_transaction`, `view_salary` | Lihat modal, ubah harga, batalkan transaksi, lihat gaji |
 | Nama pengguna | `username` | Dipakai untuk masuk. Email hanya untuk konfirmasi dan lupa kata sandi |
 | Daftar / masuk | `sign_up` / `sign_in` | |
-| Verifikasi dua langkah | `second_factor` | Kode dari aplikasi autentikator |
 | Status akun staf | `pending`, `active`, `closed` | Menunggu, aktif, ditutup |
 | Jenis lokasi | `fabric_warehouse`, `finished_goods_warehouse`, `store` | Gudang bahan, gudang barang jadi, toko |
 | Menunggu | `pending` | |

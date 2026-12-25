@@ -73,44 +73,16 @@ export async function loadAccount(client: AppClient) {
   const { data, error } = await client.rpc('my_account').maybeSingle()
   if (error) throw error
   if (!data) return null
-  const ready = data.status === 'active' && !data.needs_second_factor
-  return { ...data, choices: ready ? await loadBrandChoices(client) : null }
+  const active = data.status === 'active'
+  return { ...data, choices: active ? await loadBrandChoices(client) : null }
 }
 
-export async function loadPasswordStep(client: AppClient) {
+export async function cameFromEmailLink(client: AppClient) {
   const { data, error } = await client.auth.mfa.getAuthenticatorAssuranceLevel()
   if (error) throw error
   const oldestLink = Date.now() / 1000 - emailLinkLastsSeconds
-  const openedFromEmail = data.currentAuthenticationMethods.some(
+  return data.currentAuthenticationMethods.some(
     (entry) =>
       typeof entry === 'object' && entry.method === 'otp' && entry.timestamp > oldestLink,
   )
-  if (!openedFromEmail) return 'refused'
-  return data.nextLevel === 'aal2' && data.currentLevel !== 'aal2' ? 'code' : 'password'
-}
-
-export async function findCodeAppFactor(client: AppClient) {
-  const { data, error } = await client.auth.mfa.listFactors()
-  if (error) throw error
-  return data.totp[0]?.id ?? null
-}
-
-export async function startCodeApp(client: AppClient) {
-  const { data: existing, error: listError } = await client.auth.mfa.listFactors()
-  if (listError) throw listError
-  for (const factor of existing.all.filter(({ status }) => status === 'unverified')) {
-    const { error } = await client.auth.mfa.unenroll({ factorId: factor.id })
-    if (error) throw error
-  }
-  const { data, error } = await client.auth.mfa.enroll({
-    factorType: 'totp',
-    issuer: 'Maryam Premium',
-  })
-  if (error) throw error
-  return { factorId: data.id, ...data.totp }
-}
-
-export async function sendCode(client: AppClient, factorId: string, code: string) {
-  const { error } = await client.auth.mfa.challengeAndVerify({ factorId, code })
-  if (error) throw error
 }

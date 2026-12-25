@@ -27,10 +27,3 @@ export const signUpRules = z.object({
 export const forgotPasswordRules = z.object({ email })
 
 export const newPasswordRules = z.object({ password })
-
-export const codeRules = z.object({
-  code: z
-    .string()
-    .transform((value) => value.replace(/\s/g, ''))
-    .pipe(z.string().regex(/^\d{6}$/, messages.check.code)),
-})

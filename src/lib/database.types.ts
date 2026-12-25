@@ -591,7 +591,6 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: {
           full_name: string
-          needs_second_factor: boolean
           status: Database['public']['Enums']['staff_status']
           username: string
         }[]
