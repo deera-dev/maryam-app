@@ -1,6 +1,10 @@
 import type { ReactNode } from 'react'
 
-type ScreenMessageProps = { title: string; body?: string; children?: ReactNode }
+type ScreenMessageProps = {
+  title: string
+  body?: string | undefined
+  children?: ReactNode
+}
 
 export function ScreenMessage({ title, body, children }: ScreenMessageProps) {
   return (

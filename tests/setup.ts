@@ -4,4 +4,7 @@ import { afterEach, vi } from 'vitest'
 
 vi.stubGlobal('scrollTo', vi.fn())
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  localStorage.clear()
+})
