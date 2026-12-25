@@ -43,3 +43,19 @@ test('colors follow the phone, light or dark', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
   expect(await background()).toBe('rgb(26, 21, 23)')
 })
+
+test('the browser enforces the security rules without stopping the app', async ({
+  page,
+}) => {
+  const refused: string[] = []
+  page.on('console', (entry) => {
+    if (/content security policy/i.test(entry.text())) refused.push(entry.text())
+  })
+  const response = await page.goto('/sign-in')
+  expect(response?.headers()['content-security-policy']).toContain("default-src 'self'")
+  await page.getByLabel('Nama pengguna').fill(`nobody-${Date.now()}`)
+  await page.getByLabel('Kata sandi', { exact: true }).fill('something-else')
+  await page.getByRole('button', { name: 'Masuk' }).click()
+  await expect(page.getByRole('alert')).toContainText('salah')
+  expect(refused).toEqual([])
+})
