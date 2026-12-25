@@ -2,9 +2,7 @@ import { expect, type Page, test } from '@playwright/test'
 import {
   expectHeading,
   expectToFit,
-  linkFromEmail,
   newUsername,
-  runSql,
   signIn,
   signInAsStaff,
   signOut,
@@ -13,16 +11,6 @@ import {
 
 function rows(page: Page) {
   return page.getByRole('list', { name: 'Staf' }).getByRole('link')
-}
-
-async function signInAsOwner(page: Page) {
-  const username = newUsername()
-  await signUp(page, username)
-  await page.goto(await linkFromEmail(`${username}@example.test`, 'signup'))
-  await expectHeading(page, 'Menunggu disetujui')
-  runSql(`select private.make_owner('${username}')`)
-  await page.getByRole('button', { name: 'Cek lagi' }).click()
-  await expectHeading(page, 'Beranda')
 }
 
 async function openStaff(page: Page, username: string) {
@@ -36,11 +24,9 @@ test('an owner approves someone who signed up, who then starts working', async (
 }, testInfo) => {
   const newcomer = newUsername()
   await signUp(page, newcomer)
-  await page.goto(await linkFromEmail(`${newcomer}@example.test`, 'signup'))
-  await expectHeading(page, 'Menunggu disetujui')
   await signOut(page)
 
-  await signInAsOwner(page)
+  await signInAsStaff(page, 'owner')
   await page.getByRole('link', { name: /staf baru minta akses/ }).click()
   await expectHeading(page, 'Staf')
   await expect(rows(page).first()).toContainText('Menunggu')
@@ -99,8 +85,6 @@ test('a closed account cannot be used until it is opened again', async ({
 }, testInfo) => {
   const username = newUsername()
   await signUp(page, username)
-  await page.goto(await linkFromEmail(`${username}@example.test`, 'signup'))
-  await expectHeading(page, 'Menunggu disetujui')
   await signOut(page)
   await signInAsStaff(page, 'admin')
   await openStaff(page, username)
@@ -110,7 +94,7 @@ test('a closed account cannot be used until it is opened again', async ({
   await expectToFit(page, testInfo, 'staff-admin-view')
   await signOut(page)
 
-  await signInAsOwner(page)
+  await signInAsStaff(page, 'owner')
   await openStaff(page, username)
   await rows(page).first().click()
   await page.getByRole('button', { name: 'Tolak' }).click()

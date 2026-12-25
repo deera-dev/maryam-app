@@ -23,7 +23,7 @@ it('opens from the task on the home page and shows who is waiting', async () => 
   const user = openApp('/')
   await user.click(
     within(await screen.findByRole('navigation', { name: 'Tugas' })).getByRole('link', {
-      name: 'Setujui staf',
+      name: 'Staf',
     }),
   )
   expect(await namesShown()).toEqual([
