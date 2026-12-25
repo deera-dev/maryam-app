@@ -1,0 +1,46 @@
+# Stok barang jadi, 25 Desember 2026
+
+Menerapkan PRD 4.9. Denny minta mulai stok barang jadi sekarang, sebelum finishing dibuat.
+
+## Barang
+
+- Barang (`product_items`) = kode model + warna + ukuran. Dibuat sendiri saat potongan disimpan, satu per warna dan ukuran di hasil potong, dengan stok nol. Isi seri dibaca dari sini.
+- Warnanya warna bahan utama (`fabric_colorway_id`). Untuk kode lama yang potongannya tidak pernah dicatat di aplikasi, warnanya dari daftar warna (`color_id`).
+
+## Buku mutasi
+
+- `stock_movements` satu baris per barang per lokasi. Tidak ada yang bisa menulis langsung, hanya fungsi database. Saldo dihitung di view `private.stock_balances`.
+- Stok tidak bisa minus. Fungsinya mengunci barangnya dulu, jadi dua orang yang mengambil barang terakhir tidak bisa dua-duanya berhasil.
+- Baris yang dibatalkan punya baris balik. Pembatalan ditolak kalau barangnya sudah keluar dari lokasi itu.
+- Stok hanya ada di gudang barang jadi dan toko. Lokasi yang masih ada stoknya tidak bisa diarsipkan.
+- Potongan yang barangnya sudah masuk stok tidak bisa dibatalkan.
+
+## Barang dari finishing
+
+Belum ada, karena finishing belum dibuat. Pintunya sudah siap: `private.receive_finished_goods(brand_id, location_id, product_model_id, pieces, source_id, document_number)`, dipanggil dari RPC finishing. `pieces` berisi `colorway_id`, `size_id`, dan `quantity`. Pembatalannya `private.reverse_stock_movements('production', source_id)`.
+
+## Stok awal
+
+- Satu catatan per kode model per lokasi. Kalau salah, dibatalkan lalu dicatat ulang. Kalau kurang belakangan, dibetulkan lewat stok opname.
+- **Kode lama** dicatat dulu oleh admin atau owner: tukang potong, nomor, bahan utama, dan tanggal potongnya. Tidak perlu hasil potong. Warna dan ukurannya dipilih saat menghitung stok awal.
+- Nomor kode lama masuk periode yang sedang berjalan, jadi potongan berikutnya dari tukang potong itu melanjutkan nomornya.
+- Kode lama Doubleco yang berakhiran `_2` mendapat nomor sendiri, dan kode aslinya ditulis di catatan, karena nomor tidak boleh kembar.
+
+## Seri
+
+- Satu seri = satu pcs tiap warna dalam satu ukuran, di satu lokasi. Jumlah seri lengkap = stok warna yang paling sedikit. Seri yang warnanya terpisah di dua lokasi tidak dihitung lengkap.
+- Warna yang kurang = warna yang menghalangi seri berikutnya.
+
+## Siapa boleh apa [Default]
+
+| Siapa | Melihat stok | Stok awal | Kode lama |
+|---|---|---|---|
+| Owner, admin | Semua lokasi | Ya | Ya |
+| Distribusi | Semua lokasi | Ya | Tidak |
+| Kasir, finishing, keuangan | Semua lokasi | Tidak | Tidak |
+| Lainnya | Tidak | Tidak | Tidak |
+
+## Belum termasuk
+
+- Batas minimum dan stok menipis. Satu kode hanya dipotong sekali, jadi stoknya memang pasti habis. Perlu ditanyakan dulu apakah batas minimum per kode masih berguna.
+- Impor stok awal dari Excel, dan modal per pcs untuk kode lama.

@@ -73,6 +73,12 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Rugi reject | `reject_loss` | Bagian modal per pcs yang berasal dari barang reject akhir |
 | Nomor dokumen / awalan | `document_number` / `document_prefix` | Misal SJ-2612-0001. Jenisnya `delivery_note`, `receipt`, `payment_slip`, `purchase` |
 | Buku mutasi | `ledger`, tabel berakhiran `_movements` | Tabel yang mencatat setiap kejadian sebagai satu baris |
+| Barang | `product_item` | Satu kode model dalam satu warna dan satu ukuran. Yang dihitung di stok |
+| Mutasi stok | `stock_movement` | Satu baris barang masuk (plus) atau keluar (minus) di satu lokasi |
+| Asal mutasi stok | `stock_source`: `production`, `opening_stock`, `stock_count`, `delivery_note` | Kejadian yang mengubah stok. Penjualan dan retur menyusul |
+| Stok awal | `stock_opening` | Barang yang sudah ada sebelum aplikasi dipakai |
+| Kode lama | `past_model` | Kode model yang potongannya tidak pernah dicatat di aplikasi |
+| Seri lengkap | `set_count` | Jumlah seri yang semua warnanya ada di satu lokasi |
 | Stok opname | `stock_count` | Hitung fisik stok, selisih dicatat dengan alasan |
 | Retur | `sales_return` | Barang dikembalikan pembeli |
 | Pesanan wilayah | `regional_order` | Pesanan reseller di daerah |
@@ -119,6 +125,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Daftar / masuk | `sign_up` / `sign_in` | |
 | Status akun staf | `pending`, `active`, `closed` | Menunggu, aktif, ditutup |
 | Jenis lokasi | `fabric_warehouse`, `finished_goods_warehouse`, `store` | Gudang bahan, gudang barang jadi, toko |
+| Tercatat / dibatalkan | `recorded` / `voided` | Status transaksi |
 | Dipakai / diarsipkan | `in_use` / `archived` | Status data master, misal lokasi dan ukuran. Yang diarsipkan tidak muncul di pilihan baru |
 | Menunggu | `pending` | |
 | Nota | `payment_slip` | Bukti bayar upah atau gaji |
