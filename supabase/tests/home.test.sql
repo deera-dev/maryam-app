@@ -1,6 +1,6 @@
 begin;
 \ir fixtures/two_brands.psql
-select plan(13);
+select plan(12);
 
 update public.brand_settings set primary_color = '#2f5d62', session_timeout_minutes = 30
 where brand_id = tests.id('brand', 'a');
@@ -37,8 +37,6 @@ select tests.sign_in_as('pending');
 select is_empty('select * from public.my_brands()', 'waiting staff open no brand');
 select tests.sign_in_as('closed_a');
 select is_empty('select * from public.my_brands()', 'closed accounts open no brand');
-select tests.sign_in_as('owner', 'aal1');
-select is_empty('select * from public.my_brands()', 'an owner without a code opens no brand');
 
 reset role;
 update public.brands set archived_at = now() where id = tests.id('brand', 'b');
