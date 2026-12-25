@@ -2,6 +2,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useClient } from '@/lib/supabase'
 import { formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
+import { TotalPanel } from '@/shared/ui/total-panel'
 import { formatQuantity } from './fabric-names'
 import type { FabricUnit } from './fabric-requests'
 import { previewPurchase, type QuantityUnit } from './receive-requests'
@@ -30,15 +31,16 @@ export function PurchaseTotal(props: PurchaseTotalProps) {
   })
 
   return (
-    <p role="status" className="min-h-8 break-words font-extrabold text-xl">
-      {isComplete && total.data
-        ? messages.receiveFabric.total
-            .replace(
-              '{quantity}',
-              formatQuantity(total.data.total_quantity, props.fabricUnit),
-            )
-            .replace('{price}', formatRupiah(total.data.total_price))
-        : null}
+    <p role="status" className="min-h-24">
+      {isComplete && total.data ? (
+        <TotalPanel
+          label={messages.receiveFabric.total.replace(
+            '{quantity}',
+            formatQuantity(total.data.total_quantity, props.fabricUnit),
+          )}
+          total={formatRupiah(total.data.total_price)}
+        />
+      ) : null}
     </p>
   )
 }

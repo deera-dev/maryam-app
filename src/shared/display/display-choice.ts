@@ -19,7 +19,10 @@ function readLargeText() {
 export function matchBrowserBar() {
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', getComputedStyle(document.body).backgroundColor)
+    ?.setAttribute(
+      'content',
+      getComputedStyle(document.documentElement).getPropertyValue('--satin'),
+    )
 }
 
 export function applyDisplayChoice() {

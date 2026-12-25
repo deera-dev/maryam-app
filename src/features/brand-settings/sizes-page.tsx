@@ -27,7 +27,7 @@ export function SizesPage() {
         filters={[statusFilter]}
         queryKey={['sizes', brand.id]}
         loadPage={(page) => listSizes(client, brand.id, page)}
-        empty={<p className="py-4">{texts.empty}</p>}
+        empty={texts.empty}
         action={
           <div className="flex flex-wrap gap-2">
             <Button asChild>

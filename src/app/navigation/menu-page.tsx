@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { messages } from '@/shared/messages'
+import { ScreenHeader } from '@/shared/screen-header'
 import { FormField } from '@/shared/ui/form-field'
 import { TaskList } from './task-list'
 import { menuGroups } from './tasks'
@@ -17,8 +18,8 @@ export function MenuPage() {
     .filter(({ tasks }) => tasks.length > 0)
 
   return (
-    <div className="flex flex-col gap-5 py-6">
-      <h1 className="font-extrabold text-2xl">{messages.nav.menu}</h1>
+    <div className="flex flex-col gap-5 pb-6">
+      <ScreenHeader title={messages.nav.menu} />
       <FormField
         label={messages.menu.search}
         type="search"
@@ -26,7 +27,9 @@ export function MenuPage() {
         onChange={(event) => setWanted(event.target.value)}
       />
       {groups.length > 0 ? (
-        <TaskList groups={groups} />
+        <div className="panel p-3">
+          <TaskList groups={groups} />
+        </div>
       ) : (
         <p className="text-muted-foreground">{messages.menu.nothing}</p>
       )}

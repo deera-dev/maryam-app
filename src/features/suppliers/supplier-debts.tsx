@@ -24,10 +24,10 @@ export function SupplierDebts({ supplierId }: { supplierId: string }) {
   }
   if (debts.data.length === 0) return <p className="py-4">{texts.noDebt}</p>
   return (
-    <ul aria-label={texts.debt} className="max-w-md border-t">
+    <ul aria-label={texts.debt} className="panel max-w-md px-4">
       {debts.data.map(({ id, document_number, amount, due_date }) => (
-        <li key={id} className="flex flex-col gap-1 border-b py-4">
-          <span className="font-extrabold text-xl">{formatRupiah(amount)}</span>
+        <li key={id} className="flex flex-col gap-1 border-b py-4 last:border-b-0">
+          <span className="font-bold text-2xl">{formatRupiah(amount)}</span>
           <span className="text-muted-foreground">
             {[document_number, texts.due.replace('{date}', formatDay(due_date))].join(
               ' · ',

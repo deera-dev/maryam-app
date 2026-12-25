@@ -2,7 +2,7 @@ import { Check, ChevronRight } from 'lucide-react'
 import { Sheet } from '@/shared/ui/sheet'
 
 export const rowClasses =
-  'flex min-h-14 w-full items-center justify-between gap-4 border-b py-2 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50'
+  '-mx-4 flex min-h-15 w-[calc(100%+2rem)] items-center justify-between gap-4 border-b px-4 py-2 text-left outline-none hover:bg-wash focus-visible:ring-[3px] focus-visible:ring-primary/50 focus-visible:ring-inset'
 
 type ChoiceRowProps<Value extends string> = {
   name: string
@@ -34,7 +34,7 @@ export function ChoiceRow<Value extends string>({
       }
     >
       {(close) => (
-        <div>
+        <div className="panel overflow-hidden px-4 *:last:border-b-0">
           {choices.map(({ value, label }) => (
             <button
               key={value}

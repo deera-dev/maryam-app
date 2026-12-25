@@ -47,7 +47,7 @@ it('lists fabrics with what is left, and narrows them', async () => {
   const { server, user } = open('/')
   const [link] = await screen.findAllByRole('link', { name: 'Bahan dan sisanya' })
   if (link) await user.click(link)
-  expect(await namesShown('Bahan')).toEqual(['MJF 256 WolfisWLF · Sisa 15,5 yard'])
+  expect(await namesShown('Bahan')).toEqual(['WLFMJF 256 Wolfis15,5yard'])
   await user.click(screen.getByRole('button', { name: 'Filter' }))
   const sheet = within(await screen.findByRole('dialog', { name: 'Filter' }))
   await user.click(sheet.getByRole('checkbox', { name: 'Hitam' }))

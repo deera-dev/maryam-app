@@ -1,16 +1,21 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
+@import "@fontsource/marcellus/latin-400.css";
+@import "./satin.css";
 
 @source not "../../.claude";
 
 @theme inline {
-  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-display: "Marcellus", Georgia, serif;
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-wash: var(--wash);
   --color-field: var(--field);
   --color-field-border: var(--field-border);
   --color-primary: var(--primary);
@@ -20,12 +25,15 @@
   --color-border: var(--border);
   --color-paper: var(--paper);
   --color-shade: var(--shade);
-  --color-tile-1: var(--tile-1);
-  --color-tile-2: var(--tile-2);
-  --color-tile-3: var(--tile-3);
-  --color-tile-4: var(--tile-4);
-  --color-tile-5: var(--tile-5);
-  --color-tile-6: var(--tile-6);
+  --color-satin: var(--satin);
+  --color-on-satin: var(--on-satin);
+  --color-thread: var(--thread);
+  --color-cloth-1: var(--cloth-1);
+  --color-cloth-2: var(--cloth-2);
+  --color-cloth-3: var(--cloth-3);
+  --color-cloth-4: var(--cloth-4);
+  --color-cloth-5: var(--cloth-5);
+  --color-cloth-6: var(--cloth-6);
   --color-status-draft: var(--status-draft);
   --color-status-draft-text: var(--status-draft-text);
   --color-status-pending: var(--status-pending);
@@ -37,31 +45,53 @@
   --color-status-voided: var(--status-voided);
   --color-status-voided-text: var(--status-voided-text);
   --animate-route-progress: route-progress 1.2s ease-in-out infinite;
-  --radius-control: 1rem;
-  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+  --radius-card: 0.875rem;
+  --shadow-card: 0 1px 2px var(--shadow-near), 0 10px 24px var(--shadow-far);
+  --shadow-raised: 0 1px 2px var(--shadow-near), 0 8px 18px var(--shadow-far);
+}
+
+@property --satin {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #000000;
 }
 
 :root {
   color-scheme: light dark;
-  --brand-light: #7a4b5d;
-  --brand-dark: #a58591;
-  --background: light-dark(#ffffff, #1a1517);
-  --foreground: light-dark(#241b20, #f4edf0);
-  --field: light-dark(#f6f1f3, #2a2226);
-  --field-border: light-dark(#94858c, #85767d);
+  --brand-light: #6d1f3c;
+  --brand-dark: #bf9ca9;
+  --satin-light: #6d1f3c;
+  --satin-dark: #37101e;
+  --satin-soft-light: #e8dbe0;
+  --satin-soft-dark: #37101e;
+  --background: light-dark(#f6f2f3, #170c11);
+  --foreground: light-dark(#24121a, #f7ecef);
+  --card: light-dark(#ffffff, #24161c);
+  --wash: light-dark(#ede5e8, #33222a);
+  --field: light-dark(#ffffff, #24161c);
+  --field-border: light-dark(#8f7a83, #8d717b);
   --primary: light-dark(var(--brand-light), var(--brand-dark));
-  --primary-foreground: light-dark(#ffffff, #1a1517);
-  --muted-foreground: light-dark(#6a5c63, #b8a9b0);
+  --primary-foreground: light-dark(#ffffff, #170c11);
+  --muted-foreground: light-dark(#6b555e, #c3a9b2);
   --destructive: light-dark(#b3261e, #ff9a8f);
-  --border: light-dark(#ebe4e6, #3b3136);
+  --border: light-dark(#e6dce0, #3a262e);
   --paper: #ffffff;
   --shade: #000000;
-  --tile-1: light-dark(#f3e6ea, #3d2a32);
-  --tile-2: light-dark(#efe9dc, #3a3325);
-  --tile-3: light-dark(#e4ebe6, #28372e);
-  --tile-4: light-dark(#e3e9f0, #26313d);
-  --tile-5: light-dark(#f0e4da, #40302a);
-  --tile-6: light-dark(#ebe6f1, #332c40);
+  --shadow-near: light-dark(rgb(36 8 20 / 8%), rgb(0 0 0 / 40%));
+  --shadow-far: light-dark(rgb(36 8 20 / 11%), rgb(0 0 0 / 35%));
+  --satin: light-dark(var(--satin-light), var(--satin-dark));
+  --satin-soft: light-dark(var(--satin-soft-light), var(--satin-soft-dark));
+  --on-satin: #ffffff;
+  --on-satin-soft: light-dark(var(--satin-light), var(--on-satin));
+  --thread: #f7e6c4;
+  --icon-mark: var(--card);
+  --cloth-1: light-dark(#0e5445, #0c4a3e);
+  --cloth-2: light-dark(#82283f, #6d2238);
+  --cloth-3: light-dark(#28456f, #233f68);
+  --cloth-4: light-dark(#684718, #5c3e18);
+  --cloth-5: light-dark(#175464, #154957);
+  --cloth-6: light-dark(#553d72, #4a3563);
   --status-draft: light-dark(#ece7e9, #3a3236);
   --status-draft-text: light-dark(#4d4348, #ddd2d7);
   --status-pending: light-dark(#fbe9b7, #453612);
@@ -108,11 +138,11 @@
 }
 
 [data-sonner-toaster] [data-sonner-toast][data-styled="true"] {
-  border-color: var(--border);
+  @apply satin border-transparent bg-satin font-bold font-sans text-base shadow-raised;
+
   border-radius: var(--radius-control);
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 700;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button] {
+  @apply h-9 rounded-lg bg-on-satin px-3 font-bold text-base text-satin;
 }

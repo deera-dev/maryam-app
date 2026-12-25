@@ -60,14 +60,14 @@ function SupplyStock({ supplyId, unit }: { supplyId: string; unit: SupplyUnit })
 
   return (
     <>
-      <p className="min-h-8 font-extrabold text-xl">
+      <p className="min-h-8 font-bold text-xl">
         {stock
           ? texts.left.replace('{amount}', formatSupply(stock.remaining, unit))
           : null}
       </p>
       {stock ? <LevelBadge level={stock.level} /> : null}
       {managesBrand(brand) ? (
-        <Button asChild>
+        <Button asChild variant="onSatin">
           <Link to="/supplies/buy">{messages.buySupply.title}</Link>
         </Button>
       ) : null}

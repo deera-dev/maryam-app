@@ -28,13 +28,14 @@ export function LocationsPage() {
       <ListScreen
         key={brand.id}
         screen="locations"
+        icon="warehouse"
         title={texts.title}
         searchLabel={texts.search}
         sorts={texts.sorts}
         filters={[kinds, statusFilter]}
         queryKey={['locations', brand.id]}
         loadPage={(page) => listLocations(client, brand.id, page)}
-        empty={<p className="py-4">{texts.empty}</p>}
+        empty={texts.empty}
         action={
           <div className="flex flex-wrap gap-2">
             <Button asChild>

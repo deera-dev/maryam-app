@@ -18,13 +18,13 @@ export function Sheet({ name, title, trigger, children }: SheetProps) {
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fade-in fixed inset-0 z-40 animate-in bg-shade/50" />
+        <Dialog.Overlay className="fade-in fixed inset-0 z-40 animate-in bg-shade/60" />
         <Dialog.Content
           aria-describedby={undefined}
           className="slide-in-from-bottom-8 sm:-translate-1/2 fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] animate-in flex-col gap-4 overflow-y-auto rounded-t-card bg-background p-5 pb-8 outline-none motion-reduce:animate-none sm:inset-auto sm:top-1/2 sm:left-1/2 sm:w-full sm:max-w-md sm:rounded-card"
         >
           <div className="flex items-center justify-between gap-4">
-            <Dialog.Title className="font-extrabold text-xl">{title}</Dialog.Title>
+            <Dialog.Title className="font-display text-2xl">{title}</Dialog.Title>
             <Dialog.Close
               aria-label={messages.app.close}
               className="-mr-2 flex size-11 shrink-0 items-center justify-center rounded-control outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50"

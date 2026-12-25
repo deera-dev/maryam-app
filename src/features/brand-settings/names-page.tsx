@@ -28,9 +28,9 @@ export function NamesPage() {
         filters={[statusFilter]}
         queryKey={['names', list, brand.id]}
         loadPage={(page) => listNames(client, list, brand.id, page)}
-        empty={<p className="py-4">{texts.empty}</p>}
+        empty={texts.empty}
         action={
-          <Button asChild className="self-start">
+          <Button asChild className="sm:self-start">
             <Link to="/settings/names/$list/new" params={{ list }}>
               <Plus aria-hidden className="size-5" />
               {texts.add}
