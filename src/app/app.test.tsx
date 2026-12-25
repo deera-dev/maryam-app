@@ -21,6 +21,7 @@ it('opens the home page', async () => {
   openAt('/')
   expect(await screen.findByRole('heading', { name: 'Beranda' })).toBeVisible()
   expect(screen.getByText('Belum ada tugas')).toBeVisible()
+  expect(screen.getByRole('link', { name: 'Maryam Premium' })).toBeVisible()
 })
 
 it('leads an unknown address back to the home page', async () => {
