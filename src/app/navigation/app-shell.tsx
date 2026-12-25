@@ -57,7 +57,7 @@ export function AppShell() {
         >
           <Icon name="search" className="size-6 text-primary" />
           <span className="flex-1">{messages.search.label}</span>
-          <kbd aria-hidden className="font-sans text-sm">
+          <kbd aria-hidden className="font-sans">
             {messages.search.keys}
           </kbd>
         </Link>
