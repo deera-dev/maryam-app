@@ -17,6 +17,7 @@ export const taskLooks: Record<TaskId, TaskLook> = {
   fabricLots: { icon: 'crate', cloth: 4 },
   suppliers: { icon: 'shop', cloth: 5 },
   buySupply: { icon: 'basket', cloth: 3 },
+  useSupply: { icon: 'measuringTape', cloth: 5 },
   supplies: { icon: 'spool', cloth: 4 },
   supplyPurchases: { icon: 'receipt', cloth: 6 },
   recordCutting: { icon: 'scissors', cloth: 6 },

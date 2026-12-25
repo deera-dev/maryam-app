@@ -1,12 +1,8 @@
 import { z } from 'zod'
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
-import type { ListPage } from '@/shared/list/list-screen'
 
-type Enums = Database['public']['Enums']
 type Functions = Database['public']['Functions']
-type ModelFilter = 'dates' | 'cutters' | 'fabrics' | 'sizes' | 'statuses'
-type ListedModel = Functions['list_product_models']['Returns'][number]
 type ModelRow = Functions['get_product_model']['Returns'][number]
 type EmptyColumn =
   | 'note'
@@ -42,32 +38,6 @@ export type ProductModel = Omit<ModelRow, EmptyColumn | 'results' | 'usages'> & 
   [Column in EmptyColumn]: ModelRow[Column] | null
 } & { results: z.infer<typeof resultRules>; usages: z.infer<typeof usageRules> }
 
-export type ProductModelRow = Omit<ListedModel, 'period_label' | 'unit_cost'> & {
-  period_label: string | null
-  unit_cost: number | null
-}
-
-export async function listProductModels(
-  client: AppClient,
-  brandId: string,
-  { chosen, after_id, ...page }: ListPage<Enums['product_model_sort'], ModelFilter>,
-): Promise<ProductModelRow[]> {
-  const [cut_from, cut_until] = chosen.dates
-  const { data, error } = await client.rpc('list_product_models', {
-    ...page,
-    ...(after_id ? { after_id } : {}),
-    ...(cut_from ? { cut_from } : {}),
-    ...(cut_until ? { cut_until } : {}),
-    brand_id: brandId,
-    only_cutter_ids: chosen.cutters,
-    only_fabric_ids: chosen.fabrics,
-    only_size_ids: chosen.sizes,
-    only_statuses: chosen.statuses as Enums['product_model_status'][],
-  })
-  if (error) throw error
-  return data
-}
-
 export async function getProductModel(
   client: AppClient,
   modelId: string,
@@ -101,6 +71,30 @@ export async function archiveProductModel(
   const { error } = await client.rpc('set_product_model_archived', {
     product_model_id: modelId,
     archived,
+  })
+  if (error) throw error
+}
+
+export async function getProductModelCost(client: AppClient, modelId: string) {
+  const { data, error } = await client
+    .rpc('get_product_model_cost', { product_model_id: modelId })
+    .maybeSingle()
+  if (error) throw error
+  return data
+}
+
+export type ProductModelCost = NonNullable<
+  Awaited<ReturnType<typeof getProductModelCost>>
+>
+
+export async function voidSupplyUsage(
+  client: AppClient,
+  usageId: string,
+  reason: string,
+) {
+  const { error } = await client.rpc('void_supply_usage', {
+    supply_usage_id: usageId,
+    reason,
   })
   if (error) throw error
 }

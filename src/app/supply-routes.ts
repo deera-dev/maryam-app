@@ -3,6 +3,15 @@ import { readDraftSearch } from '@/shared/drafts/draft-search'
 import { readListSearch } from '@/shared/list/use-list-choices'
 import { shellRoute } from './shell-routes'
 
+function readUsageSearch(
+  search: Record<string, unknown>,
+): ReturnType<typeof readDraftSearch> & { model?: string } {
+  return {
+    ...readDraftSearch(search),
+    ...(typeof search.model === 'string' ? { model: search.model } : {}),
+  }
+}
+
 export const supplyRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
@@ -29,6 +38,15 @@ export const supplyRoutes = [
     component: lazyRouteComponent(
       () => import('@/features/supplies/buy-supply-page'),
       'BuySupplyPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/supplies/use',
+    validateSearch: readUsageSearch,
+    component: lazyRouteComponent(
+      () => import('@/features/supplies/record-usage-page'),
+      'RecordUsagePage',
     ),
   }),
   createRoute({

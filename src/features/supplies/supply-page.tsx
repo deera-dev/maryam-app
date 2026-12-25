@@ -5,12 +5,14 @@ import { managesBrand, useCurrentStaff } from '@/shared/current-staff'
 import { messages } from '@/shared/messages'
 import { RecordPage } from '@/shared/records/record-page'
 import { refreshRecords } from '@/shared/records/refresh-records'
+import { formatSupply, LevelBadge, type SupplyUnit } from '@/shared/supplies/supply-names'
+import { getSupply, getSupplyStock } from '@/shared/supplies/supply-queries'
 import { Button } from '@/shared/ui/button'
 import { PurchasesOfSupply } from './purchases-of-supply'
 import { SupplyForm } from './supply-form'
 import { supplyHistoryTables } from './supply-history'
-import { formatSupply, LevelBadge, type SupplyUnit } from './supply-names'
-import { archiveSupply, getSupply, getSupplyStock } from './supply-requests'
+import { archiveSupply } from './supply-requests'
+import { UsagesOfSupply } from './usages-of-supply'
 
 const texts = messages.supply
 
@@ -25,6 +27,11 @@ export function SupplyPage() {
     id: 'purchases',
     label: messages.supplyPurchase.short,
     content: <PurchasesOfSupply supplyId={supplyId} />,
+  }
+  const usages = {
+    id: 'usages',
+    label: messages.supplyUsage.short,
+    content: <UsagesOfSupply supplyId={supplyId} />,
   }
 
   return (
@@ -43,7 +50,7 @@ export function SupplyPage() {
       summary={
         supply.data ? <SupplyStock supplyId={supplyId} unit={supply.data.unit} /> : null
       }
-      leadingTabs={[purchases]}
+      leadingTabs={[purchases, usages]}
     >
       <SupplyForm supplyId={supplyId} onSaved={() => refreshRecords(queryClient)} />
     </RecordPage>

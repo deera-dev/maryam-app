@@ -35,6 +35,7 @@ export type HistoryTables = Record<
     removed: string
     columns: Record<string, HistoryColumn>
     isShort?: boolean
+    voided?: string
   }
 >
 
@@ -81,7 +82,8 @@ export function describeEntry(entry: HistoryEntry, tables: HistoryTables): strin
   if (!after) return describeWhole(table.removed, before, entry, table)
 
   const lines: string[] = []
-  const wholeRecord = wholeRecordActions[entry.action]
+  const wholeRecord =
+    (entry.action === 'void' && table.voided) || wholeRecordActions[entry.action]
   if (wholeRecord) lines.push(wholeRecord)
   for (const [name, column] of Object.entries(table.columns)) {
     if (!(name in after)) continue

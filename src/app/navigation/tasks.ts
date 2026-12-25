@@ -5,7 +5,7 @@ export type TaskId = keyof typeof messages.task
 export type GroupId = keyof typeof messages.taskGroup
 
 const roleTasks: Record<StaffRole, TaskId[]> = {
-  admin: ['staff', 'productModels', 'modelCosts', 'buySupply', 'supplies'],
+  admin: ['staff', 'productModels', 'modelCosts', 'buySupply', 'useSupply', 'supplies'],
   fabric_warehouse: [
     'receiveFabric',
     'recordCutting',
@@ -34,7 +34,7 @@ const ownerTasks: TaskId[] = ['todayReport', 'todayCash', 'approveStaff']
 const taskGroups: [GroupId, TaskId[]][] = [
   ['reports', ['todayReport', 'todayCash']],
   ['fabric', ['receiveFabric', 'fabrics', 'fabricLots', 'suppliers']],
-  ['supplies', ['buySupply', 'supplies', 'supplyPurchases']],
+  ['supplies', ['buySupply', 'useSupply', 'supplies', 'supplyPurchases']],
   ['production', ['recordCutting', 'productModels', 'modelCosts', 'handToSewing']],
   [
     'sewing',
