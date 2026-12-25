@@ -14,6 +14,8 @@ const taskPages: Partial<Record<TaskId, LinkProps['to']>> = {
   supplies: '/supplies',
   supplyPurchases: '/supplies/purchases',
   workers: '/workers',
+  recordCutting: '/cutting',
+  productModels: '/models',
 }
 
 type TaskLinkProps = { task: TaskId; className: string; children: ReactNode }

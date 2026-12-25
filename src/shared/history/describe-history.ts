@@ -30,7 +30,12 @@ type HistoryColumn = {
 
 export type HistoryTables = Record<
   string,
-  { added: string; removed: string; columns: Record<string, HistoryColumn> }
+  {
+    added: string
+    removed: string
+    columns: Record<string, HistoryColumn>
+    isShort?: boolean
+  }
 >
 
 const wholeRecordActions: Partial<Record<HistoryEntry['action'], string>> = {
@@ -53,7 +58,7 @@ function describeWhole(
   title: string,
   values: Values,
   entry: HistoryEntry,
-  columns: Record<string, HistoryColumn>,
+  { columns, isShort = false }: HistoryTables[string],
 ) {
   const shown = Object.entries(columns)
     .filter(([name]) => values[name] !== null && values[name] !== undefined)
@@ -61,6 +66,7 @@ function describeWhole(
       column,
       value: showValue(values[name], column, entry.names),
     }))
+  if (isShort) return [`${title}: ${shown.map(({ value }) => value).join(' · ')}`]
   const [only] = shown
   if (only && Object.keys(columns).length === 1) return [`${title}: ${only.value}`]
   return [title, ...shown.map(({ column, value }) => `${column.label}: ${value}`)]
@@ -71,8 +77,8 @@ export function describeEntry(entry: HistoryEntry, tables: HistoryTables): strin
   if (!table) return [messages.history.otherChange]
   const { before_data: before, after_data: after } = entry
 
-  if (!before) return describeWhole(table.added, after ?? {}, entry, table.columns)
-  if (!after) return describeWhole(table.removed, before, entry, table.columns)
+  if (!before) return describeWhole(table.added, after ?? {}, entry, table)
+  if (!after) return describeWhole(table.removed, before, entry, table)
 
   const lines: string[] = []
   const wholeRecord = wholeRecordActions[entry.action]

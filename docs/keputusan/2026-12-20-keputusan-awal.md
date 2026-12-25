@@ -20,7 +20,7 @@ Semua keputusan Denny sebelum pembangunan. Setiap keputusan baru setelah ini dit
 | HPP bahan | Per pembelian (lot), paling presisi. Lot tertua dipilihkan otomatis, staf tinggal konfirmasi |
 | Kode model | Inisial tukang potong + nomor urut per tukang potong + singkatan bahan utama (W-002-VCS) |
 | Singkatan bahan | 3 huruf per bahan, bahan utama = pemakaian terbanyak, bisa diganti |
-| Upah barang reject | Tergantung penyebab: salah jahit tidak dibayar sampai diperbaiki dan lolos, bukan salah jahit tetap dibayar. Pilihan lain: tidak dibayar, dibayar penuh |
+| Upah barang reject (diganti 25 Desember 2026, lihat `2026-12-25-upah-jahit-ikut-doubleco.md`) | Tergantung penyebab: salah jahit tidak dibayar sampai diperbaiki dan lolos, bukan salah jahit tetap dibayar. Pilihan lain: tidak dibayar, dibayar penuh |
 | Pembagi modal per pcs | Pcs lolos, dengan rincian rugi reject per pcs. Pilihan lain: pcs hasil potong, pcs lolos tanpa rincian |
 | Biaya finishing | Dari upah borongan: harga pasti per pcs untuk tiap pekerjaan finishing (buang benang, gosok, label, lipat, seri, pasang kancing, dll), dicatat per pekerja. Pilihan lain: tarif manual, dari gaji bulanan |
 | Periode bayar | Upah borongan (jahit dan finishing) tiap Sabtu, gaji karyawan bulanan. Pilihan lain: semua dua mingguan, diatur per orang |

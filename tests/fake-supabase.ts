@@ -7,7 +7,8 @@ import { App } from '@/app/app'
 import { createAppClient } from '@/lib/supabase'
 import type { StaffBrand } from '@/shared/current-staff'
 
-const url = 'http://supabase.test'
+let servers = 0
+export const serverAddress = () => `http://supabase.test:${3000 + servers}`
 const userId = '00000000-0000-4000-8000-000000000001'
 
 export function sampleBrand(changes: Partial<StaffBrand> = {}): StaffBrand {
@@ -37,7 +38,10 @@ const defaults = {
   changePassword: { status: 200, error: '' },
   recordError: { status: 200, id: '30000000-0000-4000-8000-000000000001' },
   offline: false,
-  answers: {} as Record<string, (body: never) => [unknown, number?]>,
+  answers: {} as Record<
+    string,
+    (body: never, query: URLSearchParams) => [unknown, number?]
+  >,
 }
 
 function encode(value: unknown) {
@@ -45,6 +49,8 @@ function encode(value: unknown) {
 }
 
 export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
+  servers += 1
+  const { origin } = new URL(serverAddress())
   const { answers, ...plain } = defaults
   const state = { ...structuredClone(plain), answers: { ...answers }, ...overrides }
   const requests: { method: string; path: string; body: unknown; headers: Headers }[] = []
@@ -96,15 +102,15 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
   }
 
   vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
-    if (state.offline) throw new TypeError('Failed to fetch')
-    const { pathname: path } = new URL(String(input))
+    const { origin: asked, pathname: path, searchParams } = new URL(String(input))
+    if (state.offline || asked !== origin) throw new TypeError('Failed to fetch')
     const method = init?.method ?? 'GET'
     const body = init?.body ? JSON.parse(String(init.body)) : null
     requests.push({ method, path, body, headers: new Headers(init?.headers) })
 
     const answer = state.answers[`${method} ${path}`] ?? routes[`${method} ${path}`]
     if (!answer) throw new Error(`No answer for ${method} ${path}`)
-    const [data, status = 200] = answer(body as never)
+    const [data, status = 200] = answer(body as never, searchParams)
     return status === 204
       ? new Response(null, { status })
       : Response.json(data, { status })
@@ -121,7 +127,7 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
 
 export function openApp(path: string) {
   const client = createAppClient({
-    VITE_SUPABASE_URL: url,
+    VITE_SUPABASE_URL: serverAddress(),
     VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_example',
   })
   const history = createMemoryHistory({ initialEntries: [path] })

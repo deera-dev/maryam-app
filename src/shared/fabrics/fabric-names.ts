@@ -1,7 +1,7 @@
 import type { StaffRole } from '@/shared/current-staff'
 import { formatNumber } from '@/shared/format'
 import { messages } from '@/shared/messages'
-import type { FabricUnit } from './fabric-requests'
+import type { FabricUnit } from './fabric-queries'
 
 export const fabricEditors: StaffRole[] = ['fabric_warehouse']
 export const fabricReaders: StaffRole[] = ['fabric_warehouse', 'cutting', 'finance']

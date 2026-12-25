@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 import { useClient } from '@/lib/supabase'
+import { getFabricStock } from '@/shared/fabrics/fabric-queries'
 import { Loading } from '@/shared/loading'
 import { messages } from '@/shared/messages'
 import { RetryMessage } from '@/shared/retry-message'
 import { FormField } from '@/shared/ui/form-field'
-import { getFabricStock } from './fabric-requests'
 import { readQuantities } from './receive-rules'
 
 const texts = messages.receiveFabric
