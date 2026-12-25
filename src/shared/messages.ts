@@ -1084,6 +1084,9 @@ export const messages = {
     checkRepayment: 'Paling banyak {amount}.',
     saveRepayment: 'Simpan potongan kasbon',
     repaymentSaved: 'Potongan kasbon disimpan',
+    repaymentsOf: 'Potong kasbon {people} pekerja',
+    owedAndWage: 'Sisa kasbon {owed}. Upahnya {wage}.',
+    repaymentTotal: 'Dipotong {amount}',
     items: 'Rincian',
     kinds: {
       card: 'Kartu jahit',

@@ -29,3 +29,13 @@ Enter hanya memilih kalau yang cocok tinggal satu. Kalau lebih, Enter pindah ke 
 - Penjahit di kartu selalu menang atas penjahit yang dipilih sekali tadi.
 - Namanya tampil di isian sebelum disimpan dan di pemberitahuan setelahnya. Pilihannya hilang saat layar ditutup.
 - Di laptop, nomor kartu langsung siap diketik atau diisi alat scan.
+
+## Upah dan kasbon
+| Kerjaan | Sebelum | Sekarang |
+|---|---|---|
+| Isi potongan kasbon mingguan | Tiap pekerja: buka namanya, ketik, simpan, kembali | Satu lembar berisi semua yang punya kasbon, simpan sekali |
+| Tandai upah sudah dibayar | Pilih akun kasnya tiap minggu | Akun terakhir sudah terisi, tinggal dicek |
+| Kasbon yang uangnya langsung dikasih | Pilih akun kasnya | Terisi sendiri kalau akun kasnya cuma satu |
+
+- Batas potongannya tetap sama: paling banyak sebesar sisa kasbon dan upah minggu itu.
+- Yang disimpan hanya angka yang diubah. Kalau di tengah jalan gagal, yang sudah tersimpan tetap tersimpan dan sisanya masih ada di isian.
