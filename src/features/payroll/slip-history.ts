@@ -1,0 +1,25 @@
+import { formatDay, formatRupiah } from '@/shared/format'
+import type { HistoryTables } from '@/shared/history/describe-history'
+import { messages } from '@/shared/messages'
+
+const texts = messages.payroll
+const showMoney = (value: unknown) => formatRupiah(Number(value))
+const showDay = (value: unknown) => formatDay(String(value))
+
+export const slipHistoryTables: HistoryTables = {
+  wage_payments: {
+    added: texts.locked,
+    removed: texts.unlocked,
+    voided: texts.unlocked,
+    columns: {
+      sewing_wage: { label: texts.sewingWage, show: showMoney },
+      additions: { label: texts.additions, show: showMoney },
+      deductions: { label: texts.deductions, show: showMoney },
+      new_advances: { label: texts.newAdvances, show: showMoney },
+      repayment: { label: texts.repayment, show: showMoney },
+      transfer_amount: { label: texts.transfer, show: showMoney },
+      paid_on: { label: texts.paidOn, show: showDay },
+      cash_account_id: { label: messages.purchase.cashAccount },
+    },
+  },
+}

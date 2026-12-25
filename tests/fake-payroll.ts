@@ -1,0 +1,187 @@
+import type { StaffRole } from '@/shared/current-staff'
+import { fakeMasters } from './fake-masters'
+import { openApp } from './fake-supabase'
+
+type Body = Record<string, unknown>
+
+const amounts = {
+  card_count: 2,
+  pieces: 15,
+  sewing_wage: 30_000,
+  additions: 3000,
+  deductions: 1000,
+  waiting_deductions: 0,
+  new_advances: 5000,
+}
+const account = {
+  has_account: true,
+  account_provider: 'Bank Contoh',
+  account_number: '000111222',
+  account_holder: 'Sari',
+}
+
+export function openPayroll(path: string, role: StaffRole = 'sewing', isOwner = false) {
+  const sari = { id: 'sari', code: '29', name: 'Sari', archived_at: null }
+  const server = fakeMasters('workers', [sari], { roles: [role], is_owner: isOwner })
+  const state = {
+    status: 'open',
+    repayment: 0,
+    owed: 25_000,
+    adjustment: 'waiting',
+    movementVoided: false,
+  }
+  const line = () => ({
+    ...amounts,
+    ...account,
+    line_id: state.status === 'open' ? 'sari' : 'slip',
+    worker_id: 'sari',
+    worker_code: '29',
+    worker_name: 'Sari',
+    wage_payment_id: state.status === 'open' ? null : 'slip',
+    document_number: state.status === 'open' ? null : 'NT-2612-0001',
+    status: state.status,
+    repayment: state.repayment,
+    balance_after: state.owed - state.repayment,
+    transfer_amount: 37_000 - state.repayment,
+    paid_on: state.status === 'paid' ? '2026-12-25' : null,
+  })
+  const slip = () => ({
+    ...line(),
+    id: 'slip',
+    brand_id: 'brand',
+    pays_on: '2026-12-26',
+    paid_by_name: 'Rina',
+    cash_account_name: 'Kas contoh',
+    created_at: '2026-12-25T03:00:00Z',
+    created_by_name: 'Rina',
+    voided_at: state.status === 'voided' ? '2026-12-25T07:20:00Z' : null,
+    voided_by_name: 'Rina',
+    void_reason: state.status === 'voided' ? 'Salah tingkat' : null,
+  })
+  const become = (changes: Partial<typeof state>) => () => {
+    Object.assign(state, changes)
+    return [null, 204]
+  }
+  Object.assign(server.state.answers, {
+    'GET /rest/v1/workers': (_: unknown, query: URLSearchParams) => [
+      query.get('id') ? { code: '29', name: 'Sari' } : [sari],
+    ],
+    'GET /rest/v1/cash_accounts': () => [
+      [{ id: 'cash', name: 'Kas contoh', archived_at: null }],
+    ],
+    'POST /rest/v1/rpc/list_payroll': ({ only_statuses, search }: Body) => {
+      const wanted = only_statuses as string[]
+      const isShown = wanted.length === 0 || wanted.includes(state.status)
+      const isFound = 'sari'.includes(String(search).toLowerCase())
+      return [state.status !== 'voided' && isShown && isFound ? [line()] : []]
+    },
+    'POST /rest/v1/rpc/list_pay_items': () => [
+      [
+        {
+          kind: 'card',
+          id: 'first',
+          day: '2026-12-24',
+          title: 'KJ-2612-0001',
+          detail: 'W-001-WLF Midi',
+          quantity: 15,
+          unit_wage: 2000,
+          amount: 30_000,
+          fits: true,
+        },
+        {
+          kind: 'defect',
+          id: 'fault',
+          day: '2026-12-24',
+          title: 'KJ-2612-0002',
+          detail: 'W-001-WLF Midi',
+          quantity: 20,
+          unit_wage: null,
+          amount: 40_000,
+          fits: false,
+        },
+      ],
+    ],
+    'POST /rest/v1/rpc/plan_repayment': ({ amount }: Body) =>
+      become({ repayment: Number(amount) })(),
+    'POST /rest/v1/rpc/close_payroll': () => {
+      state.status = 'unpaid'
+      return [1]
+    },
+    'POST /rest/v1/rpc/get_wage_payment': () => [[slip()]],
+    'POST /rest/v1/rpc/pay_wages': become({ status: 'paid' }),
+    'POST /rest/v1/rpc/undo_wage_paid': become({ status: 'unpaid' }),
+    'POST /rest/v1/rpc/void_wage_payment': become({ status: 'voided' }),
+    'POST /rest/v1/rpc/list_cash_advances': () => [
+      [
+        {
+          worker_id: 'sari',
+          worker_code: '29',
+          worker_name: 'Sari',
+          balance: state.owed,
+          last_moved_on: '2026-12-24',
+        },
+      ],
+    ],
+    'POST /rest/v1/rpc/get_cash_advance': () => [
+      [{ worker_code: '29', worker_name: 'Sari', balance: state.owed }],
+    ],
+    'POST /rest/v1/rpc/list_cash_advance_movements': () => [
+      [
+        {
+          id: 'repaid',
+          kind: 'repayment',
+          amount: 10_000,
+          balance: 25_000,
+          occurred_on: '2026-12-19',
+          document_number: null,
+          note: null,
+          cash_account_name: null,
+          wage_payment_id: 'slip',
+          slip_number: 'NT-2612-0001',
+          recorded_by_name: 'Rina',
+          voided_at: null,
+          void_reason: null,
+        },
+        {
+          id: 'lent',
+          kind: 'advance',
+          amount: 35_000,
+          balance: 35_000,
+          occurred_on: '2026-12-18',
+          document_number: 'KB-2612-0001',
+          note: 'Contoh',
+          cash_account_name: null,
+          wage_payment_id: null,
+          slip_number: null,
+          recorded_by_name: 'Rina',
+          voided_at: state.movementVoided ? '2026-12-25T07:20:00Z' : null,
+          void_reason: state.movementVoided ? 'Salah tulis' : null,
+        },
+      ],
+    ],
+    'POST /rest/v1/rpc/record_cash_advance': () => [null, 204],
+    'POST /rest/v1/rpc/void_cash_advance': become({ movementVoided: true }),
+    'POST /rest/v1/rpc/list_pay_adjustments': () => [
+      [
+        {
+          id: 'bonus',
+          worker_id: 'sari',
+          worker_code: '29',
+          worker_name: 'Sari',
+          direction: 'addition',
+          amount: 3000,
+          reason: 'Bonus rapi',
+          occurred_on: '2026-12-24',
+          status: state.adjustment,
+          wage_payment_id: null,
+          slip_number: null,
+          recorded_by_name: 'Rina',
+          void_reason: state.adjustment === 'voided' ? 'Salah orang' : null,
+        },
+      ],
+    ],
+    'POST /rest/v1/rpc/record_pay_adjustment': () => [null, 204],
+    'POST /rest/v1/rpc/void_pay_adjustment': become({ adjustment: 'voided' }),
+  })
+  return { server, state, user: openApp(path) }
+}

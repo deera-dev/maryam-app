@@ -19,6 +19,7 @@ test('staff see their own tasks and reach every page', async ({ page }, testInfo
     'Terima setor',
     'Kartu jahit',
     'Bayar upah',
+    'Kasbon',
     'Pekerja',
   ])
   await expect(page.getByText('Tidak ada yang menunggu')).toBeVisible()

@@ -17,6 +17,7 @@ const waitingTasks: Record<WaitingKind, TaskId> = {
   staff_approval: 'approveStaff',
   password_request: 'passwordRequests',
   deduction: 'deductions',
+  unpaid_wage: 'payWages',
   stock_count: 'stockCounts',
   incoming_delivery: 'deliveries',
   delivery_difference: 'deliveries',

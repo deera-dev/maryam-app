@@ -421,6 +421,13 @@ as $$
     and my_waiting_work.brand_id in (select private.owned_brand_ids())
   having count(*) > 0
   union all
+  select 'unpaid_wage'::public.waiting_kind, late.amount
+  from (
+    select private.count_late_wages(my_waiting_work.brand_id) as amount
+    where my_waiting_work.brand_id in (select private.brand_ids_with_role('{sewing}'))
+  ) as late
+  where late.amount > 0
+  union all
   select 'password_request'::public.waiting_kind, count(*)::integer
   from private.answerable_password_requests(my_waiting_work.brand_id, '{waiting}')
   having count(*) > 0
