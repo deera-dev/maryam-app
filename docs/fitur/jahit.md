@@ -13,15 +13,15 @@ Alur per tahap dengan serah terima:
 2. **[Default]** Penerimaan oleh penjahit dicatat oleh admin jahit (penjahit luar biasanya tidak punya akun).
 3. Saat penjahit setor, admin menekan **Terima**, isi jumlah setor per ukuran, dan jumlah reject beserta alasannya.
 4. Setiap alasan reject punya tanda **salah jahit** (misal jahitan miring, kancing lepas) atau **bukan salah jahit** (misal noda kain, salah potong). Tandanya diatur sekali oleh admin di daftar alasan reject (keputusan Denny, 20 Des 2026).
-5. Reject salah jahit dikembalikan ke penjahit untuk diperbaiki, lewat serah terima yang sama, dan dihitung lagi sebagai barang di penjahit. Saat disetor ulang dan lolos, barang itu dibayar.
-6. Reject bukan salah jahit tidak kembali ke penjahit. **[Default]** Barang ini dicatat sebagai reject akhir dan tidak masuk stok jual.
+5. Yang masih bisa diperbaiki dikembalikan ke penjahit yang sama, dan dihitung lagi sebagai barang di penjahit sampai diperiksa ulang. Perbaikan tidak menambah upah (keputusan Denny, 25 Des 2026).
+6. Yang rusak permanen dicatat sebagai reject akhir dan tidak masuk stok jual. Kalau penyebabnya salah jahit, muncul usulan potongan upah untuk diputuskan owner (4.7).
 7. Sisa di penjahit = dikirim + dikembalikan untuk diperbaiki − setor.
 
 Yang terlihat:
 - Posisi setiap potongan: di cutting, di penjahit mana, di finishing, di gudang.
 - Barang yang terlalu lama di penjahit muncul di daftar Menunggu owner. **[Default: batas hari diatur di pengaturan brand]**.
 
-Pemindaian label QR bisa ditambah nanti tanpa mengubah data. Bukan bagian dari cakupan sekarang.
+Setiap ikatan barang punya kartu jahit dengan QR. Setoran dicatat dengan memindai kartunya. Diambil dari Doubleco (`docs/keputusan/2026-12-25-pindahan-doubleco.md`).
 
 Tanpa geser ke samping: isian serahkan, setor, dan reject per ukuran di HP disusun ke bawah.
 
