@@ -52,6 +52,10 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
         ? { to: '/supplies/$supplyId', params: { supplyId } }
         : { to: '/supplies/new', search: { draft: id } },
     supply_purchase: (id) => ({ to: '/supplies/buy', search: { draft: id } }),
+    cutter: (id, cutterId) =>
+      cutterId
+        ? { to: '/settings/cutters/$cutterId', params: { cutterId } }
+        : { to: '/settings/cutters/new', search: { draft: id } },
     cash_account: (id, cashAccountId) =>
       cashAccountId
         ? { to: '/settings/cash-accounts/$cashAccountId', params: { cashAccountId } }

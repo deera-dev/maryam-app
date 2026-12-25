@@ -5,6 +5,7 @@ import {
   type RouterHistory,
 } from '@tanstack/react-router'
 import { readListSearch } from '@/shared/list/use-list-choices'
+import { cuttingRoutes } from './cutting-routes'
 import { materialRoutes } from './material-routes'
 import { HomePage } from './navigation/home-page'
 import { MenuPage } from './navigation/menu-page'
@@ -85,6 +86,7 @@ const routeTree = rootRoute.addChildren([
       }),
       ...materialRoutes,
       ...supplyRoutes,
+      ...cuttingRoutes,
       ...settingsRoutes,
     ]),
   ]),

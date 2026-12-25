@@ -16,6 +16,7 @@ const tables = {
   cash_accounts: 'cash_account',
   fabrics: 'fabric',
   supplies: 'supply',
+  cutters: 'cutter',
 }
 type Body = Record<string, never> & {
   search: string
