@@ -24,9 +24,9 @@ rugi reject per pcs = modal per pcs − (total modal / pcs hasil potong)
 Contoh dari surat kesepakatan (angka contoh): kancing Rp 180.000 dan alat lain untuk 220 pcs W-001-WLF menjadi Rp 3.000 per pcs. Modal W-001-WLF Rp 168.000 per pcs dari bahan, alat, upah, dan finishing.
 
 Pembagi modal adalah **jumlah pcs lolos**, dengan rincian rugi reject (keputusan Denny, 20 Des 2026):
-- Modal per pcs = total modal kode model / pcs lolos. Modal barang reject akhir (reject bukan salah jahit) ikut dibebankan ke pcs yang lolos.
+- Modal per pcs = total modal kode model / pcs lolos. Modal barang reject akhir ikut dibebankan ke pcs yang lolos.
 - Rincian modal menampilkan satu baris tambahan: berapa rupiah per pcs yang berasal dari reject. Contoh angka: dipotong 100 pcs, modal Rp 15.000.000, reject akhir 4 pcs. Modal per pcs Rp 156.250, di mana Rp 6.250 per pcs berasal dari reject.
-- Selama barang potongan itu belum selesai semua di finishing, modal per pcs memakai angka sementara (total modal / pcs hasil potong). **[Default]** Setelah semua selesai, angka menjadi final, dan untung barang yang sudah terjual dihitung ulang memakai angka final.
+- Selama barang potongan itu belum selesai semua di finishing, modal per pcs memakai angka sementara (total modal / pcs hasil potong). Sejak minggu 3 angka sementara berisi bahan dan alat, komponen lain menyusul bersama modulnya. **[Default]** Setelah semua selesai, angka menjadi final, dan untung barang yang sudah terjual dihitung ulang memakai angka final.
 - Laporan rugi reject per kode model, per penjahit, per penyebab, dan per supplier kain.
 
 Tampilan: daftar kode model dengan rincian tiap komponen, dan setiap angka bisa dibuka sampai ke asalnya (lot bahan, pembelian alat, setoran).

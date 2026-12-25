@@ -33,6 +33,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Alat masuk | `supply_lot` | Isi satu pembelian alat, dengan sisanya sendiri |
 | Sisa alat | `supply_stock` | Jumlah yang dibeli dikurangi yang sudah dipakai |
 | Cukup, menipis, habis | `supply_level`: `enough`, `low`, `used_up` | Menipis artinya sisa sudah sama dengan atau di bawah batas minimum |
+| Pemakaian alat | `supply_usage` | Alat yang dipakai untuk satu kode model |
 | Batas minimum | `supply.minimum_quantity` | Diisi per alat, boleh kosong |
 | Tukang potong | `cutter` | Orang yang memotong kain, bukan akun staf |
 | Inisial | `cutter.initials` | 1 atau 2 huruf di depan kode model, unik per brand |
@@ -45,8 +46,8 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Serahkan / Terima | `hand_over` / `receive` | Dua tekan saat barang pindah tahap |
 | Setor | `sewing_submission` | Penjahit mengembalikan barang yang sudah dijahit |
 | Reject | `reject` | Barang gagal cek, dicatat dengan alasan |
-| Salah jahit | `is_sewing_fault = true` | Penyebab reject dari penjahit. Barang diperbaiki dulu, dibayar setelah lolos |
-| Bukan salah jahit | `is_sewing_fault = false` | Penyebab reject dari kain atau potongan. Upah tetap dibayar |
+| Salah jahit | `is_sewing_fault = true` | Penyebab reject dari penjahit. Yang rusak permanen bisa dipotong dari upah kalau owner setuju |
+| Bukan salah jahit | `is_sewing_fault = false` | Penyebab reject dari kain atau potongan. Tidak dipotong dari upah |
 | Lolos | `passed` | Barang yang lulus cek finishing |
 | Finishing | `finishing` | Pekerjaan setelah jahit: buang benang, gosok, label, lipat, seri, pasang kancing, packing |
 | Pekerjaan finishing | `finishing_task` | Satu jenis kerja finishing dengan harga borongan per pcs |
@@ -57,9 +58,13 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Semi grosir | `semi_wholesale` | Kebanyakan jual per seri, kadang satuan |
 | Surat jalan | `delivery_note` | Dokumen kirim barang ke penjahit atau toko |
 | Upah | `wage` | Bayaran penjahit per pcs setor |
+| Tingkat upah | `wage_level`: `easy`, `medium`, `hard` | Kesulitan menjahit satu model. Tampil sebagai S, M, L. Bukan ukuran baju |
+| Tarif upah | `wage_rate` | Upah per pcs untuk satu tingkat, berlaku mulai tanggal tertentu |
+| Tempat jahit luar, CMT | `sewing_workshop` | Usaha jahit lain yang ikut menjahit potongan, dengan harga sendiri. Tidak ikut gajian Sabtu |
 | Kasbon | `cash_advance` | Pinjaman penjahit atau staf, dipotong saat upah atau gaji |
 | Gaji | `salary` | Bayaran staf: pokok, tunjangan, potongan |
 | HPP / modal per pcs | `cogs` / `unit_cost` | Biaya membuat satu pcs: bahan, alat, upah jahit, puring dan bordir, finishing |
+| Modal sementara | `product_model_cost` | Modal bahan dan alat satu kode model dibagi pcs hasil potong, sebelum upah dan finishing dihitung |
 | Rugi reject | `reject_loss` | Bagian modal per pcs yang berasal dari barang reject akhir |
 | Nomor dokumen / awalan | `document_number` / `document_prefix` | Misal SJ-2612-0001. Jenisnya `delivery_note`, `receipt`, `payment_slip`, `purchase` |
 | Buku mutasi | `ledger`, tabel berakhiran `_movements` | Tabel yang mencatat setiap kejadian sebagai satu baris |

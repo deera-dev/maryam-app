@@ -1,5 +1,5 @@
 import type { AppClient } from '@/lib/supabase'
-import { getFabric } from './fabric-requests'
+import { getFabric } from '@/shared/fabrics/fabric-queries'
 import { type FabricInput, newColorway } from './fabric-rules'
 
 export async function loadFabric(

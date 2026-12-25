@@ -4,11 +4,13 @@ import { useCurrentStaff } from '@/shared/current-staff'
 import type { NameList } from './name-lists'
 
 type Choice = { id: string; name: string; archived_at: string | null }
-export type ChoiceTable = NameList | 'suppliers' | 'cash_accounts'
+export type ChoiceTable = NameList | 'suppliers' | 'cash_accounts' | 'cutters' | 'fabrics'
 
 const cacheKeys: Partial<Record<ChoiceTable, string>> = {
   suppliers: 'suppliers',
   cash_accounts: 'cash_accounts',
+  cutters: 'cutters',
+  fabrics: 'fabrics',
 }
 
 export function useChoices(table: ChoiceTable) {

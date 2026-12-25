@@ -2,6 +2,8 @@ import { Link } from '@tanstack/react-router'
 import { Plus } from 'lucide-react'
 import { useClient } from '@/lib/supabase'
 import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
+import { fabricEditors, fabricName, fabricReaders } from '@/shared/fabrics/fabric-names'
+import { listFabrics } from '@/shared/fabrics/fabric-queries'
 import { formatNumber } from '@/shared/format'
 import { ListScreen } from '@/shared/list/list-screen'
 import { toOptions } from '@/shared/list/to-options'
@@ -11,8 +13,6 @@ import { RoleOnly } from '@/shared/records/role-only'
 import { statusFilter } from '@/shared/records/status-filter'
 import { inUse, useChoices } from '@/shared/records/use-choices'
 import { Button } from '@/shared/ui/button'
-import { fabricEditors, fabricName, fabricReaders } from './fabric-names'
-import { listFabrics } from './fabric-requests'
 
 const texts = messages.fabric
 

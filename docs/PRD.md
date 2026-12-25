@@ -177,7 +177,8 @@ Selesai kalau bahan masuk tercatat per lot, sisa bahan terlihat, dan tempo masuk
 Dipakai: admin produksi. Minggu 2.
 
 - Catat pembelian alat: nama alat, jumlah, satuan, total harga, supplier, tanggal, tunai atau tempo. Satu pembelian berisi satu alat **[Default]**.
-- Catat pemakaian alat per kode model, misal benang untuk W-001-WLF. Dibuat bersama kode model di minggu 3.
+- Catat pemakaian alat per kode model, misal benang untuk W-001-WLF. Beberapa alat bisa dicatat sekaligus untuk satu kode model. Dicatat admin dan owner **[Default]**.
+- Pemakaian yang salah dibatalkan dengan alasan, aturannya sama dengan pembelian. Potongan yang dibatalkan mengembalikan alatnya juga.
 - Sisa alat. Alat ditandai Menipis kalau sisanya sudah sampai batas minimum, dan Habis kalau nol **[Default: batas minimum diisi per alat, boleh kosong]**.
 - Modal alat per kode model.
 
@@ -246,9 +247,9 @@ rugi reject per pcs = modal per pcs − (total modal / pcs hasil potong)
 Contoh dari surat kesepakatan (angka contoh): kancing Rp 180.000 dan alat lain untuk 220 pcs W-001-WLF menjadi Rp 3.000 per pcs. Modal W-001-WLF Rp 168.000 per pcs dari bahan, alat, upah, dan finishing.
 
 Pembagi modal adalah **jumlah pcs lolos**, dengan rincian rugi reject (keputusan Denny, 20 Des 2026):
-- Modal per pcs = total modal kode model / pcs lolos. Modal barang reject akhir (reject bukan salah jahit) ikut dibebankan ke pcs yang lolos.
+- Modal per pcs = total modal kode model / pcs lolos. Modal barang reject akhir ikut dibebankan ke pcs yang lolos.
 - Rincian modal menampilkan satu baris tambahan: berapa rupiah per pcs yang berasal dari reject. Contoh angka: dipotong 100 pcs, modal Rp 15.000.000, reject akhir 4 pcs. Modal per pcs Rp 156.250, di mana Rp 6.250 per pcs berasal dari reject.
-- Selama barang potongan itu belum selesai semua di finishing, modal per pcs memakai angka sementara (total modal / pcs hasil potong). **[Default]** Setelah semua selesai, angka menjadi final, dan untung barang yang sudah terjual dihitung ulang memakai angka final.
+- Selama barang potongan itu belum selesai semua di finishing, modal per pcs memakai angka sementara (total modal / pcs hasil potong). Sejak minggu 3 angka sementara berisi bahan dan alat, komponen lain menyusul bersama modulnya. **[Default]** Setelah semua selesai, angka menjadi final, dan untung barang yang sudah terjual dihitung ulang memakai angka final.
 - Laporan rugi reject per kode model, per penjahit, per penyebab, dan per supplier kain.
 
 Tampilan: daftar kode model dengan rincian tiap komponen, dan setiap angka bisa dibuka sampai ke asalnya (lot bahan, pembelian alat, setoran).
@@ -266,15 +267,15 @@ Alur per tahap dengan serah terima:
 2. **[Default]** Penerimaan oleh penjahit dicatat oleh admin jahit (penjahit luar biasanya tidak punya akun).
 3. Saat penjahit setor, admin menekan **Terima**, isi jumlah setor per ukuran, dan jumlah reject beserta alasannya.
 4. Setiap alasan reject punya tanda **salah jahit** (misal jahitan miring, kancing lepas) atau **bukan salah jahit** (misal noda kain, salah potong). Tandanya diatur sekali oleh admin di daftar alasan reject (keputusan Denny, 20 Des 2026).
-5. Reject salah jahit dikembalikan ke penjahit untuk diperbaiki, lewat serah terima yang sama, dan dihitung lagi sebagai barang di penjahit. Saat disetor ulang dan lolos, barang itu dibayar.
-6. Reject bukan salah jahit tidak kembali ke penjahit. **[Default]** Barang ini dicatat sebagai reject akhir dan tidak masuk stok jual.
+5. Yang masih bisa diperbaiki dikembalikan ke penjahit yang sama, dan dihitung lagi sebagai barang di penjahit sampai diperiksa ulang. Perbaikan tidak menambah upah (keputusan Denny, 25 Des 2026).
+6. Yang rusak permanen dicatat sebagai reject akhir dan tidak masuk stok jual. Kalau penyebabnya salah jahit, muncul usulan potongan upah untuk diputuskan owner (4.7).
 7. Sisa di penjahit = dikirim + dikembalikan untuk diperbaiki − setor.
 
 Yang terlihat:
 - Posisi setiap potongan: di cutting, di penjahit mana, di finishing, di gudang.
 - Barang yang terlalu lama di penjahit muncul di daftar Menunggu owner. **[Default: batas hari diatur di pengaturan brand]**.
 
-Pemindaian label QR bisa ditambah nanti tanpa mengubah data. Bukan bagian dari cakupan sekarang.
+Setiap ikatan barang punya kartu jahit dengan QR. Setoran dicatat dengan memindai kartunya. Diambil dari Doubleco (`docs/keputusan/2026-12-25-pindahan-doubleco.md`).
 
 Selesai kalau posisi setiap potongan terlihat dan sisa di tiap penjahit benar.
 
@@ -282,11 +283,12 @@ Selesai kalau posisi setiap potongan terlihat dan sisa di tiap penjahit benar.
 
 Dipakai: admin produksi. Minggu 5.
 
-- Upah dihitung otomatis dari setoran, tergantung penyebab reject (keputusan Denny, 20 Des 2026):
-  - Barang lolos dibayar.
-  - Reject bukan salah jahit (noda kain, salah potong) tetap dibayar.
-  - Reject salah jahit tidak dibayar dulu. Barang dikembalikan untuk diperbaiki dan dibayar saat setor ulang dan lolos.
-- **[Default]** Kalau reject salah jahit baru ketahuan di finishing: barang dikembalikan ke penjahit lewat serah terima. Kalau upahnya belum dibayar, barang itu tidak masuk upah. Kalau sudah dibayar, upahnya dipotong di periode berikutnya dan dibayar lagi saat lolos setelah diperbaiki.
+- Upah dihitung otomatis dari kartu yang disetor, ikut cara Doubleco (keputusan Denny, 25 Des 2026, menggantikan keputusan 20 Des 2026):
+  - Kartu yang sudah disetor dibayar penuh Sabtu itu, walau belum diperiksa.
+  - Rusak yang masih bisa diperbaiki kembali ke penjahit yang sama, tanpa tambahan upah.
+  - Rusak permanen karena salah jahit jadi usulan potongan: jumlah rusak × upah di kartu. Owner memutuskan dipotong atau tidak. Yang dipotong masuk gajian berikutnya.
+  - **[Default]** Rusak permanen yang bukan salah jahit (noda kain, salah potong) tidak jadi usulan potongan.
+- Rusak yang baru ketahuan di finishing memakai aturan yang sama, walau upahnya sudah dibayar.
 - Laporan reject per penyebab dan per penjahit, supaya om bisa melihat misalnya banyak masalah dari kain supplier tertentu.
 - Upah borongan (penjahit dan finishing) dibayar mingguan, setiap Sabtu (keputusan Denny, 20 Des 2026). **[Default]** Hari tutup upah bisa diganti di pengaturan brand.
 - **[Saran]** Pengaman: setiap setoran dan hasil kerja hanya bisa dibayar tepat sekali, karena saat dibayar barisnya ditandai dengan nomor nota upah. Kalau ada yang perlu dibayar sebelum Sabtu, admin tetap bisa membayar lebih awal. Aplikasi mengambil semua setoran yang belum dibayar sampai hari itu, dan sisanya masuk ke Sabtu berikutnya.
@@ -308,8 +310,8 @@ Dipakai: admin produksi. Minggu 5.
   - Owner selalu diberi tahu: setiap tambahan, potongan, dan pembatalan manual mengirim notifikasi bel ke owner. **[Default]** Ringkasan harian lewat notifikasi menyebut jumlah dan total tambahan manual hari itu. Owner punya daftar "Tambahan dan potongan manual" dengan cari, filter (orang, jenis, pencatat, tanggal), dan urutkan.
 
 ```
-upah periode     = Σ ((lolos + reject bukan salah jahit) × upah per pcs kode model)
-dibayar          = upah periode + Σ tambahan manual − Σ potongan manual − potongan kasbon
+upah periode     = Σ (pcs di kartu yang disetor × upah per pcs di kartu)
+dibayar          = upah periode + Σ tambahan manual − Σ potongan manual − Σ potongan rusak yang disetujui owner − potongan kasbon
 sisa kasbon      = Σ kasbon − Σ potongan − Σ pelunasan
 ```
 
@@ -334,7 +336,7 @@ Alur:
 1. **Terima** setoran dari jahit (jumlah per ukuran).
 2. Catat hasil kerja: pilih kode model, pekerjaan, pekerja, dan jumlah pcs. Satu pekerja boleh mengerjakan beberapa pekerjaan, dan satu pekerjaan di satu kode model boleh dibagi ke beberapa pekerja. **[Default]** dicatat oleh staf finishing atau ketua finishing, bukan oleh tiap pekerja.
 3. **[Default]** Aplikasi menolak jumlah pcs per pekerjaan yang melebihi jumlah yang diterima finishing untuk kode model itu.
-4. Catat lolos dan reject beserta alasannya. Reject salah jahit dikembalikan ke penjahit sesuai 4.6.
+4. Catat lolos dan reject beserta alasannya. Yang bisa diperbaiki dikembalikan ke penjahit sesuai 4.6.
 5. **Serahkan** ke gudang barang jadi. Gudang menekan **Terima**, dan barang lolos masuk stok.
 
 Upah finishing:
@@ -603,7 +605,7 @@ Detail tabel ada di `docs/model-data.md`.
 | Modal bahan per pcs (sementara, saat potong) | Σ (pemakaian × harga lot asal) / pcs hasil potong |
 | Modal per pcs | (bahan + alat + upah jahit + puring/bordir + finishing) / pcs lolos |
 | Rugi reject per pcs | modal per pcs − total modal / pcs hasil potong |
-| Upah periode | Σ ((lolos + reject bukan salah jahit) × upah per pcs) |
+| Upah periode | Σ (pcs di kartu yang disetor × upah per pcs di kartu) |
 | Upah finishing | Σ (pcs dikerjakan × tarif pekerjaan) |
 | Finishing per pcs | total upah finishing kode model / pcs lolos |
 | Upah dibayar | upah periode + tambahan manual − potongan manual − potongan kasbon |
@@ -905,5 +907,5 @@ Kriteria khusus tiap modul ada di akhir bagian 4.1 sampai 4.14.
 
 Tidak ada lagi hal besar yang menunggu keputusan. Sisa tanda **[Default]** adalah rincian kecil yang boleh dipakai apa adanya.
 
-Sudah diputuskan: upah barang reject tergantung penyebab (4.7); modal per pcs dibagi ke pcs lolos dengan rincian rugi reject (4.5); biaya finishing dari upah borongan per pekerjaan (4.8); upah borongan tiap Sabtu dan gaji karyawan bulanan (4.7, 4.13); saldo kas dipisah per akun (4.12); satu seri = satu pcs tiap warna dalam satu ukuran, dengan harga seri per model yang boleh kosong (4.10); tarif finishing dasar dengan tarif khusus per model (4.8).
+Sudah diputuskan: kartu yang disetor dibayar penuh, dan rusak permanen dipotong kalau owner setuju (4.7); modal per pcs dibagi ke pcs lolos dengan rincian rugi reject (4.5); biaya finishing dari upah borongan per pekerjaan (4.8); upah borongan tiap Sabtu dan gaji karyawan bulanan (4.7, 4.13); saldo kas dipisah per akun (4.12); satu seri = satu pcs tiap warna dalam satu ukuran, dengan harga seri per model yang boleh kosong (4.10); tarif finishing dasar dengan tarif khusus per model (4.8).
 

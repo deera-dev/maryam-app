@@ -58,6 +58,45 @@ for each row execute function private.write_audit_log();
 create trigger write_audit_log after insert or update or delete on public.wage_rates
 for each row execute function private.write_audit_log('sewing_workshop_id');
 
+create or replace view private.record_names as
+  select id, coalesce(full_name, username) as name from public.staff
+  union all
+  select id, name from public.brands
+  union all
+  select id, name from public.locations
+  union all
+  select id, name from public.sizes
+  union all
+  select id, name from public.suppliers
+  union all
+  select id, name from public.cash_accounts
+  union all
+  select id, name from public.fabric_types
+  union all
+  select id, name from public.colors
+  union all
+  select id, name from public.supply_types
+  union all
+  select id, concat_ws(' ', vendor_code, name) from public.fabrics
+  union all
+  select colorways.id, concat_ws(' ', colorways.code, colors.name)
+  from public.fabric_colorways as colorways
+  join public.colors on colors.id = colorways.color_id
+  union all
+  select id, name from public.supplies
+  union all
+  select id, name from public.cutters
+  union all
+  select id, name from public.fiscal_periods
+  union all
+  select id, code from public.product_models
+  union all
+  select id, code from public.fabric_lots
+  union all
+  select id, name from public.workers
+  union all
+  select id, name from public.sewing_workshops;
+
 insert into private.draft_forms (form_name) values ('sewing_workshop'), ('wage_rates'), ('workshop_rates');
 
 create function public.save_sewing_workshop(

@@ -20,6 +20,7 @@ export type FormName =
   | 'sewing_workshop'
   | 'wage_rates'
   | 'workshop_rates'
+  | 'cutting'
 export type DraftContent = Record<string, string>
 export type DraftTarget = {
   brandId: string

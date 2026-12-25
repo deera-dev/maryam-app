@@ -33,10 +33,23 @@ Menyalin harga dan foto dibuat bersama modulnya, karena harga jual dan tempat me
 - Potongan yang salah dibatalkan, lalu dicatat ulang, sama seperti pembelian. Aturan 15 menit dan izin Batalkan transaksi juga sama. Kainnya kembali ke sisa.
 - Pembelian yang kainnya sudah dipotong tidak bisa dibatalkan sebelum potongannya dibatalkan.
 
-## Modal bahan
+## Layar
 
-- Modal bahan per pcs = jumlah (pemakaian × harga lot) dibagi pcs hasil potong, dibulatkan ke rupiah. Hitungannya di `private.product_model_costs`.
-- Angkanya sementara. Angka akhir dibagi pcs lolos setelah finishing (PRD 4.5).
+- Catat potong di `/cutting`, daftar kode model di `/models`. Tombol "Model baru" di menu diganti "Model dan potongan", karena kode model lahir dari mencatat potong.
+- Pembagian lot, kekurangan kain, dan kode model yang akan dipakai dihitung database (`preview_cutting`) selama formulir diisi, supaya sama dengan yang disimpan.
+
+## Pemakaian alat
+
+- Satu formulir untuk satu kode model, bisa berisi beberapa alat. Setiap alat jadi satu baris `supply_usages`, jadi alat yang salah bisa dibatalkan sendiri.
+- **[Default]** Pembelian paling lama dipakai dulu, dan tidak bisa dipilih sendiri seperti lot kain. Alasannya, alat dari dua pembelian tidak bisa dibedakan.
+- **[Default]** Dicatat admin dan owner, karena tukang potong dan gudang bahan tidak melihat alat. Pilihan lain: staf jahit atau finishing mencatat sendiri setelah modulnya ada.
+- Membatalkan potongan mengembalikan alatnya juga, tanpa membatalkan pemakaiannya satu per satu.
+- Pembelian alat yang sudah dipakai tidak bisa dibatalkan sebelum pemakaiannya dibatalkan.
+
+## Modal sementara
+
+- Modal per pcs = jumlah (pemakaian kain × harga lot) + jumlah (pemakaian alat × harga pembeliannya), dibagi pcs hasil potong, dibulatkan ke rupiah. Hitungannya di `private.product_model_costs`, dikirim lewat `get_product_model_cost` hanya ke yang boleh melihat modal.
+- Angkanya sementara. Upah jahit, puring dan bordir, serta finishing belum masuk. Angka akhir dibagi pcs lolos setelah finishing (PRD 4.5).
 
 ## Siapa boleh apa
 
@@ -47,6 +60,8 @@ Menyalin harga dan foto dibuat bersama modulnya, karena harga jual dan tempat me
 | Tukang potong, gudang bahan | Ya | Ya | Ya | Tidak | Butuh izin Lihat modal |
 | Keuangan | Ya | Ya | Tidak | Tidak | Butuh izin Lihat modal |
 | Lainnya | Ya | Tidak | Tidak | Tidak | Butuh izin Lihat modal |
+
+Pemakaian alat hanya dilihat owner, admin, dan keuangan.
 
 **[Default]** Gudang bahan boleh mencatat potong. Tombol "Catat pemakaian" di contoh peran PRD diganti Catat potong, karena bahan hanya keluar lewat potongan.
 
