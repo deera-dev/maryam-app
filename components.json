@@ -5,7 +5,7 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "src/app/gaya.css",
+    "css": "src/app/styles.css",
     "baseColor": "neutral",
     "cssVariables": true
   },

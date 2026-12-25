@@ -4,24 +4,24 @@ import {
   createRouter,
   type RouterHistory,
 } from '@tanstack/react-router'
-import { AdaMasalah, Beranda, TidakAda } from './halaman'
-import { TataLetak } from './tata-letak'
+import { Layout } from './layout'
+import { ErrorPage, HomePage, NotFoundPage } from './pages'
 
-const akar = createRootRoute({ component: TataLetak })
+const rootRoute = createRootRoute({ component: Layout })
 
-const beranda = createRoute({
-  getParentRoute: () => akar,
+const homeRoute = createRoute({
+  getParentRoute: () => rootRoute,
   path: '/',
-  component: Beranda,
+  component: HomePage,
 })
 
-const pohon = akar.addChildren([beranda])
+const routeTree = rootRoute.addChildren([homeRoute])
 
-export function buatRouter(history?: RouterHistory) {
+export function createAppRouter(history?: RouterHistory) {
   return createRouter({
-    routeTree: pohon,
-    defaultNotFoundComponent: TidakAda,
-    defaultErrorComponent: AdaMasalah,
+    routeTree,
+    defaultNotFoundComponent: NotFoundPage,
+    defaultErrorComponent: ErrorPage,
     scrollRestoration: true,
     ...(history ? { history } : {}),
   })
@@ -29,6 +29,6 @@ export function buatRouter(history?: RouterHistory) {
 
 declare module '@tanstack/react-router' {
   interface Register {
-    router: ReturnType<typeof buatRouter>
+    router: ReturnType<typeof createAppRouter>
   }
 }

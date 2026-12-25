@@ -3,10 +3,10 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { loadEnv } from 'vite'
 import { defineConfig } from 'vitest/config'
-import { tolakKunciRahasia } from './src/lib/env'
+import { assertPublishableKey } from './src/lib/env'
 
 export default defineConfig(({ mode }) => {
-  tolakKunciRahasia(loadEnv(mode, process.cwd()).VITE_SUPABASE_PUBLISHABLE_KEY)
+  assertPublishableKey(loadEnv(mode, process.cwd()).VITE_SUPABASE_PUBLISHABLE_KEY)
   return {
     plugins: [react(), tailwindcss()],
     resolve: {
@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => {
     test: {
       environment: 'jsdom',
       include: ['src/**/*.test.{ts,tsx}'],
-      setupFiles: ['./tests/siapkan.ts'],
+      setupFiles: ['./tests/setup.ts'],
       coverage: {
         include: ['src/**/*.{ts,tsx}'],
         exclude: ['src/main.tsx', 'src/**/*.test.{ts,tsx}'],

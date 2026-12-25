@@ -1,15 +1,15 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Aplikasi } from '@/app/aplikasi'
-import { bacaEnv } from '@/lib/env'
-import '@/app/gaya.css'
+import { App } from '@/app/app'
+import { parseEnv } from '@/lib/env'
+import '@/app/styles.css'
 
-const akar = document.getElementById('root')
+const container = document.getElementById('root')
 
-if (akar) {
-  createRoot(akar).render(
+if (container) {
+  createRoot(container).render(
     <StrictMode>
-      <Aplikasi env={bacaEnv(import.meta.env)} />
+      <App env={parseEnv(import.meta.env)} />
     </StrictMode>,
   )
 }

@@ -31,7 +31,7 @@ export function Button({
   type = 'button',
   ...props
 }: ButtonProps) {
-  const kelas = cn(buttonVariants({ variant, size }), className)
-  if (asChild) return <Slot.Root className={kelas} {...props} />
-  return <button type={type} className={kelas} {...props} />
+  const classes = cn(buttonVariants({ variant, size }), className)
+  if (asChild) return <Slot.Root className={classes} {...props} />
+  return <button type={type} className={classes} {...props} />
 }

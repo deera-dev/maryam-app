@@ -1,34 +1,34 @@
 import { describe, expect, it } from 'vitest'
-import { bacaEnv, tolakKunciRahasia } from './env'
+import { assertPublishableKey, parseEnv } from './env'
 
-const lengkap = {
+const valid = {
   VITE_SUPABASE_URL: 'http://127.0.0.1:54321',
-  VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_contoh',
+  VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_example',
 }
 
-describe('bacaEnv', () => {
-  it('mengembalikan isi yang lengkap', () => {
-    expect(bacaEnv({ ...lengkap, MODE: 'test' })).toEqual(lengkap)
+describe('parseEnv', () => {
+  it('returns complete settings', () => {
+    expect(parseEnv({ ...valid, MODE: 'test' })).toEqual(valid)
   })
 
   it.each([
-    ['alamat kosong', { ...lengkap, VITE_SUPABASE_URL: '' }],
-    ['alamat bukan web', { ...lengkap, VITE_SUPABASE_URL: 'javascript:alert(1)' }],
-    ['kunci kosong', { ...lengkap, VITE_SUPABASE_PUBLISHABLE_KEY: '' }],
-    ['kunci rahasia', { ...lengkap, VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_secret_contoh' }],
-    ['kunci lama', { ...lengkap, VITE_SUPABASE_PUBLISHABLE_KEY: 'eyJcontoh' }],
-    ['tidak diisi', {}],
-  ])('menolak %s', (_nama, isi) => {
-    expect(bacaEnv(isi)).toBeNull()
+    ['an empty URL', { ...valid, VITE_SUPABASE_URL: '' }],
+    ['a non-web URL', { ...valid, VITE_SUPABASE_URL: 'javascript:alert(1)' }],
+    ['an empty key', { ...valid, VITE_SUPABASE_PUBLISHABLE_KEY: '' }],
+    ['a secret key', { ...valid, VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_secret_example' }],
+    ['a legacy key', { ...valid, VITE_SUPABASE_PUBLISHABLE_KEY: 'eyJexample' }],
+    ['missing settings', {}],
+  ])('rejects %s', (_name, source) => {
+    expect(parseEnv(source)).toBeNull()
   })
 })
 
-describe('tolakKunciRahasia', () => {
-  it.each(['sb_secret_contoh', 'eyJcontoh'])('menghentikan build untuk %s', (kunci) => {
-    expect(() => tolakKunciRahasia(kunci)).toThrow('sb_publishable_')
+describe('assertPublishableKey', () => {
+  it.each(['sb_secret_example', 'eyJexample'])('stops the build for %s', (key) => {
+    expect(() => assertPublishableKey(key)).toThrow('sb_publishable_')
   })
 
-  it.each([undefined, '', 'sb_publishable_contoh'])('membiarkan %s', (kunci) => {
-    expect(() => tolakKunciRahasia(kunci)).not.toThrow()
+  it.each([undefined, '', 'sb_publishable_example'])('allows %s', (key) => {
+    expect(() => assertPublishableKey(key)).not.toThrow()
   })
 })

@@ -17,5 +17,5 @@ Versi dikunci di `pnpm-lock.yaml`. Dependabot mengusulkan versi baru setiap ming
 **Catatan:**
 - supabase-js dan Supabase CLI dipasang di PR yang pertama memakainya.
 - exceljs belum dipasang. Rilis terakhirnya Oktober 2023, jadi penggantinya dibandingkan dulu di minggu 2.
-- Batas 200 baris per file dijaga Biome. `src/shared/teks.ts` dikecualikan karena semua teks layar ada di sana.
+- Batas 200 baris per file dijaga Biome. `src/shared/messages.ts` dikecualikan karena semua teks layar ada di sana.
 - Halaman contoh memakai warna netral sementara. Arah desain dipilih Denny di PR 5.

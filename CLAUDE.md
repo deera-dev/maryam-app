@@ -13,13 +13,13 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 - Cek semua: `pnpm check` (tipe, Biome, tes, build)
 - Tes: `pnpm test`, `pnpm test:e2e`, `pnpm test:db`
 - Tipe database: `pnpm db:types`
-- Migrasi baru: `supabase migration new <nama>`
+- Migrasi baru: `supabase migration new <name>`
 
 ## Peta folder
 - `src/app` router, layout, menu per peran
 - `src/brand` baca subdomain, muat pengaturan brand
-- `src/features/<fitur>` satu folder per fitur. Fitur tidak saling impor.
-- `src/shared` komponen, format, helper PDF dan Excel, `teks.ts`
+- `src/features/<feature>` satu folder per fitur, nama Inggris sesuai `docs/glossary.md`. Fitur tidak saling impor.
+- `src/shared` komponen, format, helper PDF dan Excel, `messages.ts`
 - `src/lib` klien Supabase, tipe hasil generate
 - `supabase/migrations` `supabase/functions` `supabase/tests` `supabase/seed.sql`
 - `tests/e2e` Playwright
@@ -28,14 +28,21 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 - Semua tabel usaha wajib `brand_id NOT NULL` + RLS + indeks `brand_id` + `created_at`, `created_by`.
 - Tidak ada nama brand di kode. Beda perilaku lewat pengaturan atau saklar fitur di tabel brand.
 - Subdomain hanya memilih brand. Keamanan dari RLS.
-- Nomor dokumen dan kode model unik per brand. Ukuran dibaca dari tabel `ukuran`.
+- Nomor dokumen dan kode model unik per brand. Ukuran dibaca dari tabel `sizes`.
 - Fitur baru dites dengan dua brand contoh.
 
 ## Data
 - Stok, kas, kasbon: buku mutasi. Saldo dihitung, tidak diubah tangan.
-- Satu kejadian usaha = satu RPC dalam satu transaksi. Simpan `sumber_tipe`, `sumber_id`.
+- Satu kejadian usaha = satu RPC dalam satu transaksi. Simpan `source_type`, `source_id`.
 - Uang `bigint` rupiah. Yard `numeric(12,2)`. Waktu `timestamptz`, tampil WIB.
 - Master dihapus = arsip. Transaksi dibatalkan dengan alasan, tidak dihapus.
+
+## Bahasa
+- Semua yang teknis bahasa Inggris: folder, file, variabel, fungsi, tes, tabel, kolom, RPC, nilai status, nama cek CI.
+- Bahasa Indonesia hanya untuk teks yang dilihat pemakai dan isi `docs/`.
+- Satu istilah usaha punya satu nama Inggris di `docs/glossary.md`. Istilah baru ditambahkan di sana dulu, baru dipakai di kode.
+- Kunci di `messages.ts` bahasa Inggris, isinya bahasa Indonesia.
+- Tabel: snake_case dan jamak (`sale_items`). Kolom: snake_case dan tunggal. RPC: kata kerja di depan (`record_sale`).
 
 ## Kode
 - Semua logika dan rumus di database. Frontend ambil data, tampilkan, validasi ringan.
@@ -93,10 +100,10 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 - Hindari tampilan generik dan pola buatan AI.
 
 ## Teks di layar
-- Semua teks di `src/shared/teks.ts`, istilah sesuai `docs/glossary.md`.
+- Semua teks di `src/shared/messages.ts`, istilah sesuai `docs/glossary.md`.
 - Satu kata kerja per tombol: Simpan, Kirim, Bayar, Batal.
 - Pesan error: bahasa Indonesia sangat sederhana, apa yang terjadi + apa yang dilakukan, tanpa kode atau istilah teknis. Contoh: "Stok standar tinggal 3. Kurangi jumlahnya."
-- Error database dan jaringan diubah ke kalimat biasa di satu tempat. Detail teknis hanya ke `log_error`.
+- Error database dan jaringan diubah ke kalimat biasa di satu tempat. Detail teknis hanya ke `error_logs`.
 - Isian tidak hilang saat error. Kalau belum tersimpan, bilang belum tersimpan.
 
 ## Tanpa geser ke samping
@@ -113,7 +120,7 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 ## Draf
 - Setiap formulir simpan draf otomatis. Buka lagi = lanjut draf, ada tombol Mulai baru.
 - Draf tidak pernah mengubah stok, kas, kasbon, HPP, laporan, atau nomor dokumen.
-- Draf di tabel `draf_form`, bisa dibuka staf yang perannya boleh membuka fitur itu. Kolom rahasia ikut izin. Tidak ada draf di localStorage.
+- Draf di tabel `form_drafts`, bisa dibuka staf yang perannya boleh membuka fitur itu. Kolom rahasia ikut izin. Tidak ada draf di localStorage.
 - Satu orang mengisi dalam satu waktu: tanda "Sedang diisi oleh" dan tombol Ambil alih.
 - Tanpa kata sandi dan kode verifikasi di draf. Satu komponen draf dipakai ulang di semua formulir.
 
@@ -130,7 +137,7 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 - Jangan pernah menulis "kasir offline" atau menjanjikan jalan tanpa internet.
 
 ## Git dan rilis
-- Branch: `main` (production), `dev`, `fitur/<nama>`.
+- Branch: `main` (production), `dev`, `feat/<name>`, `fix/<name>`, `docs/<name>`. Judul commit dan PR bahasa Inggris, isi PR bahasa Indonesia untuk Denny.
 - Merge hanya kalau tipe, lint, tes, tes RLS, build lolos. Squash merge.
 - Rilis ke main di luar jam sibuk toko, catat di `CHANGELOG.md`.
 - Setiap PR memperbarui docs kalau alur atau tabel berubah.

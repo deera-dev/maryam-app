@@ -1,23 +1,21 @@
 import { z } from 'zod'
 
-const kunciPublik = z.string().startsWith('sb_publishable_')
+const publishableKey = z.string().startsWith('sb_publishable_')
 
-const skemaEnv = z.object({
+const envSchema = z.object({
   VITE_SUPABASE_URL: z.url({ protocol: /^https?$/ }),
-  VITE_SUPABASE_PUBLISHABLE_KEY: kunciPublik,
+  VITE_SUPABASE_PUBLISHABLE_KEY: publishableKey,
 })
 
-export type Env = z.infer<typeof skemaEnv>
+export type Env = z.infer<typeof envSchema>
 
-export function bacaEnv(sumber: unknown): Env | null {
-  const hasil = skemaEnv.safeParse(sumber)
-  return hasil.success ? hasil.data : null
+export function parseEnv(source: unknown): Env | null {
+  const result = envSchema.safeParse(source)
+  return result.success ? result.data : null
 }
 
-export function tolakKunciRahasia(kunci: string | undefined) {
-  if (kunci && !kunciPublik.safeParse(kunci).success) {
-    throw new Error(
-      'VITE_SUPABASE_PUBLISHABLE_KEY hanya boleh diisi kunci sb_publishable_',
-    )
+export function assertPublishableKey(key: string | undefined) {
+  if (key && !publishableKey.safeParse(key).success) {
+    throw new Error('VITE_SUPABASE_PUBLISHABLE_KEY only accepts a sb_publishable_ key')
   }
 }

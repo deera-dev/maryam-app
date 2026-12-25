@@ -96,7 +96,7 @@ Setiap isian dan formulir selalu punya draf, supaya kalau tidak sengaja tertutup
 - Nomor dokumen per brand dengan awalan dari pengaturan.
 
 ## Teks
-- Semua teks di `src/shared/teks.ts`.
+- Semua teks di `src/shared/messages.ts`.
 - Satu kata kerja per tombol: Simpan, Kirim, Bayar, Batal.
 - Istilah gudang dan toko dari `glossary.md`.
 - Error bilang apa yang terjadi.
@@ -124,7 +124,7 @@ Pola: **apa yang terjadi** + **apa yang bisa dilakukan**, paling banyak dua kali
 - Error isian tampil di bawah isian itu. Error lain tampil sebagai pemberitahuan singkat di layar.
 - Isian yang sudah diketik tidak hilang saat terjadi error.
 - Kalau data belum tersimpan, pesan wajib bilang belum tersimpan.
-- Semua kode error database dan jaringan diubah ke kalimat biasa di satu tempat (**[Saran]** `src/shared/pesan-error.ts`, teksnya dari `teks.ts`). Detail teknisnya dicatat ke `log_error`, tidak ditampilkan ke staf.
+- Semua kode error database dan jaringan diubah ke kalimat biasa di satu tempat (**[Saran]** `src/shared/error-messages.ts`, teksnya dari `messages.ts`). Detail teknisnya dicatat ke `error_logs`, tidak ditampilkan ke staf.
 - Error yang tidak dikenal tetap memakai kalimat umum yang jelas, bukan pesan asli dari sistem.
 
 | Kejadian | Jangan | Pakai |

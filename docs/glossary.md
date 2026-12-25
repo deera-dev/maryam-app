@@ -1,61 +1,103 @@
 # Istilah
 
-Pakai istilah ini di tampilan, kode, dan docs. Kalau ada istilah baru dari tim om, tambahkan di sini.
+Kolom **Istilah** dipakai di tampilan dan di docs. Kolom **Nama di kode** dipakai di kode dan database, satu istilah satu nama. Kalau ada istilah baru, tambahkan di sini dulu, baru dipakai di kode.
 
-| Istilah | Arti |
+Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di TypeScript bentuknya mengikuti camelCase dan PascalCase, misal `cashAdvance` dan `CashAdvance`.
+
+| Istilah | Nama di kode | Arti |
+|---|---|---|
+| Brand | `brand` | Merek gamis. Maryam sekarang, Ameena dan Chaira nanti |
+| Lokasi | `location` | Gudang bahan, gudang barang jadi, atau toko milik satu brand |
+| Owner | `owner` | Pemilik usaha, satu untuk semua brand |
+| PJ harian | - | Penanggung jawab harian dari tim om |
+| Hari dipakai | `go_live` | Hari aplikasi mulai dipakai untuk kerja harian dengan data asli |
+| Supplier / vendor | `supplier` | Penjual bahan |
+| Kode vendor | `vendor_code` | Kode bahan dari supplier, misal `MJF 256 / 2`. `/ 2` = seri warna atau motif |
+| Jenis bahan | `fabric_type` | Motif, polos, puring, brukat, dan lainnya |
+| Singkatan bahan | `fabric.short_code` | 3 huruf per bahan untuk kode model, misal VCS |
+| Puring | `lining` | Kain lapisan dalam |
+| Brukat | `lace` | Kain renda |
+| Yard | `yard` | Satuan panjang kain. 1 yard = 91,44 cm |
+| Panel | `panel` | Satuan untuk bahan yang dihitung dan dibeli per panel, bukan per yard |
+| Tambahan / potongan manual | `pay_adjustment` (`addition` / `deduction`) | Uang di luar gaji atau upah tetap yang dicatat tangan dengan alasan, misal bonus, persenan, THR, denda |
+| Persenan | `commission` | Bagian persen dari hasil, misal dari penjualan, dicatat sebagai tambahan manual dalam rupiah |
+| Riwayat | `history`, tabel `audit_log` | Catatan lengkap setiap perubahan data: sebelum, sesudah, siapa, kapan, alasan, pemberi izin |
+| Periode | `fiscal_period` | Satu putaran nomor kode model, dari tutup buku ke tutup buku berikutnya (setahun). Misal Periode 2027 |
+| Tutup buku | `year_end_closing` | Penutupan pembukuan tahunan. Nomor kode model dimulai lagi dari 001 |
+| Lot / pembelian | `fabric_lot` | Satu kali pembelian bahan dengan harga sendiri |
+| Tunai / tempo | `cash` / `credit` | Dibayar langsung / dibayar belakangan |
+| Jatuh tempo | `due_date` | Batas bayar pembelian tempo |
+| Alat | `supply` | Bahan pendukung: benang, jarum, kancing, label, plastik packing |
+| Tukang potong | `cutter` | Orang yang memotong kain. Punya inisial unik |
+| Cutting / potong | `cutting` | Tahap memotong kain |
+| Kode model | `model_code` | Kode satu potongan, misal W-002-VCS: inisial, nomor urut per tukang potong, singkatan bahan utama |
+| Ukuran | `size` | Midi, midi jumbo, standar, jumbo (daftar per brand) |
+| Penjahit | `tailor` | Orang yang menjahit potongan, biasanya di luar |
+| Serahkan / Terima | `hand_over` / `receive` | Dua tekan saat barang pindah tahap |
+| Setor | `sewing_submission` | Penjahit mengembalikan barang yang sudah dijahit |
+| Reject | `reject` | Barang gagal cek, dicatat dengan alasan |
+| Salah jahit | `is_sewing_fault = true` | Penyebab reject dari penjahit. Barang diperbaiki dulu, dibayar setelah lolos |
+| Bukan salah jahit | `is_sewing_fault = false` | Penyebab reject dari kain atau potongan. Upah tetap dibayar |
+| Lolos | `passed` | Barang yang lulus cek finishing |
+| Finishing | `finishing` | Pekerjaan setelah jahit: buang benang, gosok, label, lipat, seri, pasang kancing, packing |
+| Pekerjaan finishing | `finishing_task` | Satu jenis kerja finishing dengan harga borongan per pcs |
+| Borongan | `piece_rate` | Dibayar per pcs yang dikerjakan, bukan gaji tetap |
+| Gosok | `ironing` | Setrika |
+| Seri | `color_set` | Satu kode model, semua warnanya, dalam satu ukuran. Contoh: A-101-VCS midi, 5 warna = 1 seri isi 5 pcs. Penjualan grosir biasanya per seri, kadang satuan |
+| Satuan | `single_piece` | Penjualan per pcs, bukan per seri |
+| Semi grosir | `semi_wholesale` | Kebanyakan jual per seri, kadang satuan |
+| Surat jalan | `delivery_note` | Dokumen kirim barang ke penjahit atau toko |
+| Upah | `wage` | Bayaran penjahit per pcs setor |
+| Kasbon | `cash_advance` | Pinjaman penjahit atau staf, dipotong saat upah atau gaji |
+| Gaji | `salary` | Bayaran staf: pokok, tunjangan, potongan |
+| HPP / modal per pcs | `cogs` / `unit_cost` | Biaya membuat satu pcs: bahan, alat, upah jahit, puring dan bordir, finishing |
+| Rugi reject | `reject_loss` | Bagian modal per pcs yang berasal dari barang reject akhir |
+| Buku mutasi | `ledger`, tabel berakhiran `_movements` | Tabel yang mencatat setiap kejadian sebagai satu baris |
+| Stok opname | `stock_count` | Hitung fisik stok, selisih dicatat dengan alasan |
+| Retur | `sales_return` | Barang dikembalikan pembeli |
+| Pesanan wilayah | `regional_order` | Pesanan reseller di daerah |
+| Akun kas | `cash_account` | Tempat uang: laci kasir tiap toko atau rekening bank |
+| Pindah dana | `cash_transfer` | Uang pindah antar akun kas, misal setor tunai ke bank. Tidak mengubah total kas |
+| Tutup kas | `cash_closing` | Kasir menghitung uang fisik di akhir hari |
+| Arsip | `archive`, kolom `archived_at` | Data master yang tidak dipakai lagi, tetap ada di laporan |
+| Batal | `void`, kolom `voided_at` | Transaksi yang dibatalkan dengan alasan, tidak dihapus |
+
+## Istilah lain yang dipakai di kode
+
+| Istilah | Nama di kode | Arti |
+|---|---|---|
+| Bahan | `fabric` | Kain yang dibeli, termasuk puring dan brukat |
+| Bahan masuk / keluar | `fabric_lot` / `fabric_usage` | Satu pembelian / pemakaian saat potong |
+| Seri warna bahan | `colorway` | Angka setelah garis miring di kode vendor. Beda dari seri penjualan (`color_set`) |
+| Model | `product_model` | Satu desain gamis dengan kode model. Bukan `model` saja, supaya tidak tertukar dengan istilah pemrograman |
+| Warna | `color` | |
+| Kirim jahit | `sewing_dispatch` | Potongan dikirim ke penjahit |
+| Penjualan / struk | `sale` / `receipt` | |
+| Pembeli | `customer` | |
+| Utang tempo / bayar tempo | `payable` / `payable_payment` | Utang ke supplier dan cicilannya |
+| Staf | `staff` | Bentuk tunggal dan jamaknya sama |
+| Pekerja | `worker` | Penjahit atau pekerja finishing, bukan staf |
+| Peran / izin | `role` / `permission` | |
+| Menunggu | `pending` | |
+| Nota | `payment_slip` | Bukti bayar upah atau gaji |
+| Draf | `form_draft` | |
+
+## Nama folder fitur
+
+| Dokumen | Folder di `src/features/` |
 |---|---|
-| Brand | Merek gamis. Maryam sekarang, Ameena dan Chaira nanti |
-| Lokasi | Gudang bahan, gudang barang jadi, atau toko milik satu brand |
-| Owner | Pemilik usaha, satu untuk semua brand |
-| PJ harian | Penanggung jawab harian dari tim om |
-| Hari dipakai | Hari aplikasi mulai dipakai untuk kerja harian dengan data asli |
-| Supplier / vendor | Penjual bahan |
-| Kode vendor | Kode bahan dari supplier, misal `MJF 256 / 2`. `/ 2` = seri warna atau motif |
-| Jenis bahan | Motif, polos, puring, brukat, dan lainnya |
-| Singkatan bahan | 3 huruf per bahan untuk kode model, misal VCS |
-| Puring | Kain lapisan dalam |
-| Brukat | Kain renda |
-| Yard | Satuan panjang kain. 1 yard = 91,44 cm |
-| Panel | Satuan untuk bahan yang dihitung dan dibeli per panel, bukan per yard |
-| Tambahan / potongan manual | Uang di luar gaji atau upah tetap yang dicatat tangan dengan alasan, misal bonus, persenan, THR, denda |
-| Persenan | Bagian persen dari hasil, misal dari penjualan, dicatat sebagai tambahan manual dalam rupiah |
-| Riwayat | Catatan lengkap setiap perubahan data: sebelum, sesudah, siapa, kapan, alasan, pemberi izin |
-| Periode | Satu putaran nomor kode model, dari tutup buku ke tutup buku berikutnya (setahun). Misal Periode 2027 |
-| Tutup buku | Penutupan pembukuan tahunan. Nomor kode model dimulai lagi dari 001 |
-| Lot / pembelian | Satu kali pembelian bahan dengan harga sendiri |
-| Tunai / tempo | Dibayar langsung / dibayar belakangan |
-| Jatuh tempo | Batas bayar pembelian tempo |
-| Alat | Bahan pendukung: benang, jarum, kancing, label, plastik packing |
-| Tukang potong | Orang yang memotong kain. Punya inisial unik |
-| Cutting / potong | Tahap memotong kain |
-| Kode model | Kode satu potongan, misal W-002-VCS: inisial, nomor urut per tukang potong, singkatan bahan utama |
-| Ukuran | Midi, midi jumbo, standar, jumbo (daftar per brand) |
-| Penjahit | Orang yang menjahit potongan, biasanya di luar |
-| Serahkan / Terima | Dua tekan saat barang pindah tahap |
-| Setor | Penjahit mengembalikan barang yang sudah dijahit |
-| Reject | Barang gagal cek, dicatat dengan alasan |
-| Salah jahit | Penyebab reject dari penjahit. Barang diperbaiki dulu, dibayar setelah lolos |
-| Bukan salah jahit | Penyebab reject dari kain atau potongan. Upah tetap dibayar |
-| Lolos | Barang yang lulus cek finishing |
-| Finishing | Pekerjaan setelah jahit: buang benang, gosok, label, lipat, seri, pasang kancing, packing |
-| Pekerjaan finishing | Satu jenis kerja finishing dengan harga borongan per pcs |
-| Borongan | Dibayar per pcs yang dikerjakan, bukan gaji tetap |
-| Gosok | Setrika |
-| Seri | Satu kode model, semua warnanya, dalam satu ukuran. Contoh: A-101-VCS midi, 5 warna = 1 seri isi 5 pcs. Penjualan grosir biasanya per seri, kadang satuan |
-| Satuan | Penjualan per pcs, bukan per seri |
-| Semi grosir | Kebanyakan jual per seri, kadang satuan |
-| Surat jalan | Dokumen kirim barang ke penjahit atau toko |
-| Upah | Bayaran penjahit per pcs setor |
-| Kasbon | Pinjaman penjahit atau staf, dipotong saat upah atau gaji |
-| Gaji | Bayaran staf: pokok, tunjangan, potongan |
-| HPP / modal per pcs | Biaya membuat satu pcs: bahan, alat, upah jahit, puring dan bordir, finishing |
-| Rugi reject | Bagian modal per pcs yang berasal dari barang reject akhir |
-| Buku mutasi | Tabel yang mencatat setiap kejadian sebagai satu baris |
-| Stok opname | Hitung fisik stok, selisih dicatat dengan alasan |
-| Retur | Barang dikembalikan pembeli |
-| Pesanan wilayah | Pesanan reseller di daerah |
-| Akun kas | Tempat uang: laci kasir tiap toko atau rekening bank |
-| Pindah dana | Uang pindah antar akun kas, misal setor tunai ke bank. Tidak mengubah total kas |
-| Tutup kas | Kasir menghitung uang fisik di akhir hari |
-| Arsip | Data master yang tidak dipakai lagi, tetap ada di laporan |
-| Batal | Transaksi yang dibatalkan dengan alasan, tidak dihapus |
+| `akun.md` | `accounts` |
+| `bahan.md` | `fabrics` |
+| `alat.md` | `supplies` |
+| `cutting.md` | `cutting` |
+| `hpp.md` | `cogs` |
+| `jahit.md` | `sewing` |
+| `upah-kasbon.md` | `wages` |
+| `finishing.md` | `finishing` |
+| `stok.md` | `stock` |
+| `kasir.md` | `pos` |
+| `distribusi.md` | `distribution` |
+| `keuangan.md` | `finance` |
+| `gaji.md` | `payroll` |
+| `laporan.md` | `reports` |
+| `pendukung.md` | `support` |

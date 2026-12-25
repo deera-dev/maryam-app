@@ -7,7 +7,7 @@ Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan
 - **Daftar "Menunggu"** di beranda semua peran: pekerjaan yang menunggu orang itu, misal "3 potongan belum disetor", "2 staf baru minta akses". Sekali tekan langsung ke layarnya. Aturan apa yang dianggap menunggu dihitung di database.
 - **Laporan masalah**: tombol "Laporkan masalah" di menu Akun mencatat laporan beserta layar, brand, versi aplikasi, dan error terakhir. Laporan dari grup WhatsApp dan dari PJ harian dicatat ke daftar yang sama oleh PJ atau Denny, dengan tanda sumbernya. Status Baru, Dikerjakan, Selesai, memakai warna status yang sama dengan seluruh aplikasi. Pelapor dapat notifikasi saat laporannya selesai. Laporan bulanan ke om diambil dari daftar ini.
 - **Impor data awal** dari template Excel (lihat 10.2).
-- **Panduan pertama kali** per peran, 3 sampai 5 langkah, teks dari `teks.ts`, bisa diputar ulang dari menu Akun.
+- **Panduan pertama kali** per peran, 3 sampai 5 langkah, teks dari `messages.ts`, bisa diputar ulang dari menu Akun.
 - **Pemantau error buatan sendiri** (lihat 7.5).
 
 Notifikasi dan tautan langsung: halaman yang dibuka dari notifikasi bel atau notifikasi HP selalu punya halaman induk di riwayat, supaya tombol kembali tidak menutup aplikasi.

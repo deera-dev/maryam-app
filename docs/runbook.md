@@ -21,7 +21,7 @@ Kerangka awal. Lengkapi saat fondasi dibangun.
 4. Catat hasilnya untuk laporan bulanan ke om.
 
 ## Saat ada error
-1. Lihat ringkasan error harian dan tabel `log_error`.
+1. Lihat ringkasan error harian dan tabel `error_logs`.
 2. Lihat log Supabase dan Vercel.
 3. Lihat daftar "Laporan masalah".
 4. Perbaiki di branch fitur dengan tes yang mencegahnya muncul lagi.

@@ -24,7 +24,7 @@ Alur jual:
    - Keranjang dan struk menunjukkan harga mana yang dipakai, misal "Harga seri" atau "Harga satuan".
    - Ubah harga hanya untuk yang punya izin ubah harga.
 6. Bayar: tunai, transfer, atau QRIS. **[Default]** kalau tunai, isi uang diterima dan tampil kembaliannya.
-7. Simpan (RPC `jual_barang`): menulis penjualan, mengurangi stok toko, menambah kas, dalam satu transaksi.
+7. Simpan (RPC `record_sale`): menulis penjualan, mengurangi stok toko, menambah kas, dalam satu transaksi.
 8. Struk keluar otomatis lewat printer Bluetooth. Struk menampilkan seri sebagai satu baris dengan rincian warna di bawahnya.
 
 Retur:

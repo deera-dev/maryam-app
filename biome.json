@@ -49,7 +49,7 @@
   },
   "overrides": [
     {
-      "includes": ["src/shared/teks.ts"],
+      "includes": ["src/shared/messages.ts"],
       "linter": {
         "rules": {
           "style": {
