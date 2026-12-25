@@ -2444,6 +2444,7 @@ export type Database = {
           is_incomplete: boolean
           is_past: boolean
           number: string
+          pays_on: string | null
           print_count: number
           product_model_id: string
           sewing_workshop_id: string | null
@@ -2470,6 +2471,7 @@ export type Database = {
           is_incomplete?: boolean
           is_past?: boolean
           number: string
+          pays_on?: string | null
           print_count?: number
           product_model_id: string
           sewing_workshop_id?: string | null
@@ -2495,6 +2497,7 @@ export type Database = {
           is_incomplete?: boolean
           is_past?: boolean
           number?: string
+          pays_on?: string | null
           print_count?: number
           product_model_id?: string
           sewing_workshop_id?: string | null
@@ -4866,6 +4869,13 @@ export type Database = {
           uncarded: number
         }[]
       }
+      list_moved_cards: {
+        Args: { brand_id: string }
+        Returns: {
+          cards: number
+          pays_on: string
+        }[]
+      }
       list_names: {
         Args: {
           after_id?: string
@@ -5498,6 +5508,10 @@ export type Database = {
           name: string
           phone: string
         }[]
+      }
+      move_cards_to_payday: {
+        Args: { brand_id: string; pays_on: string; sewing_card_ids: string[] }
+        Returns: undefined
       }
       move_doubleco: {
         Args: { brand_id: string; data: Json; keep?: boolean }

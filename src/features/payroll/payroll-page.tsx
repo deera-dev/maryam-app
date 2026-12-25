@@ -5,6 +5,7 @@ import { ListScreen } from '@/shared/list/list-screen'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
 import { RoleOnly } from '@/shared/records/role-only'
+import { MovedCards } from './moved-cards'
 import { PayLineRow } from './pay-line-row'
 import { payLineTable } from './pay-line-table'
 import { readPayday } from './payday'
@@ -52,6 +53,7 @@ export function PayrollPage() {
         top={
           <>
             <WeekBar payday={payday} />
+            <MovedCards payday={payday} />
             <PayrollSummary key={payday} payday={payday} />
           </>
         }
