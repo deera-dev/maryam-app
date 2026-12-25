@@ -787,6 +787,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      begin_daily_summary: { Args: { summary_key: string }; Returns: Json }
       begin_sign_in: {
         Args: { ip_address: string; username: string }
         Returns: {
@@ -796,6 +797,7 @@ export type Database = {
       }
       close_staff: { Args: { reason?: string; staff_id: string }; Returns: undefined }
       discard_draft: { Args: { draft_id: string; editing_key: string }; Returns: string }
+      finish_daily_summary: { Args: { until: string }; Returns: undefined }
       finish_sign_in: {
         Args: { ip_address: string; username: string }
         Returns: undefined

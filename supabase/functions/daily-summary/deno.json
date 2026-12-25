@@ -1,0 +1,6 @@
+{
+  "imports": {
+    "@supabase/server/core": "npm:@supabase/server@1.10.0/core",
+    "zod": "npm:zod@4.6.7"
+  }
+}

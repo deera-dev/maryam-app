@@ -1,6 +1,12 @@
 # Cadangan malam, 25 Desember 2026
 
-Menerapkan PRD 7.4. Tempat penyimpanannya **belum dipilih Denny**, jadi jadwalnya masih mati. Cara menyalakannya ada di `docs/runbook.md`.
+Menerapkan PRD 7.4.
+
+**Keputusan Denny:** disimpan di Backblaze B2. Jadwalnya mati sampai akunnya siap, cara menyalakannya ada di `docs/runbook.md`.
+
+**Kenapa:** gratis sampai 10 GB, daftarnya tanpa kartu, berkasnya bisa dikunci dari penghapusan tanpa biaya tambahan, dan perusahaannya terpisah dari Supabase dan Cloudflare. Harga dicek 25 Desember 2026.
+
+**Pilihan lain:** Cloudflare R2, juga gratis sampai 10 GB, tapi perlu checkout dan satu akun dengan hosting aplikasinya.
 
 **Alurnya, setiap malam sekitar 02.37 WIB (`.github/workflows/backup.yml`):**
 1. Data dibaca dalam satu potret waktu, jadi tidak ada baris yang setengah jadi.
