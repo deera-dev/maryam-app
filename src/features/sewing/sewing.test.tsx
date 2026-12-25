@@ -77,7 +77,7 @@ it('can keep the colors apart', async () => {
 it('says what to do when a level has no wage', async () => {
   const { server, user } = open('/sewing/one/new')
   server.state.answers['POST /rest/v1/rpc/issue_sewing_cards'] = () => [
-    { code: 'SC002', message: 'no rate' },
+    { code: 'KJ002', message: 'no rate' },
     400,
   ]
   await user.selectOptions(
