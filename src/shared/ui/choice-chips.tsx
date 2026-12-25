@@ -24,7 +24,7 @@ export function ChoiceChips({
         {options.map((option) => (
           <label
             key={option.value}
-            className="flex min-h-12 max-w-full cursor-pointer items-center gap-2 press rounded-full bg-wash px-5 py-2 font-semibold has-checked:bg-satin has-disabled:cursor-default has-disabled:opacity-50 has-checked:text-on-satin has-focus-visible:ring-[3px] has-focus-visible:ring-primary/50"
+            className="flex min-h-12 max-w-full cursor-pointer items-center gap-2 press rounded-full bg-wash px-5 py-2 font-semibold has-checked:bg-picked has-disabled:cursor-default has-disabled:opacity-50 has-checked:text-on-satin has-focus-visible:ring-[3px] has-focus-visible:ring-primary/50"
           >
             <input
               type="checkbox"

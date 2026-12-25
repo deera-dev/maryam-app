@@ -38,7 +38,7 @@ test('colors follow the phone, light or dark', async ({ page }) => {
   const background = () =>
     page.evaluate(() => getComputedStyle(document.body).backgroundColor)
   await page.emulateMedia({ colorScheme: 'light' })
-  expect(await background()).toBe('rgb(253, 243, 246)')
+  expect(await background()).toBe('rgb(255, 250, 252)')
   await page.emulateMedia({ colorScheme: 'dark' })
   expect(await background()).toBe('rgb(26, 4, 13)')
 })

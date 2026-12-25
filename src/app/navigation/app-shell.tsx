@@ -74,7 +74,7 @@ export function AppShell() {
             <li key={to} className="min-w-0 flex-1">
               <Link
                 to={to}
-                className="group press flex h-15 flex-col items-center justify-center gap-0.5 rounded-full font-semibold text-muted-foreground text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50 aria-[current=page]:bg-satin aria-[current=page]:font-bold aria-[current=page]:text-on-satin aria-[current=page]:[--icon-mark:var(--satin)]"
+                className="group press flex h-15 flex-col items-center justify-center gap-0.5 rounded-full font-semibold text-muted-foreground text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50 aria-[current=page]:bg-current-page aria-[current=page]:font-bold aria-[current=page]:text-on-chosen aria-[current=page]:[--icon-mark:var(--current-page)]"
               >
                 <NavIcon name={icon} className="size-6.5" />
                 {label}
