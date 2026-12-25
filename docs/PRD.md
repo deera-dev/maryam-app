@@ -65,8 +65,8 @@ Daftar ini masih contoh dan **[Menunggu om]** untuk dikoreksi sesuai tim Maryam.
 | Admin | Mengatur staf dan data master | Staf, Model, Atur biaya model |
 | Gudang bahan | Bahan masuk dan keluar | Terima bahan, Catat potong |
 | Tukang potong / cutting | Catat hasil potong | Catat potong, Produk |
-| Jahit dan setor | Kirim ke penjahit, terima setoran, upah | Serahkan ke penjahit, Terima setor, Bayar upah |
-| Finishing | Terima setoran, catat hasil kerja per pekerja, lolos dan reject | Terima setor, Catat kerja, Serahkan ke gudang |
+| Jahit dan setor | Kirim ke penjahit, terima setoran, upah | Serahkan ke penjahit, Terima setoran, Bayar upah |
+| Finishing | Terima setoran, catat hasil kerja per pekerja, lolos dan reject | Terima setoran, Catat kerja, Serahkan ke gudang |
 | Kasir | Jual, retur, tutup kas | Jual, Retur, Tutup kas |
 | Distribusi | Kirim ke toko, pesanan wilayah dan online | Kirim barang, Pesanan baru |
 | Keuangan | Kas, tempo, gaji | Catat uang keluar, Bayar tempo, Buat slip gaji |
@@ -716,8 +716,8 @@ Detail di `docs/tampilan-dan-teks.md`.
 
 ### 8.1 Navigasi
 
-- HP: beranda tiap peran berisi 3 sampai 6 tombol tugas besar. Di bawah ada bar: **Beranda, Riwayat, Akun**.
-- HP dan tablet tegak, owner dan admin: tombol tugas sendiri di beranda, plus item keempat di bar bawah, **Menu**, yang membuka daftar menu lengkap per kelompok dan bisa dicari.
+- HP dan tablet tegak: beranda tiap peran berisi 2 sampai 6 pintasan besar. Di bawah ada bar: **Beranda, Menu, Akun**.
+- Menu berisi sepuluh bagian, masing-masing dengan satu kalimat penjelasan, sesuai peran dan bisa dicari (`docs/keputusan/2026-12-25-sepuluh-menu.md`).
 - Tablet mendatar dan laptop: menu samping selalu tampil.
 - **Tombol kembali di HP** (aturan Denny, 24 Des 2026): tidak menutup aplikasi. Tombol kembali menutup modal, lembar, atau filter yang sedang terbuka, kalau tidak ada membuka halaman sebelumnya. Di Beranda aplikasi tetap terbuka. Formulir yang ditinggal tersimpan sebagai draf, tanpa pertanyaan. Halaman yang dibuka dari notifikasi punya halaman induk untuk kembali. Batas browser: sebelum layar disentuh pertama kali setelah aplikasi dibuka, Chrome Android masih bisa menutup aplikasi lewat tombol kembali. Rinciannya di `docs/tampilan-dan-teks.md`.
 - Beranda semua peran: tombol tugas, lalu daftar "Menunggu". Owner juga 3 sampai 4 angka penting di atas.

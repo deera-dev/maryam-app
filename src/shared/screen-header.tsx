@@ -1,5 +1,9 @@
-import type { ReactNode } from 'react'
+import { createContext, type ReactNode, useContext } from 'react'
 import { cn } from './cn'
+
+const HeaderNoteContext = createContext<ReactNode>(null)
+
+export const HeaderNoteProvider = HeaderNoteContext.Provider
 
 type ScreenHeaderProps = {
   title: string
@@ -11,6 +15,7 @@ type ScreenHeaderProps = {
 
 export function ScreenHeader(props: ScreenHeaderProps) {
   const { title, isRecord = false, back, holdsSearch = false, children } = props
+  const note = useContext(HeaderNoteContext)
   return (
     <header
       className={cn(
@@ -28,6 +33,7 @@ export function ScreenHeader(props: ScreenHeaderProps) {
       >
         {title}
       </h1>
+      {back ? null : note}
       {children}
     </header>
   )

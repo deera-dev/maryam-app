@@ -50,7 +50,7 @@ function open(path: string, role: StaffRole = 'admin') {
 
 it('lists supplies with a warning when they run low', async () => {
   const { server, user } = open('/')
-  const [link] = await screen.findAllByRole('link', { name: 'Alat dan sisanya' })
+  const [link] = await screen.findAllByRole('link', { name: 'Alat' })
   if (link) await user.click(link)
   expect(await namesShown('Alat')).toEqual(['Benang putihBNG · Sisa 12 rollMenipis'])
   await user.click(screen.getByRole('button', { name: 'Filter' }))

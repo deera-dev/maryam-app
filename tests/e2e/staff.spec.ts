@@ -52,7 +52,7 @@ test('an owner approves someone who signed up, who then starts working', async (
   await signOut(page)
   await signIn(page, newcomer)
   await expectHeading(page, 'Halo')
-  await expect(page.getByRole('link', { name: 'Jual' }).last()).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Surat jalan' }).last()).toBeVisible()
   await page.goto('/staff')
   await expect(page.getByText(/Belum ada izin untuk ini/)).toBeVisible()
 })

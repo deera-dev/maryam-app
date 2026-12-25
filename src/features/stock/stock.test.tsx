@@ -5,7 +5,7 @@ import { openStock } from '../../../tests/fake-stock'
 
 it('lists every movement with a link to where it came from', async () => {
   const { server, user } = openStock('/stock/movements')
-  const rows = await namesShown('Mutasi stok')
+  const rows = await namesShown('Keluar masuk stok')
   expect(rows[0]).toBe(
     'W-002-WLFStok awal, Gudang barang jadi1 · Hitam: Midi 52 · Putih: Midi 3 · Jumbo 125 Des 2026 14.20 · Rina+9',
   )
