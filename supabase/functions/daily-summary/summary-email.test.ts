@@ -43,7 +43,7 @@ it('lists at most twenty errors', () => {
 it('fails when the email service refuses', async () => {
   const send = vi.fn(async () => new Response(null, { status: 403 }))
   vi.stubGlobal('fetch', send)
-  const settings = { key: 'key', from: 'app@example.test', to: 'someone@example.test' }
+  const settings = { key: 'key', to: 'someone@example.test' }
   await expect(sendEmail(settings, { subject: 'S', text: 'T' })).rejects.toThrow('403')
   expect(send).toHaveBeenCalledOnce()
 })

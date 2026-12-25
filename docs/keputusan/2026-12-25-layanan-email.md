@@ -1,11 +1,11 @@
 # Layanan email, 25 Desember 2026
 
-**Keputusan Denny:** pakai Resend, untuk ringkasan error harian dan email akun (konfirmasi dan lupa kata sandi).
+**Keputusan Denny:** pakai Resend. Beberapa menit kemudian akun staf diputuskan cukup memakai nama pengguna tanpa email, jadi Resend hanya dipakai untuk ringkasan error harian ke Denny.
 
-**Kenapa:** paket gratisnya 3.000 email per bulan dan 100 per hari, cukup untuk staf. Satu akun bisa dipakai Edge Function dan Supabase Auth sekaligus. Harga dicek 25 Desember 2026.
+**Yang dipakai:** pengirim bawaan Resend, `onboarding@resend.dev`. Pengirim itu hanya bisa mengirim ke email pemilik akun Resend, dan itu cukup karena penerimanya hanya Denny. Domain tidak perlu dipasang. Dokumentasinya dicek 25 Desember 2026.
 
 **Akibatnya:**
-- Akunnya dibuat Denny. Email dikirim dari `mail.bynamed.com`, supaya `bynamed.com` tetap bebas dipakai untuk email usaha. Alamat itu harus terverifikasi di Resend sebelum email bisa terkirim ke staf.
-- Lewat 100 email per hari, email berikutnya ditolak. Ini perlu diingat saat semua staf daftar di hari yang sama.
+- Akun Resend dibuat Denny dengan email yang akan menerima ringkasan.
+- Kalau nanti penerimanya bertambah, misal om, domain sendiri harus dipasang dulu di Resend.
 
-**Pilihan lain:** Brevo, 300 email per hari, gratis. Cloudflare Email Service, harus paket Workers berbayar untuk mengirim ke staf.
+**Pilihan lain:** Brevo dan Cloudflare Email Service. Lebih banyak yang harus dipasang untuk satu email per hari.

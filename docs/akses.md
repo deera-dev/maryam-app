@@ -10,7 +10,7 @@ Daftar akun dan pemiliknya. Tanpa kata sandi, kunci, atau kode. Kata sandi disim
 | Cloudflare (DNS dan hosting) | Email usaha | Denny: administrator | Sebelum deploy pertama |
 | GitHub | Akun Denny selama pembangunan, lalu organisasi usaha om | Denny: owner | Minggu 1, pindah saat serah terima |
 | UptimeRobot | Email usaha | Denny | Sebelum hari dipakai |
-| Resend (email aplikasi) | Email usaha | Denny | Minggu 1 |
+| Resend (ringkasan error harian) | Email usaha | Denny | Minggu 1 |
 | Backblaze B2 (cadangan malam) | Usaha om | Denny | Minggu 1 |
 | Claude | Akun baru atas nama Denny, khusus proyek ini | Denny | Saat pindah |
 

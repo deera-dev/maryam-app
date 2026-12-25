@@ -6,9 +6,8 @@ declare const Deno: { env: { get(name: string): string | undefined } }
 
 function readEmailSettings() {
   const key = Deno.env.get('RESEND_API_KEY')
-  const from = Deno.env.get('SUMMARY_FROM')
   const to = Deno.env.get('SUMMARY_TO')
-  return key && from && to ? { key, from, to } : null
+  return key && to ? { key, to } : null
 }
 
 async function handleDailySummary(request: Request) {
