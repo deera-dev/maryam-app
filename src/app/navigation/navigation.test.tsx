@@ -1,82 +1,117 @@
-import { screen, within } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import type { StaffRole } from '@/shared/current-staff'
 import { fakeSupabase, openApp, sampleBrand } from '../../../tests/fake-supabase'
+import { namesIn, signInAs } from '../../../tests/names-in'
 
-async function linksIn(name: string) {
-  const area = await screen.findByRole('navigation', { name })
-  return within(area)
-    .getAllByRole('link')
-    .map((link) => link.textContent)
-}
+const everySection = [
+  'Produk',
+  'Bahan',
+  'Alat',
+  'Supplier',
+  'Potong',
+  'Jahit',
+  'Upah',
+  'Kirim barang',
+  'Staf',
+  'Pengaturan',
+]
 
-it.each<[StaffRole, string[]]>([
+it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
   [
     'admin',
-    [
-      'Staf',
-      'Model dan potongan',
-      'Atur biaya model',
-      'Beli alat',
-      'Catat pemakaian alat',
-      'Alat dan sisanya',
-    ],
+    {
+      shortcuts: [
+        'Staf',
+        'Model dan potongan',
+        'Beli alat',
+        'Catat pemakaian alat',
+        'Alat',
+      ],
+      menu: everySection,
+    },
   ],
   [
     'fabric_warehouse',
-    [
-      'Terima bahan',
-      'Catat potong',
-      'Bahan dan sisanya',
-      'Bahan masuk',
-      'Supplier',
-      'Model dan potongan',
-    ],
+    {
+      shortcuts: [
+        'Terima bahan',
+        'Catat potong',
+        'Bahan',
+        'Bahan masuk',
+        'Supplier',
+        'Model dan potongan',
+      ],
+      menu: ['Produk', 'Bahan', 'Supplier', 'Potong'],
+    },
   ],
-  ['cutting', ['Catat potong', 'Model dan potongan']],
+  [
+    'cutting',
+    {
+      shortcuts: ['Catat potong', 'Model dan potongan', 'Bahan'],
+      menu: ['Produk', 'Bahan', 'Potong'],
+    },
+  ],
   [
     'sewing',
-    [
-      'Serahkan ke penjahit',
-      'Terima setor',
-      'Kartu jahit',
-      'Bayar upah',
-      'Kasbon',
-      'Pekerja',
-    ],
+    {
+      shortcuts: [
+        'Serahkan ke penjahit',
+        'Terima setoran',
+        'Kartu jahit',
+        'Bayar upah',
+        'Kasbon',
+        'Pekerja',
+      ],
+      menu: ['Jahit', 'Upah'],
+    },
   ],
-  ['finishing', ['Terima setor', 'Catat kerja', 'Serahkan ke gudang']],
+  [
+    'finishing',
+    {
+      shortcuts: ['Stok barang jadi', 'Surat jalan'],
+      menu: ['Produk', 'Kirim barang'],
+    },
+  ],
   [
     'cashier',
-    ['Jual', 'Retur', 'Tutup kas', 'Surat jalan', 'Stok barang jadi', 'Stok opname'],
+    {
+      shortcuts: ['Surat jalan', 'Stok barang jadi', 'Stok opname'],
+      menu: ['Produk', 'Kirim barang'],
+    },
   ],
   [
     'distribution',
-    [
-      'Kirim barang',
-      'Surat jalan',
-      'Stok barang jadi',
-      'Mutasi stok',
-      'Stok awal',
-      'Stok opname',
-      'Pesanan baru',
-    ],
+    {
+      shortcuts: ['Kirim barang', 'Surat jalan', 'Stok barang jadi', 'Stok opname'],
+      menu: ['Produk', 'Kirim barang'],
+    },
   ],
   [
     'finance',
-    [
-      'Catat uang keluar',
-      'Bayar tempo',
-      'Buat slip gaji',
-      'Bahan masuk',
-      'Pembelian alat',
-      'Supplier',
-    ],
+    {
+      shortcuts: ['Bahan masuk', 'Pembelian alat', 'Supplier'],
+      menu: ['Produk', 'Bahan', 'Alat', 'Supplier', 'Jahit', 'Upah', 'Kirim barang'],
+    },
   ],
-])('shows %s their own tasks', async (role, tasks) => {
-  fakeSupabase({ brands: [sampleBrand({ roles: [role] })] }).keepSignedIn()
+])('shows %s only what they can use', async (role, { shortcuts, menu }) => {
+  signInAs([role])
   openApp('/')
-  expect(await linksIn('Tugas')).toEqual(tasks)
+  expect(await namesIn('navigation', 'Tugas')).toEqual(shortcuts)
+  expect(await namesIn('list', 'Semua menu')).toEqual(menu)
+})
+
+it('gives an owner all ten parts and a home page without empty places', async () => {
+  signInAs([], true)
+  openApp('/')
+  expect(await namesIn('list', 'Semua menu')).toEqual(everySection)
+  expect(await namesIn('navigation', 'Tugas')).toEqual([
+    'Model dan potongan',
+    'Stok barang jadi',
+    'Bayar upah',
+    'Surat jalan',
+    'Staf',
+  ])
 })
 
 it('greets people by their username', async () => {
@@ -85,70 +120,15 @@ it('greets people by their username', async () => {
   expect(await screen.findByRole('heading', { name: 'Halo, Rina' })).toBeVisible()
 })
 
-it('shows the tasks of every role someone has, once', async () => {
-  fakeSupabase({
-    brands: [sampleBrand({ is_owner: true, roles: ['admin', 'cashier'] })],
-  }).keepSignedIn()
+it('shows the shortcuts of every role someone has, once', async () => {
+  signInAs(['cashier', 'distribution'])
   openApp('/')
-  expect(await linksIn('Tugas')).toEqual([
-    'Laporan hari ini',
-    'Kas hari ini',
-    'Staf',
-    'Model dan potongan',
-    'Atur biaya model',
-    'Beli alat',
-    'Catat pemakaian alat',
-    'Alat dan sisanya',
-    'Jual',
-    'Retur',
-    'Tutup kas',
+  expect(await namesIn('navigation', 'Tugas')).toEqual([
     'Surat jalan',
     'Stok barang jadi',
     'Stok opname',
+    'Kirim barang',
   ])
-})
-
-it('gives only owners and admins the full menu', async () => {
-  fakeSupabase().keepSignedIn()
-  openApp('/')
-  expect(await linksIn('Menu bawah')).toEqual(['Beranda', 'Riwayat', 'Akun'])
-  expect(await linksIn('Menu samping')).toEqual([
-    'Beranda',
-    'Riwayat',
-    'Akun',
-    'Jual',
-    'Retur',
-    'Tutup kas',
-    'Surat jalan',
-    'Stok barang jadi',
-    'Stok opname',
-  ])
-})
-
-it('lets an admin search the full menu', async () => {
-  fakeSupabase({ brands: [sampleBrand({ roles: ['admin'] })] }).keepSignedIn()
-  const user = openApp('/')
-  const bar = await screen.findByRole('navigation', { name: 'Menu bawah' })
-  await user.click(within(bar).getByRole('link', { name: 'Menu' }))
-  const page = within(screen.getByRole('main'))
-  await user.type(await page.findByLabelText('Cari menu'), 'SETOR')
-  expect(screen.getAllByRole('link', { name: 'Terima setor' })).toHaveLength(2)
-  expect(screen.getAllByRole('link', { name: 'Tutup kas' })).toHaveLength(1)
-  await user.type(page.getByLabelText('Cari menu'), 'zzz')
-  expect(screen.getByText('Tidak ada yang cocok')).toBeVisible()
-})
-
-it('gives an owner every part of the app, settings included', async () => {
-  fakeSupabase({ brands: [sampleBrand({ is_owner: true, roles: [] })] }).keepSignedIn()
-  openApp('/')
-  const links = await linksIn('Menu samping')
-  expect(links).toEqual(expect.arrayContaining(['Jual', 'Staf', 'Pengaturan brand']))
-})
-
-it('does not know tasks that do not exist', async () => {
-  fakeSupabase().keepSignedIn()
-  openApp('/tasks/nothing')
-  expect(await screen.findByRole('heading', { name: 'Halaman tidak ada' })).toBeVisible()
 })
 
 it('explains why someone without a role sees nothing yet', async () => {
@@ -168,6 +148,6 @@ it('lets staff of two brands switch, and remembers it', async () => {
   await user.click(await screen.findByRole('button', { name: /Brand Contoh Satu/ }))
   await user.click(await screen.findByRole('button', { name: 'Brand Contoh Dua' }))
   expect(await screen.findByRole('button', { name: /Brand.*Contoh Dua/ })).toBeVisible()
-  expect(await linksIn('Menu samping')).toContain('Bayar tempo')
+  expect(await namesIn('list', 'Semua menu')).toContain('Supplier')
   expect(localStorage.getItem('maryam-chosen-brand')).toBe('second')
 })

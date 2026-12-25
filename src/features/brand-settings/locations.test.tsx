@@ -15,7 +15,7 @@ const closed = () => ({ ...sample(), id: 'old', name: 'Toko lama', archived_at: 
 it('is reached from the menu', async () => {
   fakeMasters('locations', [sample(), closed()])
   const user = openApp('/menu')
-  const [settings] = await screen.findAllByRole('link', { name: 'Pengaturan brand' })
+  const [settings] = await screen.findAllByRole('link', { name: 'Pengaturan' })
   if (settings) await user.click(settings)
   await user.click(await screen.findByRole('link', { name: 'Lokasi' }))
   expect(await namesShown('Lokasi')).toEqual(['Toko 1Toko · Blok A'])

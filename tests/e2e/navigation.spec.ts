@@ -16,7 +16,7 @@ test('staff see their own tasks and reach every page', async ({ page }, testInfo
   await signInAsStaff(page, 'sewing')
   await expect(tasks(page)).toHaveText([
     'Serahkan ke penjahit',
-    'Terima setor',
+    'Terima setoran',
     'Kartu jahit',
     'Bayar upah',
     'Kasbon',
@@ -30,9 +30,9 @@ test('staff see their own tasks and reach every page', async ({ page }, testInfo
   await expectToFit(page, testInfo, 'task')
   await page.goBack()
   await expectHeading(page, 'Halo')
-  await page.getByRole('link', { name: 'Riwayat' }).click()
-  await expectHeading(page, 'Riwayat')
-  await expectToFit(page, testInfo, 'history')
+  await page.goto('/menu')
+  await expectHeading(page, 'Menu')
+  await expectToFit(page, testInfo, 'menu-staff')
 })
 
 test('an owner gets the full menu where the screen has room', async ({
@@ -49,8 +49,23 @@ test('an owner gets the full menu where the screen has room', async ({
   })
 
   await page.goto('/menu')
-  await page.getByLabel('Cari menu').fill('bahan')
-  const found = page.getByRole('region', { name: 'Bahan' }).last()
-  await expect(found.getByRole('link', { name: 'Terima bahan' })).toBeVisible()
-  await expectToFit(page, testInfo, 'menu')
+  const main = page.getByRole('main')
+  await expectHeading(page, 'Menu')
+  await expectToFit(page, testInfo, 'menu-owner')
+  await page.getByLabel('Cari menu').fill('kasbon')
+  await expect(main.getByRole('link', { name: 'Kasbon' }).last()).toBeVisible()
+  await expectToFit(page, testInfo, 'menu-search')
+
+  await page.goto('/payroll')
+  const wages = page.getByRole('navigation', { name: 'Isi menu Upah' })
+  await expect(wages.getByRole('link')).toHaveCount(5)
+  await expectToFit(page, testInfo, 'section-wages')
+  await wages.getByRole('link', { name: 'Kasbon' }).click()
+  await expectHeading(page, 'Kasbon')
+  await page.goto('/supplies')
+  await expect(page.getByRole('navigation', { name: 'Isi menu Alat' })).toBeVisible()
+  await expectToFit(page, testInfo, 'section-supplies')
+  await page.goto('/settings')
+  await expect(main.getByRole('link', { name: 'Alasan reject' })).toBeVisible()
+  await expectToFit(page, testInfo, 'section-settings')
 })

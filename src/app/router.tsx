@@ -3,6 +3,7 @@ import {
   createRouter,
   lazyRouteComponent,
   type RouterHistory,
+  redirect,
 } from '@tanstack/react-router'
 import { readListSearch } from '@/shared/list/use-list-choices'
 import { cuttingRoutes } from './cutting-routes'
@@ -10,7 +11,6 @@ import { deliveryRoutes, printDeliveryRoute } from './delivery-routes'
 import { materialRoutes } from './material-routes'
 import { HomePage } from './navigation/home-page'
 import { MenuPage } from './navigation/menu-page'
-import { HistoryPage, TaskPage } from './navigation/soon-page'
 import { ErrorPage, NotFoundPage } from './pages'
 import { payrollRoutes } from './payroll-routes'
 import { printRoutes } from './print-routes'
@@ -33,12 +33,16 @@ const routeTree = rootRoute.addChildren([
       createRoute({
         getParentRoute: () => shellRoute,
         path: '/history',
-        component: HistoryPage,
+        beforeLoad: () => {
+          throw redirect({ to: '/', replace: true })
+        },
       }),
       createRoute({
         getParentRoute: () => shellRoute,
         path: '/tasks/$task',
-        component: TaskPage,
+        beforeLoad: () => {
+          throw redirect({ to: '/menu', replace: true })
+        },
       }),
       createRoute({
         getParentRoute: () => shellRoute,

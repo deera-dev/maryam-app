@@ -20,7 +20,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Brukat | `lace` | Kain renda |
 | Yard | `yard` | Satuan panjang kain. 1 yard = 91,44 cm |
 | Panel | `panel` | Satuan untuk bahan yang dihitung dan dibeli per panel, bukan per yard |
-| Tambahan / potongan manual | `pay_adjustment` (`addition` / `deduction`) | Uang di luar gaji atau upah tetap yang dicatat tangan dengan alasan, misal bonus, persenan, THR, denda |
+| Tambahan / potongan manual, tampil sebagai Bonus dan denda | `pay_adjustment` (`addition` / `deduction`) | Uang di luar gaji atau upah tetap yang dicatat tangan dengan alasan, misal bonus, persenan, THR, denda |
 | Persenan | `commission` | Bagian persen dari hasil, misal dari penjualan, dicatat sebagai tambahan manual dalam rupiah |
 | Riwayat | `history`, tabel `audit_log` | Catatan lengkap setiap perubahan data: sebelum, sesudah, siapa, kapan, alasan, pemberi izin |
 | Periode | `fiscal_period` | Satu putaran nomor kode model, dari tutup buku ke tutup buku berikutnya (setahun). Misal Periode 2027 |
@@ -48,7 +48,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Ikat | `bundle` | Tumpukan potongan satu ukuran yang dibawa satu penjahit. Satu ikat satu kartu |
 | Setor | `hand_in` | Penjahit mengembalikan barang yang sudah dijahit |
 | Pemeriksaan | `inspection` | Mengecek barang yang disetor. Bisa beberapa putaran kalau ada yang diperbaiki |
-| Usulan potongan | `deduction_proposal` | Potongan upah untuk barang rusak permanen karena salah jahit, menunggu keputusan owner |
+| Usulan potongan, tampil sebagai Potongan barang rusak | `deduction_proposal` | Potongan upah untuk barang rusak permanen karena salah jahit, menunggu keputusan owner |
 | Belum tuntas | `is_incomplete` | Kartu yang sudah disetor tapi sebagian barangnya menyusul |
 | Reject | `reject` | Barang gagal cek, dicatat dengan alasan |
 | Salah jahit | `is_sewing_fault = true` | Penyebab reject dari penjahit. Yang rusak permanen bisa dipotong dari upah kalau owner setuju |
@@ -77,7 +77,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Nomor dokumen / awalan | `document_number` / `document_prefix` | Misal SJ-2612-0001. Jenisnya `delivery_note`, `receipt`, `payment_slip`, `purchase` |
 | Buku mutasi | `ledger`, tabel berakhiran `_movements` | Tabel yang mencatat setiap kejadian sebagai satu baris |
 | Barang | `product_item` | Satu kode model dalam satu warna dan satu ukuran. Yang dihitung di stok |
-| Mutasi stok | `stock_movement` | Satu baris barang masuk (plus) atau keluar (minus) di satu lokasi |
+| Mutasi stok, tampil sebagai Keluar masuk stok | `stock_movement` | Satu baris barang masuk (plus) atau keluar (minus) di satu lokasi |
 | Asal mutasi stok | `stock_source`: `production`, `opening_stock`, `stock_count`, `delivery_note` | Kejadian yang mengubah stok. Penjualan dan retur menyusul |
 | Stok awal | `stock_opening` | Barang yang sudah ada sebelum aplikasi dipakai |
 | Kode lama | `past_model` | Kode model yang potongannya tidak pernah dicatat di aplikasi |
@@ -88,6 +88,8 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Penjaga lokasi | `location keeper` | Distribusi untuk semua lokasi, kasir untuk tokonya sendiri |
 | Retur | `sales_return` | Barang dikembalikan pembeli |
 | Pesanan wilayah | `regional_order` | Pesanan reseller di daerah |
+| Bagian menu | `section` | Satu dari sepuluh menu, berisi beberapa halaman yang sejenis |
+| Pintasan | `shortcut` | Tombol besar di Beranda untuk kerja harian satu peran |
 | Menunggu | `waiting_work` | Pekerjaan yang menunggu orang ini, dihitung di database dan tampil di Beranda |
 | Akun kas | `cash_account` | Tempat uang: laci kasir tiap toko atau rekening bank |
 | Pindah dana | `cash_transfer` | Uang pindah antar akun kas, misal setor tunai ke bank. Tidak mengubah total kas |

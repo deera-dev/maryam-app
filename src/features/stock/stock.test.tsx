@@ -33,7 +33,7 @@ it('shows a model per location and size, with the color that is short', async ()
   expect(await namesShown('Midi')).toEqual(['1 · Hitam5', '2 · PutihKurang3'])
 
   await user.click(screen.getByRole('tab', { name: 'Mutasi' }))
-  const [came] = await namesShown('Mutasi stok')
+  const [came] = await namesShown('Keluar masuk stok')
   expect(came).toContain('Stok awal, Gudang barang jadi')
   expect(server.lastBody('list_stock_movements')).toMatchObject({
     only_product_model_id: 'first',
@@ -48,7 +48,7 @@ it('says when a model is nowhere, or does not exist', async () => {
 
 it('lists every movement with a link to where it came from', async () => {
   const { server, user } = openStock('/stock/movements')
-  const rows = await namesShown('Mutasi stok')
+  const rows = await namesShown('Keluar masuk stok')
   expect(rows[0]).toBe(
     'W-002-WLFStok awal, Gudang barang jadi1 · Hitam: Midi 52 · Putih: Midi 3 · Jumbo 125 Des 2026 14.20 · Rina+9',
   )

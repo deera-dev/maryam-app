@@ -45,7 +45,7 @@ function open(path: string, role: StaffRole = 'fabric_warehouse') {
 
 it('lists fabrics with what is left, and narrows them', async () => {
   const { server, user } = open('/')
-  const [link] = await screen.findAllByRole('link', { name: 'Bahan dan sisanya' })
+  const [link] = await screen.findAllByRole('link', { name: 'Bahan' })
   if (link) await user.click(link)
   expect(await namesShown('Bahan')).toEqual(['WLFMJF 256 Wolfis15,5yard'])
   await user.click(screen.getByRole('button', { name: 'Filter' }))
