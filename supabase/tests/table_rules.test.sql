@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(7);
+select plan(8);
 
 select is_empty(
   $$ select relname from pg_class
@@ -24,7 +24,7 @@ select is_empty(
 select is_empty(
   $$ select t.table_name from information_schema.tables t
      where t.table_schema = 'public' and t.table_type = 'BASE TABLE'
-       and t.table_name not in ('companies', 'company_owners', 'brands', 'staff')
+       and t.table_name not in ('companies', 'company_owners', 'brands', 'staff', 'audit_log')
        and not exists (
          select 1 from information_schema.columns c
          where c.table_schema = 'public' and c.table_name = t.table_name
@@ -57,6 +57,18 @@ select is_empty(
      where pronamespace in ('public'::regnamespace, 'private'::regnamespace)
        and has_function_privilege('anon', oid, 'execute') $$,
   'visitors who are not signed in cannot run any function'
+);
+
+select is_empty(
+  $$ select t.relname from pg_class t
+     where t.relnamespace = 'public'::regnamespace and t.relkind = 'r'
+       and t.relname not in ('audit_log', 'document_numbers')
+       and not exists (
+         select 1 from pg_trigger g
+         where g.tgrelid = t.oid and g.tgfoid = 'private.write_audit_log'::regproc
+           and g.tgtype & 28 = 28 and g.tgenabled = 'O'
+       ) $$,
+  'every business table records its history'
 );
 
 select * from finish();

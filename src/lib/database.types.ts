@@ -4,6 +4,93 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      audit_log: {
+        Row: {
+          action: Database['public']['Enums']['audit_action']
+          after_data: Json | null
+          app_version: string | null
+          before_data: Json | null
+          brand_id: string | null
+          company_id: string
+          device: string | null
+          document_number: string | null
+          id: number
+          occurred_at: string
+          permission_granted_by: string | null
+          permission_id: string | null
+          reason: string | null
+          record_id: string
+          staff_id: string | null
+          table_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: Database['public']['Enums']['audit_action']
+          after_data?: Json | null
+          app_version?: string | null
+          before_data?: Json | null
+          brand_id?: string | null
+          company_id: string
+          device?: string | null
+          document_number?: string | null
+          id?: never
+          occurred_at?: string
+          permission_granted_by?: string | null
+          permission_id?: string | null
+          reason?: string | null
+          record_id: string
+          staff_id?: string | null
+          table_name: string
+        }
+        Update: {
+          action?: Database['public']['Enums']['audit_action']
+          after_data?: Json | null
+          app_version?: string | null
+          before_data?: Json | null
+          brand_id?: string | null
+          company_id?: string
+          device?: string | null
+          document_number?: string | null
+          id?: never
+          occurred_at?: string
+          permission_granted_by?: string | null
+          permission_id?: string | null
+          reason?: string | null
+          record_id?: string
+          staff_id?: string | null
+          table_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'audit_log_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'audit_log_company_id_fkey'
+            columns: ['company_id']
+            isOneToOne: false
+            referencedRelation: 'companies'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'audit_log_permission_granted_by_fkey'
+            columns: ['permission_granted_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'audit_log_staff_id_fkey'
+            columns: ['staff_id']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       brand_settings: {
         Row: {
           address: string | null
@@ -158,6 +245,79 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id', 'company_id']
+          },
+        ]
+      }
+      document_numbers: {
+        Row: {
+          brand_id: string
+          document_type: Database['public']['Enums']['document_type']
+          last_number: number
+          period: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          document_type: Database['public']['Enums']['document_type']
+          last_number: number
+          period: string
+        }
+        Update: {
+          brand_id?: string
+          document_type?: Database['public']['Enums']['document_type']
+          last_number?: number
+          period?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'document_numbers_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      document_prefixes: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          document_type: Database['public']['Enums']['document_type']
+          id: string
+          prefix: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          document_type: Database['public']['Enums']['document_type']
+          id?: string
+          prefix: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          document_type?: Database['public']['Enums']['document_type']
+          id?: string
+          prefix?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'document_prefixes_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'document_prefixes_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
           },
         ]
       }
@@ -418,6 +578,15 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
+      audit_action:
+        | 'create'
+        | 'update'
+        | 'archive'
+        | 'restore'
+        | 'void'
+        | 'permission'
+        | 'delete'
+      document_type: 'delivery_note' | 'receipt' | 'payment_slip'
       location_kind: 'fabric_warehouse' | 'finished_goods_warehouse' | 'store'
       staff_permission: 'view_cost' | 'edit_price' | 'void_transaction' | 'view_salary'
       staff_role:
@@ -547,6 +716,16 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      audit_action: [
+        'create',
+        'update',
+        'archive',
+        'restore',
+        'void',
+        'permission',
+        'delete',
+      ],
+      document_type: ['delivery_note', 'receipt', 'payment_slip'],
       location_kind: ['fabric_warehouse', 'finished_goods_warehouse', 'store'],
       staff_permission: ['view_cost', 'edit_price', 'void_transaction', 'view_salary'],
       staff_role: [

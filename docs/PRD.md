@@ -109,7 +109,7 @@ Aturan yang berlaku untuk semua modul:
 - Transaksi uang, stok, dan kasbon **tidak dihapus**, tapi dibatalkan dengan alasan. Pembatalan membuat baris balik di buku mutasi dan tercatat di riwayat (4.17).
 - Satu kejadian usaha = satu fungsi database (RPC) yang menulis semua tabel terkait dalam satu transaksi.
 - Semua rumus dihitung di database. Tampilan hanya mengambil data, menampilkan, dan memeriksa isian ringan.
-- Nomor dokumen otomatis per brand dengan awalan dari pengaturan brand (misal SJ untuk surat jalan).
+- Nomor dokumen otomatis per brand dengan awalan dari pengaturan brand (misal `SJ-2612-0001` untuk surat jalan). **[Default]** Nomor urut mulai lagi setiap bulan.
 - Layar kosong menampilkan satu tombol untuk mulai, misal "Catat bahan masuk".
 - Isi otomatis yang bisa ditebak: tanggal hari ini, harga terakhir, penjahit terakhir.
 - Pilih, jangan ketik: kode model, warna, ukuran, dan penjahit dipilih dari daftar atau tombol.
@@ -556,7 +556,7 @@ Aturan Denny, 24 Des 2026: "saya juga mau semuanya ada historynya lengkap, jika 
   - kenapa: alasan, wajib untuk batal, ubah harga, dan tambahan atau potongan manual
   - siapa yang memberi izin: owner yang memberikan izin khusus yang dipakai saat itu (misal izin ubah harga atau batal transaksi) beserta kapan izin itu diberikan
 - **Pemberian dan pencabutan izin juga dicatat,** termasuk perubahan peran staf dan persetujuan akses staf baru.
-- **Tidak bisa diubah atau dihapus.** `audit_log` hanya bisa ditambah. Tidak ada kebijakan RLS untuk ubah atau hapus, termasuk untuk owner. **[Saran]** Setiap baris menyimpan sidik (hash) baris sebelumnya, supaya penghapusan diam-diam di database bisa ketahuan.
+- **Tidak bisa diubah atau dihapus.** `audit_log` hanya bisa ditambah. Tidak ada kebijakan RLS untuk ubah atau hapus, termasuk untuk owner. Penghapusan diam-diam di database ketahuan dari cadangan malam yang disimpan terpisah.
 - **Tab Riwayat di setiap halaman detail.** Ditulis dalam kalimat biasa, misal "Harga satuan Rp 185.000 → Rp 195.000, oleh Rina, 24 Des 14.20, izin dari owner". Nama kolom teknis tidak pernah tampil.
 - **Daftar Riwayat untuk owner** dengan cari, filter (staf, jenis aksi, modul, tanggal, pemberi izin), dan urutkan.
 - **Kolom rahasia tetap rahasia.** Nilai modal, HPP, upah, dan gaji di riwayat hanya tampil untuk yang punya izin melihatnya. Yang lain melihat "diubah" tanpa angka.
