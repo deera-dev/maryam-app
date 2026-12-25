@@ -15,7 +15,7 @@ function tasks(page: Page) {
 test('staff see their own tasks and reach every page', async ({ page }, testInfo) => {
   await signInAsStaff(page, 'sewing')
   await expect(tasks(page)).toHaveText([
-    'Serahkan ke penjahit',
+    /^Serahkan ke penjahit/,
     'Terima setoran',
     'Kartu jahit',
     'Bayar upah',

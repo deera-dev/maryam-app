@@ -39,21 +39,4 @@ export const cuttingRoutes = [
       'RecordCuttingPage',
     ),
   }),
-  createRoute({
-    getParentRoute: () => shellRoute,
-    path: '/models',
-    validateSearch: readListSearch,
-    component: lazyRouteComponent(
-      () => import('@/features/cutting/models-page'),
-      'ModelsPage',
-    ),
-  }),
-  createRoute({
-    getParentRoute: () => shellRoute,
-    path: '/models/$modelId',
-    component: lazyRouteComponent(
-      () => import('@/features/cutting/model-page'),
-      'ModelPage',
-    ),
-  }),
 ] as const

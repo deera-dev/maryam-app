@@ -4,7 +4,7 @@
 
 | Menu | Halaman di dalamnya | Tombol di dalamnya |
 |---|---|---|
-| Produk | Model dan potongan, Stok barang jadi, Stok opname, Keluar masuk stok, Stok awal | |
+| Produk | Produk, Stok opname, Keluar masuk stok, Stok awal | |
 | Bahan | Bahan, Bahan masuk | Terima bahan |
 | Alat | Alat, Pembelian alat | Beli alat, Catat pemakaian alat |
 | Supplier | Supplier | |
@@ -22,7 +22,7 @@
 - Menu memakai daftar peran yang sama dengan halamannya, jadi tidak menawarkan halaman yang tertutup. Aturan akses di database tidak berubah.
 - Semua staf sekarang punya Menu di bar bawah, bukan hanya owner dan admin, karena isinya sudah pendek dan sesuai perannya.
 
-**Beranda:** tetap berisi pintasan kerja harian per peran, tanpa yang belum jadi. Tugas terbesar menampilkan kalimat penjelasannya. Owner sementara melihat Model dan potongan, Stok barang jadi, Bayar upah, Surat jalan, dan Staf, sampai laporan dan kas dibuat.
+**Beranda:** tetap berisi pintasan kerja harian per peran, tanpa yang belum jadi. Tugas terbesar menampilkan kalimat penjelasannya. Owner sementara melihat Produk, Bayar upah, Surat jalan, dan Staf, sampai laporan dan kas dibuat.
 
 **Nama yang diganti supaya lebih jelas:**
 

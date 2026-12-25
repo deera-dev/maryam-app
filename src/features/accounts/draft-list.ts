@@ -94,6 +94,10 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
       to: '/sewing/$modelId',
       params: { modelId: modelId ?? '' },
     }),
+    product_prices: (_, modelId) => ({
+      to: '/products/$modelId/prices',
+      params: { modelId: modelId ?? '' },
+    }),
     reject_reason: (id, reasonId) =>
       reasonId
         ? { to: '/settings/reject-reasons/$reasonId', params: { reasonId } }

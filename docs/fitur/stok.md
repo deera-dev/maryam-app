@@ -21,7 +21,7 @@ Tanpa geser ke samping: stok per ukuran dan warna di HP tampil sebagai kartu per
 Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, siapa, kapan, alasan, pemberi izin) dan tampil di tab Riwayat halaman detail (PRD 4.17).
 
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
-- **Stok barang jadi:** cari kode model, warna. Filter lokasi (gudang, toko), ukuran, warna, stok habis atau menipis. Urutkan kode, jumlah, terakhir berubah.
+- **Produk:** semua kode model sebagai kotak foto dengan ukuran, harga, dan stok tiap lokasi. Cari kode model, warna. Filter stok (masih ada, habis, belum masuk), lokasi, ukuran, warna, belum ada foto atau harga, tanggal potong, tukang potong, bahan utama, status. Urutkan terbaru, terlama, kode, stok terbanyak. Stok opname, stok awal, dan mutasi dibuka dari halaman ini. Rinciannya di `docs/keputusan/2026-12-25-produk.md`.
 - **Mutasi stok:** cari kode model, nomor dokumen. Filter lokasi, jenis mutasi, tanggal. Urutkan terbaru.
 - **Stok opname:** cari nomor opname, kode model. Filter lokasi, status (berjalan, selesai, batal), ada selisih, tanggal. Urutkan terbaru, jumlah selisih.
 

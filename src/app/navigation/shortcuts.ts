@@ -2,16 +2,16 @@ import type { StaffBrand, StaffRole } from '@/shared/current-staff'
 import { mayOpen, type PageId } from './app-pages'
 
 const roleShortcuts: Record<StaffRole, PageId[]> = {
-  admin: ['staff', 'productModels', 'buySupply', 'useSupply', 'supplies'],
+  admin: ['products', 'staff', 'buySupply', 'useSupply', 'supplies'],
   fabric_warehouse: [
     'receiveFabric',
     'recordCutting',
     'fabrics',
     'fabricLots',
     'suppliers',
-    'productModels',
+    'products',
   ],
-  cutting: ['recordCutting', 'productModels', 'fabrics'],
+  cutting: ['recordCutting', 'products', 'fabrics'],
   sewing: [
     'handToTailor',
     'receiveSewing',
@@ -20,19 +20,13 @@ const roleShortcuts: Record<StaffRole, PageId[]> = {
     'cashAdvances',
     'workers',
   ],
-  finishing: ['stock', 'deliveries'],
-  cashier: ['deliveries', 'stock', 'stockCounts'],
-  distribution: ['shipGoods', 'deliveries', 'stock', 'stockCounts'],
+  finishing: ['products', 'deliveries'],
+  cashier: ['deliveries', 'products', 'stockCounts'],
+  distribution: ['shipGoods', 'deliveries', 'products', 'stockCounts'],
   finance: ['fabricLots', 'supplyPurchases', 'suppliers'],
 }
 
-const ownerShortcuts: PageId[] = [
-  'productModels',
-  'stock',
-  'payWages',
-  'deliveries',
-  'staff',
-]
+const ownerShortcuts: PageId[] = ['products', 'payWages', 'deliveries', 'staff']
 
 export function homeShortcuts(brand: StaffBrand) {
   const wanted = [

@@ -91,8 +91,12 @@ export function describeEntry(entry: HistoryEntry, tables: HistoryTables): strin
   const wholeRecord =
     (entry.action === 'void' && table.voided) || wholeRecordActions[entry.action]
   if (wholeRecord) lines.push(wholeRecord)
+  const known = Object.entries(table.columns)
+    .filter(([name]) => name in after && before[name] === after[name])
+    .map(([name, column]) => `${showValue(after[name], column, entry.names)} · `)
+    .join('')
   for (const [name, column] of Object.entries(table.columns)) {
-    if (!(name in after)) continue
+    if (!(name in after) || before[name] === after[name]) continue
     if (column.labelOnly) {
       lines.push(column.label)
       continue
@@ -100,7 +104,7 @@ export function describeEntry(entry: HistoryEntry, tables: HistoryTables): strin
     const values = [before[name], after[name]].map((value) =>
       showValue(value, column, entry.names),
     )
-    lines.push(`${column.label}: ${values.join(' → ')}`)
+    lines.push(`${known}${column.label}: ${values.join(' → ')}`)
   }
   for (const name of entry.hidden_columns) {
     const label = table.columns[name]?.label ?? messages.history.secret

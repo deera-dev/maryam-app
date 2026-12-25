@@ -3,12 +3,12 @@ import { useClient } from '@/lib/supabase'
 import { holdsRole, managesBrand, useCurrentStaff } from '@/shared/current-staff'
 import { formatDay, formatNumber } from '@/shared/format'
 import { messages } from '@/shared/messages'
+import { cuttingRecorders } from '@/shared/product-models/model-roles'
 import { ArchiveButton } from '@/shared/records/archive-button'
 import { RecordStamps } from '@/shared/records/record-stamps'
 import { VoidRecord } from '@/shared/records/void-record'
 import { Button } from '@/shared/ui/button'
 import { ResultLines, UsageLines } from './model-lines'
-import { cuttingRecorders } from './model-names'
 import { archiveProductModel, type ProductModel, voidCutting } from './model-requests'
 
 const texts = messages.productModel

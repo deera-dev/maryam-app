@@ -7,23 +7,6 @@ import { shellRoute } from './shell-routes'
 export const stockRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
-    path: '/stock',
-    validateSearch: readListSearch,
-    component: lazyRouteComponent(
-      () => import('@/features/stock/stock-page'),
-      'StockPage',
-    ),
-  }),
-  createRoute({
-    getParentRoute: () => shellRoute,
-    path: '/stock/models/$modelId',
-    component: lazyRouteComponent(
-      () => import('@/features/stock/product-stock-page'),
-      'ProductStockPage',
-    ),
-  }),
-  createRoute({
-    getParentRoute: () => shellRoute,
     path: '/stock/movements',
     validateSearch: readListSearch,
     component: lazyRouteComponent(

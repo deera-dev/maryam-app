@@ -11,8 +11,8 @@ it('explains every part of the menu in one sentence, on every phone', async () =
   await user.click(within(bar).getByRole('link', { name: 'Menu' }))
   const page = within(screen.getByRole('main'))
   const [, produk] = await page.findAllByRole('link', { name: 'Produk' })
-  expect(produk).toHaveAccessibleDescription('Semua kode model dan stok barang jadinya.')
-  expect(produk).toHaveAttribute('href', '/stock')
+  expect(produk).toHaveAccessibleDescription('Semua kode model, harga, dan stoknya.')
+  expect(produk).toHaveAttribute('href', '/products')
 })
 
 it('finds a page inside a part by its name', async () => {

@@ -6,10 +6,10 @@ import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
 import { RoleOnly } from '@/shared/records/role-only'
 import { inUse } from '@/shared/records/use-choices'
+import { listStockMovements } from '@/shared/stock/movement-queries'
+import { MovementRow } from '@/shared/stock/movement-row'
 import { stockReaders } from '@/shared/stock/stock-roles'
 import { useStockLocations } from '@/shared/stock/use-stock-locations'
-import { MovementRow } from './movement-row'
-import { listStockMovements } from './stock-requests'
 
 const texts = messages.stockMovement
 

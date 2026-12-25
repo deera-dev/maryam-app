@@ -1,8 +1,8 @@
 import type { LinkProps } from '@tanstack/react-router'
 import { advanceReaders } from '@/features/cash-advances/advance-roles'
-import { cuttingRecorders, modelReaders } from '@/features/cutting/model-names'
 import { adjustmentStaff } from '@/features/pay-adjustments/adjustment-roles'
 import { payrollReaders } from '@/features/payroll/payroll-roles'
+import { productReaders } from '@/features/products/product-roles'
 import { sewingReaders, sewingStaff } from '@/features/sewing/sewing-roles'
 import { supplierRoles } from '@/features/suppliers/supplier-roles'
 import { workerReaders } from '@/features/workers/worker-roles'
@@ -10,6 +10,7 @@ import { holdsRole, type StaffBrand, type StaffRole } from '@/shared/current-sta
 import { fabricEditors, fabricReaders } from '@/shared/fabrics/fabric-names'
 import type { IconName } from '@/shared/icons/shapes'
 import { messages } from '@/shared/messages'
+import { cuttingRecorders } from '@/shared/product-models/model-roles'
 import { locationKeepers, stockReaders } from '@/shared/stock/stock-roles'
 
 export type PageId = keyof typeof messages.page
@@ -22,17 +23,11 @@ type AppPage = {
 }
 
 export const appPages: Record<PageId, AppPage> = {
-  productModels: {
-    to: '/models',
-    name: messages.productModel.title,
-    icon: 'newGown',
-    roles: modelReaders,
-  },
-  stock: {
-    to: '/stock',
-    name: messages.stock.title,
+  products: {
+    to: '/products',
+    name: messages.product.title,
     icon: 'gown',
-    roles: stockReaders,
+    roles: productReaders,
   },
   stockCounts: {
     to: '/stock/counts',

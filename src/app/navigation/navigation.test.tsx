@@ -21,13 +21,7 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
   [
     'admin',
     {
-      shortcuts: [
-        'Staf',
-        'Model dan potongan',
-        'Beli alat',
-        'Catat pemakaian alat',
-        'Alat',
-      ],
+      shortcuts: ['Produk', 'Staf', 'Beli alat', 'Catat pemakaian alat', 'Alat'],
       menu: everySection,
     },
   ],
@@ -40,7 +34,7 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
         'Bahan',
         'Bahan masuk',
         'Supplier',
-        'Model dan potongan',
+        'Produk',
       ],
       menu: ['Produk', 'Bahan', 'Supplier', 'Potong'],
     },
@@ -48,7 +42,7 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
   [
     'cutting',
     {
-      shortcuts: ['Catat potong', 'Model dan potongan', 'Bahan'],
+      shortcuts: ['Catat potong', 'Produk', 'Bahan'],
       menu: ['Produk', 'Bahan', 'Potong'],
     },
   ],
@@ -69,21 +63,21 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
   [
     'finishing',
     {
-      shortcuts: ['Stok barang jadi', 'Surat jalan'],
+      shortcuts: ['Produk', 'Surat jalan'],
       menu: ['Produk', 'Kirim barang'],
     },
   ],
   [
     'cashier',
     {
-      shortcuts: ['Surat jalan', 'Stok barang jadi', 'Stok opname'],
+      shortcuts: ['Surat jalan', 'Produk', 'Stok opname'],
       menu: ['Produk', 'Kirim barang'],
     },
   ],
   [
     'distribution',
     {
-      shortcuts: ['Kirim barang', 'Surat jalan', 'Stok barang jadi', 'Stok opname'],
+      shortcuts: ['Kirim barang', 'Surat jalan', 'Produk', 'Stok opname'],
       menu: ['Produk', 'Kirim barang'],
     },
   ],
@@ -106,8 +100,7 @@ it('gives an owner all ten parts and a home page without empty places', async ()
   openApp('/')
   expect(await namesIn('list', 'Semua menu')).toEqual(everySection)
   expect(await namesIn('navigation', 'Tugas')).toEqual([
-    'Model dan potongan',
-    'Stok barang jadi',
+    'Produk',
     'Bayar upah',
     'Surat jalan',
     'Staf',
@@ -125,7 +118,7 @@ it('shows the shortcuts of every role someone has, once', async () => {
   openApp('/')
   expect(await namesIn('navigation', 'Tugas')).toEqual([
     'Surat jalan',
-    'Stok barang jadi',
+    'Produk',
     'Stok opname',
     'Kirim barang',
   ])

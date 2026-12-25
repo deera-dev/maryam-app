@@ -14,6 +14,7 @@ import { MenuPage } from './navigation/menu-page'
 import { ErrorPage, NotFoundPage } from './pages'
 import { payrollRoutes } from './payroll-routes'
 import { printRoutes } from './print-routes'
+import { productRoutes } from './product-routes'
 import { settingsRoutes } from './settings-routes'
 import { printCardsRoute, sewingRoutes } from './sewing-routes'
 import { rootRoute, shellRoute, signedInRoute } from './shell-routes'
@@ -105,6 +106,7 @@ const routeTree = rootRoute.addChildren([
       }),
       ...materialRoutes,
       ...supplyRoutes,
+      ...productRoutes,
       ...cuttingRoutes,
       ...stockRoutes,
       ...stockCountRoutes,

@@ -9,8 +9,8 @@ type Section = { icon: IconName; pages: PageId[]; actions?: PageId[] }
 
 const sections: Record<SectionId, Section> = {
   products: {
-    icon: 'newGown',
-    pages: ['productModels', 'stock', 'stockCounts', 'stockMovements', 'openingStock'],
+    icon: 'gown',
+    pages: ['products', 'stockCounts', 'stockMovements', 'openingStock'],
   },
   fabrics: {
     icon: 'foldedFabric',

@@ -392,11 +392,10 @@ Alur jual:
    - Kalau satu warna stoknya habis, aplikasi memberi tahu "Seri tidak lengkap: Navy habis", dan kasir bisa menjual seri yang kurang atau memilih satuan.
    - Satuan: pilih warna dan ukuran satu per satu.
 4. Model paling laku hari itu tampil di atas.
-5. Keranjang: jumlah (seri atau pcs), warna, ukuran, harga dari data model. Harga seri kadang sama dengan harga satuan, kadang beda (keterangan Denny, 20 Des 2026), jadi:
-   - Setiap model punya **harga satuan** per pcs (wajib) dan **harga seri** per pcs (boleh kosong).
-   - Penjualan seri memakai harga seri. Kalau harga seri kosong, dipakai harga satuan.
-   - Keranjang dan struk menunjukkan harga mana yang dipakai, misal "Harga seri" atau "Harga satuan".
-   - Ubah harga hanya untuk yang punya izin ubah harga.
+5. Keranjang: jumlah (seri atau pcs), warna, ukuran, harga dari data produk. Harganya sama persis seperti Deera (keputusan Denny, 25 Des 2026), jadi:
+   - Setiap kode model punya **satu harga jual per ukuran**, per pcs. Tidak ada harga seri terpisah: jual satu seri memakai harga ukuran itu untuk setiap pcs.
+   - Kasir bisa mengubah harga barang atau memberi diskon saat jualan, seperti kasir Deera.
+   - Mengubah harga di data produk hanya untuk yang punya izin ubah harga.
 6. Bayar: tunai, transfer, atau QRIS. **[Default]** kalau tunai, isi uang diterima dan tampil kembaliannya.
 7. Simpan (RPC `record_sale`): menulis penjualan, mengurangi stok toko, menambah kas, dalam satu transaksi.
 8. Struk keluar otomatis lewat printer Bluetooth. Struk menampilkan seri sebagai satu baris dengan rincian warna di bawahnya.
@@ -525,7 +524,7 @@ Semua berjalan di database. Kolom uang dan modal hanya bisa dicari, difilter, at
 | 4.3 Alat | Alat | nama, kode | jenis, aktif atau arsip, stok menipis | nama, sisa |
 | 4.3 Alat | Pembelian alat | nomor, nama alat, supplier | supplier, tanggal, tunai atau tempo | tanggal, total |
 | 4.4 Cutting | Tukang potong | nama, inisial | aktif atau arsip | nama, terbaru |
-| 4.4 Cutting | Model (satu kali potong) | kode model, singkatan bahan | tukang potong, bahan utama, ukuran, tanggal, status (dipakai, diarsipkan, dibatalkan; status jahit menyusul) | terbaru, terlama, kode, jumlah pcs |
+| 4.4 dan 4.9 Produk | Produk (kode model, potongan, dan stoknya) | kode model, warna | stok (masih ada, habis, belum masuk), lokasi, ukuran, warna, belum ada foto atau harga, tanggal potong, tukang potong, bahan utama, status (dipakai, diarsipkan, dibatalkan) | terbaru, terlama, kode, stok terbanyak |
 | 4.5 HPP | Modal per pcs | kode model | status (sementara, final), tanggal potong, ada rugi reject | kode, modal per pcs, rugi reject |
 | 4.6 Jahit | Serah terima jahit | kode model, nomor potongan, nama penjahit | penjahit, status (di penjahit, sebagian setor, selesai), ukuran, ada reject, tanggal | tanggal serah, lama di penjahit, sisa belum setor |
 | 4.6 Jahit | Pekerja | kode, nama | pekerjaan, aktif atau arsip (ada kasbon menyusul) | kode, nama, terbaru (sisa kasbon menyusul) |
@@ -534,7 +533,6 @@ Semua berjalan di database. Kolom uang dan modal hanya bisa dicari, difilter, at
 | 4.7 Upah dan kasbon | Tambahan dan potongan manual | nama orang, alasan | orang, jenis, pencatat, status (menunggu, dibayar, batal), tanggal | terbaru, jumlah |
 | 4.8 Finishing | Pekerjaan finishing | kode model, nama pekerja | pekerjaan (buang benang, gosok, label, lipat, seri, pasang kancing), pekerja, status, tanggal | tanggal, jumlah pcs |
 | 4.8 Finishing | Tarif finishing | nama pekerjaan, kode model | pekerjaan, tarif khusus model atau dasar | nama, tarif |
-| 4.9 Stok | Stok barang jadi | kode model, warna | lokasi (gudang, toko), ukuran, warna, stok habis atau menipis | kode, jumlah, terakhir berubah |
 | 4.9 Stok | Mutasi stok | kode model, nomor dokumen | lokasi, jenis mutasi, tanggal | terbaru |
 | 4.9 Stok | Stok opname | nomor opname, kode model | lokasi, status (berjalan, selesai, batal), ada selisih, tanggal | terbaru, jumlah selisih |
 | 4.10 Kasir | Riwayat penjualan | nomor nota, nama pembeli, kode model | toko, kasir, cara bayar (tunai, transfer, QRIS), seri atau satuan, status (lunas, batal), tanggal | terbaru, total |
@@ -570,7 +568,7 @@ Aturan Denny, 24 Des 2026: "saya juga mau semuanya ada historynya lengkap, jika 
   - siapa yang memberi izin: owner yang memberikan izin khusus yang dipakai saat itu (misal izin ubah harga atau batal transaksi) beserta kapan izin itu diberikan
 - **Pemberian dan pencabutan izin juga dicatat,** termasuk perubahan peran staf dan persetujuan akses staf baru.
 - **Tidak bisa diubah atau dihapus.** `audit_log` hanya bisa ditambah. Tidak ada kebijakan RLS untuk ubah atau hapus, termasuk untuk owner. Penghapusan diam-diam di database ketahuan dari cadangan malam yang disimpan terpisah.
-- **Tab Riwayat di setiap halaman detail.** Ditulis dalam kalimat biasa, misal "Harga satuan Rp 185.000 → Rp 195.000, oleh Rina, 24 Des 14.20, izin dari owner". Nama kolom teknis tidak pernah tampil.
+- **Tab Riwayat di setiap halaman detail.** Ditulis dalam kalimat biasa, misal "Harga jual Midi: Rp 185.000 → Rp 195.000, oleh Rina, 24 Des 14.20, izin dari owner". Nama kolom teknis tidak pernah tampil.
 - **Daftar Riwayat untuk owner** dengan cari, filter (staf, jenis aksi, modul, tanggal, pemberi izin), dan urutkan.
 - **Kolom rahasia tetap rahasia.** Nilai modal, HPP, upah, dan gaji di riwayat hanya tampil untuk yang punya izin melihatnya. Yang lain melihat "diubah" tanpa angka.
 - **Draf ikut dicatat** (aturan Denny, 24 Des 2026: "historynya tercatat lengkap untuk keperluan audit"): siapa memulai, siapa melanjutkan, siapa mengambil alih, sebelum dan sesudah per sesi mengisi.
@@ -907,5 +905,5 @@ Kriteria khusus tiap modul ada di akhir bagian 4.1 sampai 4.14.
 
 Tidak ada lagi hal besar yang menunggu keputusan. Sisa tanda **[Default]** adalah rincian kecil yang boleh dipakai apa adanya.
 
-Sudah diputuskan: kartu yang disetor dibayar penuh, dan rusak permanen dipotong kalau owner setuju (4.7); modal per pcs dibagi ke pcs lolos dengan rincian rugi reject (4.5); biaya finishing dari upah borongan per pekerjaan (4.8); upah borongan tiap Sabtu dan gaji karyawan bulanan (4.7, 4.13); saldo kas dipisah per akun (4.12); satu seri = satu pcs tiap warna dalam satu ukuran, dengan harga seri per model yang boleh kosong (4.10); tarif finishing dasar dengan tarif khusus per model (4.8).
+Sudah diputuskan: kartu yang disetor dibayar penuh, dan rusak permanen dipotong kalau owner setuju (4.7); modal per pcs dibagi ke pcs lolos dengan rincian rugi reject (4.5); biaya finishing dari upah borongan per pekerjaan (4.8); upah borongan tiap Sabtu dan gaji karyawan bulanan (4.7, 4.13); saldo kas dipisah per akun (4.12); satu seri = satu pcs tiap warna dalam satu ukuran, dengan harga jual per ukuran (4.10); tarif finishing dasar dengan tarif khusus per model (4.8).
 

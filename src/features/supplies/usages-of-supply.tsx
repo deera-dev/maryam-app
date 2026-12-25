@@ -31,7 +31,7 @@ export function UsagesOfSupply({ supplyId }: { supplyId: string }) {
     >
       {({ product_model_id, model_code, quantity, unit, used_on }) => (
         <Link
-          to="/models/$modelId"
+          to="/products/$modelId"
           params={{ modelId: product_model_id }}
           className={rowClasses}
         >
