@@ -27,4 +27,5 @@ export function keepPrinters(printers: Printers) {
   keepOnDevice(storageKey, JSON.stringify(printers))
 }
 
-export const directPrinter = (use: PrinterUse) => readPrinters()[use]
+export const directPrinter = (use: PrinterUse | undefined) =>
+  use ? readPrinters()[use] : undefined

@@ -7,7 +7,7 @@ export type PrinterUse = ShiftedPaper | 'report' | 'label'
 export type Paper = {
   width: number
   height: number
-  use: PrinterUse
+  use?: PrinterUse
   isDotMatrix?: boolean
 }
 
