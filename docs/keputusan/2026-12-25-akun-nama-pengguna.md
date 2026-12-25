@@ -21,6 +21,8 @@
 
 **Kata sandi tidak pernah ditampilkan atau disimpan setelah dikirim:** isian yang gagal tetap ada selama formnya terbuka, lalu hilang. Kata sandi tidak masuk draf, riwayat, catatan error, atau penyimpanan HP.
 
-**Yang disadari:** owner tahu kata sandi pertama staf yang dibuatkannya. Staf belum bisa mengganti kata sandinya sendiri dari aplikasi.
+**Ganti kata sandi sendiri:** semua orang, termasuk owner, bisa menggantinya di Akun, "Ganti kata sandi". Kata sandi yang sekarang diperiksa dulu lewat `sign-in`, jadi batas percobaannya sama dengan saat masuk, dan HP yang tertinggal terbuka tidak cukup untuk mengambil alih akun dari layar ini. Perangkat lain yang memakai akun itu keluar. Supabase Auth hanya memeriksa kata sandi yang sekarang kalau pengaturannya menyala, jadi pengaturan itu ikut dinyalakan sebagai pengaman kedua (`docs/deploy.md`). Penggantian oleh pemiliknya sendiri tidak masuk riwayat aplikasi, karena terjadi di Supabase Auth.
+
+**Yang disadari:** owner tahu kata sandi pertama staf yang dibuatkannya, sampai staf itu menggantinya sendiri.
 
 **Pilihan lain:** memakai nama pengguna sebagai alamat, misal `rina@staff.invalid`. Tidak dipakai, karena mudah ditebak dan harus ikut diganti kalau nama penggunanya berubah.

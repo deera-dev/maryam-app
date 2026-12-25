@@ -61,6 +61,7 @@ Sekali per proyek Supabase, setelah migrasinya terpasang.
 4. Coba sekarang: `select private.request_daily_summary();`, lalu lihat jawabannya dengan `select status_code, content from net._http_response order by id desc limit 1;`
 
 ## Kata sandi lupa
+- **Masih ingat, cuma mau ganti:** buka Akun, "Ganti kata sandi".
 - **Staf:** owner mengganti kata sandinya dari aplikasi. Semua perangkat staf itu langsung keluar, dan riwayat mencatat siapa yang menggantinya.
 - **Owner:** tidak bisa dari aplikasi, supaya satu owner tidak bisa mengambil akun owner lain.
   1. Pastikan dulu yang meminta memang orangnya, lewat telepon atau bertemu langsung.

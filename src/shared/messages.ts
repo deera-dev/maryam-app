@@ -97,6 +97,16 @@ export const messages = {
     closedTitle: 'Akun ditutup',
     closedBody: 'Hubungi owner kalau ini keliru.',
   },
+  ownPassword: {
+    title: 'Ganti kata sandi',
+    body: 'Perangkat lain yang memakai akun ini akan keluar.',
+    current: 'Kata sandi sekarang',
+    next: 'Kata sandi baru',
+    save: 'Simpan',
+    saved: 'Kata sandi diganti',
+    wrongCurrent: 'Kata sandi sekarang salah.',
+    sameAsCurrent: 'Kata sandi baru harus beda dari yang sekarang.',
+  },
   display: {
     theme: 'Tampilan',
     themes: { system: 'Ikut HP', light: 'Terang', dark: 'Gelap' },
