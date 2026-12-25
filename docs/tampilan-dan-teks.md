@@ -2,6 +2,20 @@
 
 Target: staf baru bisa mencatat transaksi pertamanya tanpa diajari.
 
+## Kerja cepat (patokan Denny, 26 Des 2026)
+
+"Aplikasi ini dibuat untuk memudahkan dan mempercepat pekerjaan, jadi buat UI dan UX yang bisa membantu itu." Setiap layar baru dinilai dengan ini, dan isi PR-nya menyebut berapa kali tekan dan ketik dari menu sampai tersimpan, juga untuk catatan berikutnya.
+
+1. **Jangan tanya yang sudah diketahui.** Kalau pilihannya cuma satu, isikan. Kalau biasanya sama dengan yang terakhir, isikan yang terakhir. Isian otomatis selalu terlihat dan bisa diganti.
+2. **Catatan berikutnya harus dekat.** Setelah simpan, orang bisa langsung lanjut ke catatan berikutnya tanpa kembali ke menu. `DraftForm` sudah menampilkan Catat lagi.
+3. **Banyak barang, satu layar.** Jangan suruh orang membuka satu halaman per barang atau per orang untuk mengisi satu angka.
+4. **Tidak ada jalan buntu.** Kalau ada yang harus dibuat dulu, tautannya memakai `state={{ comesBack: true }}`, supaya setelah simpan kembali ke layar tadi.
+5. **Sekali tekan dari Menunggu** langsung ke barisnya, bukan ke daftar yang harus dicari lagi.
+6. **Enak dipakai di laptop.** Enter pindah isian, Ctrl + Enter menyimpan, dan kotak cari di dalam pilihan langsung siap diketik.
+7. **Cepat bukan berarti asal.** Yang menyangkut uang, stok, dan orang lain tetap terlihat jelas sebelum disimpan. Aplikasi tidak menebak kalau yang cocok lebih dari satu.
+
+Contoh dan hitungannya: `docs/keputusan/2026-12-26-kerja-cepat.md`.
+
 ## Navigasi
 - Menu punya sepuluh bagian: Produk, Bahan, Alat, Supplier, Potong, Jahit, Upah, Kirim barang, Staf, Pengaturan (keputusan Denny, 25 Des 2026, `docs/keputusan/2026-12-25-sepuluh-menu.md`). Setiap orang hanya melihat yang boleh dibukanya.
 - Setiap menu dan halaman utama punya satu kalimat soal fungsinya. Aksi seperti Terima bahan jadi tombol di dalam menunya, bukan menu sendiri.

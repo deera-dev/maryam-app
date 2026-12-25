@@ -13,6 +13,7 @@ import type { DraftContent, DraftServer, OpenedDraft } from './draft-server'
 import { findDuplicate } from './find-duplicate'
 import { FormBody } from './form-body'
 import { SaveBar } from './save-bar'
+import { useAfterSave } from './use-after-save'
 import { describeStatus, useDraftKeeper } from './use-draft-keeper'
 
 type EditedFormProps<Values extends DraftContent, Output> = DraftFormProps<
@@ -30,7 +31,11 @@ export function EditedForm<Values extends DraftContent, Output>(
   props: EditedFormProps<Values, Output>,
 ) {
   const { target, server, editingKey, latest, draft, rules, labels, describe } = props
-  const { load, save, onSaved, onReopen, children } = props
+  const { load, save, onReopen, children } = props
+  const afterSave = useAfterSave({
+    isNew: target.recordId === null,
+    onSaved: props.onSaved,
+  })
   const { keeper, status } = useDraftKeeper(server, draft, latest)
   const [start] = useState(() => continueDraft(latest, draft))
   const [known, setKnown] = useState(latest)
@@ -85,8 +90,7 @@ export function EditedForm<Values extends DraftContent, Output>(
     onSuccess: async (saved) => {
       if (!saved) return
       keeper.finish()
-      toast(messages.form.saved)
-      await onSaved()
+      await afterSave()
       onReopen('edit')
     },
     onError: (error) => {
