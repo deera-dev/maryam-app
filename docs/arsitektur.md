@@ -64,8 +64,8 @@ Lihat PRD bagian 7.3. Ringkasnya: RLS default menolak dan dites, kolom rahasia h
 ## Cadangan
 
 - Harian dari Supabase Pro.
-- Malam: GitHub Actions `pg_dump` dengan versi Supabase CLI yang dikunci, ke penyimpanan milik usaha om.
-- Uji pulihkan ke dev sebulan sekali.
+- Malam: GitHub Actions `pg_dump` dengan versi yang dikunci, ke penyimpanan milik usaha om. Rinciannya di `docs/keputusan/2026-12-25-cadangan-malam.md`.
+- Setiap cadangan langsung dipulihkan ke database kosong yang lalu dihapus. Uji dengan tangan sebulan sekali.
 - Cadangan manual sebelum setiap migrasi production.
 
 ## Pemantau error

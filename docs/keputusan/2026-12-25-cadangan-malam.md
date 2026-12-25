@@ -1,0 +1,27 @@
+# Cadangan malam, 25 Desember 2026
+
+Menerapkan PRD 7.4. Tempat penyimpanannya **belum dipilih Denny**, jadi jadwalnya masih mati. Cara menyalakannya ada di `docs/runbook.md`.
+
+**Alurnya, setiap malam sekitar 02.37 WIB (`.github/workflows/backup.yml`):**
+1. Data dibaca dalam satu potret waktu, jadi tidak ada baris yang setengah jadi.
+2. Hasilnya dikunci dengan satu kata sandi (GPG, AES-256) sebelum keluar dari mesin GitHub.
+3. Berkas dikirim ke penyimpanan, lalu diunduh lagi.
+4. Berkas unduhan itu dipulihkan ke database kosong. Jumlah baris dan sidik isi setiap tabel harus sama dengan aslinya.
+5. Kalau satu langkah gagal, GitHub mengirim email ke pemilik jadwal.
+
+**Isinya:** semua tabel di `public` dan `private`, akun masuk (`auth.users`, `auth.identities`), dan berkas migrasi yang sudah terpasang di database itu. Jadi satu berkas cukup untuk membangun ulang tanpa repo.
+
+**Yang tidak ikut:**
+- Sesi masuk. Setelah dipulihkan, semua orang masuk lagi.
+- Berkas di Supabase Storage, misal logo dan foto. Perlu ditambahkan sebelum foto asli masuk.
+- Rahasia di Vault, Edge Function, dan pengaturan dashboard. Dipasang ulang mengikuti `docs/deploy.md`.
+
+**Pengaman:**
+- Akun `backup_reader` hanya bisa membaca. Tidak bisa mengubah data, walau kuncinya bocor.
+- Repo ini publik, jadi catatan jadwalnya tidak menulis jumlah baris atau isi error. Berkas cadangan tidak pernah jadi artifact.
+- Rahasianya ada di environment GitHub `backup`. Ini satu-satunya tempat di GitHub yang menyimpan akses ke production, sesuai PRD 7.4, dan aksesnya hanya baca.
+- Setiap PR yang mengubah tabel mencoba cadangan dan pulihkan dengan data contoh (`backup-check.yml`).
+
+**Bukan memakai `supabase db dump`:** perintah itu butuh akun `postgres` yang bisa mengubah semua data. Di sini dipakai `pg_dump` dari image Postgres 17 yang versinya dikunci. Supabase CLI yang dikunci tetap dipakai untuk membangun database kosongnya.
+
+**Batas yang perlu diingat:** GitHub mematikan jadwal di repo publik yang 60 hari tidak ada kegiatan, dan jadwal yang mati tidak mengirim email. Uji bulanan di runbook sekalian memastikan jadwalnya masih hidup.

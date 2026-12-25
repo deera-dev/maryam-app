@@ -1,0 +1,42 @@
+name: Nightly backup
+
+on:
+  schedule:
+    - cron: "37 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+
+jobs:
+  backup:
+    if: vars.BACKUP_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: backup
+    env:
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: scripts/backup/create.sh "$RUNNER_TEMP/backup.tar.gpg"
+        env:
+          BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+      - run: scripts/backup/store.sh "$RUNNER_TEMP/backup.tar.gpg" "$RUNNER_TEMP/stored.tar.gpg"
+        env:
+          BACKUP_BUCKET: ${{ vars.BACKUP_BUCKET }}
+          AWS_DEFAULT_REGION: ${{ vars.BACKUP_STORAGE_REGION }}
+          AWS_ENDPOINT_URL: ${{ secrets.BACKUP_STORAGE_URL }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.BACKUP_STORAGE_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_STORAGE_KEY }}
+      - run: scripts/backup/check.sh "$RUNNER_TEMP/stored.tar.gpg"

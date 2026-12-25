@@ -683,8 +683,8 @@ Detail di `docs/arsitektur.md`.
 ### 7.4 Cadangan data
 
 - Cadangan harian bawaan Supabase Pro.
-- Salinan kedua setiap malam lewat GitHub Actions (`pg_dump`), disimpan di penyimpanan milik usaha om. Pakai versi Supabase CLI yang dikunci, jangan `latest`.
-- Uji pulihkan ke dev sebulan sekali.
+- Salinan kedua setiap malam lewat GitHub Actions (`pg_dump`), disimpan di penyimpanan milik usaha om. Pakai versi yang dikunci, jangan `latest`.
+- Uji pulihkan sebulan sekali, ke database kosong yang lalu dihapus, bukan ke dev.
 - Cadangan manual sebelum setiap migrasi ke production.
 
 ### 7.5 Pemantau error
@@ -820,7 +820,7 @@ Catatan:
 
 - Om bisa login sendiri ke email usaha, domain, Supabase, hosting, dan GitHub.
 - Repo dipindah dari akun Denny ke organisasi usaha om saat serah terima.
-- Cadangan dicek dengan uji pulihkan ke dev.
+- Cadangan dicek dengan uji pulihkan.
 - Panduan pemakai per peran dan CHANGELOG diserahkan.
 - Denny tetap anggota semua akun untuk perawatan.
 - **[Default]** Laporan singkat bulanan ke om: aplikasi aktif, cadangan aman, error yang diperbaiki, yang baru di CHANGELOG, dan isi daftar Laporan masalah.

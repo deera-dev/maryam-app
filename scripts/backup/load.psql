@@ -1,0 +1,8 @@
+begin;
+set local session_replication_role = replica;
+select format('truncate %s', string_agg(format('%I.%I', schemaname, tablename), ', '))
+from pg_tables
+where schemaname in ('public', 'private')
+\gexec
+\i /work/content/data.sql
+commit;

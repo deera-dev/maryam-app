@@ -5,7 +5,7 @@ Kerangka awal. Lengkapi saat fondasi dibangun.
 ## Rilis ke production
 1. Semua PR sudah di `dev` dan dicoba di dev.
 2. Pemeriksa keamanan Supabase bersih.
-3. Kalau ada migrasi: buat cadangan manual production dulu.
+3. Kalau ada migrasi: buat cadangan production dulu, lewat **Actions**, **Nightly backup**, **Run workflow**.
 4. PR `dev` ke `main`, di luar jam sibuk toko.
 5. Catat di `CHANGELOG.md` dengan bahasa sederhana.
 6. Cek alamat production terbuka dan alur utama jalan.
@@ -14,11 +14,38 @@ Kerangka awal. Lengkapi saat fondasi dibangun.
 - Tampilan: kembalikan ke deploy Cloudflare sebelumnya.
 - Database: perbaikan selalu lewat migrasi baru. Pulihkan dari cadangan hanya kalau data rusak, dengan persetujuan Denny.
 
+## Menyalakan cadangan malam
+Sekali saja, setelah tempat penyimpanannya dipilih.
+1. Buat bucket tertutup, dengan kunci akses yang hanya berlaku untuk bucket itu. Kunci berkasnya supaya tidak bisa dihapus selama 30 hari. Hapus otomatis isi `daily/` setelah 60 hari, dan biarkan `monthly/`.
+2. Buat dua kata sandi panjang, misal dengan `openssl rand -hex 32`: satu untuk akun pembaca, satu untuk mengunci berkas. Simpan di pengelola kata sandi. **Tanpa kata sandi berkas, cadangan tidak bisa dibuka siapa pun.**
+3. Di SQL Editor Supabase: `alter role backup_reader login password '...';`
+4. Di GitHub: **Settings**, **Environments**, buat `backup`, batasi ke branch `dev`, lalu isi:
+
+| Jenis | Nama | Isi |
+|---|---|---|
+| Secret | `BACKUP_DATABASE_URL` | Alamat **Session pooler** dari tombol Connect di Supabase, dengan nama akun `backup_reader.<ref proyek>` |
+| Secret | `BACKUP_PASSPHRASE` | Kata sandi berkas |
+| Secret | `BACKUP_STORAGE_URL` | Alamat S3 penyimpanan |
+| Secret | `BACKUP_STORAGE_KEY_ID`, `BACKUP_STORAGE_KEY` | Kunci akses bucket |
+| Variable | `BACKUP_BUCKET` | Nama bucket |
+| Variable | `BACKUP_STORAGE_REGION` | Wilayah bucket seperti di alamat S3-nya. Kosongkan untuk Cloudflare R2 |
+
+5. Di **Settings**, **Secrets and variables**, **Actions**, **Variables**: `BACKUP_ENABLED` isi `true`.
+6. Buka **Actions**, **Nightly backup**, tekan **Run workflow**. Semua langkahnya harus hijau.
+
 ## Uji pulihkan bulanan
-1. Ambil salinan malam terbaru.
-2. Pulihkan ke dev.
-3. Cek jumlah baris tabel utama dan beberapa saldo.
-4. Catat hasilnya untuk laporan bulanan ke om.
+Setiap malam cadangan sudah dipulihkan otomatis ke database kosong yang langsung dihapus. Uji bulanan memastikan orang juga bisa melakukannya. Jangan pulihkan ke dev, karena isinya data asli.
+1. Buka **Actions**, **Nightly backup**. Pastikan tadi malam jalan dan hijau.
+2. Unduh satu berkas dari `daily/` ke laptop yang ada Docker-nya.
+3. `BACKUP_PASSPHRASE='...' scripts/backup/check.sh berkas.tar.gpg`
+4. Hapus berkas unduhannya. Catat hasilnya untuk laporan bulanan ke om.
+
+## Memulihkan data asli
+Hanya dengan persetujuan Denny, dan selalu ke proyek Supabase baru yang kosong, bukan menimpa yang lama.
+1. Buat proyek baru di Singapura, salin alamat **Session pooler** akun `postgres`.
+2. `RESTORE_DATABASE_URL='...' BACKUP_PASSPHRASE='...' scripts/backup/restore.sh berkas.tar.gpg`. Skrip menolak database yang sudah ada isinya, dan mencocokkan setiap tabel di akhir.
+3. Pasang ulang pengaturan dan Edge Function mengikuti `docs/deploy.md`.
+4. Ganti alamat database di `config/deploy-target.ts` dan kunci publiknya di Cloudflare.
 
 ## Owner pertama
 Hanya sekali per perusahaan, dan di production hanya dengan persetujuan Denny.

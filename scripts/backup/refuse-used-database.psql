@@ -1,0 +1,7 @@
+do $$
+begin
+  if exists (select from pg_tables where schemaname in ('public', 'private')) then
+    raise exception 'This database is not empty';
+  end if;
+end
+$$;
