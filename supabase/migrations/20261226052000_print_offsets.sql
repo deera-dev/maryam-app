@@ -15,7 +15,7 @@ grant select, insert (brand_id, paper, top_mm, left_mm), update (top_mm, left_mm
 on public.print_offsets to authenticated;
 
 create policy "printing staff read offsets of their brands" on public.print_offsets for select to authenticated
-using (brand_id in (select private.brand_ids_with_role('{sewing,finance}')));
+using (brand_id in (select private.brand_ids_with_role('{sewing,finance,cutting,fabric_warehouse}')));
 create policy "sewing staff add offsets to their brands" on public.print_offsets for insert to authenticated
 with check (brand_id in (select private.brand_ids_with_role('{sewing}')));
 create policy "sewing staff change offsets of their brands" on public.print_offsets for update to authenticated

@@ -77,6 +77,15 @@ Sekali per proyek Supabase, setelah migrasinya terpasang.
 3. Di SQL Editor: `select vault.create_secret('https://<ref proyek>.supabase.co', 'project_url');`
 4. Coba sekarang: `select private.request_daily_summary();`, lalu lihat jawabannya dengan `select status_code, content from net._http_response order by id desc limit 1;`
 
+## Menghilangkan pertanyaan izin QZ Tray
+Cetak langsung sudah jalan tanpa langkah ini, hanya saja QZ Tray bertanya tiap kali mencetak.
+1. Di komputer yang memakai printer: klik kanan ikon QZ Tray, **Advanced**, **Site Manager**, **+**, **Create New**, lalu jawab Yes. QZ Tray membuat folder berisi `digital-certificate.txt` dan `private-key.pem`.
+2. Di Supabase: **Edge Functions**, **Secrets**. Isi `QZ_CERTIFICATE` dengan seluruh isi `digital-certificate.txt`, dan `QZ_PRIVATE_KEY` dengan seluruh isi `private-key.pem`.
+3. Simpan foldernya di pengelola kata sandi, lalu hapus dari komputer itu. Kunci ini jangan dikirim lewat chat atau disimpan di repo.
+4. Muat ulang aplikasinya, lalu cetak halaman uji dari **Pengaturan**, **Printer**. Pertanyaannya tidak muncul lagi.
+
+Kalau printernya dipakai dari komputer lain, sertifikat yang sama didaftarkan di Site Manager komputer itu.
+
 ## Kata sandi lupa
 Pastikan dulu yang meminta memang orangnya, lewat telepon atau bertemu langsung.
 - **Masih ingat, cuma mau ganti:** buka Akun, "Ganti kata sandi".

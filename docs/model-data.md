@@ -135,6 +135,7 @@ Aturannya di `docs/keputusan/2026-12-25-pekerja-borongan.md` dan `docs/keputusan
 | Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
 |---|---|---|---|
 | `product_model_wages` | `product_model_id` (satu per kode model), `level`, `own_wage` (upah khusus, kosong kalau ikut tingkat) | Jahit, keuangan, admin, owner | `issue_sewing_cards` (tingkat, sekali), `save_model_wage`: admin, owner |
+| `print_offsets` | `paper` (kertasnya), `top_mm`, `left_mm` (geser cetakan, minus berarti naik atau ke kiri) | Jahit, potong, gudang bahan, keuangan, admin, owner | `save_print_offset`: jahit, admin, owner |
 | `sewing_cards` | `number`, `product_model_id`, `size_id`, `taken_on`, `worker_id` atau `sewing_workshop_id`, `wage_rate` (upah saat itu), `handed_in_on`, `is_incomplete`, `completed_on`, `print_count` | Jahit, keuangan, admin, owner | `issue_sewing_cards`, `hand_in_sewing_card`, `complete_sewing_card`, `undo_sewing_card_hand_in`, `set_sewing_card_maker`, `void_sewing_card`: jahit, admin, owner |
 | `sewing_card_items` | `sewing_card_id`, `cutting_result_id`, `quantity` | Jahit, keuangan, admin, owner | `issue_sewing_cards` |
 | `reject_reasons` | `name`, `is_sewing_fault` | Semua staf brand itu | `save_reject_reason`, `set_reject_reason_archived`: admin, owner |

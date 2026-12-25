@@ -3,6 +3,8 @@ import { z } from 'zod'
 import { giveUp, refuse } from '../_shared/answers.ts'
 import { signText } from './signature.ts'
 
+declare const Deno: { env: { get(name: string): string | undefined } }
+
 const requestSchema = z.discriminatedUnion('step', [
   z.object({ step: z.literal('certificate') }),
   z.object({ step: z.literal('sign'), data: z.string().min(1).max(20_000) }),
