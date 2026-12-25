@@ -4,17 +4,20 @@ import type { AppClient } from '@/lib/supabase'
 import type { StaffBrand } from '@/shared/current-staff'
 import type { ownPasswordRules, signInRules, signUpRules } from './form-rules'
 
-type OwnPassword = z.infer<typeof ownPasswordRules>
+type SessionTokens = { access_token: string; refresh_token: string }
 
 const defaultIdleMinutes = 12 * 60
+
+async function takeSession(client: AppClient, tokens: SessionTokens) {
+  const { error } = await client.auth.setSession(tokens)
+  if (error) throw error
+}
 
 export async function signIn(
   client: AppClient,
   credentials: z.infer<typeof signInRules>,
 ) {
-  const tokens = await callFunction(client, 'sign-in', credentials)
-  const { error } = await client.auth.setSession(tokens)
-  if (error) throw error
+  await takeSession(client, await callFunction(client, 'sign-in', credentials))
 }
 
 export function signUp(client: AppClient, request: z.infer<typeof signUpRules>) {
@@ -25,12 +28,15 @@ export function signUp(client: AppClient, request: z.infer<typeof signUpRules>) 
   })
 }
 
-export async function changeOwnPassword(client: AppClient, password: OwnPassword) {
-  const { error } = await client.auth.updateUser({
-    password: password.next,
-    current_password: password.current,
+export async function changeOwnPassword(
+  client: AppClient,
+  { current, next }: z.infer<typeof ownPasswordRules>,
+) {
+  const tokens = await callFunction(client, 'change-password', {
+    current_password: current,
+    password: next,
   })
-  if (error) throw error
+  await takeSession(client, tokens)
 }
 
 async function loadBrands(client: AppClient): Promise<StaffBrand[]> {
@@ -50,6 +56,6 @@ export async function loadAccount(client: AppClient) {
   const { data, error } = await client.rpc('my_account').maybeSingle()
   if (error) throw error
   if (!data) return null
-  const active = data.status === 'active'
+  const active = data.status === 'active' && !data.must_change_password
   return { ...data, brands: active ? await loadBrands(client) : null }
 }

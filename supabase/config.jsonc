@@ -41,6 +41,9 @@
     },
     "set-staff-password": {
       "verify_jwt": false
+    },
+    "change-password": {
+      "verify_jwt": false
     }
   }
 }

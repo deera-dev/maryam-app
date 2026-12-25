@@ -44,6 +44,8 @@ select results_eq(
   'and the history shows who created it'
 );
 
+reset role;
+select public.finish_password_change(tests.id('user', 'dewi'));
 select tests.sign_in_as('dewi');
 select results_eq(
   $$ select name from public.my_brands() $$, $$ values ('Brand A') $$, 'the new staff get to work in their brand'

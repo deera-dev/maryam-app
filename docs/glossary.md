@@ -94,6 +94,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Setujui / tutup / buka lagi akun | `approve_staff` / `close_staff` / `reopen_staff` | |
 | Buatkan akun | `add_staff` | Hanya owner, lewat Edge Function `create-staff` |
 | Ganti kata sandi staf | `reset_staff_password` | Hanya developer, lewat Edge Function `set-staff-password` |
+| Wajib ganti kata sandi | `must_change_password` | Kata sandi sementara dari owner belum diganti orangnya. Selama itu semua data tertutup |
 | Hak akses staf | `staff_access` | Gabungan peran, toko, dan izin khusus satu staf di satu brand |
 | Kolom rahasia | `secret_columns` | Kolom yang nilainya disembunyikan di riwayat untuk yang tidak punya izinnya |
 | Nama pengguna | `username` | Dipakai untuk masuk. Akun tidak memakai email |

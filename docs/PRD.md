@@ -86,7 +86,7 @@ Aturan peran:
 
 - Ada dua cara punya akun (keputusan Denny, 25 Des 2026):
   - Staf daftar sendiri dengan nama pengguna dan kata sandi. Akunnya menunggu dan belum bisa membuka apa pun sampai owner menyetujui dan memilih peran serta izinnya.
-  - Owner membuatkan akun: nama pengguna, kata sandi pertama, dan perannya. Akunnya langsung bisa dipakai.
+  - Owner membuatkan akun: nama pengguna, kata sandi sementara, dan perannya. Saat pertama masuk, orangnya wajib membuat kata sandi sendiri, jadi owner tidak tahu kata sandi stafnya (keputusan Denny, 25 Des 2026).
 - Akun tidak memakai email. Hanya owner yang menyetujui dan membuatkan akun. Owner tidak boleh tahu kata sandi staf, jadi kata sandi yang lupa hanya bisa diganti developer (keputusan Denny, 25 Des 2026). Admin mengatur peran staf yang sudah disetujui.
 - Staf masuk dengan **nama pengguna dan kata sandi**, dan bisa mengganti kata sandinya sendiri di Akun.
 - Nama, nomor HP, foto profil, dan tanggal lahir diisi lewat edit profil dan tidak wajib.

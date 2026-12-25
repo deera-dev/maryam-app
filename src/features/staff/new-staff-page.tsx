@@ -95,7 +95,7 @@ function NewStaffForm({ brandId, stores }: NewStaffFormProps) {
         {...form.register('username')}
       />
       <FormField
-        label={messages.field.password}
+        label={messages.staff.firstPassword}
         hint={messages.field.passwordHint}
         type="password"
         autoComplete="new-password"

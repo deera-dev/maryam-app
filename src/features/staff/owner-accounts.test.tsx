@@ -9,10 +9,10 @@ const press = (name: string) => screen.getByRole('button', { name })
 
 async function fillLogin(user: UserEvent, username: string, password = secret) {
   await user.type(await screen.findByLabelText('Nama pengguna'), username)
-  await user.type(screen.getByLabelText('Kata sandi'), password)
+  await user.type(screen.getByLabelText('Kata sandi sementara'), password)
 }
 
-it('lets an owner create an account that works at once', async () => {
+it('lets an owner create an account', async () => {
   const server = fakeStaffScreen([sampleStaff()], [], true)
   const user = openApp('/staff')
   await user.click(await screen.findByRole('link', { name: 'Buat akun' }))
@@ -41,7 +41,7 @@ it('explains what is missing before anything is sent', async () => {
   await fillLogin(user, 'x', 'pendek')
   await user.click(press('Buat akun'))
   expect(await screen.findByLabelText('Nama pengguna')).toBeInvalid()
-  expect(screen.getByLabelText('Kata sandi')).toBeInvalid()
+  expect(screen.getByLabelText('Kata sandi sementara')).toBeInvalid()
 
   await fillLogin(user, 'yz', '-sekali')
   await user.click(press('Buat akun'))
