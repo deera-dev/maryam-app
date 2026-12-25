@@ -14,6 +14,6 @@
 - Tiap alamat punya setelan sendiri. Alamat dan kunci `maryam-app-prod` hanya dipasang di deploy `main`, tidak pernah di deploy `dev`, deploy percobaan, atau CI.
 - Migrasi ke `maryam-app-prod` tetap butuh persetujuan Denny setiap kali.
 
-**Belum diputuskan, ditanyakan sebelum PR deploy:**
-- Tempat hosting untuk dua alamat itu.
-- Cara migrasi production dijalankan saat `dev` masuk ke `main`.
+**Hosting:** Cloudflare, lihat `2026-12-25-hosting-cloudflare.md`.
+
+**Belum diputuskan, ditanyakan sebelum PR deploy:** cara migrasi production dijalankan saat `dev` masuk ke `main`.

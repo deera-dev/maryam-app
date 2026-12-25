@@ -4,7 +4,7 @@ Tanpa perubahan kode dan tanpa migrasi. Brand baru butuh kesepakatan baru dengan
 
 1. Tambah baris `brands` di perusahaan yang sama, `brand_settings`, dan `sizes`: nama, logo, warna, ukuran dan urutannya, awalan nomor dokumen, kategori uang, fitur aktif, jam notifikasi harian.
 2. Tambah lokasi brand itu.
-3. Tambah subdomain di DNS dan di Vercel, misal `ameena.<domain>`.
+3. Tambah subdomain di Cloudflare, misal `ameena.<domain>`.
 4. Buat akun staf dan pasang perannya.
 5. Impor data awal dengan template Excel yang sama.
 6. Uji di dev dengan data contoh brand itu.

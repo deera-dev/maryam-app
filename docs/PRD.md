@@ -643,7 +643,7 @@ Detail di `docs/arsitektur.md`.
 | Notifikasi | PWA + Web Push, dikirim Edge Function terjadwal |
 | Tes | Vitest, Playwright, tes SQL untuk RLS dan fungsi database |
 | Pemantau error | Buatan sendiri (tabel `error_logs`), UptimeRobot |
-| Hosting | Vercel: Hobby selama pembuatan, Pro paling lambat sebelum hari dipakai |
+| Hosting | Cloudflare, paket gratis, untuk dev dan production |
 | Repo | GitHub publik (keputusan 25 Des 2026). Di akun Denny selama pembangunan, lalu dipindah ke organisasi usaha om |
 
 ### 7.2 Lingkungan
@@ -653,7 +653,7 @@ Detail di `docs/arsitektur.md`.
 | Alamat | dev.namausaha.com | maryam.namausaha.com |
 | Branch | dev | main |
 | Database | Proyek Supabase sendiri, data contoh | Proyek Supabase sendiri, data asli |
-| Paket | Gratis cukup | Supabase Pro dan Vercel Pro sebelum hari dipakai |
+| Paket | Gratis cukup | Supabase Pro sebelum hari dipakai |
 
 - `namausaha.com` masih contoh. Nama domain **[Menunggu om]**.
 - Satu alamat dev untuk semua brand. Brand yang dibuka dipilih dari menu yang hanya muncul di dev.
@@ -676,8 +676,8 @@ Detail di `docs/arsitektur.md`.
 - Dilarang `dangerouslySetInnerHTML`.
 - Semua isian dicek Zod di form dan constraint di database.
 - Upload dibatasi jenis dan ukuran file. Folder storage pakai RLS per brand.
-- Dependabot aktif. Header keamanan (CSP) dipasang di Vercel.
-- Repo publik. Rahasia di pengaturan Vercel, Supabase, dan GitHub, tidak pernah di file.
+- Dependabot aktif. Header keamanan (CSP) dipasang di Cloudflare.
+- Repo publik. Rahasia di pengaturan Cloudflare, Supabase, dan GitHub, tidak pernah di file.
 - Data asli usaha tidak boleh masuk ke repo, seed, tes, atau contoh.
 
 ### 7.4 Cadangan data
@@ -786,7 +786,7 @@ Modul lengkap satu per satu, mengikuti urutan produksi. Setiap modul selesai len
 | 6 | Stok dan distribusi: barang jadi masuk stok, Kirim dan Terima, stok per lokasi, stok opname | Stok per toko dan gudang |
 | 7 | Kasir: mode Kode dan Foto, pembayaran, struk Bluetooth | Jualan dan struk keluar dari HP kasir |
 | 8 | Keuangan dan laporan: kas, laporan, ringkasan harian lewat notifikasi, angka di beranda owner | Laporan lengkap dan notifikasi harian |
-| 9 | Penyangga: tes di HP Android dan printer asli, impor data awal, pelatihan, perbaikan, naik ke Vercel Pro, hari dipakai | Aplikasi siap dipakai dengan data asli |
+| 9 | Penyangga: tes di HP Android dan printer asli, impor data awal, pelatihan, perbaikan, naik ke Supabase Pro, hari dipakai | Aplikasi siap dipakai dengan data asli |
 
 Catatan:
 - Persiapan om di minggu 1 (domain, email usaha, kode warna atau logo) menentukan apakah minggu 1 selesai tepat waktu.
@@ -856,7 +856,7 @@ Kriteria khusus tiap modul ada di akhir bagian 4.1 sampai 4.14.
 - Dicoba di HP Android kelas menengah dan printer struk Bluetooth yang dipakai toko.
 - 2 sampai 3 staf asli mencoba tanpa diajari.
 - Data awal sudah diimpor dan dicek.
-- Supabase Pro dan Vercel Pro aktif di production. Cadangan malam jalan dan sudah diuji pulihkan.
+- Supabase Pro aktif di production. Cadangan malam jalan dan sudah diuji pulihkan.
 - Pemeriksa keamanan Supabase bersih.
 - UptimeRobot aktif.
 
@@ -878,7 +878,7 @@ Kriteria khusus tiap modul ada di akhir bagian 4.1 sampai 4.14.
 | Hal | Untuk apa | Kapan |
 |---|---|---|
 | Nama domain usaha | Alamat dev dan maryam | Minggu 1 |
-| Email usaha khusus aplikasi | Pemilik akun Supabase, Vercel, domain, GitHub | Minggu 1 |
+| Email usaha khusus aplikasi | Pemilik akun Supabase, Cloudflare, domain, GitHub | Minggu 1 |
 | Satu penanggung jawab | Bertanya, kirim data, setujui hasil | Minggu 1 |
 | Kode warna resmi Maryam atau file logo yang tajam | Warna aksen dan logo | Minggu 1 |
 | Koreksi daftar peran | Peran dan menu | Minggu 1 sampai 2 |
