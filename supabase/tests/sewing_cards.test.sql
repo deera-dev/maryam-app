@@ -1,7 +1,7 @@
 begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
-select plan(60);
+select plan(61);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'sewing_card', 'KJ');
@@ -154,6 +154,10 @@ select public.void_sewing_card(tests.card(3), 'Miscounted');
 select throws_ok($$ select tests.hand_in(3) $$, 'KJ007', null, 'a voided card is over');
 select is(
   (select uncarded from public.list_models_to_sew(tests.id('brand', 'a'))), 17, 'its pieces can go on another card'
+);
+select is(
+  (select array_agg(code) from public.list_models_to_sew(tests.id('brand', 'a'), sort => 'quantity')), '{W-001-WLF}',
+  'the models to sew can be sorted'
 );
 
 select is(tests.shown(), array['5', '4', '2', '1'], 'newest first, without the voided');

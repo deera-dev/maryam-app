@@ -2,7 +2,7 @@ begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
 \ir fixtures/finished_goods.psql
-select plan(84);
+select plan(87);
 
 create function tests.stock(
   search text default '', locations uuid[] default '{}', sizes uuid[] default '{}', colors uuid[] default '{}',
@@ -225,6 +225,21 @@ select is(
   (select count(*)::integer from public.list_stock_movements(tests.id('brand', 'a'), page_size => 10, after_id => (
     select id from public.list_stock_movements(tests.id('brand', 'a'), page_size => 1)
   ))), (select count(*)::integer - 1 from public.list_stock_movements(tests.id('brand', 'a'))), 'the next page goes on after the last row'
+);
+select is(
+  (select array_agg(abs(quantity)) from public.list_stock_movements(tests.id('brand', 'a'), sort => 'quantity')),
+  (select array_agg(abs(quantity) order by abs(quantity) desc) from public.list_stock_movements(tests.id('brand', 'a'))),
+  'the biggest movements can go first'
+);
+select is(
+  (select array_agg(model_code) from public.list_stock_movements(tests.id('brand', 'a'), sort => 'code')),
+  (select array_agg(model_code order by model_code) from public.list_stock_movements(tests.id('brand', 'a'))),
+  'or they go by model'
+);
+select is(
+  (select array_agg(quantity) from public.list_opening_stock(tests.id('brand', 'a'), only_statuses => '{recorded,voided}', sort => 'quantity')),
+  (select array_agg(quantity order by quantity desc) from public.list_opening_stock(tests.id('brand', 'a'), only_statuses => '{recorded,voided}')),
+  'opening stock is sorted by pieces too'
 );
 select is(tests.stock(sort => 'quantity'), '{"W-001-WLF 11 3","W-002-WLF 4 4"}', 'the most pieces first');
 select is(
