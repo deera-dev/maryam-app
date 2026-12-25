@@ -15,13 +15,15 @@ async function openPart(page: Page, name: string) {
 test('an admin adds, archives and restores a location', async ({ page }, testInfo) => {
   await signInAsAdmin(page, addBrand())
   await page.goto('/settings')
-  await expectHeading(page, 'Pengaturan')
+  await expect(page.getByRole('heading', { name: 'Pengaturan', level: 1 })).toBeVisible()
   await expectToFit(page, testInfo, 'settings')
   await openPart(page, 'Lokasi')
   await expect(page.getByText('Belum ada lokasi.')).toBeVisible()
 
   await page.getByRole('link', { name: 'Tambah lokasi' }).click()
-  await page.getByLabel('Nama lokasi').fill('Gudang bahan contoh yang namanya panjang')
+  await page
+    .getByLabel('Nama lokasi', { exact: true })
+    .fill('Gudang bahan contoh yang namanya panjang')
   await page.getByLabel('Jenis').selectOption('Gudang bahan')
   await page.getByLabel('Alamat').fill('Jalan Contoh nomor 1, lantai 2')
   await expectToFit(page, testInfo, 'location-new')
@@ -45,7 +47,7 @@ test('an admin adds sizes and puts them in order', async ({ page }, testInfo) =>
   await openPart(page, 'Ukuran')
   for (const size of ['S', 'M']) {
     await page.getByRole('link', { name: 'Tambah ukuran' }).click()
-    await page.getByLabel('Nama ukuran').fill(size)
+    await page.getByLabel('Nama ukuran', { exact: true }).fill(size)
     await page.getByRole('button', { name: 'Simpan' }).click()
     await expect(rows(page, 'Ukuran').filter({ hasText: size })).toBeVisible()
   }
