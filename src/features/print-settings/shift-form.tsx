@@ -58,14 +58,7 @@ export function ShiftForm({ shifts }: ShiftFormProps) {
 
   return (
     <>
-      <section
-        aria-label={texts.shift}
-        className="flex max-w-xl flex-col gap-5 print:hidden"
-      >
-        <div className="flex flex-col gap-1">
-          <h2 className="title text-2xl">{texts.shift}</h2>
-          <p>{texts.shiftAbout}</p>
-        </div>
+      <div className="flex max-w-xl flex-col gap-5 pb-8 print:hidden">
         <SwitchField
           name="paper"
           label={texts.paper}
@@ -109,7 +102,7 @@ export function ShiftForm({ shifts }: ShiftFormProps) {
         >
           {texts.saveShift}
         </Button>
-      </section>
+      </div>
       <PrintArea area={area} paper={paper} shift={shift}>
         <TestSheet paper={paper} name={texts.papers[use]} />
       </PrintArea>

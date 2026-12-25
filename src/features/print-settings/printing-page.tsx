@@ -1,37 +1,19 @@
+import { Link } from '@tanstack/react-router'
 import { holdsRole, managesBrand, useCurrentStaff } from '@/shared/current-staff'
-import { LoadingPage } from '@/shared/loading'
 import { messages } from '@/shared/messages'
-import { usePrintShifts } from '@/shared/print/print-shifts'
 import { BackLink, RoleOnly } from '@/shared/records/role-only'
-import { RetryPage } from '@/shared/retry-message'
 import { ScreenHeader } from '@/shared/screen-header'
+import { Button } from '@/shared/ui/button'
 import { PrinterFields } from './printer-fields'
 import { printingStaff, shiftingStaff } from './printing-roles'
-import { ShiftForm } from './shift-form'
 
 const texts = messages.printing
 
 export function PrintingPage() {
+  const { brand } = useCurrentStaff()
   return (
     <RoleOnly title={texts.title} roles={printingStaff}>
-      <Printing />
-    </RoleOnly>
-  )
-}
-
-function Printing() {
-  const { brand } = useCurrentStaff()
-  const shifts = usePrintShifts()
-  if (shifts.data === undefined) {
-    return shifts.isError ? (
-      <RetryPage error={shifts.error} onRetry={() => shifts.refetch()} />
-    ) : (
-      <LoadingPage />
-    )
-  }
-  return (
-    <section className="flex flex-col gap-8 pb-6 print:gap-0 print:pb-0">
-      <div className="flex flex-col gap-8 print:hidden">
+      <section className="flex flex-col gap-8 pb-6">
         <ScreenHeader
           title={texts.title}
           back={
@@ -41,8 +23,18 @@ function Printing() {
           }
         />
         <PrinterFields />
-      </div>
-      {holdsRole(brand, shiftingStaff) ? <ShiftForm shifts={shifts.data} /> : null}
-    </section>
+        {holdsRole(brand, shiftingStaff) ? (
+          <section className="flex max-w-xl flex-col items-start gap-4">
+            <div className="flex flex-col gap-1">
+              <h2 className="title text-2xl">{texts.shift}</h2>
+              <p>{texts.shiftFor}</p>
+            </div>
+            <Button asChild variant="outline">
+              <Link to="/print/shift">{texts.openShift}</Link>
+            </Button>
+          </section>
+        ) : null}
+      </section>
+    </RoleOnly>
   )
 }

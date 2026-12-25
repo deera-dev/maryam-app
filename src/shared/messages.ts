@@ -135,7 +135,8 @@ export const messages = {
       workshops: 'cmt tambah',
       rejectReasons: 'rusak cacat tambah',
       fabricTypes: 'kain motif polos puring tambah',
-      printing: 'print cetak langsung geser kalibrasi label qz tray bluetooth',
+      printing: 'print cetak langsung label qz tray bluetooth',
+      printShift: 'kalibrasi print halaman uji posisi',
       colors: 'tambah',
       supplyTypes: 'perlengkapan tambah',
       doubleco: 'impor import data lama',
@@ -1532,6 +1533,8 @@ export const messages = {
       label: 'Label, 40 × 30 mm',
     },
     shift: 'Geser cetakan',
+    shiftFor: 'Kalau hasil cetaknya terlalu ke atas, ke bawah, atau ke samping.',
+    openShift: 'Atur geseran',
     shiftAbout:
       'Cetak halaman uji, lalu ukur. Garis kotaknya harus 10 mm dari tepi kertas. Kalau belum, geser dan cetak lagi.',
     paper: 'Kertas',

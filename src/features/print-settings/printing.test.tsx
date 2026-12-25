@@ -19,7 +19,7 @@ beforeEach(() => {
   print.mockClear()
 })
 
-function open(role: StaffRole = 'sewing') {
+function open(path: string, role: StaffRole = 'sewing') {
   const saved = [{ paper: 'sewing_card', top_mm: -1, left_mm: 0 }]
   const server = fakeSupabase({
     brands: [sampleBrand({ roles: [role] })],
@@ -41,18 +41,19 @@ function open(role: StaffRole = 'sewing') {
     } as never,
   })
   server.keepSignedIn()
-  return { server, user: openApp('/settings/printing') }
+  return { server, user: openApp(path) }
 }
 
 it('sends the test page to the chosen printer, shifted as on the screen', async () => {
-  const { user } = open()
+  const { user } = open('/settings/printing')
   await user.click(await screen.findByRole('button', { name: 'Cari printer' }))
   expect(await screen.findByText('Ketemu 2 printer.')).toBeVisible()
   await user.selectOptions(
     screen.getByLabelText('Kartu jahit, 6 × 10 cm'),
     'Printer kartu',
   )
-  await user.click(screen.getByRole('button', { name: 'Naik' }))
+  await user.click(screen.getByRole('link', { name: 'Atur geseran' }))
+  await user.click(await screen.findByRole('button', { name: 'Naik' }))
   await user.click(screen.getByRole('button', { name: 'Kanan' }))
   expect(screen.getByText('Digeser 1,5 mm ke atas, 0,5 mm ke kanan')).toBeVisible()
   await user.click(screen.getByRole('button', { name: 'Cetak halaman uji' }))
@@ -69,7 +70,7 @@ it('sends the test page to the chosen printer, shifted as on the screen', async 
 })
 
 it('keeps the shift for everyone', async () => {
-  const { server, user } = open()
+  const { server, user } = open('/print/shift')
   expect(await screen.findByText('Digeser 1 mm ke atas')).toBeVisible()
   expect(screen.getByRole('button', { name: 'Simpan geseran' })).toBeDisabled()
   await user.click(screen.getByRole('button', { name: 'Turun' }))
@@ -88,7 +89,7 @@ it('keeps the shift for everyone', async () => {
 })
 
 it('has the requests signed by the server', async () => {
-  const { server, user } = open('finance')
+  const { server, user } = open('/settings/printing', 'finance')
   await user.click(await screen.findByRole('button', { name: 'Cari printer' }))
   expect(await screen.findByText('Ketemu 2 printer.')).toBeVisible()
   expect(await new Promise((resolve) => state.readCertificate?.(resolve))).toBe('known')
@@ -99,12 +100,12 @@ it('has the requests signed by the server', async () => {
     step: 'sign',
     data: 'job',
   })
-  expect(screen.queryByText('Geser cetakan')).not.toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: 'Atur geseran' })).not.toBeInTheDocument()
 })
 
 it('says so when QZ Tray is not running', async () => {
   state.isRunning = false
-  const { user } = open()
+  const { user } = open('/settings/printing')
   await user.click(await screen.findByRole('button', { name: 'Cari printer' }))
   expect(await screen.findByText(/QZ Tray tidak menjawab/)).toBeVisible()
   expect(screen.queryByLabelText('Kartu jahit, 6 × 10 cm')).not.toBeInTheDocument()
@@ -114,7 +115,7 @@ it('falls back to the print dialog when the printer cannot be reached', async ()
   localStorage.setItem('maryam-printers', '{"sewing_card":"Printer kartu"}')
   state.isRunning = false
   const dialog = vi.spyOn(window, 'print').mockImplementation(() => {})
-  const { user } = open()
+  const { user } = open('/print/shift')
   await user.click(await screen.findByRole('button', { name: 'Cetak halaman uji' }))
   await waitFor(() => expect(dialog).toHaveBeenCalledOnce())
   expect(await screen.findByText(/Cetak langsungnya gagal/)).toBeVisible()
