@@ -5,20 +5,20 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/shared/cn'
 
 const buttonVariants = cva(
-  'inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-bold outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-primary/50 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex shrink-0 items-center justify-center gap-2 press rounded-full font-bold outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground shadow-raised hover:bg-primary/90',
-        outline: 'border border-field-border bg-card hover:bg-wash',
+        default: 'satin bg-satin shadow-raised hover:bg-satin-deep',
+        outline: 'bg-wash hover:bg-border',
         destructive: 'bg-destructive text-background hover:bg-destructive/90',
         link: 'text-primary underline underline-offset-4',
-        onSatin: 'bg-on-satin text-satin shadow-raised hover:bg-on-satin/90',
+        onSatin: 'bg-on-satin text-satin-deep shadow-raised hover:bg-on-satin/90',
         back: '-ml-1 text-on-satin focus-visible:ring-on-satin/70',
       },
       size: {
-        default: 'h-14 px-6 text-lg',
-        sm: 'h-11 px-4',
+        default: 'h-15 px-7 text-lg',
+        sm: 'h-12 px-5',
         inline: 'h-11',
       },
     },

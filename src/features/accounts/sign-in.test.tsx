@@ -14,7 +14,7 @@ it('leads someone who is not signed in to the sign-in page, then home', async ()
   const server = fakeSupabase()
   const user = openApp('/')
   await fillSignIn(user)
-  expect(await screen.findByRole('heading', { name: 'Beranda' })).toBeVisible()
+  expect(await screen.findByRole('heading', { name: /^Halo/ })).toBeVisible()
   expect(server.sent('/functions/v1/sign-in')[0]?.body).toEqual({
     username: 'rina',
     password: 'a-long-password',
@@ -25,7 +25,7 @@ it('tells the database which device and app version is used', async () => {
   const server = fakeSupabase()
   server.keepSignedIn()
   openApp('/')
-  await screen.findByRole('heading', { name: 'Beranda' })
+  await screen.findByRole('heading', { name: /^Halo/ })
   const [request] = server.sent('/rest/v1/rpc/my_account')
   expect(request?.headers.get('x-device')).toMatch(/, /)
   expect(request?.headers.get('x-app-version')).toMatch(/^\d+\.\d+\.\d+$/)
@@ -73,7 +73,7 @@ it('can show the password while typing', async () => {
 it('signs out', async () => {
   fakeSupabase().keepSignedIn()
   const user = openApp('/')
-  await screen.findByRole('heading', { name: 'Beranda' })
+  await screen.findByRole('heading', { name: /^Halo/ })
   await openAccount(user)
   await user.click(await screen.findByRole('button', { name: 'Keluar' }))
   expect(await screen.findByRole('heading', { name: 'Masuk' })).toBeVisible()
@@ -94,7 +94,7 @@ it('signs out an idle account even while the internet is down', async () => {
   const server = fakeSupabase()
   server.keepSignedIn()
   openApp('/')
-  await screen.findByRole('heading', { name: 'Beranda' })
+  await screen.findByRole('heading', { name: /^Halo/ })
   server.state.offline = true
   markActive(Date.now() - 31 * 60_000)
   fireEvent(document, new Event('visibilitychange'))
@@ -106,7 +106,7 @@ it('keeps someone signed in who was active a moment ago', async () => {
   fakeSupabase().keepSignedIn()
   markActive(Date.now() - 29 * 60_000)
   openApp('/')
-  expect(await screen.findByRole('heading', { name: 'Beranda' })).toBeVisible()
+  expect(await screen.findByRole('heading', { name: /^Halo/ })).toBeVisible()
 })
 
 it('says who can help with a forgotten password', async () => {

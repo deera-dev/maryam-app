@@ -1,5 +1,7 @@
 # Gaya Satin, 25 Desember 2026
 
+**Diganti di hari yang sama** oleh `2026-12-25-satin-penuh.md`: warna per tugas, Marcellus, dan cara mewarnai kainnya tidak dipakai lagi.
+
 **Masukan Denny:** "designnya terlalu biasa, susunannya mungkin oke", dan "ga ada kesan yang ini tuh aplikasi yang dibuat secara premium".
 
 **Keputusan Denny:** dari tiga gaya yang dicontohkan, "boleh juga dicampur, misalnya Satin dengan warna per tugas dari Tenun."

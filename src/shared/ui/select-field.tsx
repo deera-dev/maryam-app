@@ -1,7 +1,7 @@
+import { ChevronDown } from 'lucide-react'
 import { type ComponentProps, useId } from 'react'
 import { cn } from '@/shared/cn'
-import { describeField, FieldFrame, type FieldTexts } from './field-frame'
-import { controlClasses } from './form-field'
+import { controlClasses, describeField, FieldFrame, type FieldTexts } from './field-frame'
 
 type SelectFieldProps = ComponentProps<'select'> &
   FieldTexts & { choices: { value: string; label: string }[] }
@@ -19,7 +19,7 @@ export function SelectField({
   return (
     <FieldFrame id={id} {...texts}>
       <select
-        className={cn(controlClasses, className)}
+        className={cn(controlClasses, 'appearance-none pr-11', className)}
         {...describeField(id, texts)}
         {...props}
       >
@@ -29,6 +29,10 @@ export function SelectField({
           </option>
         ))}
       </select>
+      <ChevronDown
+        aria-hidden
+        className="pointer-events-none absolute right-4 bottom-6 size-6 text-primary"
+      />
     </FieldFrame>
   )
 }

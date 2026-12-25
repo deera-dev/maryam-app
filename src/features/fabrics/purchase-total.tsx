@@ -1,24 +1,21 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useClient } from '@/lib/supabase'
 import { formatQuantity } from '@/shared/fabrics/fabric-names'
-import type { FabricUnit } from '@/shared/fabrics/fabric-queries'
 import { formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
-import { TotalPanel } from '@/shared/ui/total-panel'
-import { previewPurchase, type QuantityUnit } from './receive-requests'
-import { filledQuantities } from './receive-rules'
+import type { ReceiveForm } from './receive-fields'
+import { previewPurchase } from './receive-requests'
+import { filledQuantities, type ReceiveOutput } from './receive-rules'
 
-type PurchaseTotalProps = {
-  colorways: string
-  unit: QuantityUnit
-  unitPrice: string
-  fabricUnit: FabricUnit
-}
-
-export function PurchaseTotal(props: PurchaseTotalProps) {
+export function PurchaseTotal({ form }: { form: ReceiveForm }) {
   const client = useClient()
-  const quantities = filledQuantities(props.colorways).map(({ quantity }) => quantity)
-  const purchase = { quantities, unit: props.unit, unit_price: Number(props.unitPrice) }
+  const [colorways, unit, unitPrice] = form.watch(['colorways', 'unit', 'unit_price'])
+  const quantities = filledQuantities(colorways).map(({ quantity }) => quantity)
+  const purchase = {
+    quantities,
+    unit: unit as ReceiveOutput['unit'],
+    unit_price: Number(unitPrice),
+  }
   const isComplete =
     purchase.unit_price > 0 &&
     quantities.length > 0 &&
@@ -30,17 +27,19 @@ export function PurchaseTotal(props: PurchaseTotalProps) {
     placeholderData: keepPreviousData,
   })
 
+  const shown = isComplete ? total.data : undefined
+  const fabricUnit = unit === 'panel' ? 'panel' : 'yard'
   return (
-    <p role="status" className="min-h-24">
-      {isComplete && total.data ? (
-        <TotalPanel
-          label={messages.receiveFabric.total.replace(
-            '{quantity}',
-            formatQuantity(total.data.total_quantity, props.fabricUnit),
-          )}
-          total={formatRupiah(total.data.total_price)}
-        />
-      ) : null}
-    </p>
+    <>
+      <span className="font-semibold">
+        {messages.receiveFabric.total.replace(
+          '{quantity}',
+          formatQuantity(shown?.total_quantity ?? 0, fabricUnit),
+        )}
+      </span>
+      <span className="title break-words text-2xl">
+        {formatRupiah(shown?.total_price ?? 0)}
+      </span>
+    </>
   )
 }

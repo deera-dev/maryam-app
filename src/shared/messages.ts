@@ -1,6 +1,10 @@
 export const messages = {
   app: { name: 'Maryam Premium', loading: 'Sedang dibuka', close: 'Tutup' },
-  home: { title: 'Beranda', tasks: 'Tugas' },
+  home: {
+    greeting: 'Halo, {name}',
+    question: 'Mau catat apa sekarang?',
+    tasks: 'Tugas',
+  },
   nav: {
     home: 'Beranda',
     history: 'Riwayat',
