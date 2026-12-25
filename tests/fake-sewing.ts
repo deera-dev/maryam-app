@@ -74,6 +74,7 @@ export function openSewing(
   const workshop = { id: 'cmt', code: 'CMT 1', name: 'Jahit Contoh', archived_at: null }
   const server = fakeMasters('workers', [sari], { roles: [role] })
   const shown = card()
+  const checked = { rounds: [] as unknown[] }
   Object.assign(server.state.answers, {
     'GET /rest/v1/sewing_workshops': () => [[workshop]],
     'POST /rest/v1/rpc/list_sewing_workshops': () => [[workshop]],
@@ -89,6 +90,42 @@ export function openSewing(
     'POST /rest/v1/rpc/record_sewing_card_prints': () => [null, 204],
     'POST /rest/v1/rpc/set_sewing_card_maker': () => {
       Object.assign(shown, { maker_code: 'CMT 1', maker_name: 'Jahit Contoh' })
+      return [null, 204]
+    },
+    'POST /rest/v1/rpc/get_card_inspection': () => [
+      [
+        {
+          items: [
+            { id: 'line-1', name: '1 · Hitam', quantity: 7, passed: 0, remaining: 7 },
+            { id: 'line-2', name: '2 · Putih', quantity: 5, passed: 0, remaining: 5 },
+          ],
+          ...checked,
+        },
+      ],
+    ],
+    'GET /rest/v1/reject_reasons': () => [
+      [{ id: 'crooked', name: 'Jahitan miring', is_sewing_fault: true }],
+    ],
+    'POST /rest/v1/rpc/list_cards_to_inspect': () => [[]],
+    'POST /rest/v1/rpc/record_inspection': () => {
+      checked.rounds = [
+        {
+          id: 'round-1',
+          round: 1,
+          inspected_on: '2026-12-25',
+          note: null,
+          created_by_name: 'Rina',
+          lines: [
+            { outcome: 'passed', reason: null, quantity: 10 },
+            { outcome: 'rejected', reason: 'Jahitan miring', quantity: 2 },
+          ],
+          deduction: { amount: 4000, decision: 'pending' },
+        },
+      ]
+      return [null, 204]
+    },
+    'POST /rest/v1/rpc/void_inspection': () => {
+      checked.rounds = []
       return [null, 204]
     },
     'GET /rest/v1/sewing_cards': (_: unknown, query: URLSearchParams) => [

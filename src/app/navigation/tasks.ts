@@ -57,7 +57,7 @@ const taskGroups: [GroupId, TaskId[]][] = [
   ],
   ['store', ['sell', 'takeReturn', 'closeCash', 'shipGoods', 'deliveries', 'newOrder']],
   ['stock', ['stock', 'stockMovements', 'openingStock', 'stockCounts']],
-  ['money', ['recordExpense', 'payDebt', 'payWages', 'makePayslip']],
+  ['money', ['recordExpense', 'payDebt', 'payWages', 'deductions', 'makePayslip']],
   ['settings', ['staff', 'brandSettings']],
 ]
 

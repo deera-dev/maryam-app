@@ -578,6 +578,14 @@ as $$
     and counts.voided_at is null
     and my_waiting_work.brand_id in (select private.managed_brand_ids())
   having count(*) > 0
+  union all
+  select 'deduction'::public.waiting_kind, count(*)::integer
+  from public.deduction_proposals as proposals
+  where proposals.brand_id = my_waiting_work.brand_id
+    and proposals.decision = 'pending'
+    and proposals.voided_at is null
+    and my_waiting_work.brand_id in (select private.owned_brand_ids())
+  having count(*) > 0
 $$;
 
 revoke execute on all functions in schema private from public, anon;

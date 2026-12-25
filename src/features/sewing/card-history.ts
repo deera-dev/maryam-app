@@ -22,6 +22,16 @@ export const cardHistoryTables: HistoryTables = {
       print_count: { label: texts.printed },
     },
   },
+  inspections: {
+    added: messages.inspection.added,
+    removed: messages.inspection.removed,
+    voided: messages.inspection.voided,
+    columns: {
+      round: { label: messages.inspection.roundShort },
+      inspected_on: { label: messages.inspection.day, show: showDay },
+      note: { label: messages.purchase.noteShort },
+    },
+  },
   sewing_card_items: {
     added: texts.itemAdded,
     removed: texts.itemRemoved,

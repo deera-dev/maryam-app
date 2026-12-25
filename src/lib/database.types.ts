@@ -565,6 +565,104 @@ export type Database = {
           },
         ]
       }
+      deduction_proposals: {
+        Row: {
+          amount: number
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          decided_at: string | null
+          decided_by: string | null
+          decision: Database['public']['Enums']['deduction_decision']
+          id: string
+          inspection_id: string
+          note: string | null
+          quantity: number
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+          worker_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          decision?: Database['public']['Enums']['deduction_decision']
+          id?: string
+          inspection_id: string
+          note?: string | null
+          quantity: number
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+          worker_id: string
+        }
+        Update: {
+          amount?: number
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          decision?: Database['public']['Enums']['deduction_decision']
+          id?: string
+          inspection_id?: string
+          note?: string | null
+          quantity?: number
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+          worker_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'deduction_proposals_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'deduction_proposals_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'deduction_proposals_decided_by_fkey'
+            columns: ['decided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'deduction_proposals_inspection_id_brand_id_fkey'
+            columns: ['inspection_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'inspections'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'deduction_proposals_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'deduction_proposals_worker_id_brand_id_fkey'
+            columns: ['worker_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'workers'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
       delivery_note_items: {
         Row: {
           brand_id: string
@@ -1246,6 +1344,151 @@ export type Database = {
           },
         ]
       }
+      inspection_items: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          inspection_id: string
+          outcome: Database['public']['Enums']['inspection_outcome']
+          quantity: number
+          reject_reason_id: string | null
+          sewing_card_item_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          inspection_id: string
+          outcome: Database['public']['Enums']['inspection_outcome']
+          quantity: number
+          reject_reason_id?: string | null
+          sewing_card_item_id: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          inspection_id?: string
+          outcome?: Database['public']['Enums']['inspection_outcome']
+          quantity?: number
+          reject_reason_id?: string | null
+          sewing_card_item_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'inspection_items_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'inspection_items_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'inspection_items_inspection_id_brand_id_fkey'
+            columns: ['inspection_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'inspections'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'inspection_items_reject_reason_id_brand_id_fkey'
+            columns: ['reject_reason_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'reject_reasons'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'inspection_items_sewing_card_item_id_brand_id_fkey'
+            columns: ['sewing_card_item_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'sewing_card_items'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      inspections: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          inspected_on: string
+          note: string | null
+          round: number
+          sewing_card_id: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          inspected_on: string
+          note?: string | null
+          round: number
+          sewing_card_id: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          inspected_on?: string
+          note?: string | null
+          round?: number
+          sewing_card_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'inspections_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'inspections_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'inspections_sewing_card_id_brand_id_fkey'
+            columns: ['sewing_card_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'sewing_cards'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'inspections_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       locations: {
         Row: {
           address: string | null
@@ -1753,6 +1996,52 @@ export type Database = {
           {
             foreignKeyName: 'purchases_voided_by_fkey'
             columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      reject_reasons: {
+        Row: {
+          archived_at: string | null
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          is_sewing_fault: boolean
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_sewing_fault: boolean
+          name: string
+        }
+        Update: {
+          archived_at?: string | null
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_sewing_fault?: boolean
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'reject_reasons_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'reject_reasons_created_by_fkey'
+            columns: ['created_by']
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id']
@@ -3160,6 +3449,14 @@ export type Database = {
       close_staff: { Args: { reason?: string; staff_id: string }; Returns: undefined }
       complete_sewing_card: { Args: { sewing_card_id: string }; Returns: undefined }
       count_goods_in_transit: { Args: { product_model_id: string }; Returns: number }
+      decide_deduction: {
+        Args: {
+          decision: Database['public']['Enums']['deduction_decision']
+          deduction_proposal_id: string
+          note?: string
+        }
+        Returns: undefined
+      }
       discard_draft: { Args: { draft_id: string; editing_key: string }; Returns: string }
       find_similar_workers: {
         Args: {
@@ -3189,6 +3486,13 @@ export type Database = {
           stock_count_id: string
         }
         Returns: undefined
+      }
+      get_card_inspection: {
+        Args: { sewing_card_id: string }
+        Returns: {
+          items: Json
+          rounds: Json
+        }[]
       }
       get_delivery_note: {
         Args: { delivery_note_id: string }
@@ -3463,6 +3767,20 @@ export type Database = {
         Args: { content?: Json; draft_id: string; editing_key: string }
         Returns: string
       }
+      list_cards_to_inspect: {
+        Args: { after_id?: string; brand_id: string; page_size?: number }
+        Returns: {
+          handed_in_on: string
+          id: string
+          is_in_repair: boolean
+          maker_code: string
+          maker_name: string
+          model_code: string
+          number: string
+          remaining: number
+          size_name: string
+        }[]
+      }
       list_cash_accounts: {
         Args: {
           after_id?: string
@@ -3496,6 +3814,30 @@ export type Database = {
           id: string
           initials: string
           name: string
+        }[]
+      }
+      list_deductions: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_decisions?: Database['public']['Enums']['deduction_decision'][]
+          page_size?: number
+        }
+        Returns: {
+          amount: number
+          card_number: string
+          decided_by_name: string
+          decision: Database['public']['Enums']['deduction_decision']
+          id: string
+          inspected_on: string
+          model_code: string
+          note: string
+          quantity: number
+          reasons: string
+          sewing_card_id: string
+          size_name: string
+          worker_code: string
+          worker_name: string
         }[]
       }
       list_delivery_notes: {
@@ -3722,6 +4064,22 @@ export type Database = {
           reason: string
           source_table: string
           staff_name: string
+        }[]
+      }
+      list_reject_reasons: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_statuses?: Database['public']['Enums']['master_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['name_sort']
+        }
+        Returns: {
+          archived_at: string
+          id: string
+          is_sewing_fault: boolean
+          name: string
         }[]
       }
       list_sewing_cards: {
@@ -4176,6 +4534,10 @@ export type Database = {
         }
         Returns: string
       }
+      record_inspection: {
+        Args: { inspected_on: string; items: Json; note?: string; sewing_card_id: string }
+        Returns: undefined
+      }
       record_opening_stock: {
         Args: {
           brand_id: string
@@ -4366,6 +4728,17 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_reject_reason: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          is_sewing_fault: boolean
+          name: string
+          reject_reason_id: string
+        }
+        Returns: undefined
+      }
       save_sewing_workshop: {
         Args: {
           brand_id: string
@@ -4489,6 +4862,10 @@ export type Database = {
         Args: { archived: boolean; product_model_id: string }
         Returns: undefined
       }
+      set_reject_reason_archived: {
+        Args: { archived: boolean; reject_reason_id: string }
+        Returns: undefined
+      }
       set_sewing_card_maker: {
         Args: { sewing_card_id: string; sewing_workshop_id: string; worker_id: string }
         Returns: undefined
@@ -4568,6 +4945,10 @@ export type Database = {
         Args: { delivery_note_id: string; reason: string }
         Returns: undefined
       }
+      void_inspection: {
+        Args: { inspection_id: string; reason: string }
+        Returns: undefined
+      }
       void_opening_stock: {
         Args: { reason: string; stock_opening_id: string }
         Returns: undefined
@@ -4597,6 +4978,7 @@ export type Database = {
         | 'delete'
       cash_account_kind: 'cash_drawer' | 'bank_account'
       cash_account_sort: 'name' | 'newest'
+      deduction_decision: 'pending' | 'deduct' | 'waive'
       delivery_status: 'sent' | 'difference' | 'received' | 'voided'
       difference_settlement: 'back_at_sender' | 'accepted'
       document_type:
@@ -4608,6 +4990,7 @@ export type Database = {
         | 'stock_count'
       fabric_sort: 'code' | 'name' | 'stock' | 'last_purchase'
       fabric_unit: 'yard' | 'panel'
+      inspection_outcome: 'passed' | 'repair' | 'rejected'
       location_kind: 'fabric_warehouse' | 'finished_goods_warehouse' | 'store'
       location_sort: 'name' | 'newest' | 'oldest'
       master_status: 'in_use' | 'archived'
@@ -4656,6 +5039,7 @@ export type Database = {
       waiting_kind:
         | 'staff_approval'
         | 'stock_count'
+        | 'deduction'
         | 'incoming_delivery'
         | 'delivery_difference'
       work_kind: 'sewing' | 'finishing' | 'samples'
@@ -4789,6 +5173,7 @@ export const Constants = {
       ],
       cash_account_kind: ['cash_drawer', 'bank_account'],
       cash_account_sort: ['name', 'newest'],
+      deduction_decision: ['pending', 'deduct', 'waive'],
       delivery_status: ['sent', 'difference', 'received', 'voided'],
       difference_settlement: ['back_at_sender', 'accepted'],
       document_type: [
@@ -4801,6 +5186,7 @@ export const Constants = {
       ],
       fabric_sort: ['code', 'name', 'stock', 'last_purchase'],
       fabric_unit: ['yard', 'panel'],
+      inspection_outcome: ['passed', 'repair', 'rejected'],
       location_kind: ['fabric_warehouse', 'finished_goods_warehouse', 'store'],
       location_sort: ['name', 'newest', 'oldest'],
       master_status: ['in_use', 'archived'],
@@ -4850,6 +5236,7 @@ export const Constants = {
       waiting_kind: [
         'staff_approval',
         'stock_count',
+        'deduction',
         'incoming_delivery',
         'delivery_difference',
       ],
