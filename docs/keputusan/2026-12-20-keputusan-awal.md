@@ -11,7 +11,7 @@ Semua keputusan Denny sebelum pembangunan. Setiap keputusan baru setelah ini dit
 | Hosting (diganti 25 Desember 2026, lihat `2026-12-25-hosting-cloudflare.md`) | Vercel Hobby saat pembuatan, Vercel Pro sebelum hari dipakai | Cloudflare Pages |
 | Akun Claude | Akun baru atas nama Denny, khusus proyek ini | |
 | Pemilik | Satu owner untuk Maryam, Ameena, Chaira | |
-| Staging | `dev.<domain>`, bukan `coba-maryam` | |
+| Staging (diganti 25 Desember 2026 jadi `maryam-dev.bynamed.com`) | `dev.<domain>`, bukan `coba-maryam` | |
 | Backend | Supabase Singapura | Backend buatan sendiri |
 
 ## Data produksi

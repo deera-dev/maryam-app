@@ -13,6 +13,7 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 - Cek semua: `pnpm check` (tipe, Biome, tes, build)
 - Tes: `pnpm test`, `pnpm test:e2e`, `pnpm test:db`
 - Database lokal: `pnpm db:start`, ulang dari awal: `pnpm db:reset` (butuh Docker)
+- Deploy: otomatis dari branch `dev` dan `main`, lihat `docs/deploy.md`
 - Tipe database: `pnpm db:types`
 - Migrasi baru: `pnpm supabase migration new <name>`
 

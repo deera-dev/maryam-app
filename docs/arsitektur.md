@@ -6,7 +6,7 @@ Aplikasi web satu halaman (SPA) di Cloudflare, data di Supabase (server Singapur
 
 ```
 HP / tablet / laptop (Chrome, Safari)
-  └─ SPA React di Cloudflare  (maryam.<domain>, nanti ameena.<domain>, chaira.<domain>)
+  └─ SPA React di Cloudflare  (maryam.bynamed.com, nanti ameena.bynamed.com, chaira.bynamed.com)
        └─ supabase-js ──> Supabase: Auth, Postgres + RLS + RPC, Storage, Edge Functions
                                └─ Edge Functions: email, Web Push, ringkasan error, tugas terjadwal
 GitHub Actions: CI di setiap PR, pg_dump setiap malam
@@ -38,7 +38,7 @@ UptimeRobot: cek alamat dari luar
 
 | | Staging | Production |
 |---|---|---|
-| Alamat | dev.<domain> | maryam.<domain> |
+| Alamat | maryam-dev.bynamed.com | maryam.bynamed.com |
 | Branch | dev | main |
 | Supabase | `maryam-app-dev`, data contoh, paket gratis | `maryam-app-prod`, data asli, Pro sebelum hari dipakai |
 

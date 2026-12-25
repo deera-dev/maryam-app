@@ -16,4 +16,6 @@
 
 **Hosting:** Cloudflare, lihat `2026-12-25-hosting-cloudflare.md`.
 
-**Belum diputuskan, ditanyakan sebelum PR deploy:** cara migrasi production dijalankan saat `dev` masuk ke `main`.
+**Alamat:** lihat `2026-12-25-alamat-dan-deploy.md`.
+
+**Belum diputuskan, ditanyakan sebelum `dev` pertama kali masuk ke `main`:** cara migrasi production dijalankan.

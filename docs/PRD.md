@@ -650,12 +650,12 @@ Detail di `docs/arsitektur.md`.
 
 | | Staging | Production |
 |---|---|---|
-| Alamat | dev.namausaha.com | maryam.namausaha.com |
+| Alamat | maryam-dev.bynamed.com | maryam.bynamed.com |
 | Branch | dev | main |
 | Database | Proyek Supabase sendiri, data contoh | Proyek Supabase sendiri, data asli |
 | Paket | Gratis cukup | Supabase Pro sebelum hari dipakai |
 
-- `namausaha.com` masih contoh. Nama domain **[Menunggu om]**.
+- Alamat dipilih Denny, 25 Des 2026. Cara deploy di `docs/deploy.md`.
 - Satu alamat dev untuk semua brand. Brand yang dibuka dipilih dari menu yang hanya muncul di dev.
 - Subdomain hanya menentukan brand yang dibuka di tampilan. Keamanan tetap dari RLS.
 
