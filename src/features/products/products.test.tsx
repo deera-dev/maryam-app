@@ -85,7 +85,9 @@ it('opens a product with its stock per color and where it went', async () => {
   expect(place.getByText('9 pcs · 3 seri lengkap')).toBeVisible()
   expect(await namesShown('Midi')).toEqual(['1 · Hitam5', '2 · PutihKurang3'])
   expect(screen.getByText('4 pcs sedang dikirim')).toBeVisible()
-  expect((await namesShown('Keluar masuk stok'))[0]).toContain('Stok awal, Gudang barang jadi')
+  expect((await namesShown('Keluar masuk stok'))[0]).toContain(
+    'Stok awal, Gudang barang jadi',
+  )
   expect(server.lastBody('list_stock_movements')).toMatchObject({
     only_product_model_id: 'first',
   })
