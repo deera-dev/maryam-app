@@ -12,4 +12,6 @@
 
 **Daftar yang punya tabel:** bahan, bahan masuk, alat, pembelian alat, pemakaian alat, supplier, akun kas, pekerja, kartu jahit, serahkan ke penjahit, bayar upah, kasbon, bonus dan denda, keluar masuk stok, stok awal, stok opname, dan surat jalan.
 
-**Yang tetap kartu:** produk (kata Denny bukan produk), daftar yang isinya cuma nama atau satu keterangan (warna, jenis, ukuran, lokasi, tukang potong, alasan reject, penjahit luar), staf, permintaan kata sandi, usulan potongan upah yang butuh keputusan per baris, dan buku kasbon satu orang.
+**Yang tetap kartu:** produk (kata Denny bukan produk), daftar yang isinya cuma nama atau satu keterangan (warna, jenis, ukuran, lokasi, tukang potong, alasan reject, penjahit luar), staf, permintaan kata sandi, dan buku kasbon satu orang.
+
+**Tambahan 26 Desember:** potongan barang rusak juga punya tabel, dengan tombol keputusannya di baris.

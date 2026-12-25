@@ -1,9 +1,11 @@
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
 import type { DraftKey } from '@/shared/drafts/draft-form'
+import type { ListPage } from '@/shared/list/use-listed-rows'
 
 type Enums = Database['public']['Enums']
 export type Direction = Enums['pay_direction']
+export type AdjustmentSort = Enums['amount_sort']
 export type AdjustmentStatus = Enums['pay_adjustment_status']
 
 type Row = Database['public']['Functions']['list_pay_adjustments']['Returns'][number]
@@ -12,25 +14,24 @@ export type Adjustment = Omit<Row, MissingKeys> & {
   [Key in MissingKeys]: Row[Key] | null
 }
 
-type AdjustmentPage = {
-  search: string
-  directions: Direction[]
-  statuses: AdjustmentStatus[]
-  after_id: string | undefined
-  page_size: number
-}
-
 export async function listAdjustments(
   client: AppClient,
   brandId: string,
-  { after_id, directions, statuses, ...page }: AdjustmentPage,
+  {
+    chosen,
+    after_id,
+    ...page
+  }: ListPage<AdjustmentSort, 'dates' | 'directions' | 'statuses'>,
 ): Promise<Adjustment[]> {
+  const [occurred_from, occurred_until] = chosen.dates
   const { data, error } = await client.rpc('list_pay_adjustments', {
     ...page,
     ...(after_id ? { after_id } : {}),
+    ...(occurred_from ? { occurred_from } : {}),
+    ...(occurred_until ? { occurred_until } : {}),
     brand_id: brandId,
-    only_directions: directions,
-    only_statuses: statuses,
+    only_directions: chosen.directions as Direction[],
+    only_statuses: chosen.statuses as AdjustmentStatus[],
   })
   if (error) throw error
   return data

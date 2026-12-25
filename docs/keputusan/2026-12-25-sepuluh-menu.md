@@ -35,4 +35,4 @@
 
 **Alamat lama:** semua alamat halaman tetap sama. `/tasks/...` membuka Menu dan `/history` membuka Beranda.
 
-**Menambah halaman:** daftarkan di `src/app/navigation/app-pages.ts` (alamat, nama, ikon, peran), beri kalimatnya di `messages.page`, lalu taruh di satu bagian di `sections.ts`. Pintasan di Beranda ada di `shortcuts.ts`.
+**Menambah halaman:** daftarkan di `src/app/navigation/app-pages.ts` (alamat, nama, ikon, peran), beri kalimatnya di `messages.page` dan kata pencariannya di `messages.search.pages`, lalu taruh di satu bagian di `sections.ts`. Pintasan di Beranda ada di `shortcuts.ts`.

@@ -34,3 +34,18 @@ it('keeps the stock away from who does not work with it', async () => {
   openStock('/stock/movements', 'cutting')
   expect(await screen.findByText(/Belum ada izin/)).toBeVisible()
 })
+
+const sortedLists = [
+  ['/stock/movements', 'Keluar masuk stok', 'list_stock_movements'],
+  ['/stock/openings', 'Stok awal', 'list_opening_stock'],
+] as const
+
+it.each(sortedLists)('sorts %s by pieces', async (path, name, request) => {
+  const { server, user } = openStock(path)
+  await screen.findByRole('list', { name })
+  await user.click(screen.getByRole('button', { name: 'Urutkan: Terbaru' }))
+  await user.click(await screen.findByRole('button', { name: 'Pcs terbanyak' }))
+  await waitFor(() =>
+    expect(server.lastBody(request)).toMatchObject({ sort: 'quantity' }),
+  )
+})

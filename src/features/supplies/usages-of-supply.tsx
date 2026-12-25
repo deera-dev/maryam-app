@@ -1,9 +1,8 @@
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { RecordRows } from '@/shared/list/record-rows'
-import { pageSize } from '@/shared/list/use-rows'
 import { messages } from '@/shared/messages'
-import { listSupplyUsages } from '@/shared/supplies/usage-queries'
+import { listSupplyUsages, usageFilters } from '@/shared/supplies/usage-queries'
 import { UsageRow } from './usage-row'
 import { usageTable } from './usage-table'
 
@@ -20,16 +19,14 @@ export function UsagesOfSupply({ supplyId }: { supplyId: string }) {
   return (
     <RecordRows
       label={texts.listTitle}
+      searchLabel={texts.searchModel}
+      sorts={texts.sorts}
+      filters={usageFilters}
       empty={texts.neverUsed}
       table={tableOfSupply}
       queryKey={['supplies', 'usages', brand.id, 'of-supply', supplyId]}
-      loadPage={(after_id) =>
-        listSupplyUsages(
-          client,
-          brand.id,
-          { only_supply_id: supplyId },
-          { after_id, page_size: pageSize },
-        )
+      loadPage={(page) =>
+        listSupplyUsages(client, brand.id, page, { only_supply_id: supplyId })
       }
     >
       {(usage) => <UsageRow usage={usage} />}

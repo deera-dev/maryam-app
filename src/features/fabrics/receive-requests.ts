@@ -1,7 +1,7 @@
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
 import type { DraftKey } from '@/shared/drafts/draft-form'
-import type { ListPage } from '@/shared/list/list-screen'
+import type { ListPage } from '@/shared/list/use-listed-rows'
 import { paymentOf } from '@/shared/purchases/purchase-rules'
 import type { ReceiptLine } from './receipt-rows'
 import type { ReceiveOutput } from './receive-rules'
@@ -68,10 +68,12 @@ export async function listFabricLots(
   client: AppClient,
   brandId: string,
   { chosen, after_id, ...page }: ListPage<Enums['purchase_sort'], LotFilter>,
+  fabric: { only_fabric_id?: string } = {},
 ) {
   const [purchased_from, purchased_until] = chosen.dates
   const { data, error } = await client.rpc('list_fabric_lots', {
     ...page,
+    ...fabric,
     ...(after_id ? { after_id } : {}),
     ...(purchased_from ? { purchased_from } : {}),
     ...(purchased_until ? { purchased_until } : {}),
@@ -80,22 +82,6 @@ export async function listFabricLots(
     only_payments: chosen.payments as Enums['purchase_payment'][],
     only_stock: chosen.stock as Enums['stock_level'][],
     only_statuses: chosen.statuses as Enums['purchase_status'][],
-  })
-  if (error) throw error
-  return data
-}
-
-export async function listLotsOfFabric(
-  client: AppClient,
-  brandId: string,
-  fabricId: string,
-  page: { after_id: string | undefined; page_size: number },
-) {
-  const { data, error } = await client.rpc('list_fabric_lots', {
-    brand_id: brandId,
-    only_fabric_id: fabricId,
-    page_size: page.page_size,
-    ...(page.after_id ? { after_id: page.after_id } : {}),
   })
   if (error) throw error
   return data

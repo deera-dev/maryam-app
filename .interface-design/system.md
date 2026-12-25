@@ -84,6 +84,7 @@ Patokan Denny: aplikasi ini untuk memudahkan dan mempercepat pekerjaan. Tujuh at
 - `FormField`, `SelectField`, `TextAreaField`, `ColorField`, `FormError`, `Button`. `RetryMessage` untuk gagal memuat di dalam halaman, `RetryPage` untuk satu halaman penuh. Label, petunjuk, dan pesan salah semua isian lewat `FieldFrame`.
 - `DraftForm`: dipakai semua formulir data. Satu baris di atas untuk draf (Mulai baru, Ambil alih), `SaveBar` di bawah, lalu keterangan draf. `total` menaruh angka di dalam `SaveBar`.
 - `ListScreen`: semua daftar. Kotak cari, Filter, Urutkan, label filter, muat bertahap, dan hasil kosong sudah di dalamnya. `isGrid` menampilkannya sebagai kotak dua kolom, dipakai Produk.
+- `RecordRows`: daftar di dalam halaman detail, dengan alat yang sama. Dua `RecordRows` boleh ada di satu halaman.
 - `RecordTable`: tampilan tabel dari `ListScreen` dan `RecordRows`, dipasang lewat `table`. Lebar 56 rem ke atas jadi tabel biasa, di bawahnya nama satu baris penuh dan angka 2 sampai 3 kolom.
 - `EntryTable`: isian banyak baris di dalam `DraftForm` dengan `isWide`. Mulai 1280 px jadi tabel, di bawahnya kartu bertumpuk. `MissingPanel` untuk nama yang belum ada di daftar.
 - `ChoiceChips`: pilih beberapa dari sedikit pilihan, turun baris kalau tidak muat. `Tabs`: 2 sampai 4 tab pendek.
@@ -91,8 +92,9 @@ Patokan Denny: aplikasi ini untuk memudahkan dan mempercepat pekerjaan. Tujuh at
 - `LoadingPage` untuk halaman, `Loading` untuk bagian halaman, `RouteProgress` untuk pindah halaman. Semuanya baru terlihat setelah 300 milidetik.
 
 ## Navigasi
-- Kerangkanya `AppShell` di `src/app/navigation/`. Di bawah 1024 px: bar bawah Beranda, Menu, Akun. Mulai 1024 px: menu samping yang selalu tampil.
+- Kerangkanya `AppShell` di `src/app/navigation/`. Di bawah 1024 px: bar bawah Beranda, Cari, Menu, Akun. Mulai 1024 px: menu samping yang selalu tampil, dengan kotak Cari di atasnya.
 - Sepuluh bagian menu ada di `sections.ts`, dan halaman utamanya (alamat, nama, ikon, peran) di `app-pages.ts`. Setiap bagian dan halaman wajib punya satu kalimat penjelasan. Yang layarnya belum jadi tidak didaftarkan.
+- Pencarian utama ada di `src/app/search/`: satu panel per jenis hasil (`ResultGroup`), fitur selalu paling atas. Halaman dan data baru wajib bisa dicari, caranya di `docs/keputusan/2026-12-25-pencarian-utama.md`.
 - `NavRow`: baris menu dengan ikon, nama, dan kalimatnya.
 - `SectionBar`: kalimat halaman dan deretan tombol ke halaman lain di bagian yang sama. `ScreenHeader` menampilkannya sendiri di bawah judul, kecuali di halaman yang punya tombol kembali.
 - Pintasan di Beranda ada di `shortcuts.ts`. Urutan pertamanya tampil paling besar.

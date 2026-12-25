@@ -1,7 +1,7 @@
 begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
-select plan(35);
+select plan(43);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'sewing_card', 'KJ');
@@ -51,6 +51,15 @@ as $$
 $$;
 create function tests.deduction() returns uuid language sql security definer
 as $$ select id from public.deduction_proposals where voided_at is null $$;
+create function tests.queue(
+  search text default '', in_repair boolean default null, sort public.quantity_sort default 'oldest', since date default null
+) returns text[] language sql
+as $$
+  select array(
+    select right(number, 1)
+    from public.list_cards_to_inspect(tests.id('brand', 'a'), search, in_repair, handed_in_from => since, sort => sort)
+  )
+$$;
 grant execute on all functions in schema tests to authenticated;
 
 select tests.sign_in_as('no_role');
@@ -104,6 +113,14 @@ select results_eq(
   $$ select right(number, 1), remaining, is_in_repair from public.list_cards_to_inspect(tests.id('brand', 'a')) $$,
   $$ values ('1', 2, true), ('2', 8, false) $$, 'and waits as a repair'
 );
+select is(tests.queue(sort => 'quantity'), array['2', '1'], 'the card with the most pieces can go first');
+select is(tests.queue('29'), array['1'], 'a card is found by its sewer');
+select is(tests.queue(in_repair => false), array['2'], 'repairs can be left out');
+select is(tests.queue(since => tests.today() + 1), '{}', 'or other days');
+select is(
+  (select array_agg(right(number, 1)) from public.list_cards_to_inspect(tests.id('brand', 'a'), after_id => tests.card(1))),
+  array['2'], 'the queue goes on after the last row'
+);
 select is_empty($$ select tests.deductions() $$, 'a repair costs the sewer nothing');
 select throws_ok(
   $$ select public.undo_sewing_card_hand_in(tests.card(1), 'Wrong') $$, 'KJ013', null, 'an inspected card stays handed in'
@@ -145,6 +162,16 @@ select is_empty(
   $$ select from public.my_waiting_work(tests.id('brand', 'a')) where kind = 'deduction' $$, 'and nothing waits any more'
 );
 select is_empty($$ select tests.deductions('{pending}') $$, 'decisions can be filtered');
+select is(
+  (select count(*)::integer from public.list_deductions(tests.id('brand', 'a'), search => 'sari', sort => 'amount')),
+  1, 'a deduction is found by its sewer'
+);
+select is_empty(
+  $$ select from public.list_deductions(tests.id('brand', 'a'), search => 'nobody') $$, 'and by nobody else'
+);
+select is_empty(
+  $$ select from public.list_deductions(tests.id('brand', 'a'), inspected_until => tests.today() - 1) $$, 'or by its day'
+);
 select public.decide_deduction(tests.deduction(), 'waive');
 select is((select decision::text from public.list_deductions(tests.id('brand', 'a'))), 'waive', 'and changed before they are paid');
 

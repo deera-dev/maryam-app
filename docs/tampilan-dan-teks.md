@@ -20,7 +20,7 @@ Contoh dan hitungannya: `docs/keputusan/2026-12-26-kerja-cepat.md`.
 - Menu punya sepuluh bagian: Produk, Bahan, Alat, Supplier, Potong, Jahit, Upah, Kirim barang, Staf, Pengaturan (keputusan Denny, 25 Des 2026, `docs/keputusan/2026-12-25-sepuluh-menu.md`). Setiap orang hanya melihat yang boleh dibukanya.
 - Setiap menu dan halaman utama punya satu kalimat soal fungsinya. Aksi seperti Terima bahan jadi tombol di dalam menunya, bukan menu sendiri.
 - Yang layarnya belum jadi tidak ditampilkan.
-- HP dan tablet tegak: beranda per peran berisi 2 sampai 6 pintasan besar. Bar bawah: Beranda, Menu, Akun. Menu bisa dicari sampai ke halaman di dalamnya.
+- HP dan tablet tegak: beranda per peran berisi 2 sampai 6 pintasan besar. Bar bawah: Beranda, Cari, Menu, Akun. Cari menemukan semua data dan fitur, sampai ke halaman di dalam menu.
 - Tablet mendatar dan laptop: menu samping selalu tampil.
 - Kasir langsung masuk ke layar kasir.
 
@@ -194,6 +194,9 @@ Setiap daftar punya cari, filter, dan urutkan, dengan pola yang sama di semua la
 - Pilihan diingat per staf per layar.
 - Hasil kosong: "Tidak ada yang cocok" dan tombol Hapus filter.
 - Data dimuat bertahap saat digulir, dengan skeleton di baris yang sedang dimuat.
+- Daftar di dalam halaman detail (misal bahan masuk dari satu bahan) memakai pola yang sama lewat `RecordRows`. Pilihannya hanya berlaku selama halaman itu terbuka, dan alatnya belum tampil kalau daftarnya masih kosong.
+- `ListScreen` dan `RecordRows` mewajibkan `searchLabel`, `sorts`, dan `filters`. Daftar baru minimal punya dua urutan.
+- Tab Riwayat, isi satu dokumen, dan urutan ukuran tetap apa adanya, karena urutannya bagian dari artinya.
 
 ### Tampilan tabel (permintaan Denny, 25 Des 2026)
 

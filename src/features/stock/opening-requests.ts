@@ -1,7 +1,8 @@
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
 import type { DraftKey } from '@/shared/drafts/draft-form'
-import type { ListPage } from '@/shared/list/list-screen'
+import type { ListPage } from '@/shared/list/use-listed-rows'
+import type { QuantitySort } from '@/shared/stock/movement-queries'
 import { lineRules, type StockLine } from '@/shared/stock/stock-lines'
 import type { OpeningOutput } from './opening-rules'
 
@@ -27,13 +28,14 @@ export type Opening = Omit<Opened, EmptyColumn | 'lines'> & {
 export async function listOpenings(
   client: AppClient,
   brandId: string,
-  page: ListPage<'newest', 'dates' | 'locations' | 'statuses'>,
+  page: ListPage<QuantitySort, 'dates' | 'locations' | 'statuses'>,
 ): Promise<OpeningRow[]> {
-  const { search, chosen, after_id, page_size } = page
+  const { search, sort, chosen, after_id, page_size } = page
   const [from, until] = chosen.dates
   const { data, error } = await client.rpc('list_opening_stock', {
     brand_id: brandId,
     search,
+    sort,
     page_size,
     only_location_ids: chosen.locations,
     only_statuses: chosen.statuses as Database['public']['Enums']['transaction_status'][],

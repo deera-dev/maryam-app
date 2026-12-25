@@ -1,6 +1,7 @@
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
 import type { DraftKey } from '@/shared/drafts/draft-form'
+import type { ListPage } from '@/shared/list/use-listed-rows'
 
 type Enums = Database['public']['Enums']
 type Functions = Database['public']['Functions']
@@ -60,12 +61,17 @@ export async function listMovements(
   client: AppClient,
   brandId: string,
   workerId: string,
-  after_id: string | undefined,
+  { chosen, after_id, ...page }: ListPage<Enums['amount_sort'], 'kinds' | 'dates'>,
 ): Promise<AdvanceMovement[]> {
+  const [occurred_from, occurred_until] = chosen.dates
   const { data, error } = await client.rpc('list_cash_advance_movements', {
+    ...page,
+    ...(after_id ? { after_id } : {}),
+    ...(occurred_from ? { occurred_from } : {}),
+    ...(occurred_until ? { occurred_until } : {}),
     brand_id: brandId,
     worker_id: workerId,
-    ...(after_id ? { after_id } : {}),
+    only_kinds: chosen.kinds as AdvanceKind[],
   })
   if (error) throw error
   return data

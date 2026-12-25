@@ -177,7 +177,7 @@ Selesai kalau bahan masuk tercatat per lot, sisa bahan terlihat, dan tempo masuk
 
 Dipakai: admin produksi. Minggu 2.
 
-- Catat pembelian alat: nama alat, jumlah, satuan, total harga, supplier, tanggal, tunai atau tempo. Satu pembelian berisi satu alat **[Default]**.
+- Catat pembelian alat: nama alat, jumlah, satuan, total harga, supplier, tanggal, tunai atau tempo. Satu pembelian boleh berisi banyak alat dari satu supplier dengan satu cara bayar. Diisi lewat tabel yang bisa ditempel dari Excel, lalu disimpan sekali. Alat yang belum ada bisa didaftarkan dari situ juga.
 - Catat pemakaian alat per kode model, misal benang untuk W-001-WLF. Beberapa alat bisa dicatat sekaligus untuk satu kode model. Dicatat admin dan owner **[Default]**.
 - Pemakaian yang salah dibatalkan dengan alasan, aturannya sama dengan pembelian. Potongan yang dibatalkan mengembalikan alatnya juga.
 - Sisa alat. Alat ditandai Menipis kalau sisanya sudah sampai batas minimum, dan Habis kalau nol **[Default: batas minimum diisi per alat, boleh kosong]**.
@@ -528,19 +528,23 @@ Semua berjalan di database. Kolom uang dan modal hanya bisa dicari, difilter, at
 | 4.4 dan 4.9 Produk | Produk (kode model, potongan, dan stoknya) | kode model, warna | stok (masih ada, habis, belum masuk), lokasi, ukuran, warna, belum ada foto atau harga, tanggal potong, tukang potong, bahan utama, status (dipakai, diarsipkan, dibatalkan) | terbaru, terlama, kode, stok terbanyak |
 | 4.5 HPP | Modal per pcs | kode model | status (sementara, final), tanggal potong, ada rugi reject | kode, modal per pcs, rugi reject |
 | 4.6 Jahit | Serah terima jahit | kode model, nomor potongan, nama penjahit | penjahit, status (di penjahit, sebagian setor, selesai), ukuran, ada reject, tanggal | tanggal serah, lama di penjahit, sisa belum setor |
+| 4.6 Jahit | Menunggu diperiksa | nomor kartu, kode model, penjahit | sudah pernah diperiksa atau belum, tanggal setor | setor terlama, setor terbaru, kode model, pcs terbanyak |
+| 4.6 Jahit | Potongan barang rusak | nomor kartu, kode model, penjahit | keputusan, tanggal periksa | terbaru, terlama, nama, potongan terbesar |
 | 4.6 Jahit | Pekerja | kode, nama | pekerjaan, aktif atau arsip (ada kasbon menyusul) | kode, nama, terbaru (sisa kasbon menyusul) |
 | 4.7 Upah dan kasbon | Upah penjahit | nama penjahit | periode Sabtu, status (belum dibayar, dibayar), penjahit | tanggal, total upah |
+| 4.7 Upah dan kasbon | Buku kasbon satu orang | nomor dokumen, kas, catatan | jenis, tanggal | terbaru, terlama, jumlah terbesar |
 | 4.7 Upah dan kasbon | Kasbon | nama penjahit | penjahit, status (berjalan, lunas, batal), tanggal | tanggal, sisa |
 | 4.7 Upah dan kasbon | Tambahan dan potongan manual | nama orang, alasan | orang, jenis, pencatat, status (menunggu, dibayar, batal), tanggal | terbaru, jumlah |
 | 4.8 Finishing | Pekerjaan finishing | kode model, nama pekerja | pekerjaan (buang benang, gosok, label, lipat, seri, pasang kancing), pekerja, status, tanggal | tanggal, jumlah pcs |
 | 4.8 Finishing | Tarif finishing | nama pekerjaan, kode model | pekerjaan, tarif khusus model atau dasar | nama, tarif |
-| 4.9 Stok | Mutasi stok | kode model, nomor dokumen | lokasi, jenis mutasi, tanggal | terbaru |
+| 4.9 Stok | Mutasi stok | kode model, nomor dokumen | lokasi, jenis mutasi, tanggal | terbaru, terlama, kode model, pcs terbanyak |
+| 4.9 Stok | Stok awal | kode model | lokasi, status, tanggal | terbaru, terlama, kode model, pcs terbanyak |
 | 4.9 Stok | Stok opname | nomor opname, kode model | lokasi, status (berjalan, selesai, batal), ada selisih, tanggal | terbaru, jumlah selisih |
 | 4.10 Kasir | Riwayat penjualan | nomor nota, nama pembeli, kode model | toko, kasir, cara bayar (tunai, transfer, QRIS), seri atau satuan, status (lunas, batal), tanggal | terbaru, total |
 | 4.10 Kasir | Pilih barang di kasir | kode model, warna | ukuran, warna, mode Kode atau Foto | paling laku, kode |
 | 4.10 Kasir | Retur | nomor retur, nomor nota, kode model | toko, kasir, status (selesai, batal), tanggal | terbaru, total |
 | 4.10 Kasir | Tutup kas | nama kasir, catatan | toko, kasir, ada selisih, tanggal | terbaru, selisih |
-| 4.11 Distribusi | Surat jalan | nomor surat jalan, kode model | dari lokasi, ke lokasi, status (dikirim, diterima, selisih), tanggal | terbaru |
+| 4.11 Distribusi | Surat jalan | nomor surat jalan, kode model | dari lokasi, ke lokasi, status (dikirim, diterima, selisih), tanggal | terbaru, terlama, nomor, pcs terbanyak |
 | 4.11 Distribusi | Pesanan | nomor pesanan, nama pemesan, kode model | jenis (wilayah, online), status (Baru, Dikemas, Dikirim, Diterima, batal), sudah dibayar atau belum, tanggal | terbaru, total |
 | 4.12 Keuangan | Kas masuk dan keluar | keterangan, nomor dokumen | akun kas (laci toko, rekening), jenis, kategori, tanggal | terbaru, jumlah |
 | 4.12 Keuangan | Tempo dan utang | nama supplier, nomor dokumen | status (belum jatuh tempo, lewat jatuh tempo, lunas), supplier | jatuh tempo, sisa |
@@ -717,8 +721,9 @@ Detail di `docs/tampilan-dan-teks.md`.
 
 ### 8.1 Navigasi
 
-- HP dan tablet tegak: beranda tiap peran berisi 2 sampai 6 pintasan besar. Di bawah ada bar: **Beranda, Menu, Akun**.
-- Menu berisi sepuluh bagian, masing-masing dengan satu kalimat penjelasan, sesuai peran dan bisa dicari (`docs/keputusan/2026-12-25-sepuluh-menu.md`).
+- HP dan tablet tegak: beranda tiap peran berisi 2 sampai 6 pintasan besar. Di bawah ada bar: **Beranda, Cari, Menu, Akun**.
+- Menu berisi sepuluh bagian, masing-masing dengan satu kalimat penjelasan, sesuai peran (`docs/keputusan/2026-12-25-sepuluh-menu.md`).
+- **Cari** menemukan semua data dan fitur dari satu kotak, sesuai peran. Di laptop juga lewat Ctrl+K (`docs/keputusan/2026-12-25-pencarian-utama.md`).
 - Tablet mendatar dan laptop: menu samping selalu tampil.
 - **Tombol kembali di HP** (aturan Denny, 24 Des 2026): tidak menutup aplikasi. Tombol kembali menutup modal, lembar, atau filter yang sedang terbuka, kalau tidak ada membuka halaman sebelumnya. Di Beranda aplikasi tetap terbuka. Formulir yang ditinggal tersimpan sebagai draf, tanpa pertanyaan. Halaman yang dibuka dari notifikasi punya halaman induk untuk kembali. Batas browser: sebelum layar disentuh pertama kali setelah aplikasi dibuka, Chrome Android masih bisa menutup aplikasi lewat tombol kembali. Rinciannya di `docs/tampilan-dan-teks.md`.
 - Beranda semua peran: tombol tugas, lalu daftar "Menunggu". Owner juga 3 sampai 4 angka penting di atas.

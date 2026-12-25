@@ -127,6 +127,14 @@ test('lists turn into tables that fit every screen', async ({
   await expect(
     page.getByRole('heading', { level: 1, name: 'Brukat mawar' }),
   ).toBeVisible()
+  await page.getByRole('tab', { name: 'Masuk' }).click()
+  const lots = page.getByRole('table', { name: 'Bahan masuk' })
+  await expect(lots).toBeVisible()
+  await expectTableToFit(page, testInfo, 'lots-of-fabric-table')
+  await page.getByRole('searchbox').fill('navy')
+  await expect(lots.getByRole('row')).toHaveCount(2)
+  await page.getByRole('searchbox').fill('zzz')
+  await expect(page.getByText('Tidak ada yang cocok')).toBeVisible()
 })
 
 const otherLists = [

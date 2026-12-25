@@ -51,6 +51,7 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 - Semua logika dan rumus di database. Frontend ambil data, tampilkan, validasi ringan.
 - Edge Functions hanya untuk kunci rahasia dan layanan luar.
 - Setiap data yang bisa dibuat wajib CRUD lengkap. Setiap daftar wajib cari, filter, dan urutkan (PRD 4.16).
+- Setiap halaman dan data baru wajib bisa ditemukan di Cari: `docs/keputusan/2026-12-25-pencarian-utama.md`.
 - Cari, filter, urutkan, dan halaman berjalan di database dengan indeks, bukan di browser.
 - Hapus master = arsip. Transaksi uang, stok, kasbon = batal dengan alasan.
 - TypeScript strict, tanpa `any`. Tipe database digenerate.

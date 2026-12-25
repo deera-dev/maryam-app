@@ -2,21 +2,26 @@ import { Link } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
 import { formatNumber } from '@/shared/format'
+import type { ListTable } from '@/shared/list/list-table'
 import { RecordRows } from '@/shared/list/record-rows'
-import { pageSize } from '@/shared/list/use-rows'
 import { messages } from '@/shared/messages'
 import { Button } from '@/shared/ui/button'
-import { listCards } from './card-requests'
+import { type CardRow, listCards } from './card-requests'
 import { SewingCardRow } from './card-row'
+import { cardTable } from './card-table'
 import type { ModelToSew } from './model-requests'
 import { sewingStaff } from './sewing-roles'
+import { useCardFilters } from './use-card-filters'
 
 const texts = messages.sewing
-const noFilters = { dates: [], statuses: [], workers: [], workshops: [] }
+const { model: _model, ...sorts } = messages.sewingCard.sorts
+const { sort: _sort, ...columns } = cardTable
+const tableOfModel = columns as ListTable<CardRow, keyof typeof sorts>
 
 export function ModelCards({ model }: { model: ModelToSew }) {
   const client = useClient()
   const { brand } = useCurrentStaff()
+  const { statuses, dates, workers, workshops } = useCardFilters()
   const canIssue = holdsRole(brand, sewingStaff)
   const uncarded = model.sizes.reduce((sum, { remaining }) => sum + remaining, 0)
   const hasCards = model.at_sewers + model.handed_in > 0
@@ -66,19 +71,12 @@ export function ModelCards({ model }: { model: ModelToSew }) {
         label={messages.sewingCard.title}
         empty={texts.noCards}
         queryKey={['sewing_cards', 'cards', brand.id, 'of-model', model.id]}
-        loadPage={(after_id) =>
-          listCards(
-            client,
-            brand.id,
-            {
-              search: '',
-              sort: 'newest',
-              chosen: noFilters,
-              after_id,
-              page_size: pageSize,
-            },
-            { only_product_model_id: model.id },
-          )
+        searchLabel={messages.sewingCard.searchOfModel}
+        sorts={sorts}
+        filters={[statuses, dates, workers, workshops]}
+        table={tableOfModel}
+        loadPage={(page) =>
+          listCards(client, brand.id, page, { only_product_model_id: model.id })
         }
       >
         {(card) => <SewingCardRow card={card} />}

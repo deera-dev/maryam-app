@@ -5,6 +5,7 @@ import { focusOnLaptop } from '@/shared/laptop'
 const pauseMilliseconds = 300
 
 type SearchFieldProps = {
+  id?: string
   label: string
   value: string
   onChange: (value: string) => void
@@ -13,7 +14,7 @@ type SearchFieldProps = {
 }
 
 export function SearchField(props: SearchFieldProps) {
-  const { label, value, onChange, startsHere = false, onEnter } = props
+  const { id, label, value, onChange, startsHere = false, onEnter } = props
   const [typed, setTyped] = useState(value)
   const [applied, setApplied] = useState(value)
 
@@ -36,6 +37,7 @@ export function SearchField(props: SearchFieldProps) {
         className="pointer-events-none absolute inset-y-0 left-5 my-auto size-6 text-primary"
       />
       <input
+        id={id}
         ref={startsHere ? focusOnLaptop : undefined}
         type="search"
         aria-label={label}

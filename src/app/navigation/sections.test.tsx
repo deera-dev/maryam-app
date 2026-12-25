@@ -6,32 +6,18 @@ import { namesIn, signInAs } from '../../../tests/names-in'
 it('explains every part of the menu in one sentence, on every phone', async () => {
   signInAs(['cashier'])
   const user = openApp('/')
-  expect(await namesIn('navigation', 'Menu bawah')).toEqual(['Beranda', 'Menu', 'Akun'])
+  expect(await namesIn('navigation', 'Menu bawah')).toEqual([
+    'Beranda',
+    'Cari',
+    'Menu',
+    'Akun',
+  ])
   const bar = await screen.findByRole('navigation', { name: 'Menu bawah' })
   await user.click(within(bar).getByRole('link', { name: 'Menu' }))
   const page = within(screen.getByRole('main'))
   const [, produk] = await page.findAllByRole('link', { name: 'Produk' })
   expect(produk).toHaveAccessibleDescription('Semua kode model, harga, dan stoknya.')
   expect(produk).toHaveAttribute('href', '/products')
-})
-
-it('finds a page inside a part by its name', async () => {
-  signInAs(['admin'])
-  const user = openApp('/menu')
-  const search = await screen.findByLabelText('Cari menu')
-  const found = async () => {
-    const [, results] = await screen.findAllByRole('list', { name: 'Semua menu' })
-    return within(results as HTMLElement)
-      .getAllByRole('link')
-      .map((link) => link.getAttribute('href'))
-  }
-  await user.type(search, 'SETOR')
-  expect(await found()).toEqual(['/sewing-cards', '/sewing/scan'])
-  await user.clear(search)
-  await user.type(search, 'kasbon')
-  expect(await found()).toEqual(['/cash-advances'])
-  await user.type(search, 'zzz')
-  expect(screen.getByText('Tidak ada yang cocok')).toBeVisible()
 })
 
 it('keeps the pages of one part together, with its actions as buttons', async () => {

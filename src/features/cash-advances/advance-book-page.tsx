@@ -4,6 +4,7 @@ import { useClient } from '@/lib/supabase'
 import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
 import { formatRupiah } from '@/shared/format'
 import { RecordRows } from '@/shared/list/record-rows'
+import { toOptions } from '@/shared/list/to-options'
 import { LoadingPage } from '@/shared/loading'
 import { messages } from '@/shared/messages'
 import { BackLink, RoleOnly } from '@/shared/records/role-only'
@@ -17,6 +18,10 @@ import { advanceReaders, advanceStaff } from './advance-roles'
 import { MovementRow } from './movement-row'
 
 const texts = messages.cashAdvance
+const filters = [
+  { id: 'kinds' as const, label: texts.kind, options: toOptions(texts.kinds) },
+  { id: 'dates' as const, label: texts.day, options: [], isDates: true },
+]
 
 export function AdvanceBookPage() {
   return (
@@ -72,9 +77,12 @@ function AdvanceBook() {
         </div>
         <RecordRows
           label={texts.book}
+          searchLabel={texts.searchBook}
+          sorts={texts.bookSorts}
+          filters={filters}
           empty={texts.emptyBook}
           queryKey={['cash_advances', 'book', brand.id, workerId]}
-          loadPage={(after_id) => listMovements(client, brand.id, workerId, after_id)}
+          loadPage={(page) => listMovements(client, brand.id, workerId, page)}
         >
           {(movement) => <MovementRow movement={movement} />}
         </RecordRows>

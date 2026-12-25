@@ -2,32 +2,17 @@ import type { QueryKey } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { cn } from '@/shared/cn'
 import type { IconName } from '@/shared/icons/shapes'
-import { messages } from '@/shared/messages'
-import { RetryMessage } from '@/shared/retry-message'
 import { ScreenHeader } from '@/shared/screen-header'
-import { Button } from '@/shared/ui/button'
-import { EmptyList } from './empty-list'
-import { ListRows } from './list-rows'
+import { ListResults } from './list-results'
 import type { ListTable } from './list-table'
-import { ActiveFilters, FilterSheet, SortSheet } from './list-tools'
-import { MoreRows } from './more-rows'
-import { RowSkeleton } from './row-skeleton'
+import { ListToolbar } from './list-toolbar'
 import { SearchField } from './search-field'
-import { TableSwitch } from './table-switch'
-import { type ChosenFilters, type ListFilter, useListChoices } from './use-list-choices'
+import { type ListFilter, useListChoices } from './use-list-choices'
 import { useListView } from './use-list-view'
-import { pageSize, useRows } from './use-rows'
+import { type ListPage, useListedRows } from './use-listed-rows'
 
 const floatingClasses =
   'fixed right-(--gutter) bottom-[calc(6.75rem+env(safe-area-inset-bottom))] z-20 lg:static'
-
-export type ListPage<Sort extends string, FilterId extends string> = {
-  search: string
-  sort: Sort
-  chosen: ChosenFilters<FilterId>
-  after_id: string | undefined
-  page_size: number
-}
 
 type ListScreenProps<
   Row extends { id: string },
@@ -79,67 +64,39 @@ export function ListScreen<
     sorts: Object.keys(sorts) as Sort[],
     filters,
   })
-  const { search, chosen, changeSearch, clearFilters } = choices
-  const sort = choices.sort as Sort
-  const { isTable, changeView } = useListView()
-  const list = useRows<Row>({
-    queryKey: [...queryKey, { search, sort, chosen }],
-    loadPage: (afterId) =>
-      loadPage({ search, sort, chosen, after_id: afterId, page_size: pageSize }),
-  })
-  const { rows } = list
-  const narrowed = search !== '' || filters.some(({ id }) => chosen[id].length > 0)
-  const filterProps = {
-    filters,
-    chosen,
-    onChange: choices.changeFilter,
-    onClear: clearFilters,
-  }
+  const view = useListView()
+  const list = useListedRows({ choices, filters, queryKey, loadPage })
 
   return (
     <section className={cn('flex flex-col gap-4 pb-6', action && 'pb-24 lg:pb-6')}>
       <ScreenHeader title={title} back={back} holdsSearch />
       <div className="mb-5">
-        <SearchField label={searchLabel} value={search} onChange={changeSearch} />
+        <SearchField
+          label={searchLabel}
+          value={choices.search}
+          onChange={choices.changeSearch}
+        />
       </div>
       {top}
-      <div className="flex flex-wrap gap-2">
-        <FilterSheet {...filterProps} />
-        <SortSheet sorts={sorts} chosen={sort} onChange={choices.changeSort} />
-        {table ? <TableSwitch isTable={isTable} onChange={changeView} /> : null}
-        {tools}
-      </div>
-      <ActiveFilters {...filterProps} />
+      <ListToolbar
+        choices={choices}
+        sorts={sorts}
+        filters={filters}
+        view={table ? view : null}
+        tools={tools}
+      />
       {action ? <div className={floatingClasses}>{action}</div> : null}
-      {rows === undefined && list.isError ? (
-        <RetryMessage error={list.error} onRetry={() => list.refetch()} />
-      ) : null}
-      {rows === undefined && !list.isError ? <RowSkeleton isGrid={isGrid} /> : null}
-      {rows?.length === 0 && narrowed ? (
-        <div className="flex flex-col items-start gap-4 py-6">
-          <p>{messages.list.nothing}</p>
-          <Button variant="outline" onClick={choices.clearAll}>
-            {messages.list.clear}
-          </Button>
-        </div>
-      ) : null}
-      {rows?.length === 0 && !narrowed ? (
-        <EmptyList icon={icon}>{empty}</EmptyList>
-      ) : null}
-      {rows && rows.length > 0 ? (
-        <ListRows
-          label={title}
-          rows={rows}
-          isBusy={list.isPlaceholderData}
-          table={isTable ? table : null}
-          sort={sort}
-          onSort={choices.changeSort}
-          isGrid={isGrid}
-        >
-          {children}
-        </ListRows>
-      ) : null}
-      <MoreRows {...list} />
+      <ListResults
+        label={title}
+        icon={icon}
+        list={list}
+        choices={choices}
+        empty={empty}
+        table={view.isTable ? table : null}
+        isGrid={isGrid}
+      >
+        {children}
+      </ListResults>
     </section>
   )
 }

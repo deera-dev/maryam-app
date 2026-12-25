@@ -1,7 +1,7 @@
 import type { LinkProps } from '@tanstack/react-router'
 import type { AppClient } from '@/lib/supabase'
 import type { FormName } from '@/shared/drafts/draft-server'
-import type { ListPage } from '@/shared/list/list-screen'
+import type { ListPage } from '@/shared/list/use-listed-rows'
 import { messages } from '@/shared/messages'
 import type { NameList } from '@/shared/records/name-lists'
 
