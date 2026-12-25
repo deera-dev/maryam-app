@@ -9,6 +9,7 @@ for (const { name, path, heading } of pages) {
   test(`${name} page fits the screen width`, async ({ page }, testInfo) => {
     await page.goto(path)
     await expect(page.getByRole('heading', { name: heading })).toBeVisible()
+    await expect(page).toHaveTitle('Maryam Premium')
     const width = await page.evaluate(() => ({
       content: document.documentElement.scrollWidth,
       viewport: window.innerWidth,
