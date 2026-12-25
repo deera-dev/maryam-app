@@ -4,7 +4,7 @@ import { messages } from '@/shared/messages'
 import { a4Landscape, PaperSheet } from '@/shared/print/paper'
 import { PrintHeading } from '@/shared/print/print-heading'
 import type { PayLine } from './payroll-requests'
-import { addUp, type LevelRow, moneyColumns, weekdays } from './week-recap'
+import { type addUp, type LevelRow, moneyColumns, weekdays } from './week-recap'
 
 const texts = messages.payrollPrint
 const cell = 'border-[0.2mm] border-current px-[1mm]'

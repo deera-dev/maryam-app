@@ -1,5 +1,6 @@
 import type { StaffRole } from '@/shared/current-staff'
 import { fakeMasters } from './fake-masters'
+import { fakeReports } from './fake-reports'
 import { openApp } from './fake-supabase'
 
 type Body = Record<string, unknown>
@@ -101,6 +102,7 @@ export function openPayroll(path: string, role: StaffRole = 'sewing', isOwner = 
         },
       ],
     ],
+    ...fakeReports(() => (state.status === 'open' ? null : 'slip')),
     'POST /rest/v1/rpc/plan_repayment': ({ amount }: Body) =>
       become({ repayment: Number(amount) })(),
     'POST /rest/v1/rpc/close_payroll': () => {

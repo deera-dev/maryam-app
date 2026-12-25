@@ -19,6 +19,7 @@ export function ModelCards({ model }: { model: ModelToSew }) {
   const { brand } = useCurrentStaff()
   const canIssue = holdsRole(brand, sewingStaff)
   const uncarded = model.sizes.reduce((sum, { remaining }) => sum + remaining, 0)
+  const hasCards = model.at_sewers + model.handed_in > 0
   const counts = [
     [texts.cut, model.pieces],
     [texts.notCarded, uncarded],
@@ -36,19 +37,26 @@ export function ModelCards({ model }: { model: ModelToSew }) {
           </div>
         ))}
       </dl>
-      {canIssue && (uncarded > 0 || model.at_sewers > 0) ? (
+      {(canIssue && uncarded > 0) || hasCards ? (
         <div className="flex flex-wrap gap-3">
-          {uncarded > 0 ? (
+          {canIssue && uncarded > 0 ? (
             <Button asChild>
               <Link to="/sewing/$modelId/new" params={{ modelId: model.id }}>
                 {messages.issueCards.title}
               </Link>
             </Button>
           ) : null}
-          {model.at_sewers > 0 ? (
+          {canIssue && model.at_sewers > 0 ? (
             <Button asChild variant="outline">
               <Link to="/print/sewing-cards" search={{ model: model.id }}>
                 {messages.sewingCard.print}
+              </Link>
+            </Button>
+          ) : null}
+          {hasCards ? (
+            <Button asChild variant="outline">
+              <Link to="/print/production/$modelId" params={{ modelId: model.id }}>
+                {messages.productionReceipt.open}
               </Link>
             </Button>
           ) : null}

@@ -106,6 +106,33 @@ export function openSewing(
     'GET /rest/v1/reject_reasons': () => [
       [{ id: 'crooked', name: 'Jahitan miring', is_sewing_fault: true }],
     ],
+    'POST /rest/v1/rpc/get_production_receipt': () => [
+      [
+        {
+          code: 'W-001-WLF',
+          cut_on: '2026-12-01',
+          cutter_name: 'Wawan',
+          fabric_names: 'Wolfis',
+          sizes: [
+            {
+              name: 'Midi',
+              rows: Array.from({ length: 16 }, (_, index) => ({
+                number: `KJ-2612-${String(index + 1).padStart(4, '0')}`,
+                maker_name: 'Sari',
+                maker_code: '29',
+                quantity: 12,
+                taken_on: '2026-12-20',
+                handed_in_on: index === 0 ? '2026-12-22' : null,
+                is_inspected: index === 0,
+                passed: index === 0 ? 11 : 0,
+                rejected: index === 0 ? 1 : 0,
+                note: null,
+              })),
+            },
+          ],
+        },
+      ],
+    ],
     'POST /rest/v1/rpc/list_cards_to_inspect': () => [[]],
     'POST /rest/v1/rpc/record_inspection': () => {
       checked.rounds = [

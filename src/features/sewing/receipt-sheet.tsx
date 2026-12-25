@@ -84,16 +84,17 @@ export function ReceiptSheet(props: ReceiptSheetProps) {
           {rows.map((row, index) => (
             <FilledRow key={row.number} row={row} place={offset + index + 1} />
           ))}
-          {Array.from({ length: blanks }, (_, index) => offset + rows.length + index + 1).map(
-            (place) => (
-              <tr key={place} className="h-[8.5mm]">
-                <td className={center}>{place}</td>
-                {texts.columns.slice(1).map((column) => (
-                  <td key={column} className={cell} />
-                ))}
-              </tr>
-            ),
-          )}
+          {Array.from(
+            { length: blanks },
+            (_, index) => offset + rows.length + index + 1,
+          ).map((place) => (
+            <tr key={place} className="h-[8.5mm]">
+              <td className={center}>{place}</td>
+              {texts.columns.slice(1).map((column) => (
+                <td key={column} className={cell} />
+              ))}
+            </tr>
+          ))}
           {isLast ? <TotalRow rows={size.rows} /> : null}
         </tbody>
       </table>

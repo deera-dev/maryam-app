@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
@@ -7,8 +7,8 @@ import { messages } from '@/shared/messages'
 import { a4Portrait, splitPages } from '@/shared/print/paper'
 import { PrintPage } from '@/shared/print/print-page'
 import { BackLink, RoleOnly } from '@/shared/records/role-only'
-import { BookSheet } from './book-sheet'
 import { type BookSearch, bookRange } from './book-search'
+import { BookSheet } from './book-sheet'
 import { payrollReaders } from './payroll-roles'
 import { listWorkerBooks } from './report-requests'
 import { WeekPrintState } from './use-week-print'
@@ -34,6 +34,7 @@ function Books() {
   const books = useQuery({
     queryKey: ['payroll', 'books', brand.id, worker, range],
     queryFn: () => listWorkerBooks(client, brand.id, { worker, ...range }),
+    placeholderData: keepPreviousData,
     refetchOnWindowFocus: false,
   })
   const back = worker ? (

@@ -1,9 +1,11 @@
+import { Link } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
 import { formatDay } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { RecordStamps } from '@/shared/records/record-stamps'
 import { VoidRecord } from '@/shared/records/void-record'
+import { Button } from '@/shared/ui/button'
 import { PayBreakdown } from './pay-breakdown'
 import { PayItems } from './pay-items'
 import { PayWages } from './pay-wages'
@@ -39,6 +41,17 @@ export function SlipContent({ slip }: { slip: Slip }) {
           lines={[{ wage_payment_id: slip.id, transfer_amount: slip.transfer_amount }]}
         />
       ) : null}
+      {status === 'voided' ? null : (
+        <Button asChild variant="outline" className="self-start">
+          <Link
+            to="/print/payroll/$payday/slips"
+            params={{ payday: slip.pays_on }}
+            search={{ slip: slip.id }}
+          >
+            {texts.printSlip}
+          </Link>
+        </Button>
+      )}
       {status === 'voided' ? null : (
         <PayItems workerId={slip.worker_id} payday={slip.pays_on} slipId={slip.id} />
       )}
