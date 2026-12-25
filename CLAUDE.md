@@ -107,6 +107,8 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 ## Teks di layar
 - Semua teks di `src/shared/messages.ts`, istilah sesuai `docs/glossary.md`.
 - Satu kata kerja per tombol: Simpan, Kirim, Bayar, Batal.
+- Dilarang: "Berhasil!", "Mohon maaf", "Silakan", emoji, tanda seru.
+- Jangan pernah menulis "kasir offline" atau menjanjikan jalan tanpa internet.
 - Pesan error: bahasa Indonesia sangat sederhana, apa yang terjadi + apa yang dilakukan, tanpa kode atau istilah teknis. Contoh: "Stok standar tinggal 3. Kurangi jumlahnya."
 - Error database dan jaringan diubah ke kalimat biasa di satu tempat. Detail teknis hanya ke `error_logs`.
 - Isian tidak hilang saat error. Kalau belum tersimpan, bilang belum tersimpan.
@@ -139,8 +141,6 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 
 ## Library
 - Boleh kalau sangat membantu: populer, terawat, lisensi jelas, ukuran wajar. Catat alasannya di `docs/keputusan/`.
-- Dilarang: "Berhasil!", "Mohon maaf", "Silakan", emoji, tanda seru.
-- Jangan pernah menulis "kasir offline" atau menjanjikan jalan tanpa internet.
 
 ## Git dan rilis
 - Branch: `main` (production), `dev`, `feat/<name>`, `fix/<name>`, `docs/<name>`. Judul commit dan PR bahasa Inggris, isi PR bahasa Indonesia untuk Denny.

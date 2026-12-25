@@ -23,5 +23,6 @@ Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, si
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
 - **Kas masuk dan keluar:** cari keterangan, nomor dokumen. Filter akun kas (laci toko, rekening), jenis, kategori, tanggal. Urutkan terbaru, jumlah.
 - **Tempo dan utang:** cari nama supplier, nomor dokumen. Filter status (belum jatuh tempo, lewat jatuh tempo, lunas), supplier. Urutkan jatuh tempo, sisa.
+- **Pindah dana:** cari keterangan, nomor dokumen. Filter dari akun, ke akun, status (selesai, batal), tanggal. Urutkan terbaru, jumlah.
 
 Selesai kalau saldo kas sama dengan jumlah baris mutasi dan semua transaksi otomatis tercatat.

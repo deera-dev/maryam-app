@@ -47,6 +47,8 @@ Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, si
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
 - **Riwayat penjualan:** cari nomor nota, nama pembeli, kode model. Filter toko, kasir, cara bayar (tunai, transfer, QRIS), seri atau satuan, status (lunas, batal), tanggal. Urutkan terbaru, total.
 - **Pilih barang di kasir:** cari kode model, warna. Filter ukuran, warna, mode Kode atau Foto. Urutkan paling laku, kode.
+- **Retur:** cari nomor retur, nomor nota, kode model. Filter toko, kasir, status (selesai, batal), tanggal. Urutkan terbaru, total.
+- **Tutup kas:** cari nama kasir, catatan. Filter toko, kasir, ada selisih, tanggal. Urutkan terbaru, selisih.
 
 Periode: kode model tampil dengan label periode kecil (misal "27") di dokumen cetak. Kalau kode punya stok di dua periode, staf memilih periodenya dengan satu tekan (PRD 4.4).
 

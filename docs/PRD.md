@@ -338,7 +338,7 @@ Upah finishing:
 
 ```
 upah finishing pekerja = Σ (pcs dikerjakan × tarif pekerjaan untuk kode model itu)
-dibayar                = upah finishing − potongan kasbon
+dibayar                = upah finishing + Σ tambahan manual − Σ potongan manual − potongan kasbon
 ```
 
 - Dibayar lewat alur upah di 4.7: nota upah PDF, potong kasbon, kas keluar dalam satu transaksi.
@@ -526,17 +526,24 @@ Semua berjalan di database. Kolom uang dan modal hanya bisa dicari, difilter, at
 | 4.6 Jahit | Penjahit | nama | aktif atau arsip, ada kasbon | nama, sisa kasbon |
 | 4.7 Upah dan kasbon | Upah penjahit | nama penjahit | periode Sabtu, status (belum dibayar, dibayar), penjahit | tanggal, total upah |
 | 4.7 Upah dan kasbon | Kasbon | nama penjahit | penjahit, status (berjalan, lunas, batal), tanggal | tanggal, sisa |
+| 4.7 Upah dan kasbon | Tambahan dan potongan manual | nama orang, alasan | orang, jenis, pencatat, status (menunggu, dibayar, batal), tanggal | terbaru, jumlah |
 | 4.8 Finishing | Pekerjaan finishing | kode model, nama pekerja | pekerjaan (buang benang, gosok, label, lipat, seri, pasang kancing), pekerja, status, tanggal | tanggal, jumlah pcs |
 | 4.8 Finishing | Tarif finishing | nama pekerjaan, kode model | pekerjaan, tarif khusus model atau dasar | nama, tarif |
 | 4.9 Stok | Stok barang jadi | kode model, warna | lokasi (gudang, toko), ukuran, warna, stok habis atau menipis | kode, jumlah, terakhir berubah |
 | 4.9 Stok | Mutasi stok | kode model, nomor dokumen | lokasi, jenis mutasi, tanggal | terbaru |
+| 4.9 Stok | Stok opname | nomor opname, kode model | lokasi, status (berjalan, selesai, batal), ada selisih, tanggal | terbaru, jumlah selisih |
 | 4.10 Kasir | Riwayat penjualan | nomor nota, nama pembeli, kode model | toko, kasir, cara bayar (tunai, transfer, QRIS), seri atau satuan, status (lunas, batal), tanggal | terbaru, total |
 | 4.10 Kasir | Pilih barang di kasir | kode model, warna | ukuran, warna, mode Kode atau Foto | paling laku, kode |
+| 4.10 Kasir | Retur | nomor retur, nomor nota, kode model | toko, kasir, status (selesai, batal), tanggal | terbaru, total |
+| 4.10 Kasir | Tutup kas | nama kasir, catatan | toko, kasir, ada selisih, tanggal | terbaru, selisih |
 | 4.11 Distribusi | Surat jalan | nomor surat jalan, kode model | dari lokasi, ke lokasi, status (dikirim, diterima, selisih), tanggal | terbaru |
+| 4.11 Distribusi | Pesanan | nomor pesanan, nama pemesan, kode model | jenis (wilayah, online), status (Baru, Dikemas, Dikirim, Diterima, batal), sudah dibayar atau belum, tanggal | terbaru, total |
 | 4.12 Keuangan | Kas masuk dan keluar | keterangan, nomor dokumen | akun kas (laci toko, rekening), jenis, kategori, tanggal | terbaru, jumlah |
 | 4.12 Keuangan | Tempo dan utang | nama supplier, nomor dokumen | status (belum jatuh tempo, lewat jatuh tempo, lunas), supplier | jatuh tempo, sisa |
+| 4.12 Keuangan | Pindah dana | keterangan, nomor dokumen | dari akun, ke akun, status (selesai, batal), tanggal | terbaru, jumlah |
 | 4.13 Gaji | Gaji staf | nama staf | periode bulan, status (belum dibayar, dibayar), toko | nama, total |
 | 4.13 Gaji | Kasbon staf | nama staf | status (berjalan, lunas, batal), tanggal | tanggal, sisa |
+| 4.13 Gaji | Tambahan dan potongan manual | nama staf, alasan | staf, jenis, pencatat, status (menunggu, dibayar, batal), tanggal | terbaru, jumlah |
 | 4.14 Laporan | Semua laporan | kode model, nama | rentang tanggal, toko atau lokasi, model, penjahit (sesuai laporan) | sesuai kolom yang ditekan di tabel |
 | 4.15 Pendukung | Menunggu | judul pekerjaan | jenis pekerjaan | paling lama menunggu |
 | 4.15 Pendukung | Laporan masalah | isi laporan, nama pelapor | sumber (aplikasi, WhatsApp, PJ harian), status (Baru, Dikerjakan, Selesai), tanggal | terbaru |
@@ -596,9 +603,9 @@ Detail tabel ada di `docs/model-data.md`.
 | Upah periode | Σ ((lolos + reject bukan salah jahit) × upah per pcs) |
 | Upah finishing | Σ (pcs dikerjakan × tarif pekerjaan) |
 | Finishing per pcs | total upah finishing kode model / pcs lolos |
-| Upah dibayar | upah periode − potongan kasbon |
+| Upah dibayar | upah periode + tambahan manual − potongan manual − potongan kasbon |
 | Sisa kasbon | Σ kasbon − Σ potongan − Σ pelunasan |
-| Gaji diterima | pokok + tunjangan − potongan − potongan kasbon |
+| Gaji diterima | pokok + tunjangan − potongan tetap + tambahan manual − potongan manual − potongan kasbon |
 | Saldo stok | Σ mutasi stok per model, warna, ukuran, lokasi |
 | Saldo kas per akun | Σ kas masuk − Σ kas keluar akun itu (pindah dana ikut dihitung) |
 | Total kas | Σ saldo semua akun |

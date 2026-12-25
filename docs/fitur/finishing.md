@@ -24,7 +24,7 @@ Upah finishing:
 
 ```
 upah finishing pekerja = Σ (pcs dikerjakan × tarif pekerjaan untuk kode model itu)
-dibayar                = upah finishing − potongan kasbon
+dibayar                = upah finishing + Σ tambahan manual − Σ potongan manual − potongan kasbon
 ```
 
 - Dibayar lewat alur upah di 4.7: nota upah PDF, potong kasbon, kas keluar dalam satu transaksi.

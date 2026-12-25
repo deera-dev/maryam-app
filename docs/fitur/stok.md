@@ -20,6 +20,7 @@ Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, si
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
 - **Stok barang jadi:** cari kode model, warna. Filter lokasi (gudang, toko), ukuran, warna, stok habis atau menipis. Urutkan kode, jumlah, terakhir berubah.
 - **Mutasi stok:** cari kode model, nomor dokumen. Filter lokasi, jenis mutasi, tanggal. Urutkan terbaru.
+- **Stok opname:** cari nomor opname, kode model. Filter lokasi, status (berjalan, selesai, batal), ada selisih, tanggal. Urutkan terbaru, jumlah selisih.
 
 Periode: kode model tampil dengan label periode kecil (misal "27") di dokumen cetak. Kalau kode punya stok di dua periode, staf memilih periodenya dengan satu tekan (PRD 4.4).
 
