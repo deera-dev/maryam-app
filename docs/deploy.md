@@ -17,6 +17,7 @@ Setiap branch itu berubah, Cloudflare membangun dan memasang aplikasinya sendiri
 - Alamat database ada di kode, karena alamat itu memang terlihat di aplikasi. Yang diisi di Cloudflare hanya kunci publik. Kunci rahasia ditolak saat build.
 - Alamat `workers.dev` dan alamat percobaan dimatikan, jadi aplikasi hanya terbuka di dua alamat di atas.
 - Header keamanan ditulis saat build dari `config/security-headers.ts`, lihat `docs/keputusan/2026-12-25-header-keamanan.md`.
+- Setelah versi baru dipasang, aplikasi yang sedang terbuka pulih sendiri, lihat `docs/keputusan/2026-12-26-versi-baru.md`.
 - Setiap PR mencoba menyiapkan deploy keduanya tanpa benar-benar memasang.
 
 ## Menyambungkan pertama kali
