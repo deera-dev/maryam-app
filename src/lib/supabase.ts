@@ -26,6 +26,12 @@ export function describeDevice(userAgent: string) {
   return `${system}, ${browser}`
 }
 
+const largestKeptAlive = 20_000
+
+function isSmall(body: BodyInit | null | undefined) {
+  return typeof body === 'string' && body.length <= largestKeptAlive
+}
+
 export function createAppClient(env: Env): AppClient {
   const databaseUrl = `${env.VITE_SUPABASE_URL.replace(/\/$/, '')}/rest/v1/`
 
@@ -35,7 +41,12 @@ export function createAppClient(env: Env): AppClient {
     const headers = new Headers(init?.headers)
     headers.set('x-device', describeDevice(navigator.userAgent))
     headers.set('x-app-version', __APP_VERSION__)
-    return fetch(input, { ...init, headers })
+    const outlivesPage = url.endsWith('_draft') && isSmall(init?.body)
+    return fetch(input, {
+      ...init,
+      headers,
+      ...(outlivesPage ? { keepalive: true } : {}),
+    })
   }
 
   return createClient<Database>(

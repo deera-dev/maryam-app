@@ -2,33 +2,25 @@ import { Eye, EyeOff } from 'lucide-react'
 import { type ComponentProps, useId, useState } from 'react'
 import { cn } from '@/shared/cn'
 import { messages } from '@/shared/messages'
+import { describeField, FieldFrame, type FieldTexts } from './field-frame'
 
-type FormFieldProps = ComponentProps<'input'> & {
-  label: string
-  hint?: string | undefined
-  error?: string | undefined
-}
+type FormFieldProps = ComponentProps<'input'> & FieldTexts
 
 export const controlClasses =
-  'h-13 w-full min-w-0 rounded-control border border-field-border bg-field px-4 font-semibold text-base outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50 aria-invalid:border-destructive'
+  'h-13 w-full min-w-0 rounded-control border border-field-border bg-field px-4 font-semibold text-base outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50 disabled:opacity-70 aria-invalid:border-destructive'
 
 export function FormField({ label, hint, error, className, ...props }: FormFieldProps) {
   const id = useId()
   const [revealed, setRevealed] = useState(false)
   const isPassword = props.type === 'password'
-  const note = error ?? hint
+  const texts = { label, hint, error }
 
   return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="font-semibold">
-        {label}
-      </label>
+    <FieldFrame id={id} {...texts}>
       <div className="relative">
         <input
-          id={id}
           className={cn(controlClasses, isPassword && 'pr-13', className)}
-          aria-invalid={!!error}
-          aria-describedby={note ? `${id}-note` : undefined}
+          {...describeField(id, texts)}
           {...props}
           {...(isPassword && revealed ? { type: 'text' } : {})}
         />
@@ -49,14 +41,6 @@ export function FormField({ label, hint, error, className, ...props }: FormField
           </button>
         ) : null}
       </div>
-      {note ? (
-        <p
-          id={`${id}-note`}
-          className={error ? 'text-destructive' : 'text-muted-foreground'}
-        >
-          {note}
-        </p>
-      ) : null}
-    </div>
+    </FieldFrame>
   )
 }

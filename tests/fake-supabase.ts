@@ -44,7 +44,8 @@ function encode(value: unknown) {
 }
 
 export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
-  const state = { ...structuredClone(defaults), ...overrides }
+  const { answers, ...plain } = defaults
+  const state = { ...structuredClone(plain), answers: { ...answers }, ...overrides }
   const requests: { method: string; path: string; body: unknown; headers: Headers }[] = []
 
   const user = () => ({

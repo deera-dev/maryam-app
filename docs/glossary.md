@@ -102,7 +102,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 
 | Dokumen | Folder di `src/features/` |
 |---|---|
-| `akun.md` | `accounts` |
+| `akun.md` | `accounts`, `brand-settings` |
 | `bahan.md` | `fabrics` |
 | `alat.md` | `supplies` |
 | `cutting.md` | `cutting` |

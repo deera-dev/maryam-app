@@ -43,7 +43,8 @@ Warna brand sekarang masih sementara, menunggu kode warna resmi dari om.
 ## Komponen dasar
 - `Sheet`: lembar dari bawah di HP, jendela di tengah di laptop. Dibuka lewat `useOverlay(nama)`, yang menambah satu langkah di riwayat, jadi tombol kembali menutup lembarnya dulu. Jangan memakai dialog tanpa ini.
 - `StatusBadge`: status selalu bertulisan, warnanya tetap.
-- `FormField`, `FormError`, `Button`, `RetryMessage`.
+- `FormField`, `SelectField`, `TextAreaField`, `ColorField`, `FormError`, `Button`, `RetryMessage`. Label, petunjuk, dan pesan salah semua isian lewat `FieldFrame`.
+- `DraftForm`: dipakai semua formulir data. Satu baris di atas untuk draf (Mulai baru, Ambil alih), tombol Simpan di bawah, lalu keterangan draf.
 - `ListScreen`: semua daftar. Kotak cari, Filter, Urutkan, label filter, muat bertahap, dan hasil kosong sudah di dalamnya.
 - `ChoiceChips`: pilih beberapa dari sedikit pilihan, turun baris kalau tidak muat. `Tabs`: 2 sampai 4 tab pendek.
 - `RecordHistory`: isi tab Riwayat di setiap halaman detail.
