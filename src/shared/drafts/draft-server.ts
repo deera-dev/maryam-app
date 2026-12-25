@@ -18,6 +18,7 @@ export type FormName =
   | 'cutter'
   | 'worker'
   | 'cutting'
+  | 'supply_usage'
 export type DraftContent = Record<string, string>
 export type DraftTarget = {
   brandId: string

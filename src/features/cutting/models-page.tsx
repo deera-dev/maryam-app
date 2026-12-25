@@ -6,12 +6,12 @@ import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
 import { ListScreen } from '@/shared/list/list-screen'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
+import { listProductModels } from '@/shared/product-models/model-queries'
 import { RoleOnly } from '@/shared/records/role-only'
 import { inUse, useChoices } from '@/shared/records/use-choices'
 import { Button } from '@/shared/ui/button'
 import { listSizeChoices } from './cutting-requests'
 import { cuttingRecorders, modelReaders } from './model-names'
-import { listProductModels } from './model-requests'
 import { ModelRow } from './model-row'
 
 const texts = messages.productModel

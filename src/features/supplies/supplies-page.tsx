@@ -9,9 +9,9 @@ import { RecordRow, rowClasses } from '@/shared/records/record-row'
 import { RoleOnly } from '@/shared/records/role-only'
 import { statusFilter } from '@/shared/records/status-filter'
 import { inUse, useChoices } from '@/shared/records/use-choices'
+import { formatSupply, LevelBadge } from '@/shared/supplies/supply-names'
+import { listSupplies } from '@/shared/supplies/supply-queries'
 import { Button } from '@/shared/ui/button'
-import { formatSupply, LevelBadge } from './supply-names'
-import { listSupplies } from './supply-requests'
 
 const texts = messages.supply
 
