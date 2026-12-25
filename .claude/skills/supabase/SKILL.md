@@ -6,8 +6,8 @@ metadata:
   version: "0.1.2"
 ---
 
-> **Catatan proyek Maryam (tambahan kami, bukan dari pembuat skill).**
-> - Perubahan skema hanya lewat `supabase/migrations`, sesuai CLAUDE.md. Tidak ada SQL langsung ke production.
+> **Maryam project notes (added by us, not by the skill's author).**
+> - Schema changes go through `supabase/migrations` only, as CLAUDE.md says. Never run SQL directly on production.
 
 # Supabase
 

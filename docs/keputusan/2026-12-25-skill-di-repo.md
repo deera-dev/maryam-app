@@ -19,7 +19,7 @@
 Pengaturan untuk alat AI lain (`agents/openai.yaml`) dan catatan rilis juga tidak disertakan.
 
 **Yang kami ubah dari aslinya:**
-- Berkas `SKILL.md` yang perlu penyesuaian diberi kotak "Catatan proyek Maryam" di bagian atas. Berkas lain sama dengan sumbernya, kecuali yang disebut di bawah.
+- Berkas `SKILL.md` yang perlu penyesuaian diberi kotak "Maryam project notes" di bagian atas. Berkas lain sama dengan sumbernya, kecuali yang disebut di bawah.
 - `shadcn`: perintah yang otomatis menjalankan kode dari internet saat skill dibuka dihapus, begitu juga izin otomatisnya.
 - `code-review` dari Matt Pocock jadi `pocock-code-review`, supaya tidak bentrok dengan `/code-review` bawaan Claude Code. Rujukannya di `tdd` ikut diganti.
 - `modern-web-guidance`: panduannya dibaca dari repo, bukan lewat `npx`.
@@ -33,6 +33,6 @@ Pengaturan untuk alat AI lain (`agents/openai.yaml`) dan catatan rilis juga tida
 **Aturan:**
 - `ui-ux-pro-max` dihapus setelah Denny memilih arah gaya di PR 5.
 - Jangan jalankan perintah `npx ...@latest` dari isi skill.
-- Memperbarui skill lewat PR sendiri: baca perubahannya dulu, ganti commit di tabel, pasang lagi catatan proyeknya.
+- Memperbarui skill lewat PR sendiri: baca perubahannya dulu, ganti commit di tabel, pasang lagi kotak catatannya.
 - Biome tidak memeriksa isi `.claude/`, diatur di `.claude/biome.json`.
-- Tailwind juga tidak boleh membaca `.claude/`. Tambahkan `@source not "../../.claude";` di `src/app/gaya.css` pada PR pertama setelah kerangka dan skill sama-sama masuk ke `dev`. Tanpa baris itu, berkas CSS membesar dari 13 KB ke 36 KB.
+- Tailwind juga tidak boleh membaca `.claude/`. Tambahkan `@source not "../../.claude";` di `src/app/styles.css` pada PR pertama setelah kerangka dan skill sama-sama masuk ke `dev`. Tanpa baris itu, berkas CSS membesar dari 13 KB ke 36 KB.

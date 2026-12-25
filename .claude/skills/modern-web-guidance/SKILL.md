@@ -6,10 +6,10 @@ description: |
   DO NOT trigger for: backend (SQL, ORMs, API routes), infra/scripts (CI/CD, Docker, Actions, Python/Go, Git), or tooling/trivial (Vite, tsconfig, ESLint, tests, copy/renames, 3P docs), etc.
 ---
 
-> **Catatan proyek Maryam (tambahan kami, bukan dari pembuat skill).**
-> - Jangan jalankan `npx modern-web-guidance@latest`. Semua panduan sudah ada di `guides/`.
-> - Ganti `search` dengan mencari kata di folder `guides/`. Ganti `retrieve "<id>"` dengan membuka `guides/*/<id>.md`.
-> - `legacy-scan` tidak dipakai.
+> **Maryam project notes (added by us, not by the skill's author).**
+> - Do not run `npx modern-web-guidance@latest`. Every guide is already in `guides/`.
+> - Instead of `search`, search the text of `guides/`. Instead of `retrieve "<id>"`, open `guides/*/<id>.md`.
+> - `legacy-scan` is not used.
 
 # Modern Web Guidance
 

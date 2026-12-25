@@ -7,8 +7,8 @@ metadata:
   argument-hint: <file-or-pattern>
 ---
 
-> **Catatan proyek Maryam (tambahan kami, bukan dari pembuat skill).**
-> - Pakai `references/command.md` yang ada di repo. Jangan mengunduh versi baru saat review.
+> **Maryam project notes (added by us, not by the skill's author).**
+> - Use the bundled `references/command.md`. Do not download a newer version during a review.
 
 # Web Interface Guidelines
 

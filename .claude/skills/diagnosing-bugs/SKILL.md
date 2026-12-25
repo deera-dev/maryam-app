@@ -3,8 +3,8 @@ name: diagnosing-bugs
 description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
 ---
 
-> **Catatan proyek Maryam (tambahan kami, bukan dari pembuat skill).**
-> - `GLOSSARY.md` di sini adalah `docs/glossary.md`. Catatan keputusan (ADR) ada di `docs/keputusan/`.
+> **Maryam project notes (added by us, not by the skill's author).**
+> - `GLOSSARY.md` here means `docs/glossary.md`. Decision records (ADRs) live in `docs/keputusan/`.
 
 # Diagnosing Bugs
 

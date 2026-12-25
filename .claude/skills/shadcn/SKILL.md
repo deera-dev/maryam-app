@@ -4,9 +4,9 @@ description: Manages shadcn components and projects — adding, searching, fixin
 user-invocable: false
 ---
 
-> **Catatan proyek Maryam (tambahan kami, bukan dari pembuat skill).**
-> - Perintah otomatis `npx shadcn@latest info` dan izin otomatis `allowed-tools` dihapus. Skill ini tidak menjalankan apa pun sendiri.
-> - Jangan jalankan `shadcn@latest`. Kalau CLI memang perlu, pakai versi yang dikunci dan tinjau hasilnya sebelum commit.
+> **Maryam project notes (added by us, not by the skill's author).**
+> - The auto-run `npx shadcn@latest info` command and the `allowed-tools` pre-approval were removed. This skill runs nothing by itself.
+> - Do not run `shadcn@latest`. If the CLI is really needed, use a pinned version and review its output before committing.
 
 # shadcn/ui
 

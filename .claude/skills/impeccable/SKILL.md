@@ -7,11 +7,11 @@ argument-hint: "[shape · audit|critique · animate|bolder|colorize|delight|layo
 license: Apache 2.0
 ---
 
-> **Catatan proyek Maryam (tambahan kami, bukan dari pembuat skill).**
-> - Folder `scripts/` tidak disertakan. Isinya mengunduh dan menjalankan program jadi dari internet. Jangan mengunduhnya tanpa persetujuan Denny.
-> - Langsung ikuti bagian "Launcher unavailable": baca `CLAUDE.md`, `docs/tampilan-dan-teks.md`, dan `.interface-design/system.md`, lalu lanjut dengan panduan di `reference/`.
-> - Perintah `scripts/impeccable ...` di berkas mana pun dilewati. Cek tampilan lewat tes Playwright.
-> - Aplikasi ini termasuk mode Operate.
+> **Maryam project notes (added by us, not by the skill's author).**
+> - The `scripts/` folder is left out because it downloads and runs a prebuilt program. Do not download it without Denny's approval.
+> - Go straight to "Launcher unavailable": read `CLAUDE.md`, `docs/tampilan-dan-teks.md` and `.interface-design/system.md`, then continue with the guides in `reference/`.
+> - Skip every `scripts/impeccable ...` command in any file. Check rendered pages with the Playwright tests.
+> - This app is in Operate mode.
 
 This skill gives you the tools and permission to make design that earns the name out-of-distribution craft. Work as an award-winning design director would: production-grade code, a clear POV, a deep grasp of what the client and its users need, and exceptional craft.
 

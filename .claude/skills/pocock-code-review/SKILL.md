@@ -3,9 +3,9 @@ name: pocock-code-review
 description: "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \"review since X\"."
 ---
 
-> **Catatan proyek Maryam (tambahan kami, bukan dari pembuat skill).**
-> - Namanya diganti dari `code-review` supaya tidak bentrok dengan `/code-review` bawaan Claude Code.
-> - Kami tidak memakai issue tracker, jadi `/setup-matt-pocock-skills` tidak dijalankan. Spesifikasinya: `docs/PRD.md` dan `docs/fitur/<fitur>.md`. Aturan kodenya: `CLAUDE.md`.
+> **Maryam project notes (added by us, not by the skill's author).**
+> - Renamed from `code-review` so that it does not clash with the built-in `/code-review` of Claude Code.
+> - There is no issue tracker, so do not run `/setup-matt-pocock-skills`. The spec is `docs/PRD.md` and `docs/fitur/<fitur>.md`. The coding standards are in `CLAUDE.md`.
 
 Two-axis review of the changes since a fixed point the user supplies:
 

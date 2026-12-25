@@ -3,8 +3,9 @@ name: domain-modeling
 description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
 ---
 
-> **Catatan proyek Maryam (tambahan kami, bukan dari pembuat skill).**
-> - `GLOSSARY.md` di sini adalah `docs/glossary.md`. Catatan keputusan (ADR) ada di `docs/keputusan/`, formatnya ikut berkas yang sudah ada.
+> **Maryam project notes (added by us, not by the skill's author).**
+> - `GLOSSARY.md` here means `docs/glossary.md`. Decision records (ADRs) live in `docs/keputusan/`, in the format of the existing files.
+> - Docs are written in Indonesian. Names in code and in the database are English.
 
 # Domain Modeling
 

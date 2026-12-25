@@ -3,9 +3,9 @@ name: ui-ux-pro-max
 description: "UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 80 searchable styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 141 UX guidelines, 105 icons, 20 GSAP presets, 25 chart types, and 23 stacks."
 ---
 
-> **Catatan proyek Maryam (tambahan kami, bukan dari pembuat skill).**
-> - Hanya untuk memilih arah gaya di minggu 1. Setelah Denny memilih, folder ini dihapus dari repo.
-> - Pencarian jalan lokal dengan Python 3 tanpa internet. Jangan pakai `--persist`. Arah yang dipilih dicatat di `.interface-design/system.md`.
+> **Maryam project notes (added by us, not by the skill's author).**
+> - Only for choosing the style direction in week 1. Remove this folder from the repo once Denny has chosen.
+> - Search runs locally on Python 3 without internet. Do not use `--persist`. The chosen direction is recorded in `.interface-design/system.md`.
 
 # UI/UX Pro Max - Design Intelligence
 

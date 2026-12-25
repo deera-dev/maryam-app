@@ -3,8 +3,8 @@ name: codebase-design
 description: Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.
 ---
 
-> **Catatan proyek Maryam (tambahan kami, bukan dari pembuat skill).**
-> - `GLOSSARY.md` di sini adalah `docs/glossary.md`. Catatan keputusan (ADR) ada di `docs/keputusan/`.
+> **Maryam project notes (added by us, not by the skill's author).**
+> - `GLOSSARY.md` here means `docs/glossary.md`. Decision records (ADRs) live in `docs/keputusan/`.
 
 # Codebase Design
 

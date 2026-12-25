@@ -3,8 +3,8 @@ name: interface-design
 description: Craft-first interface design for dashboards, admin panels, SaaS apps, tools, settings pages, data interfaces, and interactive products. Use when designing, building, reviewing, auditing, or refining product UI where visual craft, layout hierarchy, tokens, states, visual direction, or design-system consistency matter. Not for marketing pages, landing pages, campaigns, or brand-only work.
 ---
 
-> **Catatan proyek Maryam (tambahan kami, bukan dari pembuat skill).**
-> - Arah gaya dan teks layar ikut `docs/tampilan-dan-teks.md` dan keputusan terbaru Denny.
+> **Maryam project notes (added by us, not by the skill's author).**
+> - Style direction and screen text follow `docs/tampilan-dan-teks.md` and Denny's latest decision.
 
 # Interface Design
 
