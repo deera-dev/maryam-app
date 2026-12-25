@@ -3,10 +3,12 @@ import { useEffect } from 'react'
 
 export function useStayHome() {
   const navigate = useNavigate()
-  const staysHome = useLocation({ select: ({ state }) => state.staysHome === true })
+  const needsStep = useLocation({
+    select: ({ pathname, state }) => pathname === '/' && !state.staysHome,
+  })
 
   useEffect(() => {
-    if (staysHome || !window.matchMedia('(pointer: coarse)').matches) return
+    if (!needsStep || !window.matchMedia('(pointer: coarse)').matches) return
     navigate({ to: '/', state: { staysHome: true }, resetScroll: false })
-  }, [navigate, staysHome])
+  }, [navigate, needsStep])
 }

@@ -87,6 +87,17 @@ it('stays on the home page when back is pressed on a phone', async () => {
   vi.stubGlobal('matchMedia', () => ({ matches: false }))
 })
 
+it('opens another page from the home page on a phone', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: true }))
+  fakeSupabase().keepSignedIn()
+  const user = openApp('/')
+  await waitFor(() => expect(user.history.location.state.staysHome).toBe(true))
+  await user.click(screen.getByRole('link', { name: 'Akun' }))
+  expect(await screen.findByRole('heading', { name: 'Akun' })).toBeVisible()
+  await waitFor(() => expect(user.history.location.pathname).toBe('/account'))
+  vi.stubGlobal('matchMedia', () => ({ matches: false }))
+})
+
 it('needs a signed-in account', async () => {
   fakeSupabase()
   openApp('/account')
