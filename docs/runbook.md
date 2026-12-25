@@ -41,6 +41,14 @@ Setiap malam cadangan sudah dipulihkan otomatis ke database kosong yang langsung
 3. `BACKUP_PASSPHRASE='...' scripts/backup/check.sh berkas.tar.gpg`
 4. Hapus berkas unduhannya. Catat hasilnya untuk laporan bulanan ke om.
 
+## Memindahkan data lama Doubleco
+Sekali per brand, dengan akun developer, dan di production hanya dengan persetujuan Denny. Aturannya di `docs/keputusan/2026-12-25-data-lama-doubleco.md`.
+1. Kunci dulu gajian minggu itu di Doubleco, lalu berhenti mencatat di sana.
+2. Unduh salinannya dari SQL Editor Supabase Doubleco. Perintahnya hanya membaca.
+3. Di Maryam buka `/settings/doubleco`, pilih filenya, tekan **Cek dulu**.
+4. Kalau semuanya cocok, buat cadangan, lalu tekan **Pindahkan sekarang**.
+5. Isi nomor rekening penjahit, lalu hapus file unduhannya.
+
 ## Memulihkan data asli
 Hanya dengan persetujuan Denny, dan selalu ke proyek Supabase baru yang kosong, bukan menimpa yang lama.
 1. Buat proyek baru di Singapura, salin alamat **Session pooler** akun `postgres`.

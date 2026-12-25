@@ -106,4 +106,12 @@ export const settingsRoutes = [
       'CashAccountPage',
     ),
   }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/doubleco',
+    component: lazyRouteComponent(
+      () => import('@/features/doubleco/doubleco-page'),
+      'DoublecoPage',
+    ),
+  }),
 ] as const

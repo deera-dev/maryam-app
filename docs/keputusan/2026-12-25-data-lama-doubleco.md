@@ -1,0 +1,40 @@
+# Memindahkan data lama Doubleco, 25 Desember 2026
+
+Langkah terakhir pindahan Doubleco (`2026-12-25-pindahan-doubleco.md`).
+
+**Kata Denny:** "jangan, soalnya itu data production, takutnya kalau kita ubah2 malah ngaruh di prodnya". Jadi Maryam tidak pernah tersambung ke Doubleco. Denny mengunduh salinannya lewat satu perintah yang hanya membaca, lalu memasukkan filenya ke Maryam.
+
+## Cara kerjanya
+
+Halaman `/settings/doubleco` hanya jalan untuk akun developer.
+
+1. Pilih file unduhannya, bentuk CSV atau JSON. File yang tabelnya kurang atau terpotong langsung ditolak.
+2. **Cek dulu** menulis semuanya, mencocokkannya dengan Doubleco, lalu membatalkannya. Yang dicocokkan: sisa kasbon setiap orang, isi dan jumlah setiap nota, upah yang belum dikunci, isi setiap kartu, dan hasil setiap potongan.
+3. **Pindahkan sekarang** melakukan hal yang sama lalu menyimpannya. Kalau ada satu saja yang beda, tidak ada yang tersimpan.
+4. Setiap brand hanya bisa menerima data Doubleco satu kali. Saat mulai dipakai sungguhan, salinan terbaru dimasukkan ke production yang masih kosong.
+
+## Yang masuk
+
+Penjahit, CMT luar dan harganya, tarif S, M, L, buku kasbon, nota upah yang sudah dikunci, potongan, dan kartu jahitnya. Minggu yang belum dikunci dihitung langsung oleh Maryam dari kartunya.
+
+- **Nomor kartu tetap.** Kartu yang sedang di penjahit bisa langsung discan di Maryam dengan QR yang sudah tercetak. Kartu baru melanjutkan nomornya.
+- **Nomor model ikut Doubleco.** `WO_W-129 VCS` jadi `W-129-VCS`. Potongan berikutnya melanjutkan nomor terbesar.
+- **Warna, supplier, dan jenis bahan** diisi "Belum dicatat", karena Doubleco tidak mencatatnya. Modal bahannya kosong.
+- **Kartu yang sudah dibayar** ditandai kartu lama, jadi tidak antre diperiksa.
+- Nota lama bernomor `DOUBLECO-` dan tidak mencatat kas keluar, karena uangnya keluar sebelum kas dicatat di Maryam.
+- Kasbon yang dulu diserahkan langsung masuk sebagai saldo awal, supaya tidak dibayar lagi.
+- Kartu yang tanggal setornya lebih awal dari tanggal ambilnya memakai tanggal setor untuk keduanya.
+- Penjahit yang tidak aktif masuk sebagai arsip.
+
+## [Default], menunggu Denny
+
+- **Potong ulang (`_2`)** digabung ke kode pertamanya. Jumlahnya dijumlah, dan nomor serta tanggal aslinya ada di catatan model.
+- **Singkatan bahan dua huruf** ditambah `X`, misalnya `DL` jadi `DLX`, karena Maryam memakai tiga huruf.
+
+## Yang tidak ikut
+
+- **Nomor rekening**, sengaja tidak diunduh. Diisi langsung di Maryam.
+- Perintah potong yang belum dipotong, dan kartu yang dibatalkan.
+- Pemeriksaan dan usulan potongan. Belum pernah dipakai di Doubleco. Kalau nanti ada, jumlahnya tampil saat dicek.
+
+Repo ini publik, jadi data asli tidak boleh masuk ke sini, ke tes, atau ke catatan GitHub. Tesnya memakai data buatan (`supabase/tests/doubleco.test.sql`).

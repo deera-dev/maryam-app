@@ -2366,6 +2366,7 @@ export type Database = {
           id: string
           incomplete_note: string | null
           is_incomplete: boolean
+          is_past: boolean
           number: string
           print_count: number
           product_model_id: string
@@ -2391,6 +2392,7 @@ export type Database = {
           id?: string
           incomplete_note?: string | null
           is_incomplete?: boolean
+          is_past?: boolean
           number: string
           print_count?: number
           product_model_id: string
@@ -2415,6 +2417,7 @@ export type Database = {
           id?: string
           incomplete_note?: string | null
           is_incomplete?: boolean
+          is_past?: boolean
           number?: string
           print_count?: number
           product_model_id?: string
@@ -5030,6 +5033,16 @@ export type Database = {
           phone: string
         }[]
       }
+      move_doubleco: {
+        Args: { brand_id: string; data: Json; keep?: boolean }
+        Returns: Database['public']['CompositeTypes']['move_result']
+        SetofOptions: {
+          from: '*'
+          to: 'move_result'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       my_account: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -5740,7 +5753,11 @@ export type Database = {
       worker_sort: 'code' | 'name' | 'newest'
     }
     CompositeTypes: {
-      [_ in never]: never
+      move_result: {
+        problems: Json | null
+        moved: Json | null
+        left_behind: Json | null
+      }
     }
   }
 }
