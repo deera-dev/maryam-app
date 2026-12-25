@@ -69,7 +69,7 @@ export function ModelCards({ model }: { model: ModelToSew }) {
               after_id,
               page_size: pageSize,
             },
-            model.id,
+            { only_product_model_id: model.id },
           )
         }
       >

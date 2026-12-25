@@ -3034,6 +3034,8 @@ export type Database = {
         Args: {
           after_id?: string
           brand_id: string
+          handed_in_from?: string
+          handed_in_until?: string
           only_product_model_id?: string
           only_size_ids?: string[]
           only_statuses?: Database['public']['Enums']['sewing_card_status'][]
@@ -3739,7 +3741,7 @@ export type Database = {
       purchase_sort: 'newest' | 'oldest' | 'quantity' | 'price'
       purchase_status: 'kept' | 'voided'
       quantity_unit: 'yard' | 'meter' | 'centimeter' | 'panel'
-      sewing_card_sort: 'newest' | 'oldest' | 'model'
+      sewing_card_sort: 'newest' | 'oldest' | 'model' | 'last_handed_in'
       sewing_card_status: 'at_sewer' | 'incomplete' | 'handed_in' | 'voided'
       sign_up_answer: 'allowed' | 'too_many_attempts' | 'unknown_brand' | 'username_taken'
       size_sort: 'place' | 'name'
@@ -3919,7 +3921,7 @@ export const Constants = {
       purchase_sort: ['newest', 'oldest', 'quantity', 'price'],
       purchase_status: ['kept', 'voided'],
       quantity_unit: ['yard', 'meter', 'centimeter', 'panel'],
-      sewing_card_sort: ['newest', 'oldest', 'model'],
+      sewing_card_sort: ['newest', 'oldest', 'model', 'last_handed_in'],
       sewing_card_status: ['at_sewer', 'incomplete', 'handed_in', 'voided'],
       sign_up_answer: ['allowed', 'too_many_attempts', 'unknown_brand', 'username_taken'],
       size_sort: ['place', 'name'],

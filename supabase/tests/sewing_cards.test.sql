@@ -1,7 +1,7 @@
 begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
-select plan(59);
+select plan(60);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'sewing_card', 'KJ');
@@ -49,7 +49,7 @@ create function tests.shown(
 ) returns text[] language sql
 as $$
   select array(select right(number, 1) from public.list_sewing_cards(
-    tests.id('brand', 'a'), search, null, only_worker_ids, only_workshop_ids, '{}', only_statuses, null, null, sort
+    tests.id('brand', 'a'), search, null, only_worker_ids, only_workshop_ids, '{}', only_statuses, sort => sort
   ))
 $$;
 create function tests.hand_in(
@@ -167,6 +167,12 @@ select is(
 select is(
   (select array_agg(right(number, 1)) from public.list_sewing_cards(tests.id('brand', 'a'), after_id => tests.card(4))),
   array['2', '1'], 'the next page starts after the last card'
+);
+select is(
+  (select array_agg(right(number, 1)) from public.list_sewing_cards(
+    tests.id('brand', 'a'), handed_in_from => tests.today(), handed_in_until => tests.today(), sort => 'last_handed_in'
+  )),
+  array['1'], 'what came back on a day can be listed'
 );
 select public.record_sewing_card_prints(array[tests.card(1), tests.card(2)]);
 select results_eq(

@@ -1,5 +1,5 @@
 create type public.sewing_card_status as enum ('at_sewer', 'incomplete', 'handed_in', 'voided');
-create type public.sewing_card_sort as enum ('newest', 'oldest', 'model');
+create type public.sewing_card_sort as enum ('newest', 'oldest', 'model', 'last_handed_in');
 
 insert into public.document_prefixes (brand_id, document_type, prefix)
 select brands.id, 'sewing_card', 'KJ' from public.brands
@@ -727,6 +727,8 @@ create function public.list_sewing_cards(
   only_statuses public.sewing_card_status[] default '{}',
   taken_from date default null,
   taken_until date default null,
+  handed_in_from date default null,
+  handed_in_until date default null,
   sort public.sewing_card_sort default 'newest',
   after_id uuid default null,
   page_size integer default 30
@@ -756,7 +758,11 @@ begin
     select
       cards.*,
       case when sort = 'model' then cards.model_code else '' end as text_key,
-      case when sort = 'oldest' then 1 else -1 end * extract(epoch from cards.taken_on) as number_key,
+      case sort
+        when 'last_handed_in' then -extract(epoch from coalesce(cards.handed_in_at, '-infinity'))
+        when 'oldest' then extract(epoch from cards.taken_on)
+        else -extract(epoch from cards.taken_on)
+      end as number_key,
       case when sort = 'newest' then -1 else 1 end * extract(epoch from cards.created_at) as time_key,
       case when sort = 'newest' then -1 else 1 end * split_part(cards.number, '-', 3)::integer as place_key
     from private.sewing_card_details as cards
@@ -794,6 +800,8 @@ begin
     end
     and (taken_from is null or sorted.taken_on >= taken_from)
     and (taken_until is null or sorted.taken_on <= taken_until)
+    and (handed_in_from is null or sorted.handed_in_on >= handed_in_from)
+    and (handed_in_until is null or sorted.handed_in_on <= handed_in_until)
     and (
       after_id is null
       or (sorted.text_key, sorted.number_key, sorted.time_key, sorted.place_key, sorted.id) > (
@@ -953,7 +961,7 @@ grant execute on function
   public.get_sewing_card(uuid),
   public.list_sewing_cards_to_print(uuid, uuid, boolean),
   public.list_sewing_cards(
-    uuid, text, uuid, uuid[], uuid[], uuid[], public.sewing_card_status[], date, date,
+    uuid, text, uuid, uuid[], uuid[], uuid[], public.sewing_card_status[], date, date, date, date,
     public.sewing_card_sort, uuid, integer
   ),
   public.list_models_to_sew(uuid, text, boolean, uuid, integer),

@@ -16,6 +16,14 @@ export const sewingRoutes = [
   }),
   createRoute({
     getParentRoute: () => shellRoute,
+    path: '/sewing/scan',
+    component: lazyRouteComponent(
+      () => import('@/features/sewing/scan-page'),
+      'ScanPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
     path: '/sewing/$modelId',
     component: lazyRouteComponent(
       () => import('@/features/sewing/model-to-sew-page'),

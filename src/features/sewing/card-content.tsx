@@ -8,6 +8,7 @@ import { VoidRecord } from '@/shared/records/void-record'
 import { Button } from '@/shared/ui/button'
 import { type SewingCard, voidCard } from './card-requests'
 import { ChangeMaker } from './change-maker'
+import { HandInActions } from './hand-in-actions'
 import { describeMaker } from './maker-field'
 import { sewingStaff } from './sewing-roles'
 
@@ -70,7 +71,9 @@ export function CardContent({ card }: { card: SewingCard }) {
               ownVoidUntil={null}
               change={(reason) => voidCard(client, card.id, reason)}
             />
-          ) : null}
+          ) : (
+            <HandInActions card={card} />
+          )}
         </>
       ) : null}
     </div>

@@ -49,7 +49,7 @@ export async function listCards(
     after_id,
     ...page
   }: ListPage<Enums['sewing_card_sort'], 'dates' | 'statuses' | 'workers' | 'workshops'>,
-  modelId?: string,
+  narrowed: { only_product_model_id?: string; handed_in_from?: string } = {},
 ): Promise<CardRow[]> {
   const [taken_from, taken_until] = chosen.dates
   const { data, error } = await client.rpc('list_sewing_cards', {
@@ -57,7 +57,7 @@ export async function listCards(
     ...(after_id ? { after_id } : {}),
     ...(taken_from ? { taken_from } : {}),
     ...(taken_until ? { taken_until } : {}),
-    ...(modelId ? { only_product_model_id: modelId } : {}),
+    ...narrowed,
     brand_id: brandId,
     only_statuses: chosen.statuses as CardStatus[],
     only_worker_ids: chosen.workers,
@@ -88,6 +88,46 @@ export async function listCardsToPrint(client: AppClient, choice: PrintChoice) {
 export async function recordPrints(client: AppClient, cardIds: string[]) {
   const { error } = await client.rpc('record_sewing_card_prints', {
     sewing_card_ids: cardIds,
+  })
+  if (error) throw error
+}
+
+export async function findCard(client: AppClient, brandId: string, place: string) {
+  const { data, error } = await client
+    .from('sewing_cards')
+    .select('id')
+    .eq('brand_id', brandId)
+    .like('number', `%-${place}`)
+    .limit(1)
+    .maybeSingle()
+  if (error) throw error
+  return data ? getCard(client, data.id) : null
+}
+
+export async function handIn(
+  client: AppClient,
+  cardId: string,
+  maker: Maker,
+  values: { handed_in_on: string; is_incomplete: boolean; incomplete_note: string },
+) {
+  const { error } = await client.rpc('hand_in_sewing_card', {
+    sewing_card_id: cardId,
+    worker_id: maker.worker_id as string,
+    sewing_workshop_id: maker.sewing_workshop_id as string,
+    ...values,
+  })
+  if (error) throw error
+}
+
+export async function completeCard(client: AppClient, cardId: string) {
+  const { error } = await client.rpc('complete_sewing_card', { sewing_card_id: cardId })
+  if (error) throw error
+}
+
+export async function undoHandIn(client: AppClient, cardId: string, reason: string) {
+  const { error } = await client.rpc('undo_sewing_card_hand_in', {
+    sewing_card_id: cardId,
+    reason,
   })
   if (error) throw error
 }
