@@ -141,6 +141,18 @@ export async function setMaker(client: AppClient, cardId: string, maker: Maker) 
   if (error) throw error
 }
 
+export async function correctCount(
+  client: AppClient,
+  cardId: string,
+  counted: { colors: { id: string; quantity: number }[]; reason: string },
+) {
+  const { error } = await client.rpc('correct_sewing_card', {
+    sewing_card_id: cardId,
+    ...counted,
+  })
+  if (error) throw error
+}
+
 export async function voidCard(client: AppClient, cardId: string, reason: string) {
   const { error } = await client.rpc('void_sewing_card', {
     sewing_card_id: cardId,

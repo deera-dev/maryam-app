@@ -30,6 +30,7 @@ export type CuttingPreview = z.infer<typeof previewRules>
 export type ColorwayPreview = CuttingPreview['colorways'][number]
 
 type PreviewedCut = {
+  product_model_id?: string
   usages: FabricUsage[]
   cutter_id: string
   main_fabric_id: string
@@ -39,7 +40,7 @@ type PreviewedCut = {
 export async function previewCutting(
   client: AppClient,
   brandId: string,
-  { usages, cutter_id, main_fabric_id, short_code }: PreviewedCut,
+  { usages, cutter_id, main_fabric_id, short_code, product_model_id }: PreviewedCut,
 ) {
   const { data, error } = await client
     .rpc('preview_cutting', {
@@ -48,10 +49,21 @@ export async function previewCutting(
       ...(cutter_id ? { cutter_id } : {}),
       ...(main_fabric_id ? { main_fabric_id } : {}),
       ...(short_code ? { short_code } : {}),
+      ...(product_model_id ? { product_model_id } : {}),
     })
     .single()
   if (error) throw error
   return previewRules.parse(data)
+}
+
+function keepMainColors({ fabrics, results }: CuttingOutput, mainFabricId: string) {
+  const main = fabrics.fabrics.find(({ fabric_id }) => fabric_id === mainFabricId)
+  const used = fabrics.usages.filter(
+    ({ colorway_id }) => main && colorway_id in main.colorways,
+  )
+  return results.filter((cut) =>
+    used.some(({ colorway_id }) => colorway_id === cut.colorway_id),
+  )
 }
 
 export async function recordCutting(
@@ -60,13 +72,11 @@ export async function recordCutting(
   values: CuttingOutput,
   draft: DraftKey,
 ) {
-  const { usages, fabrics } = values.fabrics
+  const { usages } = values.fabrics
   const { fabric_id, fabric_short_code } = await previewCutting(client, ids.brand_id, {
     ...values,
     usages,
   })
-  const main = fabrics.find((fabric) => fabric.fabric_id === fabric_id)
-  const colors = usages.filter(({ colorway_id }) => main && colorway_id in main.colorways)
   const { error } = await client.rpc('record_cutting', {
     ...ids,
     cutter_id: values.cutter_id,
@@ -74,10 +84,61 @@ export async function recordCutting(
     main_fabric_id: fabric_id ?? '',
     short_code: fabric_short_code ?? '',
     usages,
-    results: values.results.filter((cut) =>
-      colors.some(({ colorway_id }) => colorway_id === cut.colorway_id),
-    ),
+    results: keepMainColors(values, fabric_id ?? ''),
     note: values.note,
+    ...draft,
+  })
+  if (error) throw error
+}
+
+const recordedRules = z.object({
+  id: z.string(),
+  code: z.string(),
+  cutter_id: z.string(),
+  main_fabric_id: z.string(),
+  cut_on: z.string(),
+  note: z.string().nullable(),
+  is_voided: z.boolean(),
+  usages: z.array(
+    z.object({
+      fabric_id: z.string(),
+      unit: z.enum(['yard', 'panel']),
+      colorway_id: z.string(),
+      lot_id: z.string(),
+      quantity: z.number(),
+    }),
+  ),
+  results: z.array(
+    z.object({
+      id: z.string(),
+      sizes: z.array(z.object({ id: z.string(), quantity: z.number() })),
+    }),
+  ),
+})
+
+export type RecordedCut = z.infer<typeof recordedRules>
+
+export async function getCutting(client: AppClient, modelId: string) {
+  const { data, error } = await client.rpc('get_cutting', { product_model_id: modelId })
+  if (error) throw error
+  return recordedRules.nullable().parse(data)
+}
+
+export async function correctCutting(
+  client: AppClient,
+  modelId: string,
+  values: CuttingOutput,
+  draft: DraftKey,
+) {
+  const { usages } = values.fabrics
+  const { error } = await client.rpc('correct_cutting', {
+    product_model_id: modelId,
+    cut_on: values.cut_on,
+    usages,
+    results:
+      usages.length > 0 ? keepMainColors(values, values.main_fabric_id) : values.results,
+    note: values.note,
+    reason: values.reason,
     ...draft,
   })
   if (error) throw error

@@ -4174,6 +4174,23 @@ export type Database = {
         Args: { from_product_model_id: string; product_model_id: string }
         Returns: undefined
       }
+      correct_cutting: {
+        Args: {
+          cut_on: string
+          draft_id?: string
+          editing_key?: string
+          note?: string
+          product_model_id: string
+          reason: string
+          results: Json
+          usages: Json
+        }
+        Returns: undefined
+      }
+      correct_sewing_card: {
+        Args: { colors: Json; reason: string; sewing_card_id: string }
+        Returns: undefined
+      }
       count_goods_in_transit: { Args: { product_model_id: string }; Returns: number }
       decide_deduction: {
         Args: {
@@ -4229,6 +4246,7 @@ export type Database = {
           worker_name: string
         }[]
       }
+      get_cutting: { Args: { product_model_id: string }; Returns: Json }
       get_delivery_note: {
         Args: { delivery_note_id: string }
         Returns: {
@@ -5572,6 +5590,7 @@ export type Database = {
           brand_id: string
           cutter_id?: string
           main_fabric_id?: string
+          product_model_id?: string
           short_code?: string
           usages: Json
         }

@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { requiredChoice } from '@/shared/form-rules'
 import { today } from '@/shared/format'
 import { messages } from '@/shared/messages'
+import type { RecordedCut } from './cutting-requests'
 import { hasWholePanels, isCounted, readUsedFabrics, toUsages } from './used-fabrics'
 
 const texts = messages.cutting
@@ -52,7 +53,19 @@ export const cuttingRules = z.object({
     .refine((pieces) => pieces.length > 0, texts.checkResults)
     .refine((pieces) => pieces.every(({ quantity }) => quantity > 0), texts.checkPieces),
   note: z.string().trim().max(500, messages.check.tooLong),
+  reason: z.string().trim().max(500, messages.check.tooLong),
 })
+
+const correctedRules = cuttingRules.extend({
+  reason: cuttingRules.shape.reason.min(1, messages.void.checkReason),
+})
+const piecesOnlyRules = correctedRules.extend({
+  fabrics: z.string().transform(() => ({ fabrics: [], usages: [] })),
+})
+
+export function rulesFor({ usages }: RecordedCut) {
+  return usages.length > 0 ? correctedRules : piecesOnlyRules
+}
 
 export type CuttingInput = z.input<typeof cuttingRules>
 export type CuttingOutput = z.output<typeof cuttingRules>

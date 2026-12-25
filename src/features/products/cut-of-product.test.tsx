@@ -20,6 +20,14 @@ it('shows a cut, and voids it with a reason', async () => {
   expect(screen.queryByRole('heading', { name: 'Alat' })).not.toBeInTheDocument()
   expect(screen.queryByRole('tab', { name: 'Stok' })).not.toBeInTheDocument()
   expect(screen.queryByRole('tab', { name: 'HPP' })).not.toBeInTheDocument()
+  expect(await screen.findByRole('link', { name: 'Lihat kartu WO' })).toHaveAttribute(
+    'href',
+    '/cutting/orders/order',
+  )
+  expect(screen.getByRole('link', { name: 'Betulkan potongan' })).toHaveAttribute(
+    'href',
+    '/products/first/correct',
+  )
   await user.click(screen.getByRole('button', { name: 'Batalkan potongan' }))
   const sheet = within(await screen.findByRole('dialog', { name: 'Batalkan potongan' }))
   await user.type(sheet.getByLabelText('Alasan'), 'Salah warna')

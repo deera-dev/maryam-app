@@ -28,6 +28,7 @@ export type FormName =
   | 'cutting'
   | 'work_order'
   | 'ordered_cutting'
+  | 'cutting_correction'
   | 'supply_usage'
   | 'past_model'
   | 'opening_stock'

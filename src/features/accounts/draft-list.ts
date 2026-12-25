@@ -75,6 +75,10 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
       to: '/cutting/orders/$orderId/cut',
       params: { orderId: orderId ?? '' },
     }),
+    cutting_correction: (_, modelId) => ({
+      to: '/products/$modelId/correct',
+      params: { modelId: modelId ?? '' },
+    }),
     cutter: (id, cutterId) =>
       cutterId
         ? { to: '/settings/cutters/$cutterId', params: { cutterId } }

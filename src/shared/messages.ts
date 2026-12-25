@@ -1061,6 +1061,10 @@ export const messages = {
     again: 'Catat potong lagi',
     statuses: { in_use: 'Dipakai', archived: 'Diarsipkan', voided: 'Dibatalkan' },
     void: 'Batalkan potongan',
+    correct: 'Betulkan potongan',
+    correctBody:
+      'Sisa kain, HPP, dan stok ikut berubah. Tukang potong dan kain utamanya tetap. Kalau itu yang salah, batalkan potongannya.',
+    openOrder: 'Lihat kartu WO',
     voidBody:
       'Kain dan alatnya kembali ke sisa, dan kode modelnya dipakai potongan berikutnya.',
     added: 'Potongan dicatat',
@@ -1206,6 +1210,11 @@ export const messages = {
     pickMaker: 'Pilih penjahit',
     noMaker: 'Penjahit belum dicatat',
     makerSaved: 'Penjahit disimpan',
+    count: 'Betulkan jumlah',
+    countBody: 'Hasil potongnya ikut berubah sebanyak selisihnya.',
+    countReason: 'Salah hitung',
+    counted: 'Jumlah dibetulkan',
+    checkCount: 'Isi jumlah tiap warna, paling sedikit 1.',
     takenOn: 'Tanggal diserahkan',
     handedInOn: 'Tanggal setor',
     handedInBy: 'Setoran dicatat oleh',
@@ -1819,6 +1828,7 @@ export const messages = {
       cutting: 'Catat potong',
       work_order: 'Kartu WO',
       ordered_cutting: 'Hasil potong dari WO',
+      cutting_correction: 'Betulkan potongan',
       supply_usage: 'Pemakaian alat',
       cash_advance: 'Kasbon',
       pay_adjustment: 'Bonus dan denda',
@@ -1949,6 +1959,11 @@ export const messages = {
     numberOrdered: 'Nomor ini sudah dipakai kartu WO. Pakai nomor lain.',
     orderDiffers:
       'Tukang potong atau kain utamanya beda dari kartu WO. Ubah WO-nya dulu.',
+    cutAfterSewing: 'Tanggal potongnya harus sebelum kartu jahit pertamanya.',
+    cardsHoldMore:
+      'Kartu jahitnya memegang lebih banyak dari jumlah itu. Betulkan jumlah di kartunya dulu.',
+    colorInStock:
+      'Warna dan ukuran yang dihapus sudah masuk stok. Batalkan stoknya dulu.',
     cutHasCards: 'Potongan ini sudah punya kartu jahit. Batalkan kartunya dulu.',
     noWageRate:
       'Upah untuk tingkat ini belum diisi. Minta admin mengisinya di Pengaturan.',

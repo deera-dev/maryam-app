@@ -83,6 +83,7 @@ export function fakeCut(price: number | null) {
   }
   const usages = [supplyUsage(price)]
   return {
+    'GET /rest/v1/product_models': () => [[{ work_orders: { id: 'order' } }]],
     'POST /rest/v1/rpc/get_product_model': () => [[{ ...model, usages: [usage] }]],
     'POST /rest/v1/rpc/list_record_history': () => [
       [

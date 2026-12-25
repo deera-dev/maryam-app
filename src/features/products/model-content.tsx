@@ -10,6 +10,7 @@ import { VoidRecord } from '@/shared/records/void-record'
 import { Button } from '@/shared/ui/button'
 import { ResultLines, UsageLines } from './model-lines'
 import { archiveProductModel, type ProductModel, voidCutting } from './model-requests'
+import { OrderOfCut } from './order-of-cut'
 
 const texts = messages.productModel
 
@@ -46,9 +47,19 @@ export function ModelContent({ model }: { model: ProductModel }) {
       )}
       <RecordStamps record={model} />
       {holdsRole(brand, cuttingRecorders) ? (
-        <Button asChild className="self-start">
-          <Link to="/cutting">{texts.again}</Link>
-        </Button>
+        <div className="flex flex-wrap gap-3">
+          <Button asChild>
+            <Link to="/cutting">{texts.again}</Link>
+          </Button>
+          <OrderOfCut modelId={model.id} />
+          {model.can_void && model.results.length > 0 ? (
+            <Button asChild variant="outline">
+              <Link to="/products/$modelId/correct" params={{ modelId: model.id }}>
+                {texts.correct}
+              </Link>
+            </Button>
+          ) : null}
+        </div>
       ) : null}
       {managesBrand(brand) && model.voided_at === null ? (
         <ArchiveButton
