@@ -28,11 +28,13 @@ const defaults = {
     username: 'rina',
     full_name: null as string | null,
     status: 'active' as 'active' | 'pending' | 'closed',
+    must_change_password: false,
   },
   brands: [sampleBrand()] as StaffBrand[],
   waiting: [] as { kind: 'staff_approval'; amount: number }[],
   signIn: { status: 200, error: '' },
   signUp: { status: 201, error: '' },
+  changePassword: { status: 200, error: '' },
   recordError: { status: 200, id: '30000000-0000-4000-8000-000000000001' },
   offline: false,
   answers: {} as Record<string, (body: never) => [unknown, number?]>,
@@ -75,6 +77,12 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
     'POST /functions/v1/sign-up': () => {
       state.account.status = 'pending'
       return [{ error: state.signUp.error }, state.signUp.status]
+    },
+    'POST /functions/v1/change-password': () => {
+      const { status, error } = state.changePassword
+      if (status !== 200) return [{ error }, status]
+      state.account.must_change_password = false
+      return [session()]
     },
     'GET /auth/v1/user': () => [user()],
     'POST /auth/v1/logout': () => [null, 204],

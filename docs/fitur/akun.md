@@ -13,7 +13,7 @@ Alur:
 4. Staf masuk dan langsung melihat beranda perannya. Kasir langsung masuk ke layar kasir.
 5. Pertama kali masuk dengan akun asli, panduan singkat 3 sampai 5 langkah menunjukkan tombol peran itu.
 
-Sudah dibuat: daftar, masuk, menunggu disetujui, dan keluar sendiri (`docs/keputusan/2026-12-25-daftar-dan-masuk.md`). Akun cukup dengan nama pengguna (`docs/keputusan/2026-12-25-akun-nama-pengguna.md`) dan kata sandi (`docs/keputusan/2026-12-25-kata-sandi-saja.md`). Di server: Edge Function `sign-up`, `sign-in`, `create-staff`, `set-staff-password`. Kodenya di `src/features/accounts/`.
+Sudah dibuat: daftar, masuk, menunggu disetujui, dan keluar sendiri (`docs/keputusan/2026-12-25-daftar-dan-masuk.md`). Akun cukup dengan nama pengguna (`docs/keputusan/2026-12-25-akun-nama-pengguna.md`) dan kata sandi (`docs/keputusan/2026-12-25-kata-sandi-saja.md`). Di server: Edge Function `sign-up`, `sign-in`, `create-staff`, `set-staff-password`, `change-password`. Kata sandi sementara dari owner wajib diganti saat pertama masuk (`docs/keputusan/2026-12-25-kata-sandi-milik-staf.md`). Kodenya di `src/features/accounts/`.
 
 Formulir pengaturan brand dan profil, dengan draf otomatis: `docs/keputusan/2026-12-25-formulir-dan-draf.md`. Kodenya di `src/features/brand-settings/` dan `src/shared/drafts/`.
 

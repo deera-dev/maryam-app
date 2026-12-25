@@ -45,7 +45,7 @@ Draf awal. Kolom detail ditentukan saat modulnya dibangun, lalu file ini diperba
 | `brand_settings` | Satu baris per brand: logo, warna, alamat, WhatsApp, catatan kaki, fitur aktif, jam notifikasi, batas waktu sesi | Owner dan admin, kecuali fitur aktif |
 | `locations` | `kind`: `fabric_warehouse`, `finished_goods_warehouse`, `store` | Owner dan admin |
 | `sizes` | `name`, `sort_order` | Owner dan admin |
-| `staff` | Milik perusahaan. `status`: `pending`, `active`, `closed`. `user_id` kosong untuk staf tanpa akun | Diri sendiri, hanya nama, nomor HP, tanggal lahir, foto |
+| `staff` | Milik perusahaan. `status`: `pending`, `active`, `closed`. `user_id` kosong untuk staf tanpa akun. `must_change_password`: kata sandi sementara belum diganti | Diri sendiri, hanya nama, nomor HP, tanggal lahir, foto |
 | `staff_brand_roles` | Satu baris per peran per brand | Owner dan admin brand itu |
 | `staff_permissions` | Satu baris per izin per brand | Owner |
 | `staff_locations` | Lokasi tempat staf bekerja, misal tokonya. Satu baris per lokasi | Owner dan admin brand itu |

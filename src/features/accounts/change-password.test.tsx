@@ -5,7 +5,7 @@ import { fakeSupabase, openApp } from '../../../tests/fake-supabase'
 
 const current = 'gamis-lama-2025'
 const next = 'gamis-biru-2026'
-const change = 'PUT /auth/v1/user'
+const path = '/functions/v1/change-password'
 
 async function openSheet(user: UserEvent) {
   await user.click(await screen.findByRole('button', { name: 'Ganti kata sandi' }))
@@ -19,26 +19,24 @@ async function fill(user: UserEvent, sheet: ReturnType<typeof within>) {
 }
 
 it('changes the password after checking the current one', async () => {
-  const server = fakeSupabase({ answers: { [change]: () => [{ id: 'me' }] } })
+  const server = fakeSupabase()
   server.keepSignedIn()
   const user = openApp('/account')
   await fill(user, await openSheet(user))
 
   expect(await screen.findByText('Kata sandi diganti')).toBeVisible()
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
-  expect(server.sent('/functions/v1/sign-in').at(-1)?.body).toEqual({
-    username: 'rina',
-    password: current,
-  })
-  expect(server.sent('/auth/v1/user').at(-1)?.body).toMatchObject({
-    password: next,
+  expect(server.sent(path).at(-1)?.body).toEqual({
     current_password: current,
+    password: next,
   })
   expect(JSON.stringify({ ...localStorage, ...sessionStorage })).not.toContain(next)
 })
 
 it('changes nothing when the current password is wrong', async () => {
-  const server = fakeSupabase({ signIn: { status: 401, error: 'invalid_credentials' } })
+  const server = fakeSupabase({
+    changePassword: { status: 401, error: 'invalid_credentials' },
+  })
   server.keepSignedIn()
   const user = openApp('/account')
   const sheet = await openSheet(user)
@@ -47,21 +45,17 @@ it('changes nothing when the current password is wrong', async () => {
   expect(await sheet.findByText('Kata sandi sekarang salah.')).toBeVisible()
   expect(sheet.getByLabelText('Kata sandi sekarang')).toHaveFocus()
   expect(sheet.queryByRole('alert')).not.toBeInTheDocument()
-  expect(server.sent('/auth/v1/user')).toEqual([])
 })
 
 it('asks for another password when it is the same or easy to guess', async () => {
-  let code = 'same_password'
-  const server = fakeSupabase({
-    answers: { [change]: () => [{ error_code: code, msg: 'refused' }, 422] },
-  })
+  const server = fakeSupabase({ changePassword: { status: 400, error: 'same_password' } })
   server.keepSignedIn()
   const user = openApp('/account')
   const sheet = await openSheet(user)
   await fill(user, sheet)
   expect(await sheet.findByText(/harus beda dari yang sekarang/)).toBeVisible()
 
-  code = 'weak_password'
+  server.state.changePassword.error = 'weak_password'
   await user.type(sheet.getByLabelText('Kata sandi baru'), 'x')
   await user.click(sheet.getByRole('button', { name: 'Simpan' }))
   expect(await sheet.findByRole('alert')).toHaveTextContent('mudah ditebak')
@@ -76,5 +70,5 @@ it('explains what is missing before anything is sent', async () => {
   await user.click(sheet.getByRole('button', { name: 'Simpan' }))
   await waitFor(() => expect(sheet.getByLabelText('Kata sandi sekarang')).toBeInvalid())
   expect(sheet.getByLabelText('Kata sandi baru')).toBeInvalid()
-  expect(server.sent('/functions/v1/sign-in')).toEqual([])
+  expect(server.sent(path)).toEqual([])
 })

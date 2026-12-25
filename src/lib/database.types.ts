@@ -1196,6 +1196,7 @@ export type Database = {
           created_at: string
           full_name: string | null
           id: string
+          must_change_password: boolean
           password_reset_at: string | null
           phone: string | null
           status: Database['public']['Enums']['staff_status']
@@ -1210,6 +1211,7 @@ export type Database = {
           created_at?: string
           full_name?: string | null
           id?: string
+          must_change_password?: boolean
           password_reset_at?: string | null
           phone?: string | null
           status?: Database['public']['Enums']['staff_status']
@@ -1223,6 +1225,7 @@ export type Database = {
           created_at?: string
           full_name?: string | null
           id?: string
+          must_change_password?: boolean
           password_reset_at?: string | null
           phone?: string | null
           status?: Database['public']['Enums']['staff_status']
@@ -1542,6 +1545,7 @@ export type Database = {
       close_staff: { Args: { reason?: string; staff_id: string }; Returns: undefined }
       discard_draft: { Args: { draft_id: string; editing_key: string }; Returns: string }
       finish_daily_summary: { Args: { until: string }; Returns: undefined }
+      finish_password_change: { Args: { user_id: string }; Returns: undefined }
       finish_sign_in: {
         Args: { ip_address: string; username: string }
         Returns: undefined
@@ -1823,6 +1827,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: {
           full_name: string
+          must_change_password: boolean
           status: Database['public']['Enums']['staff_status']
           username: string
         }[]

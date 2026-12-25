@@ -2,6 +2,7 @@ import { beforeAll, expect, test } from 'vitest'
 import {
   brandId,
   callFunction,
+  changePassword,
   newOwner,
   newUsername,
   password,
@@ -29,13 +30,17 @@ const create = (token: string, changes: Record<string, unknown> = {}) =>
     { authorization: token },
   )
 
-test('an owner creates an account that works at once', async () => {
+test('an account from the owner works after its first password is changed', async () => {
   const username = newUsername()
   const { status, body } = await create(owner.token, { username })
   expect(status).toBe(201)
   expect(body).toEqual({ staff_id: expect.any(String) })
 
-  const { client } = await signInAs(username)
+  const first = await signInAs(username)
+  expect((await first.client.rpc('my_brands')).data).toEqual([])
+  await changePassword(first.token, password, 'another-long-password')
+
+  const { client } = await signInAs(username, 'another-long-password')
   const brands = await client.rpc('my_brands')
   expect(brands.data).toMatchObject([
     { id: brandId, is_owner: false, roles: ['cashier'] },

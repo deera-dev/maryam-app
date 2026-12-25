@@ -1,7 +1,7 @@
 import { withSupabase } from '@supabase/server'
-import { createAdminClient } from '@supabase/server/core'
 import { z } from 'zod'
-import { clientAddress, giveUp, refuse } from '../_shared/answers.ts'
+import { refuse } from '../_shared/answers.ts'
+import { checkCredentials, giveSession } from '../_shared/credentials.ts'
 
 const credentialsSchema = z.object({
   username: z.string().trim().min(1).max(100),
@@ -14,36 +14,8 @@ async function handleSignIn(request: Request) {
   const credentials = credentialsSchema.safeParse(await request.json().catch(() => null))
   if (!credentials.success) return refuse(400, 'invalid_request')
 
-  const { username, password } = credentials.data
-  const attempt = { username, ip_address: clientAddress(request) }
-  const database = createAdminClient()
-
-  const { data: account, error: lookupError } = await database
-    .rpc('begin_sign_in', attempt)
-    .single<{ allowed: boolean; email: string | null }>()
-  if (lookupError) return giveUp('sign-in', lookupError)
-  if (!account.allowed) return refuse(429, 'too_many_attempts')
-  if (!account.email) return refuse(401, 'invalid_credentials')
-
-  const auth = createAdminClient({
-    supabaseOptions: {
-      global: { headers: { 'sb-forwarded-for': attempt.ip_address } },
-    },
-  }).auth
-  const { data, error } = await auth.signInWithPassword({
-    email: account.email,
-    password,
-  })
-
-  if (error?.status === 429) return refuse(429, 'too_many_attempts')
-  if (error && (error.status ?? 500) >= 500) return giveUp('sign-in', error)
-  if (error) return refuse(401, 'invalid_credentials')
-
-  await database.rpc('finish_sign_in', attempt)
-  return Response.json({
-    access_token: data.session.access_token,
-    refresh_token: data.session.refresh_token,
-  })
+  const checked = await checkCredentials(request, 'sign-in', credentials.data)
+  return checked.refusal ?? giveSession(checked.session)
 }
 
 export default {

@@ -108,6 +108,9 @@ export const messages = {
     saved: 'Kata sandi diganti',
     wrongCurrent: 'Kata sandi sekarang salah.',
     sameAsCurrent: 'Kata sandi baru harus beda dari yang sekarang.',
+    firstTitle: 'Ganti kata sandi dulu',
+    firstBody:
+      'Kata sandi dari owner hanya untuk masuk pertama kali. Buat yang baru, dan jangan beri tahu siapa pun.',
   },
   display: {
     theme: 'Tampilan',
@@ -186,7 +189,8 @@ export const messages = {
     ownAccess: 'Akses sendiri hanya bisa diubah admin lain atau owner.',
     create: 'Buat akun',
     createBody:
-      'Beri tahu orangnya nama pengguna dan kata sandi ini. Akunnya langsung bisa dipakai.',
+      'Beri tahu orangnya nama pengguna dan kata sandi ini. Saat pertama masuk, kata sandinya wajib diganti.',
+    firstPassword: 'Kata sandi sementara',
     created: 'Akun dibuat',
     ownerCreates: 'Hanya owner yang bisa membuatkan akun.',
     setPassword: 'Ganti kata sandi',
@@ -228,6 +232,7 @@ export const messages = {
     birthDate: 'Tanggal lahir',
     photo: 'Foto',
     passwordSet: 'Kata sandi diganti',
+    mustChangePassword: 'Wajib ganti kata sandi',
   },
   form: { save: 'Simpan', saved: 'Tersimpan', choose: 'Pilih' },
   profile: {

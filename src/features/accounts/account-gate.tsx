@@ -12,6 +12,7 @@ import { Button } from '@/shared/ui/button'
 import { idleMinutes, loadAccount } from './account-requests'
 import { useCurrentBrand } from './current-brand'
 import { useIdle } from './idle'
+import { PasswordForm } from './password-form'
 import { useSession } from './session'
 import { SignOutButton } from './sign-out-button'
 
@@ -44,6 +45,17 @@ function AccountStatus({ userId }: { userId: string }) {
         title={messages.account.closedTitle}
         body={messages.account.closedBody}
       >
+        <SignOutButton />
+      </ScreenMessage>
+    )
+  }
+  if (account.data.status === 'active' && account.data.must_change_password) {
+    return (
+      <ScreenMessage
+        title={messages.ownPassword.firstTitle}
+        body={messages.ownPassword.firstBody}
+      >
+        <PasswordForm onSaved={() => account.refetch()} />
         <SignOutButton />
       </ScreenMessage>
     )
