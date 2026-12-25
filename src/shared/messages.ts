@@ -168,6 +168,16 @@ export const messages = {
     ownerHint: 'Owner bisa membuka semua bagian.',
     ownerApproves: 'Menunggu disetujui owner.',
     ownAccess: 'Akses sendiri hanya bisa diubah admin lain atau owner.',
+    create: 'Buat akun',
+    createBody:
+      'Beri tahu orangnya nama pengguna dan kata sandi ini. Akunnya langsung bisa dipakai.',
+    created: 'Akun dibuat',
+    ownerCreates: 'Hanya owner yang bisa membuatkan akun.',
+    setPassword: 'Ganti kata sandi',
+    setPasswordBody:
+      '{name} keluar dari semua perangkat, lalu masuk lagi dengan kata sandi baru ini.',
+    newPassword: 'Kata sandi baru',
+    passwordSet: 'Kata sandi diganti',
     closedHint: 'Akun ini ditutup. Buka lagi dulu untuk mengubah aksesnya.',
     approve: 'Setujui',
     approved: 'Disetujui',
@@ -199,6 +209,7 @@ export const messages = {
     phone: 'Nomor HP',
     birthDate: 'Tanggal lahir',
     photo: 'Foto',
+    passwordSet: 'Kata sandi diganti',
   },
   form: { save: 'Simpan', saved: 'Tersimpan' },
   profile: {

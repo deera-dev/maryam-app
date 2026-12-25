@@ -6,11 +6,11 @@ import { ScreenMessage } from '@/shared/screen-message'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
 import { FormField } from '@/shared/ui/form-field'
+import { useRulesForm } from '@/shared/use-rules-form'
 import { AccountForm } from './account-form'
 import { signIn } from './account-requests'
 import { signInRules } from './form-rules'
 import { useSession } from './session'
-import { useRulesForm } from './use-rules-form'
 
 export function SignInPage() {
   const client = useClient()

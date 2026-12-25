@@ -8,9 +8,14 @@ const press = (name: string) => screen.getByRole('button', { name })
 
 it('lets an owner approve new staff with their roles and store', async () => {
   const server = fakeStaffScreen([
-    sampleStaff({ id: 'new', status: 'pending', roles: [], can_give_permissions: true }),
+    sampleStaff({
+      id: 'newcomer',
+      status: 'pending',
+      roles: [],
+      can_give_permissions: true,
+    }),
   ])
-  const user = openApp('/staff/new')
+  const user = openApp('/staff/newcomer')
   await screen.findByRole('heading', { name: 'budi' })
   await user.click(box('Kasir'))
   await user.click(box('Finishing'))
@@ -21,7 +26,7 @@ it('lets an owner approve new staff with their roles and store', async () => {
   expect(await screen.findByRole('button', { name: 'Simpan' })).toBeVisible()
   expect(screen.getByText('Aktif')).toBeVisible()
   expect(server.lastBody('approve_staff')).toMatchObject({
-    staff_id: 'new',
+    staff_id: 'newcomer',
     roles: ['cashier'],
     location_ids: [storeId],
     permissions: [],
@@ -31,14 +36,14 @@ it('lets an owner approve new staff with their roles and store', async () => {
 it('shows an admin who is waiting, and leaves the decision to the owner', async () => {
   fakeStaffScreen([
     sampleStaff({
-      id: 'new',
+      id: 'newcomer',
       status: 'pending',
       roles: [],
       can_change_access: false,
       can_change_status: false,
     }),
   ])
-  openApp('/staff/new')
+  openApp('/staff/newcomer')
   expect(await screen.findByText('Menunggu disetujui owner.')).toBeVisible()
   expect(screen.queryByRole('button', { name: 'Setujui' })).not.toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'Tolak' })).not.toBeInTheDocument()
@@ -58,10 +63,10 @@ it('lets an admin change roles but not special permissions', async () => {
 
 it('explains a refusal and keeps what was chosen', async () => {
   const server = fakeStaffScreen([
-    sampleStaff({ id: 'new', status: 'pending', roles: [] }),
+    sampleStaff({ id: 'newcomer', status: 'pending', roles: [] }),
   ])
   server.refusals.code = 'SF001'
-  const user = openApp('/staff/new')
+  const user = openApp('/staff/newcomer')
   await user.click(await screen.findByRole('checkbox', { name: 'Toko 1' }))
   await user.click(press('Setujui'))
   expect(await screen.findByRole('alert')).toHaveTextContent('Pilih minimal satu peran.')
@@ -69,9 +74,9 @@ it('explains a refusal and keeps what was chosen', async () => {
 })
 
 it('shows the newest state when someone else was faster', async () => {
-  const people = [sampleStaff({ id: 'new', status: 'pending', roles: [] })]
+  const people = [sampleStaff({ id: 'newcomer', status: 'pending', roles: [] })]
   const server = fakeStaffScreen(people)
-  const user = openApp('/staff/new')
+  const user = openApp('/staff/newcomer')
   await user.click(await screen.findByRole('checkbox', { name: 'Kasir' }))
   server.refusals.code = 'SF002'
   Object.assign(people[0] ?? {}, { status: 'active', roles: ['finance'] })
@@ -106,7 +111,7 @@ it('undoes a saved change', async () => {
 })
 
 it('closes an account after asking, and opens it again', async () => {
-  const server = fakeStaffScreen([sampleStaff()])
+  const server = fakeStaffScreen([sampleStaff()], [], true)
   const user = openApp(`/staff/${sampleStaff().id}`)
   await user.click(await screen.findByRole('button', { name: 'Tutup akun' }))
   const sheet = await screen.findByRole('dialog', { name: 'Tutup akun' })
@@ -123,9 +128,16 @@ it('closes an account after asking, and opens it again', async () => {
   expect(await screen.findByRole('button', { name: 'Tutup akun' })).toBeVisible()
 })
 
+it('leaves opening a closed account to the owner', async () => {
+  fakeStaffScreen([sampleStaff({ status: 'closed' })])
+  openApp(`/staff/${sampleStaff().id}`)
+  expect(await screen.findByText(/Buka lagi dulu/)).toBeVisible()
+  expect(screen.queryByRole('button', { name: 'Buka lagi akun' })).not.toBeInTheDocument()
+})
+
 it('turns someone away before they were approved', async () => {
-  fakeStaffScreen([sampleStaff({ id: 'new', status: 'pending', roles: [] })])
-  const user = openApp('/staff/new')
+  fakeStaffScreen([sampleStaff({ id: 'newcomer', status: 'pending', roles: [] })])
+  const user = openApp('/staff/newcomer')
   await user.click(await screen.findByRole('button', { name: 'Tolak' }))
   const sheet = await screen.findByRole('dialog', { name: 'Tolak pendaftaran' })
   await user.click(within(sheet).getByRole('button', { name: 'Tolak' }))

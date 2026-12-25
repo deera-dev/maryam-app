@@ -31,7 +31,11 @@ type ListRequest = {
   page_size: number
 }
 
-export function fakeStaffScreen(people: StaffDetail[], history: unknown[] = []) {
+export function fakeStaffScreen(
+  people: StaffDetail[],
+  history: unknown[] = [],
+  isOwner = false,
+) {
   const refusals: Record<string, string> = {}
   const stores = [{ value: storeId, label: 'Toko 1' }]
 
@@ -45,8 +49,12 @@ export function fakeStaffScreen(people: StaffDetail[], history: unknown[] = []) 
     }
   }
 
+  function answerFunction(status: number, answer: unknown): () => [unknown, number] {
+    return () => (refusals.code ? [{ error: refusals.code }, 400] : [answer, status])
+  }
+
   const server = fakeSupabase({
-    brands: [sampleBrand({ roles: ['admin'] })],
+    brands: [sampleBrand({ roles: ['admin'], is_owner: isOwner })],
     answers: {
       'GET /rest/v1/locations': () => [stores],
       'POST /rest/v1/rpc/list_staff': (body: ListRequest): [StaffListRow[]] => {
@@ -77,6 +85,8 @@ export function fakeStaffScreen(people: StaffDetail[], history: unknown[] = []) 
       ),
       'POST /rest/v1/rpc/close_staff': change(() => ({ status: 'closed' })),
       'POST /rest/v1/rpc/reopen_staff': change(() => ({ status: 'active' })),
+      'POST /functions/v1/create-staff': answerFunction(201, { staff_id: people[0]?.id }),
+      'POST /functions/v1/set-staff-password': answerFunction(200, {}),
       'POST /rest/v1/rpc/list_record_history': () => [history],
     },
   })

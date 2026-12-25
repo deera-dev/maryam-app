@@ -5,7 +5,7 @@ import { fakeStaffScreen, sampleStaff } from '../../../tests/fake-staff'
 import { openApp } from '../../../tests/fake-supabase'
 
 const people = () => [
-  sampleStaff({ id: 'new', username: 'dewi', status: 'pending', roles: [] }),
+  sampleStaff({ id: 'newcomer', username: 'dewi', status: 'pending', roles: [] }),
   sampleStaff({ id: 'budi', username: 'budi', full_name: 'Budi Hartono' }),
   sampleStaff({ id: 'sari', username: 'sari', roles: ['finance', 'sewing'] }),
   sampleStaff({ id: 'old', username: 'tono', status: 'closed' }),

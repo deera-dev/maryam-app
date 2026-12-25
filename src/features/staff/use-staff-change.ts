@@ -5,17 +5,21 @@ import { describeError } from '@/shared/error-messages'
 
 const changedByOthers = 'SF002'
 
-type StaffChange<Input> = {
-  change: (client: AppClient, input: Input) => Promise<unknown>
-  onDone?: (input: Input) => unknown
+type StaffChange<Input, Output> = {
+  change: (client: AppClient, input: Input) => Promise<Output>
+  onDone?: (output: Output) => unknown
 }
 
-export function useStaffChange<Input = void>({ change, onDone }: StaffChange<Input>) {
+export function useStaffChange<Input = void, Output = unknown>({
+  change,
+  onDone,
+}: StaffChange<Input, Output>) {
   const client = useClient()
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (input: Input) => change(client, input),
-    onSuccess: (_result, input) => onDone?.(input),
+    gcTime: 0,
+    onSuccess: (output) => onDone?.(output),
     onError: (error: { code?: string }) => {
       if (error.code === changedByOthers) announce(describeError(error))
     },

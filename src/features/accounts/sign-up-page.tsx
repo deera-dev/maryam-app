@@ -8,12 +8,12 @@ import { ScreenMessage } from '@/shared/screen-message'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
 import { controlClasses, FormField } from '@/shared/ui/form-field'
+import { useRulesForm } from '@/shared/use-rules-form'
 import { AccountForm } from './account-form'
 import { signIn, signUp } from './account-requests'
 import { brandFromAddress, sampleBrands } from './brand'
 import { signUpRules } from './form-rules'
 import { useSession } from './session'
-import { useRulesForm } from './use-rules-form'
 
 export function SignUpPage() {
   const client = useClient()

@@ -42,6 +42,14 @@ const routeTree = rootRoute.addChildren([
       }),
       createRoute({
         getParentRoute: () => shellRoute,
+        path: '/staff/new',
+        component: lazyRouteComponent(
+          () => import('@/features/staff/new-staff-page'),
+          'NewStaffPage',
+        ),
+      }),
+      createRoute({
+        getParentRoute: () => shellRoute,
         path: '/staff/$staffId',
         component: lazyRouteComponent(
           () => import('@/features/staff/staff-detail-page'),

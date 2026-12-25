@@ -1,10 +1,6 @@
 import { z } from 'zod'
+import { newPasswordRule, newUsernameRule } from '@/shared/credential-rules'
 import { messages } from '@/shared/messages'
-
-const password = z
-  .string()
-  .min(8, messages.check.password)
-  .max(72, messages.check.passwordTooLong)
 
 export const signInRules = z.object({
   username: z.string().trim().min(1, messages.check.required),
@@ -12,11 +8,7 @@ export const signInRules = z.object({
 })
 
 export const signUpRules = z.object({
-  username: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .regex(/^[a-z0-9._]{3,30}$/, messages.check.username),
-  password,
+  username: newUsernameRule,
+  password: newPasswordRule,
   brandSubdomain: z.string().min(1, messages.check.required),
 })

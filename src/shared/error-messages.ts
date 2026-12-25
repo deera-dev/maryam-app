@@ -8,6 +8,7 @@ const byCode: Record<string, string> = {
   weak_password: messages.error.weakPassword,
   session_not_found: messages.error.sessionEnded,
   session_expired: messages.error.sessionEnded,
+  not_allowed: messages.error.notAllowed,
   '42501': messages.error.notAllowed,
   SF001: messages.error.staffNeedsRole,
   SF002: messages.error.staffAlreadyChanged,

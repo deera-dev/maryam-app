@@ -1,3 +1,4 @@
+import { callFunction } from '@/lib/call-function'
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
 import type { ListPage } from '@/shared/list/list-screen'
@@ -74,6 +75,27 @@ export async function saveStaffAccess(
     },
   )
   if (error) throw error
+}
+
+export type NewStaff = StaffAccess & { username: string; password: string }
+
+export async function createStaff(
+  client: AppClient,
+  brandId: string,
+  staff: NewStaff,
+): Promise<string> {
+  if (staff.roles.length === 0) {
+    throw Object.assign(new Error('Staff need a role'), { code: 'SF001' })
+  }
+  const answer = await callFunction(client, 'create-staff', {
+    ...staff,
+    brand_id: brandId,
+  })
+  return answer.staff_id
+}
+
+export function setStaffPassword(client: AppClient, staffId: string, password: string) {
+  return callFunction(client, 'set-staff-password', { staff_id: staffId, password })
 }
 
 export async function closeStaff(client: AppClient, staffId: string, reason: string) {

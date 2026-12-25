@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useCurrentStaff } from '@/shared/current-staff'
 import { messages } from '@/shared/messages'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
@@ -9,6 +10,7 @@ import { staffName } from './staff-status'
 import { announce, useStaffChange } from './use-staff-change'
 
 export function ChangeStaffStatus({ staff }: { staff: StaffDetail }) {
+  const { brand } = useCurrentStaff()
   const reopen = useStaffChange({
     change: (client) => reopenStaff(client, staff.id),
     onDone: () => announce(messages.staff.reopened),
@@ -16,14 +18,14 @@ export function ChangeStaffStatus({ staff }: { staff: StaffDetail }) {
 
   if (!staff.can_change_status) return null
   if (staff.status === 'closed') {
-    return (
+    return brand.is_owner ? (
       <div className="flex flex-col items-start gap-3">
         <FormError error={reopen.error} />
         <Button pending={reopen.isPending} onClick={() => reopen.mutate()}>
           {messages.staff.reopen}
         </Button>
       </div>
-    )
+    ) : null
   }
 
   const isNew = staff.status === 'pending'
@@ -45,10 +47,12 @@ export function ChangeStaffStatus({ staff }: { staff: StaffDetail }) {
           button={isNew ? messages.staff.refuse : messages.staff.close}
           onClosed={() => {
             close()
-            announce(messages.staff.closed, {
-              label: messages.staff.undo,
-              onUndo: () => reopen.mutate(),
-            })
+            announce(
+              messages.staff.closed,
+              brand.is_owner
+                ? { label: messages.staff.undo, onUndo: () => reopen.mutate() }
+                : undefined,
+            )
           }}
         />
       )}
