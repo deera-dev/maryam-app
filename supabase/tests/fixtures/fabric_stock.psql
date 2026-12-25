@@ -1,0 +1,82 @@
+insert into public.document_prefixes (brand_id, document_type, prefix) values
+  (tests.id('brand', 'a'), 'purchase', 'BL');
+insert into public.staff_brand_roles (company_id, staff_id, brand_id, role) values
+  (tests.id('company', 'main'), tests.id('staff', 'no_role'), tests.id('brand', 'a'), 'cutting'),
+  (tests.id('company', 'main'), tests.id('staff', 'cashier_b'), tests.id('brand', 'a'), 'cutting');
+insert into public.sizes (id, brand_id, name, sort_order) values
+  (tests.id('size', 'large'), tests.id('brand', 'a'), 'Large', 2);
+insert into public.cutters (id, brand_id, name, initials) values
+  (tests.id('cutter', 'wawan'), tests.id('brand', 'a'), 'Wawan', 'W'),
+  (tests.id('cutter', 'rudi'), tests.id('brand', 'a'), 'Rudi', 'R'),
+  (tests.id('cutter', 'b'), tests.id('brand', 'b'), 'Wawan', 'W');
+insert into public.suppliers (id, brand_id, name) values
+  (tests.id('supplier', 'a'), tests.id('brand', 'a'), 'House a'), (tests.id('supplier', 'b'), tests.id('brand', 'b'), 'House b');
+insert into public.fabric_types (id, brand_id, name) values
+  (tests.id('type', 'a'), tests.id('brand', 'a'), 'Plain'), (tests.id('type', 'b'), tests.id('brand', 'b'), 'Plain');
+insert into public.colors (id, brand_id, name) values
+  (tests.id('color', 'black'), tests.id('brand', 'a'), 'Black'),
+  (tests.id('color', 'white'), tests.id('brand', 'a'), 'White'),
+  (tests.id('color', 'b'), tests.id('brand', 'b'), 'Black');
+insert into public.fabrics (id, brand_id, supplier_id, fabric_type_id, vendor_code, name, short_code, unit) values
+  (tests.id('fabric', 'wolfis'), tests.id('brand', 'a'), tests.id('supplier', 'a'), tests.id('type', 'a'), 'MJF 256', 'Wolfis', 'WLF', 'yard'),
+  (tests.id('fabric', 'lining'), tests.id('brand', 'a'), tests.id('supplier', 'a'), tests.id('type', 'a'), null, 'Lining', 'LNG', 'yard'),
+  (tests.id('fabric', 'lace'), tests.id('brand', 'a'), tests.id('supplier', 'a'), tests.id('type', 'a'), null, 'Lace', 'LCE', 'panel'),
+  (tests.id('fabric', 'b'), tests.id('brand', 'b'), tests.id('supplier', 'b'), tests.id('type', 'b'), null, 'Wolfis', 'WLF', 'yard');
+insert into public.fabric_colorways (id, brand_id, fabric_id, color_id, code) values
+  (tests.id('colorway', 'black'), tests.id('brand', 'a'), tests.id('fabric', 'wolfis'), tests.id('color', 'black'), '1'),
+  (tests.id('colorway', 'white'), tests.id('brand', 'a'), tests.id('fabric', 'wolfis'), tests.id('color', 'white'), '2'),
+  (tests.id('colorway', 'lining'), tests.id('brand', 'a'), tests.id('fabric', 'lining'), tests.id('color', 'black'), null),
+  (tests.id('colorway', 'lace'), tests.id('brand', 'a'), tests.id('fabric', 'lace'), tests.id('color', 'white'), null),
+  (tests.id('colorway', 'b'), tests.id('brand', 'b'), tests.id('fabric', 'b'), tests.id('color', 'b'), null);
+
+create function tests.today() returns date language sql
+as $$ select (now() at time zone 'Asia/Jakarta')::date $$;
+
+insert into public.purchases (id, brand_id, kind, document_number, supplier_id, purchased_on, payment, due_date, total_price, created_by)
+select
+  tests.id('purchase', purchase.name), tests.id('brand', 'a'), 'fabric', purchase.name, tests.id('supplier', 'a'),
+  tests.today() - purchase.age, 'credit', tests.today() + 30, 1, tests.id('staff', 'admin_a')
+from (values ('old', 5), ('new', 2), ('rest', 5)) as purchase (name, age);
+insert into public.fabric_lots (id, brand_id, purchase_id, fabric_id, fabric_colorway_id, code, quantity, unit_price, total_price)
+select
+  tests.id('lot', lot.name), tests.id('brand', 'a'), tests.id('purchase', lot.purchase), tests.id('fabric', lot.fabric),
+  tests.id('colorway', lot.colorway), lot.name, lot.quantity, lot.unit_price, lot.quantity * lot.unit_price
+from (values
+  ('black-new', 'new', 'wolfis', 'black', 8, 22000),
+  ('black-old', 'old', 'wolfis', 'black', 10, 20000),
+  ('white', 'old', 'wolfis', 'white', 12, 20000),
+  ('lining', 'rest', 'lining', 'lining', 40, 10000),
+  ('lace', 'rest', 'lace', 'lace', 6, 50000)
+) as lot (name, purchase, fabric, colorway, quantity, unit_price);
+
+create function tests.uses(colorway text, quantity numeric, unit text default 'yard') returns jsonb language sql
+as $$ select jsonb_build_object('colorway_id', tests.id('colorway', colorway), 'quantity', quantity, 'unit', unit) $$;
+create function tests.takes(colorway text, lots jsonb, unit text default 'yard') returns jsonb language sql
+as $$
+  select jsonb_build_object('colorway_id', tests.id('colorway', colorway), 'unit', unit, 'lots', (
+    select coalesce(jsonb_agg(jsonb_build_object('lot_id', tests.id('lot', key), 'quantity', value)), '[]') from jsonb_each(lots)
+  ))
+$$;
+create function tests.pieces(colorway text, quantity integer, size text default 'a') returns jsonb language sql
+as $$
+  select jsonb_build_object('colorway_id', tests.id('colorway', colorway), 'size_id', tests.id('size', size), 'quantity', quantity)
+$$;
+create function tests.cut(
+  model text, usages jsonb, results jsonb, cutter text default 'wawan', main_fabric text default 'wolfis',
+  short_code text default 'WLF', cut_on date default tests.today(), brand text default 'a'
+) returns text language sql
+as $$
+  select public.record_cutting(
+    tests.id('model', model), tests.id('brand', brand), tests.id('cutter', cutter), cut_on,
+    tests.id('fabric', main_fabric), short_code, usages, results, ' First note '
+  )
+$$;
+create function tests.left_over(variadic lots text[]) returns numeric[] language sql security definer
+as $$
+  select array(
+    select stock.remaining from unnest(lots) with ordinality as wanted (name, place)
+    join private.fabric_stock as stock on stock.lot_id = tests.id('lot', wanted.name)
+    order by wanted.place
+  )
+$$;
+grant execute on all functions in schema tests to authenticated;

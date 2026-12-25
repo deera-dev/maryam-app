@@ -19,10 +19,10 @@ Draf awal. Kolom detail ditentukan saat modulnya dibangun, lalu file ini diperba
 |---|---|---|
 | Dasar (sudah dibuat) | `companies`, `company_owners`, `company_developers`, `brands`, `brand_settings`, `locations`, `staff`, `staff_brand_roles`, `sizes` | Owner di tingkat perusahaan, lihat bagian Tabel dasar |
 | Izin (sudah dibuat) | `staff_permissions` (staff_id, brand_id, permission, granted_by, granted_at) | Izin: `view_cost`, `edit_price`, `void_transaction`, `view_salary`. Hanya owner yang boleh menulis |
-| Master | **[Saran]** `reject_reasons` (name, is_sewing_fault boolean), `suppliers`, `fabrics`, `fabric_types`, `colors`, `supplies`, `cutters`, `tailors` **[Saran: digabung jadi `workers` dengan `work_type` `sewing` atau `finishing`]**, `finishing_tasks`, `finishing_rates` (finishing_task_id, product_model_id opsional, rate, effective_from), **[Saran]** `sewing_rates` (product_model_id, rate, effective_from), `product_models`, `product_model_fabrics`, **[Saran]** `fiscal_periods` | `fabrics` dan warnanya di `fabric_colorways`: lihat bagian Bahan dan pembelian. `cutters`: inisial unik per brand |
-| Bahan | `purchases`, `fabric_lots` (sudah dibuat), `fabric_usages` | `fabric_lots`: satu baris per warna per pembelian. `fabric_usages` selalu menyimpan lot asal |
+| Master | **[Saran]** `reject_reasons` (name, is_sewing_fault boolean), `suppliers`, `fabrics`, `fabric_types`, `colors`, `supplies`, `cutters`, `tailors` **[Saran: digabung jadi `workers` dengan `work_type` `sewing` atau `finishing`]**, `finishing_tasks`, `finishing_rates` (finishing_task_id, product_model_id opsional, rate, effective_from), **[Saran]** `sewing_rates` (product_model_id, rate, effective_from), `product_models`, `fiscal_periods` (sudah dibuat) | `fabrics` dan warnanya di `fabric_colorways`: lihat bagian Bahan dan pembelian. `cutters`: inisial unik per brand |
+| Bahan | `purchases`, `fabric_lots`, `fabric_usages` (sudah dibuat) | `fabric_lots`: satu baris per warna per pembelian. `fabric_usages` selalu menyimpan lot asal |
 | Alat | `purchases` (sama dengan bahan), `supply_lots` (sudah dibuat), `supply_usages` | `supply_usages` per kode model, selalu menyimpan lot asal |
-| Produksi | `cutting_batches`, `cutting_batch_sizes`, `sewing_dispatches`, `sewing_submissions`, `finishing_batches`, `finishing_work_logs` (product_model_id, finishing_task_id, worker_id, quantity, rate saat itu) | `sewing_dispatches` punya surat jalan. `sewing_submissions` dan `finishing_batches` mencatat reject dan alasan |
+| Produksi | `cutting_results` (sudah dibuat), `sewing_dispatches`, `sewing_submissions`, `finishing_batches`, `finishing_work_logs` (product_model_id, finishing_task_id, worker_id, quantity, rate saat itu) | `sewing_dispatches` punya surat jalan. `sewing_submissions` dan `finishing_batches` mencatat reject dan alasan |
 | Stok | `stock_movements` + view `stock_balances`, **[Saran]** `stock_counts` (location_id, status `open`, `done`, atau `voided`) dan `stock_count_items` (barang, system_quantity, counted_quantity, reason) | Tipe mutasi: `production_in`, `transfer`, `sale`, `sales_return`, `stock_count`. Selisih opname jadi baris mutasi saat opname selesai |
 | Toko | `sales`, `sale_items` (simpan jenis harga yang dipakai: `color_set` atau `single_piece`), `sales_returns`, `delivery_notes`, `regional_orders`, **[Saran]** `sales_return_items` (sale_item_id, quantity) dan `regional_order_items` (barang, quantity, price, jenis harga) | `sale_items` per barang (model + warna + ukuran), dengan tanda seri dan nomor grup seri. **[Saran]** `product_model_colors` menentukan isi seri, `product_models` punya `unit_price` (wajib) dan `color_set_price` (boleh kosong) |
 | Uang | `cash_accounts`, `cash_movements`, `cash_transfers`, `cash_closings`, `payables`, `payable_payments` | `cash_accounts`: laci toko atau rekening. `cash_movements`: akun, kategori, sumber. Pindah dana = dua baris (keluar dan masuk) dalam satu transaksi |
@@ -81,11 +81,15 @@ Aturannya di `docs/keputusan/2026-12-25-supplier-dan-akun-kas.md`.
 
 Sisa per lot dihitung di view `private.fabric_stock` dan `private.supply_stock`. Kolom harga tidak punya hak baca, hanya dikirim lewat `get_purchase`, `list_fabric_lots`, `list_supply_purchases`, dan `get_fabric_capital`. Aturannya di `docs/keputusan/2026-12-25-bahan-dan-pembelian.md`.
 
-## Tukang potong
+## Potong
 
 | Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
 |---|---|---|---|
 | `cutters` | `name`, `initials` (1 atau 2 huruf, unik per brand) | Semua staf brand itu | Admin dan owner |
+| `fiscal_periods` | `name` (tahun, misal `2027`), `starts_on`, `ends_on` (kosong selama berjalan) | Semua staf brand itu | Hanya fungsi |
+| `product_models` | `code`, `cutter_id`, `sequence_number`, `main_fabric_id`, `short_code`, `fiscal_period_id`, `cut_on`, `note`, arsip, status batal | Semua staf brand itu | `record_cutting`, `void_cutting`, arsip oleh admin dan owner |
+| `cutting_results` | `product_model_id`, `fabric_colorway_id`, `size_id`, `quantity` (pcs) | Semua staf brand itu | `record_cutting` |
+| `fabric_usages` | `product_model_id`, `fabric_lot_id`, `quantity` | Gudang bahan, tukang potong, keuangan, admin, owner | `record_cutting` |
 
 Aturannya di `docs/keputusan/2026-12-25-potong-dan-kode-model.md`.
 
@@ -95,8 +99,9 @@ Aturannya di `docs/keputusan/2026-12-25-potong-dan-kode-model.md`.
 
 - Nomor urut per tukang potong.
 - Bahan utama = bahan dengan pemakaian terbanyak di model itu, bisa diganti staf.
-- Nomor dimulai lagi dari 001 setiap tutup buku tahunan. **[Saran]** tabel `fiscal_periods` (brand_id, name misal "2027", starts_on, ends_on, is_active) dan `product_models.fiscal_period_id`.
-- Unik per brand dalam satu periode: unique (brand_id, fiscal_period_id, code).
+- Satu kode untuk satu kali potong, jadi model dan potongannya satu baris.
+- Nomor dimulai lagi dari 001 setiap tutup buku tahunan. Periode yang sedang berjalan adalah `fiscal_periods` dengan `ends_on` kosong, satu per brand.
+- Unik per brand dalam satu periode, di antara potongan yang tidak dibatalkan.
 - Tabel lain menyimpan `product_model_id`, tidak pernah teks kode.
 
 ## Buku mutasi
@@ -114,7 +119,8 @@ Aturannya di `docs/keputusan/2026-12-25-potong-dan-kode-model.md`.
 |---|---|
 | `record_sale` | sales, sale_items, stock_movements (jual), cash_movements (masuk), nomor struk |
 | `pay_wages` | wage_payments (jahit dan finishing), pay_adjustments yang menunggu (ditandai `paid`), cash_advance_movements (potongan), cash_movements (keluar), nomor nota |
-| `record_cutting` **[Saran]** | cutting_batches, cutting_batch_sizes, fabric_usages per lot, kode model |
+| `record_cutting` (sudah dibuat) | product_models dengan kodenya, fabric_usages per lot, cutting_results |
+| `void_cutting` (sudah dibuat) | product_models ditandai batal, kainnya kembali ke sisa |
 | `record_fabric_purchase` (sudah dibuat) | purchases, fabric_lots, cash_movements atau payables, nomor pembelian |
 | `record_supply_purchase` (sudah dibuat) | purchases, supply_lots, cash_movements atau payables, nomor pembelian |
 | `void_purchase` (sudah dibuat) | purchases dan payables ditandai batal, baris balik di cash_movements |

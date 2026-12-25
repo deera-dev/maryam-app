@@ -37,7 +37,9 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Tukang potong | `cutter` | Orang yang memotong kain, bukan akun staf |
 | Inisial | `cutter.initials` | 1 atau 2 huruf di depan kode model, unik per brand |
 | Cutting / potong | `cutting` | Tahap memotong kain |
-| Kode model | `model_code` | Kode satu potongan, misal W-002-VCS: inisial, nomor urut per tukang potong, singkatan bahan utama |
+| Kode model | `product_model.code` | Kode satu kali potong, misal W-002-VCS: inisial, nomor urut per tukang potong, singkatan bahan utama |
+| Bahan utama | `main_fabric` | Bahan dengan pemakaian terbanyak di satu potongan. Singkatannya masuk kode model |
+| Hasil potong | `cutting_result` | Jumlah pcs per warna dan ukuran dari satu potongan |
 | Ukuran | `size` | Midi, midi jumbo, standar, jumbo (daftar per brand) |
 | Penjahit | `tailor` | Orang yang menjahit potongan, biasanya di luar |
 | Serahkan / Terima | `hand_over` / `receive` | Dua tekan saat barang pindah tahap |
@@ -81,7 +83,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Sisa bahan | `fabric_stock` | Jumlah lot dikurangi yang sudah dipakai |
 | Modal bahan | `fabric_capital` | Total harga bahan yang dibeli, terpakai, dan belum terpakai |
 | Daftar nama | `name_list` | Data master yang hanya berisi nama: jenis bahan, warna, jenis alat |
-| Model | `product_model` | Gamis yang punya satu kode model. Bukan `model` saja, supaya tidak tertukar dengan istilah pemrograman |
+| Model, potongan | `product_model` | Gamis yang punya satu kode model, hasil satu kali potong. Bukan `model` saja, supaya tidak tertukar dengan istilah pemrograman |
 | Warna | `color` | |
 | Kirim jahit | `sewing_dispatch` | Potongan dikirim ke penjahit |
 | Penjualan / struk | `sale` / `receipt` | |

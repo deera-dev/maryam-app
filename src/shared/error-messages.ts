@@ -20,6 +20,12 @@ const byCode: Record<string, string> = {
   PC001: messages.purchase.checkDate,
   PC002: messages.error.purchaseAlreadyVoided,
   PC003: messages.purchase.checkReason,
+  PC004: messages.error.purchaseUsed,
+  CT001: messages.error.initialsKept,
+  CT002: messages.cutting.checkDate,
+  CT003: messages.error.notEnoughFabric,
+  CT004: messages.error.missingPieces,
+  CT005: messages.error.cuttingAlreadyVoided,
   DR001: messages.error.draftTaken,
   DR002: messages.error.draftGone,
 }

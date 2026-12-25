@@ -572,6 +572,9 @@ export const messages = {
     added: 'Tukang potong ditambah',
     removed: 'Tukang potong dihapus',
   },
+  cutting: {
+    checkDate: 'Pilih tanggal potong yang benar, paling lambat hari ini.',
+  },
   drafts: {
     title: 'Draf',
     search: 'Cari formulir atau nama staf',
@@ -641,6 +644,11 @@ export const messages = {
     fabricUnitChanged: 'Satuan bahan ini baru diganti. Pilih bahannya lagi.',
     supplyUnitKept: 'Alat ini sudah pernah dibeli, jadi satuannya tidak bisa diganti.',
     purchaseAlreadyVoided: 'Pembelian ini sudah dibatalkan.',
+    purchaseUsed: 'Kain dari pembelian ini sudah dipotong. Batalkan potongannya dulu.',
+    initialsKept: 'Inisial ini sudah dipakai di kode model, jadi tidak bisa diganti.',
+    notEnoughFabric: 'Sisa kainnya tidak cukup. Cek lagi jumlah tiap warna.',
+    missingPieces: 'Isi hasil potong untuk setiap warna bahan utama.',
+    cuttingAlreadyVoided: 'Potongan ini sudah dibatalkan.',
     staffNeedsRole: 'Pilih minimal satu peran.',
     staffAlreadyChanged: 'Akun ini baru diubah orang lain. Cek lagi isinya.',
     ownAccess: 'Akses sendiri hanya bisa diubah admin lain atau owner.',

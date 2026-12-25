@@ -8,7 +8,7 @@ Dipakai: tukang potong / staf cutting. Minggu 3.
 
 Data master:
 - Tukang potong dengan inisial unik per brand. Kalau huruf depan sudah dipakai, tukang potong baru memakai dua huruf, misal WA dan WI. Aplikasi menolak inisial yang sudah dipakai.
-- Model dan bahan per model (`product_model_fabrics`). Satu model biasanya memakai 2 bahan atau lebih.
+- Model (`product_models`), dibuat saat potongannya dicatat. Satu model biasanya memakai 2 bahan atau lebih.
 
 Kode model:
 - Satu kode untuk satu kali potong (keputusan Denny, 25 Des 2026). Desain yang dipotong lagi mendapat kode baru.
@@ -21,8 +21,8 @@ Kode model:
 - Kode yang sama di periode berbeda dibedakan dengan **label periode terpisah** (keputusan Denny, 24 Des 2026: pilihan 2). Teks kode tetap W-002-VCS. Di samping kode tampil label kecil dua angka tahun, misal "27", di aplikasi, struk, nota, surat jalan, dan laporan. Kalau kode yang dipilih atau diketik punya stok di dua periode, kasir dan gudang diminta memilih periodenya dengan satu tekan. **[Default]** Label hanya tampil di daftar pilih kalau kode itu memang kembar, tapi selalu dicetak di dokumen.
 
 Alur catat potong:
-1. Pilih tukang potong dan model (atau buat potongan baru, kode model dibuat otomatis).
-2. Untuk setiap bahan yang terpakai, isi jumlahnya. Bahan per yard boleh dalam cm, m, atau yard. Bahan per panel diisi jumlah panel.
+1. Pilih tukang potong. Kode model dibuat otomatis.
+2. Untuk setiap bahan yang terpakai, isi jumlahnya per warna. Bahan per yard boleh dalam cm, m, atau yard. Bahan per panel diisi jumlah panel.
 3. Aplikasi memilihkan lot paling lama yang masih ada sisanya. Staf tinggal tekan Simpan, atau ganti lot kalau kain yang dipotong berbeda.
 4. Kalau satu potongan memakai kain dari dua lot, yard-nya dibagi ke keduanya. **[Default]** aplikasi membagi otomatis saat lot pertama tidak cukup, staf bisa mengubah.
 5. Isi hasil potong per warna dan ukuran (midi, midi jumbo, standar, jumbo; daftar ukuran dibaca dari pengaturan brand).
@@ -42,7 +42,8 @@ Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, si
 
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
 - **Tukang potong:** cari nama, inisial. Filter aktif atau arsip. Urutkan nama, terbaru.
-- **Model:** cari kode model, singkatan bahan. Filter tukang potong, bahan utama, aktif atau arsip. Urutkan kode, terbaru.
-- **Potongan:** cari kode model, nomor potongan. Filter tukang potong, ukuran, status (belum diserahkan, di penjahit, selesai), tanggal. Urutkan tanggal, jumlah pcs.
+- **Model:** cari kode model, singkatan bahan. Filter tukang potong, bahan utama, ukuran, tanggal potong, status (dipakai, diarsipkan, dibatalkan). Urutkan terbaru, terlama, kode, jumlah pcs. Daftar model dan daftar potongan jadi satu, karena satu kode untuk satu kali potong. Filter status jahit (belum diserahkan, di penjahit, selesai) menyusul di minggu 4.
+
+Rinciannya di `docs/keputusan/2026-12-25-potong-dan-kode-model.md`.
 
 Selesai kalau potongan seperti W-002-VCS tercatat dengan HPP bahannya, dan sisa bahan per lot berkurang dengan benar.
