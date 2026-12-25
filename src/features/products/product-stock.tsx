@@ -1,0 +1,83 @@
+import { useQuery } from '@tanstack/react-query'
+import { Link } from '@tanstack/react-router'
+import { useClient } from '@/lib/supabase'
+import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
+import { RecordRows } from '@/shared/list/record-rows'
+import { pageSize } from '@/shared/list/use-rows'
+import { Loading } from '@/shared/loading'
+import { messages } from '@/shared/messages'
+import { RetryMessage } from '@/shared/retry-message'
+import { listStockMovements } from '@/shared/stock/movement-queries'
+import { MovementRow } from '@/shared/stock/movement-row'
+import { formatPieces, formatSets } from '@/shared/stock/stock-lines'
+import { stockKeepers } from '@/shared/stock/stock-roles'
+import { Button } from '@/shared/ui/button'
+import { StockPlaces } from './stock-places'
+import { countInTransit, getProductStock } from './stock-requests'
+
+const texts = messages.stock
+
+export function ProductStock({ modelId }: { modelId: string }) {
+  const client = useClient()
+  const { brand } = useCurrentStaff()
+  const stock = useQuery({
+    queryKey: ['stock', 'model', modelId],
+    queryFn: () => getProductStock(client, modelId),
+  })
+  const inTransit = useQuery({
+    queryKey: ['stock', 'in-transit', modelId],
+    queryFn: () => countInTransit(client, modelId),
+  })
+
+  if (!stock.data) {
+    return stock.isError ? (
+      <RetryMessage error={stock.error} onRetry={() => stock.refetch()} />
+    ) : (
+      <Loading />
+    )
+  }
+  const { quantity, set_count, places } = stock.data
+  return (
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-4">
+        {quantity > 0 ? (
+          <p className="title text-2xl">
+            {`${formatPieces(quantity)} · ${formatSets(set_count)}`}
+          </p>
+        ) : null}
+        {inTransit.data ? (
+          <p className="font-semibold">
+            {texts.inTransit.replace('{pieces}', formatPieces(inTransit.data))}
+          </p>
+        ) : null}
+        <StockPlaces places={places} />
+        {holdsRole(brand, stockKeepers) ? (
+          <Button asChild variant="outline" className="self-start">
+            <Link to="/stock/openings/new" search={{ model: modelId }}>
+              {messages.openingStock.add}
+            </Link>
+          </Button>
+        ) : null}
+      </div>
+      <section aria-labelledby="movements" className="flex max-w-xl flex-col gap-3">
+        <h2 id="movements" className="title text-2xl">
+          {messages.stockMovement.title}
+        </h2>
+        <RecordRows
+          label={messages.stockMovement.title}
+          empty={messages.stockMovement.empty}
+          queryKey={['stock', 'movements', brand.id, 'of-model', modelId]}
+          loadPage={(after_id) =>
+            listStockMovements(client, brand.id, {
+              only_product_model_id: modelId,
+              after_id,
+              page_size: pageSize,
+            })
+          }
+        >
+          {(movement) => <MovementRow movement={movement} />}
+        </RecordRows>
+      </section>
+    </div>
+  )
+}

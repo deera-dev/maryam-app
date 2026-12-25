@@ -3,8 +3,8 @@ import type { ReactNode } from 'react'
 import { formatDayAndTime, formatNumber } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { rowClasses } from '@/shared/records/record-row'
-import { describeSizes } from '@/shared/stock/stock-lines'
-import type { StockMovement } from './stock-requests'
+import type { StockMovement } from './movement-queries'
+import { describeSizes } from './stock-lines'
 
 const texts = messages.stockMovement
 

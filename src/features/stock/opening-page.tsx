@@ -112,7 +112,7 @@ function OpeningContent({ opening }: { opening: Opening }) {
       {opening.note ? <p className="break-words">{opening.note}</p> : null}
       <RecordStamps record={opening} />
       <Button asChild variant="outline" className="self-start">
-        <Link to="/stock/models/$modelId" params={{ modelId: opening.product_model_id }}>
+        <Link to="/products/$modelId" params={{ modelId: opening.product_model_id }}>
           {texts.seeStock}
         </Link>
       </Button>

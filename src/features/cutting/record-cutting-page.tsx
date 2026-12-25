@@ -5,11 +5,11 @@ import { useCurrentStaff } from '@/shared/current-staff'
 import { DraftForm } from '@/shared/drafts/draft-form'
 import { today } from '@/shared/format'
 import { messages } from '@/shared/messages'
+import { cuttingRecorders } from '@/shared/product-models/model-roles'
 import { NewRecordPage } from '@/shared/records/new-record-page'
 import { CuttingFields } from './cutting-fields'
 import { recordCutting } from './cutting-requests'
 import { cuttingRules } from './cutting-rules'
-import { cuttingRecorders } from './model-names'
 
 const texts = messages.cutting
 
@@ -29,8 +29,8 @@ export function RecordCuttingPage() {
       title={texts.title}
       formName="cutting"
       page={{ to: '/cutting' }}
-      listPage={{ to: '/models' }}
-      listTitle={messages.productModel.title}
+      listPage={{ to: '/products' }}
+      listTitle={messages.product.title}
       roles={cuttingRecorders}
     >
       {(draftId) => <CuttingFormPage draftId={draftId} />}
@@ -69,7 +69,7 @@ function CuttingFormPage({ draftId }: { draftId: string | undefined }) {
         )
       }
       onSaved={() =>
-        navigate({ to: '/models/$modelId', params: { modelId }, replace: true })
+        navigate({ to: '/products/$modelId', params: { modelId }, replace: true })
       }
     >
       {(form) => <CuttingFields form={form} />}
