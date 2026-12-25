@@ -26,9 +26,14 @@ Penjahit, CMT luar dan harganya, tarif S, M, L, buku kasbon, nota upah yang suda
 - Kartu yang tanggal setornya lebih awal dari tanggal ambilnya memakai tanggal setor untuk keduanya.
 - Penjahit yang tidak aktif masuk sebagai arsip.
 
+## Potong ulang, pilihan Denny: "Dipisah"
+
+Satu kode tetap satu kali potong. `WO_W-129 VCS_2` jadi model sendiri dengan kode `W-129-VCS_2`, lengkap dengan hasil potong, kartu, tarif, dan modalnya sendiri. Angkanya disimpan di `product_models.repeat_number`, yang nilainya 1 untuk potongan biasa.
+
+Hanya data Doubleco yang memakai akhiran ini. Potongan baru di Maryam selalu mendapat nomor berikutnya.
+
 ## [Default], menunggu Denny
 
-- **Potong ulang (`_2`)** digabung ke kode pertamanya. Jumlahnya dijumlah, dan nomor serta tanggal aslinya ada di catatan model.
 - **Singkatan bahan dua huruf** ditambah `X`, misalnya `DL` jadi `DLX`, karena Maryam memakai tiga huruf.
 
 ## Yang tidak ikut

@@ -1,6 +1,6 @@
 begin;
 \ir fixtures/two_brands.psql
-select plan(25);
+select plan(26);
 
 insert into public.document_prefixes (brand_id, document_type, prefix)
 select tests.id('brand', name), 'sewing_card', 'KJ' from unnest(array['a', 'b']) as name;
@@ -105,7 +105,7 @@ select results_eq(
   $$ select problems, moved, left_behind from tests.move(false) $$,
   $$ values (
     '[]'::jsonb,
-    '{"workers": 3, "models": 2, "cards": 4, "cards_at_sewers": 1, "slips": 1, "adjustments": 3, "cash_advances": 5}'::jsonb,
+    '{"workers": 3, "models": 3, "cards": 4, "cards_at_sewers": 1, "slips": 1, "adjustments": 3, "cash_advances": 5}'::jsonb,
     '{"uncut_orders": 1, "cancelled_cards": 1, "inspections": 0, "undecided_deductions": 0}'::jsonb
   ) $$,
   'a trial tells what would move'
@@ -131,6 +131,11 @@ select results_eq(
   $$ select tests.problems(tests.edited('work_orders', 0, '{"number": "101"}')) $$,
   array['order_number 101']::text[],
   'a number that cannot be read is found'
+);
+select results_eq(
+  $$ select tests.problems(tests.edited('work_orders', 1, '{"number": "WO_W-101 WLF", "repeat_no": 1}')) $$,
+  array['order_twice WO_W-101 WLF']::text[],
+  'a cut number that is used twice is found'
 );
 select results_eq(
   $$ select tests.problems(tests.edited('sewing_cards', 3, '{"wage_rate": 1500}')) $$,
@@ -168,10 +173,11 @@ select results_eq(
      join public.sizes on sizes.id = results.size_id
      where models.brand_id = tests.id('brand', 'a') order by models.code $$,
   array[
-    'W-101-WLF|2026-11-20|Dari Doubleco: WO_W-101 WLF (20-11-2026), WO_W-101 WLF_2 (25-11-2026)|Size a|15',
+    'W-101-WLF|2026-11-20|Dari Doubleco: WO_W-101 WLF (20-11-2026)|Size a|10',
+    'W-101-WLF_2|2026-11-25|Dari Doubleco: WO_W-101 WLF_2 (25-11-2026)|Size a|5',
     'W-102-DLX|2026-12-01|Dari Doubleco: WO_W-102 DL (01-12-2026)|Extra|30'
   ],
-  'a repeated cut joins its first cut, and a size that exists is used'
+  'a repeated cut keeps a code of its own, and a size that exists is used'
 );
 reset role;
 select results_eq(
