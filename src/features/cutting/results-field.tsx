@@ -48,7 +48,7 @@ export function ResultsField(props: ResultsFieldProps) {
       aria-labelledby="cutting-results"
       className="flex min-w-0 flex-col gap-4 border-t pt-5"
     >
-      <h2 id="cutting-results" className="font-display text-2xl">
+      <h2 id="cutting-results" className="title text-2xl">
         {texts.results}
       </h2>
       {sizes.data?.length === 0 ? <p>{texts.noSizes}</p> : null}

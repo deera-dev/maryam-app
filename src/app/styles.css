@@ -1,14 +1,13 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "@fontsource-variable/hanken-grotesk/wght.css";
-@import "@fontsource/marcellus/latin-400.css";
+@import "./brand-colors.css";
 @import "./satin.css";
 
 @source not "../../.claude";
 
 @theme inline {
   --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
-  --font-display: "Marcellus", Georgia, serif;
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
@@ -16,24 +15,16 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-wash: var(--wash);
-  --color-field: var(--field);
   --color-field-border: var(--field-border);
   --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
   --color-muted-foreground: var(--muted-foreground);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-paper: var(--paper);
   --color-shade: var(--shade);
   --color-satin: var(--satin);
+  --color-satin-deep: var(--satin-deep);
   --color-on-satin: var(--on-satin);
-  --color-thread: var(--thread);
-  --color-cloth-1: var(--cloth-1);
-  --color-cloth-2: var(--cloth-2);
-  --color-cloth-3: var(--cloth-3);
-  --color-cloth-4: var(--cloth-4);
-  --color-cloth-5: var(--cloth-5);
-  --color-cloth-6: var(--cloth-6);
   --color-status-draft: var(--status-draft);
   --color-status-draft-text: var(--status-draft-text);
   --color-status-pending: var(--status-pending);
@@ -45,13 +36,14 @@
   --color-status-voided: var(--status-voided);
   --color-status-voided-text: var(--status-voided-text);
   --animate-route-progress: route-progress 1.2s ease-in-out infinite;
-  --radius-control: 0.75rem;
-  --radius-card: 0.875rem;
-  --shadow-card: 0 1px 2px var(--shadow-near), 0 10px 24px var(--shadow-far);
-  --shadow-raised: 0 1px 2px var(--shadow-near), 0 8px 18px var(--shadow-far);
+  --radius-control: 1.375rem;
+  --radius-card: 1.75rem;
+  --ease-spring: linear(0, 0.36 8%, 0.86 20%, 1.06 31%, 1.09 38%, 1.03 54%, 0.99 70%, 1);
+  --shadow-card: 0 2px 6px var(--shadow-near), 0 14px 32px var(--shadow-far);
+  --shadow-raised: 0 4px 10px var(--shadow-near), 0 18px 40px var(--shadow-deep);
 }
 
-@property --satin {
+@property --satin-deep {
   syntax: "<color>";
   inherits: true;
   initial-value: #000000;
@@ -59,39 +51,23 @@
 
 :root {
   color-scheme: light dark;
-  --brand-light: #6d1f3c;
-  --brand-dark: #bf9ca9;
-  --satin-light: #6d1f3c;
-  --satin-dark: #37101e;
-  --satin-soft-light: #e8dbe0;
-  --satin-soft-dark: #37101e;
-  --background: light-dark(#f6f2f3, #170c11);
-  --foreground: light-dark(#24121a, #f7ecef);
-  --card: light-dark(#ffffff, #24161c);
-  --wash: light-dark(#ede5e8, #33222a);
-  --field: light-dark(#ffffff, #24161c);
-  --field-border: light-dark(#8f7a83, #8d717b);
-  --primary: light-dark(var(--brand-light), var(--brand-dark));
-  --primary-foreground: light-dark(#ffffff, #170c11);
-  --muted-foreground: light-dark(#6b555e, #c3a9b2);
   --destructive: light-dark(#b3261e, #ff9a8f);
-  --border: light-dark(#e6dce0, #3a262e);
   --paper: #ffffff;
   --shade: #000000;
-  --shadow-near: light-dark(rgb(36 8 20 / 8%), rgb(0 0 0 / 40%));
-  --shadow-far: light-dark(rgb(36 8 20 / 11%), rgb(0 0 0 / 35%));
-  --satin: light-dark(var(--satin-light), var(--satin-dark));
-  --satin-soft: light-dark(var(--satin-soft-light), var(--satin-soft-dark));
   --on-satin: #ffffff;
-  --on-satin-soft: light-dark(var(--satin-light), var(--on-satin));
-  --thread: #f7e6c4;
   --icon-mark: var(--card);
-  --cloth-1: light-dark(#0e5445, #0c4a3e);
-  --cloth-2: light-dark(#82283f, #6d2238);
-  --cloth-3: light-dark(#28456f, #233f68);
-  --cloth-4: light-dark(#684718, #5c3e18);
-  --cloth-5: light-dark(#175464, #154957);
-  --cloth-6: light-dark(#553d72, #4a3563);
+  --shadow-near: light-dark(
+    color-mix(in srgb, var(--satin-deep) 8%, transparent),
+    rgb(0 0 0 / 28%)
+  );
+  --shadow-far: light-dark(
+    color-mix(in srgb, var(--satin-deep) 10%, transparent),
+    rgb(0 0 0 / 28%)
+  );
+  --shadow-deep: light-dark(
+    color-mix(in srgb, var(--satin-deep) 26%, transparent),
+    rgb(0 0 0 / 45%)
+  );
   --status-draft: light-dark(#ece7e9, #3a3236);
   --status-draft-text: light-dark(#4d4348, #ddd2d7);
   --status-pending: light-dark(#fbe9b7, #453612);
@@ -138,11 +114,11 @@
 }
 
 [data-sonner-toaster] [data-sonner-toast][data-styled="true"] {
-  @apply satin border-transparent bg-satin font-bold font-sans text-base shadow-raised;
+  @apply satin border-transparent bg-satin px-6 font-bold font-sans text-lg shadow-raised;
 
-  border-radius: var(--radius-control);
+  border-radius: 2rem;
 }
 
 [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button] {
-  @apply h-9 rounded-lg bg-on-satin px-3 font-bold text-base text-satin;
+  @apply h-10 rounded-full bg-on-satin px-4 font-bold text-base text-satin-deep;
 }

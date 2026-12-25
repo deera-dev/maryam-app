@@ -1,24 +1,15 @@
 import { useEffect } from 'react'
 import { keepOnDevice, readFromDevice } from '@/lib/device-storage'
 import { matchBrowserBar } from '@/shared/display/display-choice'
-import { brandShades } from './brand-color'
+import { brandTheme } from './brand-color'
 
 const rememberedKey = 'maryam-brand-color'
 
-const properties = {
-  '--brand-light': 'light',
-  '--brand-dark': 'dark',
-  '--satin-light': 'satinLight',
-  '--satin-dark': 'satinDark',
-  '--satin-soft-light': 'softLight',
-  '--satin-soft-dark': 'softDark',
-} as const
-
 export function applyBrandColor(color: string | null) {
-  const shades = brandShades(color)
   const { style } = document.documentElement
-  for (const [property, shade] of Object.entries(properties)) {
-    style.setProperty(property, shades[shade])
+  for (const [name, [light, dark]] of Object.entries(brandTheme(color))) {
+    style.setProperty(`--${name}-light`, light)
+    style.setProperty(`--${name}-dark`, dark)
   }
 }
 

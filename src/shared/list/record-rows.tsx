@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { cardClasses, cardListClasses } from '@/shared/records/record-row'
 import { RetryMessage } from '@/shared/retry-message'
 import { EmptyList } from './empty-list'
 import { MoreRows } from './more-rows'
@@ -27,9 +28,9 @@ export function RecordRows<Row extends { id: string }>(props: RecordRowsProps<Ro
   if (list.rows.length === 0) return <EmptyList>{empty}</EmptyList>
   return (
     <>
-      <ul aria-label={label} className="panel overflow-hidden px-4">
+      <ul aria-label={label} className={cardListClasses}>
         {list.rows.map((row) => (
-          <li key={row.id} className="border-b last:border-b-0">
+          <li key={row.id} className={cardClasses}>
             {children(row)}
           </li>
         ))}
