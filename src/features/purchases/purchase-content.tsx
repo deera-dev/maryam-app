@@ -6,7 +6,18 @@ import type { Purchase } from './purchase-requests'
 import { VoidPurchase } from './void-purchase'
 
 const texts = messages.purchase
-const units: Record<string, string> = messages.fabric.units
+const units: Record<string, string> = {
+  ...messages.fabric.units,
+  ...messages.supply.units,
+}
+const nextPurchase = {
+  fabric: { to: '/fabrics/receive', label: messages.receiveFabric.again },
+  supply: { to: '/supplies/buy', label: messages.buySupply.again },
+} as const
+
+function unitOf({ unit }: Purchase['lines'][number]) {
+  return (units[unit] ?? '').toLowerCase()
+}
 
 function describePayment(purchase: Purchase) {
   return purchase.payment === 'cash'
@@ -28,6 +39,7 @@ export function PurchaseContent({ purchase }: { purchase: Purchase }) {
     [texts.noteShort, purchase.note],
   ].filter(([, value]) => value)
 
+  const next = nextPurchase[purchase.kind]
   return (
     <div className="flex max-w-xl flex-col gap-6">
       {purchase.total_price === null ? null : (
@@ -48,12 +60,17 @@ export function PurchaseContent({ purchase }: { purchase: Purchase }) {
               {[line.name, line.detail].filter(Boolean).join(' · ')}
             </span>
             <span className="font-semibold">
-              {`${formatNumber(line.quantity)} ${(units[line.unit] ?? '').toLowerCase()}`}
+              {`${formatNumber(line.quantity)} ${unitOf(line)}`}
             </span>
             <span className="break-words text-muted-foreground">
               {[
                 line.code,
                 line.total_price === null ? null : formatRupiah(line.total_price),
+                line.unit_price === null
+                  ? null
+                  : texts.unitPrice
+                      .replace('{price}', formatRupiah(line.unit_price))
+                      .replace('{unit}', unitOf(line)),
               ]
                 .filter(Boolean)
                 .join(' · ')}
@@ -72,7 +89,7 @@ export function PurchaseContent({ purchase }: { purchase: Purchase }) {
         ) : null}
       </div>
       <Button asChild className="self-start">
-        <Link to="/fabrics/receive">{messages.receiveFabric.again}</Link>
+        <Link to={next.to}>{next.label}</Link>
       </Button>
       <VoidPurchase purchase={purchase} />
     </div>

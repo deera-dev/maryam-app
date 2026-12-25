@@ -16,6 +16,7 @@ const byCode: Record<string, string> = {
   FB001: messages.error.fabricUnitKept,
   FB002: messages.fabric.checkColors,
   FB003: messages.error.fabricUnitChanged,
+  SP001: messages.error.supplyUnitKept,
   PC001: messages.purchase.checkDate,
   PC002: messages.error.purchaseAlreadyVoided,
   PC003: messages.purchase.checkReason,

@@ -11,6 +11,7 @@ export const choiceAnswers = {
     [choice('cotton', 'Toko Kain'), choice('old', 'Toko Lama', 'x')],
   ],
   'GET /rest/v1/fabric_types': (): [unknown] => [[choice('plain', 'Polos')]],
+  'GET /rest/v1/supply_types': (): [unknown] => [[choice('thread', 'Benang')]],
   'GET /rest/v1/colors': (): [unknown] => [
     [choice('black', 'Hitam'), choice('white', 'Putih')],
   ],

@@ -12,7 +12,10 @@ async function linksIn(name: string) {
 }
 
 it.each<[StaffRole, string[]]>([
-  ['admin', ['Staf', 'Tambah model', 'Atur biaya model']],
+  [
+    'admin',
+    ['Staf', 'Tambah model', 'Atur biaya model', 'Beli alat', 'Alat dan sisanya'],
+  ],
   [
     'fabric_warehouse',
     ['Terima bahan', 'Catat pemakaian', 'Bahan dan sisanya', 'Bahan masuk', 'Supplier'],
@@ -24,7 +27,14 @@ it.each<[StaffRole, string[]]>([
   ['distribution', ['Kirim barang', 'Pesanan baru']],
   [
     'finance',
-    ['Catat uang keluar', 'Bayar tempo', 'Buat slip gaji', 'Bahan masuk', 'Supplier'],
+    [
+      'Catat uang keluar',
+      'Bayar tempo',
+      'Buat slip gaji',
+      'Bahan masuk',
+      'Pembelian alat',
+      'Supplier',
+    ],
   ],
 ])('shows %s their own tasks', async (role, tasks) => {
   fakeSupabase({ brands: [sampleBrand({ roles: [role] })] }).keepSignedIn()
@@ -44,6 +54,8 @@ it('shows the tasks of every role someone has, once', async () => {
     'Staf',
     'Tambah model',
     'Atur biaya model',
+    'Beli alat',
+    'Alat dan sisanya',
     'Jual',
     'Retur',
     'Tutup kas',

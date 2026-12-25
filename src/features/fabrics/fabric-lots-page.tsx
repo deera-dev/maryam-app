@@ -5,15 +5,14 @@ import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
 import { ListScreen } from '@/shared/list/list-screen'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
+import { usePurchaseFilters } from '@/shared/purchases/purchase-filters'
 import { RoleOnly } from '@/shared/records/role-only'
-import { inUse, useChoices } from '@/shared/records/use-choices'
 import { Button } from '@/shared/ui/button'
 import { fabricEditors, fabricReaders } from './fabric-names'
 import { LotRow } from './lot-row'
 import { listFabricLots } from './receive-requests'
 
 const texts = messages.fabricLot
-const purchase = messages.purchase
 
 export function FabricLotsPage() {
   return (
@@ -26,7 +25,7 @@ export function FabricLotsPage() {
 function LotList() {
   const client = useClient()
   const { brand } = useCurrentStaff()
-  const suppliers = useChoices('suppliers')
+  const filters = usePurchaseFilters()
 
   return (
     <ListScreen
@@ -34,25 +33,17 @@ function LotList() {
       screen="fabric-lots"
       title={texts.title}
       searchLabel={texts.search}
-      sorts={purchase.sorts}
+      sorts={messages.purchase.sorts}
       filters={[
-        { id: 'dates', label: purchase.date, options: [], isDates: true },
-        {
-          id: 'payments',
-          label: purchase.payment,
-          options: toOptions(purchase.payments),
-        },
+        filters.dates,
+        filters.payments,
         {
           id: 'stock',
           label: messages.fabric.stock,
           options: toOptions(messages.fabric.stockLevels),
         },
-        { id: 'suppliers', label: purchase.supplier, options: inUse(suppliers.data) },
-        {
-          id: 'statuses',
-          label: purchase.statusLabel,
-          options: toOptions(purchase.status),
-        },
+        filters.suppliers,
+        filters.statuses,
       ]}
       queryKey={['purchases', 'lots', brand.id]}
       loadPage={(page) => listFabricLots(client, brand.id, page)}

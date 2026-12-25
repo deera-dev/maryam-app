@@ -31,8 +31,9 @@ function open(changes: Partial<typeof kept> = {}) {
     code: 'BL-2612-0001-1',
     name: 'MJF 256 Wolfis',
     detail: '1 Hitam',
-    unit: 'yard',
+    unit: purchase.kind === 'supply' ? 'roll' : 'yard',
     quantity: 20,
+    unit_price: purchase.total_price === null ? null : 20_000,
   }
   Object.assign(server.state.answers, {
     'POST /rest/v1/rpc/get_purchase': () => [
@@ -56,7 +57,7 @@ it('shows a purchase, and voids it with a reason', async () => {
   const { server, user } = open()
   expect(await screen.findByText('Tunai dari Rekening contoh')).toBeVisible()
   expect(await namesShown('Isi pembelian')).toEqual([
-    'MJF 256 Wolfis · 1 Hitam20 yardBL-2612-0001-1 · Rp 400.000',
+    'MJF 256 Wolfis · 1 Hitam20 yardBL-2612-0001-1 · Rp 400.000 · Rp 20.000 per yard',
   ])
   expect(screen.getByText(/Bisa dibatalkan sendiri sampai/)).toBeVisible()
 
@@ -93,4 +94,17 @@ it('hides prices and voiding from who may not have them', async () => {
   expect(await screen.findByText(/Tempo, jatuh tempo 20 Jan 2027/)).toBeVisible()
   expect(screen.queryByText(/Rp/)).not.toBeInTheDocument()
   expect(screen.queryByRole('button', { name: /Batalkan/ })).not.toBeInTheDocument()
+})
+
+it('leads a supply purchase back to the supplies', async () => {
+  open({ kind: 'supply' })
+  expect(await screen.findByRole('link', { name: 'Beli alat lagi' })).toHaveAttribute(
+    'href',
+    '/supplies/buy',
+  )
+  expect(screen.getByText('20 roll')).toBeVisible()
+  expect(screen.getByRole('link', { name: 'Pembelian alat' })).toHaveAttribute(
+    'href',
+    '/supplies/purchases',
+  )
 })

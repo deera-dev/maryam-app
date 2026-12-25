@@ -17,11 +17,12 @@ type EmptyColumn =
 const lineRules = z.array(
   z.object({
     id: z.string(),
-    code: z.string(),
+    code: z.string().nullable(),
     name: z.string(),
     detail: z.string(),
     unit: z.string(),
     quantity: z.number(),
+    unit_price: z.number().nullable(),
     total_price: z.number().nullable(),
   }),
 )

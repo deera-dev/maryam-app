@@ -20,7 +20,12 @@ export function PurchasePage() {
     queryKey: ['purchases', 'detail', purchaseId],
     queryFn: () => getPurchase(client, purchaseId),
   })
-  const back = <BackLink to="/fabrics/lots">{messages.fabricLot.title}</BackLink>
+  const back =
+    purchase.data?.kind === 'supply' ? (
+      <BackLink to="/supplies/purchases">{messages.supplyPurchase.title}</BackLink>
+    ) : (
+      <BackLink to="/fabrics/lots">{messages.fabricLot.title}</BackLink>
+    )
 
   if (purchase.data === undefined) {
     return purchase.isError ? (
