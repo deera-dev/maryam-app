@@ -3,7 +3,11 @@ import type { ReactNode } from 'react'
 import { cn } from '@/shared/cn'
 import type { IconName } from '@/shared/icons/shapes'
 import { messages } from '@/shared/messages'
-import { cardClasses, cardListClasses } from '@/shared/records/record-row'
+import {
+  cardClasses,
+  cardListClasses,
+  tileListClasses,
+} from '@/shared/records/record-row'
 import { RetryMessage } from '@/shared/retry-message'
 import { ScreenHeader } from '@/shared/screen-header'
 import { Button } from '@/shared/ui/button'
@@ -43,6 +47,7 @@ type ListScreenProps<
   empty: ReactNode
   action?: ReactNode
   top?: ReactNode
+  isGrid?: boolean
   children: (row: Row) => ReactNode
 }
 
@@ -63,6 +68,7 @@ export function ListScreen<
   empty,
   action,
   top,
+  isGrid = false,
   children,
 }: ListScreenProps<Row, Sort, FilterId>) {
   const choices = useListChoices({
@@ -102,7 +108,7 @@ export function ListScreen<
       {rows === undefined && list.isError ? (
         <RetryMessage error={list.error} onRetry={() => list.refetch()} />
       ) : null}
-      {rows === undefined && !list.isError ? <RowSkeleton /> : null}
+      {rows === undefined && !list.isError ? <RowSkeleton isGrid={isGrid} /> : null}
       {rows?.length === 0 && narrowed ? (
         <div className="flex flex-col items-start gap-4 py-6">
           <p>{messages.list.nothing}</p>
@@ -124,10 +130,10 @@ export function ListScreen<
         <ul
           aria-label={title}
           aria-busy={list.isPlaceholderData}
-          className={cardListClasses}
+          className={isGrid ? tileListClasses : cardListClasses}
         >
           {rows.map((row) => (
-            <li key={row.id} className={cardClasses}>
+            <li key={row.id} className={isGrid ? 'flex min-w-0' : cardClasses}>
               {children(row)}
             </li>
           ))}
