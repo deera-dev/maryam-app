@@ -3921,6 +3921,10 @@ export type Database = {
       }
       close_staff: { Args: { reason?: string; staff_id: string }; Returns: undefined }
       complete_sewing_card: { Args: { sewing_card_id: string }; Returns: undefined }
+      copy_product_details: {
+        Args: { from_product_model_id: string; product_model_id: string }
+        Returns: undefined
+      }
       count_goods_in_transit: { Args: { product_model_id: string }; Returns: number }
       decide_deduction: {
         Args: {
