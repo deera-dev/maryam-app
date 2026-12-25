@@ -69,7 +69,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Bahan | `fabric` | Kain yang dibeli, termasuk puring dan brukat |
 | Bahan masuk / keluar | `fabric_lot` / `fabric_usage` | Satu pembelian / pemakaian saat potong |
 | Seri warna bahan | `colorway` | Angka setelah garis miring di kode vendor. Beda dari seri penjualan (`color_set`) |
-| Model | `product_model` | Satu desain gamis dengan kode model. Bukan `model` saja, supaya tidak tertukar dengan istilah pemrograman |
+| Model | `product_model` | Gamis yang punya satu kode model. Bukan `model` saja, supaya tidak tertukar dengan istilah pemrograman |
 | Warna | `color` | |
 | Kirim jahit | `sewing_dispatch` | Potongan dikirim ke penjahit |
 | Penjualan / struk | `sale` / `receipt` | |
