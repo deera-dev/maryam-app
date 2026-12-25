@@ -1,0 +1,565 @@
+export type Json =
+  string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
+
+export type Database = {
+  public: {
+    Tables: {
+      brand_settings: {
+        Row: {
+          address: string | null
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          daily_notification_time: string | null
+          document_footer: string | null
+          enabled_features: string[]
+          logo_path: string | null
+          primary_color: string | null
+          session_timeout_minutes: number | null
+          whatsapp_number: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          daily_notification_time?: string | null
+          document_footer?: string | null
+          enabled_features?: string[]
+          logo_path?: string | null
+          primary_color?: string | null
+          session_timeout_minutes?: number | null
+          whatsapp_number?: string | null
+        }
+        Update: {
+          address?: string | null
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          daily_notification_time?: string | null
+          document_footer?: string | null
+          enabled_features?: string[]
+          logo_path?: string | null
+          primary_color?: string | null
+          session_timeout_minutes?: number | null
+          whatsapp_number?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'brand_settings_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: true
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'brand_settings_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      brands: {
+        Row: {
+          archived_at: string | null
+          company_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          subdomain: string
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          subdomain: string
+        }
+        Update: {
+          archived_at?: string | null
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          subdomain?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'brands_company_id_fkey'
+            columns: ['company_id']
+            isOneToOne: false
+            referencedRelation: 'companies'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'brands_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      companies: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      company_owners: {
+        Row: {
+          company_id: string
+          created_at: string
+          staff_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          company_id: string
+          created_at?: string
+          staff_id: string
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          staff_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'company_owners_company_id_fkey'
+            columns: ['company_id']
+            isOneToOne: false
+            referencedRelation: 'companies'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'company_owners_staff_id_company_id_fkey'
+            columns: ['staff_id', 'company_id']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id', 'company_id']
+          },
+        ]
+      }
+      locations: {
+        Row: {
+          address: string | null
+          archived_at: string | null
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: Database['public']['Enums']['location_kind']
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          archived_at?: string | null
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind: Database['public']['Enums']['location_kind']
+          name: string
+        }
+        Update: {
+          address?: string | null
+          archived_at?: string | null
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: Database['public']['Enums']['location_kind']
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'locations_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'locations_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      sizes: {
+        Row: {
+          archived_at: string | null
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          sort_order: number
+        }
+        Update: {
+          archived_at?: string | null
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'sizes_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sizes_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      staff: {
+        Row: {
+          avatar_path: string | null
+          birth_date: string | null
+          company_id: string
+          created_at: string
+          full_name: string | null
+          id: string
+          phone: string | null
+          status: Database['public']['Enums']['staff_status']
+          user_id: string | null
+          username: string
+        }
+        ComputedFields: never
+        Insert: {
+          avatar_path?: string | null
+          birth_date?: string | null
+          company_id: string
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          status?: Database['public']['Enums']['staff_status']
+          user_id?: string | null
+          username: string
+        }
+        Update: {
+          avatar_path?: string | null
+          birth_date?: string | null
+          company_id?: string
+          created_at?: string
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          status?: Database['public']['Enums']['staff_status']
+          user_id?: string | null
+          username?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'staff_company_id_fkey'
+            columns: ['company_id']
+            isOneToOne: false
+            referencedRelation: 'companies'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      staff_brand_roles: {
+        Row: {
+          brand_id: string
+          company_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          role: Database['public']['Enums']['staff_role']
+          staff_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          company_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          role: Database['public']['Enums']['staff_role']
+          staff_id: string
+        }
+        Update: {
+          brand_id?: string
+          company_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          role?: Database['public']['Enums']['staff_role']
+          staff_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'staff_brand_roles_brand_id_company_id_fkey'
+            columns: ['brand_id', 'company_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id', 'company_id']
+          },
+          {
+            foreignKeyName: 'staff_brand_roles_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'staff_brand_roles_staff_id_company_id_fkey'
+            columns: ['staff_id', 'company_id']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id', 'company_id']
+          },
+        ]
+      }
+      staff_permissions: {
+        Row: {
+          brand_id: string
+          company_id: string
+          granted_at: string
+          granted_by: string | null
+          id: string
+          permission: Database['public']['Enums']['staff_permission']
+          staff_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          company_id: string
+          granted_at?: string
+          granted_by?: string | null
+          id?: string
+          permission: Database['public']['Enums']['staff_permission']
+          staff_id: string
+        }
+        Update: {
+          brand_id?: string
+          company_id?: string
+          granted_at?: string
+          granted_by?: string | null
+          id?: string
+          permission?: Database['public']['Enums']['staff_permission']
+          staff_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'staff_permissions_brand_id_company_id_fkey'
+            columns: ['brand_id', 'company_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id', 'company_id']
+          },
+          {
+            foreignKeyName: 'staff_permissions_granted_by_fkey'
+            columns: ['granted_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'staff_permissions_staff_id_company_id_fkey'
+            columns: ['staff_id', 'company_id']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id', 'company_id']
+          },
+        ]
+      }
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      [_ in never]: never
+    }
+    Enums: {
+      location_kind: 'fabric_warehouse' | 'finished_goods_warehouse' | 'store'
+      staff_permission: 'view_cost' | 'edit_price' | 'void_transaction' | 'view_salary'
+      staff_role:
+        | 'admin'
+        | 'fabric_warehouse'
+        | 'cutting'
+        | 'sewing'
+        | 'finishing'
+        | 'cashier'
+        | 'distribution'
+        | 'finance'
+      staff_status: 'pending' | 'active' | 'closed'
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, 'public'>]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema['Tables'] &
+        DefaultSchema['Views'])
+    ? (DefaultSchema['Tables'] &
+        DefaultSchema['Views'])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema['Tables']
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
+    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema['Tables']
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
+    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema['Enums']
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
+    : never = never,
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
+    ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema['CompositeTypes']
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
+    : never = never,
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
+    ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  public: {
+    Enums: {
+      location_kind: ['fabric_warehouse', 'finished_goods_warehouse', 'store'],
+      staff_permission: ['view_cost', 'edit_price', 'void_transaction', 'view_salary'],
+      staff_role: [
+        'admin',
+        'fabric_warehouse',
+        'cutting',
+        'sewing',
+        'finishing',
+        'cashier',
+        'distribution',
+        'finance',
+      ],
+      staff_status: ['pending', 'active', 'closed'],
+    },
+  },
+} as const

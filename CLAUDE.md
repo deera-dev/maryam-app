@@ -12,8 +12,10 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 - Jalankan lokal: `pnpm dev`
 - Cek semua: `pnpm check` (tipe, Biome, tes, build)
 - Tes: `pnpm test`, `pnpm test:e2e`, `pnpm test:db`
+- Database lokal: `pnpm db:start`, ulang dari awal: `pnpm db:reset` (butuh Docker)
+- Deploy: otomatis dari branch `dev` dan `main`, lihat `docs/deploy.md`
 - Tipe database: `pnpm db:types`
-- Migrasi baru: `supabase migration new <name>`
+- Migrasi baru: `pnpm supabase migration new <name>`
 
 ## Peta folder
 - `src/app` router, layout, menu per peran
@@ -26,6 +28,7 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 
 ## Multi-brand
 - Semua tabel usaha wajib `brand_id NOT NULL` + RLS + indeks `brand_id` + `created_at`, `created_by`.
+- Tabel baru tertutup. Buka dengan `grant` per kolom di migrasi yang sama, kebijakan RLS memakai fungsi di skema `private`.
 - Tidak ada nama brand di kode. Beda perilaku lewat pengaturan atau saklar fitur di tabel brand.
 - Subdomain hanya memilih brand. Keamanan dari RLS.
 - Nomor dokumen dan kode model unik per brand. Ukuran dibaca dari tabel `sizes`.
@@ -51,7 +54,7 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 - Cari, filter, urutkan, dan halaman berjalan di database dengan indeks, bukan di browser.
 - Hapus master = arsip. Transaksi uang, stok, kasbon = batal dengan alasan.
 - TypeScript strict, tanpa `any`. Tipe database digenerate.
-- Satu file satu tugas, maksimal 200 baris.
+- Satu file satu tugas, maksimal 200 baris. Kecuali `messages.ts`, tipe hasil generate, dan migrasi.
 - Pakai ulang yang sudah ada.
 - Tanpa komentar di kode. Tanpa `console.log` dan kode mati.
 - Warna hanya lewat token tema.
@@ -139,6 +142,7 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 
 ## Git dan rilis
 - Branch: `main` (production), `dev`, `feat/<name>`, `fix/<name>`, `docs/<name>`. Judul commit dan PR bahasa Inggris, isi PR bahasa Indonesia untuk Denny.
+- `dev` memakai Supabase `maryam-app-dev`, `main` memakai `maryam-app-prod`. Setelan production tidak pernah dipasang di `dev` atau CI. Merge `dev` ke `main` hanya oleh Denny.
 - Merge hanya kalau tipe, lint, tes, tes RLS, build lolos. Squash merge.
 - Rilis ke main di luar jam sibuk toko, catat di `CHANGELOG.md`.
 - Setiap PR memperbarui docs kalau alur atau tabel berubah.

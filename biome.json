@@ -49,7 +49,7 @@
   },
   "overrides": [
     {
-      "includes": ["src/shared/messages.ts"],
+      "includes": ["src/shared/messages.ts", "src/lib/database.types.ts"],
       "linter": {
         "rules": {
           "style": {
