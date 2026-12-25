@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { expectToFit } from './accounts-helpers'
-import { addBrand, addCut, signInAsAdmin } from './brand-helpers'
+import { addBrand, addCut, addHandedInCard, signInAsAdmin } from './brand-helpers'
 
 test('an admin adds a worker with an account', async ({ page }, testInfo) => {
   await signInAsAdmin(page, addBrand())
@@ -126,4 +126,57 @@ test('an admin makes sewing cards, prints them and takes one back', async ({
     page.getByRole('list', { name: 'Kartu jahit' }).getByRole('listitem'),
   ).toHaveCount(2)
   await expectToFit(page, testInfo, 'sewing-cards')
+})
+
+test('an admin locks and pays the wages of the week', async ({ page }, testInfo) => {
+  const subdomain = addBrand()
+  addCut(subdomain)
+  addHandedInCard(subdomain)
+  await signInAsAdmin(page, subdomain)
+
+  await page.goto('/cash-advances/new')
+  await page.getByRole('button', { name: 'Pekerja' }).click()
+  await page.getByRole('button', { name: '29 · Dodi Contoh' }).click()
+  await page.getByLabel('Jumlah').fill('5000')
+  await expectToFit(page, testInfo, 'cash-advance-new')
+  await page.getByRole('button', { name: 'Simpan' }).click()
+  const advances = page.getByRole('list', { name: 'Kasbon' })
+  await expect(advances.getByRole('listitem')).toHaveCount(1)
+  await expectToFit(page, testInfo, 'cash-advances')
+  await advances.getByRole('link').click()
+  await expect(page.getByText('+ Rp 5.000')).toBeVisible()
+  await expectToFit(page, testInfo, 'cash-advance-book')
+
+  await page.goto('/pay-adjustments/new')
+  await page.getByRole('button', { name: 'Pekerja' }).click()
+  await page.getByRole('button', { name: '29 · Dodi Contoh' }).click()
+  await page.getByLabel('Jumlah').fill('1000')
+  await page.getByLabel('Alasan').fill('Bonus contoh')
+  await expectToFit(page, testInfo, 'pay-adjustment-new')
+  await page.getByRole('button', { name: 'Simpan' }).click()
+  await expect(page.getByText('Bonus contoh')).toBeVisible()
+  await expectToFit(page, testInfo, 'pay-adjustments')
+
+  await page.goto('/payroll')
+  await expect(page.getByText('Total untuk 1 pekerja')).toBeVisible()
+  await expectToFit(page, testInfo, 'payroll')
+  await page.getByRole('link', { name: /29 · Dodi Contoh/ }).click()
+  await page.getByLabel('Potong kasbon').fill('2000')
+  await page.getByRole('button', { name: 'Simpan potongan kasbon' }).click()
+  await expect(page.getByText('Rp 28.000')).toBeVisible()
+  await expectToFit(page, testInfo, 'payroll-line')
+  await page.goto('/payroll')
+  await page.getByRole('button', { name: 'Kunci upah minggu ini' }).click()
+  const lock = page.getByRole('dialog')
+  await expectToFit(page, testInfo, 'payroll-lock')
+  await lock.getByRole('button', { name: 'Kunci upah minggu ini' }).click()
+  await expect(page.getByText('Belum dibayar')).toBeVisible()
+  await page.getByRole('link', { name: /29 · Dodi Contoh/ }).click()
+  await expect(page.getByText(/^NT-/)).toBeVisible()
+  await expectToFit(page, testInfo, 'wage-slip')
+  await page.getByRole('button', { name: 'Tandai sudah dibayar' }).click()
+  await expectToFit(page, testInfo, 'wage-pay')
+  await page.getByRole('dialog').getByRole('button', { name: 'Sudah dibayar' }).click()
+  await expect(page.getByText(/^Dibayar .* dari Kas contoh/)).toBeVisible()
+  await expectToFit(page, testInfo, 'wage-slip-paid')
 })

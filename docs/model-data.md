@@ -127,6 +127,10 @@ Aturannya di `docs/keputusan/2026-12-25-pekerja-borongan.md` dan `docs/keputusan
 | `inspections` | `sewing_card_id`, `round`, `inspected_on`, `note` | Jahit, keuangan, admin, owner | `record_inspection`, `void_inspection`: jahit, admin, owner |
 | `inspection_items` | `inspection_id`, `sewing_card_item_id`, `outcome` (`passed`, `repair`, `rejected`), `reject_reason_id`, `quantity` | Jahit, keuangan, admin, owner | `record_inspection` |
 | `deduction_proposals` | `inspection_id`, `worker_id`, `quantity`, `amount`, `decision` (`pending`, `deduct`, `waive`) | Jahit, keuangan, admin, owner | `record_inspection`, `decide_deduction`: owner |
+| `wage_payments` | `worker_id`, `pays_on` (Sabtu), `document_number`, `sewing_wage`, `additions`, `deductions`, `repayment`, `new_advances`, `transfer_amount` (dihitung database), `balance_after`, rekening saat itu, `paid_on`, `cash_account_id` | Jahit, keuangan, admin, owner | `close_payroll`, `void_wage_payment`: jahit, admin, owner. `pay_wages`, `undo_wage_paid`: juga keuangan |
+| `cash_advance_movements` | `worker_id`, `kind` (`opening`, `advance`, `repayment`, `write_off`), `amount`, `occurred_on`, `cash_account_id` atau `wage_payment_id` | Jahit, keuangan, admin, owner | `record_cash_advance`, `void_cash_advance`: jahit, admin, owner (`opening` dan `write_off` hanya owner) |
+| `pay_adjustments` | `worker_id`, `direction` (`addition`, `deduction`), `amount`, `reason`, `wage_payment_id` | Jahit, keuangan, admin, owner | `record_pay_adjustment`, `void_pay_adjustment` |
+| `planned_repayments` | `worker_id`, `pays_on`, `amount` (potongan kasbon yang sudah dipilih sebelum minggunya dikunci) | Jahit, keuangan, admin, owner | `plan_repayment`: jahit, admin, owner |
 
 Jumlah kartu tidak disimpan, tapi dijumlah dari isinya. Isinya menunjuk hasil potong, jadi pcs per warna dan ukuran selalu terbaca. Aturannya di `docs/keputusan/2026-12-25-kartu-jahit.md`.
 
@@ -160,6 +164,9 @@ Jumlah kartu tidak disimpan, tapi dijumlah dari isinya. Isinya menunjuk hasil po
 | `record_cutting` (sudah dibuat) | product_models dengan kodenya, fabric_usages per lot, cutting_results |
 | `void_cutting` (sudah dibuat) | product_models ditandai batal, kain dan alatnya kembali ke sisa. Ditolak kalau sudah ada kartu jahitnya |
 | `issue_sewing_cards` (sudah dibuat) | sewing_cards satu per ikat dengan nomornya, sewing_card_items per warna, tingkat upah model |
+| `close_payroll` (sudah dibuat) | wage_payments satu per pekerja, tanda nota di kartu, tambahan, potongan, dan kasbon baru, cash_advance_movements untuk potongan kasbon |
+| `pay_wages` (sudah dibuat) | tanggal bayar di wage_payments, cash_movements keluar |
+| `record_cash_advance` (sudah dibuat) | cash_advance_movements, cash_movements kalau uangnya langsung dikasih |
 | `record_fabric_purchase` (sudah dibuat) | purchases, fabric_lots, cash_movements atau payables, nomor pembelian |
 | `record_supply_purchase` (sudah dibuat) | purchases, supply_lots, cash_movements atau payables, nomor pembelian |
 | `record_supply_usages` (sudah dibuat) | supply_usages satu baris per alat, supply_usage_lots per pembelian asal |

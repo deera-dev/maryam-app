@@ -41,6 +41,7 @@ type ListScreenProps<
   loadPage: (page: ListPage<Sort, FilterId>) => Promise<Row[]>
   empty: ReactNode
   action?: ReactNode
+  top?: ReactNode
   children: (row: Row) => ReactNode
 }
 
@@ -59,6 +60,7 @@ export function ListScreen<
   loadPage,
   empty,
   action,
+  top,
   children,
 }: ListScreenProps<Row, Sort, FilterId>) {
   const choices = useListChoices({
@@ -88,6 +90,7 @@ export function ListScreen<
       <div className="mb-5">
         <SearchField label={searchLabel} value={search} onChange={changeSearch} />
       </div>
+      {top}
       <div className="flex flex-wrap gap-2">
         <FilterSheet {...filterProps} />
         <SortSheet sorts={sorts} chosen={sort} onChange={choices.changeSort} />

@@ -1,0 +1,102 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useState } from 'react'
+import { toast } from 'sonner'
+import { useClient } from '@/lib/supabase'
+import { formatNumber, formatRupiah, today } from '@/shared/format'
+import { messages } from '@/shared/messages'
+import { refreshRecords } from '@/shared/records/refresh-records'
+import { inUse, useChoices } from '@/shared/records/use-choices'
+import { Button } from '@/shared/ui/button'
+import { FormError } from '@/shared/ui/form-error'
+import { FormField } from '@/shared/ui/form-field'
+import { SelectField } from '@/shared/ui/select-field'
+import { Sheet } from '@/shared/ui/sheet'
+import { payWages } from './payroll-requests'
+
+const texts = messages.payroll
+
+type Unpaid = { wage_payment_id: string | null; transfer_amount: number }
+
+export function PayWages({ lines }: { lines: Unpaid[] }) {
+  const title =
+    lines.length === 1
+      ? texts.pay
+      : texts.payAll.replace('{people}', formatNumber(lines.length))
+  return (
+    <Sheet
+      name="pay-wages"
+      title={title}
+      trigger={<Button className="sm:self-start">{title}</Button>}
+    >
+      {(close) => <PayForm lines={lines} onPaid={close} />}
+    </Sheet>
+  )
+}
+
+function PayForm({ lines, onPaid }: { lines: Unpaid[]; onPaid: () => void }) {
+  const client = useClient()
+  const queryClient = useQueryClient()
+  const accounts = useChoices('cash_accounts')
+  const choices = inUse(accounts.data)
+  const [chosen, setChosen] = useState('')
+  const [day, setDay] = useState(today())
+  const [isChecked, setChecked] = useState(false)
+  const account = chosen || (choices.length === 1 ? (choices[0]?.value ?? '') : '')
+  const isValid = account !== '' && day !== '' && day <= today()
+  const paying = useMutation({
+    mutationFn: () =>
+      payWages(client, {
+        wage_payment_ids: lines.flatMap(({ wage_payment_id: id }) => (id ? [id] : [])),
+        cash_account_id: account,
+        paid_on: day,
+      }),
+    onSuccess: () => {
+      onPaid()
+      toast(texts.paid)
+    },
+    onSettled: () => refreshRecords(queryClient),
+  })
+
+  return (
+    <form
+      noValidate
+      className="flex flex-col gap-5"
+      onSubmit={(event) => {
+        event.preventDefault()
+        setChecked(true)
+        if (isValid) paying.mutate()
+      }}
+    >
+      <p>
+        {texts.payBody.replace(
+          '{total}',
+          formatRupiah(lines.reduce((sum, line) => sum + line.transfer_amount, 0)),
+        )}
+      </p>
+      <SelectField
+        label={messages.purchase.cashAccount}
+        hint={
+          accounts.data && choices.length === 0
+            ? messages.purchase.noCashAccount
+            : undefined
+        }
+        error={isChecked && !account ? texts.checkAccount : undefined}
+        choices={[{ value: '', label: messages.form.choose }, ...choices]}
+        value={account}
+        onChange={({ target }) => setChosen(target.value)}
+      />
+      <FormField
+        label={texts.paidOn}
+        type="date"
+        max={today()}
+        error={isChecked && !(day && day <= today()) ? texts.checkDay : undefined}
+        value={day}
+        onChange={({ target }) => setDay(target.value)}
+      />
+      <FormError error={paying.error} />
+      <Button type="submit" pending={paying.isPending}>
+        {texts.markPaid}
+      </Button>
+    </form>
+  )
+}

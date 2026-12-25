@@ -11,6 +11,7 @@ import { HomePage } from './navigation/home-page'
 import { MenuPage } from './navigation/menu-page'
 import { HistoryPage, TaskPage } from './navigation/soon-page'
 import { ErrorPage, NotFoundPage } from './pages'
+import { payrollRoutes } from './payroll-routes'
 import { settingsRoutes } from './settings-routes'
 import { printCardsRoute, sewingRoutes } from './sewing-routes'
 import { rootRoute, shellRoute, signedInRoute } from './shell-routes'
@@ -89,6 +90,7 @@ const routeTree = rootRoute.addChildren([
       ...supplyRoutes,
       ...cuttingRoutes,
       ...sewingRoutes,
+      ...payrollRoutes,
       ...settingsRoutes,
     ]),
     printCardsRoute,

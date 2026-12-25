@@ -16,6 +16,7 @@ type WaitingKind = Database['public']['Enums']['waiting_kind']
 const waitingTasks: Record<WaitingKind, TaskId> = {
   staff_approval: 'approveStaff',
   deduction: 'deductions',
+  unpaid_wage: 'payWages',
 }
 
 export function WaitingWork() {

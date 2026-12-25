@@ -20,7 +20,7 @@ export function addBrand() {
     insert into public.document_prefixes (brand_id, document_type, prefix)
     select brand.id, document.type::public.document_type, document.prefix
     from brand
-    cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL'), ('sewing_card', 'KJ'))
+    cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL'), ('sewing_card', 'KJ'), ('cash_advance', 'KB'))
       as document (type, prefix)
   `)
   return subdomain
@@ -126,6 +126,29 @@ export function addCut(subdomain: string) {
     from model
     join public.fabric_colorways as colorways on colorways.brand_id = model.brand_id
     join public.sizes on sizes.brand_id = model.brand_id and sizes.name = 'Midi'
+  `)
+}
+
+export function addHandedInCard(subdomain: string) {
+  runSql(`
+    with model as (
+      select models.id, models.brand_id, results.id as cutting_result_id, results.size_id, workers.id as worker_id
+      from public.product_models as models
+      join public.brands on brands.id = models.brand_id and brands.subdomain = '${subdomain}'
+      join public.cutting_results as results on results.product_model_id = models.id
+      join public.workers on workers.brand_id = models.brand_id
+      limit 1
+    ), wages as (
+      insert into public.product_model_wages (brand_id, product_model_id, level)
+      select brand_id, id, 'medium' from model
+    ), card as (
+      insert into public.sewing_cards
+        (brand_id, number, product_model_id, size_id, taken_on, worker_id, wage_rate, handed_in_on, handed_in_at)
+      select brand_id, 'KJ-2612-9001', id, size_id, '2026-12-20', worker_id, 2400, '2026-12-21', now() from model
+      returning id, brand_id
+    )
+    insert into public.sewing_card_items (brand_id, sewing_card_id, cutting_result_id, quantity)
+    select card.brand_id, card.id, model.cutting_result_id, 10 from card join model using (brand_id)
   `)
 }
 
