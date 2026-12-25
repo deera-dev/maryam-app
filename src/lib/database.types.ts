@@ -451,6 +451,64 @@ export type Database = {
           },
         ]
       }
+      problem_reports: {
+        Row: {
+          app_version: string | null
+          brand_id: string
+          created_at: string
+          created_by: string
+          description: string
+          device: string | null
+          error_log_id: string | null
+          id: string
+          screen: string | null
+          source: Database['public']['Enums']['problem_report_source']
+          status: Database['public']['Enums']['problem_report_status']
+        }
+        ComputedFields: never
+        Insert: {
+          app_version?: string | null
+          brand_id: string
+          created_at?: string
+          created_by?: string
+          description: string
+          device?: string | null
+          error_log_id?: string | null
+          id?: string
+          screen?: string | null
+          source?: Database['public']['Enums']['problem_report_source']
+          status?: Database['public']['Enums']['problem_report_status']
+        }
+        Update: {
+          app_version?: string | null
+          brand_id?: string
+          created_at?: string
+          created_by?: string
+          description?: string
+          device?: string | null
+          error_log_id?: string | null
+          id?: string
+          screen?: string | null
+          source?: Database['public']['Enums']['problem_report_source']
+          status?: Database['public']['Enums']['problem_report_status']
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'problem_reports_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'problem_reports_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       sizes: {
         Row: {
           archived_at: string | null
@@ -726,6 +784,15 @@ export type Database = {
         }
         Returns: string
       }
+      report_problem: {
+        Args: {
+          brand_id: string
+          description: string
+          error_log_id?: string
+          screen: string
+        }
+        Returns: string
+      }
       save_draft: {
         Args: { content?: Json; draft_id: string; editing_key: string }
         Returns: string
@@ -754,6 +821,8 @@ export type Database = {
         | 'delete'
       document_type: 'delivery_note' | 'receipt' | 'payment_slip'
       location_kind: 'fabric_warehouse' | 'finished_goods_warehouse' | 'store'
+      problem_report_source: 'app' | 'whatsapp' | 'daily_lead'
+      problem_report_status: 'new' | 'in_progress' | 'done'
       staff_permission: 'view_cost' | 'edit_price' | 'void_transaction' | 'view_salary'
       staff_role:
         | 'admin'
@@ -893,6 +962,8 @@ export const Constants = {
       ],
       document_type: ['delivery_note', 'receipt', 'payment_slip'],
       location_kind: ['fabric_warehouse', 'finished_goods_warehouse', 'store'],
+      problem_report_source: ['app', 'whatsapp', 'daily_lead'],
+      problem_report_status: ['new', 'in_progress', 'done'],
       staff_permission: ['view_cost', 'edit_price', 'void_transaction', 'view_salary'],
       staff_role: [
         'admin',

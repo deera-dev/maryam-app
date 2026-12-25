@@ -91,6 +91,8 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Ambil alih | `take_over` | Melanjutkan draf yang sedang diisi orang lain |
 | Mulai baru | `discard` | Membuang draf dan mulai dari formulir kosong |
 | Catatan error | `error_log` | Error aplikasi yang digabung per pesan dan layar, tanpa data pribadi |
+| Laporan masalah | `problem_report` | Laporan staf kalau aplikasi bermasalah. Sumbernya aplikasi, WhatsApp, atau PJ harian |
+| Baru / Dikerjakan / Selesai | `new` / `in_progress` / `done` | Status laporan masalah |
 
 ## Nama folder fitur
 
