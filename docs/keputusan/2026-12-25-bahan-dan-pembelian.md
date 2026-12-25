@@ -29,6 +29,16 @@ Sebelumnya setiap seri warna dicatat sebagai bahan sendiri dengan singkatan send
 - Tunai menulis kas keluar, tempo menulis utang, dalam transaksi yang sama.
 - Jumlah boleh diisi dalam yard, meter, atau cm. Harga selalu per yard atau per panel. Yard dibulatkan dua angka di belakang koma, lalu dikalikan harga.
 - Pembelian yang salah dibatalkan, lalu dicatat ulang. Tidak ada tombol ubah.
+- Setelah kainnya dipilih, supplier, cara bayar, akun kas, dan harga terisi dari pembelian terakhir kain itu, dan bisa diganti. Total dihitung database selagi mengetik.
+
+## Bagian layar yang dipakai ulang
+
+| Bagian | Isi |
+|---|---|
+| `src/shared/purchases/` | Tanggal, tunai atau tempo, akun kas, jatuh tempo, catatan, dan aturannya |
+| `src/shared/list/picker-field.tsx` | Memilih satu data dari daftar panjang lewat pencarian |
+| `src/shared/ui/money-field.tsx` | Isian rupiah dengan titik ribuan |
+| `src/features/purchases/` | Halaman satu pembelian dan pembatalannya, untuk bahan dan alat |
 
 ## Membatalkan
 

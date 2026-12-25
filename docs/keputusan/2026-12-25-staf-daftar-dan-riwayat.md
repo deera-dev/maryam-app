@@ -45,7 +45,7 @@ Pakai `ListScreen` dari `src/shared/list/list-screen.tsx`. Contoh lengkapnya `sr
 |---|---|
 | `screen` | Nama layar, kunci untuk mengingat pilihan |
 | `sorts` | Teks tiap urutan. Yang pertama jadi pilihan awal |
-| `filters` | Daftar filter: `id`, `label`, `options` |
+| `filters` | Daftar filter: `id`, `label`, `options`, dan `isDates` untuk tanggal |
 | `queryKey` | Kunci cache, selalu memuat brand |
 | `loadPage` | Memanggil RPC dengan `search`, `sort`, `chosen`, `after_id`, `page_size` |
 | `children` | Tampilan satu baris |
@@ -53,7 +53,7 @@ Pakai `ListScreen` dari `src/shared/list/list-screen.tsx`. Contoh lengkapnya `sr
 - Alamat halamannya memakai `validateSearch: readListSearch`, karena kata yang dicari ada di alamat. Kembali dari detail tidak mengulang pencarian.
 - **[Default]** Pilihan filter dan urutan diingat di HP itu, terpisah untuk tiap staf dan tiap layar. Kata yang dicari tidak diingat. Pilihan lain: disimpan di database supaya ikut pindah HP. Tidak dipakai, karena daftarnya jadi menunggu pilihan itu dimuat dulu.
 - Baris berikutnya dimuat sebelum ujung daftar terlihat. Tombol Tampilkan lagi tetap ada untuk yang memakai pembaca layar atau kalau muatnya gagal.
-- Filter tanggal belum ada. Ditambahkan di `list-tools.tsx` saat modul pertama membutuhkannya.
+- Filter tanggal: beri `isDates: true` dan `options` kosong. Pilihannya berisi tanggal awal dan akhir, salah satunya boleh kosong. Contohnya `src/features/fabrics/fabric-lots-page.tsx`.
 
 ## Riwayat
 

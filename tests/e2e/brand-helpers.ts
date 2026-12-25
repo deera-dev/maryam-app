@@ -52,3 +52,21 @@ export function addMaterials(subdomain: string) {
     select brand.id, color.name from brand cross join unnest(array['Hitam', 'Putih']) as color (name)
   `)
 }
+
+export function addFabric(subdomain: string) {
+  addMaterials(subdomain)
+  runSql(`
+    with brand as (select id from public.brands where subdomain = '${subdomain}'),
+    fabric as (
+      insert into public.fabrics (brand_id, supplier_id, fabric_type_id, vendor_code, name, short_code, unit)
+      select brand.id, suppliers.id, fabric_types.id, 'MJF 256', 'Wolfis', 'WLF', 'yard'
+      from brand
+      join public.suppliers on suppliers.brand_id = brand.id
+      join public.fabric_types on fabric_types.brand_id = brand.id
+      returning id, brand_id
+    )
+    insert into public.fabric_colorways (brand_id, fabric_id, color_id, code)
+    select fabric.brand_id, fabric.id, colors.id, case colors.name when 'Hitam' then '1' else '2' end
+    from fabric join public.colors on colors.brand_id = fabric.brand_id
+  `)
+}

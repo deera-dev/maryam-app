@@ -27,6 +27,16 @@ export function formatRupiah(value: number) {
   return `${value < 0 ? '-' : ''}Rp ${formatNumber(Math.abs(value))}`
 }
 
+const isoDayFormat = new Intl.DateTimeFormat('en-CA', { timeZone })
+
+export function today() {
+  return isoDayFormat.format(new Date())
+}
+
+export function formatTime(value: string) {
+  return timeFormat.format(new Date(value))
+}
+
 export function formatDay(value: string) {
   return dayFormat.format(new Date(value))
 }

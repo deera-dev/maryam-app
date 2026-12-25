@@ -3,6 +3,7 @@ import { messages } from '@/shared/messages'
 import { Button } from '@/shared/ui/button'
 import { ChoiceChips } from '@/shared/ui/choice-chips'
 import { Sheet } from '@/shared/ui/sheet'
+import { DateRange, describeDates } from './date-range'
 import type { ChosenFilters, ListFilter } from './use-list-choices'
 
 type FilterProps<FilterId extends string> = {
@@ -18,7 +19,11 @@ export function FilterSheet<FilterId extends string>({
   onChange,
   onClear,
 }: FilterProps<FilterId>) {
-  const amount = filters.reduce((total, { id }) => total + chosen[id].length, 0)
+  const amount = filters.reduce(
+    (total, { id, isDates }) =>
+      total + (isDates ? 1 : chosen[id].length) * Number(chosen[id].length > 0),
+    0,
+  )
   return (
     <Sheet
       name="list-filter"
@@ -33,15 +38,24 @@ export function FilterSheet<FilterId extends string>({
     >
       {(close) => (
         <>
-          {filters.map(({ id, label, options }) => (
-            <ChoiceChips
-              key={id}
-              label={label}
-              options={options}
-              chosen={chosen[id]}
-              onChange={(values) => onChange(id, values)}
-            />
-          ))}
+          {filters.map(({ id, label, options, isDates }) =>
+            isDates ? (
+              <DateRange
+                key={id}
+                label={label}
+                chosen={chosen[id]}
+                onChange={(values) => onChange(id, values)}
+              />
+            ) : (
+              <ChoiceChips
+                key={id}
+                label={label}
+                options={options}
+                chosen={chosen[id]}
+                onChange={(values) => onChange(id, values)}
+              />
+            ),
+          )}
           <Button onClick={close}>{messages.list.show}</Button>
           {amount > 0 ? (
             <Button variant="outline" onClick={onClear}>
@@ -111,27 +125,29 @@ export function ActiveFilters<FilterId extends string>({
   onChange,
   onClear,
 }: FilterProps<FilterId>) {
-  const active = filters.flatMap(({ id, options }) =>
-    options
+  const active = filters.flatMap(({ id, options, isDates }) => {
+    if (isDates) {
+      const label = describeDates(chosen[id])
+      return label ? [{ id, value: 'dates', label, rest: [] }] : []
+    }
+    return options
       .filter(({ value }) => chosen[id].includes(value))
-      .map(({ value, label }) => ({ id, value, label })),
-  )
+      .map(({ value, label }) => {
+        const rest = chosen[id].filter((other) => other !== value)
+        return { id, value, label, rest }
+      })
+  })
   if (active.length === 0) return null
   return (
     <div className="flex flex-wrap items-center gap-2">
-      {active.map(({ id, value, label }) => (
+      {active.map(({ id, value, label, rest }) => (
         <Button
           key={`${id}:${value}`}
           variant="outline"
           size="sm"
           className="max-w-full shrink bg-field font-semibold"
           aria-label={messages.list.removeFilter.replace('{name}', label)}
-          onClick={() =>
-            onChange(
-              id,
-              chosen[id].filter((other) => other !== value),
-            )
-          }
+          onClick={() => onChange(id, rest)}
         >
           <span className="min-w-0 truncate">{label}</span>
           <X aria-hidden className="size-5 shrink-0" />

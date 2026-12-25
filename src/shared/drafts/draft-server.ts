@@ -12,6 +12,7 @@ export type FormName =
   | 'color'
   | 'supply_type'
   | 'fabric'
+  | 'fabric_purchase'
 export type DraftContent = Record<string, string>
 export type DraftTarget = {
   brandId: string
