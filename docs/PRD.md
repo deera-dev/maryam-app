@@ -423,7 +423,7 @@ Dipakai: gudang dan admin order. Minggu 6.
 - Kirim ke toko dengan pola serah terima: gudang menekan **Kirim** dan surat jalan dibuat, toko menekan **Terima**. Stok tercatat per lokasi. **[Default]** selama barang di jalan, stok tercatat di status "Dikirim" dan belum masuk toko.
 - Pesanan wilayah (reseller) dan online, dengan status Baru, Dikemas, Dikirim, Diterima. Pesanan bisa per seri atau satuan, sama seperti kasir.
 - **[Default]** Pembayaran pesanan dicatat sebagai kas masuk saat dibayar. Stok berkurang saat pesanan dikirim.
-- **[Default]** Kalau toko menerima jumlah berbeda dengan surat jalan, selisih dicatat dengan alasan dan muncul di Menunggu admin.
+- **[Default]** Kalau toko menerima jumlah berbeda dengan surat jalan, selisih dicatat dengan alasan dan muncul di Menunggu admin. Admin memilih barangnya ternyata masih di pengirim atau memang tidak ada.
 
 Selesai kalau stok gudang dan toko ikut berubah dengan benar dan surat jalan PDF keluar.
 

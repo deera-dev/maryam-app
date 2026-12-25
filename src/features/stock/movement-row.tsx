@@ -34,6 +34,17 @@ function SourceLink({ movement, children }: SourceLinkProps) {
       </Link>
     )
   }
+  if (source_type === 'delivery_note') {
+    return (
+      <Link
+        to="/deliveries/$deliveryId"
+        params={{ deliveryId: source_id }}
+        className={rowClasses}
+      >
+        {children}
+      </Link>
+    )
+  }
   return <div className="flex min-h-21 items-center gap-3.5 py-3">{children}</div>
 }
 

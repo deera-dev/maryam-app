@@ -18,6 +18,8 @@ const waitingTasks: Record<WaitingKind, TaskId> = {
   deduction: 'deductions',
   unpaid_wage: 'payWages',
   stock_count: 'stockCounts',
+  incoming_delivery: 'deliveries',
+  delivery_difference: 'deliveries',
 }
 
 export function WaitingWork() {

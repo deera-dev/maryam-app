@@ -33,7 +33,7 @@ const defaults = {
   },
   brands: [sampleBrand()] as StaffBrand[],
   waiting: [] as {
-    kind: 'staff_approval' | 'stock_count'
+    kind: 'staff_approval' | 'stock_count' | 'incoming_delivery' | 'delivery_difference'
     amount: number
   }[],
   signIn: { status: 200, error: '' },

@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useClient } from '@/lib/supabase'
 import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
+import { messages } from '@/shared/messages'
 import { inUse } from '@/shared/records/use-choices'
 import { useStockLocations } from './use-stock-locations'
 
@@ -21,7 +22,12 @@ export function useKeptLocations() {
       return data.map(({ location_id }) => location_id)
     },
   })
-  return inUse(locations.data).filter(
+  const choices = inUse(locations.data).filter(
     ({ value }) => keepsAll || own.data?.includes(value),
   )
+  const isLoaded = locations.data && (keepsAll || own.data)
+  return {
+    choices,
+    hint: isLoaded && choices.length === 0 ? messages.location.noneKept : undefined,
+  }
 }

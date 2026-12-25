@@ -15,7 +15,7 @@ import { stockReaders } from '@/shared/stock/stock-roles'
 import { Tabs } from '@/shared/ui/tabs'
 import { MovementRow } from './movement-row'
 import { StockPlaces } from './stock-places'
-import { getProductStock, listStockMovements } from './stock-requests'
+import { countInTransit, getProductStock, listStockMovements } from './stock-requests'
 
 const texts = messages.stock
 
@@ -33,6 +33,10 @@ function OpenStock() {
   const stock = useQuery({
     queryKey: ['stock', 'model', modelId],
     queryFn: () => getProductStock(client, modelId),
+  })
+  const inTransit = useQuery({
+    queryKey: ['stock', 'in-transit', modelId],
+    queryFn: () => countInTransit(client, modelId),
   })
   const back = <BackLink to="/stock">{texts.title}</BackLink>
 
@@ -52,6 +56,9 @@ function OpenStock() {
       <ScreenHeader title={code} isRecord back={back}>
         <p>{`${main_fabric_name} · ${messages.productModel.period} ${period_name}`}</p>
         <p className="font-bold">{`${formatPieces(quantity)} · ${formatSets(set_count)}`}</p>
+        {inTransit.data ? (
+          <p>{texts.inTransit.replace('{pieces}', formatPieces(inTransit.data))}</p>
+        ) : null}
       </ScreenHeader>
       <Tabs
         tabs={[
