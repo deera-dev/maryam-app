@@ -39,3 +39,16 @@ Enter hanya memilih kalau yang cocok tinggal satu. Kalau lebih, Enter pindah ke 
 
 - Batas potongannya tetap sama: paling banyak sebesar sisa kasbon dan upah minggu itu.
 - Yang disimpan hanya angka yang diubah. Kalau di tengah jalan gagal, yang sudah tersimpan tetap tersimpan dan sisanya masih ada di isian.
+
+## Surat jalan, potong, dan Menunggu
+| Kerjaan | Sebelum | Sekarang |
+|---|---|---|
+| Kirim barang, lokasi | Pilih Dari dan Ke setiap kali | Terisi dari kiriman terakhir, atau dari satu-satunya lokasi yang dipegang |
+| Kirim barang, banyak kode | Tiap kode: buka daftar, cari, pilih, lalu Isi semua yang ada | Pilih semua kodenya dalam sekali buka, lalu satu tombol mengisi semuanya |
+| Alat yang dipakai | Tiap alat: buka daftar, cari, pilih | Pilih semuanya dalam sekali buka |
+| Tukang potong | Selalu dipilih | Terisi sendiri kalau tukang potongnya cuma satu |
+| Tekan yang di Menunggu | Membuka semua daftar, yang menunggu dicari sendiri | Hanya yang menunggu yang tampil |
+
+- Lokasi terakhir diingat per staf di perangkat itu. Lokasi yang sudah diarsip tidak ikut.
+- Kalau tukang potongnya lebih dari satu, tidak ditebak, karena inisialnya masuk ke kode model.
+- Saringan dari Menunggu hanya berlaku saat itu, dan tidak mengubah saringan yang diingat sebelum ada yang mengubahnya.

@@ -14,8 +14,13 @@ export type ChosenFilters<FilterId extends string> = Record<FilterId, string[]>
 
 type Kept = { sort?: unknown; filters?: Record<string, unknown> }
 
-export function readListSearch(search: Record<string, unknown>): { q?: string } {
-  return search.q ? { q: String(search.q) } : {}
+type ListSearch = { q?: string; status?: string }
+
+export function readListSearch({ q, status }: Record<string, unknown>): ListSearch {
+  return {
+    ...(q ? { q: String(q) } : {}),
+    ...(typeof status === 'string' ? { status } : {}),
+  }
 }
 
 const dateValue = /^$|^\d{4}-\d{2}-\d{2}$/
@@ -53,11 +58,14 @@ export function useListChoices<Sort extends string, FilterId extends string>({
   const key = `maryam-list:${username}:${screen}`
   const [kept, setKept] = useState(() => readKept(key))
   const navigate = useNavigate()
-  const { q: search = '' }: { q?: string } = useSearch({ strict: false })
+  const { q: search = '', status }: ListSearch = useSearch({ strict: false })
+  const asked: Record<string, unknown> | undefined = status
+    ? { statuses: [status] }
+    : kept.filters
 
   const sort = sorts.find((option) => option === kept.sort) ?? sorts[0]
   const chosen = Object.fromEntries(
-    filters.map((filter) => [filter.id, keepKnown(filter, kept.filters?.[filter.id])]),
+    filters.map((filter) => [filter.id, keepKnown(filter, asked?.[filter.id])]),
   ) as ChosenFilters<FilterId>
 
   function keep(next: Kept) {
@@ -65,15 +73,27 @@ export function useListChoices<Sort extends string, FilterId extends string>({
     setKept(next)
   }
 
+  function keepFilters(filters: Kept['filters']) {
+    keep({ ...kept, filters: filters ?? {} })
+    if (!status) return
+    navigate({
+      to: '.',
+      search: readListSearch({ q: search }),
+      state: true,
+      replace: true,
+      resetScroll: false,
+    })
+  }
+
   const changeSearch = useCallback(
     (next: string) =>
       navigate({
         to: '.',
-        search: readListSearch({ q: next }),
+        search: readListSearch({ q: next, status }),
         replace: true,
         resetScroll: false,
       }),
-    [navigate],
+    [navigate, status],
   )
 
   return {
@@ -83,7 +103,7 @@ export function useListChoices<Sort extends string, FilterId extends string>({
     changeSearch,
     changeSort: (next: Sort) => keep({ ...kept, sort: next }),
     changeFilter: (id: FilterId, values: string[]) =>
-      keep({ ...kept, filters: { ...chosen, [id]: values } }),
-    clearFilters: () => keep({ ...kept, filters: {} }),
+      keepFilters({ ...chosen, [id]: values }),
+    clearFilters: () => keepFilters({}),
   }
 }

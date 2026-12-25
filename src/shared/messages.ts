@@ -1351,6 +1351,7 @@ export const messages = {
     available: 'Ada {amount}',
     onlyHas: 'Hanya ada {amount}',
     sendAll: 'Isi semua yang ada',
+    sendEverything: 'Isi semua kode dengan yang ada',
     empty: 'Belum ada surat jalan.',
     search: 'Cari nomor surat jalan atau kode model',
     route: '{from} ke {to}',
