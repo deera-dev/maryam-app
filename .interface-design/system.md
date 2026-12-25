@@ -80,6 +80,7 @@ Pilihan nyala atau mati memakai kelas `toggle` pada kotak centang biasa.
 - `DraftForm`: dipakai semua formulir data. Satu baris di atas untuk draf (Mulai baru, Ambil alih), `SaveBar` di bawah, lalu keterangan draf. `total` menaruh angka di dalam `SaveBar`.
 - `ListScreen`: semua daftar. Kotak cari, Filter, Urutkan, label filter, muat bertahap, dan hasil kosong sudah di dalamnya. `isGrid` menampilkannya sebagai kotak dua kolom, dipakai Produk.
 - `RecordTable`: tampilan tabel dari `ListScreen` dan `RecordRows`, dipasang lewat `table`. Lebar 56 rem ke atas jadi tabel biasa, di bawahnya nama satu baris penuh dan angka 2 sampai 3 kolom.
+- `EntryTable`: isian banyak baris di dalam `DraftForm` dengan `isWide`. Mulai 1280 px jadi tabel, di bawahnya kartu bertumpuk. `MissingPanel` untuk nama yang belum ada di daftar.
 - `ChoiceChips`: pilih beberapa dari sedikit pilihan, turun baris kalau tidak muat. `Tabs`: 2 sampai 4 tab pendek.
 - `RecordHistory`: isi tab Riwayat di setiap halaman detail.
 - `LoadingPage` untuk halaman, `Loading` untuk bagian halaman, `RouteProgress` untuk pindah halaman. Semuanya baru terlihat setelah 300 milidetik.

@@ -126,6 +126,7 @@ export function EditedForm<Values extends DraftContent, Output>(
   return (
     <FormBody
       onSubmit={form.handleSubmit(() => submit.mutate())}
+      isWide={props.isWide}
       disabled={submit.isPending || discard.isPending}
       bar={
         <>
