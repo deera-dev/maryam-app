@@ -10,7 +10,7 @@ import { ScreenMessage } from '@/shared/screen-message'
 import { useBrandColor } from '@/shared/theme/use-brand-color'
 import { Button } from '@/shared/ui/button'
 import { idleMinutes, loadAccount } from './account-requests'
-import { useCurrentBrand } from './current-brand'
+import { brandToOpen } from './brand'
 import { useIdle } from './idle'
 import { PasswordForm } from './password-form'
 import { useSession } from './session'
@@ -80,7 +80,7 @@ function AccountStatus({ userId }: { userId: string }) {
 type ActiveAccountProps = { username: string; brands: StaffBrand[] }
 
 function ActiveAccount({ username, brands }: ActiveAccountProps) {
-  const { brand, chooseBrand } = useCurrentBrand(brands)
+  const brand = brandToOpen(brands, window.location.hostname)
   useBrandColor(brand?.primary_color ?? null)
 
   if (useIdle(idleMinutes(brands))) return <IdleAccount />
@@ -96,7 +96,7 @@ function ActiveAccount({ username, brands }: ActiveAccountProps) {
     )
   }
   return (
-    <CurrentStaffProvider value={{ username, brand, brands, chooseBrand }}>
+    <CurrentStaffProvider value={{ username, brand }}>
       <Outlet />
     </CurrentStaffProvider>
   )

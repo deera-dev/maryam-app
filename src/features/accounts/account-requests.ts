@@ -2,6 +2,7 @@ import type { z } from 'zod'
 import { callFunction } from '@/lib/call-function'
 import type { AppClient } from '@/lib/supabase'
 import type { StaffBrand } from '@/shared/current-staff'
+import { brandToJoin } from './brand'
 import type { ownPasswordRules, signInRules, signUpRules } from './form-rules'
 
 type SessionTokens = { access_token: string; refresh_token: string }
@@ -24,7 +25,7 @@ export function signUp(client: AppClient, request: z.infer<typeof signUpRules>) 
   return callFunction(client, 'sign-up', {
     username: request.username,
     password: request.password,
-    brand_subdomain: request.brandSubdomain,
+    brand_subdomain: brandToJoin(window.location.hostname),
   })
 }
 

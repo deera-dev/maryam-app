@@ -95,7 +95,6 @@ export const messages = {
     passwordHint: 'Paling sedikit 8 huruf atau angka.',
     showPassword: 'Lihat kata sandi',
     hidePassword: 'Tutup kata sandi',
-    brand: 'Brand',
   },
   check: {
     username: 'Isi 3 sampai 30 huruf kecil, angka, titik, atau garis bawah.',
