@@ -7,7 +7,7 @@ Staf gudang, penjahit, dan kasir yang jarang memakai aplikasi, memegang HP satu 
 
 ## Bentuk
 - **Kain satin membuka setiap layar.** `ScreenHeader` menggambar kain berwarna brand selebar layar dengan sudut bawah membulat 40 px. `holdsSearch` memanjangkan kainnya sampai ke belakang kotak cari.
-- **Beranda:** tugas pertama perannya jadi `MainTask`, kartu putih besar di atas kain. Sisanya `TaskTile`, dua kolom di HP, semuanya kain satin. Terang dan gelapnya bergantian supaya tidak rata.
+- **Beranda:** tugas pertama perannya jadi `MainTask`, kartu `main` besar di atas kain. Sisanya `TaskTile`, dua kolom di HP, semuanya kain satin. Lipatannya berbeda-beda supaya tidak rata.
 - **Isi ada di panel.** Kelas `panel`: latar `card`, sudut 28 px, bayangan `shadow-card`. Daftar data memakai satu kartu per baris (`cardListClasses`, `cardClasses`). Menu pengaturan memakai satu panel dengan garis tipis. Jangan menaruh panel di dalam panel.
 - **Bayangan:** `shadow-card` untuk panel, `shadow-raised` untuk yang melayang: menu bawah, tombol tambah, dan bar Simpan.
 - **Sudut:** panel `rounded-card` (28 px), isian `rounded-control` (22 px), tombol, tab, dan label status `rounded-full`.
@@ -32,24 +32,37 @@ Tulisan minimal 16 px. Satu-satunya pengecualian label di bar bawah, 14 px.
 ## Warna
 Semua dari token di `src/app/styles.css` dan `brand-colors.css`, terang dan gelap sekaligus lewat `light-dark()`. `brandTheme()` menghitung semuanya dari satu warna brand dan menggantinya saat brand berganti. Warna yang ditulis langsung ditolak tes.
 
-- `satin`: kain dan yang sedang dipilih. `satin-deep`: kain yang lebih gelap, dan tulisan di tombol putih. `on-satin`: putih di atasnya.
+Mode terang lembut: kain pink muda, tulisan merah tua, dan satu tombol utama rose. Mode gelap pekat, tulisannya putih. Keputusan Denny, 25 Desember 2026: `docs/keputusan/2026-12-25-terang-lembut.md`.
+
+- `satin`: kain besar (atas layar, bar Simpan, panel total, layar kosong). `tile`: kain yang lebih muda untuk kotak tugas dan singkatan di daftar. Tulisan di atas keduanya `on-satin`, ikonnya `satin-icon`.
+- `action`: tombol utama. `main` dan `on-main`: tombol di atas kain, rose di mode terang dan putih di mode gelap.
+- `chosen` dan `on-chosen`: pilihan yang aktif di atas `wash`. `current-page`: menu bawah yang aktif. `picked`: `ChoiceChips` yang dicentang.
+- `accent`: warna polos dari tombol utama. `bar`: warna bar browser. `satin-deep`: bayangan, dan tulisan di atas `paper`.
 - `primary`: tulisan dan ikon berwarna brand di atas panel. Jangan dipakai sebagai latar tombol, karena di mode gelap warnanya muda.
 - `card`: latar panel dan isian. `wash`: tombol kedua, latar tab, baris yang disorot, dan skeleton.
 - `field-border`: garis isian, supaya terlihat di layar yang redup.
 - `foreground`, `muted-foreground`, `destructive`, `border`.
 - `paper`: putih di kedua mode, untuk kode yang dipindai, struk, dan foto produk.
 
-Kelas `satin` ada di `src/app/satin.css`. Selalu pasang bersama warna latarnya, `satin bg-satin`. Kainnya hanya menggelapkan warna itu, jadi kontras tulisannya tidak pernah lebih rendah dari warna latarnya.
+Kelas kain ada di `src/app/satin.css`, dan warna latarnya hanya benar kalau dipasang bersama kelasnya:
 
-Warna bawaan brand adalah pink dari logo Maryam, `#be638a`. `brandTheme()` menggelapkannya untuk kain, jadi yang tampil di layar lebih pekat dari di logo.
+| Untuk | Kelas |
+|---|---|
+| Kain besar | `satin bg-satin` |
+| Kotak kecil dari kain | `satin bg-tile tile-lift` |
+| Tombol utama | `satin action`, atau cukup `Button` |
+
+Jangan memakai `bg-satin`, `bg-tile`, atau `bg-on-satin` sendirian, dan jangan menganggap tulisan di atas kain selalu putih. Tes menghitung kontras di lipatan paling gelap dan paling terang, untuk tujuh warna brand di kedua mode.
+
+Warna bawaan brand adalah pink dari logo Maryam, `#be638a`. `brandTheme()` memudakannya untuk mode terang dan memekatkannya untuk mode gelap.
 
 ## Logo
-`MaryamMark` (`src/shared/brand/maryam-mark.tsx`) menggambar tiga kelopak logo dengan `currentColor`, jadi putih di atas kain dan hitam di cetakan. Tampil di samping nama aplikasi, dan besar transparan di layar masuk dan daftar lewat `withMark`. Warna aslinya, pink dan hijau toska, hanya di ikon aplikasi (`public/`).
+`MaryamMark` (`src/shared/brand/maryam-mark.tsx`) menggambar tiga kelopak logo dengan `currentColor`, jadi `satin-icon` di atas kain dan hitam di cetakan. Tampil di samping nama aplikasi, dan besar transparan di layar masuk dan daftar lewat `withMark`. Warna aslinya, pink dan hijau toska, hanya di ikon aplikasi (`public/`).
 
 Pilihan nyala atau mati memakai kelas `toggle` pada kotak centang biasa.
 
 ## Tombol
-- Utama: satu per layar, tinggi 60 px, kain satin. Di daftar, tombol tambah melayang di kanan bawah. Di formulir, `SaveBar` menempel di bawah.
+- Utama: satu per layar, tinggi 60 px, kelas `action`. Di daftar, tombol tambah melayang di kanan bawah. Di formulir, `SaveBar` menempel di bawah.
 - Menutup atau membuang: `destructive`, hanya di lembar konfirmasi.
 - Di atas kain: `onSatin` untuk tombol, `back` untuk kembali.
 - Kedua: `outline`. Pindah halaman: `link`.

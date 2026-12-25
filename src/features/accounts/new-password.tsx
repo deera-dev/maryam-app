@@ -11,6 +11,7 @@ import { FormField } from '@/shared/ui/form-field'
 import { useRulesForm } from '@/shared/use-rules-form'
 import { AccountForm } from './account-form'
 import { signIn } from './account-requests'
+import { BackToSignIn } from './back-to-sign-in'
 import { newPasswordRules } from './form-rules'
 import { finishPasswordRequest, type Ticket } from './password-request'
 
@@ -35,7 +36,12 @@ export function NewPassword({ ticket, onForget }: NewPasswordProps) {
   })
 
   return (
-    <ScreenMessage withMark title={text.approvedTitle} body={text.approvedBody}>
+    <ScreenMessage
+      withMark
+      back={<BackToSignIn />}
+      title={text.approvedTitle}
+      body={text.approvedBody}
+    >
       <AccountForm onSubmit={form.handleSubmit(({ next }) => save.mutate(next))}>
         <input
           type="text"

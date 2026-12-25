@@ -15,7 +15,7 @@ const roleTasks: Record<StaffRole, TaskId[]> = {
     'productModels',
   ],
   cutting: ['recordCutting', 'productModels', 'handToSewing'],
-  sewing: ['handToTailor', 'receiveSewing', 'payWages', 'workers'],
+  sewing: ['handToTailor', 'receiveSewing', 'sewingCards', 'payWages', 'workers'],
   finishing: ['receiveSewing', 'recordFinishing', 'handToWarehouse'],
   cashier: ['sell', 'takeReturn', 'closeCash', 'stock', 'stockCounts'],
   distribution: [
@@ -47,7 +47,14 @@ const taskGroups: [GroupId, TaskId[]][] = [
   ['production', ['recordCutting', 'productModels', 'modelCosts', 'handToSewing']],
   [
     'sewing',
-    ['handToTailor', 'receiveSewing', 'recordFinishing', 'handToWarehouse', 'workers'],
+    [
+      'handToTailor',
+      'receiveSewing',
+      'sewingCards',
+      'recordFinishing',
+      'handToWarehouse',
+      'workers',
+    ],
   ],
   ['store', ['sell', 'takeReturn', 'closeCash', 'shipGoods', 'newOrder']],
   ['stock', ['stock', 'stockMovements', 'openingStock', 'stockCounts']],

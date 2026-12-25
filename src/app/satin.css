@@ -1,9 +1,27 @@
 @utility satin {
-  --icon-mark: var(--satin-deep);
-  background-image: url("./satin.webp");
-  background-size: max(100%, 68rem) auto;
-  background-blend-mode: multiply;
-  color: var(--on-satin);
+  --icon-mark: var(--satin-mark);
+  background-image:
+    linear-gradient(
+      var(--cloth-lift, var(--satin-lift)),
+      var(--cloth-lift, var(--satin-lift))
+    ),
+    url("./satin.webp");
+  background-size:
+    auto,
+    max(100%, 68rem) auto;
+  background-blend-mode: screen, multiply;
+  color: var(--cloth-ink, var(--on-satin));
+}
+
+@utility tile-lift {
+  --cloth-lift: var(--tile-lift);
+}
+
+@utility action {
+  --cloth-lift: var(--action-lift);
+  --cloth-ink: var(--paper);
+  --icon-mark: var(--accent);
+  background-color: var(--action);
 }
 
 @utility panel {
@@ -66,11 +84,11 @@
 
   &:checked {
     border-color: transparent;
-    background: var(--satin);
+    background: var(--accent);
   }
 
   &:checked::before {
-    background: var(--on-satin);
+    background: var(--paper);
     translate: 1.25rem -50%;
   }
 

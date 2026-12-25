@@ -1,0 +1,97 @@
+import { screen, waitFor, within } from '@testing-library/react'
+import { afterEach, expect, it, vi } from 'vitest'
+import { openSewing } from '../../../tests/fake-sewing'
+
+afterEach(() => vi.unstubAllGlobals())
+
+const typeNumber = async (user: ReturnType<typeof openSewing>['user'], text: string) => {
+  await user.type(await screen.findByLabelText('Nomor kartu'), text)
+  await user.click(screen.getByRole('button', { name: 'Buka kartu' }))
+}
+
+it('takes a card back by its number and is ready for the next', async () => {
+  const { server, user } = openSewing('/sewing/scan')
+  expect(await screen.findByText(/Kamera tidak bisa dipakai di sini/)).toBeVisible()
+  await typeNumber(user, '12')
+  expect(screen.getByLabelText('Nomor kartu')).toHaveAccessibleDescription(
+    'Tulis nomor kartu yang lengkap, misal 2612-0042.',
+  )
+  await user.clear(screen.getByLabelText('Nomor kartu'))
+  await typeNumber(user, 'kj 2612 0001')
+
+  await user.click(await screen.findByRole('button', { name: 'Catat setor' }))
+  expect(screen.getByLabelText('Penjahit')).toHaveAccessibleDescription(
+    'Pilih penjahitnya dulu.',
+  )
+  await user.click(screen.getByLabelText('Penjahit'))
+  await user.click(await screen.findByRole('button', { name: '29 · Sari' }))
+  await user.click(screen.getByRole('checkbox', { name: 'Belum selesai semua' }))
+  await user.type(screen.getByLabelText('Yang belum disetor'), 'Dua lengan')
+  await user.click(screen.getByRole('button', { name: 'Catat setor' }))
+
+  expect(await screen.findByText('Setoran dicatat')).toBeVisible()
+  expect(server.lastBody('hand_in_sewing_card')).toMatchObject({
+    sewing_card_id: 'first',
+    worker_id: 'sari',
+    sewing_workshop_id: null,
+    is_incomplete: true,
+    incomplete_note: 'Dua lengan',
+  })
+  expect(await screen.findByLabelText('Nomor kartu')).toHaveValue('')
+})
+
+it('says a card came back already, completes it and undoes it', async () => {
+  const { server, user } = openSewing('/sewing/scan')
+  server.state.answers['POST /rest/v1/rpc/hand_in_sewing_card']?.(
+    { is_incomplete: true, incomplete_note: 'Dua lengan' } as never,
+    new URLSearchParams(),
+  )
+  await typeNumber(user, '2612-0001')
+  expect(await screen.findByText(/^Tanggal setor .*29 · Sari$/)).toBeVisible()
+  expect(screen.queryByRole('button', { name: 'Catat setor' })).not.toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Tandai tuntas' }))
+  expect(await screen.findByText('Kartu ditandai tuntas')).toBeVisible()
+  await waitFor(() =>
+    expect(screen.queryByRole('button', { name: 'Tandai tuntas' })).toBeNull(),
+  )
+
+  await user.click(screen.getByRole('button', { name: 'Batalkan setoran' }))
+  const sheet = within(await screen.findByRole('dialog', { name: 'Batalkan setoran' }))
+  await user.type(sheet.getByLabelText('Alasan'), 'Salah scan')
+  await user.click(sheet.getByRole('button', { name: 'Batalkan setoran' }))
+  expect(await screen.findByRole('button', { name: 'Catat setor' })).toBeVisible()
+  expect(server.lastBody('undo_sewing_card_hand_in')).toMatchObject({
+    reason: 'Salah scan',
+  })
+})
+
+it('says when a card does not exist', async () => {
+  const { user } = openSewing('/sewing/scan')
+  await typeNumber(user, '2612-9999')
+  expect(await screen.findByText('Kartu 2612-9999 tidak ditemukan.')).toBeVisible()
+  await user.click(screen.getByRole('button', { name: 'Scan kartu lain' }))
+  expect(await screen.findByLabelText('Nomor kartu')).toBeVisible()
+})
+
+it('reads the code through the camera', async () => {
+  const stop = vi.fn()
+  const texts = ['https://example.com', 'KJ-2612-0001']
+  class FakeDetector {
+    static getSupportedFormats = async () => ['qr_code']
+    detect = async () => [{ rawValue: texts.length > 1 ? texts.shift() : texts[0] }]
+  }
+  vi.stubGlobal('BarcodeDetector', FakeDetector)
+  vi.stubGlobal('navigator', {
+    ...window.navigator,
+    userAgent: window.navigator.userAgent,
+    onLine: true,
+    mediaDevices: { getUserMedia: async () => ({ getTracks: () => [{ stop }] }) },
+  })
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
+  vi.spyOn(HTMLMediaElement.prototype, 'readyState', 'get').mockReturnValue(4)
+
+  openSewing('/sewing/scan')
+  expect(await screen.findByText('QR ini bukan kartu jahit.')).toBeVisible()
+  expect(await screen.findByRole('region', { name: 'KJ-2612-0001' })).toBeVisible()
+  await waitFor(() => expect(stop).toHaveBeenCalled())
+})

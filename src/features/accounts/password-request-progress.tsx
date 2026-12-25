@@ -4,6 +4,7 @@ import { messages } from '@/shared/messages'
 import { ScreenMessage } from '@/shared/screen-message'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
+import { BackToSignIn } from './back-to-sign-in'
 import { NewPassword } from './new-password'
 import { checkPasswordRequest, type Ticket } from './password-request'
 
@@ -48,7 +49,12 @@ export function PasswordRequestProgress({
     )
   }
   return (
-    <ScreenMessage withMark title={text.waitingTitle} body={text.waitingBody}>
+    <ScreenMessage
+      withMark
+      back={<BackToSignIn />}
+      title={text.waitingTitle}
+      body={text.waitingBody}
+    >
       <dl className="panel flex w-full max-w-sm flex-col gap-1 p-5">
         <dt className="font-semibold">{text.code}</dt>
         <dd className="title text-6xl tracking-[0.2em]">{ticket.code}</dd>
@@ -72,7 +78,7 @@ type EndedRequestProps = { title: string; body: string; onForget: () => void }
 
 function EndedRequest({ title, body, onForget }: EndedRequestProps) {
   return (
-    <ScreenMessage withMark title={title} body={body}>
+    <ScreenMessage withMark back={<BackToSignIn />} title={title} body={body}>
       <Button onClick={onForget}>{text.again}</Button>
     </ScreenMessage>
   )

@@ -44,7 +44,10 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Ukuran | `size` | Midi, midi jumbo, standar, jumbo (daftar per brand) |
 | Penjahit | `worker` dengan `does_sewing` | Orang yang menjahit potongan, biasanya di luar |
 | Serahkan / Terima | `hand_over` / `receive` | Dua tekan saat barang pindah tahap |
-| Setor | `sewing_submission` | Penjahit mengembalikan barang yang sudah dijahit |
+| Kartu jahit | `sewing_card` | Kartu ber-QR untuk satu ikat barang yang dijahit. Bukti serah terima ke penjahit |
+| Ikat | `bundle` | Tumpukan potongan satu ukuran yang dibawa satu penjahit. Satu ikat satu kartu |
+| Setor | `hand_in` | Penjahit mengembalikan barang yang sudah dijahit |
+| Belum tuntas | `is_incomplete` | Kartu yang sudah disetor tapi sebagian barangnya menyusul |
 | Reject | `reject` | Barang gagal cek, dicatat dengan alasan |
 | Salah jahit | `is_sewing_fault = true` | Penyebab reject dari penjahit. Yang rusak permanen bisa dipotong dari upah kalau owner setuju |
 | Bukan salah jahit | `is_sewing_fault = false` | Penyebab reject dari kain atau potongan. Tidak dipotong dari upah |

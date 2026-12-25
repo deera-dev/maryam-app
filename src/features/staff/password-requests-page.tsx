@@ -41,6 +41,7 @@ export function PasswordRequestsPage() {
       screen="password-requests"
       icon="lock"
       title={text.title}
+      back={<BackToList />}
       searchLabel={text.search}
       sorts={text.sorts}
       filters={[

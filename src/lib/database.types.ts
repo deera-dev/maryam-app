@@ -1347,6 +1347,59 @@ export type Database = {
           },
         ]
       }
+      product_model_wages: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          level: Database['public']['Enums']['wage_level']
+          own_wage: number | null
+          product_model_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          level: Database['public']['Enums']['wage_level']
+          own_wage?: number | null
+          product_model_id: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          level?: Database['public']['Enums']['wage_level']
+          own_wage?: number | null
+          product_model_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'product_model_wages_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'product_model_wages_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'product_model_wages_product_model_id_brand_id_fkey'
+            columns: ['product_model_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_models'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
       product_models: {
         Row: {
           archived_at: string | null
@@ -1539,6 +1592,196 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id']
+          },
+        ]
+      }
+      sewing_card_items: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          cutting_result_id: string
+          id: string
+          quantity: number
+          sewing_card_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          cutting_result_id: string
+          id?: string
+          quantity: number
+          sewing_card_id: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          cutting_result_id?: string
+          id?: string
+          quantity?: number
+          sewing_card_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'sewing_card_items_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sewing_card_items_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sewing_card_items_cutting_result_id_brand_id_fkey'
+            columns: ['cutting_result_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'cutting_results'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'sewing_card_items_sewing_card_id_brand_id_fkey'
+            columns: ['sewing_card_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'sewing_cards'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      sewing_cards: {
+        Row: {
+          brand_id: string
+          completed_on: string | null
+          created_at: string
+          created_by: string | null
+          handed_in_at: string | null
+          handed_in_by: string | null
+          handed_in_on: string | null
+          id: string
+          incomplete_note: string | null
+          is_incomplete: boolean
+          number: string
+          print_count: number
+          product_model_id: string
+          sewing_workshop_id: string | null
+          size_id: string
+          taken_on: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+          wage_rate: number
+          worker_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          completed_on?: string | null
+          created_at?: string
+          created_by?: string | null
+          handed_in_at?: string | null
+          handed_in_by?: string | null
+          handed_in_on?: string | null
+          id?: string
+          incomplete_note?: string | null
+          is_incomplete?: boolean
+          number: string
+          print_count?: number
+          product_model_id: string
+          sewing_workshop_id?: string | null
+          size_id: string
+          taken_on: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+          wage_rate: number
+          worker_id?: string | null
+        }
+        Update: {
+          brand_id?: string
+          completed_on?: string | null
+          created_at?: string
+          created_by?: string | null
+          handed_in_at?: string | null
+          handed_in_by?: string | null
+          handed_in_on?: string | null
+          id?: string
+          incomplete_note?: string | null
+          is_incomplete?: boolean
+          number?: string
+          print_count?: number
+          product_model_id?: string
+          sewing_workshop_id?: string | null
+          size_id?: string
+          taken_on?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+          wage_rate?: number
+          worker_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'sewing_cards_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sewing_cards_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sewing_cards_handed_in_by_fkey'
+            columns: ['handed_in_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sewing_cards_product_model_id_brand_id_fkey'
+            columns: ['product_model_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_models'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'sewing_cards_sewing_workshop_id_brand_id_fkey'
+            columns: ['sewing_workshop_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'sewing_workshops'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'sewing_cards_size_id_brand_id_fkey'
+            columns: ['size_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'sizes'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'sewing_cards_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sewing_cards_worker_id_brand_id_fkey'
+            columns: ['worker_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'workers'
+            referencedColumns: ['id', 'brand_id']
           },
         ]
       }
@@ -2767,6 +3010,7 @@ export type Database = {
         Returns: Database['public']['Enums']['password_request_status']
       }
       close_staff: { Args: { reason?: string; staff_id: string }; Returns: undefined }
+      complete_sewing_card: { Args: { sewing_card_id: string }; Returns: undefined }
       discard_draft: { Args: { draft_id: string; editing_key: string }; Returns: string }
       end_password_requests: { Args: { user_id: string }; Returns: undefined }
       find_similar_workers: {
@@ -2831,6 +3075,20 @@ export type Database = {
           cash_account_id: string
           payment: Database['public']['Enums']['purchase_payment']
           supplier_id: string
+        }[]
+      }
+      get_model_to_sew: {
+        Args: { product_model_id: string }
+        Returns: {
+          at_sewers: number
+          code: string
+          cut_on: string
+          handed_in: number
+          id: string
+          own_wage: number
+          pieces: number
+          sizes: Json
+          wage_level: Database['public']['Enums']['wage_level']
         }[]
       }
       get_opening_stock: {
@@ -2921,6 +3179,38 @@ export type Database = {
           voided_by_name: string
         }[]
       }
+      get_sewing_card: {
+        Args: { sewing_card_id: string }
+        Returns: {
+          colors: Json
+          completed_on: string
+          created_at: string
+          created_by_name: string
+          cutter_name: string
+          handed_in_at: string
+          handed_in_by_name: string
+          handed_in_on: string
+          id: string
+          incomplete_note: string
+          maker_code: string
+          maker_name: string
+          model_code: string
+          number: string
+          print_count: number
+          product_model_id: string
+          quantity: number
+          sewing_workshop_id: string
+          size_name: string
+          status: Database['public']['Enums']['sewing_card_status']
+          taken_on: string
+          void_reason: string
+          voided_at: string
+          voided_by_name: string
+          wage_level: Database['public']['Enums']['wage_level']
+          wage_rate: number
+          worker_id: string
+        }[]
+      }
       get_staff: {
         Args: { brand_id: string; staff_id: string }
         Returns: {
@@ -2969,6 +3259,31 @@ export type Database = {
         Returns: {
           level: Database['public']['Enums']['supply_level']
           remaining: number
+        }[]
+      }
+      hand_in_sewing_card: {
+        Args: {
+          handed_in_on: string
+          incomplete_note?: string
+          is_incomplete?: boolean
+          sewing_card_id: string
+          sewing_workshop_id: string
+          worker_id: string
+        }
+        Returns: undefined
+      }
+      issue_sewing_cards: {
+        Args: {
+          cards: Json
+          draft_id?: string
+          editing_key?: string
+          product_model_id: string
+          taken_on: string
+          wage_level: Database['public']['Enums']['wage_level']
+        }
+        Returns: {
+          id: string
+          number: string
         }[]
       }
       leave_draft: {
@@ -3110,6 +3425,24 @@ export type Database = {
           size_name: string
         }[]
       }
+      list_models_to_sew: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_uncarded?: boolean
+          page_size?: number
+          search?: string
+        }
+        Returns: {
+          at_sewers: number
+          code: string
+          cut_on: string
+          handed_in: number
+          id: string
+          pieces: number
+          uncarded: number
+        }[]
+      }
       list_names: {
         Args: {
           after_id?: string
@@ -3211,6 +3544,59 @@ export type Database = {
           reason: string
           source_table: string
           staff_name: string
+        }[]
+      }
+      list_sewing_cards: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          handed_in_from?: string
+          handed_in_until?: string
+          only_product_model_id?: string
+          only_size_ids?: string[]
+          only_statuses?: Database['public']['Enums']['sewing_card_status'][]
+          only_worker_ids?: string[]
+          only_workshop_ids?: string[]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['sewing_card_sort']
+          taken_from?: string
+          taken_until?: string
+        }
+        Returns: {
+          days_out: number
+          handed_in_on: string
+          id: string
+          maker_code: string
+          maker_name: string
+          model_code: string
+          number: string
+          quantity: number
+          size_name: string
+          status: Database['public']['Enums']['sewing_card_status']
+          taken_on: string
+        }[]
+      }
+      list_sewing_cards_to_print: {
+        Args: {
+          only_product_model_id?: string
+          only_sewing_card_id?: string
+          only_unprinted?: boolean
+        }
+        Returns: {
+          colors: Json
+          cutter_name: string
+          id: string
+          maker_code: string
+          maker_name: string
+          model_code: string
+          number: string
+          period_label: string
+          print_count: number
+          quantity: number
+          size_name: string
+          taken_on: string
+          wage_level: Database['public']['Enums']['wage_level']
         }[]
       }
       list_sewing_workshops: {
@@ -3630,6 +4016,10 @@ export type Database = {
         }
         Returns: string
       }
+      record_sewing_card_prints: {
+        Args: { sewing_card_ids: string[] }
+        Returns: undefined
+      }
       record_supply_purchase: {
         Args: {
           brand_id: string
@@ -3757,6 +4147,16 @@ export type Database = {
           kind: Database['public']['Enums']['location_kind']
           location_id: string
           name: string
+        }
+        Returns: undefined
+      }
+      save_model_wage: {
+        Args: {
+          draft_id?: string
+          editing_key?: string
+          level: Database['public']['Enums']['wage_level']
+          own_wage: number
+          product_model_id: string
         }
         Returns: undefined
       }
@@ -3891,6 +4291,10 @@ export type Database = {
         Args: { archived: boolean; product_model_id: string }
         Returns: undefined
       }
+      set_sewing_card_maker: {
+        Args: { sewing_card_id: string; sewing_workshop_id: string; worker_id: string }
+        Returns: undefined
+      }
       set_sewing_workshop_archived: {
         Args: { archived: boolean; sewing_workshop_id: string }
         Returns: undefined
@@ -3946,6 +4350,10 @@ export type Database = {
       }
       suggest_initials: { Args: { brand_id: string; name: string }; Returns: string }
       suggest_short_code: { Args: { brand_id: string; name: string }; Returns: string }
+      undo_sewing_card_hand_in: {
+        Args: { reason: string; sewing_card_id: string }
+        Returns: undefined
+      }
       use_password_request: { Args: { token: string }; Returns: string }
       void_cutting: {
         Args: { product_model_id: string; reason: string }
@@ -3956,6 +4364,10 @@ export type Database = {
         Returns: undefined
       }
       void_purchase: { Args: { purchase_id: string; reason: string }; Returns: undefined }
+      void_sewing_card: {
+        Args: { reason: string; sewing_card_id: string }
+        Returns: undefined
+      }
       void_stock_count: {
         Args: { reason: string; stock_count_id: string }
         Returns: undefined
@@ -3981,6 +4393,7 @@ export type Database = {
         | 'receipt'
         | 'payment_slip'
         | 'purchase'
+        | 'sewing_card'
         | 'stock_count'
       fabric_sort: 'code' | 'name' | 'stock' | 'last_purchase'
       fabric_unit: 'yard' | 'panel'
@@ -4002,6 +4415,8 @@ export type Database = {
       purchase_sort: 'newest' | 'oldest' | 'quantity' | 'price'
       purchase_status: 'kept' | 'voided'
       quantity_unit: 'yard' | 'meter' | 'centimeter' | 'panel'
+      sewing_card_sort: 'newest' | 'oldest' | 'model' | 'last_handed_in'
+      sewing_card_status: 'at_sewer' | 'incomplete' | 'handed_in' | 'voided'
       sign_up_answer: 'allowed' | 'too_many_attempts' | 'unknown_brand' | 'username_taken'
       size_sort: 'place' | 'name'
       staff_permission: 'view_cost' | 'edit_price' | 'void_transaction' | 'view_salary'
@@ -4166,6 +4581,7 @@ export const Constants = {
         'receipt',
         'payment_slip',
         'purchase',
+        'sewing_card',
         'stock_count',
       ],
       fabric_sort: ['code', 'name', 'stock', 'last_purchase'],
@@ -4188,6 +4604,8 @@ export const Constants = {
       purchase_sort: ['newest', 'oldest', 'quantity', 'price'],
       purchase_status: ['kept', 'voided'],
       quantity_unit: ['yard', 'meter', 'centimeter', 'panel'],
+      sewing_card_sort: ['newest', 'oldest', 'model', 'last_handed_in'],
+      sewing_card_status: ['at_sewer', 'incomplete', 'handed_in', 'voided'],
       sign_up_answer: ['allowed', 'too_many_attempts', 'unknown_brand', 'username_taken'],
       size_sort: ['place', 'name'],
       staff_permission: ['view_cost', 'edit_price', 'void_transaction', 'view_salary'],
