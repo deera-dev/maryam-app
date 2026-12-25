@@ -100,6 +100,10 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 - Draf ikut dicatat per sesi mengisi. Kata sandi dan kode tidak dicatat.
 - Data asli usaha tidak boleh masuk repo, seed, tes, atau contoh.
 
+## Kerja cepat
+- Patokan semua layar: memudahkan dan mempercepat pekerjaan. Makin sedikit langkah dan ketikan, makin bagus. Tujuh aturannya di `docs/tampilan-dan-teks.md` bagian Kerja cepat.
+- PR layar baru menyebut jumlah tekan dan ketik dari menu sampai tersimpan, juga untuk catatan berikutnya.
+
 ## Desain
 - Ikuti `.interface-design/system.md` dan `docs/tampilan-dan-teks.md`.
 - Sebelum PR yang mengubah tampilan: Impeccable (critique, audit, polish) dan web-design-guidelines.

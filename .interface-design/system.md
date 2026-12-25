@@ -68,6 +68,11 @@ Pilihan nyala atau mati memakai kelas `toggle` pada kotak centang biasa.
 - Kedua: `outline`. Pindah halaman: `link`.
 - Yang sedang memproses menampilkan putaran kecil dan tidak bisa ditekan lagi.
 
+## Kerja cepat
+Patokan Denny: aplikasi ini untuk memudahkan dan mempercepat pekerjaan. Tujuh aturannya di `docs/tampilan-dan-teks.md` bagian Kerja cepat. Yang sudah ada di komponen:
+- `DraftForm`: Enter pindah isian, Ctrl + Enter menyimpan, dan Catat lagi setelah simpan. Tautan dengan `state={{ comesBack: true }}` membuat formulir tujuannya kembali ke layar asal setelah simpan.
+- `PickerField`: di laptop kotak carinya langsung siap diketik, Enter memilih kalau yang cocok tinggal satu, dan panah pindah baris. `picked` membuat lembarnya tetap terbuka untuk memilih beberapa sekaligus.
+
 ## Komponen dasar
 - `ScreenHeader`: judul semua layar. `isRecord` untuk halaman detail.
 - `EmptyList`: layar kosong, dengan ikon isinya. `TotalPanel`: jumlah uang yang paling penting di layar itu.

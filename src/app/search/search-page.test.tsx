@@ -155,14 +155,19 @@ it('works from the keyboard on a laptop', async () => {
   const user = openApp('/account')
   await screen.findByRole('heading', { name: 'Akun' })
   await user.keyboard('{Control>}k{/Control}')
-  await user.type(await field(), 'produk')
-  await screen.findByRole('link', { name: 'W-002-VCS' })
-  await user.keyboard('{Enter}')
-  expect(document.activeElement).toHaveAttribute('href', '/products')
+  await user.type(await field(), 'produk{Enter}')
+  await waitFor(() => expect(document.activeElement).toHaveAttribute('href', '/products'))
   await user.keyboard('{ArrowDown}{ArrowUp}{ArrowUp}')
   expect(await field()).toHaveFocus()
   await user.keyboard('{ArrowUp}{Control>}k{/Control}x')
   expect(await field()).toHaveValue('x')
+})
+
+it('opens the only result with one Enter', async () => {
+  fakeSearch(() => [sampleRecord({ kind: 'supplier', id: 's1', title: 'Toko Contoh' })])
+  const user = openApp('/search')
+  await user.type(await field(), 'contoh{Enter}')
+  await waitFor(() => expect(user.history.location.pathname).toBe('/suppliers/s1'))
 })
 
 it('opens the sheet of a setting straight away', async () => {

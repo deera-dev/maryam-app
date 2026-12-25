@@ -15,7 +15,12 @@ import { openFeatures } from './features'
 import { findFeatures } from './find-features'
 import { FoundRecords } from './found-records'
 import { searchEverything } from './search-requests'
-import { focusSearch, moveThroughResults, searchFieldId } from './use-search-keys'
+import {
+  focusSearch,
+  moveThroughResults,
+  searchFieldId,
+  useFirstResult,
+} from './use-search-keys'
 import { dropFillers } from './words'
 
 const texts = messages.search
@@ -49,6 +54,7 @@ export function SearchPage() {
     queryFn: () => searchEverything(client, brand.id, search),
     placeholderData: keepPreviousData,
   })
+  const { area, wantFirst } = useFirstResult(q, !records.isFetching)
   const open = openFeatures(brand, isDeveloper)
   const features = findFeatures(open, q)
   const shortcuts = homeShortcuts(brand).flatMap(
@@ -57,7 +63,7 @@ export function SearchPage() {
 
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: arrow keys only move the focus between real links
-    <div className="flex flex-col gap-5 pb-6" onKeyDown={moveThroughResults}>
+    <div ref={area} className="flex flex-col gap-5 pb-6" onKeyDown={moveThroughResults}>
       <ScreenHeader title={texts.title} holdsSearch />
       <div className="mb-3">
         <SearchField
@@ -65,6 +71,7 @@ export function SearchPage() {
           label={texts.label}
           value={q}
           onChange={changeSearch}
+          onEnter={wantFirst}
         />
       </div>
       {search === '' ? (

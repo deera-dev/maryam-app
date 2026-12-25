@@ -4,7 +4,7 @@
 
 **Yang dibuat:** halaman Cari (`/search`), satu kotak untuk semua data yang punya halaman dan semua fitur.
 
-- **Dari mana saja:** tombol Cari di bar bawah (HP) dan di atas menu samping (laptop), atau Ctrl+K. Di laptop hasilnya bisa dipilih dengan tombol panah dan Enter.
+- **Dari mana saja:** tombol Cari di bar bawah (HP) dan di atas menu samping (laptop), atau Ctrl+K. Enter langsung membuka kalau hasilnya tinggal satu, kalau lebih pindah ke hasil pertama. Tombol panah untuk pindah baris.
 - **Fitur:** halaman dan aksi, misal Terima bahan, Tambah pekerja, Ganti kata sandi. Bisa ditemukan lewat kata lain, misal "gajian" untuk Bayar upah atau "kain datang" untuk Terima bahan. Kata lainnya ada di `messages.search`.
 - **Data:** produk, serahkan ke penjahit, kartu jahit, pekerja, kasbon, nota upah, bahan, pembelian, alat, supplier, surat jalan, opname, stok awal, staf, dan semua daftar di Pengaturan.
 - **Cara mengetik:** sebagian kata, tanpa garis (`w002`), dan beberapa kata sekaligus. Semua kata harus cocok. Nama jenisnya ikut dihitung, jadi "kasbon dodi" langsung ke kasbon Dodi.

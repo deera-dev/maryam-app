@@ -1,5 +1,6 @@
 import { Search } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { focusOnLaptop } from '@/shared/laptop'
 
 const pauseMilliseconds = 300
 
@@ -8,9 +9,12 @@ type SearchFieldProps = {
   label: string
   value: string
   onChange: (value: string) => void
+  startsHere?: boolean
+  onEnter?: () => void
 }
 
-export function SearchField({ id, label, value, onChange }: SearchFieldProps) {
+export function SearchField(props: SearchFieldProps) {
+  const { id, label, value, onChange, startsHere = false, onEnter } = props
   const [typed, setTyped] = useState(value)
   const [applied, setApplied] = useState(value)
 
@@ -34,6 +38,7 @@ export function SearchField({ id, label, value, onChange }: SearchFieldProps) {
       />
       <input
         id={id}
+        ref={startsHere ? focusOnLaptop : undefined}
         type="search"
         aria-label={label}
         placeholder={label}
@@ -43,6 +48,11 @@ export function SearchField({ id, label, value, onChange }: SearchFieldProps) {
         className="h-15 w-full min-w-0 rounded-full bg-card pr-5 pl-14 font-semibold text-lg shadow-card outline-none focus-visible:ring-[3px] focus-visible:ring-primary"
         value={typed}
         onChange={(event) => setTyped(event.target.value)}
+        onKeyDown={({ key, nativeEvent }) => {
+          if (key !== 'Enter' || nativeEvent.isComposing) return
+          if (typed.trim() !== value) onChange(typed.trim())
+          onEnter?.()
+        }}
       />
     </div>
   )

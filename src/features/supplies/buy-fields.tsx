@@ -49,7 +49,9 @@ export function BuyFields(props: { form: UseFormReturn<BuyInput, unknown, BuyOut
       />
       {chosen ? null : (
         <Button asChild variant="link" size="inline" className="self-start">
-          <Link to="/supplies/new">{texts.newSupply}</Link>
+          <Link to="/supplies/new" state={{ comesBack: true }}>
+            {texts.newSupply}
+          </Link>
         </Button>
       )}
       <FormField

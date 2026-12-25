@@ -73,7 +73,9 @@ export function ReceiveFields({ form }: { form: ReceiveForm }) {
         </>
       ) : (
         <Button asChild variant="link" size="inline" className="self-start">
-          <Link to="/fabrics/new">{texts.newFabric}</Link>
+          <Link to="/fabrics/new" state={{ comesBack: true }}>
+            {texts.newFabric}
+          </Link>
         </Button>
       )}
       <ChoiceField

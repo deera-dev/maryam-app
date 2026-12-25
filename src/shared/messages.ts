@@ -332,6 +332,7 @@ export const messages = {
     removeFilter: 'Hapus filter {name}',
     nothing: 'Tidak ada yang cocok',
     more: 'Tampilkan lagi',
+    finishPicking: 'Selesai, {amount} dipilih',
     from: 'Dari tanggal',
     until: 'Sampai tanggal',
     since: 'Sejak {date}',
@@ -472,7 +473,13 @@ export const messages = {
     passwordRequested: 'Minta kata sandi baru',
     passwordRequest: 'Permintaan kata sandi baru',
   },
-  form: { save: 'Simpan', saved: 'Tersimpan', choose: 'Pilih' },
+  form: {
+    save: 'Simpan',
+    saved: 'Tersimpan',
+    choose: 'Pilih',
+    again: 'Catat lagi',
+    keys: 'Enter pindah ke isian berikutnya. Ctrl + Enter langsung simpan.',
+  },
   profile: {
     title: 'Profil',
     fullName: 'Nama lengkap',
