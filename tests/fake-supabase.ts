@@ -32,7 +32,10 @@ const defaults = {
     must_change_password: false,
   },
   brands: [sampleBrand()] as StaffBrand[],
-  waiting: [] as { kind: 'staff_approval'; amount: number }[],
+  waiting: [] as {
+    kind: 'staff_approval' | 'stock_count'
+    amount: number
+  }[],
   signIn: { status: 200, error: '' },
   signUp: { status: 201, error: '' },
   changePassword: { status: 200, error: '' },

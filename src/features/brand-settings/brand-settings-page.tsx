@@ -28,6 +28,7 @@ const labels = {
   receipt_prefix: texts.receipt,
   payment_slip_prefix: texts.paymentSlip,
   purchase_prefix: texts.purchase,
+  stock_count_prefix: texts.stockCount,
 }
 
 const prefixes = [
@@ -35,6 +36,7 @@ const prefixes = [
   'receipt_prefix',
   'payment_slip_prefix',
   'purchase_prefix',
+  'stock_count_prefix',
 ] as const
 
 const idleChoices = Object.entries(texts.idleChoices)
