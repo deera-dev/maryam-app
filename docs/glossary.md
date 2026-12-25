@@ -12,9 +12,9 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | PJ harian | - | Penanggung jawab harian dari tim om |
 | Hari dipakai | `go_live` | Hari aplikasi mulai dipakai untuk kerja harian dengan data asli |
 | Supplier / vendor | `supplier` | Penjual bahan |
-| Kode vendor | `vendor_code` | Kode bahan dari supplier, misal `MJF 256 / 2`. `/ 2` = seri warna atau motif |
+| Kode vendor | `vendor_code` | Kode bahan dari supplier, misal `MJF 256`. Nomor serinya (`/ 2`) dicatat per warna |
 | Jenis bahan | `fabric_type` | Motif, polos, puring, brukat, dan lainnya |
-| Singkatan bahan | `fabric.short_code` | 3 huruf per bahan untuk kode model, misal VCS |
+| Singkatan bahan | `fabric.short_code` | 3 huruf per bahan untuk kode model, misal VCS. Sama untuk semua warnanya |
 | Puring | `lining` | Kain lapisan dalam |
 | Brukat | `lace` | Kain renda |
 | Yard | `yard` | Satuan panjang kain. 1 yard = 91,44 cm |
@@ -24,7 +24,8 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Riwayat | `history`, tabel `audit_log` | Catatan lengkap setiap perubahan data: sebelum, sesudah, siapa, kapan, alasan, pemberi izin |
 | Periode | `fiscal_period` | Satu putaran nomor kode model, dari tutup buku ke tutup buku berikutnya (setahun). Misal Periode 2027 |
 | Tutup buku | `year_end_closing` | Penutupan pembukuan tahunan. Nomor kode model dimulai lagi dari 001 |
-| Lot / pembelian | `fabric_lot` | Satu kali pembelian bahan dengan harga sendiri |
+| Pembelian | `purchase` | Satu kali belanja bahan atau alat ke satu supplier, dengan nomor `BL-2612-0001` |
+| Lot | `fabric_lot` | Satu warna dari satu pembelian bahan, dengan kode, sisa, dan harga sendiri |
 | Tunai / tempo | `cash` / `credit` | Dibayar langsung / dibayar belakangan |
 | Jatuh tempo | `due_date` | Batas bayar pembelian tempo |
 | Alat | `supply` | Bahan pendukung: benang, jarum, kancing, label, plastik packing |
@@ -52,7 +53,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Gaji | `salary` | Bayaran staf: pokok, tunjangan, potongan |
 | HPP / modal per pcs | `cogs` / `unit_cost` | Biaya membuat satu pcs: bahan, alat, upah jahit, puring dan bordir, finishing |
 | Rugi reject | `reject_loss` | Bagian modal per pcs yang berasal dari barang reject akhir |
-| Nomor dokumen / awalan | `document_number` / `document_prefix` | Misal SJ-2612-0001. Jenisnya `delivery_note`, `receipt`, `payment_slip` |
+| Nomor dokumen / awalan | `document_number` / `document_prefix` | Misal SJ-2612-0001. Jenisnya `delivery_note`, `receipt`, `payment_slip`, `purchase` |
 | Buku mutasi | `ledger`, tabel berakhiran `_movements` | Tabel yang mencatat setiap kejadian sebagai satu baris |
 | Stok opname | `stock_count` | Hitung fisik stok, selisih dicatat dengan alasan |
 | Retur | `sales_return` | Barang dikembalikan pembeli |
@@ -70,7 +71,10 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 |---|---|---|
 | Bahan | `fabric` | Kain yang dibeli, termasuk puring dan brukat |
 | Bahan masuk / keluar | `fabric_lot` / `fabric_usage` | Satu pembelian / pemakaian saat potong |
-| Seri warna bahan | `colorway` | Angka setelah garis miring di kode vendor. Beda dari seri penjualan (`color_set`) |
+| Warna bahan, seri warna | `fabric_colorway` | Satu warna dari satu bahan, dengan angka setelah garis miring di kode vendor. Beda dari seri penjualan (`color_set`) |
+| Sisa bahan | `fabric_stock` | Jumlah lot dikurangi yang sudah dipakai |
+| Modal bahan | `fabric_capital` | Total harga bahan yang dibeli, terpakai, dan belum terpakai |
+| Daftar nama | `name_list` | Data master yang hanya berisi nama: jenis bahan, warna, jenis alat |
 | Model | `product_model` | Gamis yang punya satu kode model. Bukan `model` saja, supaya tidak tertukar dengan istilah pemrograman |
 | Warna | `color` | |
 | Kirim jahit | `sewing_dispatch` | Potongan dikirim ke penjahit |

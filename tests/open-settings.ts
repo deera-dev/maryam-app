@@ -19,6 +19,7 @@ export function openSettings(drafts = fakeDrafts()) {
       { document_type: 'delivery_note', prefix: 'SJ' },
       { document_type: 'receipt', prefix: 'ST' },
       { document_type: 'payment_slip', prefix: 'NT' },
+      { document_type: 'purchase', prefix: 'BL' },
     ],
   }
   let refusal: [unknown, number] | null = null

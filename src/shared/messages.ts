@@ -254,6 +254,7 @@ export const messages = {
     deliveryNote: 'Surat jalan',
     receipt: 'Struk',
     paymentSlip: 'Nota',
+    purchase: 'Pembelian',
     checkWhatsapp: 'Tulis nomor yang lengkap, misal 0812 3456 7890.',
     checkPrefix: 'Isi 2 sampai 5 huruf.',
     checkSamePrefix: 'Awalan ini sudah dipakai jenis lain. Pakai yang lain.',

@@ -27,7 +27,7 @@ cross join (values ('Midi', 1), ('Midi jumbo', 2), ('Standar', 3), ('Jumbo', 4))
 insert into public.document_prefixes (brand_id, document_type, prefix)
 select brands.id, document.type::public.document_type, document.prefix
 from public.brands
-cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT')) as document (type, prefix);
+cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL')) as document (type, prefix);
 
 insert into public.suppliers (brand_id, name, phone)
 select brands.id, supplier.name, supplier.phone
@@ -40,3 +40,18 @@ from public.locations where locations.kind = 'store';
 
 insert into public.cash_accounts (brand_id, name, kind)
 select brands.id, 'Rekening contoh', 'bank_account' from public.brands;
+
+insert into public.fabric_types (brand_id, name)
+select brands.id, fabric_type.name
+from public.brands
+cross join unnest(array['Motif', 'Polos', 'Puring', 'Brukat', 'Lainnya']) as fabric_type (name);
+
+insert into public.supply_types (brand_id, name)
+select brands.id, supply_type.name
+from public.brands
+cross join unnest(array['Benang', 'Jarum', 'Kancing', 'Label', 'Plastik packing', 'Lainnya']) as supply_type (name);
+
+insert into public.colors (brand_id, name)
+select brands.id, color.name
+from public.brands
+cross join unnest(array['Hitam', 'Putih', 'Mocca', 'Navy', 'Sage']) as color (name);
