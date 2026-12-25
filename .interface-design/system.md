@@ -85,8 +85,9 @@ Pilihan nyala atau mati memakai kelas `toggle` pada kotak centang biasa.
 - `LoadingPage` untuk halaman, `Loading` untuk bagian halaman, `RouteProgress` untuk pindah halaman. Semuanya baru terlihat setelah 300 milidetik.
 
 ## Navigasi
-- Kerangkanya `AppShell` di `src/app/navigation/`. Di bawah 1024 px: bar bawah Beranda, Menu, Akun. Mulai 1024 px: menu samping yang selalu tampil.
+- Kerangkanya `AppShell` di `src/app/navigation/`. Di bawah 1024 px: bar bawah Beranda, Cari, Menu, Akun. Mulai 1024 px: menu samping yang selalu tampil, dengan kotak Cari di atasnya.
 - Sepuluh bagian menu ada di `sections.ts`, dan halaman utamanya (alamat, nama, ikon, peran) di `app-pages.ts`. Setiap bagian dan halaman wajib punya satu kalimat penjelasan. Yang layarnya belum jadi tidak didaftarkan.
+- Pencarian utama ada di `src/app/search/`: satu panel per jenis hasil (`ResultGroup`), fitur selalu paling atas. Halaman dan data baru wajib bisa dicari, caranya di `docs/keputusan/2026-12-25-pencarian-utama.md`.
 - `NavRow`: baris menu dengan ikon, nama, dan kalimatnya.
 - `SectionBar`: kalimat halaman dan deretan tombol ke halaman lain di bagian yang sama. `ScreenHeader` menampilkannya sendiri di bawah judul, kecuali di halaman yang punya tombol kembali.
 - Pintasan di Beranda ada di `shortcuts.ts`. Urutan pertamanya tampil paling besar.

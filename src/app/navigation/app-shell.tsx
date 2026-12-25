@@ -5,17 +5,19 @@ import { Icon } from '@/shared/icons/icon'
 import type { IconName } from '@/shared/icons/shapes'
 import { messages } from '@/shared/messages'
 import { HeaderNoteProvider } from '@/shared/screen-header'
+import { useSearchShortcut } from '../search/use-search-keys'
 import { NavRow, navRowClasses } from './nav-row'
 import { SectionBar } from './section-bar'
 import { menuSections, sectionAt } from './sections'
 
 type NavItem = {
-  to: '/' | '/menu' | '/account'
+  to: '/' | '/search' | '/menu' | '/account'
   label: string
   icon: IconName
 }
 
 const home: NavItem = { to: '/', label: messages.nav.home, icon: 'home' }
+const search: NavItem = { to: '/search', label: messages.nav.search, icon: 'search' }
 const menu: NavItem = { to: '/menu', label: messages.nav.menu, icon: 'menu' }
 const account: NavItem = {
   to: '/account',
@@ -40,6 +42,7 @@ export function AppShell() {
   const { brand } = useCurrentStaff()
   const { pathname } = useLocation()
   const current = sectionAt(brand, pathname)?.id
+  useSearchShortcut()
 
   return (
     <div className="lg:grid lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-10 lg:[--satin-start:calc(-21.5rem-var(--gutter))]">
@@ -47,6 +50,17 @@ export function AppShell() {
         aria-label={messages.nav.side}
         className="panel hidden flex-col gap-1 self-start p-3 lg:mt-1 lg:mb-10 lg:flex"
       >
+        <Link
+          to={search.to}
+          aria-keyshortcuts="Control+K"
+          className="press mb-2 flex min-h-13 items-center gap-3 rounded-full border border-field-border bg-card px-4 font-semibold text-muted-foreground outline-none hover:bg-wash focus-visible:ring-[3px] focus-visible:ring-primary/50 aria-[current=page]:text-primary"
+        >
+          <Icon name="search" className="size-6 text-primary" />
+          <span className="flex-1">{messages.search.label}</span>
+          <kbd aria-hidden className="font-sans text-sm">
+            {messages.search.keys}
+          </kbd>
+        </Link>
         <ul>
           {[home, account].map(({ to, label, icon }) => (
             <li key={to}>
@@ -81,7 +95,7 @@ export function AppShell() {
         className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-[calc(var(--gutter)-0.25rem)] pb-[calc(1rem+env(safe-area-inset-bottom))] lg:hidden"
       >
         <ul className="pointer-events-auto mx-auto flex max-w-lg rounded-[2.25rem] bg-card p-1.5 shadow-raised">
-          {[home, menu, account].map(({ to, label, icon }) => (
+          {[home, search, menu, account].map(({ to, label, icon }) => (
             <li key={to} className="min-w-0 flex-1">
               <Link
                 to={to}

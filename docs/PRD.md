@@ -716,8 +716,9 @@ Detail di `docs/tampilan-dan-teks.md`.
 
 ### 8.1 Navigasi
 
-- HP dan tablet tegak: beranda tiap peran berisi 2 sampai 6 pintasan besar. Di bawah ada bar: **Beranda, Menu, Akun**.
-- Menu berisi sepuluh bagian, masing-masing dengan satu kalimat penjelasan, sesuai peran dan bisa dicari (`docs/keputusan/2026-12-25-sepuluh-menu.md`).
+- HP dan tablet tegak: beranda tiap peran berisi 2 sampai 6 pintasan besar. Di bawah ada bar: **Beranda, Cari, Menu, Akun**.
+- Menu berisi sepuluh bagian, masing-masing dengan satu kalimat penjelasan, sesuai peran (`docs/keputusan/2026-12-25-sepuluh-menu.md`).
+- **Cari** menemukan semua data dan fitur dari satu kotak, sesuai peran. Di laptop juga lewat Ctrl+K (`docs/keputusan/2026-12-25-pencarian-utama.md`).
 - Tablet mendatar dan laptop: menu samping selalu tampil.
 - **Tombol kembali di HP** (aturan Denny, 24 Des 2026): tidak menutup aplikasi. Tombol kembali menutup modal, lembar, atau filter yang sedang terbuka, kalau tidak ada membuka halaman sebelumnya. Di Beranda aplikasi tetap terbuka. Formulir yang ditinggal tersimpan sebagai draf, tanpa pertanyaan. Halaman yang dibuka dari notifikasi punya halaman induk untuk kembali. Batas browser: sebelum layar disentuh pertama kali setelah aplikasi dibuka, Chrome Android masih bisa menutup aplikasi lewat tombol kembali. Rinciannya di `docs/tampilan-dan-teks.md`.
 - Beranda semua peran: tombol tugas, lalu daftar "Menunggu". Owner juga 3 sampai 4 angka penting di atas.

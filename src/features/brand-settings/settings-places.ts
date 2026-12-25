@@ -1,0 +1,89 @@
+import { messages } from '@/shared/messages'
+import type { PageLink } from '@/shared/records/role-only'
+
+const { about } = messages.settings
+
+type SettingsPlace = PageLink & {
+  id: keyof typeof about
+  name: string
+  about: string
+}
+
+export const settingsPlaces: SettingsPlace[] = [
+  {
+    id: 'brand',
+    to: '/settings/brand',
+    name: messages.brandSettings.title,
+    about: about.brand,
+  },
+  {
+    id: 'locations',
+    to: '/settings/locations',
+    name: messages.settings.locations,
+    about: about.locations,
+  },
+  {
+    id: 'sizes',
+    to: '/settings/sizes',
+    name: messages.settings.sizes,
+    about: about.sizes,
+  },
+  {
+    id: 'cashAccounts',
+    to: '/settings/cash-accounts',
+    name: messages.cashAccount.title,
+    about: about.cashAccounts,
+  },
+  {
+    id: 'cutters',
+    to: '/settings/cutters',
+    name: messages.cutter.title,
+    about: about.cutters,
+  },
+  {
+    id: 'wageRates',
+    to: '/settings/wage-rates',
+    name: messages.wageRate.title,
+    about: about.wageRates,
+  },
+  {
+    id: 'workshops',
+    to: '/settings/workshops',
+    name: messages.workshop.title,
+    about: about.workshops,
+  },
+  {
+    id: 'rejectReasons',
+    to: '/settings/reject-reasons',
+    name: messages.rejectReason.title,
+    about: about.rejectReasons,
+  },
+  {
+    id: 'fabricTypes',
+    to: '/settings/names/$list',
+    params: { list: 'fabric_types' },
+    name: messages.fabricType.title,
+    about: about.fabricTypes,
+  },
+  {
+    id: 'colors',
+    to: '/settings/names/$list',
+    params: { list: 'colors' },
+    name: messages.color.title,
+    about: about.colors,
+  },
+  {
+    id: 'supplyTypes',
+    to: '/settings/names/$list',
+    params: { list: 'supply_types' },
+    name: messages.supplyType.title,
+    about: about.supplyTypes,
+  },
+]
+
+export const doublecoPlace: SettingsPlace = {
+  id: 'doubleco',
+  to: '/settings/doubleco',
+  name: messages.doubleco.title,
+  about: about.doubleco,
+}

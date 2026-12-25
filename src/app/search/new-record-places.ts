@@ -1,0 +1,94 @@
+import { advanceStaff } from '@/features/cash-advances/advance-roles'
+import { adjustmentStaff } from '@/features/pay-adjustments/adjustment-roles'
+import { payrollReaders } from '@/features/payroll/payroll-roles'
+import { supplierRoles } from '@/features/suppliers/supplier-roles'
+import { workerEditors } from '@/features/workers/worker-roles'
+import { fabricEditors } from '@/shared/fabrics/fabric-names'
+import { messages } from '@/shared/messages'
+import { locationKeepers, stockKeepers } from '@/shared/stock/stock-roles'
+import { appPages, type PageId } from '../navigation/app-pages'
+import type { Feature, PlaceId } from './features'
+
+const texts = messages.search
+
+type Place = Pick<Feature, 'to' | 'name' | 'roles'> & { id: PlaceId; page: PageId }
+
+const places: Place[] = [
+  {
+    id: 'newFabric',
+    to: '/fabrics/new',
+    name: messages.fabric.add,
+    page: 'fabrics',
+    roles: fabricEditors,
+  },
+  {
+    id: 'newSupply',
+    to: '/supplies/new',
+    name: messages.supply.add,
+    page: 'supplies',
+    roles: [],
+  },
+  {
+    id: 'newSupplier',
+    to: '/suppliers/new',
+    name: messages.supplier.add,
+    page: 'suppliers',
+    roles: supplierRoles,
+  },
+  {
+    id: 'newWorker',
+    to: '/workers/new',
+    name: messages.worker.add,
+    page: 'workers',
+    roles: workerEditors,
+  },
+  {
+    id: 'newCashAdvance',
+    to: '/cash-advances/new',
+    name: messages.cashAdvance.add,
+    page: 'cashAdvances',
+    roles: advanceStaff,
+  },
+  {
+    id: 'newPayAdjustment',
+    to: '/pay-adjustments/new',
+    name: messages.payAdjustment.add,
+    page: 'payAdjustments',
+    roles: adjustmentStaff,
+  },
+  {
+    id: 'newStockCount',
+    to: '/stock/counts/new',
+    name: messages.stockCount.start,
+    page: 'stockCounts',
+    roles: locationKeepers,
+  },
+  {
+    id: 'newOpeningStock',
+    to: '/stock/openings/new',
+    name: messages.openingStock.add,
+    page: 'openingStock',
+    roles: stockKeepers,
+  },
+  {
+    id: 'newStaff',
+    to: '/staff/new',
+    name: messages.staff.create,
+    page: 'staff',
+    roles: 'owner',
+  },
+  {
+    id: 'workerBooks',
+    to: '/print/worker-books',
+    name: messages.payrollPrint.books,
+    page: 'payWages',
+    roles: payrollReaders,
+  },
+]
+
+export const newRecordPlaces: Feature[] = places.map(({ page, ...place }) => ({
+  ...place,
+  about: texts.inside.replace('{place}', appPages[page].name),
+  words: texts.places[place.id],
+  icon: appPages[page].icon,
+}))

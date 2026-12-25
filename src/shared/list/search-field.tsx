@@ -4,12 +4,13 @@ import { useEffect, useState } from 'react'
 const pauseMilliseconds = 300
 
 type SearchFieldProps = {
+  id?: string
   label: string
   value: string
   onChange: (value: string) => void
 }
 
-export function SearchField({ label, value, onChange }: SearchFieldProps) {
+export function SearchField({ id, label, value, onChange }: SearchFieldProps) {
   const [typed, setTyped] = useState(value)
   const [applied, setApplied] = useState(value)
 
@@ -32,6 +33,7 @@ export function SearchField({ label, value, onChange }: SearchFieldProps) {
         className="pointer-events-none absolute inset-y-0 left-5 my-auto size-6 text-primary"
       />
       <input
+        id={id}
         type="search"
         aria-label={label}
         placeholder={label}
