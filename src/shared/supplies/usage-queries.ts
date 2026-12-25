@@ -1,9 +1,10 @@
 import { z } from 'zod'
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
+import type { ListPage } from '@/shared/list/list-screen'
 
 type UsageRow = Database['public']['Functions']['list_supply_usages']['Returns'][number]
-type EmptyColumn = 'note' | 'created_by_name' | 'own_void_until'
+type EmptyColumn = 'total_cost' | 'note' | 'created_by_name' | 'own_void_until'
 
 const sourceRules = z.array(
   z.object({
@@ -17,6 +18,10 @@ const sourceRules = z.array(
 export type SupplyUsage = Omit<UsageRow, EmptyColumn | 'sources'> & {
   [Column in EmptyColumn]: UsageRow[Column] | null
 } & { sources: z.infer<typeof sourceRules> }
+
+function readUsage(usage: UsageRow): SupplyUsage {
+  return { ...usage, sources: sourceRules.parse(usage.sources) }
+}
 
 type UsageOwner = { only_product_model_id: string } | { only_supply_id: string }
 
@@ -33,5 +38,26 @@ export async function listSupplyUsages(
     ...(page.after_id ? { after_id: page.after_id } : {}),
   })
   if (error) throw error
-  return data.map((usage) => ({ ...usage, sources: sourceRules.parse(usage.sources) }))
+  return data.map(readUsage)
+}
+
+export async function searchSupplyUsages(
+  client: AppClient,
+  brandId: string,
+  {
+    chosen,
+    after_id,
+    ...page
+  }: ListPage<Database['public']['Enums']['purchase_sort'], 'dates'>,
+): Promise<SupplyUsage[]> {
+  const [used_from, used_until] = chosen.dates
+  const { data, error } = await client.rpc('list_supply_usages', {
+    ...page,
+    brand_id: brandId,
+    ...(after_id ? { after_id } : {}),
+    ...(used_from ? { used_from } : {}),
+    ...(used_until ? { used_until } : {}),
+  })
+  if (error) throw error
+  return data.map(readUsage)
 }

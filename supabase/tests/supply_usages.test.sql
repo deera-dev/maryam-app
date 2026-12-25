@@ -1,7 +1,7 @@
 begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
-select plan(41);
+select plan(46);
 
 insert into public.staff_brand_roles (company_id, staff_id, brand_id, role) values
   (tests.id('company', 'main'), tests.id('staff', 'admin_b'), tests.id('brand', 'a'), 'admin');
@@ -108,6 +108,21 @@ select is((
   ))
 ), 2, 'the next page goes on after the last row');
 select results_eq(
+  $$ select distinct supply_name from public.list_supply_usages(tests.id('brand', 'a'), search => 'thread') $$,
+  $$ values ('Thread') $$, 'usages can be searched by supply'
+);
+select results_eq(
+  $$ select distinct model_code from public.list_supply_usages(tests.id('brand', 'a'), search => 'w-002') $$,
+  $$ values ('W-002-WLF') $$, 'or by model'
+);
+select is_empty(
+  $$ select id from public.list_supply_usages(tests.id('brand', 'a'), used_until => '2000-01-01') $$, 'and narrowed to days'
+);
+select results_eq(
+  $$ select trim_scale(quantity), total_cost from public.list_supply_usages(tests.id('brand', 'a'), sort => 'quantity') limit 1 $$,
+  $$ values (85.5, null::bigint) $$, 'the largest can come first, without its cost'
+);
+select results_eq(
   $$ select note, created_by_name is not null, can_void, own_void_until is not null, sources -> 0 ->> 'total_price'
      from public.list_supply_usages(tests.id('brand', 'a'), tests.id('model', 'second')) $$,
   $$ values ('For the seams', true, true, true, null::text) $$, 'an admin may take back an own usage, without seeing its cost'
@@ -132,6 +147,13 @@ select results_eq(
 select is((
   select sources -> 1 ->> 'total_price' from public.list_supply_usages(tests.id('brand', 'a'), tests.id('model', 'second'))
 ), '77000', 'and can be followed back to it');
+select results_eq(
+  $$ select total_cost from public.list_supply_usages(tests.id('brand', 'a'), sort => 'price') limit 1 $$,
+  $$ select max((
+       select sum((source.value ->> 'total_price')::bigint)::bigint from jsonb_array_elements(usage.sources) as source (value)
+     )) from public.list_supply_usages(tests.id('brand', 'a')) as usage $$,
+  'the most expensive usage can come first'
+);
 
 select tests.sign_in_as('admin_b');
 select throws_ok(

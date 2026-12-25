@@ -13,7 +13,16 @@ const wolfis = () => ({
   unit: 'yard',
   supplier_id: 'cotton',
   fabric_type_id: 'plain',
+  type_name: 'Polos',
+  supplier_name: 'Toko Kain',
+  colors: [
+    { name: '1 Hitam', remaining: 15.5 },
+    { name: '3 Navy', remaining: 0 },
+  ],
   remaining: 15.5,
+  last_price: 20_000,
+  unused_capital: null as number | null,
+  last_purchased_on: '2026-12-20',
   archived_at: null as string | null,
   fabric_colorways: [
     { id: 'w1', code: '1', color_id: 'black', archived_at: null },
@@ -60,6 +69,19 @@ it('lists fabrics with what is left, and narrows them', async () => {
     }),
   )
   expect(sheet.queryByText('Toko Lama')).not.toBeInTheDocument()
+})
+
+it('keeps what is left and what came in on one page', async () => {
+  const { server, user } = open('/fabrics')
+  server.state.answers['POST /rest/v1/rpc/list_fabric_lots'] = () => [[]]
+  expect(await namesShown('Bahan')).toHaveLength(1)
+  expect(screen.getAllByRole('link', { name: 'Terima bahan' })).toHaveLength(2)
+  expect(screen.getByRole('link', { name: 'Tambah bahan' })).toBeVisible()
+  const tabs = within(screen.getByRole('navigation', { name: 'Bahan' }))
+  await user.click(tabs.getByRole('link', { name: 'Masuk' }))
+  expect(await screen.findByText('Belum ada bahan masuk.')).toBeVisible()
+  expect(screen.getByRole('heading', { level: 1, name: 'Bahan' })).toBeVisible()
+  expect(user.history.location.pathname).toBe('/fabrics/lots')
 })
 
 it('adds a fabric with its colors and suggests a short code', async () => {

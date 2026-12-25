@@ -1,14 +1,13 @@
-import { Link } from '@tanstack/react-router'
-import { Plus } from 'lucide-react'
 import { useClient } from '@/lib/supabase'
 import { managesBrand, useCurrentStaff } from '@/shared/current-staff'
 import { ListScreen } from '@/shared/list/list-screen'
 import { messages } from '@/shared/messages'
 import { usePurchaseFilters } from '@/shared/purchases/purchase-filters'
 import { RoleOnly } from '@/shared/records/role-only'
-import { Button } from '@/shared/ui/button'
 import { listSupplyPurchases } from './buy-requests'
 import { PurchaseRow } from './purchase-row'
+import { purchaseTable } from './purchase-table'
+import { BuySupplyLink, SupplyTabs } from './supply-tabs'
 
 const texts = messages.supplyPurchase
 
@@ -30,23 +29,17 @@ function PurchaseList() {
       key={brand.id}
       screen="supply-purchases"
       icon="receipt"
-      title={texts.title}
+      title={messages.supply.title}
+      label={texts.title}
       searchLabel={texts.search}
       sorts={messages.purchase.sorts}
       filters={[filters.dates, filters.payments, filters.suppliers, filters.statuses]}
       queryKey={['purchases', 'supplies', brand.id]}
       loadPage={(page) => listSupplyPurchases(client, brand.id, page)}
       empty={texts.empty}
-      action={
-        managesBrand(brand) ? (
-          <Button asChild className="sm:self-start">
-            <Link to="/supplies/buy">
-              <Plus aria-hidden className="size-5" />
-              {messages.buySupply.title}
-            </Link>
-          </Button>
-        ) : null
-      }
+      table={purchaseTable}
+      top={<SupplyTabs />}
+      action={managesBrand(brand) ? <BuySupplyLink /> : null}
     >
       {(purchase) => <PurchaseRow purchase={purchase} />}
     </ListScreen>

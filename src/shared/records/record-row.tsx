@@ -1,7 +1,6 @@
 import { ChevronRight } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { messages } from '@/shared/messages'
-import { StatusBadge } from '@/shared/ui/status-badge'
+import { ArchivedBadge } from './archived-badge'
 
 export const cardListClasses =
   'fade-in slide-in-from-bottom-4 flex animate-in flex-col gap-2.5 duration-500 ease-spring motion-reduce:animate-none'
@@ -42,9 +41,7 @@ export function RecordRow({
         ) : null}
       </span>
       {badge}
-      {archived ? (
-        <StatusBadge status="draft" label={messages.settings.status.archived} />
-      ) : null}
+      {archived ? <ArchivedBadge /> : null}
       {amount ? (
         <span className="flex shrink-0 flex-col items-end leading-tight">
           <span className="title text-2xl">{amount.value}</span>

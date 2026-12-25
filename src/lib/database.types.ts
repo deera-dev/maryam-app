@@ -4393,6 +4393,7 @@ export type Database = {
           fabric_name: string
           id: string
           payment: Database['public']['Enums']['purchase_payment']
+          price_per_unit: number
           purchase_id: string
           purchased_on: string
           quantity: number
@@ -4419,13 +4420,17 @@ export type Database = {
         }
         Returns: {
           archived_at: string
+          colors: Json
           id: string
+          last_price: number
           last_purchased_on: string
           name: string
           remaining: number
           short_code: string
+          supplier_name: string
           type_name: string
           unit: Database['public']['Enums']['fabric_unit']
+          unused_capital: number
           vendor_code: string
         }[]
       }
@@ -4925,7 +4930,10 @@ export type Database = {
           archived_at: string
           code: string
           id: string
+          last_price: number
+          last_purchased_on: string
           level: Database['public']['Enums']['supply_level']
+          minimum_quantity: number
           name: string
           remaining: number
           type_name: string
@@ -4950,6 +4958,7 @@ export type Database = {
           document_number: string
           id: string
           payment: Database['public']['Enums']['purchase_payment']
+          price_per_unit: number
           purchase_id: string
           purchased_on: string
           quantity: number
@@ -4967,6 +4976,10 @@ export type Database = {
           only_product_model_id?: string
           only_supply_id?: string
           page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['purchase_sort']
+          used_from?: string
+          used_until?: string
         }
         Returns: {
           can_void: boolean
@@ -4980,6 +4993,7 @@ export type Database = {
           sources: Json
           supply_id: string
           supply_name: string
+          total_cost: number
           unit: Database['public']['Enums']['supply_unit']
           used_on: string
         }[]

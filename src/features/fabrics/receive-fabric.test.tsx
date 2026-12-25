@@ -4,6 +4,7 @@ import { today } from '@/shared/format'
 import { choiceAnswers } from '../../../tests/fake-choices'
 import { fakeMasters, namesShown } from '../../../tests/fake-masters'
 import { openApp } from '../../../tests/fake-supabase'
+import { tableShown } from '../../../tests/table-shown'
 
 const lot = (changes: Record<string, unknown> = {}) => ({
   id: 'lot-1',
@@ -17,6 +18,7 @@ const lot = (changes: Record<string, unknown> = {}) => ({
   supplier_name: 'Toko Kain',
   purchased_on: '2026-12-20',
   payment: 'cash',
+  price_per_unit: 20_000,
   total_price: 400_000,
   voided_at: null,
   ...changes,
@@ -30,6 +32,7 @@ function open(path: string, unit: 'yard' | 'panel' = 'yard', last: unknown = nul
     unit,
     supplier_id: 'cotton',
     remaining: 15.5,
+    colors: [],
     archived_at: null,
     fabric_colorways: [],
   }
@@ -163,4 +166,11 @@ it('shows what came in of one fabric', async () => {
   await user.click(await screen.findByRole('tab', { name: 'Masuk' }))
   expect(await namesShown('Bahan masuk')).toHaveLength(2)
   expect(server.lastBody('list_fabric_lots')).toMatchObject({ only_fabric_id: 'wolfis' })
+  await user.click(screen.getByRole('button', { name: 'Tabel' }))
+  const { headings, rows } = await tableShown('Bahan masuk')
+  expect(headings.slice(3)).toEqual(['Masuk', 'Sisa', 'Harga satuan (Rp)', 'Total (Rp)'])
+  expect(rows.map(({ cells }) => cells)).toEqual([
+    ['Toko Kain', '20 Des 2026', '20 yard', '20 yard', '20.000', '400.000'],
+    ['Toko Kain', '20 Des 2026 · Tempo', '20 yard', '5 yard', '20.000', '-'],
+  ])
 })
