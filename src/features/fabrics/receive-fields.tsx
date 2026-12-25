@@ -10,8 +10,7 @@ import { PaymentFields } from '@/shared/purchases/payment-fields'
 import { ChoiceField } from '@/shared/records/choice-field'
 import { Button } from '@/shared/ui/button'
 import { MoneyField } from '@/shared/ui/money-field'
-import { SelectField } from '@/shared/ui/select-field'
-import { PurchaseTotal } from './purchase-total'
+import { SwitchField } from '@/shared/ui/switch-field'
 import { QuantitiesField } from './quantities-field'
 import type { ReceiveInput, ReceiveOutput } from './receive-rules'
 import { usePickFabric } from './use-pick-fabric'
@@ -46,7 +45,7 @@ export function ReceiveFields({ form }: { form: ReceiveForm }) {
       {chosen ? (
         <>
           {chosen.unit === 'yard' ? (
-            <SelectField label={texts.unit} choices={lengthUnits} {...register('unit')} />
+            <SwitchField label={texts.unit} choices={lengthUnits} {...register('unit')} />
           ) : null}
           <Controller
             control={control}
@@ -70,12 +69,6 @@ export function ReceiveFields({ form }: { form: ReceiveForm }) {
                 error={fieldState.error?.message}
               />
             )}
-          />
-          <PurchaseTotal
-            colorways={watch('colorways')}
-            unit={watch('unit') as ReceiveOutput['unit']}
-            unitPrice={watch('unit_price')}
-            fabricUnit={chosen.unit}
           />
         </>
       ) : (

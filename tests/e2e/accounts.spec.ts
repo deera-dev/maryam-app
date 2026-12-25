@@ -18,12 +18,12 @@ test('new staff sign up, wait for approval, then work', async ({ page }, testInf
 
   approve(username)
   await page.getByRole('button', { name: 'Cek lagi' }).click()
-  await expectHeading(page, 'Beranda')
+  await expectHeading(page, 'Halo')
 
   await signOut(page)
   await expectHeading(page, 'Masuk')
   await signIn(page, username)
-  await expectHeading(page, 'Beranda')
+  await expectHeading(page, 'Halo')
 })
 
 test('an owner gets in with only a password', async ({ page }) => {
@@ -31,11 +31,11 @@ test('an owner gets in with only a password', async ({ page }) => {
   await signUp(page, username)
   approve(username, 'owner')
   await page.getByRole('button', { name: 'Cek lagi' }).click()
-  await expectHeading(page, 'Beranda')
+  await expectHeading(page, 'Halo')
 
   await signOut(page)
   await signIn(page, username)
-  await expectHeading(page, 'Beranda')
+  await expectHeading(page, 'Halo')
 })
 
 test('staff change their own password', async ({ page }, testInfo) => {
@@ -43,7 +43,7 @@ test('staff change their own password', async ({ page }, testInfo) => {
   await signUp(page, username)
   approve(username)
   await page.getByRole('button', { name: 'Cek lagi' }).click()
-  await expectHeading(page, 'Beranda')
+  await expectHeading(page, 'Halo')
 
   await openAccount(page)
   await page.getByRole('button', { name: 'Ganti kata sandi' }).click()
@@ -62,5 +62,5 @@ test('staff change their own password', async ({ page }, testInfo) => {
 
   await signOut(page)
   await signIn(page, username, 'gamis-biru-2026')
-  await expectHeading(page, 'Beranda')
+  await expectHeading(page, 'Halo')
 })

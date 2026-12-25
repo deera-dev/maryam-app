@@ -1,7 +1,5 @@
 import { Search } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { cn } from '@/shared/cn'
-import { controlClasses } from '@/shared/ui/form-field'
 
 const pauseMilliseconds = 300
 
@@ -31,7 +29,7 @@ export function SearchField({ label, value, onChange }: SearchFieldProps) {
     <div className="relative">
       <Search
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-4 my-auto size-5 text-primary"
+        className="pointer-events-none absolute inset-y-0 left-5 my-auto size-6 text-primary"
       />
       <input
         type="search"
@@ -40,7 +38,7 @@ export function SearchField({ label, value, onChange }: SearchFieldProps) {
         autoComplete="off"
         spellCheck={false}
         enterKeyHint="search"
-        className={cn(controlClasses, 'h-14 border-transparent pl-12 shadow-card')}
+        className="h-15 w-full min-w-0 rounded-full bg-card pr-5 pl-14 font-semibold text-lg shadow-card outline-none focus-visible:ring-[3px] focus-visible:ring-primary"
         value={typed}
         onChange={(event) => setTyped(event.target.value)}
       />

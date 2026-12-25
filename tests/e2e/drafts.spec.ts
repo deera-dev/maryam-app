@@ -24,7 +24,7 @@ test('a closed form opens again with everything that was typed', async ({
   await expect(name(page)).toHaveValue('Brand Setengah Jadi')
   await page.getByLabel('Alamat').fill('Jalan Contoh 1')
   await page.getByRole('link', { name: 'Beranda' }).click()
-  await expectHeading(page, 'Beranda')
+  await expectHeading(page, 'Halo')
   await expect(page.getByText('Disimpan sebagai draf')).toBeVisible()
   await page.goto('/account/drafts')
   await expectHeading(page, 'Draf')

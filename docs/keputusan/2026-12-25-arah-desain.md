@@ -2,7 +2,7 @@
 
 **Keputusan Denny:** arah **A, Kotak besar**, dari tiga arah yang dicontohkan dengan beranda dan form bahan masuk.
 
-**Diperbarui di hari yang sama:** susunannya tetap, tapi huruf, warna, ikon, dan bayangannya diganti gaya Satin. Lihat `2026-12-25-gaya-satin.md`.
+**Diperbarui di hari yang sama:** susunannya tetap, tapi huruf, warna, ikon, dan bayangannya diganti gaya Satin. Lihat `2026-12-25-satin-penuh.md`.
 
 **Kenapa:** staf baru harus langsung bisa tanpa diajari, dan tombol besar berwarna paling gampang dikenali.
 

@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority'
 import { messages } from '@/shared/messages'
 
-const badgeVariants = cva('inline-flex rounded-lg px-2.5 py-1 font-bold text-base', {
+const badgeVariants = cva('inline-flex rounded-full px-3.5 py-1 font-bold text-base', {
   variants: {
     status: {
       draft: 'bg-status-draft text-status-draft-text',
