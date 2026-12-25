@@ -16,6 +16,16 @@ function clientAddress({ headers }: Request) {
   return headers.get('cf-connecting-ip') || forwarded || 'unknown'
 }
 
+type Failure = { message: string; code?: string | undefined }
+
+async function giveUp({ code, message }: Failure) {
+  await createAdminClient().rpc('record_error', {
+    message: `${code}: ${message}`,
+    screen: 'sign-in',
+  })
+  return refuse(500, 'unavailable')
+}
+
 async function handleSignIn(request: Request) {
   if (request.method !== 'POST') return refuse(405, 'invalid_request')
 
@@ -29,7 +39,7 @@ async function handleSignIn(request: Request) {
   const { data: account, error: lookupError } = await database
     .rpc('begin_sign_in', attempt)
     .single<{ allowed: boolean; email: string | null }>()
-  if (lookupError) return refuse(500, 'unavailable')
+  if (lookupError) return giveUp(lookupError)
   if (!account.allowed) return refuse(429, 'too_many_attempts')
   if (!account.email) return refuse(401, 'invalid_credentials')
 
@@ -45,7 +55,7 @@ async function handleSignIn(request: Request) {
 
   if (error?.code === 'email_not_confirmed') return refuse(403, 'email_not_confirmed')
   if (error?.status === 429) return refuse(429, 'too_many_attempts')
-  if (error && (error.status ?? 500) >= 500) return refuse(500, 'unavailable')
+  if (error && (error.status ?? 500) >= 500) return giveUp(error)
   if (error) return refuse(401, 'invalid_credentials')
 
   await database.rpc('finish_sign_in', attempt)

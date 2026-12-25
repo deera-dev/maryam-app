@@ -20,7 +20,7 @@ const client = env ? createAppClient(env) : null
 const container = document.getElementById('root')
 
 if (container) {
-  createRoot(container).render(
+  createRoot(container, { onCaughtError: (error) => reportError(error) }).render(
     <StrictMode>
       <App client={client} />
     </StrictMode>,

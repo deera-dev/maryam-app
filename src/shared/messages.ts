@@ -121,6 +121,14 @@ export const messages = {
     done: 'Selesai',
     voided: 'Dibatalkan',
   },
+  reportProblem: {
+    title: 'Laporkan masalah',
+    description: 'Apa yang terjadi?',
+    hint: 'Misal: tombol Simpan ditekan, tapi tidak terjadi apa-apa.',
+    submit: 'Kirim',
+    sent: 'Laporan terkirim',
+    tooLong: 'Terlalu panjang. Isi paling banyak 1.000 huruf.',
+  },
   error: {
     generic: 'Ada yang tidak beres. Coba lagi.',
     retry: 'Coba lagi',

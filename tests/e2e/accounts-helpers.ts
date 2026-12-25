@@ -9,10 +9,12 @@ export function newUsername() {
 }
 
 export function runSql(statement: string) {
-  execFileSync('docker', [
+  return execFileSync('docker', [
     ...['exec', 'supabase_db_maryam-app', 'psql', '-U', 'postgres'],
-    ...['-v', 'ON_ERROR_STOP=1', '-qc', statement],
+    ...['-v', 'ON_ERROR_STOP=1', '-qAtc', statement],
   ])
+    .toString()
+    .trim()
 }
 
 export async function linkFromEmail(address: string, kind: 'signup' | 'recovery') {

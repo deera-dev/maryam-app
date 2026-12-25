@@ -71,7 +71,7 @@ Lihat PRD bagian 7.3. Ringkasnya: RLS default menolak dan dites, kolom rahasia h
 ## Pemantau error
 
 - `error_logs`: id staf, brand, layar, versi aplikasi, pesan, potongan stack. Tanpa data pribadi.
-- Digabung per pesan dan layar. Dibatasi per menit per staf.
+- Digabung per pesan dan layar. Dibatasi per menit per staf. Rinciannya di `docs/keputusan/2026-12-25-pemantau-error.md`.
 - Antre di HP kalau gagal kirim.
 - Ringkasan error baru setiap hari ke email Denny.
 - Source map privat.

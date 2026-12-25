@@ -27,7 +27,7 @@ Hanya sekali per perusahaan, dan di production hanya dengan persetujuan Denny.
 3. Owner menekan Cek lagi, atau masuk lagi.
 
 ## Saat ada error
-1. Lihat ringkasan error harian dan tabel `error_logs`.
+1. Lihat ringkasan error harian dan tabel `error_logs`, di SQL Editor Supabase: `select * from private.error_logs order by last_seen_at desc;`
 2. Lihat log Supabase dan Cloudflare.
 3. Lihat daftar "Laporan masalah".
 4. Perbaiki di branch fitur dengan tes yang mencegahnya muncul lagi.

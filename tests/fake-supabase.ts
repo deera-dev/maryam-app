@@ -34,6 +34,8 @@ const defaults = {
   waiting: [] as { kind: 'staff_approval'; amount: number }[],
   takenUsernames: [] as string[],
   signIn: { status: 200, error: '' },
+  recordError: { status: 200, id: '30000000-0000-4000-8000-000000000001' },
+  reportProblem: { status: 200, id: '40000000-0000-4000-8000-000000000001' },
   offline: false,
 }
 
@@ -86,6 +88,14 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
     },
     'POST /rest/v1/rpc/my_brands': () => [state.brands],
     'POST /rest/v1/rpc/my_waiting_work': () => [state.waiting],
+    'POST /rest/v1/rpc/record_error': () => [
+      state.recordError.id,
+      state.recordError.status,
+    ],
+    'POST /rest/v1/rpc/report_problem': () => [
+      state.reportProblem.id,
+      state.reportProblem.status,
+    ],
   }
 
   vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => {

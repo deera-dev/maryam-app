@@ -1,7 +1,9 @@
+import { ChevronRight } from 'lucide-react'
 import { useId } from 'react'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { themeChoices, useDisplayChoice } from '@/shared/display/display-choice'
 import { messages } from '@/shared/messages'
+import { ReportProblem } from '@/shared/report-problem/report-problem'
 import { ScreenMessage } from '@/shared/screen-message'
 import { ChoiceRow, rowClasses } from './choice-row'
 import { SignOutButton } from './sign-out-button'
@@ -43,6 +45,17 @@ export function AccountPage() {
             className="size-6 accent-primary"
           />
         </label>
+        <ReportProblem
+          trigger={
+            <button type="button" className={rowClasses}>
+              <span className="font-semibold">{messages.reportProblem.title}</span>
+              <ChevronRight
+                aria-hidden
+                className="size-5 shrink-0 text-muted-foreground"
+              />
+            </button>
+          }
+        />
       </div>
       <SignOutButton />
     </ScreenMessage>
