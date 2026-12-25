@@ -30,7 +30,8 @@ Draf awal. Kolom detail ditentukan saat modulnya dibangun, lalu file ini diperba
 | Modal | `product_model_costs`, view `product_model_cogs` | `product_model_costs`: puring dan bordir per kode model. Finishing dihitung dari `finishing_work_logs` |
 | Jejak (sudah dibuat) | `audit_log`, `document_prefixes`, `document_numbers` | `audit_log`: company_id, brand_id (kosong untuk data tingkat perusahaan), table_name, record_id, document_number, action (`create`, `update`, `archive`, `restore`, `void`, `permission`, `delete`), before_data dan after_data jsonb (hanya kolom berubah), staff_id, occurred_at, device, app_version, reason, permission_id, permission_granted_by. Diisi trigger di setiap tabel usaha, hanya insert. `document_prefixes`: awalan per jenis dokumen per brand. `document_numbers`: nomor terakhir per brand, awalan, dan bulan. Rinciannya di `docs/keputusan/2026-12-25-riwayat-dan-nomor-dokumen.md` |
 | Draf (sudah dibuat) | `form_drafts` | brand_id, form_name, record_id (kosong untuk data baru), content dan original jsonb, started_by, last_edited_by, editing_by, editing_key, editing_at, updated_at. Hanya lewat fungsi. Formulirnya didaftarkan di `private.draft_forms`. Rinciannya di `docs/keputusan/2026-12-25-draf-di-database.md` |
-| Pendukung | **[Saran]** `error_logs`, `problem_reports`, `notifications`, `push_subscriptions` | |
+| Pemantau error (sudah dibuat) | `private.error_logs`, `private.error_log_limits` | Satu baris per pesan, layar, dan asal. Diisi lewat `record_error()`, tidak bisa dibaca dari aplikasi |
+| Pendukung | **[Saran]** `problem_reports`, `notifications`, `push_subscriptions` | |
 
 ## Tabel dasar
 
