@@ -11,6 +11,7 @@ import { SessionProvider } from '@/features/accounts/session'
 import { type AppClient, ClientProvider } from '@/lib/supabase'
 import { recordError, startErrorLog } from '@/shared/error-log/error-log'
 import { messages } from '@/shared/messages'
+import { rememberScreen } from '@/shared/report-problem/last-screen'
 import { ScreenMessage } from '@/shared/screen-message'
 import { createAppRouter } from './router'
 
@@ -38,6 +39,13 @@ function ReadyApp({ client, history }: AppProps & { client: AppClient }) {
       }),
   )
   useEffect(() => startErrorLog(client), [client])
+  useEffect(
+    () =>
+      router.subscribe('onResolved', ({ toLocation }) =>
+        rememberScreen(toLocation.pathname),
+      ),
+    [router],
+  )
 
   return (
     <ClientProvider value={client}>
