@@ -30,4 +30,38 @@ export const sewingRoutes = [
       'WorkerPage',
     ),
   }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/wage-rates',
+    component: lazyRouteComponent(
+      () => import('@/features/wages/wage-rates-page'),
+      'WageRatesPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/workshops',
+    validateSearch: readListSearch,
+    component: lazyRouteComponent(
+      () => import('@/features/wages/workshops-page'),
+      'WorkshopsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/workshops/new',
+    validateSearch: readDraftSearch,
+    component: lazyRouteComponent(
+      () => import('@/features/wages/new-workshop-page'),
+      'NewWorkshopPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/workshops/$workshopId',
+    component: lazyRouteComponent(
+      () => import('@/features/wages/workshop-page'),
+      'WorkshopPage',
+    ),
+  }),
 ] as const
