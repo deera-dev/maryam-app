@@ -20,7 +20,7 @@
     "test:e2e": "playwright test",
     "test:db": "supabase test db",
     "test:api": "vitest run --config vitest.api.config.ts",
-    "db:start": "supabase start --exclude studio,realtime,storage-api,imgproxy,logflare,vector,supavisor,postgres-meta",
+    "db:start": "supabase start --exclude studio,mailpit,realtime,storage-api,imgproxy,logflare,vector,supavisor,postgres-meta",
     "db:reset": "supabase db reset",
     "db:types": "supabase gen types --lang typescript --schema public > src/lib/database.types.ts && biome format --write src/lib/database.types.ts",
     "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build"

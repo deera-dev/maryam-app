@@ -7,13 +7,13 @@ Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan
 Dipakai: semua staf. Dibangun di minggu 1.
 
 Alur:
-1. Staf daftar dengan email, nama pengguna, dan kata sandi.
-2. Muncul di daftar "Menunggu" owner: "2 staf baru minta akses".
+1. Staf daftar dengan nama pengguna dan kata sandi, atau owner membuatkan akunnya.
+2. Yang daftar sendiri muncul di daftar "Menunggu" owner: "2 staf baru minta akses".
 3. Owner memilih peran, dan izin khusus kalau perlu, lalu Setujui.
 4. Staf masuk dan langsung melihat beranda perannya. Kasir langsung masuk ke layar kasir.
 5. Pertama kali masuk dengan akun asli, panduan singkat 3 sampai 5 langkah menunjukkan tombol peran itu.
 
-Sudah dibuat: daftar, masuk, lupa kata sandi, menunggu disetujui, dan keluar sendiri (`docs/keputusan/2026-12-25-daftar-dan-masuk.md`). Masuk cukup dengan kata sandi (`docs/keputusan/2026-12-25-kata-sandi-saja.md`). Kodenya di `src/features/accounts/`.
+Sudah dibuat: daftar, masuk, menunggu disetujui, dan keluar sendiri (`docs/keputusan/2026-12-25-daftar-dan-masuk.md`). Akun cukup dengan nama pengguna (`docs/keputusan/2026-12-25-akun-nama-pengguna.md`) dan kata sandi (`docs/keputusan/2026-12-25-kata-sandi-saja.md`). Di server: Edge Function `sign-up`, `sign-in`, `create-staff`, `set-staff-password`. Kodenya di `src/features/accounts/`.
 
 Formulir pengaturan brand dan profil, dengan draf otomatis: `docs/keputusan/2026-12-25-formulir-dan-draf.md`. Kodenya di `src/features/brand-settings/` dan `src/shared/drafts/`.
 

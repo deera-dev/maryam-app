@@ -50,14 +50,13 @@ select results_eq(
   $$ values ('staff_approval'::public.waiting_kind, 1) $$,
   'owners see how many people wait for approval in their own company'
 );
-select tests.sign_in_as('admin_a');
-select results_eq(
-  $$ select kind, amount from public.my_waiting_work(tests.id('brand', 'a')) $$,
-  $$ values ('staff_approval'::public.waiting_kind, 1) $$, 'admins see it too'
-);
 select is_empty(
-  $$ select * from public.my_waiting_work(tests.id('brand', 'b')) $$,
-  'an admin sees nothing for a brand they do not manage'
+  $$ select * from public.my_waiting_work(tests.id('brand', 'c')) $$,
+  'an owner sees nothing for a brand of another company'
+);
+select tests.sign_in_as('admin_a');
+select is_empty(
+  $$ select * from public.my_waiting_work(tests.id('brand', 'a')) $$, 'admins cannot approve, so they are not bothered'
 );
 select tests.sign_in_as('cashier_a');
 select is_empty(

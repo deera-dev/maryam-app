@@ -3,7 +3,6 @@ import type { UserEvent } from '@testing-library/user-event'
 import { expect, it } from 'vitest'
 import { fakeSupabase, openAccount, openApp } from '../../../tests/fake-supabase'
 import { markActive } from './idle'
-import { hasBrokenLink } from './link-problem'
 
 async function fillSignIn(user: UserEvent) {
   await user.type(await screen.findByLabelText('Nama pengguna'), 'rina')
@@ -36,7 +35,6 @@ it('tells the database which device and app version is used', async () => {
 
 it.each([
   [401, 'invalid_credentials', 'Nama pengguna atau kata sandi salah.'],
-  [403, 'email_not_confirmed', /Email belum dikonfirmasi/],
   [429, 'too_many_attempts', /Tunggu 15 menit/],
   [500, 'unavailable', 'Ada yang tidak beres. Coba lagi.'],
 ])('explains a refused sign-in in plain words: %i', async (status, error, text) => {
@@ -111,7 +109,8 @@ it('keeps someone signed in who was active a moment ago', async () => {
   expect(await screen.findByRole('heading', { name: 'Beranda' })).toBeVisible()
 })
 
-it('recognises an email link that no longer works', () => {
-  expect(hasBrokenLink('#error=access_denied&error_code=otp_expired')).toBe(true)
-  expect(hasBrokenLink('')).toBe(false)
+it('says who can help with a forgotten password', async () => {
+  fakeSupabase()
+  openApp('/sign-in')
+  expect(await screen.findByText(/Lupa kata sandi\? Minta owner/)).toBeVisible()
 })

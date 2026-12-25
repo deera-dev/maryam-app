@@ -49,7 +49,7 @@ Hanya dengan persetujuan Denny, dan selalu ke proyek Supabase baru yang kosong, 
 
 ## Owner pertama
 Hanya sekali per perusahaan, dan di production hanya dengan persetujuan Denny.
-1. Orangnya mendaftar lewat aplikasi seperti staf biasa, lalu mengonfirmasi emailnya.
+1. Orangnya mendaftar lewat aplikasi seperti staf biasa.
 2. Di SQL Editor Supabase: `select private.make_owner('nama_pengguna');`
 3. Owner menekan Cek lagi, atau masuk lagi.
 
@@ -59,6 +59,22 @@ Sekali per proyek Supabase, setelah migrasinya terpasang.
 2. Di **Edge Functions**, **Secrets**, isi `RESEND_API_KEY` dan `SUMMARY_TO` (email pemilik akun Resend).
 3. Di SQL Editor: `select vault.create_secret('https://<ref proyek>.supabase.co', 'project_url');`
 4. Coba sekarang: `select private.request_daily_summary();`, lalu lihat jawabannya dengan `select status_code, content from net._http_response order by id desc limit 1;`
+
+## Kata sandi lupa
+- **Staf:** owner mengganti kata sandinya dari aplikasi. Semua perangkat staf itu langsung keluar, dan riwayat mencatat siapa yang menggantinya.
+- **Owner:** tidak bisa dari aplikasi, supaya satu owner tidak bisa mengambil akun owner lain.
+  1. Pastikan dulu yang meminta memang orangnya, lewat telepon atau bertemu langsung.
+  2. Di SQL Editor Supabase, isi nama pengguna dan kata sandi barunya:
+     ```sql
+     with login as (
+       update auth.users
+       set encrypted_password = extensions.crypt('kata sandi baru', extensions.gen_salt('bf'))
+       where id = (select user_id from public.staff where username = 'nama_pengguna')
+       returning id
+     )
+     delete from auth.sessions where user_id in (select id from login);
+     ```
+  3. Hapus query itu dari SQL Editor, karena berisi kata sandi.
 
 ## Saat ada error
 1. Lihat ringkasan error harian dan tabel `error_logs`, di SQL Editor Supabase: `select * from private.error_logs order by last_seen_at desc;`

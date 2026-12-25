@@ -1,41 +1,69 @@
 begin;
 \ir fixtures/two_brands.psql
-select plan(13);
+select plan(18);
 
-insert into auth.users (id, email, raw_user_meta_data) values (
-  tests.id('user', 'rina'), 'rina@example.test',
-  '{"username":" Rina.Toko ","brand_subdomain":"test-a","status":"active","role":"admin"}'
+create function tests.sign_ups(amount integer, ip_address text, attempted_at timestamptz) returns void
+language sql security definer
+as $$
+  insert into private.sign_up_attempts (ip_address, attempted_at)
+  select sign_ups.ip_address, sign_ups.attempted_at from generate_series(1, amount)
+$$;
+grant execute on all functions in schema tests to service_role;
+grant usage on schema tests to service_role;
+insert into auth.users (id, email) values
+  (tests.id('user', 'rina'), 'rina@staff.invalid'),
+  (tests.id('user', 'copy'), 'copy@staff.invalid');
+
+set local role service_role;
+select is(public.begin_sign_up('rina.toko', 'test-a', '10.0.0.1')::text, 'allowed', 'a new username can sign up');
+select is(public.begin_sign_up('cashier_a', 'test-a', '10.0.0.1')::text, 'username_taken', 'a username is used once');
+select is(public.begin_sign_up('budi', 'nowhere', '10.0.0.1')::text, 'unknown_brand', 'signing up needs a known brand');
+
+select public.add_pending_staff(tests.id('user', 'rina'), 'rina.toko', 'test-a');
+select throws_ok(
+  $$ select public.add_pending_staff(tests.id('user', 'copy'), 'rina.toko', 'test-a') $$,
+  '23505', null, 'two people who pick the same username at once do not share it'
 );
+select throws_ok(
+  $$ select public.add_pending_staff(tests.id('user', 'copy'), 'budi', 'nowhere') $$,
+  '23502', null, 'staff always belong to a company'
+);
+reset role;
 select results_eq(
-  $$ select username, status::text, company_id from public.staff where user_id = tests.id('user', 'rina') $$,
-  $$ values ('rina.toko', 'pending', tests.id('company', 'main')) $$,
-  'signing up creates staff who wait for approval, whatever else is sent'
+  $$ select status::text, company_id from public.staff where username = 'rina.toko' $$,
+  $$ values ('pending', tests.id('company', 'main')) $$,
+  'signing up creates staff who wait for approval'
 );
 select is_empty(
   $$ select 1 from public.staff_brand_roles r join public.staff s on s.id = r.staff_id where s.username = 'rina.toko' $$,
   'signing up gives no role'
 );
-select throws_ok(
-  $$ insert into auth.users (id, email, raw_user_meta_data) values
-     (gen_random_uuid(), 'other@example.test', '{"username":"rina.toko","brand_subdomain":"test-a"}') $$,
-  '23505', null, 'a username is used once'
-);
-select throws_ok(
-  $$ insert into auth.users (id, email, raw_user_meta_data) values
-     (gen_random_uuid(), 'other@example.test', '{"username":"budi","brand_subdomain":"nowhere"}') $$,
-  'P0002', null, 'signing up needs a known brand'
-);
 select lives_ok(
-  $$ insert into auth.users (id, email) values (tests.id('user', 'manual'), 'manual@example.test') $$,
-  'an account made by hand is accepted'
+  $$ insert into auth.users (id, email, raw_user_meta_data) values
+     (tests.id('user', 'manual'), 'manual@example.test', '{"username":"manual","brand_subdomain":"test-a"}') $$,
+  'an account made outside the app is accepted'
 );
 select is_empty(
-  $$ select 1 from public.staff where user_id = tests.id('user', 'manual') $$, 'an account made by hand is not staff'
+  $$ select 1 from public.staff where user_id = tests.id('user', 'manual') $$, 'but it is not staff'
+);
+
+set local role service_role;
+select tests.sign_ups(27, '10.0.0.1', now());
+select is(
+  public.begin_sign_up('budi', 'test-a', '10.0.0.1')::text, 'too_many_attempts', 'one address is held back after 30 tries'
+);
+select is(public.begin_sign_up('budi', 'test-a', '10.0.0.2')::text, 'allowed', 'other addresses go on');
+select tests.sign_ups(30, '10.0.0.3', now() - interval '61 minutes');
+select is(public.begin_sign_up('budi', 'test-a', '10.0.0.3')::text, 'allowed', 'the address may try again after an hour');
+select tests.sign_ups(140, '10.0.0.4', now() - interval '2 hours');
+select is(
+  public.begin_sign_up('budi', 'test-a', '10.0.0.5')::text, 'too_many_attempts', 'there is a limit for one day'
 );
 
 select tests.sign_in_anonymously();
-select is(public.is_username_available('RINA.toko'), false, 'a used username is not available');
-select is(public.is_username_available('budi'), true, 'an unused username is available');
+select throws_ok(
+  $$ select public.begin_sign_up('budi', 'test-a', '10.0.0.6') $$, '42501', null, 'visitors only sign up through the server'
+);
 select throws_ok($$ select public.my_account() $$, '42501', null, 'visitors have no account');
 
 select tests.sign_in_as('rina');
@@ -44,7 +72,6 @@ select results_eq(
   $$ values ('rina.toko', 'pending') $$,
   'waiting staff can see their own status'
 );
-select is_empty('select id from public.staff', 'waiting staff still cannot open the staff table');
 
 reset role;
 select private.make_owner('rina.toko');

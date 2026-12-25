@@ -2,13 +2,10 @@ import { messages } from './messages'
 
 const byCode: Record<string, string> = {
   invalid_credentials: messages.error.wrongCredentials,
-  email_not_confirmed: messages.error.emailNotConfirmed,
   too_many_attempts: messages.error.tooManyAttempts,
   over_request_rate_limit: messages.error.tooManyAttempts,
-  over_email_send_rate_limit: messages.error.tooManyEmails,
-  email_address_invalid: messages.error.emailRefused,
+  too_many_sign_ups: messages.error.tooManySignUps,
   weak_password: messages.error.weakPassword,
-  same_password: messages.error.samePassword,
   session_not_found: messages.error.sessionEnded,
   session_expired: messages.error.sessionEnded,
   '42501': messages.error.notAllowed,

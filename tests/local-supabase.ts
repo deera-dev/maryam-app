@@ -5,7 +5,6 @@ const statusSchema = z.object({
   API_URL: z.string().regex(/^http:\/\/(127\.0\.0\.1|localhost):\d+$/),
   PUBLISHABLE_KEY: z.string(),
   SECRET_KEY: z.string(),
-  MAILPIT_URL: z.string(),
 })
 
 export function readLocalSupabase() {
