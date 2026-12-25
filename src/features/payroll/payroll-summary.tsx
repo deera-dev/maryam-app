@@ -8,6 +8,7 @@ import { LockWages } from './lock-wages'
 import { PayWages } from './pay-wages'
 import { listPayroll } from './payroll-requests'
 import { payrollStaff } from './payroll-roles'
+import { WeekReports } from './week-reports'
 
 const texts = messages.payroll
 
@@ -34,6 +35,7 @@ export function PayrollSummary({ payday }: { payday: string }) {
         <LockWages payday={payday} lines={open} />
       ) : null}
       {unpaid.length > 0 ? <PayWages lines={unpaid} /> : null}
+      <WeekReports payday={payday} lines={lines.data} />
     </div>
   )
 }

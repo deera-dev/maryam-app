@@ -52,13 +52,20 @@ function AdvanceBook() {
       <ScreenHeader title={`${worker_code} · ${worker_name}`} isRecord back={back} />
       <div className="flex max-w-xl flex-col gap-4">
         <TotalPanel label={texts.left} total={formatRupiah(balance)} />
-        {holdsRole(brand, advanceStaff) ? (
-          <Button asChild variant="outline" className="self-start">
-            <Link to="/cash-advances/new" search={{ worker: workerId }}>
-              {texts.add}
+        <div className="flex flex-wrap gap-3">
+          {holdsRole(brand, advanceStaff) ? (
+            <Button asChild variant="outline">
+              <Link to="/cash-advances/new" search={{ worker: workerId }}>
+                {texts.add}
+              </Link>
+            </Button>
+          ) : null}
+          <Button asChild variant="outline">
+            <Link to="/print/worker-books" search={{ worker: workerId }}>
+              {texts.printBook}
             </Link>
           </Button>
-        ) : null}
+        </div>
         <RecordRows
           label={texts.book}
           empty={texts.emptyBook}

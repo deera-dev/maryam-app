@@ -147,3 +147,15 @@ it('lets finance look without changing anything', async () => {
   expect(screen.queryByRole('button', { name: 'Batalkan kartu' })).not.toBeInTheDocument()
   expect(screen.queryByRole('link', { name: 'Cetak kartu' })).not.toBeInTheDocument()
 })
+
+it('prints a production receipt per size, filled up with empty lines', async () => {
+  const { user } = open('/sewing/one')
+  await user.click(await screen.findByRole('link', { name: 'Cetak THP' }))
+  const sheets = await screen.findAllByRole('article', { name: 'W-001-WLF Midi' })
+  expect(sheets).toHaveLength(2)
+  const [first, last] = sheets.map((sheet) => within(sheet).getAllByRole('row'))
+  expect(first).toHaveLength(16)
+  expect(first?.[1]).toHaveTextContent('1Sari291220 Des 202622 Des 202612111')
+  expect(last).toHaveLength(17)
+  expect(last?.at(-1)).toHaveTextContent('Total jumlah192Hasil produksi11')
+})
