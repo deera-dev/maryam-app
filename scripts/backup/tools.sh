@@ -12,7 +12,7 @@ remove_details() {
 
 name_problem() {
   case "$(cat "$1")" in
-    *"No such file or directory"* | *"invalid URI"* | *"invalid port"* | *"invalid percent"* | *"invalid sslmode"* | *"missing \"=\""*) echo "the address is not written correctly" ;;
+    *"No such file or directory"* | *"invalid URI"* | *"invalid port"* | *"invalid integer"* | *"local user with ID"* | *"invalid percent"* | *"invalid sslmode"* | *"missing \"=\""*) echo "the address is not written correctly" ;;
     *"could not translate host name"*) echo "the host in the address does not exist, or the password holds a special character" ;;
     *"Network is unreachable"* | *"Connection refused"* | *"timeout"* | *"timed out"*) echo "the host does not answer" ;;
     *[Cc]"ircuit breaker"*) echo "too many failed tries, wait a few minutes" ;;
@@ -23,6 +23,16 @@ name_problem() {
     *"server version mismatch"*) echo "the tools are older than the database" ;;
     *) echo "unknown, the database says: $(remove_details "$1")" ;;
   esac
+}
+
+reader_address() {
+  local host project password
+  if [ -z "${BACKUP_DATABASE_PASSWORD:-}" ]; then echo "$BACKUP_DATABASE_URL"; return; fi
+  host=$(grep -oE '[a-z0-9-]+\.pooler\.supabase\.com' <<< "$BACKUP_DATABASE_URL" | head -1) &&
+    project=$(grep -oE '[a-z_]+\.[a-z]{20}:' <<< "$BACKUP_DATABASE_URL" | head -1 | cut -d. -f2 | tr -d :) &&
+    [ -n "$project" ] || { echo "BACKUP_DATABASE_URL is not the Session pooler address." >&2; return 1; }
+  password=$(tr -d '[:space:]' <<< "$BACKUP_DATABASE_PASSWORD" | jq -rR @uri)
+  echo "postgresql://backup_reader.$project:$password@$host:5432/postgres?sslmode=require"
 }
 
 run_psql() {
