@@ -17,8 +17,8 @@ export function TaskList({ groups }: TaskListProps) {
         {tasks.map((task) => (
           <li key={task}>
             <TaskLink task={task} className={navRowClasses}>
-              <span className="satin flex size-10 shrink-0 items-center justify-center rounded-[0.875rem] bg-satin">
-                <Icon name={taskIcons[task]} filled className="size-6" />
+              <span className="satin flex size-10 shrink-0 items-center justify-center rounded-[0.875rem] bg-tile tile-lift">
+                <Icon name={taskIcons[task]} filled className="size-6 text-satin-icon" />
               </span>
               {messages.task[task]}
             </TaskLink>

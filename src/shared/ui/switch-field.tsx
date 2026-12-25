@@ -13,7 +13,7 @@ export function SwitchField({ label, choices, ...props }: SwitchFieldProps) {
         {choices.map(({ value, label: text }) => (
           <label
             key={value}
-            className="press flex min-h-13 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-full px-2 text-center font-bold has-checked:bg-satin has-checked:text-on-satin has-focus-visible:ring-[3px] has-focus-visible:ring-primary/50"
+            className="press flex min-h-13 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-full px-2 text-center font-bold has-checked:bg-chosen has-checked:text-on-chosen has-checked:shadow-card has-focus-visible:ring-[3px] has-focus-visible:ring-primary/50"
           >
             <input type="radio" value={value} className="sr-only" {...props} />
             <span className="min-w-0 break-words">{text}</span>
