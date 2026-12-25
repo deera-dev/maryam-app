@@ -115,6 +115,40 @@ export const sewingRoutes = [
       'WorkshopPage',
     ),
   }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/deductions',
+    component: lazyRouteComponent(
+      () => import('@/features/sewing/inspections/deductions-page'),
+      'DeductionsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/reject-reasons',
+    validateSearch: readListSearch,
+    component: lazyRouteComponent(
+      () => import('@/features/reject-reasons/reasons-page'),
+      'ReasonsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/reject-reasons/new',
+    validateSearch: readDraftSearch,
+    component: lazyRouteComponent(
+      () => import('@/features/reject-reasons/new-reason-page'),
+      'NewReasonPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/reject-reasons/$reasonId',
+    component: lazyRouteComponent(
+      () => import('@/features/reject-reasons/reason-page'),
+      'ReasonPage',
+    ),
+  }),
 ] as const
 
 function readPrintSearch({

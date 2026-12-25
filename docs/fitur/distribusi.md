@@ -7,9 +7,11 @@ Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan
 Dipakai: gudang dan admin order. Minggu 6.
 
 - Kirim ke toko dengan pola serah terima: gudang menekan **Kirim** dan surat jalan dibuat, toko menekan **Terima**. Stok tercatat per lokasi. **[Default]** selama barang di jalan, stok tercatat di status "Dikirim" dan belum masuk toko.
+- Kirim bisa ke arah mana saja antar gudang barang jadi dan toko, jadi toko bisa mengembalikan barang ke gudang. Kiriman bisa dibatalkan selama belum diterima.
+- Surat jalan dicetak dari halaman cetak. Simpan sebagai PDF lewat jendela cetak HP atau komputer.
 - Pesanan wilayah (reseller) dan online, dengan status Baru, Dikemas, Dikirim, Diterima. Pesanan bisa per seri atau satuan, sama seperti kasir.
 - **[Default]** Pembayaran pesanan dicatat sebagai kas masuk saat dibayar. Stok berkurang saat pesanan dikirim.
-- **[Default]** Kalau toko menerima jumlah berbeda dengan surat jalan, selisih dicatat dengan alasan dan muncul di Menunggu admin.
+- **[Default]** Kalau toko menerima jumlah berbeda dengan surat jalan, selisih dicatat dengan alasan dan muncul di Menunggu admin. Admin memilih barangnya ternyata masih di pengirim (stok pengirim dibetulkan) atau memang tidak ada.
 
 Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, siapa, kapan, alasan, pemberi izin) dan tampil di tab Riwayat halaman detail (PRD 4.17).
 
@@ -18,5 +20,7 @@ Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di datab
 - **Pesanan:** cari nomor pesanan, nama pemesan, kode model. Filter jenis (wilayah, online), status (Baru, Dikemas, Dikirim, Diterima, batal), sudah dibayar atau belum, tanggal. Urutkan terbaru, total.
 
 Periode: kode model tampil dengan label periode kecil (misal "27") di dokumen cetak. Kalau kode punya stok di dua periode, staf memilih periodenya dengan satu tekan (PRD 4.4).
+
+Rinciannya di `docs/keputusan/2026-12-25-kirim-dan-terima.md`. Pesanan belum dibuat.
 
 Selesai kalau stok gudang dan toko ikut berubah dengan benar dan surat jalan PDF keluar.

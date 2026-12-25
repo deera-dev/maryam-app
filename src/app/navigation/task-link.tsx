@@ -18,6 +18,7 @@ const taskPages: Partial<Record<TaskId, LinkProps['to']>> = {
   handToTailor: '/sewing',
   receiveSewing: '/sewing/scan',
   sewingCards: '/sewing-cards',
+  deductions: '/deductions',
   workers: '/workers',
   recordCutting: '/cutting',
   productModels: '/models',
@@ -25,6 +26,8 @@ const taskPages: Partial<Record<TaskId, LinkProps['to']>> = {
   stockMovements: '/stock/movements',
   openingStock: '/stock/openings',
   stockCounts: '/stock/counts',
+  shipGoods: '/deliveries/new',
+  deliveries: '/deliveries',
 }
 
 type TaskLinkProps = { task: TaskId; className: string; children: ReactNode }

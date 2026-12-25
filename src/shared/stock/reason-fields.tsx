@@ -20,7 +20,7 @@ export function ReasonFields({ differences, value, error, onChange }: ReasonFiel
   const typed = readReasons(value)
   const write = (next: TypedReasons) => onChange(JSON.stringify(next))
   const fill = (reason: string) =>
-    write(Object.fromEntries(Object.keys(typed).map((id) => [id, { reason, note: '' }])))
+    write(Object.fromEntries(differences.map(({ id }) => [id, { reason, note: '' }])))
 
   return (
     <div className="flex w-full min-w-0 flex-col gap-5">

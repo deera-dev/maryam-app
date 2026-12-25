@@ -11,6 +11,7 @@ import { Button } from '@/shared/ui/button'
 import { isCardCode, readCardPlace } from './card-number'
 import { findCard } from './card-requests'
 import { HandedInToday } from './handed-in-today'
+import { CardsToInspect } from './inspections/cards-to-inspect'
 import { NumberForm } from './number-form'
 import { QrCamera } from './qr-camera'
 import { signal } from './scan-signal'
@@ -27,6 +28,7 @@ export function ScanPage() {
         <ScreenHeader title={texts.title} />
         <div className="flex max-w-xl flex-col gap-6">
           <Scanner />
+          <CardsToInspect />
           <HandedInToday />
         </div>
       </section>

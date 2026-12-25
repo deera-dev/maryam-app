@@ -61,6 +61,11 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
       to: '/stock/counts/$countId/finish',
       params: { countId: countId ?? '' },
     }),
+    delivery_note: (id) => ({ to: '/deliveries/new', search: { draft: id } }),
+    receive_delivery: (_, deliveryId) => ({
+      to: '/deliveries/$deliveryId/receive',
+      params: { deliveryId: deliveryId ?? '' },
+    }),
     cutting: (id) => ({ to: '/cutting', search: { draft: id } }),
     cutter: (id, cutterId) =>
       cutterId
@@ -87,6 +92,10 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
       to: '/sewing/$modelId',
       params: { modelId: modelId ?? '' },
     }),
+    reject_reason: (id, reasonId) =>
+      reasonId
+        ? { to: '/settings/reject-reasons/$reasonId', params: { reasonId } }
+        : { to: '/settings/reject-reasons/new', search: { draft: id } },
     cash_account: (id, cashAccountId) =>
       cashAccountId
         ? { to: '/settings/cash-accounts/$cashAccountId', params: { cashAccountId } }

@@ -10,7 +10,9 @@ import { completeCard, type SewingCard, undoHandIn } from './card-requests'
 
 const texts = messages.sewingCard
 
-export function HandInActions({ card }: { card: SewingCard }) {
+type HandInActionsProps = { card: SewingCard; canUndo: boolean }
+
+export function HandInActions({ card, canUndo }: HandInActionsProps) {
   const client = useClient()
   const queryClient = useQueryClient()
   const completing = useMutation({
@@ -27,13 +29,15 @@ export function HandInActions({ card }: { card: SewingCard }) {
         </Button>
       ) : null}
       <FormError error={completing.error} />
-      <VoidRecord
-        name="undo-hand-in"
-        title={texts.undo}
-        body={texts.undoBody}
-        ownVoidUntil={null}
-        change={(reason) => undoHandIn(client, card.id, reason)}
-      />
+      {canUndo ? (
+        <VoidRecord
+          name="undo-hand-in"
+          title={texts.undo}
+          body={texts.undoBody}
+          ownVoidUntil={null}
+          change={(reason) => undoHandIn(client, card.id, reason)}
+        />
+      ) : null}
     </div>
   )
 }

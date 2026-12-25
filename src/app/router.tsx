@@ -6,6 +6,7 @@ import {
 } from '@tanstack/react-router'
 import { readListSearch } from '@/shared/list/use-list-choices'
 import { cuttingRoutes } from './cutting-routes'
+import { deliveryRoutes, printDeliveryRoute } from './delivery-routes'
 import { materialRoutes } from './material-routes'
 import { HomePage } from './navigation/home-page'
 import { MenuPage } from './navigation/menu-page'
@@ -101,9 +102,11 @@ const routeTree = rootRoute.addChildren([
       ...cuttingRoutes,
       ...stockRoutes,
       ...stockCountRoutes,
+      ...deliveryRoutes,
       ...sewingRoutes,
       ...settingsRoutes,
     ]),
+    printDeliveryRoute,
     printCardsRoute,
   ]),
   createRoute({

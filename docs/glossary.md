@@ -47,6 +47,8 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Kartu jahit | `sewing_card` | Kartu ber-QR untuk satu ikat barang yang dijahit. Bukti serah terima ke penjahit |
 | Ikat | `bundle` | Tumpukan potongan satu ukuran yang dibawa satu penjahit. Satu ikat satu kartu |
 | Setor | `hand_in` | Penjahit mengembalikan barang yang sudah dijahit |
+| Pemeriksaan | `inspection` | Mengecek barang yang disetor. Bisa beberapa putaran kalau ada yang diperbaiki |
+| Usulan potongan | `deduction_proposal` | Potongan upah untuk barang rusak permanen karena salah jahit, menunggu keputusan owner |
 | Belum tuntas | `is_incomplete` | Kartu yang sudah disetor tapi sebagian barangnya menyusul |
 | Reject | `reject` | Barang gagal cek, dicatat dengan alasan |
 | Salah jahit | `is_sewing_fault = true` | Penyebab reject dari penjahit. Yang rusak permanen bisa dipotong dari upah kalau owner setuju |
@@ -60,6 +62,9 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Satuan | `single_piece` | Penjualan per pcs, bukan per seri |
 | Semi grosir | `semi_wholesale` | Kebanyakan jual per seri, kadang satuan |
 | Surat jalan | `delivery_note` | Dokumen kirim barang ke penjahit atau toko |
+| Barang di surat jalan | `delivery_note_item` | Jumlah dikirim dan jumlah yang datang untuk satu barang |
+| Sedang dikirim | `goods in transit` | Sudah keluar dari lokasi asal, belum diterima di tujuan |
+| Penyelesaian selisih kiriman | `difference_settlement`: `back_at_sender`, `accepted` | Kembali ke stok pengirim, atau diterima apa adanya |
 | Upah | `wage` | Bayaran penjahit per pcs setor |
 | Tingkat upah | `wage_level`: `easy`, `medium`, `hard` | Kesulitan menjahit satu model. Tampil sebagai S, M, L. Bukan ukuran baju |
 | Tarif upah | `wage_rate` | Upah per pcs untuk satu tingkat, berlaku mulai tanggal tertentu |

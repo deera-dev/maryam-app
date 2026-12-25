@@ -19,6 +19,7 @@ const tables = {
   cutters: 'cutter',
   workers: 'worker',
   sewing_workshops: 'sewing_workshop',
+  reject_reasons: 'reject_reason',
 }
 type Body = Record<string, never> & {
   search: string

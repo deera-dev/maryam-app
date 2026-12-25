@@ -4,6 +4,7 @@ import userEvent, { type UserEvent } from '@testing-library/user-event'
 import { createElement } from 'react'
 import { vi } from 'vitest'
 import { App } from '@/app/app'
+import type { Database } from '@/lib/database.types'
 import { createAppClient } from '@/lib/supabase'
 import type { StaffBrand } from '@/shared/current-staff'
 
@@ -34,7 +35,7 @@ const defaults = {
   },
   brands: [sampleBrand()] as StaffBrand[],
   waiting: [] as {
-    kind: 'staff_approval' | 'stock_count' | 'password_request'
+    kind: Database['public']['Enums']['waiting_kind']
     amount: number
   }[],
   signIn: { status: 200, error: '' },
