@@ -98,6 +98,7 @@ Sisa per lot dihitung di view `private.fabric_stock` dan `private.supply_stock`.
 | `cutting_results` | `product_model_id`, `fabric_colorway_id`, `size_id`, `quantity` (pcs, 0 kalau sudah dibetulkan jadi tidak ada) | Semua staf brand itu | `record_cutting`, `correct_cutting`, `correct_sewing_card` |
 | `work_orders` | `code`, `cutter_id`, `sequence_number`, `repeat_number`, `main_fabric_id`, `short_code`, `fiscal_period_id`, `ordered_on`, `pattern_code`, `change_note`, `note`, `photo_path`, status batal | Cutting, gudang bahan, jahit, admin, owner | `save_work_order`, `void_work_order` |
 | `work_order_sizes`, `work_order_combinations` | `work_order_id`, lalu `size_id` atau `fabric_id` | Sama dengan `work_orders` | `save_work_order` |
+| `private.old_sample_photos` | Nama file foto sampel WO dari Doubleco: `work_order_id`, `file_name` | Developer, lewat `list_missing_sample_photos` | `move_doubleco`, lalu fotonya lewat `add_old_sample_photo` |
 | `fabric_usages` | `product_model_id`, `fabric_lot_id`, `quantity` | Gudang bahan, tukang potong, keuangan, admin, owner | `record_cutting` |
 
 Aturannya di `docs/keputusan/2026-12-25-potong-dan-kode-model.md`.

@@ -1,6 +1,6 @@
 begin;
 \ir fixtures/two_brands.psql
-select plan(31);
+select plan(38);
 
 insert into public.document_prefixes (brand_id, document_type, prefix)
 select tests.id('brand', name), 'sewing_card', 'KJ' from unnest(array['a', 'b']) as name;
@@ -63,7 +63,7 @@ create function tests.old_data() returns jsonb language sql as $$
         'cutter_id', tests.id('old_cutter', 'w'), 'repeat_no', repeat_no, 'created_at', ordered_on,
         'status', status, 'fabric_combination_id', tests.id('old_fabric', combined), 'pattern_id', tests.id('pattern', pattern),
         'change_status', case when change is null then 'follow_sample' else 'changed' end, 'change_notes', change,
-        'additional_info', info
+        'additional_info', info, 'sample_photo_public_id', tests.id('order', name) || '/' || name || '.jpg'
       ))
       from (values
         ('first', 'WO_W-101 WLF', '2026-11-20', 'wlf', 1, 'done', 'lining', 's', 'Buttons', null),
@@ -290,6 +290,48 @@ select throws_ok($$ select tests.move(false, brand => 'c') $$, '42501', null, 'a
 select isnt_empty(
   $$ select id from public.audit_log where reason = 'Pindahan dari Doubleco' and brand_id = tests.id('brand', 'a') $$,
   'the history says where it came from'
+);
+
+
+reset role;
+create function tests.store_photo(place text, photo text) returns void language sql as $$
+  insert into storage.objects (bucket_id, name)
+  select 'product-photos', concat_ws('/', tests.id('brand', 'a'), tests.id('order', place), tests.id('photo', photo), width || '.jpg')
+  from unnest(array['large', 'small']) as width
+$$;
+grant execute on function tests.store_photo(text, text) to authenticated;
+select tests.sign_in_as('owner');
+select results_eq(
+  $$ select code || ' ' || file_name from public.list_missing_sample_photos(tests.id('brand', 'a')) $$,
+  array['W-101-WLF first.jpg', 'W-101-WLF_2 again.jpg', 'W-102-DLX short.jpg', 'W-103-WLF uncut.jpg'],
+  'work orders tell which old photo is theirs'
+);
+select throws_ok(
+  $$ select public.add_old_sample_photo(tests.id('order', 'first'), tests.id('photo', 'first')) $$, 'PD001', null,
+  'a photo has to be stored first'
+);
+select lives_ok(
+  $$ select tests.store_photo('first', 'first'), tests.store_photo('uncut', 'uncut') $$,
+  'the owner may store photos, cut or not'
+);
+select public.add_old_sample_photo(tests.id('order', name), tests.id('photo', name)) from unnest(array['first', 'uncut']) as name;
+select results_eq(
+  $$ select orders.code || ' ' || coalesce((orders.photo_path = models.photo_path)::text, 'uncut')
+     from public.work_orders as orders left join public.product_models as models on models.work_order_id = orders.id
+     where orders.photo_path is not null order by orders.code $$,
+  array['W-101-WLF true', 'W-103-WLF uncut'],
+  'the photo is on the work order and its product'
+);
+select is(
+  (select count(*) from public.list_missing_sample_photos(tests.id('brand', 'a'))), 2::bigint, 'and is no longer missing'
+);
+select tests.sign_in_as('admin_a');
+select is_empty(
+  $$ select * from public.list_missing_sample_photos(tests.id('brand', 'a')) $$, 'others do not see what is missing'
+);
+select throws_ok(
+  $$ select public.add_old_sample_photo(tests.id('order', 'short'), tests.id('photo', 'first')) $$, '42501', null,
+  'nor add old photos'
 );
 
 select * from finish();
