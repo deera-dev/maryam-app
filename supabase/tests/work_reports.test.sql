@@ -109,7 +109,7 @@ select is(
   tests.report('wages', 'advance', '{opening,taken,repaid,closing}'), '{"30 · Rina 20000 9000 4000 25000"}', 'an advance runs on'
 );
 select is(
-  tests.report('wages', 'advance', '{opening,taken,repaid,closing}', from_day => tests.today(), until_day => tests.today()),
+  tests.report('wages', 'advance', '{opening,taken,repaid,closing}', from_day => tests.today(), until_day => tests.payday()),
   '{"30 · Rina 29000 0 4000 25000"}', 'from what was owed before'
 );
 select is(tests.report_total('wages', 'advance', 'closing'), tests.advances_sum(), 'the balances equal the ledger');
