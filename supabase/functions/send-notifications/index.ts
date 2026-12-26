@@ -33,7 +33,7 @@ async function handleSendNotifications(request: Request) {
 
   const { keys, deliveries } = roundSchema.parse(data)
   const usedKeys = keys ?? (await makeKeys(pushKey))
-  const sender = Deno.env.get('SUPABASE_URL') ?? ''
+  const sender = (Deno.env.get('SUPABASE_URL') ?? '').replace(/^http:/, 'https:')
   const results = await Promise.allSettled(
     deliveries.map((delivery) => sendPush(delivery, usedKeys, sender)),
   )
