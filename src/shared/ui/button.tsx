@@ -11,6 +11,7 @@ const buttonVariants = cva(
       variant: {
         default: 'satin action shadow-raised hover:brightness-95',
         outline: 'bg-wash hover:bg-border',
+        beside: 'border-2 border-accent bg-card text-primary shadow-raised hover:bg-wash',
         destructive: 'bg-destructive text-background hover:bg-destructive/90',
         link: 'text-primary underline underline-offset-4',
         onSatin: 'bg-main text-on-main shadow-raised hover:brightness-95',

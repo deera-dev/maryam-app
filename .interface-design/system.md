@@ -63,7 +63,11 @@ Warna bawaan brand adalah pink dari logo Maryam, `#be638a`. `brandTheme()` memud
 Pilihan nyala atau mati memakai kelas `toggle` pada kotak centang biasa.
 
 ## Tombol
-- Utama: satu per layar, tinggi 60 px, kelas `action`. Di daftar, tombol tambah melayang di kanan bawah. Di formulir, `SaveBar` menempel di bawah.
+- Utama: satu per layar, tinggi 60 px, kelas `action`. Di formulir, `SaveBar` menempel di bawah.
+- Tombol tambah selalu lewat `PageActions` (`src/shared/page-actions.tsx`), dipasang `ScreenHeader`. Denny, 26 Desember: "untuk button + di semua halaman, bikin rancu, karena bentuknya tab sama kaya pindah halaman". Jadi tombol tambah tidak pernah ada di deretan pindah halaman, dan pindah halaman tidak pernah berbentuk tombol.
+  - HP: melayang di kanan bawah. Yang utama paling bawah dan paling besar, yang kedua di atasnya (`beside`: bergaris tepi, dasar kartu), sisanya di balik tombol "…".
+  - Laptop: di kanan judul, semuanya kelihatan.
+  - Isinya dari `actions` di `section-pages.ts`, `action` punya daftar itu sendiri, lalu `rareAction` untuk yang jarang (mendaftarkan bahan atau alat baru).
 - Menutup atau membuang: `destructive`, hanya di lembar konfirmasi.
 - Di atas kain: `onSatin` untuk tombol, `back` untuk kembali.
 - Kedua: `outline`. Pindah halaman: `link`.
@@ -89,18 +93,18 @@ Patokan Denny: aplikasi ini untuk memudahkan dan mempercepat pekerjaan. Tujuh at
 - `RecordRows`: daftar di dalam halaman detail, dengan alat yang sama. Dua `RecordRows` boleh ada di satu halaman.
 - `RecordTable`: tampilan tabel dari `ListScreen` dan `RecordRows`, dipasang lewat `table`. Lebar 56 rem ke atas jadi tabel biasa, di bawahnya nama satu baris penuh dan angka 2 sampai 3 kolom. Kalau angkanya cuma satu, angkanya di kanan nama.
 - `EntryTable`: isian banyak baris di dalam `DraftForm` dengan `isWide`. Mulai 1280 px jadi tabel, di bawahnya kartu bertumpuk. Jenis kolomnya pilihan, angka, teks, dan tanggal (dibaca tanggal dulu, baru bulan). `MissingPanel` untuk nama yang belum ada di daftar.
-- `ChoiceChips`: pilih beberapa dari sedikit pilihan, turun baris kalau tidak muat. `Tabs`: 2 sampai 4 tab pendek.
+- `ChoiceChips`: pilih beberapa dari sedikit pilihan, turun baris kalau tidak muat. `Tabs`: 2 sampai 4 tab pendek, tulisan bergaris bawah, sama dengan `SectionBar`.
 - `RecordHistory`: isi tab Riwayat di setiap halaman detail.
 - `LoadingPage` untuk halaman, `Loading` untuk bagian halaman, `RouteProgress` untuk pindah halaman. Semuanya baru terlihat setelah 300 milidetik.
 - `SteadyPage`: membungkus isi halaman dan menahan halaman lama selama yang baru masih menampilkan `LoadingPage`, `Loading`, atau `RowSkeleton`. Jangan memakai `fade-in` untuk isi halaman, karena layarnya jadi kosong sebentar.
 
 ## Navigasi
-- Kerangkanya `AppShell` di `src/app/navigation/`. Di bawah 1024 px: bar bawah Beranda, Cari, Menu, Akun. Mulai 1024 px: menu samping yang selalu tampil, dengan kotak Cari di atasnya.
+- Kerangkanya `AppShell` di `src/app/navigation/`. Di bawah 1024 px: bar bawah Beranda, Cari, Menu, Akun. Mulai 1024 px: `SideMenu`, menu samping yang selalu tampil, dengan kotak Cari di atasnya. Satu tekan mengecilkannya jadi ikon (`useSideMenu`, diingat per orang di laptop itu). Waktu kecil, nama dan tautan langsungnya muncul di `FoldedLabel` saat ditunjuk atau kena fokus, dan isi halaman melebar sampai 96 rem.
 - Sembilan bagian menu ada di `section-pages.ts`: `groups` untuk halaman yang satu pekerjaan, `links` untuk tautan langsung di bawah namanya. Halaman utamanya (alamat, nama, ikon, peran) ada di `app-pages.ts`. Setiap bagian dan halaman wajib punya satu kalimat penjelasan. Yang layarnya belum jadi tidak didaftarkan.
 - Pencarian utama ada di `src/app/search/`: satu panel per jenis hasil (`ResultGroup`), fitur selalu paling atas. Halaman dan data baru wajib bisa dicari, caranya di `docs/keputusan/2026-12-25-pencarian-utama.md`.
-- `NavRow`: baris menu dengan ikon, nama, dan kalimatnya. `isCompact` tanpa kalimat, untuk menu samping.
-- `SectionLinks`: tautan langsung di bawah nama bagian. Di halaman Menu berupa tombol pil 44 px, di menu samping (`isCompact`) berupa tulisan. Tidak tampil kalau isinya cuma mengulang bagiannya.
-- `SectionBar`: kalimat halaman dan deretan tombol ke halaman lain di `groups` yang sama. `ScreenHeader` menampilkannya sendiri di bawah judul, kecuali di halaman yang punya tombol kembali.
+- `NavRow`: baris menu dengan ikon, nama, dan kalimatnya. `size` `compact` tanpa kalimat untuk menu samping, `folded` cuma ikon.
+- `SectionLinks`: tautan langsung di bawah nama bagian. Di halaman Menu berupa tombol pil 44 px, di menu samping (`look`) berupa tulisan. Tidak tampil kalau isinya cuma mengulang bagiannya.
+- `SectionBar`: kalimat halaman dan deretan tab bergaris bawah ke halaman lain di `groups` yang sama, tanpa tombol tambah. `ScreenHeader` menampilkannya sendiri di bawah judul, kecuali di halaman yang punya tombol kembali.
 - `PaySideSwitch`: pilihan Borongan atau Staf di Kasbon dan di Bonus dan denda, pasangannya di `pay-sides.ts`. Di sisi staf, tombol Kasbon dan Bonus dan denda membuka yang punya staf.
 - Pintasan di Beranda ada di `shortcuts.ts`. Urutan pertamanya tampil paling besar.
 

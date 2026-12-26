@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { formatQuantity } from '@/shared/fabrics/fabric-names'
+import { describeFabricPrice } from '@/shared/fabrics/fabric-price'
 import { formatDay, formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { describeSource } from '@/shared/purchases/purchase-columns'
@@ -12,6 +13,14 @@ export function LotRow({ lot }: { lot: FabricLot }) {
     lot.supplier_name,
     formatDay(lot.purchased_on),
     describeSource(lot),
+    describeFabricPrice(
+      {
+        lowest_price: lot.price_per_unit,
+        highest_price: lot.price_per_unit,
+        is_unpriced: false,
+      },
+      lot.unit,
+    ),
     lot.total_price === null ? null : formatRupiah(lot.total_price),
   ]
   return (

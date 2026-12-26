@@ -1,8 +1,8 @@
 import { Link } from '@tanstack/react-router'
-import { Plus } from 'lucide-react'
 import { useClient } from '@/lib/supabase'
 import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
 import { fabricEditors, fabricName, fabricReaders } from '@/shared/fabrics/fabric-names'
+import { describeFabricPrice, priceOfColors } from '@/shared/fabrics/fabric-price'
 import { listFabrics } from '@/shared/fabrics/fabric-queries'
 import { formatNumber } from '@/shared/format'
 import { ListScreen } from '@/shared/list/list-screen'
@@ -12,7 +12,6 @@ import { RecordRow, rowClasses } from '@/shared/records/record-row'
 import { RoleOnly } from '@/shared/records/role-only'
 import { statusFilter } from '@/shared/records/status-filter'
 import { inUse, useChoices } from '@/shared/records/use-choices'
-import { Button } from '@/shared/ui/button'
 import { fabricFileRows } from './fabric-file'
 import { fabricTable } from './fabric-table'
 
@@ -55,16 +54,7 @@ function FabricList() {
       empty={texts.empty}
       table={fabricTable}
       file={{ name: 'bahan', toRows: fabricFileRows }}
-      tools={
-        canEdit ? (
-          <Button asChild variant="outline" size="sm">
-            <Link to="/fabrics/new">
-              <Plus aria-hidden className="size-5" />
-              {texts.add}
-            </Link>
-          </Button>
-        ) : null
-      }
+      rareAction={canEdit ? { to: '/fabrics/new', label: texts.add } : null}
     >
       {(row) => (
         <Link
@@ -75,6 +65,7 @@ function FabricList() {
           <RecordRow
             name={fabricName(row)}
             code={row.short_code}
+            detail={describeFabricPrice(priceOfColors(row.colors), row.unit)}
             amount={{
               value: formatNumber(row.remaining),
               unit: texts.units[row.unit].toLowerCase(),

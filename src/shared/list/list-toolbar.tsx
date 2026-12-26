@@ -5,9 +5,6 @@ import type { ListFilter } from './use-list-choices'
 import type { useListView } from './use-list-view'
 import type { ListChoices } from './use-listed-rows'
 
-const floatingClasses =
-  'fixed right-(--gutter) bottom-[calc(6.75rem+env(safe-area-inset-bottom))] z-20 lg:static lg:ml-auto'
-
 type ListToolbarProps<Sort extends string, FilterId extends string> = {
   name?: string
   choices: ListChoices<Sort, FilterId>
@@ -15,7 +12,6 @@ type ListToolbarProps<Sort extends string, FilterId extends string> = {
   filters: ListFilter<FilterId>[]
   view: ReturnType<typeof useListView> | null
   tools?: ReactNode
-  action?: ReactNode
 }
 
 export function ListToolbar<Sort extends string, FilterId extends string>({
@@ -25,7 +21,6 @@ export function ListToolbar<Sort extends string, FilterId extends string>({
   filters,
   view,
   tools,
-  action,
 }: ListToolbarProps<Sort, FilterId>) {
   const filterProps = {
     filters,
@@ -48,7 +43,6 @@ export function ListToolbar<Sort extends string, FilterId extends string>({
         />
         {view ? <TableSwitch isTable={view.isTable} onChange={view.changeView} /> : null}
         {tools}
-        {action ? <div className={floatingClasses}>{action}</div> : null}
       </div>
       <ActiveFilters {...filterProps} />
     </>

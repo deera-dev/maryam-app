@@ -1,3 +1,4 @@
+import { priceHeading } from '@/shared/fabrics/fabric-price'
 import type { ListTable } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
 import { type PurchaseSort, purchaseColumns } from '@/shared/purchases/purchase-columns'
@@ -33,7 +34,7 @@ export const lotTable: ListTable<FabricLot, PurchaseSort> = {
       amount: ({ remaining }) => remaining,
       unit: unitOf,
     },
-    pricePerUnit,
+    { ...pricePerUnit, labelFor: priceHeading },
     total,
   ],
 }

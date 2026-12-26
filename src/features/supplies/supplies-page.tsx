@@ -1,5 +1,4 @@
 import { Link } from '@tanstack/react-router'
-import { Plus } from 'lucide-react'
 import { useClient } from '@/lib/supabase'
 import { managesBrand, useCurrentStaff } from '@/shared/current-staff'
 import { ListScreen } from '@/shared/list/list-screen'
@@ -11,7 +10,6 @@ import { statusFilter } from '@/shared/records/status-filter'
 import { inUse, useChoices } from '@/shared/records/use-choices'
 import { formatSupply, LevelBadge } from '@/shared/supplies/supply-names'
 import { listSupplies } from '@/shared/supplies/supply-queries'
-import { Button } from '@/shared/ui/button'
 import { supplyTable } from './supply-table'
 
 const texts = messages.supply
@@ -46,16 +44,7 @@ function SupplyList() {
       loadPage={(page) => listSupplies(client, brand.id, page)}
       empty={texts.empty}
       table={supplyTable}
-      tools={
-        managesBrand(brand) ? (
-          <Button asChild variant="outline" size="sm">
-            <Link to="/supplies/new">
-              <Plus aria-hidden className="size-5" />
-              {texts.add}
-            </Link>
-          </Button>
-        ) : null
-      }
+      rareAction={managesBrand(brand) ? { to: '/supplies/new', label: texts.add } : null}
     >
       {(row) => (
         <Link
