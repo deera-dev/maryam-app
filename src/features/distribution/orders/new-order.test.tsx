@@ -22,8 +22,8 @@ it('records an order of a reseller by set, with the price of each size', async (
   expect(await screen.findByText('Bu Dewi · Contoh Timur')).toBeVisible()
 
   const goods = await pickModel(user)
-  const sets = within(await goods.findByRole('group', { name: 'Jual per set' }))
-  expect(sets.getByText(/Ada 3 set/)).toBeVisible()
+  const sets = within(await goods.findByRole('group', { name: 'Jual per seri' }))
+  expect(sets.getByText(/Ada 3 seri/)).toBeVisible()
   expect(sets.getByText(/Belum ada harga/)).toBeVisible()
   await user.type(sets.getByLabelText('Midi'), '2')
   expect(goods.getByText('4 pcs · Rp 400.000')).toBeVisible()
@@ -97,7 +97,7 @@ it('sells a set without the color that has run out', async () => {
   const goods = await pickModel(user)
   await user.type(await goods.findByLabelText('Midi'), '4')
   expect(goods.getByText('Kurang: 2 · Putih (1 pcs)')).toBeVisible()
-  const colors = within(goods.getByRole('group', { name: 'Warna di set Midi' }))
+  const colors = within(goods.getByRole('group', { name: 'Warna di seri Midi' }))
   await user.click(colors.getByText('2 · Putih'))
   expect(goods.queryByText(/^Kurang/)).not.toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Simpan' }))
@@ -122,7 +122,7 @@ it('takes a code out of the order again', async () => {
 it('changes an order that is still new', async () => {
   const { server, user } = openOrders('/orders/order/edit')
   const goods = within(await screen.findByRole('region', { name: 'W-002-WLF' }))
-  const sets = within(await goods.findByRole('group', { name: 'Jual per set' }))
+  const sets = within(await goods.findByRole('group', { name: 'Jual per seri' }))
   expect(sets.getByLabelText('Midi')).toHaveValue('2')
   expect(screen.queryByRole('radio', { name: 'Sudah lunas' })).not.toBeInTheDocument()
   await user.clear(sets.getByLabelText('Midi'))

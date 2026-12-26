@@ -176,7 +176,7 @@ it('tells the history of an order', async () => {
     ],
   ]
   await user.click(await screen.findByRole('tab', { name: 'Riwayat' }))
-  expect(await screen.findByText('Dijual: Per set')).toBeVisible()
+  expect(await screen.findByText('Dijual: Per seri')).toBeVisible()
   expect(screen.getByText(/Reseller.*Online/)).toBeVisible()
   expect(screen.getByText('Jumlah uang: Rp 9.000')).toBeVisible()
 })

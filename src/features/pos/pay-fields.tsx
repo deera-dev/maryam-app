@@ -27,45 +27,6 @@ export function PayFields({ form }: PayFieldsProps) {
   return (
     <>
       <SwitchField
-        label={texts.discountKind}
-        choices={discountKinds.map((value) => ({
-          value,
-          label: texts.discountKinds[value],
-        }))}
-        {...register('discount_kind', { onChange: () => setValue('discount', '') })}
-      />
-      <Controller
-        control={control}
-        name="discount"
-        render={({ field, fieldState }) =>
-          isPercent ? (
-            <FormField
-              label={texts.discountPercent}
-              inputMode="numeric"
-              autoComplete="off"
-              hint={discount > 0 ? formatRupiah(discount) : undefined}
-              error={fieldState.error?.message}
-              value={field.value}
-              onChange={({ target }) =>
-                field.onChange(target.value.replace(/\D/g, '').slice(0, 2))
-              }
-            />
-          ) : (
-            <MoneyField
-              label={texts.discount}
-              error={fieldState.error?.message}
-              value={field.value}
-              onChange={field.onChange}
-            />
-          )
-        }
-      />
-      {discount > 0 ? (
-        <p className="px-5 text-muted-foreground">
-          {texts.beforeDiscount.replace('{amount}', formatRupiah(subtotal))}
-        </p>
-      ) : null}
-      <SwitchField
         label={texts.payment}
         choices={paymentMethods.map((value) => ({ value, label: texts.methods[value] }))}
         {...register('payment_method')}
@@ -104,6 +65,45 @@ export function PayFields({ form }: PayFieldsProps) {
             </div>
           )}
         />
+      ) : null}
+      <SwitchField
+        label={texts.discountKind}
+        choices={discountKinds.map((value) => ({
+          value,
+          label: texts.discountKinds[value],
+        }))}
+        {...register('discount_kind', { onChange: () => setValue('discount', '') })}
+      />
+      <Controller
+        control={control}
+        name="discount"
+        render={({ field, fieldState }) =>
+          isPercent ? (
+            <FormField
+              label={texts.discountPercent}
+              inputMode="numeric"
+              autoComplete="off"
+              hint={discount > 0 ? formatRupiah(discount) : undefined}
+              error={fieldState.error?.message}
+              value={field.value}
+              onChange={({ target }) =>
+                field.onChange(target.value.replace(/\D/g, '').slice(0, 2))
+              }
+            />
+          ) : (
+            <MoneyField
+              label={texts.discount}
+              error={fieldState.error?.message}
+              value={field.value}
+              onChange={field.onChange}
+            />
+          )
+        }
+      />
+      {discount > 0 ? (
+        <p className="px-5 text-muted-foreground">
+          {texts.beforeDiscount.replace('{amount}', formatRupiah(subtotal))}
+        </p>
       ) : null}
     </>
   )

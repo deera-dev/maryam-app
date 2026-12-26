@@ -35,7 +35,7 @@ test('an order of a reseller goes from new to received and paid', async ({
   await page.getByRole('button', { name: 'Reseller', exact: true }).click()
   await page.getByRole('button', { name: /Reseller Contoh/ }).click()
   const goods = await pickModel(page)
-  const sets = goods.getByRole('group', { name: 'Jual per set' })
+  const sets = goods.getByRole('group', { name: 'Jual per seri' })
   await sets.getByLabel('Midi').fill('6')
   await expect(
     goods.getByText('Kurang: 1 · Hitam (1 pcs), 2 · Putih (1 pcs)'),
@@ -94,7 +94,7 @@ test('an online order is paid when it is written down', async ({ page }, testInf
   await page.getByText('Online', { exact: true }).click()
   await page.getByLabel('Nama pembeli').fill('Pembeli Contoh')
   const goods = await pickModel(page)
-  await goods.getByRole('group', { name: 'Jual per set' }).getByLabel('Midi').fill('1')
+  await goods.getByRole('group', { name: 'Jual per seri' }).getByLabel('Midi').fill('1')
   await page.getByText('Sudah lunas').click()
   await expectToFit(page, testInfo, 'order-online')
   await page.getByRole('button', { name: 'Simpan' }).click()

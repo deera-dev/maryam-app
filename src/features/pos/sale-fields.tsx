@@ -80,8 +80,8 @@ export function SaleFields({ form, stores }: SaleFieldsProps) {
             {errors.lines.message}
           </p>
         ) : null}
-        <BuyerFields form={form} />
         <PayFields form={form} />
+        <BuyerFields form={form} />
       </section>
     </div>
   )
