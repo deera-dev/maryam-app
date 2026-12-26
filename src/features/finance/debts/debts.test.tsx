@@ -31,6 +31,16 @@ it('lists what is owed, the most urgent first, with the totals', async () => {
   )
 })
 
+it('leads from what is due this week to those debts', async () => {
+  const { server, user } = openDebts('/')
+  server.state.waiting = [{ kind: 'due_payable', amount: 1 }]
+  await user.click(
+    await screen.findByRole('link', { name: '1 nota jatuh tempo minggu ini' }),
+  )
+  expect(await screen.findByRole('list', { name: 'Tempo supplier' })).toBeVisible()
+  expect(server.lastBody('list_payables')).toMatchObject({ only_statuses: ['due_soon'] })
+})
+
 it('pays one debt from its row without typing the amount', async () => {
   const { server, user } = openDebts('/finance/debts')
   const [pay] = await screen.findAllByRole('link', { name: 'Bayar' })

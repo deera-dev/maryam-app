@@ -71,6 +71,12 @@ insert into public.staff_salaries (id, brand_id, staff_id) values (tests.id('sal
 insert into public.salary_payments (
   brand_id, staff_salary_id, month, document_number, base, allowances, fixed_deductions, additions, deductions, repayment, balance_after, paid_on
 ) values (tests.id('brand', 'a'), tests.id('salary', 'a'), '2026-12-01', 'NT-0002', 1000, 0, 0, 0, 0, 0, 0, tests.today());
+insert into public.cash_categories (id, brand_id, name, kind) values
+  (tests.id('category', 'a'), tests.id('brand', 'a'), 'Sample expense', 'money_out');
+insert into public.cash_entries (brand_id, kind, document_number, cash_account_id, cash_category_id, amount, occurred_on) values
+  (tests.id('brand', 'a'), 'money_out', 'KU-SAMPLE', tests.id('cash', 'a'), tests.id('category', 'a'), 1, tests.today());
+insert into public.payable_payments (brand_id, supplier_id, cash_account_id, document_number, amount, paid_on) values
+  (tests.id('brand', 'a'), tests.id('supplier', 'sample'), tests.id('cash', 'a'), 'BT-SAMPLE', 1, tests.today());
 
 create function tests.search(
   search text, words jsonb default '{}', kind public.search_kind default null, page_size integer default 5, brand text default 'a'
@@ -109,14 +115,16 @@ select is(tests.kinds(), '{product,delivery_note,finishing_batch,stock_count,sto
 select tests.sign_in_as('finance_a_b');
 select is(
   tests.kinds(),
-  '{product,model_to_sew,sewing_card,worker,cash_advance,wage_payment,fabric,fabric_purchase,supply,supply_purchase,supplier,sales_order,reseller,delivery_note,finishing_batch,stock_count,stock_opening,staff_salary,salary_payment,sale,sales_return,cash_closing}',
+  '{product,model_to_sew,sewing_card,worker,cash_advance,wage_payment,fabric,fabric_purchase,supply,supply_purchase,supplier,sales_order,reseller,delivery_note,finishing_batch,stock_count,stock_opening,staff_salary,salary_payment,sale,sales_return,cash_closing,cash_entry,payable_payment,cash_category}',
   'finance allowed to see salaries finds everything but the settings and the staff'
 );
 select tests.sign_in_as('admin_a');
 select is(
   tests.kinds(),
-  array(select kind::text from unnest(enum_range(null::public.search_kind)) as kind where kind not in ('staff_salary', 'salary_payment')),
-  'an admin finds every kind but the salaries'
+  array(select kind::text from unnest(enum_range(null::public.search_kind)) as kind where kind not in (
+    'staff_salary', 'salary_payment', 'cash_entry', 'payable_payment', 'cash_category'
+  )),
+  'an admin finds every kind but the salaries and the money'
 );
 select tests.sign_in_as('owner');
 select is(tests.kinds(), enum_range(null::public.search_kind)::text[], 'an owner finds every kind');
