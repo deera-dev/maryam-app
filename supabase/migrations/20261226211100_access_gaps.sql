@@ -77,7 +77,10 @@ insert into private.history_parents (child_table, parent_table, roles) values
   ('sales_returns', 'sales', null),
   ('stock_movements', 'sales', null),
   ('sales_return_items', 'sales_returns', null),
-  ('stock_movements', 'sales_returns', null);
+  ('stock_movements', 'sales_returns', null),
+  ('order_returns', 'sales_orders', null),
+  ('order_return_items', 'order_returns', null),
+  ('stock_movements', 'order_returns', null);
 
 create or replace function private.names_in(data jsonb) returns jsonb
 language sql stable security definer set search_path = ''
