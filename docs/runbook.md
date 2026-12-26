@@ -3,9 +3,10 @@
 Kerangka awal. Lengkapi saat fondasi dibangun.
 
 ## Rilis ke production
+Yang pertama kali: `docs/deploy.md`, bagian **Menyalakan production**. Yang berikutnya:
 1. Semua PR sudah di `dev` dan dicoba di dev.
 2. Pemeriksa keamanan Supabase bersih.
-3. Kalau ada migrasi: buat cadangan production dulu, lewat **Actions**, **Nightly backup**, **Run workflow**.
+3. Kalau ada migrasi: buat cadangan production, lewat **Actions**, **Nightly backup**, **Run workflow**, lalu pasang migrasinya dengan persetujuan Denny. Migrasi selalu lebih dulu dari aplikasinya.
 4. PR `dev` ke `main`, di luar jam sibuk toko.
 5. Catat di `CHANGELOG.md` dengan bahasa sederhana.
 6. Cek alamat production terbuka dan alur utama jalan.
@@ -64,7 +65,7 @@ Hanya dengan persetujuan Denny, dan selalu ke proyek Supabase baru yang kosong, 
    RESTORE_PROJECT_URL='https://KODE_PROYEK_BARU.supabase.co' RESTORE_SECRET_KEY='...' \
    scripts/backup/restore-photos.sh
    ```
-4. Pasang ulang pengaturan dan Edge Function mengikuti `docs/deploy.md`.
+4. Pasang ulang pengaturan dan Edge Function mengikuti `docs/deploy.md`, isi lagi `project_url` di Vault, lalu jalankan `scripts/production/check.sql`. Semua orang masuk lagi, dan menyalakan notifikasi HP lagi.
 5. Ganti alamat database di `config/deploy-target.ts` dan kunci publiknya di Cloudflare.
 
 ## Owner pertama

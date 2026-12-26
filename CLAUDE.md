@@ -12,6 +12,7 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 - Jalankan lokal: `pnpm dev`
 - Cek semua: `pnpm check` (tipe, Biome, tes, build)
 - Tes: `pnpm test`, `pnpm test:db`, `pnpm test:api`, `pnpm test:e2e` (tiga yang terakhir butuh database lokal menyala)
+- Gladi resik production di database lokal kosong: `pnpm test:production` (mengosongkan database lokal)
 - Database lokal: `pnpm db:start`, ulang dari awal: `pnpm db:reset` (butuh Docker)
 - Deploy: otomatis dari branch `dev` dan `main`, lihat `docs/deploy.md`
 - Tipe database: `pnpm db:types`
@@ -23,7 +24,7 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 - `src/features/<feature>` satu folder per fitur, nama Inggris sesuai `docs/glossary.md`. Fitur tidak saling impor.
 - `src/shared` komponen, format, helper PDF dan Excel, `messages.ts`
 - `src/lib` klien Supabase, tipe hasil generate
-- `supabase/migrations` `supabase/functions` `supabase/tests` `supabase/seed.sql`
+- `supabase/migrations` `supabase/functions` `supabase/tests` `supabase/seed.sql` `supabase/production` (isi awal production)
 - `tests/e2e` Playwright
 
 ## Multi-brand
