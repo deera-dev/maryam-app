@@ -138,7 +138,7 @@ Pastikan dulu yang meminta memang orangnya, lewat telepon atau bertemu langsung.
 Printernya harus mendukung Bluetooth BLE dan perintah ESC/POS. Dipakai dari Chrome di HP Android.
 1. Nyalakan printer dan Bluetooth HP. Jangan disambungkan lewat pengaturan Bluetooth HP, cukup lewat aplikasi.
 2. Di aplikasi: **Cari**, ketik "printer", buka **Printer**. Pilih lebar kertas, tekan **Sambungkan printer**, lalu pilih printernya.
-3. Tekan **Cetak struk uji**. Garisnya harus pas satu baris dari tepi ke tepi. Kalau turun ke baris kedua, pilih 58 mm. Kalau hanya sebagian, pilih 80 mm.
+3. Contoh struknya tampil di layar yang sama, mengikuti lebar kertas. Tekan **Cetak contoh struk**. Garis putus-putusnya harus pas satu baris dari tepi ke tepi. Kalau turun ke baris kedua, pilih 58 mm. Kalau hanya sebagian, pilih 80 mm.
 4. Jual satu barang. Struknya keluar sendiri.
 
 Kalau printernya tidak muncul di daftar: matikan dan nyalakan lagi, dekatkan, dan pastikan tidak sedang tersambung ke HP lain. Kalau tetap tidak ada, kemungkinan printernya Bluetooth lama tanpa BLE, dan tidak bisa dipakai dari browser.

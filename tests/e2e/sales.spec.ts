@@ -47,7 +47,7 @@ test('a cashier sells sets and single pieces for cash, with change', async ({
   await expect(page.getByText(/^Rp.50.000$/).first()).toBeVisible()
   await expectToFit(page, testInfo, 'sale')
 
-  await page.getByRole('link', { name: 'Lihat struk' }).click()
+  await page.getByRole('link', { name: 'Cara cetak lain' }).click()
   const receipt = page.getByRole('article', { name: /^Struk ST-/ })
   await expect(receipt).toContainText('Rp 1.250.000')
   await expectToFit(page, testInfo, 'receipt-58')
