@@ -1,0 +1,8 @@
+\pset fieldsep '\t'
+\o /work/photos.txt
+select objects.bucket_id || '/' || objects.name, objects.metadata ->> 'size'
+from storage.objects
+where objects.metadata ->> 'size' is not null
+order by (objects.bucket_id || '/' || objects.name) collate "C";
+\o /work/ticket.txt
+select private.issue_photo_ticket();
