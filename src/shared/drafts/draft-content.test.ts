@@ -37,6 +37,25 @@ it('starts from the saved data when there is no draft', () => {
   expect(continueDraft(saved, null)).toEqual({ values: saved, conflicts: [] })
 })
 
+it('never blames someone else for the start values of a new form', () => {
+  const draft = {
+    id: 'draft',
+    content: { colors: '[{"id":"first","name":"Merah"}]' },
+    original: { colors: '[{"id":"first"}]' },
+    updatedAt: '2026-12-25T07:20:00Z',
+    lastEditedBy: 'Rina',
+    editingBy: null,
+    isOwnSession: true,
+    canEdit: true,
+  }
+  const startAgain = { colors: '[{"id":"second"}]' }
+  expect(continueDraft(startAgain, draft).conflicts).toEqual(['colors'])
+  expect(continueDraft(startAgain, draft, true)).toEqual({
+    values: draft.content,
+    conflicts: [],
+  })
+})
+
 it('fills fields the draft does not know yet from the saved data', () => {
   const draft = {
     id: 'draft',

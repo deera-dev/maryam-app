@@ -3,14 +3,14 @@ import { focusOnLaptop } from '@/shared/laptop'
 import { messages } from '@/shared/messages'
 import { Button } from '@/shared/ui/button'
 import { FormField } from '@/shared/ui/form-field'
-import { readCardPlace } from './card-number'
+import { readTypedPlace } from './card-number'
 
 const texts = messages.scan
 
 export function NumberForm({ onOpen }: { onOpen: (place: string) => void }) {
   const [text, setText] = useState('')
   const [isChecked, setChecked] = useState(false)
-  const place = readCardPlace(text)
+  const place = readTypedPlace(text)
 
   return (
     <form
