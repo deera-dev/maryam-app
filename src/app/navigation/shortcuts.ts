@@ -46,16 +46,7 @@ const roleShortcuts: Record<StaffRole, PageId[]> = {
   ],
 }
 
-const ownerShortcuts: PageId[] = [
-  'products',
-  'sales',
-  'profitReport',
-  'cash',
-  'payWages',
-  'orders',
-  'deliveries',
-  'staff',
-]
+const ownerShortcuts: PageId[] = ['products', 'cash', 'payWages', 'orders']
 
 export function homeShortcuts(brand: StaffBrand) {
   const wanted = [

@@ -20,7 +20,7 @@ Contoh dan hitungannya: `docs/keputusan/2026-12-26-kerja-cepat.md`.
 - Menu punya sembilan bagian: Produk, Produksi, Bahan & alat, Kirim & pesanan, Kasir, Upah & gaji, Keuangan, Laporan, Pengaturan (disetujui Denny, 26 Des 2026, `docs/keputusan/2026-12-26-sembilan-menu.md`). Setiap orang hanya melihat yang boleh dibukanya.
 - Setiap menu dan halaman utama punya satu kalimat soal fungsinya. Aksi seperti Terima bahan jadi tombol di dalam menunya, bukan menu sendiri.
 - Bagian yang digabung punya tautan langsung di bawah namanya, misal Kartu WO, Jahit, dan Finishing di Produksi. Jadi halaman yang dulu dua kali tekan tetap dua kali tekan, dan di laptop satu kali.
-- Deretan tombol di bawah judul hanya berisi halaman yang satu pekerjaan, misal halaman finishing saja, bukan seisi bagian.
+- Deretan tab di bawah judul hanya berisi halaman yang satu pekerjaan, misal halaman finishing saja, bukan seisi bagian.
 - Kasbon dan Bonus dan denda cuma satu untuk penjahit dan staf, pindahnya lewat pilihan Borongan atau Staf di atas daftarnya. Pilihannya hanya muncul untuk yang boleh membuka dua-duanya.
 - Yang layarnya belum jadi tidak ditampilkan.
 - HP dan tablet tegak: beranda per peran berisi 2 sampai 6 pintasan besar. Bar bawah: Beranda, Cari, Menu, Akun. Cari menemukan semua data dan fitur, sampai ke halaman di dalam menu.
@@ -28,8 +28,10 @@ Contoh dan hitungannya: `docs/keputusan/2026-12-26-kerja-cepat.md`.
 - Tombol paling besar di Beranda kasir adalah Jual.
 
 ## Beranda
-- Tombol tugas, lalu daftar "Menunggu" (dihitung di database). Sekali tekan langsung ke layarnya.
-- Owner: 3 sampai 4 angka di atas: penjualan hari ini, kas, stok menipis. Modal dan HPP hanya untuk yang berizin.
+- Tugas utama, daftar "Menunggu" (dihitung di database), lalu tugas lain. Sekali tekan langsung ke layarnya.
+- Owner: yang butuh keputusannya paling atas, lalu barang lagi di mana, 4 angka (penjualan hari ini, laba, kas, alat menipis), dan 4 tombol yang sering dibuka.
+- Layar yang caranya baru punya satu kalimat petunjuk, hilang setelah **Oke**.
+- Modal dan HPP hanya untuk yang berizin.
 
 ## Gaya
 **Arah gaya: A, Kotak besar** (keputusan Denny, 25 Des 2026). Bentuk, huruf, warna, dan jaraknya dikunci di `.interface-design/system.md`. Tombol tugas berupa kotak besar dua kolom.

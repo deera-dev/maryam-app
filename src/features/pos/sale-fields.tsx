@@ -2,6 +2,7 @@ import { ChevronLeft } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { UseFormReturn } from 'react-hook-form'
 import { cn } from '@/shared/cn'
+import { Hint } from '@/shared/hints/hint'
 import { messages } from '@/shared/messages'
 import { SellableCatalog } from '@/shared/selling/sellable-catalog'
 import { SoldLineList } from '@/shared/selling/sold-line-list'
@@ -61,6 +62,7 @@ export function SaleFields({ form, stores, lastSale }: SaleFieldsProps) {
         ) : (
           <p className="font-semibold">{stores[0]?.label}</p>
         )}
+        <Hint name="sale" />
         {locationId ? (
           <SellableCatalog
             key={locationId}

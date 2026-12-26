@@ -8,7 +8,10 @@ export const messages = {
   home: {
     greeting: 'Halo, {name}',
     question: 'Mau kerjakan apa sekarang?',
+    ownerQuestion: 'Yang perlu kamu putuskan, dan keadaan hari ini.',
+    mainTask: 'Tugas utama',
     tasks: 'Tugas',
+    often: 'Sering dibuka',
   },
   keyNumbers: {
     title: 'Angka penting',
@@ -312,6 +315,8 @@ export const messages = {
   },
   waiting: {
     title: 'Menunggu',
+    forYou: 'Menunggu kamu',
+    forTeam: 'Menunggu tim',
     empty: 'Tidak ada yang menunggu',
     kinds: {
       staff_approval: '{amount} staf baru minta akses',
@@ -3347,6 +3352,20 @@ export const messages = {
     checkName: 'Nomor ini belum ada di daftar. Isi nama pembelinya.',
     alreadyMerged: 'Pembeli ini baru saja digabung atau dipisah orang lain. Buka lagi.',
     pickSomeoneElse: 'Pilih pembeli yang lain.',
+  },
+  hints: {
+    title: 'Petunjuk',
+    gotIt: 'Oke',
+    showAgain: 'Tampilkan petunjuk lagi',
+    shown: 'Petunjuknya muncul lagi di tiap layar',
+    texts: {
+      ownerHome: 'Yang butuh keputusan kamu ada paling atas. Tekan untuk membukanya.',
+      production:
+        'Pilih satu tahap, centang beberapa kode, lalu kerjakan sekali jalan dari tombol di bawah.',
+      handIns:
+        'Pindai terus sampai habis, simpannya sekali saja. Tandai yang cacat di daftarnya, sisanya dihitung bagus.',
+      sale: 'Satu tekan di ukurannya sama dengan 1 seri. Satuan dan jumlah lain lewat tombol Satuan.',
+    },
   },
   pageActions: { label: 'Tombol tambah', more: 'Pilihan lain' },
   stepper: { less: 'Kurangi {name}', more: 'Tambah {name}' },

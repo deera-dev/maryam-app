@@ -9,13 +9,15 @@ import {
 } from './accounts-helpers'
 
 function tasks(page: Page) {
-  return page.getByRole('navigation', { name: 'Tugas' }).getByRole('link')
+  return page.getByRole('navigation', { name: 'Tugas', exact: true }).getByRole('link')
 }
 
 test('staff see their own tasks and reach every page', async ({ page }, testInfo) => {
   await signInAsStaff(page, 'sewing')
+  await expect(page.getByRole('navigation', { name: 'Tugas utama' })).toContainText(
+    'Terima setoran',
+  )
   await expect(tasks(page)).toHaveText([
-    /^Terima setoran/,
     'Bikin kartu jahit',
     'Kartu jahit',
     'Bayar upah',
@@ -25,7 +27,7 @@ test('staff see their own tasks and reach every page', async ({ page }, testInfo
   await expect(page.getByText('Tidak ada yang menunggu')).toBeVisible()
   await expectToFit(page, testInfo, 'home-staff')
 
-  await tasks(page).nth(1).click()
+  await tasks(page).first().click()
   await expectHeading(page, 'Bikin kartu jahit')
   await expectToFit(page, testInfo, 'task')
   await page.goBack()

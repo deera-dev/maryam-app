@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import type { StaffRole } from '@/shared/current-staff'
 import { openApp } from '../../../tests/fake-supabase'
-import { namesIn, signInAs } from '../../../tests/names-in'
+import { homeTasks, namesIn, signInAs } from '../../../tests/names-in'
 
 const materials = ['Bahan & alat', 'Bahan', 'Alat', 'Supplier']
 const production = ['Produksi', 'Kartu WO', 'Catat potong', 'Jahit', 'Finishing']
@@ -150,7 +150,7 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
 ])('shows %s only what they can use', async (role, { shortcuts, menu }) => {
   signInAs([role])
   openApp('/')
-  expect(await namesIn('navigation', 'Tugas')).toEqual(shortcuts)
+  expect(await homeTasks()).toEqual(shortcuts)
   expect(await namesIn('list', 'Semua menu')).toEqual(menu)
 })
 
@@ -159,27 +159,19 @@ it('gives an owner every part and a home page without empty places', async () =>
   openApp('/')
   expect(await namesIn('list', 'Semua menu')).toEqual(ownerMenu)
   expect(await screen.findByText('Tidak ada')).toBeVisible()
-  const names = await namesIn('navigation', 'Tugas')
-  expect(names.map((name) => name?.replace(/\s/g, ' '))).toEqual([
+  expect(await namesIn('navigation', 'Sering dibuka')).toEqual([
     'Produk',
-    'Penjualan hari ini Rp 0',
-    'Laba bulan ini Rp 0',
-    'Total kas Rp 0',
-    'Alat menipis Tidak ada',
-    'Penjualan',
-    'Laporan laba',
     'Uang masuk keluar',
     'Bayar upah',
     'Pesanan',
-    'Surat jalan',
-    'Staf',
   ])
+  expect(screen.queryByRole('navigation', { name: 'Tugas' })).toBeNull()
 })
 
 it('shows the shortcuts of every role someone has, once', async () => {
   signInAs(['cashier', 'distribution'])
   openApp('/')
-  expect(await namesIn('navigation', 'Tugas')).toEqual([
+  expect(await homeTasks()).toEqual([
     'Jual',
     'Penjualan',
     'Tutup kas',

@@ -37,7 +37,10 @@ export function KeyNumbers() {
   if (!brand.is_owner || (numbers.isError && !numbers.data)) return null
 
   return (
-    <section aria-label={texts.title}>
+    <section aria-labelledby="key-numbers" className="flex flex-col gap-3 pt-4">
+      <h2 id="key-numbers" className="title text-2xl">
+        {texts.title}
+      </h2>
       <ul className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
         {(Object.keys(places) as KeyNumber[]).map((key) => (
           <li key={key} className="panel overflow-hidden">
