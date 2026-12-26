@@ -59,6 +59,8 @@ select
 from public.product_models as models where models.id = tests.id('model', 'first');
 insert into public.resellers (id, brand_id, name, region) values
   (tests.id('reseller', 'a'), tests.id('brand', 'a'), 'Sample reseller', 'Sample region');
+insert into public.customers (id, brand_id, name) values
+  (tests.id('customer', 'a'), tests.id('brand', 'a'), 'Sample customer');
 insert into public.sales_orders (id, brand_id, kind, document_number, reseller_id, customer_name, location_id, ordered_on) values
   (tests.id('sales_order', 'a'), tests.id('brand', 'a'), 'regional', 'PS-SAMPLE', tests.id('reseller', 'a'), 'Sample reseller', tests.id('location', 'warehouse'), tests.today());
 insert into public.sales (id, brand_id, location_id, document_number, payment_method, cash_account_id, subtotal) values
@@ -110,14 +112,14 @@ select tests.sign_in_as('cashier_a');
 select is(tests.kinds(), '{product,delivery_note,finishing_batch,stock_count,stock_opening}', 'a cashier finds products and stock papers');
 select tests.sign_in_as('sender');
 select is(
-  tests.kinds(), '{product,sales_order,reseller,delivery_note,finishing_batch,stock_count,stock_opening}', 'distribution also finds orders and resellers'
+  tests.kinds(), '{product,sales_order,reseller,delivery_note,finishing_batch,stock_count,stock_opening,customer}', 'distribution also finds orders and resellers'
 );
 select tests.sign_in_as('finishing');
 select is(tests.kinds(), '{product,delivery_note,finishing_batch,stock_count,stock_opening}', 'and finishing');
 select tests.sign_in_as('finance_a_b');
 select is(
   tests.kinds(),
-  '{product,model_to_sew,sewing_card,worker,cash_advance,wage_payment,fabric,fabric_purchase,supply,supply_purchase,supplier,sales_order,reseller,delivery_note,finishing_batch,stock_count,stock_opening,staff_salary,salary_payment,sale,sales_return,cash_closing,cash_entry,payable_payment,cash_category}',
+  '{product,model_to_sew,sewing_card,worker,cash_advance,wage_payment,fabric,fabric_purchase,supply,supply_purchase,supplier,sales_order,reseller,delivery_note,finishing_batch,stock_count,stock_opening,staff_salary,salary_payment,sale,sales_return,cash_closing,cash_entry,payable_payment,cash_category,customer}',
   'finance allowed to see salaries finds everything but the settings and the staff'
 );
 select tests.sign_in_as('admin_a');
