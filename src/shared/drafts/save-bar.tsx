@@ -14,7 +14,11 @@ type SaveBarProps = { total: ReactNode; pending: boolean; label?: string }
 export function SaveBar({ total, pending, label = messages.form.save }: SaveBarProps) {
   if (!total) {
     return (
-      <Button type="submit" pending={pending} className={stickyClasses}>
+      <Button
+        type="submit"
+        pending={pending}
+        className={cn(stickyClasses, 'disabled:opacity-100 disabled:saturate-50')}
+      >
         {label}
       </Button>
     )

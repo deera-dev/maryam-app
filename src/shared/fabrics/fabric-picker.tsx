@@ -34,7 +34,7 @@ export function FabricPicker({ onPick, ...props }: FabricPickerProps) {
       searchLabel={messages.fabric.search}
       queryKey={['fabrics', brand.id]}
       loadPage={(page) =>
-        listFabrics(client, brand.id, { ...page, sort: 'code', chosen: noFilters })
+        listFabrics(client, brand.id, { ...page, sort: 'stock', chosen: noFilters })
       }
       onPick={({ id }) => onPick(id)}
     >
