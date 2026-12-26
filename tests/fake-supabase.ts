@@ -29,6 +29,7 @@ export function sampleBrand(changes: Partial<StaffBrand> = {}): StaffBrand {
 
 const defaults = {
   account: {
+    id: 'me',
     username: 'rina',
     full_name: null as string | null,
     status: 'active' as 'active' | 'pending' | 'closed',

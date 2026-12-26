@@ -47,12 +47,12 @@ Saran: nomor 1, karena cadangan dan daftarnya tidak bisa terlewat. **Menunggu pi
 
 Tidak dipakai: menyambungkan branch `main` ke Supabase seperti dev, karena migrasinya jalan tanpa persetujuan. Juga tidak lewat konektor Claude, karena nomor versinya harus dibetulkan dengan tangan satu per satu.
 
-## Pilihan lain untuk Denny
+## Pilihan lain, disetujui Denny 26 Desember 2026
 
-| Pilihan | Saran |
+| Pilihan | Yang berlaku |
 |---|---|
-| Admin bisa memberi peran keuangan dan admin ke orang lain, jadi orang itu melihat uang | Hanya owner yang boleh memberi dua peran itu |
-| Admin bisa membuka lagi akun yang ditutup owner | Hanya owner |
-| Orang keuangan yang punya izin Lihat gaji bisa mengubah dan membayar gajinya sendiri | Gaji sendiri tidak bisa diubah sendiri, kecuali owner |
-| Orang keuangan tanpa izin Lihat gaji bisa menghitung total gaji dari selisih saldo | Biarkan. Menyembunyikan saldonya membuat kas tidak bisa dicocokkan |
-| Dev ikut membayar sekitar $10 sebulan setelah organisasinya naik ke Pro | Pindahkan dev ke organisasi gratis sendiri. GitHub dan konektor Claude disambungkan ulang sekali |
+| Admin bisa memberi peran keuangan dan admin ke orang lain, jadi orang itu melihat uang | Hanya owner yang memberi dua peran itu. Admin masih bisa mencabutnya, seperti juga menutup akunnya |
+| Admin bisa membuka lagi akun yang ditutup | Hanya owner |
+| Orang keuangan yang punya izin Lihat gaji bisa mengubah dan membayar gajinya sendiri | Gaji, bonus, denda, dan kasbon sendiri tidak bisa diurus sendiri, kecuali owner |
+| Orang keuangan tanpa izin Lihat gaji bisa menghitung total gaji dari selisih saldo | Dibiarkan. Menyembunyikan saldonya membuat kas tidak bisa dicocokkan |
+| Dev ikut membayar sekitar $10 sebulan setelah organisasinya naik ke Pro | Dev pindah ke organisasi gratis sendiri. Belum dipindah |

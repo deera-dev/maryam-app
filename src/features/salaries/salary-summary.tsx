@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
-import { useCurrentStaff } from '@/shared/current-staff'
+import { handlesSalaryOf, useCurrentStaff } from '@/shared/current-staff'
 import { formatNumber, formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { Button } from '@/shared/ui/button'
@@ -15,7 +15,8 @@ const texts = messages.salary
 
 export function SalarySummary({ month }: { month: string }) {
   const client = useClient()
-  const { brand } = useCurrentStaff()
+  const current = useCurrentStaff()
+  const { brand } = current
   const lines = useQuery({
     queryKey: ['salaries', 'summary', brand.id, month],
     queryFn: () => listSalaries(client, brand.id, month),
@@ -24,6 +25,7 @@ export function SalarySummary({ month }: { month: string }) {
 
   const paid = lines.data.filter(({ status }) => status === 'paid')
   const unpaid = lines.data.filter(({ status }) => status === 'unpaid')
+  const payable = unpaid.filter(({ staff_id }) => handlesSalaryOf(current, staff_id))
   const due = [...paid, ...unpaid]
 
   return (
@@ -34,8 +36,8 @@ export function SalarySummary({ month }: { month: string }) {
           total={formatRupiah(due.reduce((sum, { amount }) => sum + amount, 0))}
         />
       ) : null}
-      {unpaid.length > 0 && month <= thisMonth() ? (
-        <PaySalaries lines={unpaid} month={month} />
+      {payable.length > 0 && month <= thisMonth() ? (
+        <PaySalaries lines={payable} month={month} />
       ) : null}
       <div className="flex flex-wrap gap-3">
         {paid.length > 0 ? (

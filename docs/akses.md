@@ -23,4 +23,5 @@ Semua akun pemilik, admin, dan infrastruktur memakai verifikasi dua langkah.
 | Developer | Denny | Semua yang owner bisa, ditambah mengganti kata sandi orang lain | SQL, `docs/runbook.md` |
 | Owner | Om | Semua brand, menyetujui dan membuatkan akun, izin khusus. Menyetujui staf yang lupa kata sandi, tapi tidak bisa mengisikan kata sandinya | SQL, `docs/runbook.md` |
 | Admin | Dipilih owner | Mengatur peran dan toko staf di brand-nya | Layar Staf |
+| Keuangan | Dipilih owner | Kas, tempo, dan laporan uang | Layar Staf |
 | Peran lain | Dipilih owner atau admin | Sesuai perannya | Layar Staf |

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useParams } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
-import { useCurrentStaff } from '@/shared/current-staff'
+import { handlesSalaryOf, useCurrentStaff } from '@/shared/current-staff'
 import { LoadingPage } from '@/shared/loading'
 import { messages } from '@/shared/messages'
 import { BackLink } from '@/shared/records/role-only'
@@ -24,7 +24,8 @@ export function PartsPage() {
 
 function OpenParts() {
   const client = useClient()
-  const { brand } = useCurrentStaff()
+  const viewer = useCurrentStaff()
+  const { brand } = viewer
   const { staffId = '' } = useParams({ strict: false })
   const current = useSalaryMonth()
   const person = useQuery({
@@ -54,7 +55,11 @@ function OpenParts() {
         </BackLink>
       }
     >
-      <PartsForm staffId={staffId} month={current.data.month} />
+      {handlesSalaryOf(viewer, staffId) ? (
+        <PartsForm staffId={staffId} month={current.data.month} />
+      ) : (
+        <p>{texts.own}</p>
+      )}
     </ScreenMessage>
   )
 }

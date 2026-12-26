@@ -12,6 +12,8 @@ type StaffAccessFormProps = {
   stores: { value: string; label: string }[]
 }
 
+const ownerRoles = ['admin', 'finance'] as const
+
 function readOnlyReason({ status, is_developer, can_change_access }: StaffDetail) {
   if (status === 'closed') return messages.staff.closedHint
   if (can_change_access) return null
@@ -27,15 +29,28 @@ export function StaffAccessForm({ staff, stores }: StaffAccessFormProps) {
     permissions: staff.permissions,
   }
   const [access, setAccess] = useState(saved)
+  const lockedRoles = brand.is_owner
+    ? []
+    : ownerRoles.filter((role) => !saved.roles.includes(role))
   const save = useStaffChange<StaffAccess>({
     change: (client, next) => saveStaffAccess(client, brand.id, staff, next),
-    onDone: (): void =>
-      staff.status === 'pending'
-        ? announce(messages.staff.approved)
-        : announce(messages.staff.saved, {
-            label: messages.staff.undo,
-            onUndo: (): void => save.mutate(saved),
-          }),
+    onDone: (_, next): void => {
+      if (staff.status === 'pending') {
+        announce(messages.staff.approved)
+        return
+      }
+      const canUndo =
+        brand.is_owner ||
+        !ownerRoles.some(
+          (role) => saved.roles.includes(role) && !next.roles.includes(role),
+        )
+      announce(
+        messages.staff.saved,
+        canUndo
+          ? { label: messages.staff.undo, onUndo: (): void => save.mutate(saved) }
+          : undefined,
+      )
+    },
   })
   const reason = readOnlyReason(staff)
   const disabled = reason !== null
@@ -54,6 +69,7 @@ export function StaffAccessForm({ staff, stores }: StaffAccessFormProps) {
         stores={stores}
         disabled={disabled}
         isOwner={staff.is_owner}
+        lockedRoles={lockedRoles}
         canGivePermissions={staff.can_give_permissions}
       />
       <FormError error={save.error} />

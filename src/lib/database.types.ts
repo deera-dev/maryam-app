@@ -9229,6 +9229,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: {
           full_name: string
+          id: string
           must_change_password: boolean
           status: Database['public']['Enums']['staff_status']
           username: string

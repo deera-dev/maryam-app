@@ -1,6 +1,6 @@
 begin;
 \ir fixtures/two_brands.psql
-select plan(38);
+select plan(39);
 
 create function tests.staff_status(name text) returns text
 language sql security definer
@@ -135,6 +135,11 @@ select tests.sign_in_as('newcomer');
 select is_empty('select id from public.staff', 'closed staff read nothing');
 
 select tests.sign_in_as('admin_a');
+select throws_ok(
+  $$ select public.reopen_staff(tests.id('staff', 'newcomer')) $$,
+  '42501', null, 'an admin cannot reopen the account they closed'
+);
+select tests.sign_in_as('owner');
 select is(public.reopen_staff(tests.id('staff', 'newcomer'))::text, 'active', 'reopening gives the old roles back');
 
 reset role;

@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
+import { handlesSalaryOf, useCurrentStaff } from '@/shared/current-staff'
 import { formatDay, formatRupiah } from '@/shared/format'
 import { joinFacts, type ListTable } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
@@ -22,6 +23,7 @@ function AdjustmentStatusBadge({ status }: Pick<Adjustment, 'status'>) {
 
 function AdjustmentActions({ adjustment }: { adjustment: Adjustment }) {
   const client = useClient()
+  const isHandled = handlesSalaryOf(useCurrentStaff(), adjustment.staff_id)
   return (
     <>
       {adjustment.salary_payment_id ? (
@@ -34,7 +36,7 @@ function AdjustmentActions({ adjustment }: { adjustment: Adjustment }) {
           </Link>
         </Button>
       ) : null}
-      {adjustment.status === 'waiting' ? (
+      {isHandled && adjustment.status === 'waiting' ? (
         <VoidRecord
           name={`void-${adjustment.id}`}
           title={shared.void}

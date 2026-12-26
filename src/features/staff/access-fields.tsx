@@ -9,6 +9,7 @@ type AccessFieldsProps = {
   stores: { value: string; label: string }[]
   disabled?: boolean
   isOwner?: boolean
+  lockedRoles?: readonly string[]
   canGivePermissions: boolean
 }
 
@@ -18,6 +19,7 @@ export function AccessFields({
   stores,
   disabled = false,
   isOwner = false,
+  lockedRoles = [],
   canGivePermissions,
 }: AccessFieldsProps) {
   function choose<Part extends keyof StaffAccess>(part: Part) {
@@ -25,15 +27,22 @@ export function AccessFields({
       onChange({ ...access, [part]: values as StaffAccess[Part] })
   }
 
+  const lockedHint =
+    lockedRoles.length > 0 && !disabled ? messages.staff.rolesHint : undefined
+  const rolesHint = isOwner ? messages.staff.ownerHint : lockedHint
+
   return (
     <>
       <ChoiceChips
         label={messages.staff.roles}
-        options={toOptions(messages.role)}
+        options={toOptions(messages.role).map((role) => ({
+          ...role,
+          disabled: lockedRoles.includes(role.value),
+        }))}
         chosen={access.roles}
         onChange={choose('roles')}
         disabled={disabled}
-        hint={isOwner ? messages.staff.ownerHint : undefined}
+        hint={rolesHint}
       />
       {stores.length > 0 ? (
         <ChoiceChips
