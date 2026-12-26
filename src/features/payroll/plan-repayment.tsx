@@ -10,7 +10,7 @@ import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
 import { MoneyField } from '@/shared/ui/money-field'
 import { type PayLine, planRepayment } from './payroll-requests'
-import { repaymentLimits } from './repayment-limits'
+import { checkRepayment, repaymentLimits } from './repayment-limits'
 
 const texts = messages.payroll
 
@@ -19,8 +19,11 @@ export function PlanRepayment({ line, payday }: { line: PayLine; payday: string 
   const queryClient = useQueryClient()
   const { brand } = useCurrentStaff()
   const [typed, setTyped] = useState(line.repayment ? String(line.repayment) : '')
-  const { owed, most } = repaymentLimits(line)
+  const [asked, setAsked] = useState<number | null>(null)
+  const { owed } = repaymentLimits(line)
   const amount = Number(typed)
+  const { error, warning, isAbove } = checkRepayment(line, amount)
+  const isAsking = isAbove && asked !== amount
   const saving = useMutation({
     mutationFn: () =>
       planRepayment(client, {
@@ -28,6 +31,7 @@ export function PlanRepayment({ line, payday }: { line: PayLine; payday: string 
         worker_id: line.worker_id,
         pays_on: payday,
         amount,
+        ...(isAbove ? { is_confirmed: true } : {}),
       }),
     onSuccess: () => toast(texts.repaymentSaved),
     onSettled: () => refreshRecords(queryClient),
@@ -39,17 +43,15 @@ export function PlanRepayment({ line, payday }: { line: PayLine; payday: string 
       className="flex flex-col gap-4"
       onSubmit={(event) => {
         event.preventDefault()
-        if (amount <= most) saving.mutate()
+        if (error) return
+        if (isAsking) setAsked(amount)
+        else saving.mutate()
       }}
     >
       <MoneyField
         label={texts.repayment}
-        hint={texts.repaymentHint.replace('{amount}', formatRupiah(owed))}
-        error={
-          amount > most
-            ? texts.checkRepayment.replace('{amount}', formatRupiah(most))
-            : undefined
-        }
+        hint={warning ?? texts.repaymentHint.replace('{amount}', formatRupiah(owed))}
+        error={error}
         value={typed}
         onChange={setTyped}
       />
@@ -61,7 +63,7 @@ export function PlanRepayment({ line, payday }: { line: PayLine; payday: string 
           className="self-start"
           pending={saving.isPending}
         >
-          {texts.saveRepayment}
+          {isAbove && !isAsking ? texts.confirmRepayment : texts.saveRepayment}
         </Button>
       )}
     </form>

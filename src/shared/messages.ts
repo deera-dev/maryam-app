@@ -1289,6 +1289,9 @@ export const messages = {
     newAdvances: 'Kasbon baru',
     repayment: 'Potong kasbon',
     transfer: 'Dibayar',
+    brought: 'Disetor pekerja',
+    broughtToo:
+      '{people} pekerja menyetor {total} ke kas, karena potongan kasbonnya lebih besar dari upahnya.',
     balanceAfter: 'Sisa kasbon setelah ini',
     repaymentHint: 'Sisa kasbon {amount}.',
     checkRepayment: 'Paling banyak {amount}.',
@@ -1296,6 +1299,9 @@ export const messages = {
     repaymentSaved: 'Potongan kasbon disimpan',
     repaymentsOf: 'Potong kasbon {people} pekerja',
     owedAndWage: 'Sisa kasbon {owed}. Upahnya {wage}.',
+    aboveWage: 'Lebih dari upahnya. Pekerja menyetor {amount} ke kas.',
+    aboveWageAdvanced: 'Lebih {amount} dari upahnya, diambil dari kasbon barunya.',
+    confirmRepayment: 'Ya, tetap potong',
     repaymentTotal: 'Dipotong {amount}',
     items: 'Rincian',
     kinds: {
@@ -1322,8 +1328,12 @@ export const messages = {
     payAll: 'Tandai {people} nota sudah dibayar',
     payBody:
       'Transfer atau bayar dulu di luar aplikasi, lalu catat di sini. {total} keluar dari kas.',
+    bring: 'Tandai sudah disetor',
+    bringBody: 'Terima dulu uangnya, lalu catat di sini. {total} masuk ke kas.',
     paidOn: 'Tanggal bayar',
     markPaid: 'Sudah dibayar',
+    markBrought: 'Sudah disetor',
+    broughtBy: 'Disetor {date} ke {account}, dicatat {name}.',
     paid: 'Pembayaran dicatat',
     paidBy: 'Dibayar {date} dari {account}, dicatat {name}.',
     checkAccount: 'Pilih akun kasnya.',

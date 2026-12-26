@@ -1818,6 +1818,7 @@ export type Database = {
           brand_id: string
           created_at: string
           created_by: string | null
+          exceeds_wage: boolean
           id: string
           pays_on: string
           worker_id: string
@@ -1828,6 +1829,7 @@ export type Database = {
           brand_id: string
           created_at?: string
           created_by?: string | null
+          exceeds_wage?: boolean
           id?: string
           pays_on: string
           worker_id: string
@@ -1837,6 +1839,7 @@ export type Database = {
           brand_id?: string
           created_at?: string
           created_by?: string | null
+          exceeds_wage?: boolean
           id?: string
           pays_on?: string
           worker_id?: string
@@ -5291,7 +5294,13 @@ export type Database = {
         Returns: undefined
       }
       plan_repayment: {
-        Args: { amount: number; brand_id: string; pays_on: string; worker_id: string }
+        Args: {
+          amount: number
+          brand_id: string
+          is_confirmed?: boolean
+          pays_on: string
+          worker_id: string
+        }
         Returns: undefined
       }
       preview_cutting: {

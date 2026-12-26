@@ -8,7 +8,9 @@ import { refreshRecords } from '@/shared/records/refresh-records'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
 import { Sheet } from '@/shared/ui/sheet'
+import { BroughtNote } from './brought-note'
 import { closePayroll, type PayLine } from './payroll-requests'
+import { splitTransfers } from './split-transfers'
 
 const texts = messages.payroll
 
@@ -70,11 +72,9 @@ function LockForm(props: LockWagesProps & { title: string; onClosed: () => void 
         {texts.lockBody
           .replace('{date}', formatDay(payday))
           .replace('{people}', formatNumber(lines.length))
-          .replace(
-            '{total}',
-            formatRupiah(lines.reduce((sum, line) => sum + line.transfer_amount, 0)),
-          )}
+          .replace('{total}', formatRupiah(splitTransfers(lines).paid))}
       </p>
+      <BroughtNote lines={lines} />
       {notes
         .filter(([, amount]) => amount > 0)
         .map(([text, amount]) => (
