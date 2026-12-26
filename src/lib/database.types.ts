@@ -4567,6 +4567,7 @@ export type Database = {
           ordered_on: string
           pattern_code: string | null
           photo_path: string | null
+          repeat_number: number
           sequence_number: number
           short_code: string
           void_reason: string | null
@@ -4588,6 +4589,7 @@ export type Database = {
           ordered_on: string
           pattern_code?: string | null
           photo_path?: string | null
+          repeat_number?: number
           sequence_number: number
           short_code: string
           void_reason?: string | null
@@ -4608,6 +4610,7 @@ export type Database = {
           ordered_on?: string
           pattern_code?: string | null
           photo_path?: string | null
+          repeat_number?: number
           sequence_number?: number
           short_code?: string
           void_reason?: string | null

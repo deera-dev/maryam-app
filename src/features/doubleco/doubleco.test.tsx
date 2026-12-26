@@ -4,7 +4,7 @@ import { fakeSupabase, openApp, sampleBrand } from '../../../tests/fake-supabase
 import { readExport } from './read-export'
 
 const names =
-  'tailors cmt_vendors wage_rates payroll_periods payroll_lines payroll_additions cash_advance_entries deduction_proposals sewing_cards inspections work_orders work_order_items fabrics cutters sizes'.split(
+  'tailors cmt_vendors wage_rates payroll_periods payroll_lines payroll_additions cash_advance_entries deduction_proposals sewing_cards inspections work_orders work_order_items work_order_sizes patterns fabrics cutters sizes'.split(
     ' ',
   )
 const tables = names.map((table_name) => ({
@@ -31,6 +31,8 @@ function openPage(problems: { kind: string; name: string }[] = []) {
         moved: {
           workers: 1,
           models: 2,
+          work_orders: 8,
+          uncut_orders: 3,
           cards: 1087,
           cards_at_sewers: 4,
           slips: 5,
@@ -38,7 +40,7 @@ function openPage(problems: { kind: string; name: string }[] = []) {
           cash_advances: 7,
         },
         left_behind: {
-          uncut_orders: 3,
+          cancelled_orders: 0,
           cancelled_cards: 0,
           inspections: 0,
           undecided_deductions: 0,
@@ -101,7 +103,7 @@ it('refuses a file that is something else, or was cut off', async () => {
   const field = await screen.findByLabelText('File dari Doubleco')
   await user.upload(field, file('[{'))
   expect(await screen.findByText(/File ini tidak bisa dibaca/)).toBeVisible()
-  await user.upload(field, file(asCsv.replace('sizes,0,', 'other,0,')))
+  await user.upload(field, file(asCsv.replace('\nsizes,0,', '\nother,0,')))
   expect(await screen.findByText(/tidak ikut terunduh: sizes/)).toBeVisible()
   await user.upload(field, file(asCsv.replace('tailors,1,', 'tailors,2,')))
   expect(await screen.findByText(/terpotong: tailors/)).toBeVisible()
