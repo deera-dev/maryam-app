@@ -1,6 +1,6 @@
 import type { AppClient } from '@/lib/supabase'
 import type { StaffBrand } from '@/shared/current-staff'
-import type { ReceiptBrand } from './receipt-text'
+import type { ReceiptBrand } from './receipt-parts'
 
 export const receiptBrandQuery = (client: AppClient, brand: StaffBrand) => ({
   queryKey: ['brand_settings', 'receipt', brand.id],

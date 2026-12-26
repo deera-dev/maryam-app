@@ -13,6 +13,8 @@ import { StatusBadge } from '@/shared/ui/status-badge'
 import { TotalPanel } from '@/shared/ui/total-panel'
 import { GoodsList } from './goods-list'
 import { OpenedDocument } from './opened-document'
+import { PrintReceipt } from './print-receipt'
+import { writeReturnReceipt } from './receipt-text'
 import { getReturn, type SalesReturn, voidReturn } from './return-requests'
 import { saleReaders, saleStaff } from './sale-roles'
 
@@ -53,6 +55,12 @@ function ReturnContent({ returned }: { returned: SalesReturn }) {
             <Link to="/sales/new">{texts.sellInstead}</Link>
           </Button>
         ) : null}
+        {returned.voided_at ? null : (
+          <PrintReceipt
+            write={writeReturnReceipt(returned)}
+            page={{ to: '/print/returns/$returnId', params: { returnId: returned.id } }}
+          />
+        )}
         <Button asChild variant="outline">
           <Link to="/sales/$saleId" params={{ saleId: returned.sale_id }}>
             {texts.openSale.replace('{number}', returned.sale_number)}
