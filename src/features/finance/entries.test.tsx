@@ -114,6 +114,7 @@ it('shows one entry, and voids it with a reason', async () => {
   await user.click(screen.getByRole('button', { name: 'Batalkan' }))
   const sheet = within(await screen.findByRole('dialog'))
   await user.type(sheet.getByLabelText('Alasan'), 'Salah akun')
+  expect(sheet.getByText(/saldo akunnya dihitung ulang/)).toBeVisible()
   await user.click(sheet.getByRole('button', { name: 'Batalkan' }))
   expect(await screen.findByText(/Alasan: Salah akun/)).toBeVisible()
   expect(server.lastBody('void_cash_entry')).toEqual({

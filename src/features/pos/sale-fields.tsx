@@ -80,6 +80,7 @@ export function SaleFields({ form, stores }: SaleFieldsProps) {
             {errors.lines.message}
           </p>
         ) : null}
+        <PayFields form={form} />
         <FormField
           label={texts.customer}
           autoComplete="off"
@@ -87,7 +88,6 @@ export function SaleFields({ form, stores }: SaleFieldsProps) {
           error={errors.customer_name?.message}
           {...register('customer_name')}
         />
-        <PayFields form={form} />
       </section>
     </div>
   )
