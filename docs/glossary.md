@@ -79,11 +79,11 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | HPP | `cogs` / `unit_cost` | Biaya membuat satu pcs: bahan, alat, upah jahit, puring dan bordir, finishing. Di layar selalu ditulis HPP, bukan modal (keputusan Denny, 26 Des 2026) |
 | HPP sementara | `product_model_cost` | Biaya bahan dan alat satu kode model dibagi pcs hasil potong, sebelum upah dan finishing dihitung |
 | Rugi reject | `reject_loss` | Bagian HPP yang berasal dari barang reject akhir |
-| Nomor dokumen / awalan | `document_number` / `document_prefix` | Misal SJ-2612-0001. Jenisnya `delivery_note`, `receipt`, `payment_slip`, `purchase` |
+| Nomor dokumen / awalan | `document_number` / `document_prefix` | Misal SJ-2612-0001. Jenisnya `delivery_note`, `receipt`, `payment_slip`, `purchase`, `sales_order` |
 | Buku mutasi | `ledger`, tabel berakhiran `_movements` | Tabel yang mencatat setiap kejadian sebagai satu baris |
 | Barang | `product_item` | Satu kode model dalam satu warna dan satu ukuran. Yang dihitung di stok |
 | Mutasi stok, tampil sebagai Keluar masuk stok | `stock_movement` | Satu baris barang masuk (plus) atau keluar (minus) di satu lokasi |
-| Asal mutasi stok | `stock_source`: `production`, `opening_stock`, `stock_count`, `delivery_note` | Kejadian yang mengubah stok. Penjualan dan retur menyusul |
+| Asal mutasi stok | `stock_source`: `production`, `opening_stock`, `stock_count`, `delivery_note`, `sales_order` | Kejadian yang mengubah stok. Penjualan toko dan retur menyusul |
 | Produk | `product` | Satu kode model dilihat dari sisi jualnya: foto, harga, ukuran, dan stok. Datanya tetap di `product_models` |
 | Harga jual | `product_price` | Harga per pcs untuk satu ukuran dari satu kode model |
 | Belum masuk stok | `product_level`: `not_stocked` | Kode yang belum pernah ada di gudang barang jadi atau toko. Beda dari `used_up`, yang sudah habis |
@@ -96,7 +96,14 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Alasan selisih | `stock_difference_reason`: `lost`, `damaged`, `misrecorded`, `other` | Hilang, rusak, salah catat, atau lainnya dengan penjelasan |
 | Penjaga lokasi | `location keeper` | Distribusi untuk semua lokasi, kasir untuk tokonya sendiri |
 | Retur | `sales_return` | Barang dikembalikan pembeli |
-| Pesanan wilayah | `regional_order` | Pesanan reseller di daerah |
+| Pesanan | `sales_order` | Barang yang dipesan reseller atau pembeli online, dikirim dari gudang atau toko. Beda dari kartu WO (`work_order`) |
+| Pesanan wilayah, tampil sebagai Reseller | `sales_order.kind = 'regional'` | Pesanan reseller di daerah |
+| Pesanan online | `sales_order.kind = 'online'` | Pesanan dari pembeli online |
+| Status pesanan | `sales_order_status`: `new`, `packed`, `sent`, `received`, `voided` | Baru, dikemas, dikirim, diterima, dibatalkan |
+| Status bayar | `order_payment_status`: `unpaid`, `partly_paid`, `paid` | Belum dibayar, dibayar sebagian, lunas |
+| Reseller | `reseller` | Pembeli tetap di satu wilayah yang menjual lagi |
+| Cara jual | `sale_unit`: `color_set`, `single_piece` | Per seri atau satuan |
+| Sudah dipesan | `promised` | Barang di pesanan lain yang belum dikirim |
 | Bagian menu | `section` | Satu dari sepuluh menu, berisi beberapa halaman yang sejenis |
 | Pencarian utama, tampil sebagai Cari | `search_everything` | Satu kotak untuk mencari semua data dan fitur |
 | Jenis hasil | `search_kind` | Misal produk, kartu jahit, atau pekerja. Hanya yang boleh dibuka orang itu |

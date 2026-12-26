@@ -24,7 +24,7 @@ Draf awal. Kolom detail ditentukan saat modulnya dibangun, lalu file ini diperba
 | Alat | `purchases` (sama dengan bahan), `supply_lots`, `supply_usages`, `supply_usage_lots` (sudah dibuat) | `supply_usages` per kode model, lot asalnya di `supply_usage_lots` |
 | Produksi | `cutting_results` (sudah dibuat), `sewing_dispatches`, `sewing_submissions`, `finishing_batches`, `finishing_work_logs` (product_model_id, finishing_task_id, worker_id, quantity, rate saat itu) | `sewing_dispatches` punya surat jalan. `sewing_submissions` dan `finishing_batches` mencatat reject dan alasan |
 | Stok | `product_items`, `stock_movements`, `stock_openings`, `stock_counts`, `stock_count_items` (sudah dibuat) | Lihat bagian Stok barang jadi. Selisih opname jadi baris mutasi saat opname selesai |
-| Toko | `sales`, `sale_items` (simpan jenis jualnya: `color_set` atau `single_piece`, dan harga per pcs yang dipakai), `sales_returns`, `delivery_notes` dan `delivery_note_items` (sudah dibuat), `regional_orders`, **[Saran]** `sales_return_items` (sale_item_id, quantity) dan `regional_order_items` (barang, quantity, price, jenis harga) | `sale_items` per barang (model + warna + ukuran), dengan tanda seri dan nomor grup seri. Isi seri dari `product_items`, harganya dari `product_prices` |
+| Toko | `sales`, `sale_items` (simpan jenis jualnya: `color_set` atau `single_piece`, dan harga per pcs yang dipakai), `sales_returns`, `delivery_notes` dan `delivery_note_items` (sudah dibuat), `resellers`, `sales_orders`, `sales_order_items`, `sales_order_payments` (sudah dibuat), **[Saran]** `sales_return_items` (sale_item_id, quantity) | `sale_items` per barang (model + warna + ukuran), dengan tanda seri dan nomor grup seri. Isi seri dari `product_items`, harganya dari `product_prices` |
 | Uang | `cash_accounts`, `cash_movements`, `cash_categories`, `cash_entries` (uang lain, pindah dana, saldo awal), `payables`, `payable_payments`, `payable_payment_items` (sudah dibuat), `cash_closings` | `cash_accounts`: laci toko atau rekening. `cash_movements`: akun, kategori, sumber. Pindah dana = dua baris (keluar dan masuk) dalam satu transaksi |
 | Orang | `wage_payments` (satu baris per orang per periode upah), `cash_advance_movements`, `salary_payments`, `salary_components`, **[Saran]** `pay_adjustments` (orang, jenis, direction `addition` atau `deduction`, amount bigint, reason, periode, status `pending`, `paid`, atau `voided`, bukti bayar upah atau gaji yang membayarnya), `pay_adjustment_types` | `cash_advance_movements` untuk penjahit dan staf |
 | Modal | `product_model_costs`, view `product_model_cogs` | `product_model_costs`: puring dan bordir per kode model. Finishing dihitung dari `finishing_work_logs` |
@@ -124,6 +124,17 @@ Daftarnya lewat `list_products`, yang hanya mengirim stok ke peran yang boleh me
 | `delivery_note_items` | `product_item_id`, `sent_quantity`, `received_quantity`, `reason`, `reason_note`, `settlement` | Sama dengan `stock_movements` | Sama dengan `delivery_notes`. Selisih dibereskan admin dan owner |
 
 Saldo per barang per lokasi di view `private.stock_balances`, seri lengkap di `private.stock_sets`. Aturannya di `docs/keputusan/2026-12-25-stok-barang-jadi.md`.
+
+## Pesanan
+
+| Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
+|---|---|---|---|
+| `resellers` | `name`, `region`, `phone`, `address` | Distribusi, keuangan, admin, owner | `save_reseller`, `set_reseller_archived`: distribusi, admin, owner |
+| `sales_orders` | `kind` (`regional`, `online`), `document_number`, `reseller_id`, nama dan alamat saat itu, `location_id`, `ordered_on`, `discount`, `shipping_fee`, waktu dan orang di tiap langkah, `delivery_number`, `courier`, `tracking_number`, status batal | Sama dengan `resellers` | `save_sales_order`, `pack_sales_order`, `send_sales_order`, `receive_sales_order`, `step_back_sales_order`, `void_sales_order`: distribusi, admin, owner |
+| `sales_order_items` | `product_item_id`, `unit` (`color_set`, `single_piece`), `quantity`, `price` per pcs | Sama dengan `resellers` | `save_sales_order` |
+| `sales_order_payments` | `cash_account_id`, `amount`, `paid_on`, status batal | Sama dengan `resellers` | `record_order_payment`, `void_order_payment`: juga keuangan |
+
+Total dan yang sudah dibayar dihitung di view `private.sales_order_totals`. Aturannya di `docs/keputusan/2026-12-26-pesanan.md`.
 
 ## Pekerja
 
