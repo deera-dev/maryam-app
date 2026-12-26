@@ -55,9 +55,9 @@ test('a page of the old version opens in the new one', async ({ page }) => {
 
 test('a form survives the change to a new version', async ({ page }) => {
   await signInAsAdmin(page, addBrand())
+  await removeFile(page, 'account-page', 2)
   await page.goto('/settings/brand')
   await expectHeading(page, 'Pengaturan brand')
-  await removeFile(page, 'account-page', 1)
   await page.getByLabel('Nama brand').fill('Brand Setengah Jadi')
   await page.getByRole('link', { name: 'Akun' }).first().click()
   await expectHeading(page, 'Akun')

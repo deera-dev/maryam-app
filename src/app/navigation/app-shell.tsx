@@ -1,4 +1,4 @@
-import { Link, Outlet, useLocation } from '@tanstack/react-router'
+import { Link, useLocation } from '@tanstack/react-router'
 import { BellLink } from '@/features/notifications/bell-link'
 import { cn } from '@/shared/cn'
 import { useCurrentStaff } from '@/shared/current-staff'
@@ -7,9 +7,11 @@ import type { IconName } from '@/shared/icons/shapes'
 import { messages } from '@/shared/messages'
 import { HeaderNoteProvider } from '@/shared/screen-header'
 import { useSearchShortcut } from '../search/use-search-keys'
+import { useLoadAhead } from './load-ahead'
 import { NavRow, navRowClasses } from './nav-row'
 import { SectionBar } from './section-bar'
 import { menuSections, sectionAt } from './sections'
+import { SteadyPage } from './steady-page'
 
 type NavItem = {
   to: '/' | '/search' | '/menu' | '/account'
@@ -44,6 +46,7 @@ export function AppShell() {
   const { pathname } = useLocation()
   const current = sectionAt(brand, pathname)?.id
   useSearchShortcut()
+  useLoadAhead()
 
   return (
     <div className="lg:grid lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-10 lg:[--satin-start:calc(-21.5rem-var(--gutter))]">
@@ -91,7 +94,7 @@ export function AppShell() {
       </div>
       <div className="pb-[calc(7rem+env(safe-area-inset-bottom))] lg:max-w-5xl lg:pb-0">
         <HeaderNoteProvider value={<SectionBar />}>
-          <Outlet />
+          <SteadyPage />
         </HeaderNoteProvider>
       </div>
       <nav

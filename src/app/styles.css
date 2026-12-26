@@ -147,6 +147,10 @@
   }
 }
 
+#root:has(main, h1) + #start {
+  display: none;
+}
+
 [data-sonner-toaster] [data-sonner-toast][data-styled="true"] {
   @apply satin border-transparent action px-6 font-bold font-sans text-lg shadow-raised;
 

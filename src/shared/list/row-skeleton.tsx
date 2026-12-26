@@ -1,6 +1,6 @@
 import { cn } from '@/shared/cn'
 import { messages } from '@/shared/messages'
-import { cardListClasses, tileListClasses } from '@/shared/records/record-row'
+import { cardLayout, tileLayout } from '@/shared/records/record-row'
 
 const placeholders = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth']
 
@@ -8,10 +8,11 @@ export function RowSkeleton({ isGrid = false }: { isGrid?: boolean }) {
   return (
     <div
       role="status"
+      data-loading="part"
       aria-label={messages.app.loading}
       className={cn(
-        isGrid ? tileListClasses : cardListClasses,
-        'slide-in-from-bottom-0 fill-mode-both delay-300',
+        isGrid ? tileLayout : cardLayout,
+        'fade-in animate-in fill-mode-both delay-300 group-data-late/page:animate-none',
       )}
     >
       {placeholders.map((name) => (

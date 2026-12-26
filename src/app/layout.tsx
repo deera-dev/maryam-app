@@ -1,7 +1,8 @@
-import { Link, Outlet } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import { MaryamMark } from '@/shared/brand/maryam-mark'
 import { messages } from '@/shared/messages'
 import { RouteProgress } from '@/shared/ui/route-progress'
+import { SteadyPage } from './navigation/steady-page'
 
 export function Layout() {
   return (
@@ -17,7 +18,7 @@ export function Layout() {
         </Link>
       </header>
       <main className="flex-1">
-        <Outlet />
+        <SteadyPage />
       </main>
     </div>
   )
