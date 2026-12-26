@@ -1,5 +1,9 @@
 import type { Plugin } from 'vite'
 
+const printerBridge = [8181, 8282, 8383, 8484]
+  .map((port) => `wss://localhost:${port}`)
+  .join(' ')
+
 export function securityHeaders(databaseUrl: string | undefined) {
   const database = databaseUrl ? new URL(databaseUrl).origin : ''
   const contentSecurityPolicy = {
@@ -7,7 +11,7 @@ export function securityHeaders(databaseUrl: string | undefined) {
     'style-src': "'self' 'unsafe-inline'",
     'font-src': "'self' data:",
     'img-src': `'self' data: blob: ${database}`,
-    'connect-src': `'self' ${database}`,
+    'connect-src': `'self' ${[database, printerBridge].filter(Boolean).join(' ')}`,
     'object-src': "'none'",
     'base-uri': "'none'",
     'form-action': "'self'",

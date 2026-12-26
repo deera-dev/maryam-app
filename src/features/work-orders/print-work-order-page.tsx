@@ -1,6 +1,6 @@
 import { LoadingPage } from '@/shared/loading'
 import { messages } from '@/shared/messages'
-import { type Paper, PaperSheet } from '@/shared/print/paper'
+import { PaperSheet, workOrderPaper } from '@/shared/print/paper'
 import { PrintPage } from '@/shared/print/print-page'
 import { workOrderReaders } from '@/shared/product-models/model-roles'
 import { useProductPhoto } from '@/shared/product-models/product-photo'
@@ -10,7 +10,6 @@ import type { WorkOrder } from '@/shared/work-orders/work-order-queries'
 import { WorkOrderSheet } from './work-order-sheet'
 
 const texts = messages.workOrder
-const orderPaper: Paper = { width: 120, height: 150 }
 
 export function PrintWorkOrderPage() {
   return (
@@ -28,10 +27,10 @@ function PrintWorkOrder({ order }: { order: WorkOrder }) {
       title={texts.print}
       hint={texts.printHint}
       printLabel={texts.printNow}
-      paper={orderPaper}
+      paper={workOrderPaper}
       back={<WorkOrderLink order={order} />}
     >
-      <PaperSheet paper={orderPaper} label={order.code}>
+      <PaperSheet paper={workOrderPaper} label={order.code}>
         <WorkOrderSheet order={order} photo={photo.data ?? null} />
       </PaperSheet>
     </PrintPage>

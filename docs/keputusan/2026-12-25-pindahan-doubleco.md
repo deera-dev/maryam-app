@@ -53,7 +53,7 @@ CMT luar tetap di luar gajian Sabtu. Harganya ikut masuk modal per pcs.
 ## Belum dipindah
 
 - **Kartu WO:** sudah dipindah, lihat `2026-12-26-kartu-wo.md`.
-- **Cetak langsung tanpa dialog** lewat program tambahan di PC, dan label 40 × 30 mm. Menyusul setelah cetak biasa dipakai.
+- **Cetak langsung tanpa dialog** dan label 40 × 30 mm: sudah dipindah, lihat `2026-12-26-cetak-langsung.md`.
 
 ## Data lama
 

@@ -109,6 +109,7 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
       state.recordError.status,
     ],
     'POST /rest/v1/rpc/my_brands': () => [state.brands],
+    'GET /rest/v1/print_offsets': () => [[]],
     'POST /rest/v1/rpc/my_waiting_work': () => [state.waiting],
   }
 

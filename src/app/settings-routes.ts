@@ -80,6 +80,14 @@ export const settingsRoutes = [
   }),
   createRoute({
     getParentRoute: () => shellRoute,
+    path: '/settings/printing',
+    component: lazyPage(
+      () => import('@/features/print-settings/printing-page'),
+      'PrintingPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
     path: '/settings/cash-accounts',
     validateSearch: readListSearch,
     component: lazyPage(

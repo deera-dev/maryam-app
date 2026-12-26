@@ -1,6 +1,7 @@
 import { advanceStaff } from '@/features/cash-advances/advance-roles'
 import { adjustmentStaff } from '@/features/pay-adjustments/adjustment-roles'
 import { payrollReaders } from '@/features/payroll/payroll-roles'
+import { shiftingStaff } from '@/features/print-settings/printing-roles'
 import { supplierRoles } from '@/features/suppliers/supplier-roles'
 import { workerEditors } from '@/features/workers/worker-roles'
 import { fabricEditors } from '@/shared/fabrics/fabric-names'
@@ -98,6 +99,13 @@ const places: Place[] = [
     name: messages.payrollPrint.books,
     page: 'payWages',
     roles: payrollReaders,
+  },
+  {
+    id: 'printShift',
+    to: '/print/shift',
+    name: messages.printing.shift,
+    page: 'settings',
+    roles: shiftingStaff,
   },
 ]
 

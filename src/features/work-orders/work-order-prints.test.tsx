@@ -84,3 +84,11 @@ it('stores the sample photo while the order is being written', async () => {
     }),
   )
 })
+
+it('goes to its own printer and offers a label', async () => {
+  localStorage.setItem('maryam-printers', '{"work_order_card":"Printer WO"}')
+  const { user } = openWorkOrders('/cutting/orders/first')
+  expect(await screen.findByRole('button', { name: 'Cetak label' })).toBeVisible()
+  user.history.push('/print/work-orders/first')
+  expect(await screen.findByText('Langsung ke Printer WO, tanpa dialog.')).toBeVisible()
+})
