@@ -3,6 +3,7 @@ import type { AppClient } from '@/lib/supabase'
 export type PhoneState = 'unsupported' | 'blocked' | 'off' | 'on'
 
 const workerAddress = '/notification-worker.js'
+const patience = 15_000
 
 export class PushNotReadyError extends Error {
   override name = 'PushNotReadyError'
@@ -78,8 +79,22 @@ export async function turnOffPhone(client: AppClient) {
 
 export async function tryPhone(client: AppClient) {
   const subscription = await findSubscription()
+  const stopped = new AbortController()
+  const arrived = new Promise<boolean>((resolve) => {
+    navigator.serviceWorker.addEventListener(
+      'message',
+      ({ data }) => data?.kind === 'arrived' && resolve(true),
+      { signal: stopped.signal },
+    )
+    stopped.signal.addEventListener('abort', () => resolve(false))
+  })
   const { error } = await client.rpc('try_push_device', {
     endpoint: subscription?.endpoint ?? '',
   })
+  const timer = setTimeout(() => stopped.abort(), error ? 0 : patience)
+  const hasArrived = await arrived
+  clearTimeout(timer)
+  stopped.abort()
   if (error) throw error
+  return hasArrived
 }

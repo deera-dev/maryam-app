@@ -5,7 +5,7 @@
 ## Cara kerjanya
 
 - **Lonceng** ada di kanan atas semua halaman, dengan jumlah yang belum dibaca. Isinya di `/notifications`, bisa dicari, disaring, dan diurutkan. Menekan satu baris menandainya sudah dibaca dan membuka halaman yang dimaksud. Tombol kembali membuka daftar notifikasi.
-- **Notifikasi HP** dinyalakan di halaman yang sama, per orang dan per perangkat. Setelah menyala, satu notifikasi percobaan dikirim, dan ada tombol **Coba kirim**.
+- **Notifikasi HP** dinyalakan di halaman yang sama, per orang dan per perangkat. Setelah menyala, satu notifikasi percobaan dikirim, dan ada tombol **Coba kirim**. Layarnya menyebut perangkat mana yang menyala, lalu memberi tahu apakah percobaannya sampai. Kalau tidak muncul atau tidak sampai dalam 15 detik, langkah memeriksa pengaturan perangkat itu ditampilkan.
 - **Ringkasan harian** dibuka dari notifikasinya, halaman `/daily-summary`, bisa pindah hari. Setiap angka membuka daftarnya, dan ada jalan ke Laporan penjualan hari itu.
 - **Jam dan isi** diatur owner atau admin di Pengaturan > Ringkasan harian.
 
@@ -52,6 +52,12 @@ Aplikasi sekarang punya service worker, `public/notification-worker.js`, hanya u
 ## Library baru
 
 `web-push` untuk enkripsi dan tanda tangan Web Push di Edge Function. Alternatifnya menulis sendiri enkripsi aes128gcm dan tanda tangan VAPID, sekitar 150 baris yang harus dirawat sendiri.
+
+## Aplikasi yang dibuka dengan tampilan HP di komputer
+
+Chrome di komputer bisa menampilkan aplikasi seperti di iPhone. Notifikasinya tetap masuk ke komputer itu, bukan ke iPhone. Karena itu nama perangkat dibaca dari `navigator.platform`, bukan dari nama browser yang bisa ditiru.
+
+Setiap percobaan punya tanda sendiri. Sebelumnya semua percobaan memakai tanda yang sama, sehingga yang kedua menggantikan yang pertama tanpa bunyi.
 
 ## Yang belum ada
 

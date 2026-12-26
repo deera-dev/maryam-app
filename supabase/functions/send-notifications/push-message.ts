@@ -61,10 +61,10 @@ function writeText({ kind, summary_day, summary_counts }: Delivery) {
 }
 
 export function writePushMessage(delivery: Delivery) {
-  const { notification_id } = delivery
+  const { id, notification_id } = delivery
   return {
     ...writeText(delivery),
-    tag: notification_id ?? 'hello',
+    tag: notification_id ?? id,
     path: notification_id ? `/notifications/${notification_id}` : '/notifications',
   }
 }
