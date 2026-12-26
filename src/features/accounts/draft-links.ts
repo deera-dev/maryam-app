@@ -135,6 +135,7 @@ export const draftLinks: Record<
     to: '/sewing/$modelId/new',
     params: { modelId: modelId ?? '' },
   }),
+  sewing_hand_in: (id) => ({ to: '/sewing/scan', search: { draft: id } }),
   model_wage: (_, modelId) => ({
     to: '/sewing/$modelId',
     params: { modelId: modelId ?? '' },

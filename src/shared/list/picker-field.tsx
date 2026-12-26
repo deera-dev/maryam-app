@@ -28,6 +28,7 @@ export function PickerField<Row extends { id: string }>(props: PickerFieldProps<
           <button
             id={id}
             type="button"
+            aria-invalid={!!error}
             aria-describedby={(error ?? hint) ? `${id}-note` : undefined}
             className={cn(
               controlClasses,

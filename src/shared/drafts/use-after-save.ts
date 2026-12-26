@@ -6,9 +6,10 @@ import { refreshRecords } from '@/shared/records/refresh-records'
 
 const longEnough = { toRead: 4000, toPress: 6000 }
 
-function saySaved(startAgain?: () => void) {
+function saySaved(description?: string, startAgain?: () => void) {
   toast(messages.form.saved, {
     id: 'form-saved',
+    description,
     duration: startAgain ? longEnough.toPress : longEnough.toRead,
     action: startAgain ? { label: messages.form.again, onClick: startAgain } : undefined,
   })
@@ -31,15 +32,16 @@ export function useAfterSave({ isNew, onSaved }: AfterSave) {
   const queryClient = useQueryClient()
   const { pathname, state } = useLocation()
 
-  return async function afterSave() {
+  return async function afterSave(description?: string) {
     if (state.comesBack && router.history.canGoBack()) {
       await refreshRecords(queryClient)
       await goBack(router)
-      saySaved()
+      saySaved(description)
       return
     }
     await onSaved()
     const hasLeft = router.state.location.pathname !== pathname
-    saySaved(isNew && hasLeft ? () => router.history.push(pathname) : undefined)
+    const startAgain = () => router.history.push(pathname)
+    saySaved(description, isNew && hasLeft ? startAgain : undefined)
   }
 }

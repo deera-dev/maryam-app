@@ -23,6 +23,8 @@ Yang terlihat:
 - Posisi setiap potongan: di cutting, di penjahit mana, di finishing, di gudang.
 - Barang yang terlalu lama di penjahit muncul di daftar Menunggu owner. **[Default: batas hari diatur di pengaturan brand]**.
 
+**Terima setoran** (26 Des 2026) menerima banyak kartu dalam satu daftar dan menyimpannya sekali, dengan pilihan Setor + periksa atau Setor saja. Yang cacat ditandai di barisnya, sisanya lolos. Aturannya di `docs/keputusan/2026-12-26-terima-setoran-banyak-kartu.md`.
+
 Setiap ikatan barang punya kartu jahit dengan QR. Setoran dicatat dengan memindai kartunya. Diambil dari Doubleco (`docs/keputusan/2026-12-25-pindahan-doubleco.md`).
 
 Tanpa geser ke samping: isian serahkan, setor, dan reject per ukuran di HP disusun ke bawah.

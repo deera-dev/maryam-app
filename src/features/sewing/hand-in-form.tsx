@@ -17,18 +17,10 @@ import { signal } from './scan-signal'
 const texts = messages.scan
 const incomplete = { value: 'incomplete', label: texts.incomplete }
 
-type HandInFormProps = {
-  card: SewingCard
-  keptMaker: KeptMaker | null
-  onSaved?: (maker: KeptMaker) => void
-}
-
-export function HandInForm({ card, keptMaker, onSaved }: HandInFormProps) {
+export function HandInForm({ card }: { card: SewingCard }) {
   const client = useClient()
   const queryClient = useQueryClient()
-  const [maker, setMaker] = useState<KeptMaker>(
-    () => makerOf(card) ?? keptMaker ?? noMaker,
-  )
+  const [maker, setMaker] = useState<KeptMaker>(() => makerOf(card) ?? noMaker)
   const [day, setDay] = useState(today())
   const [isIncomplete, setIncomplete] = useState(false)
   const [note, setNote] = useState('')
@@ -46,7 +38,6 @@ export function HandInForm({ card, keptMaker, onSaved }: HandInFormProps) {
     onSuccess: () => {
       signal('saved')
       toast(texts.saved, { description: describeMaker(maker.code, maker.name) })
-      onSaved?.(maker)
     },
     onError: () => signal('blocked'),
     onSettled: () => refreshRecords(queryClient),

@@ -92,18 +92,6 @@ export async function recordPrints(client: AppClient, cardIds: string[]) {
   if (error) throw error
 }
 
-export async function findCard(client: AppClient, brandId: string, place: string) {
-  const { data, error } = await client
-    .from('sewing_cards')
-    .select('id')
-    .eq('brand_id', brandId)
-    .like('number', `%-${place}`)
-    .limit(1)
-    .maybeSingle()
-  if (error) throw error
-  return data ? getCard(client, data.id) : null
-}
-
 export async function handIn(
   client: AppClient,
   cardId: string,

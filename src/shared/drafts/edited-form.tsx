@@ -83,15 +83,16 @@ export function EditedForm<Values extends DraftContent, Output>(
     mutationFn: async () => {
       const key = await keeper.settle()
       const { clean } = await mergeLatest()
-      if (!clean) return false
-      const values = await rules.parseAsync(form.getValues())
+      if (!clean) return null
+      const typed = form.getValues()
+      const values = await rules.parseAsync(typed)
       await save(values, key.draft_id ? { ...key, editing_key: editingKey } : {})
-      return true
+      return typed
     },
     onSuccess: async (saved) => {
       if (!saved) return
       keeper.finish()
-      await afterSave()
+      await afterSave(props.describeSaved?.(saved))
       onReopen('edit')
     },
     onError: (error) => {

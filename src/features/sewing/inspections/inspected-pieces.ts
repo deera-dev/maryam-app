@@ -12,8 +12,8 @@ const wholeNumber = /^\d{1,6}$/
 const count = (typed: string) =>
   wholeNumber.test(typed.trim()) ? Number(typed) : Number.NaN
 
-export function newFault(color: string): Fault {
-  return { id: crypto.randomUUID(), color, outcome: 'repair', reason: '', quantity: '' }
+export function newFault(color: string, quantity = ''): Fault {
+  return { id: crypto.randomUUID(), color, outcome: 'repair', reason: '', quantity }
 }
 
 export function countPieces(
@@ -30,7 +30,6 @@ export function countPieces(
       id,
       looked,
       passed: looked - faulty,
-      isWhole: looked === remaining,
       isValid: looked <= remaining && looked >= faulty,
     }
   })

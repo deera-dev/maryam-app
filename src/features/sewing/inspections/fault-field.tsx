@@ -56,21 +56,24 @@ export function FaultField(props: FaultFieldProps) {
           onChange({ ...fault, outcome: target.value as Fault['outcome'] })
         }
       />
-      {colors.length > 1 ? (
-        <SelectField
-          label={messages.color.title}
-          value={fault.color}
-          choices={colors.map(({ id, name }) => ({ value: id, label: name }))}
-          onChange={({ target }) => onChange({ ...fault, color: target.value })}
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] items-start gap-3">
+        {colors.length > 1 ? (
+          <SelectField
+            label={messages.color.title}
+            value={fault.color}
+            choices={colors.map(({ id, name }) => ({ value: id, label: name }))}
+            onChange={({ target }) => onChange({ ...fault, color: target.value })}
+          />
+        ) : null}
+        <FormField
+          label={texts.pieces}
+          inputMode="numeric"
+          autoComplete="off"
+          value={fault.quantity}
+          onFocus={({ target }) => target.select()}
+          onChange={({ target }) => onChange({ ...fault, quantity: target.value })}
         />
-      ) : null}
-      <FormField
-        label={texts.pieces}
-        inputMode="numeric"
-        autoComplete="off"
-        value={fault.quantity}
-        onChange={({ target }) => onChange({ ...fault, quantity: target.value })}
-      />
+      </div>
     </fieldset>
   )
 }
