@@ -14,6 +14,7 @@ export const saleHistory: HistoryTables = {
     columns: {
       location_id: { label: texts.store },
       customer_name: { label: texts.customerShort },
+      customer_id: { label: messages.customer.listedAs },
       payment_method: {
         label: texts.payment,
         show: (value) => texts.methods[value as keyof typeof texts.methods],

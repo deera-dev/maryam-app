@@ -142,3 +142,33 @@ it('keeps a packed order as it is', async () => {
   openOrders('/orders/order/edit', 'admin', { status: 'packed' })
   expect(await screen.findByText(/sudah dikemas tidak bisa diubah/)).toBeVisible()
 })
+
+it('fills in a buyer who ordered before, after a few letters', async () => {
+  const { server, user } = openOrders('/orders/new', 'distribution')
+  await user.click(await screen.findByRole('radio', { name: 'Online' }))
+  await user.type(screen.getByLabelText('Nama pembeli'), 'ani')
+  await user.click(await screen.findByRole('button', { name: /Bu Ani.*Jalan Contoh 7/ }))
+  expect(screen.queryByLabelText('Nama pembeli')).not.toBeInTheDocument()
+  expect(screen.getByLabelText('Nomor HP')).toHaveValue('0812 0000 1111')
+  expect(screen.getByLabelText('Alamat')).toHaveValue('Jalan Contoh 7')
+  const goods = await pickModel(user)
+  await user.type(await goods.findByLabelText('Midi'), '1')
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  await waitFor(() =>
+    expect(server.lastBody('save_sales_order')).toMatchObject({
+      customer_id: 'ani',
+      customer_name: 'Bu Ani',
+      phone: '0812 0000 1111',
+    }),
+  )
+})
+
+it('recognises a number, and lets go of a wrong buyer', async () => {
+  const { user } = openOrders('/orders/new', 'distribution')
+  await user.click(await screen.findByRole('radio', { name: 'Online' }))
+  await user.type(screen.getByLabelText('Nomor HP'), '081200001111')
+  await user.click(await screen.findByRole('button', { name: /Bu Ani/ }))
+  await user.click(screen.getByRole('button', { name: 'Ganti' }))
+  expect(await screen.findByLabelText('Nama pembeli')).toHaveValue('')
+  expect(screen.getByLabelText('Nomor HP')).toHaveValue('')
+})

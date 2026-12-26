@@ -152,7 +152,11 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Warna | `color` | |
 | Kirim jahit | `sewing_dispatch` | Potongan dikirim ke penjahit |
 | Penjualan / struk | `sale` / `receipt` | |
-| Pembeli | `customer` | |
+| Pembeli | `customer` | Orang atau toko yang belanja: reseller, pembeli online, atau pembeli di toko |
+| Belanja lewat | `customer_channel`: `reseller`, `online`, `store` | Jalur belanja seorang pembeli |
+| Belanja, riwayat belanja | `customer_purchase` | Pesanan, penjualan toko, dan retur milik satu pembeli |
+| Gabungkan, pisahkan | `merge`, `separate` | Dua catatan pembeli dianggap satu orang, dan bisa dipisah lagi |
+| Nomor yang sama | `phone_key` | Nomor HP tanpa spasi, strip, dan awalan negara, untuk mengenali pembeli |
 | Utang tempo / bayar tempo | `payable` / `payable_payment` | Utang ke supplier dan pembayarannya, boleh sebagian dan boleh untuk beberapa nota sekaligus |
 | Laci kasir / rekening bank | `cash_drawer` / `bank_account` | Jenis akun kas |
 | Uang masuk dan keluar | `cash_movement` | Satu baris per kejadian. Masuk plus, keluar minus |

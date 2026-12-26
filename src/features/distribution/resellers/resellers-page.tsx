@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { Plus } from 'lucide-react'
 import { useClient } from '@/lib/supabase'
 import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
+import { useRegions } from '@/shared/customers/use-regions'
 import { formatRupiah } from '@/shared/format'
 import { activeOrArchived, fileRows, keepDigits } from '@/shared/list/list-file'
 import { ListScreen } from '@/shared/list/list-screen'
@@ -15,7 +16,6 @@ import { Button } from '@/shared/ui/button'
 import { orderKeepers } from '../orders/order-roles'
 import { listResellers, type ResellerRow } from './reseller-requests'
 import { resellerTable } from './reseller-table'
-import { useRegions } from './use-regions'
 
 const texts = messages.reseller
 

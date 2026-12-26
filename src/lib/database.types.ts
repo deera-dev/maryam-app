@@ -840,6 +840,65 @@ export type Database = {
           },
         ]
       }
+      customers: {
+        Row: {
+          address: string | null
+          archived_at: string | null
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          merged_into_id: string | null
+          name: string
+          phone: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          archived_at?: string | null
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          merged_into_id?: string | null
+          name: string
+          phone?: string | null
+        }
+        Update: {
+          address?: string | null
+          archived_at?: string | null
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          merged_into_id?: string | null
+          name?: string
+          phone?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'customers_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'customers_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'customers_merged_into_id_brand_id_fkey'
+            columns: ['merged_into_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'customers'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
       cutters: {
         Row: {
           archived_at: string | null
@@ -3513,6 +3572,7 @@ export type Database = {
           brand_id: string
           created_at: string
           created_by: string | null
+          customer_id: string
           debt_limit: number | null
           id: string
           name: string
@@ -3526,6 +3586,7 @@ export type Database = {
           brand_id: string
           created_at?: string
           created_by?: string | null
+          customer_id: string
           debt_limit?: number | null
           id?: string
           name: string
@@ -3538,6 +3599,7 @@ export type Database = {
           brand_id?: string
           created_at?: string
           created_by?: string | null
+          customer_id?: string
           debt_limit?: number | null
           id?: string
           name?: string
@@ -3558,6 +3620,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'resellers_customer_id_brand_id_fkey'
+            columns: ['customer_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'customers'
+            referencedColumns: ['id', 'brand_id']
           },
         ]
       }
@@ -3936,6 +4005,7 @@ export type Database = {
           cash_received: number | null
           created_at: string
           created_by: string | null
+          customer_id: string | null
           customer_name: string | null
           discount: number
           document_number: string
@@ -3955,6 +4025,7 @@ export type Database = {
           cash_received?: number | null
           created_at?: string
           created_by?: string | null
+          customer_id?: string | null
           customer_name?: string | null
           discount?: number
           document_number: string
@@ -3973,6 +4044,7 @@ export type Database = {
           cash_received?: number | null
           created_at?: string
           created_by?: string | null
+          customer_id?: string | null
           customer_name?: string | null
           discount?: number
           document_number?: string
@@ -4006,6 +4078,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sales_customer_id_brand_id_fkey'
+            columns: ['customer_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'customers'
+            referencedColumns: ['id', 'brand_id']
           },
           {
             foreignKeyName: 'sales_location_id_brand_id_fkey'
@@ -4191,6 +4270,7 @@ export type Database = {
           courier: string | null
           created_at: string
           created_by: string | null
+          customer_id: string | null
           customer_name: string
           delivery_number: string | null
           discount: number
@@ -4225,6 +4305,7 @@ export type Database = {
           courier?: string | null
           created_at?: string
           created_by?: string | null
+          customer_id?: string | null
           customer_name: string
           delivery_number?: string | null
           discount?: number
@@ -4258,6 +4339,7 @@ export type Database = {
           courier?: string | null
           created_at?: string
           created_by?: string | null
+          customer_id?: string | null
           customer_name?: string
           delivery_number?: string | null
           discount?: number
@@ -4303,6 +4385,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sales_orders_customer_id_brand_id_fkey'
+            columns: ['customer_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'customers'
+            referencedColumns: ['id', 'brand_id']
           },
           {
             foreignKeyName: 'sales_orders_location_id_brand_id_fkey'
@@ -6468,6 +6557,17 @@ export type Database = {
       }
       discard_draft: { Args: { draft_id: string; editing_key: string }; Returns: string }
       end_password_requests: { Args: { user_id: string }; Returns: undefined }
+      find_customers: {
+        Args: { brand_id: string; typed: string }
+        Returns: {
+          address: string
+          id: string
+          name: string
+          phone: string
+          phone_ending: string
+          regions: string[]
+        }[]
+      }
       find_similar_workers: {
         Args: {
           account_number?: string
@@ -6613,6 +6713,26 @@ export type Database = {
           void_reason: string
           voided_at: string
           voided_by_name: string
+        }[]
+      }
+      get_customer: {
+        Args: { customer_id: string }
+        Returns: {
+          address: string
+          archived_at: string
+          created_at: string
+          created_by_name: string
+          first_bought_on: string
+          id: string
+          last_bought_on: string
+          merged_entries: Json
+          name: string
+          phone: string
+          purchases: number
+          resellers: Json
+          returned: number
+          total: number
+          unpaid: number
         }[]
       }
       get_cutting: { Args: { product_model_id: string }; Returns: Json }
@@ -7541,6 +7661,58 @@ export type Database = {
           occurred_on: string
           to_account_name: string
           voided_at: string
+        }[]
+      }
+      list_customer_purchases: {
+        Args: {
+          after_id?: string
+          bought_from?: string
+          bought_until?: string
+          customer_id: string
+          only_kinds?: Database['public']['Enums']['customer_purchase_kind'][]
+          only_statuses?: Database['public']['Enums']['transaction_status'][]
+          only_unpaid?: boolean
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['customer_purchase_sort']
+        }
+        Returns: {
+          amount: number
+          document_number: string
+          happened_on: string
+          id: string
+          kind: Database['public']['Enums']['customer_purchase_kind']
+          location_name: string
+          order_status: Database['public']['Enums']['sales_order_status']
+          pieces: number
+          unpaid: number
+          voided_at: string
+        }[]
+      }
+      list_customers: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_channels?: Database['public']['Enums']['customer_channel'][]
+          only_regions?: string[]
+          only_statuses?: Database['public']['Enums']['master_status'][]
+          only_unpaid?: boolean
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['customer_sort']
+        }
+        Returns: {
+          address: string
+          archived_at: string
+          channels: Database['public']['Enums']['customer_channel'][]
+          id: string
+          last_bought_on: string
+          name: string
+          phone: string
+          purchases: number
+          regions: string[]
+          total: number
+          unpaid: number
         }[]
       }
       list_cutters: {
@@ -8984,6 +9156,7 @@ export type Database = {
           phone: string
         }[]
       }
+      merge_customers: { Args: { kept_id: string; merged_id: string }; Returns: string }
       move_cards_to_payday: {
         Args: { brand_id: string; pays_on: string; sewing_card_ids: string[] }
         Returns: undefined
@@ -9437,7 +9610,9 @@ export type Database = {
         Args: {
           brand_id: string
           cash_received?: number
+          customer_id?: string
           customer_name?: string
+          customer_phone?: string
           discount?: number
           draft_id?: string
           editing_key?: string
@@ -9579,6 +9754,18 @@ export type Database = {
           pieces: Json
           product_model_id: string
           stock_count_id: string
+        }
+        Returns: undefined
+      }
+      save_customer: {
+        Args: {
+          address?: string
+          brand_id: string
+          customer_id: string
+          draft_id?: string
+          editing_key?: string
+          name: string
+          phone?: string
         }
         Returns: undefined
       }
@@ -9773,6 +9960,7 @@ export type Database = {
         Args: {
           address?: string
           brand_id: string
+          customer_id?: string
           customer_name?: string
           discount?: number
           draft_id?: string
@@ -9940,12 +10128,17 @@ export type Database = {
         Args: { courier?: string; sales_order_id: string; tracking_number?: string }
         Returns: undefined
       }
+      separate_customer: { Args: { customer_id: string }; Returns: undefined }
       set_cash_account_archived: {
         Args: { archived: boolean; cash_account_id: string }
         Returns: undefined
       }
       set_cash_category_archived: {
         Args: { archived: boolean; cash_category_id: string }
+        Returns: undefined
+      }
+      set_customer_archived: {
+        Args: { archived: boolean; customer_id: string }
         Returns: undefined
       }
       set_cutter_archived: {
@@ -10208,6 +10401,10 @@ export type Database = {
       cost_basis: 'per_piece' | 'total'
       cost_sort: 'newest' | 'code' | 'unit_cost' | 'reject_loss'
       cost_status: 'provisional' | 'final'
+      customer_channel: 'reseller' | 'online' | 'store'
+      customer_purchase_kind: 'order' | 'sale' | 'order_return' | 'sale_return'
+      customer_purchase_sort: 'newest' | 'oldest' | 'total'
+      customer_sort: 'last_bought' | 'name' | 'total' | 'unpaid' | 'newest'
       daily_summary_line:
         | 'sales'
         | 'sales_returns'
@@ -10394,6 +10591,7 @@ export type Database = {
         | 'cash_category'
         | 'problem_report'
         | 'order_return'
+        | 'customer'
       search_state: 'in_use' | 'archived' | 'voided' | 'closed'
       sellable_sort: 'best_selling' | 'newest' | 'code'
       sewing_card_sort: 'newest' | 'oldest' | 'model' | 'last_handed_in'
@@ -10600,6 +10798,10 @@ export const Constants = {
       cost_basis: ['per_piece', 'total'],
       cost_sort: ['newest', 'code', 'unit_cost', 'reject_loss'],
       cost_status: ['provisional', 'final'],
+      customer_channel: ['reseller', 'online', 'store'],
+      customer_purchase_kind: ['order', 'sale', 'order_return', 'sale_return'],
+      customer_purchase_sort: ['newest', 'oldest', 'total'],
+      customer_sort: ['last_bought', 'name', 'total', 'unpaid', 'newest'],
       daily_summary_line: [
         'sales',
         'sales_returns',
@@ -10781,6 +10983,7 @@ export const Constants = {
         'cash_category',
         'problem_report',
         'order_return',
+        'customer',
       ],
       search_state: ['in_use', 'archived', 'voided', 'closed'],
       sellable_sort: ['best_selling', 'newest', 'code'],
