@@ -1,6 +1,6 @@
 begin;
 \ir fixtures/two_brands.psql
-select plan(61);
+select plan(62);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'cash_entry', 'KU'),
@@ -266,6 +266,15 @@ select throws_ok(
   $$ select tests.record('money_out', tests.id('category', 'power'), 1, '2026-12-01') $$, '42501', null, 'nor records any'
 );
 select is_empty($$ select * from public.get_cash_entry((select transfer_id from kept)) $$, 'nor opens an entry');
+
+reset role;
+select is_empty(
+  $$
+    select source.type from unnest(enum_range(null::public.money_source)) as source (type)
+    where regexp_count(pg_get_viewdef('private.cash_source_names'::regclass), format('%L::(public\.)?money_source', source.type::text)) <> 1
+  $$,
+  'every source of money has one name in the cash book'
+);
 
 select * from finish();
 rollback;

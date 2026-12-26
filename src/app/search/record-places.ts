@@ -62,6 +62,24 @@ export const recordPlaces: Record<SearchKind, RecordPlace> = {
     icon: 'wallet',
     link: (closingId) => ({ to: '/cash-closings/$closingId', params: { closingId } }),
   },
+  cash_entry: {
+    icon: 'moneyOut',
+    link: (entryId) => ({ to: '/finance/entries/$entryId', params: { entryId } }),
+  },
+  payable_payment: {
+    icon: 'receipt',
+    link: (paymentId) => ({
+      to: '/finance/debts/payments/$paymentId',
+      params: { paymentId },
+    }),
+  },
+  cash_category: {
+    icon: 'label',
+    link: (categoryId) => ({
+      to: '/finance/categories/$categoryId',
+      params: { categoryId },
+    }),
+  },
   fabric: {
     icon: 'foldedFabric',
     link: (fabricId) => ({ to: '/fabrics/$fabricId', params: { fabricId } }),

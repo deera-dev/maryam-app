@@ -9868,6 +9868,9 @@ export type Database = {
         | 'sale'
         | 'sales_return'
         | 'cash_closing'
+        | 'cash_entry'
+        | 'payable_payment'
+        | 'cash_category'
       search_state: 'in_use' | 'archived' | 'voided' | 'closed'
       sellable_sort: 'best_selling' | 'newest' | 'code'
       sewing_card_sort: 'newest' | 'oldest' | 'model' | 'last_handed_in'
@@ -9921,6 +9924,7 @@ export type Database = {
         | 'unpaid_salary'
         | 'cash_difference'
         | 'unclosed_drawer'
+        | 'due_payable'
       work_kind: 'sewing' | 'finishing' | 'samples'
       work_order_sort: 'uncut_first' | 'newest' | 'oldest' | 'code'
       work_order_status: 'uncut' | 'cut' | 'voided'
@@ -10185,6 +10189,9 @@ export const Constants = {
         'sale',
         'sales_return',
         'cash_closing',
+        'cash_entry',
+        'payable_payment',
+        'cash_category',
       ],
       search_state: ['in_use', 'archived', 'voided', 'closed'],
       sellable_sort: ['best_selling', 'newest', 'code'],
@@ -10241,6 +10248,7 @@ export const Constants = {
         'unpaid_salary',
         'cash_difference',
         'unclosed_drawer',
+        'due_payable',
       ],
       work_kind: ['sewing', 'finishing', 'samples'],
       work_order_sort: ['uncut_first', 'newest', 'oldest', 'code'],

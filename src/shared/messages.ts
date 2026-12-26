@@ -68,6 +68,15 @@ export const messages = {
       sale: { title: 'Penjualan', words: 'penjualan jual struk nota belanja pembeli' },
       sales_return: { title: 'Retur', words: 'retur tukar kembali balikin barang' },
       cash_closing: { title: 'Tutup kas', words: 'tutup kas laci selisih kasir harian' },
+      cash_entry: {
+        title: 'Catatan uang',
+        words: 'catatan uang kas masuk keluar biaya pindah dana saldo awal',
+      },
+      payable_payment: {
+        title: 'Pembayaran tempo',
+        words: 'pembayaran bayar tempo hutang utang supplier',
+      },
+      cash_category: { title: 'Kategori uang', words: 'kategori uang golongan biaya' },
       fabric: { title: 'Bahan', words: 'bahan kain' },
       fabric_purchase: {
         title: 'Pembelian bahan',
@@ -227,6 +236,7 @@ export const messages = {
       unpaid_salary: '{amount} staf belum digaji',
       unclosed_drawer: '{amount} laci belum ditutup',
       cash_difference: '{amount} selisih laci belum dicek',
+      due_payable: '{amount} nota jatuh tempo minggu ini',
       stock_count: '{amount} opname belum diselesaikan',
       incoming_delivery: '{amount} kiriman belum diterima',
       delivery_difference: '{amount} surat jalan ada selisihnya',

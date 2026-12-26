@@ -10,6 +10,11 @@ Menerapkan bagian utang tempo di PRD 4.12.
 - Membayar beberapa nota: centang notanya. Kalau jumlahnya diubah jadi lebih kecil, nota yang jatuh tempo duluan dilunasi dulu, dan hasil pembagiannya terlihat sebelum disimpan.
 - Kalau dibuka tanpa memilih nota, yang tercentang adalah nota yang sudah lewat atau jatuh tempo dalam 7 hari. Kalau tidak ada, nota yang paling dekat.
 
+## Menunggu dan Cari
+
+- Nota yang jatuh tempo dalam 7 hari atau sudah lewat muncul di Menunggu untuk owner dan keuangan, dan membuka daftarnya yang sudah tersaring.
+- Pencarian utama menemukan catatan uang, pembayaran tempo, dan kategori uang, hanya untuk owner dan keuangan. Nominalnya tidak dicari.
+
 ## Default
 
 - Tidak bisa membayar lebih dari sisa nota. Uang muka ke supplier belum ada.
