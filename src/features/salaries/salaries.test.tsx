@@ -105,3 +105,12 @@ it('reads only a real month from the address', () => {
   expect(readMonth(undefined)).toBeNull()
   expect(moveMonth('2026-12-01', 1)).toBe('2027-01-01')
 })
+
+it('opens the unpaid salaries from what waits', async () => {
+  const { server, user } = openSalaries('/')
+  server.state.waiting = [{ kind: 'unpaid_salary', amount: 1 }]
+  await user.click(await screen.findByRole('link', { name: '1 staf belum digaji' }))
+  const list = await screen.findByRole('list', { name: 'Gaji staf' })
+  await waitFor(() => expect(list).not.toHaveTextContent('Budi Contoh'))
+  expect(list).toHaveTextContent('Rina Contoh')
+})
