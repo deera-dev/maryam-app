@@ -13,6 +13,7 @@ it('shows a cut, and voids it with a reason', async () => {
   const { server, user } = openProducts('/products/first', 'cutting')
   expect(await screen.findByRole('heading', { name: 'W-002-WLF' })).toBeVisible()
   expect(screen.getByText('MJF 256 Wolfis · Periode 2026')).toBeVisible()
+  await openTab(user, 'Potongan')
   expect(await namesShown('Hasil potong')).toEqual(['1 · Hitam10 pcsMidi 7 · Jumbo 3'])
   expect(await namesShown('Kain dipakai')).toEqual([
     'MJF 256 Wolfis · 1 Hitam14,5 yardBL-2612-0001-1',

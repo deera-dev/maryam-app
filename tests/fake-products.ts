@@ -2,6 +2,7 @@ import type { StaffRole } from '@/shared/current-staff'
 import { choiceAnswers } from './fake-choices'
 import { fakeCut } from './fake-cut'
 import { fakeMasters } from './fake-masters'
+import { journeyAnswers } from './fake-production'
 import { stockAnswers } from './fake-stock'
 import { openApp } from './fake-supabase'
 
@@ -68,6 +69,7 @@ export function openProducts(
     ...choiceAnswers,
     ...fakeCut(price),
     ...stockAnswers,
+    ...journeyAnswers,
     'GET /rest/v1/sizes': () => [[{ id: 'midi', name: 'Midi' }]],
     'GET /rest/v1/locations': () => [
       [{ id: 'store', name: 'Toko 1', kind: 'store', archived_at: null }],

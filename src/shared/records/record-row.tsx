@@ -15,6 +15,7 @@ export const rowClasses =
 type RecordRowProps = {
   name: string
   detail?: string | undefined
+  note?: string | undefined
   archived?: boolean
   badge?: ReactNode
   code?: string
@@ -25,6 +26,7 @@ type RecordRowProps = {
 export function RecordRow({
   name,
   detail,
+  note,
   archived = false,
   badge,
   code,
@@ -44,6 +46,9 @@ export function RecordRow({
         </span>
         {detail ? (
           <span className="break-words text-muted-foreground">{detail}</span>
+        ) : null}
+        {note ? (
+          <span className="break-words font-semibold text-primary">{note}</span>
         ) : null}
       </span>
       {badge}

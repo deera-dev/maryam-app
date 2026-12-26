@@ -8,7 +8,9 @@ import { stockLocationsQuery } from '@/shared/stock/use-stock-locations'
 
 const noPlaces = (): string[] => []
 
-type Route = { from_location_id: string; to_location_id: string }
+export type Route = { from_location_id: string; to_location_id: string }
+
+type Origin = { startsAt?: string | undefined; isWarehouse?: boolean }
 
 export function useLikelyRoute() {
   const client = useClient()
@@ -20,7 +22,7 @@ export function useLikelyRoute() {
   const findOwn = () => queryClient.ensureQueryData(ownLocationsQuery(client, brand.id))
 
   return {
-    async findRoute(startsAt = ''): Promise<Route> {
+    async findRoute({ startsAt, isWarehouse }: Origin = {}): Promise<Route> {
       const keepsAll = holdsRole(brand, ['distribution'])
       const [locations, own] = await Promise.all([
         queryClient
@@ -29,10 +31,12 @@ export function useLikelyRoute() {
         keepsAll ? noPlaces() : findOwn().catch(noPlaces),
       ])
       const choices = inUse(locations)
-      const kept = choices.filter(({ value }) => keepsAll || own.includes(value))
-      const from = kept.some(({ value }) => value === startsAt)
-        ? startsAt
-        : origin.likelyChoice(kept)
+      const places = isWarehouse
+        ? inUse(locations.filter(({ kind }) => kind !== 'store'))
+        : choices
+      const kept = places.filter(({ value }) => keepsAll || own.includes(value))
+      const from =
+        kept.find(({ value }) => value === startsAt)?.value ?? origin.likelyChoice(kept)
       const to = destination.likelyChoice(choices.filter(({ value }) => value !== from))
       return { from_location_id: from, to_location_id: to }
     },

@@ -1,8 +1,7 @@
-import { useClient } from '@/lib/supabase'
 import { messages } from '@/shared/messages'
 import { GoodsByModel } from '@/shared/stock/goods-by-model'
 import { StockModelPicker } from '@/shared/stock/stock-model-picker'
-import { modelItemsQuery } from '@/shared/stock/stock-queries'
+import { useAskedGoods } from './use-asked-goods'
 
 const texts = messages.delivery
 
@@ -14,12 +13,13 @@ type SentModelsProps = {
 }
 
 export function SentModels({ originId, value, error, onChange }: SentModelsProps) {
-  const client = useClient()
+  const { asked, goodsAt } = useAskedGoods()
   return (
     <GoodsByModel
       value={value}
       onChange={onChange}
-      itemsQuery={(modelId) => modelItemsQuery(client, modelId, originId)}
+      itemsQuery={goodsAt(originId)}
+      asked={asked}
       fillText={texts.sendAll}
       fillAllText={texts.sendEverything}
     >

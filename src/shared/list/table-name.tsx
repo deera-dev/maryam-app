@@ -29,6 +29,42 @@ export function TableName<Row, Sort extends string>({
     ...facts.filter(({ hasOwnLine }) => !hasOwnLine).map(({ text }) => text),
   ])
 
+  const content = (
+    <div className="flex flex-col items-start gap-1 @4xl:flex-row @4xl:flex-wrap @4xl:items-center @4xl:gap-x-2">
+      <span className="flex w-full items-start justify-between gap-3 @4xl:contents">
+        {page ? (
+          <Link
+            {...page}
+            className="min-w-0 break-words font-bold text-lg leading-tight tracking-tight outline-none @4xl:w-full after:absolute after:inset-0 focus-visible:after:ring-[3px] focus-visible:after:ring-primary/50 focus-visible:after:ring-inset"
+          >
+            {table.name(row)}
+          </Link>
+        ) : (
+          <span className="min-w-0 break-words font-bold text-lg leading-tight tracking-tight @4xl:w-full">
+            {table.name(row)}
+          </span>
+        )}
+        {badge ? <span className="shrink-0">{badge}</span> : null}
+      </span>
+      {short ? (
+        <span className="break-words text-muted-foreground @4xl:hidden">{short}</span>
+      ) : null}
+      {detail ? (
+        <span className="hidden break-words text-muted-foreground @4xl:block">
+          {detail}
+        </span>
+      ) : null}
+      {facts
+        .filter(({ hasOwnLine }) => hasOwnLine)
+        .map(({ id, text }) => (
+          <span key={id} className="break-words @4xl:hidden">
+            {text}
+          </span>
+        ))}
+      {table.action ? <div className="relative z-1">{table.action(row)}</div> : null}
+    </div>
+  )
+
   return (
     <th
       scope="row"
@@ -37,39 +73,14 @@ export function TableName<Row, Sort extends string>({
         isWide && 'col-span-full',
       )}
     >
-      <div className="flex flex-col items-start gap-1 @4xl:flex-row @4xl:flex-wrap @4xl:items-center @4xl:gap-x-2">
-        <span className="flex w-full items-start justify-between gap-3 @4xl:contents">
-          {page ? (
-            <Link
-              {...page}
-              className="min-w-0 break-words font-bold text-lg leading-tight tracking-tight outline-none @4xl:w-full after:absolute after:inset-0 focus-visible:after:ring-[3px] focus-visible:after:ring-primary/50 focus-visible:after:ring-inset"
-            >
-              {table.name(row)}
-            </Link>
-          ) : (
-            <span className="min-w-0 break-words font-bold text-lg leading-tight tracking-tight @4xl:w-full">
-              {table.name(row)}
-            </span>
-          )}
-          {badge ? <span className="shrink-0">{badge}</span> : null}
-        </span>
-        {short ? (
-          <span className="break-words text-muted-foreground @4xl:hidden">{short}</span>
-        ) : null}
-        {detail ? (
-          <span className="hidden break-words text-muted-foreground @4xl:block">
-            {detail}
-          </span>
-        ) : null}
-        {facts
-          .filter(({ hasOwnLine }) => hasOwnLine)
-          .map(({ id, text }) => (
-            <span key={id} className="break-words @4xl:hidden">
-              {text}
-            </span>
-          ))}
-        {table.action ? <div className="relative z-1">{table.action(row)}</div> : null}
-      </div>
+      {table.lead ? (
+        <div className="flex items-center @4xl:-my-2.5">
+          <div className="relative z-1 -ml-3 shrink-0">{table.lead(row)}</div>
+          <div className="min-w-0 flex-1">{content}</div>
+        </div>
+      ) : (
+        content
+      )}
     </th>
   )
 }

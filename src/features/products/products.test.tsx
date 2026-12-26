@@ -77,11 +77,12 @@ it('shows the cutter products without their stock', async () => {
 })
 
 it('opens a product with its stock per color and where it went', async () => {
-  const { server } = openProducts('/products/first', 'distribution')
+  const { server, user } = openProducts('/products/first', 'distribution')
   expect(await screen.findByRole('heading', { name: 'W-002-WLF' })).toBeVisible()
   expect(screen.getByText('Rp 250.000')).toBeVisible()
   expect(screen.getByText('Belum diisi')).toBeVisible()
   expect(screen.queryByRole('link', { name: 'Ubah harga' })).not.toBeInTheDocument()
+  await user.click(screen.getByRole('tab', { name: 'Stok' }))
   const place = within(await screen.findByRole('region', { name: 'Gudang barang jadi' }))
   expect(place.getByText('9 pcs · 3 seri lengkap')).toBeVisible()
   expect(await namesShown('Midi')).toEqual(['1 · Hitam5', '2 · PutihKurang3'])

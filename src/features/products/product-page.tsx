@@ -6,6 +6,7 @@ import { RecordHistory } from '@/shared/history/record-history'
 import { LoadingPage } from '@/shared/loading'
 import { messages } from '@/shared/messages'
 import { cutReaders } from '@/shared/product-models/model-roles'
+import { productionReaders } from '@/shared/production/stages'
 import { BackLink, RoleOnly } from '@/shared/records/role-only'
 import { RetryPage } from '@/shared/retry-message'
 import { ScreenHeader } from '@/shared/screen-header'
@@ -15,12 +16,15 @@ import { StatusBadge } from '@/shared/ui/status-badge'
 import { Tabs } from '@/shared/ui/tabs'
 import { CopyDetails } from './copy-details'
 import { getProductCosts } from './cost-requests'
+import { FirstStep } from './first-step'
 import { ModelCost } from './model-cost'
 import { modelHistoryTables } from './model-history'
 import { ProductCut } from './product-cut'
 import { ProductFacts } from './product-facts'
-import { productReaders } from './product-roles'
+import { productOpeners, productReaders } from './product-roles'
+import { ProductStages } from './product-stages'
 import { ProductStock } from './product-stock'
+import { useJourney } from './use-journey'
 import { useProduct } from './use-product'
 
 const texts = messages.product
@@ -28,7 +32,7 @@ const texts = messages.product
 export function ProductPage() {
   const { modelId = '' } = useParams({ strict: false })
   return (
-    <RoleOnly title={texts.title} roles={productReaders}>
+    <RoleOnly title={texts.title} roles={productOpeners}>
       <OpenProduct key={modelId} modelId={modelId} />
     </RoleOnly>
   )
@@ -39,13 +43,18 @@ function OpenProduct({ modelId }: { modelId: string }) {
   const { brand } = useCurrentStaff()
   const { tab }: { tab?: string } = useSearch({ strict: false })
   const product = useProduct(modelId)
+  const journey = useJourney(modelId)
   const cost = useQuery({
     queryKey: ['product_costs', 'model', modelId],
     queryFn: () => getProductCosts(client, modelId),
   })
-  const back = <BackLink to="/products">{texts.title}</BackLink>
+  const back = holdsRole(brand, productReaders) ? (
+    <BackLink to="/products">{texts.title}</BackLink>
+  ) : (
+    <BackLink to="/production">{messages.production.title}</BackLink>
+  )
 
-  if (product.data === undefined || cost.isPending) {
+  if (product.data === undefined || cost.isPending || journey.isLoading) {
     return product.isError ? (
       <RetryPage error={product.error} onRetry={() => product.refetch()} />
     ) : (
@@ -57,6 +66,12 @@ function OpenProduct({ modelId }: { modelId: string }) {
   }
   const { code, period_name, main_fabric_name, voided_at, archived_at } = product.data
   const tabs = [
+    {
+      id: 'stages',
+      label: messages.production.stage,
+      content: <ProductStages modelId={modelId} />,
+      isShown: holdsRole(brand, productionReaders) && voided_at === null,
+    },
     {
       id: 'stock',
       label: messages.stock.short,
@@ -96,6 +111,9 @@ function OpenProduct({ modelId }: { modelId: string }) {
         {voided_at ? <StatusBadge status="voided" /> : null}
         {archived_at && !voided_at ? (
           <StatusBadge status="draft" label={messages.settings.status.archived} />
+        ) : null}
+        {journey.data && !voided_at ? (
+          <FirstStep modelId={modelId} journey={journey.data} />
         ) : null}
       </ScreenHeader>
       <ProductFacts product={product.data} />

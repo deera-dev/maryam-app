@@ -201,7 +201,9 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Catatan error | `error_log` | Error aplikasi yang digabung per pesan dan layar, tanpa data pribadi |
 | Laporan | `report` | `get_report`. Jenisnya `report_kind`: `sales`, `profit`, `stock`, `production`, `wages`, `cash`, `materials`, `rejects` |
 | Dihitung per | `counted_by` | `report_grouping`, misal `day`, `month`, `place`, `model`, `document` |
-| Tahap produksi | `uncarded`, `at_sewer`, `to_inspect`, `in_repair`, `at_finishing`, `on_its_way` | Belum diserahkan, di penjahit, belum diperiksa, diperbaiki, di finishing, dikirim ke gudang |
+| Tahap produksi | `production_stage`: `uncarded`, `at_sewer`, `to_inspect`, `in_repair`, `at_finishing`, `on_its_way`, `in_warehouse`, `in_transit`, `in_store` | Belum ada kartu, di penjahit, belum diperiksa, diperbaiki, di finishing, ke gudang, di gudang, di jalan, di toko |
+| Perjalanan kode | `production_journey` | Setiap tahap satu kode: berapa pcs, siapa dan kapan terakhir |
+| Langkah berikutnya | `next_step` | Kerjaan yang memindahkan barang ke tahap berikutnya |
 | Laba kotor / laba bersih | `gross_profit` / `net_profit` | Artinya di `docs/keputusan/2026-12-26-laporan.md` |
 | HPP belum lengkap | `uncosted` | Pcs terjual yang modal bahannya belum tercatat |
 | Laporan masalah | `problem_report` | Laporan staf kalau aplikasi bermasalah. Sumbernya aplikasi, WhatsApp, atau PJ harian |
@@ -216,7 +218,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | `alat.md` | `supplies` |
 | `cutting.md` | `cutting` |
 | `hpp.md` | `cogs` |
-| `jahit.md` | `sewing` |
+| `jahit.md` | `sewing`, `production` |
 | `upah-kasbon.md` | `workers`, `wages`, `payroll` |
 | `finishing.md` | `finishing` |
 | `stok.md` | `products`, `stock`, `stock-counts` |

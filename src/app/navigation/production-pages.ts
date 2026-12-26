@@ -10,9 +10,16 @@ import { sewingReaders, sewingStaff } from '@/features/sewing/sewing-roles'
 import { workerReaders } from '@/features/workers/worker-roles'
 import { messages } from '@/shared/messages'
 import { cuttingRecorders } from '@/shared/product-models/model-roles'
+import { productionReaders } from '@/shared/production/stages'
 import type { AppPage } from './app-pages'
 
 export const productionPages = {
+  production: {
+    to: '/production',
+    name: messages.production.title,
+    icon: 'scissors',
+    roles: productionReaders,
+  },
   workOrders: {
     to: '/cutting/orders',
     name: messages.workOrder.title,
