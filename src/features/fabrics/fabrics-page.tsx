@@ -3,6 +3,7 @@ import { Plus } from 'lucide-react'
 import { useClient } from '@/lib/supabase'
 import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
 import { fabricEditors, fabricName, fabricReaders } from '@/shared/fabrics/fabric-names'
+import { describeFabricPrice, priceOfColors } from '@/shared/fabrics/fabric-price'
 import { listFabrics } from '@/shared/fabrics/fabric-queries'
 import { formatNumber } from '@/shared/format'
 import { ListScreen } from '@/shared/list/list-screen'
@@ -75,6 +76,7 @@ function FabricList() {
           <RecordRow
             name={fabricName(row)}
             code={row.short_code}
+            detail={describeFabricPrice(priceOfColors(row.colors), row.unit)}
             amount={{
               value: formatNumber(row.remaining),
               unit: texts.units[row.unit].toLowerCase(),

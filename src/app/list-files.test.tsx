@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import { today } from '@/shared/format'
 import { watchDownloads } from '../../tests/downloaded-file'
+import { priced } from '../../tests/fabric-price'
 import { openCustomers } from '../../tests/fake-customers'
 import { openFinance } from '../../tests/fake-finance'
 import { fakeMasters } from '../../tests/fake-masters'
@@ -68,14 +69,14 @@ const files: [string, () => Pick<ReturnType<typeof openMaster>, 'user'>, string[
       openMaster('fabrics', '/fabrics', {
         ...fabric,
         colors: [
-          { name: 'Hitam', remaining: 10.5 },
-          { name: 'Putih', remaining: 5 },
+          { name: 'Hitam', remaining: 10.5, ...priced(20_000, 21_500) },
+          { name: 'Putih', remaining: 5, ...priced(null) },
         ],
       }),
     [
-      'Bahan;Singkatan;Jenis bahan;Supplier;Warna;Sisa;Satuan;Harga terakhir (Rp);Status',
-      'MJF 256 Nama contoh;WLF;Polos;Toko Kain;Hitam;10,5;Yard;20000;Dipakai',
-      'MJF 256 Nama contoh;WLF;Polos;Toko Kain;Putih;5;Yard;20000;Dipakai',
+      'Bahan;Singkatan;Jenis bahan;Supplier;Warna;Sisa;Satuan;Harga terendah (Rp);Harga tertinggi (Rp);Harga terakhir (Rp);Status',
+      'MJF 256 Nama contoh;WLF;Polos;Toko Kain;Hitam;10,5;Yard;20000;21500;20000;Dipakai',
+      'MJF 256 Nama contoh;WLF;Polos;Toko Kain;Putih;5;Yard;;;20000;Dipakai',
     ],
   ],
   [

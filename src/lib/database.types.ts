@@ -6868,6 +6868,9 @@ export type Database = {
           code: string
           color_name: string
           colorway_id: string
+          highest_price: number
+          is_unpriced: boolean
+          lowest_price: number
           remaining: number
         }[]
       }

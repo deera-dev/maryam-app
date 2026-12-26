@@ -50,7 +50,8 @@ function addComparableFabrics(subdomain: string) {
     insert into public.fabric_lots
       (brand_id, purchase_id, fabric_id, fabric_colorway_id, code, quantity, unit_price, total_price)
     select colorways.brand_id, bought.id, colorways.fabric_id, colorways.id, bought.document_number || '-' || colorways.code,
-      colorways.code::integer * 24.5, 21500, colorways.code::integer * 526750
+      colorways.code::integer * 24.5, 21000 + colorways.code::integer * 1000,
+      colorways.code::integer * 24.5 * (21000 + colorways.code::integer * 1000)
     from colorways
     join public.fabrics on fabrics.id = colorways.fabric_id
     join bought on bought.document_number = 'BL-2612-' || fabrics.short_code
@@ -86,7 +87,7 @@ test('lists turn into tables that fit every screen', async ({
   const fabrics = page.getByRole('table', { name: 'Bahan' })
   await expect(fabrics.getByRole('row')).toHaveCount(5)
   await expect(
-    fabrics.getByRole('columnheader', { name: 'Harga terakhir (Rp)' }),
+    fabrics.getByRole('columnheader', { name: 'Harga per yard atau panel (Rp)' }),
   ).toBeVisible()
   await expectTableToFit(page, testInfo, 'fabrics-table')
   await fabrics.getByRole('button', { name: 'Urutkan Sisa' }).click()
@@ -121,6 +122,8 @@ test('lists turn into tables that fit every screen', async ({
   await expect(
     page.getByRole('heading', { level: 1, name: 'Brukat mawar' }),
   ).toBeVisible()
+  await expect(page.getByText('Rp 22.000 per panel')).toBeVisible()
+  await expectToFit(page, testInfo, 'fabric-prices')
   await page.getByRole('tab', { name: 'Masuk' }).click()
   const lots = page.getByRole('table', { name: 'Bahan masuk' })
   await expect(lots).toBeVisible()

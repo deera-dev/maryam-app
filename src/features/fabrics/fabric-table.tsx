@@ -1,5 +1,6 @@
 import type { Database } from '@/lib/database.types'
 import { fabricName } from '@/shared/fabrics/fabric-names'
+import { priceHeading, priceOfColors } from '@/shared/fabrics/fabric-price'
 import type { FabricRow } from '@/shared/fabrics/fabric-queries'
 import { formatDay, formatNumber } from '@/shared/format'
 import { joinFacts, type ListTable } from '@/shared/list/list-table'
@@ -41,7 +42,15 @@ export const fabricTable: ListTable<
       amount: ({ remaining }) => remaining,
       unit: unitOf,
     },
-    { id: 'price', label: texts.lastPrice, amount: ({ last_price }) => last_price },
+    {
+      id: 'price',
+      label: messages.receiveFabric.prices.yard,
+      labelFor: priceHeading,
+      amount: ({ colors }) => priceOfColors(colors).lowest_price,
+      until: ({ colors }) => priceOfColors(colors).highest_price,
+      missing: ({ colors }) =>
+        priceOfColors(colors).is_unpriced ? texts.unpriced : null,
+    },
     {
       id: 'capital',
       label: texts.unusedCapital,

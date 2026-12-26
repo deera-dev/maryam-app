@@ -1,7 +1,7 @@
 begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
-select plan(69);
+select plan(70);
 
 create function tests.split(usages jsonb) returns table (lot text, quantity numeric, missing numeric) language sql
 as $$
@@ -98,6 +98,13 @@ select results_eq(
 select is(
   (select unit_cost from public.list_product_models(tests.id('brand', 'a'))), null, 'nor does the list show a cost'
 );
+select tests.sign_in_as('owner');
+select results_eq(
+  $$ select color_name, lowest_price, highest_price from public.get_fabric_stock(tests.id('fabric', 'wolfis')) $$,
+  $$ values ('Black', 22000::bigint, 22000::bigint), ('White', 20000::bigint, 20000::bigint) $$,
+  'a lot that is used up no longer counts in the price of a color'
+);
+select tests.sign_in_as('no_role');
 select is_empty($$ select * from public.get_fabric_capital(tests.id('brand', 'a')) $$, 'the capital stays hidden too');
 
 select is(

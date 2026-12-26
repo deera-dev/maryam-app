@@ -1,6 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, expect, it } from 'vitest'
 import type { StaffRole } from '@/shared/current-staff'
+import { priced } from '../../../tests/fabric-price'
 import { choiceAnswers } from '../../../tests/fake-choices'
 import { fakeMasters, namesShown } from '../../../tests/fake-masters'
 import { openApp } from '../../../tests/fake-supabase'
@@ -19,8 +20,8 @@ const wolfis = () => ({
   type_name: 'Polos',
   supplier_name: 'Toko Kain',
   colors: [
-    { name: '1 Hitam', remaining: 15.5 },
-    { name: '3 Navy', remaining: 0 },
+    { name: '1 Hitam', remaining: 15.5, ...priced(20_000, 21_500) },
+    { name: '3 Navy', remaining: 0, ...priced(9_000) },
   ],
   remaining: 15.5,
   last_price: 20_000,
@@ -40,12 +41,20 @@ function open(path: string, role: StaffRole = 'fabric_warehouse') {
     'POST /rest/v1/rpc/suggest_short_code': () => ['LNN'],
     'POST /rest/v1/rpc/get_fabric_stock': () => [
       [
-        { colorway_id: 'w1', code: '1', color_name: 'Hitam', remaining: 15.5 },
+        {
+          colorway_id: 'w1',
+          code: '1',
+          color_name: 'Hitam',
+          remaining: 15.5,
+          ...priced(20_000, 21_500),
+          is_unpriced: true,
+        },
         {
           colorway_id: 'w2',
           code: '2',
           color_name: 'Putih',
           remaining: 0,
+          ...priced(null),
           archived_at: 'x',
         },
       ].map((row) => ({ archived_at: null, ...row })),
@@ -59,7 +68,9 @@ it('lists fabrics with what is left, and narrows them', async () => {
   const { server, user } = open('/')
   const [link] = await screen.findAllByRole('link', { name: 'Bahan' })
   if (link) await user.click(link)
-  expect(await namesShown('Bahan')).toEqual(['WLFMJF 256 Wolfis15,5yard'])
+  expect(await namesShown('Bahan')).toEqual([
+    'WLFMJF 256 WolfisRp 20.000 sampai Rp 21.500 per yard15,5yard',
+  ])
   await user.click(screen.getByRole('button', { name: 'Filter' }))
   const sheet = within(await screen.findByRole('dialog', { name: 'Filter' }))
   await user.click(sheet.getByRole('checkbox', { name: 'Hitam' }))
@@ -133,7 +144,9 @@ it.each([
 
 it('shows what is left per color, and archives a saved color', async () => {
   const { server, user } = open('/fabrics/wolfis')
-  expect(await namesShown('Sisa')).toEqual(['1 · Hitam15,5 yard'])
+  expect(await namesShown('Sisa')).toEqual([
+    '1 · HitamRp 20.000 sampai Rp 21.500 per yard · Harga belum diisi15,5 yard',
+  ])
   expect(screen.queryByText('Modal bahan')).not.toBeInTheDocument()
   await user.click(screen.getByRole('tab', { name: 'Isi' }))
   await user.click(await screen.findByRole('button', { name: 'Pulihkan' }))

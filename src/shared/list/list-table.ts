@@ -12,7 +12,10 @@ export type TextColumn<Row, Sort extends string = string> = ColumnBase<Sort> & {
 export type NumberColumn<Row, Sort extends string = string> = ColumnBase<Sort> & {
   amount: (row: Row) => number | null | undefined
   unit?: (row: Row) => string
+  until?: (row: Row) => number | null
+  missing?: (row: Row) => string | null
   isSigned?: boolean
+  labelFor?: (rows: Row[]) => string
 }
 
 export type TableColumn<Row, Sort extends string = string> =
@@ -44,7 +47,7 @@ export function filledColumns<Row, Sort extends string>(
   return columns.filter((column) =>
     rows.some((row) =>
       isNumberColumn(column)
-        ? typeof column.amount(row) === 'number'
+        ? typeof column.amount(row) === 'number' || Boolean(column.missing?.(row))
         : Boolean(column.text(row)),
     ),
   )
