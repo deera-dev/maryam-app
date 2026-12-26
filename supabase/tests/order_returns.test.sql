@@ -197,7 +197,8 @@ select results_eq(
      from public.get_report(tests.id('brand', 'a'), 'sales', 'document') where name in (
        select document_number from public.order_returns where id = tests.id('return', 'first')
      ) $$,
-  $$ values ('order_return', tests.today(), -2, -180000::bigint) $$, 'on the day the goods came back'
+  $$ values ('order_return', ((now() - interval '20 minutes') at time zone 'Asia/Jakarta')::date, -2, -180000::bigint) $$,
+  'on the day the goods came back'
 );
 select results_eq(
   $$ select distinct source_table from public.list_record_history('sales_orders', tests.id('order', 'one'))
