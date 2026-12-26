@@ -6415,6 +6415,7 @@ export type Database = {
         Args: { token: string }
         Returns: Database['public']['Enums']['password_request_status']
       }
+      check_photo_ticket: { Args: { ticket: string }; Returns: boolean }
       close_drawer: {
         Args: {
           brand_id: string

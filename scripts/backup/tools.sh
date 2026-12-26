@@ -25,6 +25,33 @@ name_problem() {
   esac
 }
 
+project_url() {
+  local project
+  if [ -n "${BACKUP_PROJECT_URL:-}" ]; then echo "$BACKUP_PROJECT_URL"; return; fi
+  project=$(grep -oE '[a-z_]+\.[a-z]{20}:' <<< "$BACKUP_DATABASE_URL" | head -1 | cut -d. -f2 | tr -d :)
+  [ -n "$project" ] || { echo "BACKUP_DATABASE_URL is not the Session pooler address." >&2; return 1; }
+  echo "https://$project.supabase.co"
+}
+
+use_storage() {
+  : "${BACKUP_BUCKET:?}" "${AWS_ENDPOINT_URL:?}" "${AWS_ACCESS_KEY_ID:?}" "${AWS_SECRET_ACCESS_KEY:?}"
+  export AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-auto} AWS_REQUEST_CHECKSUM_CALCULATION=when_required
+}
+
+put_file() {
+  aws s3api put-object --bucket "$BACKUP_BUCKET" --key "$2" --body "$1" \
+    --content-md5 "$(openssl md5 -binary "$1" | base64)" > /dev/null
+}
+
+get_file() {
+  aws s3api get-object --bucket "$BACKUP_BUCKET" --key "$1" "$2" > /dev/null
+}
+
+list_stored_photos() {
+  aws s3api list-objects-v2 --bucket "$BACKUP_BUCKET" --prefix photos/ --query 'Contents[].[Key]' --output text |
+    sed -n 's|^photos/\(.*\)\.gpg$|\1|p' | LC_ALL=C sort
+}
+
 reader_address() {
   local host project password
   if [ -z "${BACKUP_DATABASE_PASSWORD:-}" ]; then echo "$BACKUP_DATABASE_URL"; return; fi
