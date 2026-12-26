@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
-import type { StaffRole } from '@/shared/current-staff'
+import type { StaffBrand, StaffRole } from '@/shared/current-staff'
 import { fakeMasters, namesShown } from '../../../tests/fake-masters'
 import { openApp } from '../../../tests/fake-supabase'
 
@@ -24,9 +24,13 @@ const kept = {
   own_void_until: '2026-12-25T07:35:00Z' as string | null,
 }
 
-function open(changes: Partial<typeof kept> = {}, role: StaffRole = 'fabric_warehouse') {
+function open(
+  changes: Partial<typeof kept> = {},
+  role: StaffRole = 'fabric_warehouse',
+  permissions: StaffBrand['permissions'] = [],
+) {
   let purchase = { ...kept, ...changes }
-  const server = fakeMasters('fabrics', [], { roles: [role] })
+  const server = fakeMasters('fabrics', [], { roles: [role], permissions })
   const line = {
     id: 'lot-1',
     code: 'BL-2612-0001-1',
@@ -82,6 +86,12 @@ it('shows a purchase, and voids it with a reason', async () => {
       screen.queryByRole('button', { name: 'Batalkan pembelian' }),
     ).not.toBeInTheDocument(),
   )
+})
+
+it('gives no time limit to who may void everything', async () => {
+  open({}, 'fabric_warehouse', ['void_transaction'])
+  expect(await screen.findByRole('button', { name: 'Batalkan pembelian' })).toBeVisible()
+  expect(screen.queryByText(/Bisa dibatalkan sendiri sampai/)).not.toBeInTheDocument()
 })
 
 it('hides prices and voiding from who may not have them', async () => {
