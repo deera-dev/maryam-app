@@ -30,6 +30,10 @@ it('shows a day and leads to the lists behind it', async () => {
   )
   expect(lastBody('get_daily_summary')).toMatchObject({ day: '2026-12-20' })
   expect(screen.queryByRole('list', { name: 'Pesanan' })).toBeNull()
+  expect(screen.getByRole('link', { name: 'Laporan penjualan' })).toHaveAttribute(
+    'href',
+    '/reports/sales?by=document&period=2026-12-20..2026-12-20',
+  )
 })
 
 it('walks from day to day', async () => {
