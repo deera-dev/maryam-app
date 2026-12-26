@@ -39,7 +39,7 @@ Contoh dan hitungannya: `docs/keputusan/2026-12-26-kerja-cepat.md`.
 - Latar sangat terang, isi di panel putih, jarak lega, tombol besar.
 - Warna brand dipakai untuk kain di bagian atas layar, tombol utama, menu aktif, ikon kecil, panel total, dan pemberitahuan "Tersimpan".
 - Tulisan di atas kain selalu putih. Isian, daftar, dan tabel tidak pernah di atas kain, kecuali kotak cari di bagian atas daftar.
-- Tugas pertama di beranda tampil paling besar. Tombol tambah melayang di kanan bawah, dan Simpan selalu terlihat di bawah formulir.
+- Tugas pertama di beranda tampil paling besar. Tombol tambah melayang di kanan bawah di HP dan di kanan judul di laptop, tidak pernah di deretan pindah halaman, dan Simpan selalu terlihat di bawah formulir.
 - Yang ditekan mengecil sedikit lalu membal. Gerakan mati kalau HP diatur mengurangi gerakan.
 - Semua warna, termasuk latar dan garis, dihitung dari satu warna di pengaturan brand. Kontrasnya dites di mode terang dan gelap.
 - Semua warna lewat token tema. Lint menolak warna yang ditulis langsung.

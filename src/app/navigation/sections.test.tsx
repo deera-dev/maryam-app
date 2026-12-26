@@ -20,7 +20,7 @@ it('explains every part of the menu in one sentence, on every phone', async () =
   expect(produk).toHaveAttribute('href', '/products')
 })
 
-it('keeps the pages of one kind of work together, with its actions as buttons', async () => {
+it('keeps the pages of one kind of work together, apart from its buttons to add something', async () => {
   signInAs(['admin'])
   const user = openApp('/deductions')
   expect(await namesIn('navigation', 'Isi menu Upah & gaji')).toEqual([
@@ -40,13 +40,17 @@ it('keeps the pages of one kind of work together, with its actions as buttons', 
     false,
   ])
   await user.click(menu.getByRole('link', { name: 'Alat' }))
+  await screen.findByRole('heading', { level: 1, name: 'Alat' })
   expect(await namesIn('navigation', 'Isi menu Bahan & alat')).toEqual([
     'Alat',
     'Pembelian alat',
     'Pemakaian alat',
     'Stok awal',
+  ])
+  expect(await namesIn('navigation', 'Tombol tambah')).toEqual([
     'Beli alat',
     'Catat pemakaian alat',
+    'Tambah alat',
   ])
   expect([isHere('Bahan & alat'), isHere('Alat'), isHere('Bahan')]).toEqual([
     true,
@@ -67,14 +71,15 @@ it('keeps the shortcut of the work in sight while a record is made', async () =>
   expect(menu.getByRole('link', { name: 'Kartu WO' })).not.toHaveAttribute('aria-current')
 })
 
-it('does not repeat the big button of the list in the bar above it', async () => {
+it('does not repeat the main button of the list beside it', async () => {
   signInAs(['finance'])
   const user = openApp('/finance')
-  expect(await namesIn('navigation', 'Isi menu Keuangan')).not.toContain('Catat uang')
-  expect(screen.getByRole('link', { name: 'Catat uang' })).toBeVisible()
+  await screen.findByRole('heading', { level: 1, name: 'Uang masuk keluar' })
+  expect(await namesIn('navigation', 'Tombol tambah')).toEqual(['Catat uang'])
   const bar = within(screen.getByRole('navigation', { name: 'Isi menu Keuangan' }))
   await user.click(bar.getByRole('link', { name: 'Kategori uang' }))
-  expect(await namesIn('navigation', 'Isi menu Keuangan')).toContain('Catat uang')
+  await screen.findByRole('heading', { level: 1, name: 'Kategori uang' })
+  expect(await namesIn('navigation', 'Tombol tambah')).toContain('Catat uang')
 })
 
 it('leaves out the links someone may not use', async () => {

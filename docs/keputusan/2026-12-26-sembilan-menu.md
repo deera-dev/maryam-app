@@ -18,7 +18,7 @@ Menunya sudah tumbuh dari sepuluh jadi empat belas. Denny mencoba contoh yang bi
 
 - Pembeli dan Retur pesanan ada di Kirim & pesanan. Riwayat dan Laporan masalah ada di Pengaturan. Lupa kata sandi ada di sebelah Akun staf.
 - Tautannya hanya yang boleh dibuka orang itu. Kalau isinya cuma satu dan sama dengan bagiannya, tautannya tidak ditampilkan.
-- Deretan tombol di bawah judul tetap berisi halaman yang satu pekerjaan, misal halaman finishing saja.
+- Deretan tab di bawah judul tetap berisi halaman yang satu pekerjaan, misal halaman finishing saja.
 - Menu samping di laptop sekarang tanpa kalimat penjelasan, seperti di contohnya. Kalimatnya tetap ada di halaman Menu dan di bawah judul tiap halaman.
 
 ## Jumlah tekan dari bar bawah atau menu samping

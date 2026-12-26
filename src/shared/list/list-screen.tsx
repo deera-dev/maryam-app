@@ -1,7 +1,7 @@
 import type { QueryKey } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
-import { cn } from '@/shared/cn'
 import type { IconName } from '@/shared/icons/shapes'
+import type { PageAction } from '@/shared/page-actions'
 import { ScreenHeader } from '@/shared/screen-header'
 import { DownloadList } from './download-list'
 import { type ListFile, loadEveryRow } from './list-file'
@@ -29,6 +29,7 @@ type ListScreenProps<
   loadPage: (page: ListPage<Sort, FilterId>) => Promise<Row[]>
   empty: ReactNode
   action?: ReactNode
+  rareAction?: PageAction | null
   tools?: ReactNode
   top?: ReactNode
   table?: ListTable<Row, NoInfer<Sort>>
@@ -53,6 +54,7 @@ export function ListScreen<
   loadPage,
   empty,
   action,
+  rareAction,
   tools,
   top,
   table,
@@ -69,8 +71,14 @@ export function ListScreen<
   const list = useListedRows({ choices, filters, queryKey, loadPage })
 
   return (
-    <section className={cn('flex flex-col gap-4 pb-6', action && 'pb-24 lg:pb-6')}>
-      <ScreenHeader title={title} back={back} holdsSearch />
+    <section className="flex flex-col gap-4 pb-44 lg:pb-6">
+      <ScreenHeader
+        title={title}
+        back={back}
+        holdsSearch
+        action={action}
+        rareAction={rareAction}
+      />
       <div className="mb-5">
         <SearchField
           label={searchLabel}
@@ -84,7 +92,6 @@ export function ListScreen<
         sorts={sorts}
         filters={filters}
         view={table ? view : null}
-        action={action}
         tools={
           <>
             {tools}
