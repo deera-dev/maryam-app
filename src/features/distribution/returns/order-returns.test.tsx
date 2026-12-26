@@ -23,9 +23,7 @@ it('lists returns, as rows and as a table', async () => {
     }),
   )
   await user.click(screen.getByRole('button', { name: 'Tabel' }))
-  expect((await tableShown('Retur pesanan')).headings).toContain(
-    'Tagihan berkurang (Rp)',
-  )
+  expect((await tableShown('Retur pesanan')).headings).toContain('Tagihan berkurang (Rp)')
 })
 
 it('shows what came back, and voids it', async () => {
