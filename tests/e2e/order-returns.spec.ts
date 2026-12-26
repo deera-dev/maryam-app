@@ -32,6 +32,7 @@ test('a reseller stays within a limit, and part of an order comes back', async (
   await page.getByLabel('Nama reseller').fill('Reseller Contoh')
   await page.getByLabel('Wilayah').fill('Contoh Timur')
   await page.getByRole('button', { name: 'Simpan' }).click()
+  await expect(page.getByText('Tersimpan')).toBeVisible()
   await page.goto('/resellers')
   await page.getByRole('link', { name: /Reseller Contoh/ }).click()
   await expect(page.getByText('Tanpa batas')).toBeVisible()
