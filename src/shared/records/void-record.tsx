@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { toast } from 'sonner'
+import { useCurrentStaff, voidsAll } from '@/shared/current-staff'
 import { formatTime } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { Button } from '@/shared/ui/button'
@@ -20,6 +21,7 @@ type VoidRecordProps = {
 }
 
 export function VoidRecord({ name, title, ownVoidUntil, ...form }: VoidRecordProps) {
+  const { brand } = useCurrentStaff()
   return (
     <div className="flex flex-col items-start gap-2">
       <Sheet
@@ -33,7 +35,7 @@ export function VoidRecord({ name, title, ownVoidUntil, ...form }: VoidRecordPro
       >
         {(close) => <VoidForm title={title} onVoided={close} {...form} />}
       </Sheet>
-      {ownVoidUntil ? (
+      {ownVoidUntil && !voidsAll(brand) ? (
         <p className="text-muted-foreground">
           {texts.until.replace('{time}', formatTime(ownVoidUntil))}
         </p>
