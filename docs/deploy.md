@@ -64,6 +64,70 @@ Sekali saja, oleh Denny, di proyek `maryam-app-dev`. Sudah dilakukan 26 Desember
 5. **Automatic branching** mati, karena berbayar.
 6. Tekan **Enable integration**.
 
+## Menyalakan production
+
+Urut dari atas. Yang bertanda Denny hanya bisa atau hanya boleh dikerjakan Denny. Claude tidak menyentuh production tanpa iya Denny untuk langkah itu. Harga dicek 26 Desember 2026, belum termasuk pajak.
+
+### Bagian 1, sebelum data asli masuk
+
+| No | Langkah | Siapa | Biaya | Cara ceknya |
+|---|---|---|---|---|
+| 1 | Pilih cara memasang migrasi dan pilihan lain di `docs/keputusan/2026-12-26-siap-production.md` | Denny | - | Pilihannya tertulis di berkas itu |
+| 2 | Buat branch `main` dari `dev` di GitHub: **Code**, menu branch, **View all branches**, **New branch**. Branch bawaan repo tetap `dev`, karena cadangan malam jalan dari sana | Denny | Gratis | `main` muncul di daftar branch |
+| 3 | Kunci `main`: **Settings**, **Rules**, **Rulesets**, **New branch ruleset**, target `main`. Nyalakan **Restrict deletions**, **Block force pushes**, **Require a pull request before merging**, dan **Require status checks to pass** dengan `check`, `database`, `production` | Denny | Gratis selama repo publik | Push langsung ke `main` ditolak |
+| 4 | Isi pengaturan Supabase prod sesuai tabel **Pengaturan Supabase** di bawah. Jangan sambungkan GitHub di proyek ini | Denny | Gratis | Baca ulang tiap baris di dashboard |
+| 5 | Pasang migrasi dan Edge Function dengan cara yang dipilih di langkah 1 | Denny menyetujui | Gratis | Perintahnya selesai tanpa error |
+| 6 | Isi awal brand: jalankan isi `supabase/production/first-data.sql` di SQL Editor Supabase prod. Hanya bisa sekali | Denny, atau Claude setelah iya Denny | Gratis | Dijalankan lagi, jawabannya "This database already has a company" |
+| 7 | Masih di SQL Editor: `select vault.create_secret('https://kahfzaigzhzohoruhvvy.supabase.co', 'project_url');` | Denny, atau Claude setelah iya Denny | Gratis | Baris "Alamat proyek di Vault" di langkah 11 |
+| 8 | Isi `RESEND_API_KEY` dan `SUMMARY_TO` di **Edge Functions**, **Secrets**. Pakai API key Resend baru, bukan milik dev. Untuk cetak tanpa pertanyaan izin, isi juga dua rahasia QZ Tray (`docs/runbook.md`). Kunci notifikasi HP dibuat sendiri, tidak ada yang diisi | Denny | Gratis sampai 3.000 email sebulan | `select private.request_daily_summary();`, lalu lihat jawabannya seperti di runbook |
+| 9 | Sambungkan Worker `maryam-app-prod` ke branch `main` seperti bagian **Menyambungkan pertama kali**, dengan kunci `sb_publishable_` dari Supabase prod | Denny | Gratis | `maryam.bynamed.com` terbuka dan menampilkan Maryam Premium |
+| 10 | Denny mendaftar di `maryam.bynamed.com`, lalu dijadikan developer. Om mendaftar, lalu dijadikan owner. Perintahnya di runbook, **Owner pertama** dan **Akun developer** | Denny dan om | Gratis | Keduanya bisa masuk dan melihat semua menu |
+| 11 | Jalankan isi `scripts/production/check.sql` di SQL Editor, paling cepat 5 menit setelah langkah 7 | Denny, atau Claude setelah iya Denny | Gratis | Kolom `jumlah` sama dengan `seharusnya` di semua baris |
+| 12 | Buka pemeriksa keamanan di Supabase prod: **Advisors**, **Security** | Denny | Gratis | Tidak ada yang merah. Peringatan "signed-in users can execute security definer function" memang disengaja |
+
+Sampai di sini aplikasinya sudah hidup, tapi kosong. Tidak ada biaya, jadi boleh dikerjakan jauh hari. Proyek gratis tertidur kalau seminggu tidak dipakai, dan bisa dibangunkan dari dashboard.
+
+### Bagian 2, seminggu sebelum hari dipakai
+
+| No | Langkah | Siapa | Biaya | Cara ceknya |
+|---|---|---|---|---|
+| 13 | Naik ke Supabase Pro. Biarkan **Spend cap** menyala | Denny | $25 sebulan, ditambah sekitar $10 sebulan selama dev ada di organisasi yang sama | **Database**, **Backups** berisi cadangan harian besoknya |
+| 14 | Setelah Pro: nyalakan **Leaked password protection** | Denny | Termasuk Pro | Kata sandi `password123` ditolak |
+| 15 | Cadangan malam dan foto pindah ke production: ulangi **Menyalakan cadangan malam** di runbook untuk Supabase prod, dengan bucket baru dan kata sandi berkas baru. Isi environment `backup` di GitHub diganti, bukan ditambah, jadi sejak itu dev tidak dicadangkan | Denny | Gratis sampai 10 GB, lalu sekitar $7 per TB sebulan | **Actions**, **Nightly backup**, **Run workflow** hijau semua |
+| 16 | Uji pulihkan dengan tangan sekali, dari berkas langkah 15 | Denny | Gratis | Tertulis "Restored. All ... tables have the same rows." |
+| 17 | Pantau dari luar dengan UptimeRobot, alamat `https://maryam.bynamed.com` | Denny | Gratis | Email percobaannya masuk |
+| 18 | Hari percobaan di `maryam-dev.bynamed.com`: 2 sampai 3 staf asli mencoba tugasnya sendiri tanpa diajari, dengan HP Android, printer struk, printer label, dan notifikasi yang asli | Denny dan staf | - | Setiap tugas selesai tanpa ditolong. Yang macet dibetulkan dulu |
+| 19 | Di production: isi toko, rekening dan laci kas, nama staf, tukang potong, dan harga | Denny dan om | - | Setiap toko punya laci kas, setiap staf bisa masuk |
+
+Percobaannya di dev, bukan di production, karena catatan di production tidak bisa dihapus.
+
+### Bagian 3, hari dipakai
+
+Pilih awal minggu yang tidak ramai, tepat setelah gajian Sabtu.
+
+| No | Langkah | Siapa | Cara ceknya |
+|---|---|---|---|
+| 20 | Kunci gajian minggu itu di Doubleco, lalu berhenti mencatat di sana. Jangan hapus apa pun di Doubleco | Denny | Minggunya tertulis terkunci |
+| 21 | Unduh salinan terbaru dari Doubleco, lalu masukkan lewat `/settings/doubleco`: **Cek dulu**, baru **Pindahkan sekarang**. Lanjut foto sampel WO dan nomor rekening penjahit. Langkahnya di runbook | Denny | **Cek dulu** tidak menemukan masalah, dan jumlahnya sama dengan Doubleco |
+| 22 | Isi saldo awal kas dan stok awal barang jadi dari hitungan fisik. Stok awal bahan, alat, dan sisa utang supplier menunggu layarnya dibuat dulu (`docs/keputusan/2026-12-26-siap-production.md`) | Om dan staf | Saldo dan stok di aplikasi sama dengan hitungan |
+| 23 | Jalankan cadangan sekali lagi: **Actions**, **Nightly backup**, **Run workflow** | Denny | Hijau semua |
+| 24 | Mulai mencatat di Maryam. Minggu pertama kas ditutup tiap hari dan stok beberapa model dicek acak | Semua | Tidak ada selisih yang tidak bisa dijelaskan |
+
+### Kalau gagal
+
+| Yang terjadi | Yang dikerjakan |
+|---|---|
+| Layar rusak setelah versi baru | Cloudflare, Worker `maryam-app-prod`, **Deployments**, pilih versi sebelumnya, **Rollback**. Databasenya tetap, karena migrasi selalu menerima aplikasi versi sebelumnya |
+| Migrasi gagal | Berkas yang gagal tidak terpasang sama sekali. Jangan merge ke `main`. Perbaiki lewat PR baru, lalu pasang lagi |
+| Data rusak | Pulihkan cadangan ke proyek baru yang kosong, lihat runbook **Memulihkan data asli**. Yang lama jangan ditimpa |
+| Hari pertama kacau | Kembali ke Doubleco dan catatan lama. Datanya masih utuh karena tidak ada yang dihapus. Yang sudah telanjur dicatat di Maryam disalin dari menu **Unduh**. Batasnya sampai gajian Sabtu pertama: setelah itu lebih aman membetulkan Maryam daripada pindah balik |
+
+### Rilis berikutnya
+
+1. Semua yang akan dirilis sudah di `dev` dan sudah dicoba.
+2. Pasang migrasinya dulu ke production, dengan cadangan sebelumnya dan persetujuan Denny.
+3. Baru Denny merge PR `dev` ke `main`. Cloudflare memasang aplikasinya sekitar satu menit kemudian, dan tidak menunggu database.
+
 ## Pengaturan Supabase
 
 Pengaturan Auth tidak ikut deploy apa pun. Isinya di `supabase/config.jsonc` hanya berlaku untuk database lokal, jadi isian ini dipasang sendiri di dashboard tiap proyek.
@@ -72,6 +136,7 @@ Pengaturan Auth tidak ikut deploy apa pun. Isinya di `supabase/config.jsonc` han
 |---|---|
 | Authentication, Sign In / Providers | **Allow new users to sign up** mati, karena pendaftaran hanya lewat Edge Function `sign-up` |
 | Authentication, Sign In / Providers, Email | Menyala, panjang kata sandi minimal 8, dan syarat kata sandi yang sekarang saat menggantinya (require current password) menyala |
+| Authentication, Sign In / Providers, Email | **Leaked password protection** menyala, hanya ada di paket Pro |
 | Authentication, Rate Limits | Enable IP address forwarding menyala, supaya batas masuk dihitung per orang |
 | Edge Functions, Secrets | `RESEND_API_KEY` dan `SUMMARY_TO`, untuk ringkasan error harian. Buat API key Resend terpisah untuk production |
 
