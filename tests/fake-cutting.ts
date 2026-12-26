@@ -47,14 +47,10 @@ function fakePreview({ usages, main_fabric_id, short_code }: PreviewBody) {
   ]
 }
 
-export function openCutting(
-  rows = [fakeFabric('wolfis', 'Wolfis'), fakeFabric('puring', 'Puring')],
-) {
-  const server = fakeMasters('fabrics', rows, { roles: ['cutting'] })
-  Object.assign(server.state.answers, {
-    ...choiceAnswers,
+export function fakeCuttingAnswers(rows: ReturnType<typeof fakeFabric>[]) {
+  return {
     'GET /rest/v1/fabrics': (_body: never, query: URLSearchParams) => [
-      rows.filter(({ id }) => query.get('id') === `eq.${id}`),
+      query.has('id') ? rows.filter(({ id }) => query.get('id') === `eq.${id}`) : rows,
     ],
     'GET /rest/v1/sizes': () => [
       [
@@ -72,6 +68,13 @@ export function openCutting(
     'POST /rest/v1/rpc/preview_cutting': fakePreview,
     'POST /rest/v1/rpc/record_cutting': () => ['W-001-WOL'],
     'POST /rest/v1/rpc/get_product_model': () => [[]],
-  })
+  }
+}
+
+export function openCutting(
+  rows = [fakeFabric('wolfis', 'Wolfis'), fakeFabric('puring', 'Puring')],
+) {
+  const server = fakeMasters('fabrics', rows, { roles: ['cutting'] })
+  Object.assign(server.state.answers, choiceAnswers, fakeCuttingAnswers(rows))
   return { server, user: openApp('/cutting') }
 }

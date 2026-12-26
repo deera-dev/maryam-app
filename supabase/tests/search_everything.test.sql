@@ -50,6 +50,10 @@ insert into public.fabric_types (id, brand_id, name) values (tests.id('type', 's
 insert into public.suppliers (id, brand_id, name) values (tests.id('supplier', 'sample'), tests.id('brand', 'a'), 'Sample house');
 insert into public.fabrics (id, brand_id, supplier_id, fabric_type_id, name, short_code, unit) values
   (tests.id('fabric', 'sample'), tests.id('brand', 'a'), tests.id('supplier', 'sample'), tests.id('type', 'sample'), 'Sample cloth', 'SMP', 'yard');
+insert into public.work_orders (id, brand_id, fiscal_period_id, cutter_id, sequence_number, main_fabric_id, short_code, code, ordered_on)
+select
+  tests.id('order', 'a'), models.brand_id, models.fiscal_period_id, models.cutter_id, 90, tests.id('fabric', 'sample'), 'SMP', 'W-090-SMP', tests.today()
+from public.product_models as models where models.id = tests.id('model', 'first');
 
 create function tests.search(
   search text, words jsonb default '{}', kind public.search_kind default null, page_size integer default 5, brand text default 'a'
@@ -72,11 +76,11 @@ $$;
 grant execute on all functions in schema tests to authenticated;
 
 select tests.sign_in_as('sewing');
-select is(tests.kinds(), '{model_to_sew,sewing_card,worker,cash_advance,wage_payment}', 'sewing staff find sewing and wages');
+select is(tests.kinds(), '{work_order,model_to_sew,sewing_card,worker,cash_advance,wage_payment}', 'sewing staff find sewing and wages');
 select tests.sign_in_as('no_role');
-select is(tests.kinds(), '{product,fabric,fabric_purchase}', 'cutting staff find products and fabric');
+select is(tests.kinds(), '{product,work_order,fabric,fabric_purchase}', 'cutting staff find products and fabric');
 select tests.sign_in_as('fabric_warehouse');
-select is(tests.kinds(), '{product,fabric,fabric_purchase,supplier,color}', 'the fabric warehouse also finds suppliers and colors');
+select is(tests.kinds(), '{product,work_order,fabric,fabric_purchase,supplier,color}', 'the fabric warehouse also finds suppliers and colors');
 select tests.sign_in_as('cashier_a');
 select is(tests.kinds(), '{product,delivery_note,stock_count,stock_opening}', 'a cashier finds products and stock papers');
 select tests.sign_in_as('sender');

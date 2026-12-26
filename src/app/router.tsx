@@ -21,6 +21,7 @@ import { rootRoute, shellRoute, signedInRoute } from './shell-routes'
 import { stockCountRoutes } from './stock-count-routes'
 import { stockRoutes } from './stock-routes'
 import { supplyRoutes } from './supply-routes'
+import { printWorkOrderRoute, workOrderRoutes } from './work-order-routes'
 
 const routeTree = rootRoute.addChildren([
   signedInRoute.addChildren([
@@ -111,6 +112,7 @@ const routeTree = rootRoute.addChildren([
       ...supplyRoutes,
       ...productRoutes,
       ...cuttingRoutes,
+      ...workOrderRoutes,
       ...stockRoutes,
       ...stockCountRoutes,
       ...deliveryRoutes,
@@ -119,6 +121,7 @@ const routeTree = rootRoute.addChildren([
       ...settingsRoutes,
     ]),
     printDeliveryRoute,
+    printWorkOrderRoute,
     printCardsRoute,
     ...printRoutes,
   ]),

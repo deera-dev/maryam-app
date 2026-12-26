@@ -20,6 +20,14 @@ Kode model:
 - [Default] Stok kode periode lama tetap ada dan tetap bisa dijual.
 - Kode yang sama di periode berbeda dibedakan dengan **label periode terpisah** (keputusan Denny, 24 Des 2026: pilihan 2). Teks kode tetap W-002-VCS. Di samping kode tampil label kecil dua angka tahun, misal "27", di aplikasi, struk, nota, surat jalan, dan laporan. Kalau kode yang dipilih atau diketik punya stok di dua periode, kasir dan gudang diminta memilih periodenya dengan satu tekan. **[Default]** Label hanya tampil di daftar pilih kalau kode itu memang kembar, tapi selalu dicetak di dokumen.
 
+Kartu WO (perintah potong, sebelum kainnya dipotong):
+1. Pilih tukang potong, bahan utama, dan ukurannya. Kain kombinasi, kode pola, foto sampel, perubahan dari sampel, dan info lanjutan boleh kosong.
+2. Kode model dipesan sejak WO disimpan, lalu kartunya dicetak di kertas 12 × 15 cm.
+3. Isi hasil potong dari WO itu: tukang potong, kain, kode, dan ukurannya sudah terisi.
+4. WO yang sudah dipotong terkunci. Membatalkan potongannya membuka WO-nya lagi.
+
+Catat potong tanpa WO tetap bisa. Rinciannya di `docs/keputusan/2026-12-26-kartu-wo.md`.
+
 Alur catat potong:
 1. Pilih tukang potong. Kode model dibuat otomatis.
 2. Untuk setiap bahan yang terpakai, isi jumlahnya per warna. Bahan per yard boleh dalam cm, m, atau yard. Bahan per panel diisi jumlah panel.
@@ -42,6 +50,7 @@ Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, si
 
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
 - **Tukang potong:** cari nama, inisial. Filter aktif atau arsip. Urutkan nama, terbaru.
+- **Kartu WO:** cari kode, kode pola, kain, tukang potong. Filter status, tukang potong, bahan utama, ukuran, perubahan, tanggal. Urutkan belum dipotong dulu, terbaru, terlama, kode.
 - **Model:** tampil di menu **Produk** (`docs/fitur/stok.md`), karena satu kode untuk satu kali potong dan daftarnya sama. Rincian potongan ada di tab Potongan halaman produk, HPP-nya di tab HPP. Filter status jahit (belum diserahkan, di penjahit, selesai) menyusul.
 
 Rinciannya di `docs/keputusan/2026-12-25-potong-dan-kode-model.md`.

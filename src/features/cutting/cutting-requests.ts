@@ -56,7 +56,7 @@ export async function previewCutting(
 
 export async function recordCutting(
   client: AppClient,
-  ids: { brand_id: string; product_model_id: string },
+  ids: { brand_id: string; product_model_id: string; work_order_id?: string },
   values: CuttingOutput,
   draft: DraftKey,
 ) {

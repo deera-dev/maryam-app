@@ -90,8 +90,10 @@ Sisa per lot dihitung di view `private.fabric_stock` dan `private.supply_stock`.
 |---|---|---|---|
 | `cutters` | `name`, `initials` (1 atau 2 huruf, unik per brand) | Semua staf brand itu | Admin dan owner |
 | `fiscal_periods` | `name` (tahun, misal `2027`), `starts_on`, `ends_on` (kosong selama berjalan) | Semua staf brand itu | Hanya fungsi |
-| `product_models` | `code`, `cutter_id`, `sequence_number`, `main_fabric_id`, `short_code`, `fiscal_period_id`, `cut_on`, `note`, arsip, status batal | Semua staf brand itu | `record_cutting`, `void_cutting`, arsip oleh admin dan owner |
+| `product_models` | `code`, `cutter_id`, `sequence_number`, `main_fabric_id`, `short_code`, `fiscal_period_id`, `cut_on`, `work_order_id`, `note`, arsip, status batal | Semua staf brand itu | `record_cutting`, `void_cutting`, arsip oleh admin dan owner |
 | `cutting_results` | `product_model_id`, `fabric_colorway_id`, `size_id`, `quantity` (pcs) | Semua staf brand itu | `record_cutting` |
+| `work_orders` | `code`, `cutter_id`, `sequence_number`, `main_fabric_id`, `short_code`, `fiscal_period_id`, `ordered_on`, `pattern_code`, `change_note`, `note`, `photo_path`, status batal | Cutting, gudang bahan, jahit, admin, owner | `save_work_order`, `void_work_order` |
+| `work_order_sizes`, `work_order_combinations` | `work_order_id`, lalu `size_id` atau `fabric_id` | Sama dengan `work_orders` | `save_work_order` |
 | `fabric_usages` | `product_model_id`, `fabric_lot_id`, `quantity` | Gudang bahan, tukang potong, keuangan, admin, owner | `record_cutting` |
 
 Aturannya di `docs/keputusan/2026-12-25-potong-dan-kode-model.md`.
@@ -182,6 +184,8 @@ Jumlah kartu tidak disimpan, tapi dijumlah dari isinya. Isinya menunjuk hasil po
 | `pay_wages` | wage_payments (jahit dan finishing), pay_adjustments yang menunggu (ditandai `paid`), cash_advance_movements (potongan), cash_movements (keluar), nomor nota |
 | `record_cutting` (sudah dibuat) | product_models dengan kodenya, fabric_usages per lot, cutting_results |
 | `void_cutting` (sudah dibuat) | product_models ditandai batal, kain dan alatnya kembali ke sisa. Ditolak kalau sudah ada kartu jahitnya |
+| `save_work_order` (sudah dibuat) | work_orders dengan kode yang dipesan, ukuran, dan kain kombinasinya |
+| `void_work_order` (sudah dibuat) | work_orders ditandai batal, nomornya bebas lagi. Ditolak kalau sudah dipotong |
 | `issue_sewing_cards` (sudah dibuat) | sewing_cards satu per ikat dengan nomornya, sewing_card_items per warna, tingkat upah model |
 | `close_payroll` (sudah dibuat) | wage_payments satu per pekerja, tanda nota di kartu, tambahan, potongan, dan kasbon baru, cash_advance_movements untuk potongan kasbon |
 | `pay_wages` (sudah dibuat) | tanggal bayar di wage_payments, cash_movements keluar, atau masuk kalau pekerjanya yang menyetor |

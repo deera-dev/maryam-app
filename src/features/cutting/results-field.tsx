@@ -1,9 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
+import { useState } from 'react'
 import { useClient } from '@/lib/supabase'
 import { getFabricStock } from '@/shared/fabrics/fabric-queries'
 import { formatNumber } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { useSizes } from '@/shared/records/use-sizes'
+import { Button } from '@/shared/ui/button'
 import { FormField } from '@/shared/ui/form-field'
 import { filledPieces, readPieces } from './cutting-rules'
 import { isUsed, readUsedFabrics } from './used-fabrics'
@@ -13,15 +15,17 @@ const texts = messages.cutting
 type ResultsFieldProps = {
   fabrics: string
   mainFabricId: string
+  sizeIds: string[] | undefined
   value: string
   error: string | undefined
   onChange: (value: string) => void
 }
 
 export function ResultsField(props: ResultsFieldProps) {
-  const { fabrics, mainFabricId, value, error, onChange } = props
+  const { fabrics, mainFabricId, sizeIds, value, error, onChange } = props
   const client = useClient()
   const sizes = useSizes()
+  const [showsAll, setShowsAll] = useState(sizeIds === undefined)
   const stock = useQuery({
     queryKey: ['fabrics', 'stock', mainFabricId],
     queryFn: () => getFabricStock(client, mainFabricId),
@@ -34,6 +38,10 @@ export function ResultsField(props: ResultsFieldProps) {
     return used && isUsed(used)
   })
   const typed = readPieces(value)
+  const typedSizes = Object.values(typed).flatMap(Object.keys)
+  const shownSizes = (sizes.data ?? []).filter(
+    ({ id }) => showsAll || sizeIds?.includes(id) || typedSizes.includes(id),
+  )
   const total = filledPieces(value)
     .filter((cut) => colors.some(({ colorway_id }) => colorway_id === cut.colorway_id))
     .reduce((sum, { quantity }) => sum + (quantity || 0), 0)
@@ -53,7 +61,7 @@ export function ResultsField(props: ResultsFieldProps) {
             {[code, color_name].filter(Boolean).join(' · ')}
           </legend>
           <div className="grid grid-cols-2 items-end gap-3">
-            {sizes.data?.map((size) => (
+            {shownSizes.map((size) => (
               <FormField
                 key={size.id}
                 label={size.name}
@@ -73,6 +81,15 @@ export function ResultsField(props: ResultsFieldProps) {
           </div>
         </fieldset>
       ))}
+      {colors.length > 0 && shownSizes.length < (sizes.data?.length ?? 0) ? (
+        <Button
+          variant="outline"
+          className="self-start"
+          onClick={() => setShowsAll(true)}
+        >
+          {messages.workOrder.otherSizes}
+        </Button>
+      ) : null}
       {error ? (
         <p role="alert" className="text-destructive">
           {error}

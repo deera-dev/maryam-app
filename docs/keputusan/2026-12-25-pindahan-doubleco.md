@@ -52,8 +52,8 @@ CMT luar tetap di luar gajian Sabtu. Harganya ikut masuk modal per pcs.
 
 ## Belum dipindah
 
-- **Kartu WO** (perintah potong 12 × 15 cm dengan kode pola, catatan perubahan, dan foto sampel). Di Maryam potongan dicatat setelah dipotong, jadi perintah sebelum potong belum punya tempat. Perlu dibicarakan bersama modul potong, dan butuh penyimpanan foto.
-- **Cetak langsung tanpa dialog** dan label 40 × 30 mm sudah dipindah, lihat `2026-12-26-cetak-langsung.md`.
+- **Kartu WO:** sudah dipindah, lihat `2026-12-26-kartu-wo.md`.
+- **Cetak langsung tanpa dialog** dan label 40 × 30 mm: sudah dipindah, lihat `2026-12-26-cetak-langsung.md`.
 
 ## Data lama
 

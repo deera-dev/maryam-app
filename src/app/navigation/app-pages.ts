@@ -103,6 +103,12 @@ export const appPages: Record<PageId, AppPage> = {
     icon: 'shop',
     roles: supplierRoles,
   },
+  workOrders: {
+    to: '/cutting/orders',
+    name: messages.workOrder.title,
+    icon: 'clipboard',
+    roles: cuttingRecorders,
+  },
   recordCutting: {
     to: '/cutting',
     name: messages.cutting.title,
