@@ -3,6 +3,7 @@ import { beforeEach, expect, it } from 'vitest'
 import { messages } from '@/shared/messages'
 import { openPayroll } from '../../../tests/fake-payroll'
 import { showCards } from '../../../tests/show-cards'
+import { tableShown } from '../../../tests/table-shown'
 import { thisPayday } from './payday'
 
 beforeEach(showCards)
@@ -63,10 +64,24 @@ it('changes the repayment of one worker and locks only that wage', async () => {
   const { server, user } = openPayroll(`/payroll/${payday}`)
   await user.click(await screen.findByRole('link', { name: /29 · Sari/ }))
   expect(await screen.findByText('Upah jahit')).toBeVisible()
-  const items = await screen.findByRole('list', { name: 'Rincian' })
-  expect(items).toHaveTextContent('15 × Rp 2.000')
-  expect(items).toHaveTextContent('Potongan rusak · KJ-2612-0002')
-  expect(items).toHaveTextContent('menunggu upah berikutnya')
+  const { headings, rows } = await tableShown('Rincian')
+  expect(headings.slice(1)).toEqual([
+    'Tanggal',
+    'Kode model',
+    'Upah per pcs',
+    'Ukuran',
+    'Pcs',
+    'Jumlah (Rp)',
+  ])
+  expect(rows[0]?.cells.slice(1)).toEqual([
+    'W-001-WLF',
+    'Rp 2.000',
+    'Midi',
+    '15',
+    '30.000',
+  ])
+  expect(rows[1]?.name).toContain('Potongan rusak · KJ-2612-0002')
+  expect(rows[1]?.name).toContain('Menunggu upah berikutnya')
 
   const field = screen.getByLabelText('Potong kasbon')
   await user.type(field, '30000')

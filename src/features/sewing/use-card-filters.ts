@@ -3,6 +3,7 @@ import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
+import { useSizeFilter } from '@/shared/records/use-size-filter'
 import { listMakerChoices } from './maker-choices'
 
 const texts = messages.sewingCard
@@ -10,6 +11,7 @@ const texts = messages.sewingCard
 export function useCardFilters() {
   const client = useClient()
   const { brand } = useCurrentStaff()
+  const sizes = useSizeFilter()
   const makers = useQuery({
     queryKey: ['workers', brand.id, 'choices'],
     queryFn: () => listMakerChoices(client, brand.id),
@@ -21,6 +23,7 @@ export function useCardFilters() {
       label: messages.settings.statusLabel,
       options: toOptions(texts.statuses),
     },
+    sizes,
     dates: { id: 'dates' as const, label: texts.takenOn, options: [], isDates: true },
     workers: {
       id: 'workers' as const,

@@ -167,7 +167,10 @@ it('downloads the sewing cards of the chosen filters', async () => {
     search: 'midi',
     page_size: 100,
   })
-  expect((await downloads.lines())[1]).toMatch(/;Di penjahit;2026-12-20;;;/)
+  const [headings, card] = await downloads.lines()
+  expect(headings).toContain(';Warna;Ukuran;')
+  expect(card).toMatch(/;Di penjahit;2026-12-20;;;/)
+  expect(card).toContain(';1 · Hitam (7), 2 · Putih (5);Midi;')
 })
 
 it('says so when the download fails', async () => {

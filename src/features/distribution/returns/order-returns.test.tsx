@@ -32,7 +32,9 @@ it('lists returns, as rows and as a table', async () => {
 it('shows what came back, and voids it', async () => {
   const { server, user } = openOrders('/orders/returns/return')
   expect(await screen.findByRole('heading', { name: 'RP-2612-0001' })).toBeVisible()
-  expect(screen.getByText('1 · Hitam: 1')).toBeVisible()
+  const { headings, rows } = await tableShown('Barang')
+  expect(headings).toEqual(expect.arrayContaining(['Warna', 'Ukuran']))
+  expect(rows[0]?.cells).toEqual(expect.arrayContaining(['1 · Hitam (1)', 'Midi']))
   expect(screen.getByText(/^Rp.91\.667 dari Laci depan$/)).toBeVisible()
   expect(screen.getByRole('link', { name: 'Buka PS-2612-0001' })).toHaveAttribute(
     'href',

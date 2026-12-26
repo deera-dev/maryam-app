@@ -3,6 +3,7 @@ import { beforeEach, expect, it, vi } from 'vitest'
 import { namesShown } from '../../../../tests/fake-masters'
 import { openOrders } from '../../../../tests/fake-orders'
 import { showCards } from '../../../../tests/show-cards'
+import { tableShown } from '../../../../tests/table-shown'
 
 beforeEach(showCards)
 
@@ -10,9 +11,18 @@ it('takes an order from new to received', async () => {
   const { server, user } = openOrders('/orders', 'distribution')
   expect(await namesShown('Pesanan')).toEqual([expect.stringContaining('PS-2612-0001')])
   await user.click(screen.getByRole('link', { name: /PS-2612-0001/ }))
-  expect(
-    await screen.findByText('4 pcs · Rp 100.000 per pcs · tanpa 3 · Hijau'),
-  ).toBeVisible()
+  const goods = await tableShown('Barang')
+  expect(goods.headings).toEqual([
+    'Kode model',
+    'Banyaknya',
+    'Warna',
+    'Ukuran',
+    'Jumlah (Rp)',
+  ])
+  expect(goods.rows.map(({ cells }) => cells.slice(1))).toEqual([
+    ['2 seri tanpa 3 · Hijau', 'Midi', '400.000'],
+    ['1 · Hitam', 'Midi', '200.000'],
+  ])
   await user.click(screen.getByRole('button', { name: 'Sudah dikemas' }))
   await user.click(await screen.findByRole('button', { name: 'Balikin ke Baru' }))
   await user.click(await screen.findByRole('button', { name: 'Sudah dikemas' }))
@@ -41,9 +51,10 @@ it('takes an order from new to received', async () => {
 
 it('says what is missing before an order can be sent', async () => {
   openOrders('/orders/order', 'distribution', { inStock: 1 })
-  const short = within(await screen.findByRole('list', { name: 'Stoknya kurang' }))
-  expect(short.getByText('W-002-WLF, 1 · Hitam, Midi')).toBeVisible()
-  expect(short.getByText('Dipesan 3, ada 1')).toBeVisible()
+  const { headings, rows } = await tableShown('Stoknya kurang')
+  expect(headings).toEqual(['Kode model', 'Warna', 'Ukuran', 'Dipesan', 'Ada di stok'])
+  expect(rows).toHaveLength(1)
+  expect(rows[0]?.cells).toEqual(['1 · Hitam', 'Midi', '3', '1'])
   expect(screen.getByRole('button', { name: 'Kirim' })).toBeDisabled()
 })
 

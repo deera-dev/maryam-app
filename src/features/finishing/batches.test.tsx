@@ -3,6 +3,7 @@ import { beforeEach, expect, it } from 'vitest'
 import { openFinishing } from '../../../tests/fake-finishing'
 import { namesShown } from '../../../tests/fake-masters'
 import { showCards } from '../../../tests/show-cards'
+import { tableShown } from '../../../tests/table-shown'
 
 beforeEach(showCards)
 
@@ -107,11 +108,9 @@ it('lets the warehouse count what it receives', async () => {
       ],
     }),
   )
-  const returned = within(
-    await screen.findByRole('list', { name: 'Kembali ke finishing' }),
-  )
-  expect(returned.getByText('W-002-WLF, 2 · Putih, Midi')).toBeVisible()
-  expect(returned.getByText('1 pcs')).toBeVisible()
+  const { headings, rows } = await tableShown('Kembali ke finishing')
+  expect(headings).toEqual(['Kode model', 'Warna', 'Ukuran', 'Pcs'])
+  expect(rows).toEqual([{ name: 'W-002-WLF', cells: ['2 · Putih', 'Midi', '1'] }])
   expect(screen.getByText(/^Diterima Tuti/)).toBeVisible()
 })
 

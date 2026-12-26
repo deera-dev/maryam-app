@@ -14,7 +14,15 @@ export function TableCell<Row, Sort extends string>({
 }: CellProps<Row, TableColumn<Row, Sort>>) {
   if (isNumberColumn(column)) return <NumberCell column={column} row={row} />
   return (
-    <td className={cn(cellClasses, 'hidden min-w-0 break-words')}>{column.text(row)}</td>
+    <td
+      className={cn(
+        cellClasses,
+        'min-w-0 break-words',
+        column.hasOwnColumn ? 'block' : 'hidden',
+      )}
+    >
+      {column.text(row)}
+    </td>
   )
 }
 

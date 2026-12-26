@@ -51,7 +51,7 @@ it('offers both weeks around an older one, and all cards at once', async () => {
 
 it('leaves finance staff without the move', async () => {
   openPayroll(`/payroll/${payday}/sari`, 'finance')
-  expect(await screen.findByText('Rincian')).toBeVisible()
+  expect(await screen.findByRole('table', { name: 'Rincian' })).toBeVisible()
   expect(
     screen.queryByRole('button', { name: 'Pindah minggu upah' }),
   ).not.toBeInTheDocument()

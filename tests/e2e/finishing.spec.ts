@@ -79,9 +79,9 @@ test('finished goods go to the warehouse and into stock', async ({ page }, testI
   await page.getByRole('main').getByRole('textbox').first().fill('9')
   await expectToFit(page, testInfo, 'finishing-receive')
   await page.getByRole('button', { name: 'Terima, 1 beda' }).click()
-  await expect(page.getByRole('list', { name: 'Kembali ke finishing' })).toContainText(
-    '1 pcs',
-  )
+  await expect(
+    page.getByRole('table', { name: 'Kembali ke finishing' }).getByRole('cell'),
+  ).toHaveText([/Hitam|Putih/, /Midi|Jumbo/, '1'])
   await expectToFit(page, testInfo, 'finishing-received')
 
   await page.goto('/finishing/batches')

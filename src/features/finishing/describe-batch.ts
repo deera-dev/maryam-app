@@ -52,8 +52,7 @@ export function returnedItems(items: BatchItem[]) {
       ? []
       : [
           {
-            id: item.id,
-            name: `${item.model_code}, ${item.color_name}, ${item.size_name}`,
+            ...item,
             quantity: item.quantity - item.received,
           },
         ],

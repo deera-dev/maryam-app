@@ -3,6 +3,7 @@ import { beforeEach, expect, it, vi } from 'vitest'
 import { openDeliveries } from '../../../tests/fake-deliveries'
 import { namesShown } from '../../../tests/fake-masters'
 import { showCards } from '../../../tests/show-cards'
+import { tableShown } from '../../../tests/table-shown'
 
 beforeEach(showCards)
 
@@ -99,8 +100,10 @@ it('lets an admin settle every difference', async () => {
     status: 'difference',
     received: [6, 1],
   })
-  const differences = within(await screen.findByRole('list', { name: 'Selisih' }))
-  expect(differences.getByText('Dikirim 3, diterima 1 · Hilang')).toBeVisible()
+  const differences = within(await screen.findByRole('table', { name: 'Selisih' }))
+  const { headings, rows } = await tableShown('Selisih')
+  expect(headings.slice(1)).toEqual(['Alasan', 'Warna', 'Ukuran', 'Dikirim', 'Diterima'])
+  expect(rows[1]?.cells).toEqual(['Hilang', '2 · Putih', 'Midi', '3', '1'])
   await user.click(
     differences.getByRole('button', { name: 'Ambil dari stok Gudang barang jadi' }),
   )

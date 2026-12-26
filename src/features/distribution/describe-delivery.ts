@@ -55,6 +55,7 @@ export function openDifferences(models: DeliveredModel[]) {
         : [
             {
               ...item,
+              code,
               received: item.received,
               name: `${code}, ${item.color_name}, ${item.size_name}`,
             },

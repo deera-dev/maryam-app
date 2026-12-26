@@ -3,6 +3,7 @@ import { beforeEach, expect, it } from 'vitest'
 import { namesShown } from '../../../tests/fake-masters'
 import { openCounts } from '../../../tests/fake-stock-counts'
 import { showCards } from '../../../tests/show-cards'
+import { tableShown } from '../../../tests/table-shown'
 
 beforeEach(showCards)
 
@@ -70,8 +71,10 @@ it('sends a code that was never opened to opening stock', async () => {
 
 it('finishes a count with a reason for every difference, then takes it back', async () => {
   const { server, user } = openCounts('/stock/counts/count')
-  expect(await screen.findByText('Selisih 3 pcs')).toBeVisible()
-  expect(screen.getByText('Tercatat 5, dihitung 4')).toBeVisible()
+  expect(await screen.findAllByText('Selisih 3 pcs')).toHaveLength(2)
+  const { headings, rows } = await tableShown('Selisih')
+  expect(headings).toEqual(['Kode model', 'Warna', 'Ukuran', 'Tercatat', 'Dihitung'])
+  expect(rows[0]?.cells).toEqual(['1 · Hitam', 'Midi', '5', '4'])
   await user.click(screen.getByRole('link', { name: 'Selesaikan opname' }))
 
   const midi = within(

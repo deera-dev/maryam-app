@@ -22,7 +22,7 @@ const tableOfModel = columns as ListTable<CardRow, keyof typeof sorts>
 export function ModelCards({ model }: { model: ModelToSew }) {
   const client = useClient()
   const { brand } = useCurrentStaff()
-  const { statuses, dates, workers, workshops } = useCardFilters()
+  const { statuses, sizes, dates, workers, workshops } = useCardFilters()
   const canIssue = holdsRole(brand, sewingStaff)
   const uncarded = model.sizes.reduce((sum, { remaining }) => sum + remaining, 0)
   const hasCards = model.at_sewers + model.handed_in > 0
@@ -77,7 +77,7 @@ export function ModelCards({ model }: { model: ModelToSew }) {
         queryKey={['sewing_cards', 'cards', brand.id, 'of-model', model.id]}
         searchLabel={messages.sewingCard.searchOfModel}
         sorts={sorts}
-        filters={[statuses, dates, workers, workshops]}
+        filters={[statuses, sizes, dates, workers, workshops]}
         table={tableOfModel}
         loadPage={(page) =>
           listCards(client, brand.id, page, { only_product_model_id: model.id })

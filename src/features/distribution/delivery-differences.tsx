@@ -1,17 +1,46 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useClient } from '@/lib/supabase'
+import { colorColumn, sizeColumn } from '@/shared/list/goods-columns'
+import type { ListTable } from '@/shared/list/list-table'
+import { RecordTable } from '@/shared/list/record-table'
 import { messages } from '@/shared/messages'
 import { refreshRecords } from '@/shared/records/refresh-records'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
 import { type Delivery, type Settlement, settleDifference } from './delivery-requests'
-import {
-  type DeliveryDifference,
-  describeAmounts,
-  openDifferences,
-} from './describe-delivery'
+import { type DeliveryDifference, openDifferences } from './describe-delivery'
 
 const texts = messages.delivery
+
+function describeReason({ reason, reason_note }: DeliveryDifference) {
+  return reason_note ?? (reason && messages.stockDifference.reasons[reason])
+}
+
+function differenceTable(delivery: Delivery): ListTable<DeliveryDifference, never> {
+  return {
+    label: messages.cutting.code,
+    name: ({ code }) => code,
+    action: (difference) => (
+      <SettledDifference delivery={delivery} difference={difference} />
+    ),
+    columns: [
+      {
+        id: 'reason',
+        label: messages.salesReturn.reasonShort,
+        text: describeReason,
+        hasOwnLine: true,
+      },
+      colorColumn({ text: ({ color_name }) => color_name, isLong: true }),
+      sizeColumn({ text: ({ size_name }) => size_name }),
+      { id: 'sent', label: texts.statuses.sent, amount: ({ sent }) => sent },
+      {
+        id: 'received',
+        label: texts.statuses.received,
+        amount: ({ received }) => received,
+      },
+    ],
+  }
+}
 
 export function DeliveryDifferences({ delivery }: { delivery: Delivery }) {
   const differences = openDifferences(delivery.models)
@@ -20,24 +49,11 @@ export function DeliveryDifferences({ delivery }: { delivery: Delivery }) {
     <section className="flex flex-col gap-3">
       <h2 className="title text-2xl">{messages.stockCount.difference}</h2>
       {delivery.can_settle ? <p>{texts.settleHint}</p> : null}
-      <ul aria-label={messages.stockCount.difference} className="flex flex-col gap-3">
-        {differences.map((difference) => (
-          <li key={difference.id} className="panel flex flex-col gap-2 p-4">
-            <span className="break-words font-bold">{difference.name}</span>
-            <span className="break-words text-muted-foreground">
-              {[
-                describeAmounts(difference.sent, difference.received),
-                difference.reason_note ??
-                  (difference.reason &&
-                    messages.stockDifference.reasons[difference.reason]),
-              ]
-                .filter(Boolean)
-                .join(' · ')}
-            </span>
-            <SettledDifference delivery={delivery} difference={difference} />
-          </li>
-        ))}
-      </ul>
+      <RecordTable
+        label={messages.stockCount.difference}
+        rows={differences}
+        table={differenceTable(delivery)}
+      />
     </section>
   )
 }

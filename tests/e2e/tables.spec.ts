@@ -1,4 +1,4 @@
-import { expect, type Page, type TestInfo, test } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import { runSql } from '../run-sql'
 import {
   addBrand,
@@ -10,6 +10,7 @@ import {
 } from '../sample-brand'
 import { expectToFit } from './accounts-helpers'
 import { signInAsAdmin } from './brand-helpers'
+import { expectTableToFit } from './table-helpers'
 
 function addComparableFabrics(subdomain: string) {
   runSql(`
@@ -56,20 +57,6 @@ function addComparableFabrics(subdomain: string) {
     join public.fabrics on fabrics.id = colorways.fabric_id
     join bought on bought.document_number = 'BL-2612-' || fabrics.short_code
   `)
-}
-
-async function expectTableToFit(page: Page, testInfo: TestInfo, name: string) {
-  await expectToFit(page, testInfo, name)
-  const spilling = await page
-    .locator('table')
-    .locator('th, td')
-    .evaluateAll((cells) =>
-      cells
-        .filter((cell) => cell.checkVisibility() && cell.clientWidth > 1)
-        .filter((cell) => cell.scrollWidth > cell.clientWidth + 1)
-        .map((cell) => cell.textContent),
-    )
-  expect(spilling).toEqual([])
 }
 
 test('lists turn into tables that fit every screen', async ({
@@ -156,4 +143,10 @@ test('the other lists fit as a table too', async ({ page }, testInfo) => {
     await expect(page.getByRole('table', { name })).toBeVisible()
     await expectTableToFit(page, testInfo, `${picture}-table`)
   }
+
+  await page.goto('/sewing-cards')
+  const cards = page.getByRole('table', { name: 'Kartu jahit' })
+  await expect(cards.getByRole('columnheader', { name: 'Ukuran' })).toBeVisible()
+  await cards.getByRole('button', { name: 'Urutkan Ukuran' }).click()
+  await expect(page.getByRole('button', { name: 'Urutkan: Ukuran' })).toBeVisible()
 })

@@ -1,4 +1,5 @@
 import { formatDay } from '@/shared/format'
+import { colorColumn, sizeColumn } from '@/shared/list/goods-columns'
 import { joinFacts, type ListTable } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
 import { formatPieces } from '@/shared/stock/stock-lines'
@@ -49,7 +50,6 @@ export const defectTable: ListTable<FinishingDefect, DefectSort> = {
   label: messages.cutting.code,
   sort: 'code',
   name: ({ model_code }) => model_code,
-  detail: nameItem,
   badge: ({ status }) => <DefectStatusBadge status={status} />,
   page: ({ product_model_id }) => ({
     to: '/finishing/$modelId',
@@ -57,6 +57,8 @@ export const defectTable: ListTable<FinishingDefect, DefectSort> = {
   }),
   action: (defect) => <DefectActions defect={defect} />,
   columns: [
+    colorColumn({ text: ({ color_name }) => color_name, sort: 'color' }),
+    sizeColumn({ text: ({ size_name }) => size_name, sort: 'size' }),
     {
       id: 'reason',
       label: messages.inspection.reason,

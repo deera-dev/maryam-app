@@ -3,6 +3,7 @@ import { beforeEach, expect, it } from 'vitest'
 import { namesShown } from '../../../tests/fake-masters'
 import { openPayroll } from '../../../tests/fake-payroll'
 import { showCards } from '../../../tests/show-cards'
+import { tableShown } from '../../../tests/table-shown'
 
 beforeEach(showCards)
 
@@ -12,9 +13,9 @@ it('adds finishing work to the week of a worker', async () => {
   user.history.push('/payroll/2026-12-26/sari')
   expect(await screen.findByText('Upah finishing')).toBeVisible()
   expect(screen.getByText('Rp 47.000')).toBeVisible()
-  expect((await namesShown('Rincian'))[1]).toBe(
-    'Finishing · SetrikaW-002-WLF · 20 × Rp 500 · 24 Des 2026Rp 10.000',
-  )
+  const { rows } = await tableShown('Rincian')
+  expect(rows[1]?.name).toContain('Finishing · Setrika')
+  expect(rows[1]?.cells.slice(1)).toEqual(['W-002-WLF', 'Rp 500', '', '20', '10.000'])
   user.history.push('/payroll')
   expect((await namesShown('Bayar upah'))[0]).toContain('15 pcs · 20 pcs finishing')
 })

@@ -133,7 +133,8 @@ it('searches, narrows and compares the deductions that were decided', async () =
   await user.click(screen.getByRole('button', { name: 'Tabel' }))
   const { rows } = await tableShown('Potong upah')
   expect(rows[0]?.name).toContain('29 · Sari')
-  expect(rows[0]?.cells.slice(0, 4)).toEqual([
+  expect(rows[0]?.cells.slice(0, 5)).toEqual([
+    'Midi',
     'Jahitan miring',
     '25 Des 2026',
     '2',

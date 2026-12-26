@@ -30,6 +30,8 @@ const lists: [string, string, Record<string, string>][] = [
     'Barang rusak',
     '/finishing/defects',
     {
+      Warna: '1 · Hitam',
+      Ukuran: 'Midi',
       Penyebab: 'Jahitan lepas',
       'Dicatat oleh': 'Rina',
       'Tanggal ditemukan': '24 Des 2026',

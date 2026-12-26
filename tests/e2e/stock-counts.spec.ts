@@ -27,7 +27,7 @@ test('an admin counts a store and stock follows the count', async ({
   await expectToFit(page, testInfo, 'stock-count-model')
   await page.getByRole('button', { name: 'Simpan' }).click()
 
-  await expect(page.getByText('Selisih 4 pcs')).toBeVisible()
+  await expect(page.getByText('Selisih 4 pcs').first()).toBeVisible()
   await expectToFit(page, testInfo, 'stock-count-open')
   await page.goto('/')
   await expect(page.getByText('opname belum diselesaikan')).toBeVisible()
