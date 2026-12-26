@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest'
+import { openCustomers } from '../../tests/fake-customers'
 import { openDeliveries } from '../../tests/fake-deliveries'
 import { fakeMasters } from '../../tests/fake-masters'
 import { openOrders } from '../../tests/fake-orders'
@@ -147,6 +148,17 @@ const lists: [string, () => unknown, Record<string, string>][] = [
     'Reseller',
     () => openOrders('/resellers'),
     { 'Nomor HP': '0812000', 'Belum dibayar (Rp)': '250.000' },
+  ],
+  [
+    'Pembeli',
+    () => openCustomers('/customers'),
+    {
+      'Nomor HP': '0812 0000 1111',
+      'Terakhir belanja': '25 Des 2026',
+      'Berapa kali belanja': '3',
+      'Total belanja (Rp)': '750.000',
+      'Belum dibayar (Rp)': '120.000',
+    },
   ],
   [
     'Stok opname',

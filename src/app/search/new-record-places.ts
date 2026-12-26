@@ -1,4 +1,5 @@
 import { advanceStaff } from '@/features/cash-advances/advance-roles'
+import { customerKeepers } from '@/features/customers/customer-roles'
 import { orderKeepers } from '@/features/distribution/orders/order-roles'
 import { finishingStaff } from '@/features/finishing/finishing-roles'
 import { adjustmentStaff } from '@/features/pay-adjustments/adjustment-roles'
@@ -87,6 +88,13 @@ const places: Place[] = [
     name: messages.reseller.add,
     page: 'resellers',
     roles: orderKeepers,
+  },
+  {
+    id: 'newCustomer',
+    to: '/customers/new',
+    name: messages.customer.add,
+    page: 'customers',
+    roles: customerKeepers,
   },
   {
     id: 'newStaffAdvance',

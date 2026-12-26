@@ -6,8 +6,8 @@ import { SellableCatalog } from '@/shared/selling/sellable-catalog'
 import { SoldLineList } from '@/shared/selling/sold-line-list'
 import { readSoldLines, type SoldLine, writeSoldLines } from '@/shared/selling/sold-lines'
 import { Button } from '@/shared/ui/button'
-import { FormField } from '@/shared/ui/form-field'
 import { SelectField } from '@/shared/ui/select-field'
+import { BuyerFields } from './buyer-fields'
 import { PayFields } from './pay-fields'
 import type { SaleInput, SaleOutput } from './sale-rules'
 import { useCart } from './use-cart'
@@ -80,13 +80,7 @@ export function SaleFields({ form, stores }: SaleFieldsProps) {
             {errors.lines.message}
           </p>
         ) : null}
-        <FormField
-          label={texts.customer}
-          autoComplete="off"
-          maxLength={100}
-          error={errors.customer_name?.message}
-          {...register('customer_name')}
-        />
+        <BuyerFields form={form} />
         <PayFields form={form} />
       </section>
     </div>

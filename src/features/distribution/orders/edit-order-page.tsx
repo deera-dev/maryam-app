@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
+import { getBuyerId } from '@/shared/customers/customer-requests'
 import { messages } from '@/shared/messages'
 import { refreshRecords } from '@/shared/records/refresh-records'
 import { RoleOnly } from '@/shared/records/role-only'
@@ -40,7 +41,13 @@ function EditedOrder({ order }: { order: Order }) {
   return (
     <OrderForm
       orderId={order.id}
-      load={async () => toOrderInput((await getOrder(client, order.id)) ?? order)}
+      load={async () => {
+        const [latest, customerId] = await Promise.all([
+          getOrder(client, order.id),
+          getBuyerId(client, 'sales_orders', order.id),
+        ])
+        return toOrderInput(latest ?? order, customerId)
+      }}
       onSaved={async (orderId) => {
         await refreshRecords(queryClient)
         await navigate({ to: '/orders/$orderId', params: { orderId }, replace: true })

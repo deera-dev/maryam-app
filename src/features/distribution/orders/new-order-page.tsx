@@ -1,9 +1,12 @@
 import { useNavigate, useSearch } from '@tanstack/react-router'
+import { useClient } from '@/lib/supabase'
+import { getCustomer } from '@/shared/customers/customer-requests'
 import { messages } from '@/shared/messages'
 import { NewRecordPage } from '@/shared/records/new-record-page'
 import { OrderFields } from './order-fields'
 import { OrderForm } from './order-form'
 import { orderKeepers } from './order-roles'
+import { fillBuyer } from './order-rules'
 import { useLikelyOrder } from './use-likely-order'
 
 const texts = messages.order
@@ -26,15 +29,22 @@ export function NewOrderPage() {
 function NewOrder({ draftId }: { draftId: string | undefined }) {
   const navigate = useNavigate()
   const { startOrder, keepOrder } = useLikelyOrder()
-  const { reseller }: { reseller?: string } = useSearch({ strict: false })
+  const client = useClient()
+  const { reseller, customer }: { reseller?: string; customer?: string } = useSearch({
+    strict: false,
+  })
 
   return (
     <OrderForm
       orderId={null}
       draftId={draftId}
       load={async () => {
-        const order = await startOrder()
-        return reseller ? { ...order, kind: 'regional', reseller_id: reseller } : order
+        const [order, buyer] = await Promise.all([
+          startOrder(),
+          customer ? getCustomer(client, customer) : null,
+        ])
+        if (reseller) return { ...order, kind: 'regional', reseller_id: reseller }
+        return buyer ? { ...order, kind: 'online', ...fillBuyer(buyer) } : order
       }}
       onKept={keepOrder}
       onSaved={(orderId) =>

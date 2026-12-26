@@ -47,7 +47,7 @@ const sections: Record<SectionId, Section> = {
   },
   deliveries: {
     icon: 'box',
-    pages: ['deliveries', 'orders', 'resellers'],
+    pages: ['deliveries', 'orders', 'resellers', 'customers'],
     actions: ['newOrder', 'shipGoods'],
   },
   money: {

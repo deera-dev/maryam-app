@@ -34,4 +34,10 @@ export const distributionPages = {
     icon: 'people',
     roles: orderReaders,
   },
+  customers: {
+    to: '/customers',
+    name: messages.customer.title,
+    icon: 'people',
+    roles: orderReaders,
+  },
 } satisfies Record<string, AppPage>

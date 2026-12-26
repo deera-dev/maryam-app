@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
+import { CustomerLink } from '@/shared/customers/customer-link'
 import { formatRupiah } from '@/shared/format'
 import { RecordHistory } from '@/shared/history/record-history'
 import { messages } from '@/shared/messages'
@@ -109,6 +110,7 @@ function SaleContent({ sale }: { sale: Sale }) {
           { label: texts.change, value: change > 0 ? formatRupiah(change) : null },
         ]}
       />
+      <CustomerLink table="sales" documentId={sale.id} />
       <SaleReturns returns={sale.returns} />
       <RecordStamps record={sale} />
       {sale.can_void ? (
