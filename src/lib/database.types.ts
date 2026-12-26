@@ -7889,6 +7889,8 @@ export type Database = {
         | 'fabric_type'
         | 'color'
         | 'supply_type'
+        | 'staff_salary'
+        | 'salary_payment'
       search_state: 'in_use' | 'archived' | 'voided' | 'closed'
       sewing_card_sort: 'newest' | 'oldest' | 'model' | 'last_handed_in'
       sewing_card_status: 'at_sewer' | 'incomplete' | 'handed_in' | 'voided'
@@ -7933,6 +7935,7 @@ export type Database = {
         | 'unpaid_wage'
         | 'password_request'
         | 'uncut_work_order'
+        | 'unpaid_salary'
       work_kind: 'sewing' | 'finishing' | 'samples'
       work_order_sort: 'uncut_first' | 'newest' | 'oldest' | 'code'
       work_order_status: 'uncut' | 'cut' | 'voided'
@@ -8166,6 +8169,8 @@ export const Constants = {
         'fabric_type',
         'color',
         'supply_type',
+        'staff_salary',
+        'salary_payment',
       ],
       search_state: ['in_use', 'archived', 'voided', 'closed'],
       sewing_card_sort: ['newest', 'oldest', 'model', 'last_handed_in'],
@@ -8213,6 +8218,7 @@ export const Constants = {
         'unpaid_wage',
         'password_request',
         'uncut_work_order',
+        'unpaid_salary',
       ],
       work_kind: ['sewing', 'finishing', 'samples'],
       work_order_sort: ['uncut_first', 'newest', 'oldest', 'code'],

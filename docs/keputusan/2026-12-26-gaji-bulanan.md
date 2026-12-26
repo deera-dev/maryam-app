@@ -21,6 +21,7 @@ gaji diterima = gaji pokok + tunjangan − potongan tetap + bonus − denda − 
 - Owner, dan admin atau keuangan yang diberi izin **Lihat gaji**. Izinnya saja tanpa peran itu tidak cukup. Admin tanpa izin itu tidak melihat apa pun, termasuk drafnya.
 - Staf tidak bisa membuka slipnya sendiri di aplikasi. Slipnya dicetak atau dikirim oleh yang membayar.
 - Baris gaji dan kasbon staf di kas (`salary_payment`, `staff_cash_advance`) hanya bisa dibaca yang boleh melihat gaji. Saldo akun tetap benar untuk semua orang keuangan, karena dijumlah lewat `private.cash_balance`.
+- Pencarian menemukan gaji staf (dari namanya) dan slip gaji (dari nomornya) hanya untuk mereka, tanpa angka di hasilnya. Hitungan "staf belum digaji" di Menunggu juga hanya untuk mereka.
 - Riwayat staf tidak menyebut gaji sama sekali. Riwayat gaji ada di halaman gajinya sendiri.
 
 ## Kasbon staf
