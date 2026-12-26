@@ -49,7 +49,7 @@ export function WaitingWork() {
     queryFn: async () => {
       const { data, error } = await client.rpc('my_waiting_work', { brand_id: brand.id })
       if (error) throw error
-      return data
+      return data.filter(({ kind }) => kind in waitingPages)
     },
   })
 
