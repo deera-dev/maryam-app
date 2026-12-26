@@ -21,5 +21,6 @@ export const reportHistoryTables: HistoryTables = {
       reporter_id: { label: texts.reporter },
       description: { label: texts.description },
     },
+    quiet: ['screen', 'app_version', 'device', 'error_log_id'],
   },
 }

@@ -22,6 +22,7 @@ export const purchaseHistoryTables: HistoryTables = {
       total_price: { label: texts.total, show: showMoney },
       note: { label: texts.noteShort },
     },
+    quiet: ['kind'],
   },
   supply_lots: {
     added: texts.lotAdded,
@@ -42,5 +43,6 @@ export const purchaseHistoryTables: HistoryTables = {
       quantity: { label: texts.quantity, show: (value) => formatNumber(Number(value)) },
       total_price: { label: texts.total, show: showMoney },
     },
+    quiet: ['unit_price'],
   },
 }

@@ -1,3 +1,4 @@
+import { formatRupiah } from '@/shared/format'
 import type { HistoryTables } from '@/shared/history/describe-history'
 import { messages } from '@/shared/messages'
 
@@ -13,6 +14,10 @@ export const resellerHistory: HistoryTables = {
       phone: { label: texts.phone },
       address: { label: texts.address },
       customer_id: { label: messages.customer.listedAs },
+      debt_limit: {
+        label: texts.debtLimit,
+        show: (value) => formatRupiah(Number(value)),
+      },
     },
   },
 }

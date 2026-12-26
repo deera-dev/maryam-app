@@ -1,5 +1,6 @@
 import type { Database } from '@/lib/database.types'
 import { messages } from '@/shared/messages'
+import { silentColumns } from './silent-columns'
 
 type HistoryRow =
   Database['public']['Functions']['list_record_history']['Returns'][number]
@@ -22,10 +23,16 @@ export type HistoryEntry = Omit<
   permission_granted_by: string | null
 }
 
+export type ChangeEntry = Pick<
+  HistoryEntry,
+  'source_table' | 'action' | 'before_data' | 'after_data' | 'hidden_columns' | 'names'
+>
+
 type HistoryColumn = {
   label: string
   show?: (value: unknown) => string
   labelOnly?: boolean
+  isOnlyChange?: boolean
 }
 
 export type HistoryTables = Record<
@@ -36,6 +43,7 @@ export type HistoryTables = Record<
     columns: Record<string, HistoryColumn>
     isShort?: boolean
     voided?: string
+    quiet?: string[]
   }
 >
 
@@ -45,41 +53,41 @@ const wholeRecordActions: Partial<Record<HistoryEntry['action'], string>> = {
   void: messages.history.voided,
 }
 
-const unlabelled = new Set([
-  'archived_at',
-  'voided_at',
-  'voided_by',
-  'void_reason',
-  'expires_at',
-])
+const recordId = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/
 
 function showValue(value: unknown, column: HistoryColumn, names: Record<string, string>) {
   if (value === null || value === undefined || value === '') return messages.history.empty
   if (column.show) return column.show(value)
   if (typeof value === 'boolean')
     return value ? messages.history.yes : messages.history.no
-  return names[String(value)] ?? String(value)
+  const name = names[String(value)]
+  if (name) return name
+  return recordId.test(String(value)) ? messages.history.goneRecord : String(value)
 }
 
 function describeWhole(
   title: string,
   values: Values,
-  entry: HistoryEntry,
+  entry: ChangeEntry,
   { columns, isShort = false }: HistoryTables[string],
 ) {
   const shown = Object.entries(columns)
-    .filter(([name]) => values[name] !== null && values[name] !== undefined)
+    .filter(
+      ([name, { isOnlyChange }]) =>
+        !isOnlyChange && values[name] !== null && values[name] !== undefined,
+    )
     .map(([name, column]) => ({
       column,
       value: showValue(values[name], column, entry.names),
     }))
   if (isShort) return [`${title}: ${shown.map(({ value }) => value).join(' · ')}`]
   const [only] = shown
-  if (only && Object.keys(columns).length === 1) return [`${title}: ${only.value}`]
+  if (only && shown.length === 1 && Object.keys(columns).length === 1)
+    return [`${title}: ${only.value}`]
   return [title, ...shown.map(({ column, value }) => `${column.label}: ${value}`)]
 }
 
-export function describeEntry(entry: HistoryEntry, tables: HistoryTables): string[] {
+export function describeEntry(entry: ChangeEntry, tables: HistoryTables): string[] {
   const table = tables[entry.source_table]
   if (!table) return [messages.history.otherChange]
   const { before_data: before, after_data: after } = entry
@@ -98,7 +106,12 @@ export function describeEntry(entry: HistoryEntry, tables: HistoryTables): strin
   for (const [name, column] of Object.entries(table.columns)) {
     if (!(name in after) || before[name] === after[name]) continue
     if (column.labelOnly) {
-      lines.push(column.label)
+      const isTakenBack = name.endsWith('_at') && after[name] === null
+      lines.push(
+        isTakenBack
+          ? messages.history.takenBack.replace('{name}', column.label)
+          : column.label,
+      )
       continue
     }
     const values = [before[name], after[name]].map((value) =>
@@ -111,7 +124,11 @@ export function describeEntry(entry: HistoryEntry, tables: HistoryTables): strin
     lines.push(messages.history.changed.replace('{name}', label))
   }
   const unknown = Object.keys(after).some(
-    (name) => !(name in table.columns) && !unlabelled.has(name),
+    (name) =>
+      !(name in table.columns) &&
+      !silentColumns.has(name) &&
+      !table.quiet?.includes(name) &&
+      before[name] !== after[name],
   )
   if (unknown) lines.push(messages.history.otherChange)
   return lines
