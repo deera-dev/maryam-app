@@ -1,4 +1,4 @@
-import { Link, useLocation } from '@tanstack/react-router'
+import { Link, useMatches } from '@tanstack/react-router'
 import { Plus } from 'lucide-react'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { messages } from '@/shared/messages'
@@ -25,7 +25,7 @@ function actionsBeside(page: PageId | undefined, actions: PageId[]) {
 
 export function SectionBar() {
   const { brand } = useCurrentStaff()
-  const { pathname } = useLocation()
+  const pathname = useMatches({ select: (matches) => matches.at(-1)?.pathname ?? '' })
   const section = sectionAt(brand, pathname)
   if (!section) return null
   const { name, pages, actions } = section

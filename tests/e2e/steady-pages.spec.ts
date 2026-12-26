@@ -84,10 +84,8 @@ test('the old page keeps its place while the new one loads', async ({
   await page.goto('/menu')
   const staff = page.getByRole('main').getByRole('link', { name: /^Staf/ })
   await expect(staff).toBeVisible()
-  await page.evaluate(async () => {
-    await document.fonts.ready
-    window.scrollTo(0, 300)
-  })
+  await page.waitForLoadState('networkidle')
+  await page.evaluate(() => window.scrollTo(0, 300))
   await delayData(page, pause(150))
   await recordFrames(page)
   await staff.evaluate((link: HTMLElement) => link.click())
