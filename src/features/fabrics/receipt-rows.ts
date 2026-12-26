@@ -20,7 +20,7 @@ export type ReceiptLine = FoundColor & {
   fabric_id: string
   quantity: number
   unit: QuantityUnit
-  unit_price: number
+  unit_price: number | null
 }
 
 type ReceiptContext = {
@@ -28,16 +28,24 @@ type ReceiptContext = {
   newFabrics: NewFabrics
   newColors: string[]
   unit: QuantityUnit
+  isOpening?: boolean
 }
 
-function readAmounts(row: EntryRow, unit: FabricUnit, report: ReportProblem) {
+function readAmounts(
+  row: EntryRow,
+  unit: FabricUnit,
+  isOpening: boolean,
+  report: ReportProblem,
+) {
   const quantity = readQuantity(row.quantity ?? '')
-  const unit_price = Number(row.price ?? '')
+  const isUnpriced = isOpening && !row.price
+  const unit_price = isUnpriced ? null : Number(row.price ?? '')
+  const hasPrice = unit_price === null || unit_price > 0
   const isWhole = unit !== 'panel' || Number.isInteger(quantity)
   if (!(quantity > 0)) report('quantity', messages.purchase.checkQuantity)
   else if (!isWhole) report('quantity', messages.receiveFabric.wholePanels)
-  if (!(unit_price > 0)) report('price', messages.purchase.checkPrice, !row.price)
-  return quantity > 0 && isWhole && unit_price > 0 ? { quantity, unit_price } : undefined
+  if (!hasPrice) report('price', messages.purchase.checkPrice, !row.price)
+  return quantity > 0 && isWhole && hasPrice ? { quantity, unit_price } : undefined
 }
 
 function checkAdded(fabrics: FabricDirectory, newFabrics: NewFabrics, keys: string[]) {
@@ -52,13 +60,13 @@ function checkAdded(fabrics: FabricDirectory, newFabrics: NewFabrics, keys: stri
 }
 
 export function readReceipt(content: string, context: ReceiptContext) {
-  const { fabrics, newFabrics, newColors, unit } = context
+  const { fabrics, newFabrics, newColors, unit, isOpening = false } = context
   const problems: RowProblems = {}
   const lines: ReceiptLine[] = []
   const missingFabrics = new Map<string, MissingItem>()
   const units = new Set<FabricUnit>()
   const usedKeys = new Set<string>()
-  const prices = new Map<string, number>()
+  const prices = new Map<string, number | null>()
   const colors = createColorFinder(fabrics, newColors)
   let skipped = 0
 
@@ -77,12 +85,16 @@ export function readReceipt(content: string, context: ReceiptContext) {
     units.add(fabric.unit)
 
     const color = colors.find(row, fabric.id, report)
-    const amounts = isSkipped ? undefined : readAmounts(row, fabric.unit, report)
+    const amounts = isSkipped
+      ? undefined
+      : readAmounts(row, fabric.unit, isOpening, report)
     if (!color || !amounts) return
     const lot = color.colorway_id ?? `${fabric.id}|${plainText(row.color ?? '')}`
     const price = prices.get(lot) ?? amounts.unit_price
     prices.set(lot, price)
-    if (price !== amounts.unit_price) report('price', messages.receiveFabric.twoPrices)
+    if (!isOpening && price !== amounts.unit_price) {
+      report('price', messages.receiveFabric.twoPrices)
+    }
     lines.push({
       fabric_id: fabric.id,
       ...color,

@@ -65,7 +65,14 @@ function DebtList() {
       queryKey={['suppliers', 'debts', brand.id]}
       loadPage={(page) => listDebts(client, brand.id, page)}
       empty={texts.empty}
-      top={<DebtTotals />}
+      top={
+        <div className="flex flex-col gap-3">
+          <DebtTotals />
+          <Button asChild variant="outline" className="self-start">
+            <Link to="/finance/debts/opening">{messages.openingDebt.add}</Link>
+          </Button>
+        </div>
+      }
       table={debtTable}
       file={debtFile}
       action={

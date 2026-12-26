@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { formatDay, formatRupiah } from '@/shared/format'
-import { messages } from '@/shared/messages'
+import { describeSource } from '@/shared/purchases/purchase-columns'
 import { rowClasses } from '@/shared/records/record-row'
 import { formatSupply } from '@/shared/supplies/supply-names'
 import { StatusBadge } from '@/shared/ui/status-badge'
@@ -11,7 +11,7 @@ export function PurchaseRow({ purchase }: { purchase: SupplyPurchase }) {
     purchase.document_number,
     purchase.supplier_name,
     formatDay(purchase.purchased_on),
-    purchase.payment === 'credit' ? messages.purchase.payments.credit : null,
+    describeSource(purchase),
     purchase.total_price === null ? null : formatRupiah(purchase.total_price),
   ]
   return (

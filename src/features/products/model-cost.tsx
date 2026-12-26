@@ -20,19 +20,23 @@ export function CostStatusBadge({ status }: { status: CostStatus }) {
   )
 }
 
+type UnitCost = Pick<ProductCosts, 'unit_cost' | 'unpriced'>
+
+export function showUnitCost({ unit_cost, unpriced }: UnitCost) {
+  if (unpriced > 0) return texts.incomplete
+  return unit_cost === null ? '-' : formatRupiah(unit_cost)
+}
+
 type ModelCostProps = { modelId: string; cost: ProductCosts }
 
 export function ModelCost({ modelId, cost }: ModelCostProps) {
   const { brand } = useCurrentStaff()
-  const { status, pieces, passed, unit_cost, typed } = cost
+  const { status, pieces, passed, typed, unpriced } = cost
   const isFinal = status === 'final'
 
   return (
     <div className="flex max-w-xl flex-col items-start gap-5">
-      <TotalPanel
-        label={texts.perPiece}
-        total={unit_cost === null ? '-' : formatRupiah(unit_cost)}
-      />
+      <TotalPanel label={texts.perPiece} total={showUnitCost(cost)} />
       <div className="flex flex-col items-start gap-2">
         <CostStatusBadge status={status} />
         <p>
@@ -40,6 +44,11 @@ export function ModelCost({ modelId, cost }: ModelCostProps) {
             ? texts.dividedByPassed.replace('{amount}', formatPieces(passed))
             : texts.dividedByCut.replace('{amount}', formatPieces(pieces))}
         </p>
+        {unpriced > 0 ? (
+          <p className="font-semibold">
+            {texts.incompleteHint.replace('{amount}', String(unpriced))}
+          </p>
+        ) : null}
       </div>
       <CostParts modelId={modelId} cost={cost} />
       {managesBrand(brand) ? (

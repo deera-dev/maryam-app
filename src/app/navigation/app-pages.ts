@@ -66,6 +66,13 @@ export const appPages: Record<PageId, AppPage> = {
     icon: 'crate',
     roles: fabricReaders,
   },
+  fabricOpenings: {
+    to: '/fabrics/openings',
+    name: messages.openingMaterial.fabricTitle,
+    shortName: messages.openingStock.title,
+    icon: 'warehouse',
+    roles: fabricReaders,
+  },
   receiveFabric: {
     to: '/fabrics/receive',
     name: messages.receiveFabric.title,
@@ -88,6 +95,13 @@ export const appPages: Record<PageId, AppPage> = {
     to: '/supplies/usages',
     name: messages.supplyUsage.listTitle,
     icon: 'history',
+    roles: ['finance'],
+  },
+  supplyOpenings: {
+    to: '/supplies/openings',
+    name: messages.openingMaterial.supplyTitle,
+    shortName: messages.openingStock.title,
+    icon: 'warehouse',
     roles: ['finance'],
   },
   buySupply: {

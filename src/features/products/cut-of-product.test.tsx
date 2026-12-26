@@ -109,3 +109,12 @@ it('says how much of the cost comes from ruined pieces', async () => {
   expect(await namesShown('Barang rusak')).toEqual(['Jahitan lepas2 pcs'])
   expect(screen.getByText(/Puring dan bordir belum diisi/)).toBeVisible()
 })
+
+it('does not give a cost while a price is still missing', async () => {
+  const { server } = openProducts('/products/first?tab=cost', 'admin', 290_000)
+  server.state.answers['POST /rest/v1/rpc/get_product_costs'] = () => [
+    [{ ...sampleCosts, unit_cost: null, unpriced: 2 }],
+  ]
+  expect(await screen.findByText('Belum lengkap')).toBeVisible()
+  expect(screen.getByText(/^2 bahan atau alat yang dipakai belum ada/)).toBeVisible()
+})

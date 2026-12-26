@@ -14,11 +14,24 @@ import { type SupplyDirectory, unitName } from './supply-directory'
 
 const texts = messages.buySupply
 
-export type BoughtLine = { supply_id: string; quantity: number; total_price: number }
+export type BoughtLine = { supply_id: string; quantity: number; price: number | null }
+
+const priceColumns = {
+  total_price: {
+    label: texts.totalPrice,
+    headings: ['Total', 'Harga total', 'Jumlah harga', 'Subtotal'],
+  },
+  unit_price: {
+    label: messages.openingMaterial.unitPrice,
+    headings: ['Harga', 'Harga per satuan', 'Harga satuan (Rp)'],
+  },
+}
+export type PricedBy = keyof typeof priceColumns
 
 export function buyColumns(
   supplies: SupplyDirectory,
   newSupplies: NewSupplies,
+  pricedBy: PricedBy = 'total_price',
 ): EntryColumn[] {
   return [
     {
@@ -31,19 +44,14 @@ export function buyColumns(
     {
       id: 'quantity',
       label: messages.purchase.quantity,
-      headings: ['Qty', 'Jml', 'Banyak', 'Banyaknya'],
+      headings: ['Qty', 'Jml', 'Banyak', 'Banyaknya', 'Sisa', 'Stok'],
       kind: 'quantity',
       unit: ({ supply = '' }) => {
         const unit = (supplies.find(supply) ?? newSupplies[plainText(supply)])?.unit
         return unit ? unitName(unit) : undefined
       },
     },
-    {
-      id: 'total_price',
-      label: texts.totalPrice,
-      headings: ['Total', 'Harga total', 'Jumlah harga', 'Subtotal'],
-      kind: 'money',
-    },
+    { id: pricedBy, ...priceColumns[pricedBy], kind: 'money' },
   ]
 }
 
@@ -51,6 +59,7 @@ export function readBought(
   content: string,
   supplies: SupplyDirectory,
   newSupplies: NewSupplies,
+  pricedBy: PricedBy = 'total_price',
 ) {
   const problems: RowProblems = {}
   const lines: BoughtLine[] = []
@@ -60,7 +69,7 @@ export function readBought(
 
   readRows(content).forEach((row, place) => {
     if (isBlankRow(row)) return
-    const { supply: typed = '', quantity: amount = '', total_price: price = '' } = row
+    const { supply: typed = '', quantity: amount = '', [pricedBy]: typedPrice = '' } = row
     const report = (column: string, text: string, isMissing = false) =>
       addProblem(problems, place, column, { text, isMissing })
 
@@ -73,18 +82,19 @@ export function readBought(
       report('supply', messages.entryTable.unknown)
     } else if (!known) usedKeys.add(key)
 
-    if (key && !amount.trim() && !price) {
+    if (key && !amount.trim() && !typedPrice) {
       skipped += 1
       return
     }
     const quantity = readQuantity(amount)
-    const total_price = Number(price)
+    const price = pricedBy === 'unit_price' && !typedPrice ? null : Number(typedPrice)
+    const hasPrice = price === null || price > 0
     if (!(quantity > 0)) {
       report('quantity', messages.purchase.checkQuantity, !amount.trim())
     }
-    if (!(total_price > 0)) report('total_price', messages.purchase.checkPrice, !price)
-    if (supply && quantity > 0 && total_price > 0) {
-      lines.push({ supply_id: supply.id, quantity, total_price })
+    if (!hasPrice) report(pricedBy, messages.purchase.checkPrice, !typedPrice)
+    if (supply && quantity > 0 && hasPrice) {
+      lines.push({ supply_id: supply.id, quantity, price })
     }
   })
 

@@ -37,3 +37,12 @@ export function checkNewSupply(supply: NewSupply): SupplyProblems {
     ...(supply.unit === '' ? { unit: messages.check.choose } : {}),
   }
 }
+
+export const supplyDuplicates = (alreadySaved: string) => [
+  {
+    field: 'new_supplies' as const,
+    message: messages.supply.duplicate,
+    constraint: 'supplies_name_key',
+  },
+  { field: 'rows' as const, message: alreadySaved },
+]

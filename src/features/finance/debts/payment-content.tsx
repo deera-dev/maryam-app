@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
+import { debtPage } from '@/shared/debts/debt-table'
 import { formatDay, formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { RecordStamps } from '@/shared/records/record-stamps'
@@ -16,15 +17,11 @@ function PaidItem({ item, isVoided }: { item: Item; isVoided: boolean }) {
   const left = item.remaining > 0 ? texts.left : texts.settledNow
   return (
     <li className="flex flex-col items-start gap-1 border-b py-3 last:border-b-0">
-      {item.purchase_id ? (
-        <Button asChild variant="link" size="inline">
-          <Link to="/purchases/$purchaseId" params={{ purchaseId: item.purchase_id }}>
-            {item.document_number}
-          </Link>
-        </Button>
-      ) : (
-        <span className="font-semibold">{item.document_number}</span>
-      )}
+      <Button asChild variant="link" size="inline">
+        <Link {...debtPage({ id: item.id, purchase_id: item.purchase_id })}>
+          {item.document_number}
+        </Link>
+      </Button>
       <span className="font-bold">{formatRupiah(item.amount)}</span>
       {isVoided ? null : (
         <span className="text-muted-foreground">

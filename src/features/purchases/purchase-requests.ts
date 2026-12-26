@@ -1,9 +1,15 @@
 import { z } from 'zod'
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
+import type { DraftKey } from '@/shared/drafts/draft-form'
+import type { ListPage } from '@/shared/list/use-listed-rows'
 
-type PurchaseRow = Database['public']['Functions']['get_purchase']['Returns'][number]
+type Enums = Database['public']['Enums']
+type Functions = Database['public']['Functions']
+type PurchaseRow = Functions['get_purchase']['Returns'][number]
+type OpeningRow = Functions['list_opening_materials']['Returns'][number]
 type EmptyColumn =
+  | 'supplier_name'
   | 'cash_account_name'
   | 'due_date'
   | 'total_price'
@@ -24,6 +30,7 @@ const lineRules = z.array(
     quantity: z.number(),
     unit_price: z.number().nullable(),
     total_price: z.number().nullable(),
+    is_unpriced: z.boolean(),
   }),
 )
 
@@ -49,4 +56,45 @@ export async function voidPurchase(
 ) {
   const { error } = await client.rpc('void_purchase', { purchase_id: purchaseId, reason })
   if (error) throw error
+}
+
+export async function saveOpeningPrices(
+  client: AppClient,
+  purchaseId: string,
+  prices: { lot_id: string; unit_price: number }[],
+  draft: DraftKey,
+) {
+  const { error } = await client.rpc('save_opening_prices', {
+    purchase_id: purchaseId,
+    prices,
+    ...draft,
+  })
+  if (error) throw error
+}
+
+type OpeningNulls = 'total_price' | 'created_by_name' | 'voided_at'
+export type Opening = Omit<OpeningRow, OpeningNulls> & {
+  [Column in OpeningNulls]: OpeningRow[Column] | null
+}
+type OpeningPage = ListPage<Enums['purchase_sort'], 'dates' | 'prices' | 'statuses'>
+
+export async function listOpenings(
+  client: AppClient,
+  brandId: string,
+  kind: Enums['purchase_kind'],
+  { chosen, after_id, ...page }: OpeningPage,
+): Promise<Opening[]> {
+  const [counted_from, counted_until] = chosen.dates
+  const { data, error } = await client.rpc('list_opening_materials', {
+    ...page,
+    ...(after_id ? { after_id } : {}),
+    ...(counted_from ? { counted_from } : {}),
+    ...(counted_until ? { counted_until } : {}),
+    brand_id: brandId,
+    kind,
+    only_statuses: chosen.statuses as Enums['purchase_status'][],
+    only_unpriced: chosen.prices.length > 0,
+  })
+  if (error) throw error
+  return data
 }

@@ -21,7 +21,7 @@ export function CellFrame(props: CellFrameProps) {
       className={cn(
         'block min-w-0 xl:table-cell xl:border-b xl:p-1 xl:align-top xl:group-last:border-b-0',
         isWide && 'col-span-full sm:col-span-2 xl:min-w-44',
-        isFirst && 'mr-13 xl:mr-0',
+        isFirst && 'mr-13 sm:mr-0',
         isTucked && 'hidden focus-within:block',
       )}
     >

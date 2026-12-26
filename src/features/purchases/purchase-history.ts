@@ -15,7 +15,7 @@ export const purchaseHistoryTables: HistoryTables = {
       purchased_on: { label: texts.date, show: showDay },
       payment: {
         label: texts.payment,
-        show: (value) => texts.payments[value as keyof typeof texts.payments],
+        show: (value) => texts.sources[value as keyof typeof texts.sources],
       },
       cash_account_id: { label: texts.cashAccount },
       due_date: { label: texts.dueDate, show: showDay },

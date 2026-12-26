@@ -17,6 +17,7 @@ const lot = (changes: Record<string, unknown> = {}) => ({
   price_per_unit: 20_000,
   total_price: 400_000,
   voided_at: null,
+  is_unpriced: false,
   ...changes,
 })
 
@@ -50,6 +51,8 @@ export function openFabrics(
     'POST /rest/v1/rpc/preview_fabric_receipt': () => [
       { yards: 30.5, panels: 0, total_price: 610_000 },
     ],
+    'POST /rest/v1/rpc/record_opening_fabrics': () => ['SA-2612-0001'],
+    'GET /rest/v1/fabric_lots': () => [[{ fabric_colorway_id: 'w2', purchases: {} }]],
     'POST /rest/v1/rpc/receive_fabrics': () => ['BL-2612-0001'],
     'POST /rest/v1/rpc/get_purchase': () => [[]],
     'POST /rest/v1/rpc/list_fabric_lots': () => [

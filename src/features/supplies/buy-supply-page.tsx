@@ -1,18 +1,17 @@
-import { useQuery } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import { useMemo, useState } from 'react'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { DraftForm } from '@/shared/drafts/draft-form'
-import { Loading } from '@/shared/loading'
 import { messages } from '@/shared/messages'
 import { emptyPurchase, purchaseLabels } from '@/shared/purchases/purchase-rules'
 import { NewRecordPage } from '@/shared/records/new-record-page'
-import { RetryMessage } from '@/shared/retry-message'
 import { BoughtTotal, BuyFields } from './buy-fields'
-import { buySupplies, listKnownSupplies } from './buy-requests'
+import { buySupplies } from './buy-requests'
 import { buyRules } from './buy-rules'
-import { buildSupplyDirectory, type SupplyDirectory } from './supply-directory'
+import { supplyDuplicates } from './new-supplies'
+import type { SupplyDirectory } from './supply-directory'
+import { WithSupplies } from './with-supplies'
 
 const texts = messages.buySupply
 
@@ -22,14 +21,7 @@ const labels = {
   new_supplies: texts.supply,
 }
 
-const duplicates = [
-  {
-    field: 'new_supplies' as const,
-    message: messages.supply.duplicate,
-    constraint: 'supplies_name_key',
-  },
-  { field: 'rows' as const, message: messages.purchase.alreadySaved },
-]
+const duplicates = supplyDuplicates(messages.purchase.alreadySaved)
 
 export function BuySupplyPage() {
   return (
@@ -40,33 +32,16 @@ export function BuySupplyPage() {
       listPage={{ to: '/supplies/purchases' }}
       listTitle={messages.supplyPurchase.title}
     >
-      {(draftId) => <OpenPurchase draftId={draftId} />}
+      {(draftId) => (
+        <WithSupplies>
+          {(supplies) => <PurchaseForm draftId={draftId} supplies={supplies} />}
+        </WithSupplies>
+      )}
     </NewRecordPage>
   )
 }
 
-type OpenPurchaseProps = { draftId: string | undefined }
-
-function OpenPurchase({ draftId }: OpenPurchaseProps) {
-  const client = useClient()
-  const { brand } = useCurrentStaff()
-  const known = useQuery({
-    queryKey: ['supplies', 'known', brand.id],
-    queryFn: () => listKnownSupplies(client, brand.id),
-  })
-  const supplies = useMemo(
-    () => known.data && buildSupplyDirectory(known.data),
-    [known.data],
-  )
-  if (supplies) return <PurchaseForm draftId={draftId} supplies={supplies} />
-  return known.isError ? (
-    <RetryMessage error={known.error} onRetry={() => known.refetch()} />
-  ) : (
-    <Loading />
-  )
-}
-
-type PurchaseFormProps = OpenPurchaseProps & { supplies: SupplyDirectory }
+type PurchaseFormProps = { draftId: string | undefined; supplies: SupplyDirectory }
 
 function PurchaseForm({ draftId, supplies }: PurchaseFormProps) {
   const client = useClient()

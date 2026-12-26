@@ -1,4 +1,5 @@
 import type { StaffRole } from '@/shared/current-staff'
+import { choiceAnswers } from './fake-choices'
 import { fakeMasters } from './fake-masters'
 import { openApp } from './fake-supabase'
 
@@ -22,6 +23,23 @@ const debts = [
     due_date: '2099-01-15',
   },
 ]
+
+const oldDebt = {
+  id: 'far',
+  supplier_id: 'cotton',
+  supplier_name: 'Toko Kain',
+  document_number: 'BL-2612-0002',
+  amount: 700_000,
+  paid: 0,
+  remaining: 700_000,
+  incurred_on: '2026-11-02',
+  due_date: '2099-01-15',
+  created_at: '2026-12-24T07:20:00Z',
+  created_by_name: 'Rina',
+  voided_by_name: 'Rina',
+  own_void_until: null,
+  payments: [],
+}
 
 const payment = {
   id: 'bt-1',
@@ -73,10 +91,29 @@ export function openDebts(path: string, role: StaffRole = 'finance') {
   )
   const paid: Item[] = []
   let voidReason: string | null = null
+  let oldVoid: string | null = null
   Object.assign(server.state.answers, debtAnswers(paid), {
     'POST /rest/v1/rpc/list_suppliers': () => [
       [{ id: 'cotton', name: 'Toko Kain', phone: null, debt: 1_000_000 }],
     ],
+    'GET /rest/v1/suppliers': choiceAnswers['GET /rest/v1/suppliers'],
+    'POST /rest/v1/rpc/record_opening_payables': () => [2],
+    'POST /rest/v1/rpc/get_opening_payable': ({ payable_id }: { payable_id: string }) => [
+      payable_id === 'far'
+        ? [
+            {
+              ...oldDebt,
+              can_void: oldVoid === null,
+              voided_at: oldVoid && '2026-12-24T07:25:00Z',
+              void_reason: oldVoid,
+            },
+          ]
+        : [],
+    ],
+    'POST /rest/v1/rpc/void_opening_payable': ({ reason }: { reason: string }) => {
+      oldVoid = reason
+      return [null, 204]
+    },
     'POST /rest/v1/rpc/record_payable_payment': ({ items }: { items: Item[] }) => {
       paid.push(...items)
       return ['bt-1']

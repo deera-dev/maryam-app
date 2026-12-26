@@ -109,7 +109,7 @@ Pilih awal minggu yang tidak ramai, tepat setelah gajian Sabtu.
 |---|---|---|---|
 | 20 | Kunci gajian minggu itu di Doubleco, lalu berhenti mencatat di sana. Jangan hapus apa pun di Doubleco | Denny | Minggunya tertulis terkunci |
 | 21 | Unduh salinan terbaru dari Doubleco, lalu masukkan lewat `/settings/doubleco`: **Cek dulu**, baru **Pindahkan sekarang**. Lanjut foto sampel WO dan nomor rekening penjahit. Langkahnya di runbook | Denny | **Cek dulu** tidak menemukan masalah, dan jumlahnya sama dengan Doubleco |
-| 22 | Isi saldo awal kas dan stok awal barang jadi dari hitungan fisik. Stok awal bahan, alat, dan sisa utang supplier menunggu layarnya dibuat dulu (`docs/keputusan/2026-12-26-siap-production.md`) | Om dan staf | Saldo dan stok di aplikasi sama dengan hitungan |
+| 22 | Isi saldo awal dari hitungan fisik, boleh ditempel dari Excel: kas (**Keuangan**, **Isi saldo awal**), barang jadi (**Produk**, **Stok awal**), bahan (**Bahan**, **Stok awal**), alat (**Alat**, **Stok awal**), dan sisa utang supplier (**Keuangan**, **Tempo supplier**, **Catat utang lama**). Harga kain atau alat yang belum tahu dikosongkan dulu, lalu diisi lewat **Isi harga** | Om dan staf | Saldo dan stok di aplikasi sama dengan hitungan |
 | 23 | Jalankan cadangan sekali lagi: **Actions**, **Nightly backup**, **Run workflow** | Denny | Hijau semua |
 | 24 | Mulai mencatat di Maryam. Minggu pertama kas ditutup tiap hari dan stok beberapa model dicek acak | Semua | Tidak ada selisih yang tidak bisa dijelaskan |
 

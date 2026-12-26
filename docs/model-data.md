@@ -68,7 +68,7 @@ Notifikasi disimpan di skema `private`: `notifications` (satu baris per orang pe
 | `cash_movements` | `cash_account_id`, `cash_category_id` (diisi trigger dari asalnya), `amount` (masuk plus, keluar minus), `occurred_on`, `document_number`, asal, `reversed_movement_id` | Owner dan keuangan | Hanya fungsi pencatat |
 | `cash_categories` | `name`, `kind` (`money_in`, `money_out`, `internal`), `is_business_expense` (mengurangi untung), `source_key` (kunci kategori yang terisi sendiri), `is_automatic` | Owner dan keuangan | Owner dan keuangan, kecuali `source_key` |
 | `cash_entries` | Yang dicatat sendiri: `kind` (`money_in`, `money_out`, `transfer`, `opening_balance`), `cash_account_id`, `to_account_id` dan `fee` untuk pindah dana, `cash_category_id`, `amount`, `occurred_on`, `note`, status batal | Owner dan keuangan | Hanya fungsi pencatat |
-| `payables` | `supplier_id`, `amount`, `incurred_on`, `due_date`, `document_number`, asal, status batal | Owner dan keuangan | Hanya fungsi pencatat |
+| `payables` | `supplier_id`, `amount`, `incurred_on`, `due_date`, `document_number`, asal (kosong untuk utang lama), status batal | Owner dan keuangan | Hanya fungsi pencatat |
 | `payable_payments` | Satu pembayaran ke satu supplier: `supplier_id`, `cash_account_id`, `amount`, `paid_on`, `note`, status batal | Owner dan keuangan | Hanya fungsi pencatat |
 | `payable_payment_items` | `payable_payment_id`, `payable_id`, `amount`: pembayaran itu dibagi ke nota yang mana | Owner dan keuangan | Hanya fungsi pencatat |
 
@@ -81,10 +81,10 @@ Aturannya di `docs/keputusan/2026-12-25-supplier-dan-akun-kas.md` dan `docs/kepu
 | `fabric_types`, `colors`, `supply_types` | Hanya `name`. Ditulis lewat `save_name` dan `set_name_archived`, dibaca lewat `list_names` |
 | `fabrics` | `supplier_id`, `fabric_type_id`, `vendor_code` (boleh kosong), `name`, `short_code` (3 huruf, unik per brand), `unit` (`yard`, `panel`) |
 | `fabric_colorways` | `fabric_id`, `color_id`, `code` (nomor seri dari supplier, boleh kosong) |
-| `purchases` | `kind` (`fabric`, `supply`), `document_number`, `supplier_id`, `purchased_on`, `payment` (`cash`, `credit`), `cash_account_id` atau `due_date`, `total_price`, `note`, status batal |
-| `fabric_lots` | `purchase_id`, `fabric_id`, `fabric_colorway_id`, `code`, `quantity` (yard atau panel), `unit_price`, `total_price` |
+| `purchases` | `kind` (`fabric`, `supply`), `document_number`, `supplier_id`, `purchased_on`, `payment` (`cash`, `credit`, `opening` untuk stok awal), `cash_account_id` atau `due_date`, `total_price`, `note`, status batal. Stok awal tidak punya supplier, akun, atau jatuh tempo |
+| `fabric_lots` | `purchase_id`, `fabric_id`, `fabric_colorway_id`, `code`, `quantity` (yard atau panel), `unit_price`, `total_price`. Harga boleh kosong hanya di stok awal |
 | `supplies` | `supply_type_id`, `code` (boleh kosong), `name`, `unit` (`roll`, `piece`, `pack`, `dozen`, `box`, `kilogram`, `meter`), `minimum_quantity` (boleh kosong) |
-| `supply_lots` | `purchase_id`, `supply_id`, `quantity`, `total_price` |
+| `supply_lots` | `purchase_id`, `supply_id`, `quantity`, `total_price` (boleh kosong hanya di stok awal) |
 | `supply_usages` | `product_model_id`, `supply_id`, `quantity`, `used_on`, `note`, status batal |
 | `supply_usage_lots` | `supply_usage_id`, `supply_lot_id`, `quantity` |
 
@@ -252,6 +252,9 @@ Dibaca dan ditulis hanya oleh owner, dan admin atau keuangan dengan izin `view_s
 | `record_supply_usages` (sudah dibuat) | supply_usages satu baris per alat, supply_usage_lots per pembelian asal |
 | `void_supply_usage` (sudah dibuat) | supply_usages ditandai batal, alatnya kembali ke sisa |
 | `record_opening_stocks` (sudah dibuat) | Banyak kode sekaligus: kode lama dan warna baru, lalu `record_opening_stock` untuk tiap kode |
+| `record_opening_fabrics`, `record_opening_supplies` (sudah dibuat) | purchases dengan `payment` = `opening`, lot, nomor SA, dan bahan, warna, atau alat yang baru. Tidak menyentuh cash_movements dan payables |
+| `save_opening_prices` (sudah dibuat) | Harga lot stok awal dan total di purchases |
+| `record_opening_payables`, `void_opening_payable` (sudah dibuat) | payables tanpa asal, nomor UL kalau notanya tanpa nomor, dan suppliers yang baru |
 | `record_opening_stock` (sudah dibuat) | stock_openings, product_items untuk kode lama, stock_movements |
 | `void_opening_stock` (sudah dibuat) | stock_openings ditandai batal, baris balik di stock_movements |
 | `start_stock_count` (sudah dibuat) | stock_counts, nomor opname |

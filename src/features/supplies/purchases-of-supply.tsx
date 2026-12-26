@@ -10,14 +10,14 @@ import { purchaseTable } from './purchase-table'
 export function PurchasesOfSupply({ supplyId }: { supplyId: string }) {
   const client = useClient()
   const { brand } = useCurrentStaff()
-  const { dates, payments, suppliers, statuses } = usePurchaseFilters()
+  const { dates, payments, prices, suppliers, statuses } = usePurchaseFilters()
 
   return (
     <RecordRows
       label={messages.supplyPurchase.title}
       searchLabel={messages.supplyPurchase.searchOfSupply}
       sorts={messages.purchase.sorts}
-      filters={[dates, payments, suppliers, statuses]}
+      filters={[dates, payments, prices, suppliers, statuses]}
       empty={messages.supplyPurchase.empty}
       table={purchaseTable}
       queryKey={['purchases', 'supplies', brand.id, 'of-supply', supplyId]}

@@ -29,7 +29,7 @@ Yang belum bisa dicoba tanpa production: memasang ke Supabase prod itu sendiri, 
 
 ## Yang masih kurang sebelum hari dipakai
 
-- **Stok awal bahan dan alat, dan sisa utang ke supplier.** Belum ada tempat mengisinya. Kalau dicatat sebagai pembelian biasa, uangnya ikut keluar dari kas atau jadi utang baru, padahal belinya sebelum aplikasi dipakai. Tanpa stok bahan, potong tidak bisa dicatat.
+- Stok awal bahan dan alat, dan sisa utang ke supplier: sudah ada tempat mengisinya sejak hari yang sama, lihat `2026-12-26-saldo-awal-bahan-alat-utang.md`.
 - Percobaan oleh staf asli, di HP dan printer asli.
 
 ## Cara memasang migrasi ke production
