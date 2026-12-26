@@ -640,6 +640,8 @@ export const messages = {
     periodRemoved: 'Periode kode dihapus',
     modelWageSet: 'Upah model diatur',
     modelWageRemoved: 'Upah model dihapus',
+    orderWageSet: 'Upah WO diatur',
+    orderWageRemoved: 'Upah WO dihapus',
     ownWage: 'Upah khusus',
     inspectionResultRemoved: 'Hasil pemeriksaan dihapus',
     defectRecorded: 'Barang rusak dicatat',

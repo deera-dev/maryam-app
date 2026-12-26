@@ -12,6 +12,17 @@ const showPieces = (value: unknown) => formatPieces(Number(value))
 export const showFrom = (names: Record<string, string>) => (value: unknown) =>
   names[String(value)] ?? String(value)
 
+const wageColumns = {
+  level: {
+    label: messages.wageRate.level,
+    show: showFrom(messages.wageRate.levels),
+  },
+  own_wage: {
+    label: texts.ownWage,
+    show: (value: unknown) => formatRupiah(Number(value)),
+  },
+}
+
 export const productionTables: HistoryTables = {
   fiscal_periods: {
     added: texts.periodAdded,
@@ -25,13 +36,12 @@ export const productionTables: HistoryTables = {
   product_model_wages: {
     added: texts.modelWageSet,
     removed: texts.modelWageRemoved,
-    columns: {
-      level: { label: messages.wageRate.level, show: showFrom(messages.wageRate.levels) },
-      own_wage: {
-        label: texts.ownWage,
-        show: (value) => formatRupiah(Number(value)),
-      },
-    },
+    columns: wageColumns,
+  },
+  work_order_wages: {
+    added: texts.orderWageSet,
+    removed: texts.orderWageRemoved,
+    columns: wageColumns,
   },
   inspection_items: {
     added: inspection.rounds,
