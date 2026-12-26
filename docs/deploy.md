@@ -74,18 +74,19 @@ Urut dari atas. Yang bertanda Denny hanya bisa atau hanya boleh dikerjakan Denny
 
 | No | Langkah | Siapa | Biaya | Cara ceknya |
 |---|---|---|---|---|
-| 1 | Siapkan tombol pemasangan di GitHub, ikuti **Tombol Production install** di bawah | Denny | Gratis | Environment `production` menampilkan namamu di **Required reviewers** |
-| 2 | Buat branch `main` dari `dev` di GitHub: **Code**, menu branch, **View all branches**, **New branch**. Branch bawaan repo tetap `dev`, karena cadangan malam jalan dari sana | Denny | Gratis | `main` muncul di daftar branch |
-| 3 | Kunci `main`: **Settings**, **Rules**, **Rulesets**, **New branch ruleset**, target `main`. Nyalakan **Restrict deletions**, **Block force pushes**, **Require a pull request before merging**, dan **Require status checks to pass** dengan `check`, `database`, `production` | Denny | Gratis selama repo publik | Push langsung ke `main` ditolak |
-| 4 | Isi pengaturan Supabase prod sesuai tabel **Pengaturan Supabase** di bawah. Jangan sambungkan GitHub di proyek ini | Denny | Gratis | Baca ulang tiap baris di dashboard |
-| 5 | Pasang migrasi dan Edge Function: **Actions**, **Production install**, **Run workflow**, branch `dev`. Baca daftarnya, lalu **Review deployments**, centang `production`, **Approve and deploy** | Denny | Gratis | Kedua langkahnya hijau, dan yang terakhir menulis "Installed." |
-| 6 | Isi awal brand: jalankan isi `supabase/production/first-data.sql` di SQL Editor Supabase prod. Hanya bisa sekali | Denny, atau Claude setelah iya Denny | Gratis | Dijalankan lagi, jawabannya "This database already has a company" |
-| 7 | Masih di SQL Editor: `select vault.create_secret('https://kahfzaigzhzohoruhvvy.supabase.co', 'project_url');` | Denny, atau Claude setelah iya Denny | Gratis | Baris "Alamat proyek di Vault" di langkah 11 |
-| 8 | Isi `RESEND_API_KEY` dan `SUMMARY_TO` di **Edge Functions**, **Secrets**. Pakai API key Resend baru, bukan milik dev. Untuk cetak tanpa pertanyaan izin, isi juga dua rahasia QZ Tray (`docs/runbook.md`). Kunci notifikasi HP dibuat sendiri, tidak ada yang diisi | Denny | Gratis sampai 3.000 email sebulan | `select private.request_daily_summary();`, lalu lihat jawabannya seperti di runbook |
-| 9 | Sambungkan Worker `maryam-app-prod` ke branch `main` seperti bagian **Menyambungkan pertama kali**, dengan kunci `sb_publishable_` dari Supabase prod | Denny | Gratis | `maryam.bynamed.com` terbuka dan menampilkan Maryam Premium |
-| 10 | Denny mendaftar di `maryam.bynamed.com`, lalu dijadikan developer. Om mendaftar, lalu dijadikan owner. Perintahnya di runbook, **Owner pertama** dan **Akun developer** | Denny dan om | Gratis | Keduanya bisa masuk dan melihat semua menu |
-| 11 | Jalankan isi `scripts/production/check.sql` di SQL Editor, paling cepat 5 menit setelah langkah 7 | Denny, atau Claude setelah iya Denny | Gratis | Kolom `jumlah` sama dengan `seharusnya` di semua baris |
-| 12 | Buka pemeriksa keamanan di Supabase prod: **Advisors**, **Security** | Denny | Gratis | Tidak ada yang merah. Peringatan "signed-in users can execute security definer function" memang disengaja |
+| 1 | Pindahkan proyek `maryam-app-prod` ke organisasi Supabase sendiri, ikuti **Organisasi production** di bawah | Denny | Gratis | Organisasi baru berisi `maryam-app-prod`, yang lama tinggal `maryam-app-dev` |
+| 2 | Siapkan tombol pemasangan di GitHub, ikuti **Tombol Production install** di bawah | Denny | Gratis | Environment `production` menampilkan namamu di **Required reviewers** |
+| 3 | Buat branch `main` dari `dev` di GitHub: **Code**, menu branch, **View all branches**, **New branch**. Branch bawaan repo tetap `dev`, karena cadangan malam jalan dari sana | Denny | Gratis | `main` muncul di daftar branch |
+| 4 | Kunci `main`: **Settings**, **Rules**, **Rulesets**, **New branch ruleset**, target `main`. Nyalakan **Restrict deletions**, **Block force pushes**, **Require a pull request before merging**, dan **Require status checks to pass** dengan `check`, `database`, `production` | Denny | Gratis selama repo publik | Push langsung ke `main` ditolak |
+| 5 | Isi pengaturan Supabase prod sesuai tabel **Pengaturan Supabase** di bawah. Jangan sambungkan GitHub di proyek ini | Denny | Gratis | Baca ulang tiap baris di dashboard |
+| 6 | Pasang migrasi dan Edge Function: **Actions**, **Production install**, **Run workflow**, branch `dev`. Baca daftarnya, lalu **Review deployments**, centang `production`, **Approve and deploy** | Denny | Gratis | Kedua langkahnya hijau, dan yang terakhir menulis "Installed." |
+| 7 | Isi awal brand: jalankan isi `supabase/production/first-data.sql` di SQL Editor Supabase prod. Hanya bisa sekali | Denny | Gratis | Dijalankan lagi, jawabannya "This database already has a company" |
+| 8 | Masih di SQL Editor: `select vault.create_secret('https://kahfzaigzhzohoruhvvy.supabase.co', 'project_url');` | Denny | Gratis | Baris "Alamat proyek di Vault" di langkah 12 |
+| 9 | Isi `RESEND_API_KEY` dan `SUMMARY_TO` di **Edge Functions**, **Secrets**. Pakai API key Resend baru, bukan milik dev. Untuk cetak tanpa pertanyaan izin, isi juga dua rahasia QZ Tray (`docs/runbook.md`). Kunci notifikasi HP dibuat sendiri, tidak ada yang diisi | Denny | Gratis sampai 3.000 email sebulan | `select private.request_daily_summary();`, lalu lihat jawabannya seperti di runbook |
+| 10 | Sambungkan Worker `maryam-app-prod` ke branch `main` seperti bagian **Menyambungkan pertama kali**, dengan kunci `sb_publishable_` dari Supabase prod | Denny | Gratis | `maryam.bynamed.com` terbuka dan menampilkan Maryam Premium |
+| 11 | Denny mendaftar di `maryam.bynamed.com`, lalu dijadikan developer. Om mendaftar, lalu dijadikan owner. Perintahnya di runbook, **Owner pertama** dan **Akun developer** | Denny dan om | Gratis | Keduanya bisa masuk dan melihat semua menu |
+| 12 | Jalankan isi `scripts/production/check.sql` di SQL Editor, paling cepat 5 menit setelah langkah 8 | Denny | Gratis | Kolom `jumlah` sama dengan `seharusnya` di semua baris |
+| 13 | Buka pemeriksa keamanan di Supabase prod: **Advisors**, **Security** | Denny | Gratis | Tidak ada yang merah. Peringatan "signed-in users can execute security definer function" memang disengaja |
 
 Sampai di sini aplikasinya sudah hidup, tapi kosong. Tidak ada biaya, jadi boleh dikerjakan jauh hari. Proyek gratis tertidur kalau seminggu tidak dipakai, dan bisa dibangunkan dari dashboard.
 
@@ -93,17 +94,17 @@ Sampai di sini aplikasinya sudah hidup, tapi kosong. Tidak ada biaya, jadi boleh
 
 | No | Langkah | Siapa | Biaya | Cara ceknya |
 |---|---|---|---|---|
-| 13 | Naik ke Supabase Pro. Biarkan **Spend cap** menyala | Denny | $25 sebulan, ditambah sekitar $10 sebulan selama dev ada di organisasi yang sama | **Database**, **Backups** berisi cadangan harian besoknya |
-| 14 | Setelah Pro: nyalakan **Leaked password protection** | Denny | Termasuk Pro | Kata sandi `password123` ditolak |
-| 15 | Cadangan malam dan foto pindah ke production: ulangi **Menyalakan cadangan malam** di runbook untuk Supabase prod, dengan bucket baru dan kata sandi berkas baru. Isi environment `backup` di GitHub diganti, bukan ditambah, jadi sejak itu dev tidak dicadangkan | Denny | Gratis sampai 10 GB, lalu sekitar $7 per TB sebulan | **Actions**, **Nightly backup**, **Run workflow** hijau semua |
-| 16 | Uji pulihkan dengan tangan sekali, dari berkas langkah 15 | Denny | Gratis | Tertulis "Restored. All ... tables have the same rows." |
-| 17 | Pantau dari luar dengan UptimeRobot, alamat `https://maryam.bynamed.com` | Denny | Gratis | Email percobaannya masuk |
-| 18 | Hari percobaan di `maryam-dev.bynamed.com`: 2 sampai 3 staf asli mencoba tugasnya sendiri tanpa diajari, dengan HP Android, printer struk, printer label, dan notifikasi yang asli | Denny dan staf | - | Setiap tugas selesai tanpa ditolong. Yang macet dibetulkan dulu |
-| 19 | Di production: isi toko, rekening dan laci kas, nama staf, tukang potong, dan harga | Denny dan om | - | Setiap toko punya laci kas, setiap staf bisa masuk |
+| 14 | Naikkan organisasi production ke Supabase Pro, bukan organisasi dev. Biarkan **Spend cap** menyala | Denny | $25 sebulan. Dev tetap gratis | **Database**, **Backups** berisi cadangan harian besoknya |
+| 15 | Setelah Pro: nyalakan **Leaked password protection** | Denny | Termasuk Pro | Kata sandi `password123` ditolak |
+| 16 | Cadangan malam dan foto pindah ke production: ulangi **Menyalakan cadangan malam** di runbook untuk Supabase prod, dengan bucket baru dan kata sandi berkas baru. Isi environment `backup` di GitHub diganti, bukan ditambah, jadi sejak itu dev tidak dicadangkan | Denny | Gratis sampai 10 GB, lalu sekitar $7 per TB sebulan | **Actions**, **Nightly backup**, **Run workflow** hijau semua |
+| 17 | Uji pulihkan dengan tangan sekali, dari berkas langkah 16 | Denny | Gratis | Tertulis "Restored. All ... tables have the same rows." |
+| 18 | Pantau dari luar dengan UptimeRobot, alamat `https://maryam.bynamed.com` | Denny | Gratis | Email percobaannya masuk |
+| 19 | Hari percobaan di `maryam-dev.bynamed.com`: 2 sampai 3 staf asli mencoba tugasnya sendiri tanpa diajari, dengan HP Android, printer struk, printer label, dan notifikasi yang asli | Denny dan staf | - | Setiap tugas selesai tanpa ditolong. Yang macet dibetulkan dulu |
+| 20 | Di production: isi toko, rekening dan laci kas, nama staf, tukang potong, dan harga | Denny dan om | - | Setiap toko punya laci kas, setiap staf bisa masuk |
 
 Percobaannya di dev, bukan di production, karena catatan di production tidak bisa dihapus.
 
-Setelah langkah 15, pasang yang terbaru dulu dengan **Rilis berikutnya** di bawah. Sebelum langkah 15, tombolnya hanya mau dipakai untuk pemasangan pertama, karena cadangan production belum ada.
+Setelah langkah 16, pasang yang terbaru dulu dengan **Rilis berikutnya** di bawah. Sebelum langkah 16, tombolnya hanya mau dipakai untuk pemasangan pertama, karena cadangan production belum ada.
 
 ### Bagian 3, hari dipakai
 
@@ -111,11 +112,11 @@ Pilih awal minggu yang tidak ramai, tepat setelah gajian Sabtu.
 
 | No | Langkah | Siapa | Cara ceknya |
 |---|---|---|---|
-| 20 | Kunci gajian minggu itu di Doubleco, lalu berhenti mencatat di sana. Jangan hapus apa pun di Doubleco | Denny | Minggunya tertulis terkunci |
-| 21 | Unduh salinan terbaru dari Doubleco, lalu masukkan lewat `/settings/doubleco`: **Cek dulu**, baru **Pindahkan sekarang**. Lanjut foto sampel WO dan nomor rekening penjahit. Langkahnya di runbook | Denny | **Cek dulu** tidak menemukan masalah, dan jumlahnya sama dengan Doubleco |
-| 22 | Isi saldo awal dari hitungan fisik, boleh ditempel dari Excel: kas (**Keuangan**, **Isi saldo awal**), barang jadi (**Produk**, **Stok awal**), bahan (**Bahan**, **Stok awal**), alat (**Alat**, **Stok awal**), dan sisa utang supplier (**Keuangan**, **Tempo supplier**, **Catat utang lama**). Harga kain atau alat yang belum tahu dikosongkan dulu, lalu diisi lewat **Isi harga** | Om dan staf | Saldo dan stok di aplikasi sama dengan hitungan |
-| 23 | Jalankan cadangan sekali lagi: **Actions**, **Nightly backup**, **Run workflow** | Denny | Hijau semua |
-| 24 | Mulai mencatat di Maryam. Minggu pertama kas ditutup tiap hari dan stok beberapa model dicek acak | Semua | Tidak ada selisih yang tidak bisa dijelaskan |
+| 21 | Kunci gajian minggu itu di Doubleco, lalu berhenti mencatat di sana. Jangan hapus apa pun di Doubleco | Denny | Minggunya tertulis terkunci |
+| 22 | Unduh salinan terbaru dari Doubleco, lalu masukkan lewat `/settings/doubleco`: **Cek dulu**, baru **Pindahkan sekarang**. Lanjut foto sampel WO dan nomor rekening penjahit. Langkahnya di runbook | Denny | **Cek dulu** tidak menemukan masalah, dan jumlahnya sama dengan Doubleco |
+| 23 | Isi saldo awal dari hitungan fisik, boleh ditempel dari Excel: kas (**Keuangan**, **Isi saldo awal**), barang jadi (**Produk**, **Stok awal**), bahan (**Bahan**, **Stok awal**), alat (**Alat**, **Stok awal**), dan sisa utang supplier (**Keuangan**, **Tempo supplier**, **Catat utang lama**). Harga kain atau alat yang belum tahu dikosongkan dulu, lalu diisi lewat **Isi harga** | Om dan staf | Saldo dan stok di aplikasi sama dengan hitungan |
+| 24 | Jalankan cadangan sekali lagi: **Actions**, **Nightly backup**, **Run workflow** | Denny | Hijau semua |
+| 25 | Mulai mencatat di Maryam. Minggu pertama kas ditutup tiap hari dan stok beberapa model dicek acak | Semua | Tidak ada selisih yang tidak bisa dijelaskan |
 
 ### Kalau gagal
 
@@ -131,6 +132,28 @@ Pilih awal minggu yang tidak ramai, tepat setelah gajian Sabtu.
 1. Semua yang akan dirilis sudah di `dev` dan sudah dicoba.
 2. Denny menekan **Production install**. Cadangan production dibuat dan dicoba pulihkan dulu, daftar yang akan dipasang tampil, lalu menunggu **Approve** Denny. Jangan bersamaan dengan **Nightly backup**.
 3. Baru Denny merge PR `dev` ke `main`. Cloudflare memasang aplikasinya sekitar satu menit kemudian, dan tidak menunggu database.
+
+### Organisasi production
+
+Sekali saja, oleh Denny, sebelum langkah lain. Dicek ke dokumentasi Supabase 26 Desember 2026: gratis, tanpa jeda, dan tidak ada data yang dipindah. Alasannya di `docs/keputusan/2026-12-26-siap-production.md`.
+
+Syaratnya:
+- Akun Supabase yang dipakai sama, dan perannya **Owner** di organisasi yang sekarang (**Team**).
+- `maryam-app-prod` tidak tersambung ke GitHub. Yang tersambung hanya dev, dan itu dibiarkan.
+
+Langkahnya:
+1. Buka `https://supabase.com/dashboard/new`. Isi nama, misalnya `Maryam Production`, pilih paket **Free**, lalu buat organisasinya. Jangan buat proyek baru di dalamnya.
+2. Buka proyek `maryam-app-prod`. Cek kode di alamatnya `kahfzaigzhzohoruhvvy`, supaya bukan dev.
+3. **Project Settings**, **General**, bagian **Transfer project**, tekan **Transfer project**.
+4. Di **Select Target Organization**, pilih organisasi baru, lalu baca hasil pemeriksaannya. Kalau muncul **Project cannot be transferred**, berhenti dan baca alasannya.
+5. Tekan **Transfer Project**. Tidak ada tombol batal, tapi bisa dipindah balik dengan cara yang sama.
+
+Berhasil kalau di `https://supabase.com/dashboard/organizations` organisasi baru berisi `maryam-app-prod`, dan yang lama tinggal `maryam-app-dev`.
+
+Sesudahnya:
+- Tidak ada yang perlu disambungkan ulang. Alamat, kode proyek, dan kunci production tetap. Dev, sambungan GitHub-nya, dan cadangan malam tidak tersentuh.
+- Konektor Supabase milik Claude diizinkan per organisasi, jadi kemungkinan tidak lagi menjangkau production. Biarkan begitu: isi SQL untuk production ditempel Denny sendiri di SQL Editor. Kalau diizinkan ulang ke organisasi baru, Claude bisa kehilangan dev.
+- Token untuk tombol **Production install** dibuat setelah pindah, dan dibatasi ke proyeknya, bukan ke organisasinya.
 
 ### Tombol Production install
 
