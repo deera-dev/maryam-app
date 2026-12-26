@@ -92,6 +92,12 @@ export const settingsPlaces: SettingsPlace[] = [
     about: about.supplyTypes,
   },
   {
+    id: 'dailySummary',
+    to: '/settings/daily-summary',
+    name: messages.dailySummary.title,
+    about: about.dailySummary,
+  },
+  {
     id: 'printing',
     to: '/settings/printing',
     name: messages.printing.title,

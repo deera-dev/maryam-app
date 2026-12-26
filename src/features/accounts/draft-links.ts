@@ -15,6 +15,7 @@ export const draftLinks: Record<
   (id: string, recordId: string | null) => DraftLink
 > = {
   brand_settings: () => ({ to: '/settings/brand' }),
+  daily_summary: () => ({ to: '/settings/daily-summary' }),
   profile: () => ({ to: '/account/profile' }),
   location: (id, locationId) =>
     locationId

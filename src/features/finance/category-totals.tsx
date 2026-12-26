@@ -5,8 +5,8 @@ import { formatRupiah } from '@/shared/format'
 import { joinFacts } from '@/shared/list/list-table'
 import { RowSkeleton } from '@/shared/list/row-skeleton'
 import { messages } from '@/shared/messages'
+import { AmountLine, AmountList } from '@/shared/records/amount-list'
 import { RetryMessage } from '@/shared/retry-message'
-import { AmountLine, AmountList } from './amount-list'
 import { getCashByCategory, type Period } from './cash-requests'
 
 const texts = messages.cashBalance

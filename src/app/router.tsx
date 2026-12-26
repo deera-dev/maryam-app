@@ -13,6 +13,7 @@ import { lazyPage } from './lazy-page'
 import { materialRoutes } from './material-routes'
 import { HomePage } from './navigation/home-page'
 import { MenuPage } from './navigation/menu-page'
+import { notificationRoutes } from './notification-routes'
 import { orderRoutes, printOrderRoute } from './order-routes'
 import { ErrorPage, NotFoundPage } from './pages'
 import { payrollRoutes } from './payroll-routes'
@@ -129,6 +130,7 @@ const routeTree = rootRoute.addChildren([
       ...financeRoutes,
       ...salaryRoutes,
       ...settingsRoutes,
+      ...notificationRoutes,
     ]),
     printDeliveryRoute,
     printOrderRoute,

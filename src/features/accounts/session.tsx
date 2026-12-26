@@ -10,6 +10,7 @@ import {
   useState,
 } from 'react'
 import { useClient } from '@/lib/supabase'
+import { turnOffPhone } from '@/shared/push/push-phone'
 import { forgetActivity } from './idle'
 
 type SignInNotice = 'idle'
@@ -44,6 +45,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const signOut = useCallback(
     async (nextNotice?: SignInNotice) => {
       setNotice(nextNotice ?? null)
+      if (!nextNotice) await turnOffPhone(client).catch(() => null)
       await client.auth.signOut({ scope: 'local' })
     },
     [client],

@@ -30,8 +30,8 @@ insert into private.draft_forms (form_name) values ('daily_summary');
 
 create function public.save_daily_summary(
   brand_id uuid,
-  send_time time,
   parts public.daily_summary_part[],
+  send_time time default null,
   draft_id uuid default null,
   editing_key uuid default null
 ) returns void
@@ -276,6 +276,6 @@ revoke execute on function
   private.tell_due_summaries(timestamptz)
 from public, anon;
 grant execute on function
-  public.save_daily_summary(uuid, time, public.daily_summary_part[], uuid, uuid),
+  public.save_daily_summary(uuid, public.daily_summary_part[], time, uuid, uuid),
   public.get_daily_summary(uuid, date)
 to authenticated;

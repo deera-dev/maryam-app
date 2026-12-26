@@ -14,12 +14,13 @@ test.each([[{}], [{ 'x-push-key': 'wrong' }]])(
 )
 
 test('the first round makes the keys, and the app reads only the public one', async () => {
-  runSql("delete from vault.secrets where name in ('push_public_key', 'push_private_key')")
+  runSql(
+    "delete from vault.secrets where name in ('push_public_key', 'push_private_key')",
+  )
   const pushKey = runSql(
     "select decrypted_secret from vault.decrypted_secrets where name = 'push_request_key'",
   )
-  const ask = () =>
-    fetch(address, { method: 'POST', headers: { 'x-push-key': pushKey } })
+  const ask = () => fetch(address, { method: 'POST', headers: { 'x-push-key': pushKey } })
   const response = await ask()
   expect(await response.json()).toMatchObject({ gone: 0, failed: 0 })
   const { client } = await newOwner()

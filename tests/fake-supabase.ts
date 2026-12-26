@@ -39,6 +39,7 @@ const defaults = {
     kind: Database['public']['Enums']['waiting_kind']
     amount: number
   }[],
+  unread: 0,
   signIn: { status: 200, error: '' },
   signUp: { status: 201, error: '' },
   changePassword: { status: 200, error: '' },
@@ -112,6 +113,7 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
     'POST /rest/v1/rpc/my_brands': () => [state.brands],
     'GET /rest/v1/print_offsets': () => [[]],
     'POST /rest/v1/rpc/my_waiting_work': () => [state.waiting],
+    'POST /rest/v1/rpc/count_unread_notifications': () => [state.unread],
   }
 
   vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => {

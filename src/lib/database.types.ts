@@ -9237,7 +9237,7 @@ export type Database = {
           draft_id?: string
           editing_key?: string
           parts: Database['public']['Enums']['daily_summary_part'][]
-          send_time: string
+          send_time?: string
         }
         Returns: undefined
       }

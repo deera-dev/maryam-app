@@ -1,4 +1,5 @@
 import { Link, Outlet, useLocation } from '@tanstack/react-router'
+import { BellLink } from '@/features/notifications/bell-link'
 import { cn } from '@/shared/cn'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { Icon } from '@/shared/icons/icon'
@@ -85,6 +86,9 @@ export function AppShell() {
           ))}
         </ul>
       </nav>
+      <div className="absolute top-0 right-(--gutter) flex h-16 items-center print:hidden">
+        <BellLink />
+      </div>
       <div className="pb-[calc(7rem+env(safe-area-inset-bottom))] lg:max-w-5xl lg:pb-0">
         <HeaderNoteProvider value={<SectionBar />}>
           <Outlet />

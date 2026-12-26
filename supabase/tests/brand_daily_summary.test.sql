@@ -106,21 +106,21 @@ select throws_ok($$ select tests.summary() $$, '42501', null, 'nor a visitor');
 
 select tests.sign_in_as('admin_a');
 select lives_ok(
-  $$ select public.save_daily_summary(tests.id('brand', 'a'), '19:30', '{sales,cash}') $$, 'an admin sets the time and the content'
+  $$ select public.save_daily_summary(tests.id('brand', 'a'), '{sales,cash}', '19:30') $$, 'an admin sets the time and the content'
 );
 select is(tests.summary(), '{sales 1 400000}', 'only the chosen parts are shown');
 select throws_ok(
-  $$ select public.save_daily_summary(tests.id('brand', 'a'), '19:30', '{}') $$, '23514', null, 'a summary needs something in it'
+  $$ select public.save_daily_summary(tests.id('brand', 'a'), '{}', '19:30') $$, '23514', null, 'a summary needs something in it'
 );
 select lives_ok(
-  $$ select public.save_daily_summary(tests.id('brand', 'a'), null, '{sales}') $$, 'it can be turned off'
+  $$ select public.save_daily_summary(tests.id('brand', 'a'), '{sales}') $$, 'it can be turned off'
 );
 select throws_ok(
-  $$ select public.save_daily_summary(tests.id('brand', 'b'), '19:30', '{sales}') $$, '42501', null, 'not for another brand'
+  $$ select public.save_daily_summary(tests.id('brand', 'b'), '{sales}', '19:30') $$, '42501', null, 'not for another brand'
 );
 select tests.sign_in_as('finance_a_b');
 select throws_ok(
-  $$ select public.save_daily_summary(tests.id('brand', 'a'), '19:30', '{sales}') $$, '42501', null, 'and not by finance'
+  $$ select public.save_daily_summary(tests.id('brand', 'a'), '{sales}', '19:30') $$, '42501', null, 'and not by finance'
 );
 select is(
   (select daily_notification_time from public.brand_settings where brand_id = tests.id('brand', 'b')), '20:00'::time,

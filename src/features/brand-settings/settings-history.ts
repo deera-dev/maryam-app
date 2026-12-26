@@ -3,7 +3,14 @@ import { messages } from '@/shared/messages'
 
 const texts = messages.settings
 const brand = messages.brandSettings
+const summary = messages.dailySummary
+const partNames: Record<string, string> = summary.parts
 const idleTimes: Record<string, string> = brand.idleChoices
+
+function nameParts(value: unknown) {
+  const parts = Array.isArray(value) ? value : []
+  return parts.map((part) => partNames[part] ?? String(part)).join(', ')
+}
 
 export const settingsHistoryTables: HistoryTables = {
   brands: {
@@ -24,6 +31,11 @@ export const settingsHistoryTables: HistoryTables = {
         show: (value) => idleTimes[String(value)] ?? String(value),
       },
       pay_day: { label: messages.salary.payDay },
+      daily_notification_time: {
+        label: summary.time,
+        show: (value) => String(value).slice(0, 5).replace(':', '.'),
+      },
+      daily_summary_parts: { label: summary.chosenParts, show: nameParts },
     },
   },
   document_prefixes: {

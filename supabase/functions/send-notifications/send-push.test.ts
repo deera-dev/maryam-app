@@ -85,7 +85,9 @@ it('signs the message with the key of the app', async () => {
   const signed = new Headers(send.mock.calls[0]?.[1].headers).get('authorization') ?? ''
   const [, token = '', key = ''] = /^vapid t=(.+), k=(.+)$/.exec(signed) ?? []
   expect(key).toBe(publicKey)
-  const claims = JSON.parse(Buffer.from(token.split('.')[1] ?? '', 'base64url').toString())
+  const claims = JSON.parse(
+    Buffer.from(token.split('.')[1] ?? '', 'base64url').toString(),
+  )
   expect(claims).toMatchObject({ aud: 'https://fcm.googleapis.com', sub: sender })
 })
 
