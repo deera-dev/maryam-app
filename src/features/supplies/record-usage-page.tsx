@@ -1,20 +1,26 @@
+import { useQuery } from '@tanstack/react-query'
 import { useNavigate, useSearch } from '@tanstack/react-router'
-import { useRef } from 'react'
-import { type AppClient, useClient } from '@/lib/supabase'
+import { useMemo, useRef, useState } from 'react'
+import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
-import { DraftForm, type DraftKey } from '@/shared/drafts/draft-form'
-import { today } from '@/shared/format'
+import { DraftForm } from '@/shared/drafts/draft-form'
+import { writeRows } from '@/shared/entry-table/entry-rows'
+import { formatNumber, today } from '@/shared/format'
+import { Loading } from '@/shared/loading'
 import { messages } from '@/shared/messages'
 import { NewRecordPage } from '@/shared/records/new-record-page'
+import { RetryMessage } from '@/shared/retry-message'
+import { type UsageDirectory, usageDirectory } from './usage-directory'
 import { UsageFields } from './usage-fields'
-import { type UsageOutput, usageRules } from './used-supplies'
+import { loadUsageChoices, recordModelSupplies } from './usage-requests'
+import { readUsages } from './usage-rows'
+import { usageRules } from './usage-rules'
 
 const texts = messages.supplyUsage
 
 const labels = {
-  product_model_id: messages.cutting.code,
+  rows: texts.supplies,
   used_on: texts.date,
-  usages: texts.supplies,
   note: messages.purchase.noteShort,
 }
 
@@ -27,58 +33,80 @@ export function RecordUsagePage() {
       listPage={{ to: '/supplies' }}
       listTitle={messages.supply.title}
     >
-      {(draftId) => <UsageForm draftId={draftId} />}
+      {(draftId) => <OpenUsage draftId={draftId} />}
     </NewRecordPage>
   )
 }
 
-function UsageForm({ draftId }: { draftId: string | undefined }) {
+type OpenUsageProps = { draftId: string | undefined }
+
+function OpenUsage({ draftId }: OpenUsageProps) {
+  const client = useClient()
+  const { brand } = useCurrentStaff()
+  const choices = useQuery({
+    queryKey: ['supplies', 'usage-choices', brand.id],
+    queryFn: () => loadUsageChoices(client, brand.id),
+  })
+  const directory = useMemo(
+    () => choices.data && usageDirectory(choices.data),
+    [choices.data],
+  )
+  if (directory) return <UsageForm draftId={draftId} directory={directory} />
+  if (!choices.isError) return <Loading />
+  return <RetryMessage error={choices.error} onRetry={() => choices.refetch()} />
+}
+
+function UsageForm({
+  draftId,
+  directory,
+}: OpenUsageProps & { directory: UsageDirectory }) {
   const client = useClient()
   const navigate = useNavigate()
   const { brand } = useCurrentStaff()
-  const usedModel = useRef('')
+  const [saveId] = useState(() => crypto.randomUUID())
+  const usedModels = useRef<string[]>([])
+  const rules = useMemo(() => usageRules(directory), [directory])
   const { model = '' }: { model?: string } = useSearch({ strict: false })
+  const asked = directory.models.choices.find(({ id }) => id === model)
 
   return (
     <DraftForm
       target={{ brandId: brand.id, formName: 'supply_usage', recordId: null }}
       draftId={draftId}
-      rules={usageRules}
+      rules={rules}
       labels={labels}
-      duplicate={{ field: 'usages', message: texts.alreadySaved }}
+      isWide
+      duplicate={{ field: 'rows', message: texts.alreadySaved }}
       load={async () => ({
-        product_model_id: model,
+        rows: asked ? writeRows([{ model: asked.label }]) : '',
         used_on: today(),
-        usages: '[]',
         note: '',
       })}
       save={async (values, draft) => {
-        await recordSupplyUsages(client, brand.id, values, draft)
-        usedModel.current = values.product_model_id
+        await recordModelSupplies(
+          client,
+          { brand_id: brand.id, save_id: saveId },
+          values,
+          draft,
+        )
+        usedModels.current = values.rows.map(({ product_model_id }) => product_model_id)
       }}
-      onSaved={() =>
-        navigate({
-          to: '/products/$modelId',
-          params: { modelId: usedModel.current },
-          replace: true,
-        })
-      }
+      onSaved={() => {
+        const [modelId = '', ...others] = new Set(usedModels.current)
+        return others.length > 0
+          ? navigate({ to: '/products/costs', replace: true })
+          : navigate({ to: '/products/$modelId', params: { modelId }, replace: true })
+      }}
+      total={(form) => (
+        <span className="title break-words text-2xl">
+          {texts.count.replace(
+            '{amount}',
+            formatNumber(readUsages(form.watch('rows'), directory).models),
+          )}
+        </span>
+      )}
     >
-      {(form) => <UsageFields form={form} />}
+      {(form) => <UsageFields form={form} directory={directory} />}
     </DraftForm>
   )
-}
-
-async function recordSupplyUsages(
-  client: AppClient,
-  brandId: string,
-  values: UsageOutput,
-  draft: DraftKey,
-) {
-  const { error } = await client.rpc('record_supply_usages', {
-    ...values,
-    brand_id: brandId,
-    ...draft,
-  })
-  if (error) throw error
 }
