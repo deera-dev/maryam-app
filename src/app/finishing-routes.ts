@@ -70,6 +70,14 @@ export const finishingRoutes = [
   }),
   createRoute({
     getParentRoute: () => shellRoute,
+    path: '/finishing/batches/waiting',
+    component: lazyPage(
+      () => import('@/features/finishing/waiting-batch-page'),
+      'WaitingBatchPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
     path: '/finishing/batches/$batchId',
     component: lazyPage(() => import('@/features/finishing/batch-page'), 'BatchPage'),
   }),

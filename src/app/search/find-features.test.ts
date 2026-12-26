@@ -79,6 +79,7 @@ const reachedElsewhere = [
   /^\/settings\/.+\/(new|order)$/,
   /^\/stock\/(counts\/models|past-models)\/new$/,
   /^\/print\/sewing-cards$/,
+  /^\/(deliveries|finishing\/batches)\/waiting$/,
 ]
 
 it('knows every page of the app', () => {

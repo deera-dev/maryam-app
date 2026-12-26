@@ -6,11 +6,13 @@ import { DraftForm } from '@/shared/drafts/draft-form'
 import { messages } from '@/shared/messages'
 import { RoleOnly } from '@/shared/records/role-only'
 import { ScreenMessage } from '@/shared/screen-message'
+import { matchSent } from '@/shared/stock/received-amounts'
+import { piecesOf, ReceiveBar } from '@/shared/stock/received-goods'
 import { formatPieces } from '@/shared/stock/stock-lines'
 import { locationKeepers } from '@/shared/stock/stock-roles'
 import { addPieces } from '@/shared/stock/typed-pieces'
 import { type Delivery, receiveGoods } from './delivery-requests'
-import { describeRoute } from './describe-delivery'
+import { describeRoute, sentModels } from './describe-delivery'
 import { DeliveryLink, OpenedDelivery } from './opened-delivery'
 import { ReceiveFields } from './receive-fields'
 import { receiveRules } from './receive-rules'
@@ -42,6 +44,7 @@ function ReceiveForm({ delivery }: { delivery: Delivery }) {
   const [rules] = useState(() =>
     receiveRules(delivery.models.flatMap(({ items }) => items)),
   )
+  const models = sentModels(delivery.models)
 
   return (
     <DraftForm
@@ -52,7 +55,8 @@ function ReceiveForm({ delivery }: { delivery: Delivery }) {
       }}
       rules={rules}
       labels={{ received: texts.goods, reasons: messages.void.reason }}
-      load={async () => ({ received: '{}', reasons: '{}' })}
+      describe={{ received: (typed) => formatPieces(addPieces(typed)) }}
+      load={async () => ({ received: matchSent(piecesOf(models)), reasons: '{}' })}
       save={(lines, draft) => receiveGoods(client, delivery.id, lines, draft)}
       onSaved={() =>
         navigate({
@@ -61,10 +65,8 @@ function ReceiveForm({ delivery }: { delivery: Delivery }) {
           replace: true,
         })
       }
-      total={(form) => (
-        <span className="title text-2xl">
-          {formatPieces(addPieces(form.watch('received')))}
-        </span>
+      bar={({ watch }, pending) => (
+        <ReceiveBar models={models} value={watch('received')} pending={pending} />
       )}
     >
       {(form) => <ReceiveFields form={form} models={delivery.models} />}

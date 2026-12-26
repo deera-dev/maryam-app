@@ -75,15 +75,10 @@ test('finished goods go to the warehouse and into stock', async ({ page }, testI
   giveRole(subdomain, 'distribution')
   await page.goto('/')
   await page.getByText('serahan ke gudang belum diterima').click()
-  await page
-    .getByRole('table', { name: 'Serahan ke gudang' })
-    .getByRole('link', { name: /W-001-WLF/ })
-    .click()
-  await page.getByRole('link', { name: 'Terima dari finishing' }).click()
-  await page.getByRole('button', { name: 'Semua sesuai' }).click()
+  await expect(page.getByRole('button', { name: 'Semua sesuai' })).toBeVisible()
   await page.getByRole('main').getByRole('textbox').first().fill('9')
   await expectToFit(page, testInfo, 'finishing-receive')
-  await page.getByRole('button', { name: 'Simpan' }).click()
+  await page.getByRole('button', { name: 'Terima, 1 beda' }).click()
   await expect(page.getByRole('list', { name: 'Kembali ke finishing' })).toContainText(
     '1 pcs',
   )

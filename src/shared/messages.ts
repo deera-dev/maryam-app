@@ -2074,8 +2074,8 @@ export const messages = {
     fillEverything: 'Isi semua kode dengan yang ada',
     receive: 'Terima dari finishing',
     receiveHint:
-      'Hitung barangnya, lalu isi jumlahnya. Isi 0 kalau tidak ada. Yang kurang tetap tercatat di finishing.',
-    allMatch: 'Semua sesuai',
+      'Jumlahnya sudah diisi sesuai serahan. Hitung barangnya, lalu tekan kodenya kalau ada yang beda. Yang kurang tetap tercatat di finishing.',
+    ship: 'Kirim ke toko',
     handedAmount: 'Diserahkan {amount}',
     checkTooMany:
       'Tidak bisa lebih dari yang diserahkan. Minta finishing mencatat ulang.',
@@ -2906,6 +2906,13 @@ export const messages = {
     checkReason: 'Pilih alasan untuk setiap selisih.',
     checkNote: 'Tulis alasannya kalau memilih Lainnya.',
   },
+  receiving: {
+    allMatch: 'Semua sesuai',
+    receiveDiffering: 'Terima, {amount} beda',
+    differing: '{amount} beda',
+    receive: 'Terima',
+    receiveNamed: 'Terima {name}',
+  },
   delivery: {
     title: 'Surat jalan',
     send: 'Kirim barang',
@@ -2913,9 +2920,11 @@ export const messages = {
     to: 'Ke',
     checkPlaces: 'Pilih tujuan yang beda dari asalnya.',
     pickOrigin: 'Pilih lokasi asalnya dulu, lalu pilih barangnya.',
+    nothingLeft: 'Barang dari serahan ini sudah tidak ada di stok.',
     addModel: 'Tambah kode model',
     available: 'Ada {amount}',
     onlyHas: 'Hanya ada {amount}',
+    moreThanStock: 'Ada yang melebihi stok',
     sendAll: 'Isi semua yang ada',
     sendEverything: 'Isi semua kode dengan yang ada',
     empty: 'Belum ada surat jalan.',
@@ -2935,8 +2944,8 @@ export const messages = {
     },
     goods: 'Isi kiriman',
     receive: 'Terima kiriman',
-    receiveHint: 'Hitung barang yang datang, lalu isi jumlahnya. Isi 0 kalau tidak ada.',
-    allMatch: 'Semua sesuai surat jalan',
+    receiveHint:
+      'Jumlahnya sudah diisi sesuai surat jalan. Hitung barangnya, lalu tekan kodenya kalau ada yang beda.',
     sentAmount: 'Dikirim {amount}',
     checkReceived: 'Isi jumlah semua barangnya dengan angka, tanpa koma.',
     cannotReceive:

@@ -7,12 +7,14 @@ import { DraftForm } from '@/shared/drafts/draft-form'
 import { messages } from '@/shared/messages'
 import { BackLink, RoleOnly } from '@/shared/records/role-only'
 import { ScreenMessage } from '@/shared/screen-message'
+import { matchSent } from '@/shared/stock/received-amounts'
+import { piecesOf, ReceiveBar, ReceivedGoods } from '@/shared/stock/received-goods'
 import { formatPieces } from '@/shared/stock/stock-lines'
 import { addPieces, filledPieces } from '@/shared/stock/typed-pieces'
 import { type Batch, type BatchItem, receiveBatch } from './batch-requests'
+import { sentModels } from './describe-batch'
 import { batchReceivers } from './finishing-roles'
 import { OpenedBatch } from './opened-batch'
-import { ReceivedPieces } from './received-pieces'
 
 const texts = messages.finishingBatch
 
@@ -74,13 +76,15 @@ function ReceiveForm({ batch }: { batch: Batch }) {
   const navigate = useNavigate()
   const { brand } = useCurrentStaff()
   const [rules] = useState(() => receivedRules(batch.items))
+  const models = sentModels(batch.items)
 
   return (
     <DraftForm
       target={{ brandId: brand.id, formName: 'receive_finishing', recordId: batch.id }}
       rules={rules}
       labels={{ received: messages.delivery.goods }}
-      load={async () => ({ received: '{}' })}
+      describe={{ received: (typed) => formatPieces(addPieces(typed)) }}
+      load={async () => ({ received: matchSent(piecesOf(models)) })}
       save={({ received }, draft) => receiveBatch(client, batch.id, received, draft)}
       onSaved={() =>
         navigate({
@@ -89,15 +93,15 @@ function ReceiveForm({ batch }: { batch: Batch }) {
           replace: true,
         })
       }
-      total={(form) => (
-        <span className="title text-2xl">
-          {formatPieces(addPieces(form.watch('received')))}
-        </span>
+      bar={({ watch }, pending) => (
+        <ReceiveBar models={models} value={watch('received')} pending={pending} />
       )}
     >
       {({ watch, setValue, formState }) => (
-        <ReceivedPieces
-          items={batch.items}
+        <ReceivedGoods
+          models={models}
+          hint={texts.receiveHint}
+          sentText={texts.handedAmount}
           value={watch('received')}
           error={formState.errors.received?.message}
           onChange={(received) =>

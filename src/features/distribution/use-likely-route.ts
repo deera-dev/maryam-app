@@ -20,7 +20,7 @@ export function useLikelyRoute() {
   const findOwn = () => queryClient.ensureQueryData(ownLocationsQuery(client, brand.id))
 
   return {
-    async findRoute(): Promise<Route> {
+    async findRoute(startsAt = ''): Promise<Route> {
       const keepsAll = holdsRole(brand, ['distribution'])
       const [locations, own] = await Promise.all([
         queryClient
@@ -29,9 +29,10 @@ export function useLikelyRoute() {
         keepsAll ? noPlaces() : findOwn().catch(noPlaces),
       ])
       const choices = inUse(locations)
-      const from = origin.likelyChoice(
-        choices.filter(({ value }) => keepsAll || own.includes(value)),
-      )
+      const kept = choices.filter(({ value }) => keepsAll || own.includes(value))
+      const from = kept.some(({ value }) => value === startsAt)
+        ? startsAt
+        : origin.likelyChoice(kept)
       const to = destination.likelyChoice(choices.filter(({ value }) => value !== from))
       return { from_location_id: from, to_location_id: to }
     },

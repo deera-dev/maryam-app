@@ -236,6 +236,40 @@ export function addCut(subdomain: string) {
   `)
 }
 
+export function addWaitingBatch(subdomain: string, codes: number) {
+  addCut(subdomain)
+  runSql(`
+    with first as (
+      select models.* from public.product_models as models
+      join public.brands on brands.id = models.brand_id and brands.subdomain = '${subdomain}'
+    ), more as (
+      insert into public.product_models (
+        brand_id, fiscal_period_id, cutter_id, sequence_number, main_fabric_id, short_code, code, cut_on
+      )
+      select
+        brand_id, fiscal_period_id, cutter_id, place, main_fabric_id, short_code,
+        'W-' || lpad(place::text, 3, '0') || '-WLF', cut_on
+      from first cross join generate_series(2, ${codes}) as place
+      returning id, brand_id, main_fabric_id
+    )
+    insert into public.cutting_results (brand_id, product_model_id, fabric_colorway_id, size_id, quantity)
+    select more.brand_id, more.id, colorways.id, sizes.id, 10
+    from more
+    join public.fabric_colorways as colorways on colorways.fabric_id = more.main_fabric_id
+    join public.sizes on sizes.brand_id = more.brand_id;
+    with batch as (
+      insert into public.finishing_batches (brand_id, location_id, document_number)
+      select locations.brand_id, locations.id, 'SF-2612-9001' from public.locations
+      join public.brands on brands.id = locations.brand_id and brands.subdomain = '${subdomain}'
+      where locations.kind = 'finished_goods_warehouse'
+      returning id, brand_id
+    )
+    insert into public.finishing_batch_items (brand_id, finishing_batch_id, product_item_id, quantity)
+    select batch.brand_id, batch.id, items.id, 10
+    from batch join public.product_items as items on items.brand_id = batch.brand_id
+  `)
+}
+
 export function addGoodsForSale(subdomain: string) {
   addCut(subdomain)
   runSql(`

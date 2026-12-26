@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { X } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import { useClient } from '@/lib/supabase'
 import { formatNumber } from '@/shared/format'
 import { Loading } from '@/shared/loading'
@@ -9,10 +9,11 @@ import { getModelCode } from '@/shared/product-models/model-queries'
 import { RetryMessage } from '@/shared/retry-message'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
+import { CodeAmounts } from './code-amounts'
 import { groupByColor } from './group-by-color'
 import { PiecesGroup } from './pieces-group'
 import type { ModelItem } from './stock-queries'
-import { readTypedPieces } from './typed-pieces'
+import { countPieces, readTypedPieces } from './typed-pieces'
 
 const texts = messages.delivery
 
@@ -56,17 +57,21 @@ export function GoodsByModel(props: GoodsByModelProps) {
 
   return (
     <div className="flex w-full min-w-0 flex-col gap-5">
-      {Object.entries(typed).map(([modelId, pieces]) => (
-        <ModelGoods
-          key={modelId}
-          modelId={modelId}
-          itemsQuery={itemsQuery(modelId)}
-          fillText={fillText}
-          typed={pieces}
-          onChange={(next) => write({ ...typed, [modelId]: next })}
-          onRemove={() => remove(modelId)}
-        />
-      ))}
+      {Object.keys(typed).length > 0 ? (
+        <div className="panel flex flex-col px-4">
+          {Object.entries(typed).map(([modelId, pieces]) => (
+            <ModelGoods
+              key={modelId}
+              modelId={modelId}
+              itemsQuery={itemsQuery(modelId)}
+              fillText={fillText}
+              typed={pieces}
+              onChange={(next) => write({ ...typed, [modelId]: next })}
+              onRemove={() => remove(modelId)}
+            />
+          ))}
+        </div>
+      ) : null}
       {Object.keys(typed).length > 1 ? (
         <Button
           variant="outline"
@@ -85,6 +90,10 @@ export function GoodsByModel(props: GoodsByModelProps) {
       })}
     </div>
   )
+}
+
+function addAmounts(typed: Record<string, string>) {
+  return Object.values(typed).reduce((sum, amount) => sum + (countPieces(amount) || 0), 0)
 }
 
 function everythingLeft(items: { id: string; quantity: number }[]) {
@@ -113,7 +122,10 @@ function ModelGoods(props: ModelGoodsProps) {
   })
   const items = useQuery(itemsQuery)
   const code = model.data?.code ?? messages.cutting.code
+  const [isEmpty] = useState(Object.values(typed).every((amount) => amount === ''))
   const kept = (items.data ?? []).filter(({ id, quantity }) => quantity > 0 || typed[id])
+  const available = kept.reduce((sum, { quantity }) => sum + quantity, 0)
+  const isOver = kept.some(({ id, quantity }) => Number(typed[id]) > quantity)
 
   function hintOf(itemId: string, quantity: number) {
     const amount = formatNumber(quantity)
@@ -123,11 +135,15 @@ function ModelGoods(props: ModelGoodsProps) {
   }
 
   return (
-    <section
-      aria-label={code}
-      className="flex min-w-0 flex-col items-start gap-4 border-t pt-5"
+    <CodeAmounts
+      code={code}
+      detail={
+        items.data ? texts.available.replace('{amount}', formatNumber(available)) : ''
+      }
+      error={isOver ? texts.moreThanStock : undefined}
+      total={addAmounts(typed)}
+      isOpenAtFirst={isEmpty}
     >
-      <h2 className="title max-w-full break-words text-2xl">{code}</h2>
       {items.isError && !items.data ? (
         <RetryMessage error={items.error} onRetry={() => items.refetch()} />
       ) : null}
@@ -158,6 +174,6 @@ function ModelGoods(props: ModelGoodsProps) {
           {messages.cutting.removeFabric.replace('{name}', code)}
         </Button>
       </span>
-    </section>
+    </CodeAmounts>
   )
 }

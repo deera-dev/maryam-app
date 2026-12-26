@@ -2,7 +2,7 @@ import { useClient } from '@/lib/supabase'
 import { messages } from '@/shared/messages'
 import { GoodsByModel } from '@/shared/stock/goods-by-model'
 import { StockModelPicker } from '@/shared/stock/stock-model-picker'
-import { listModelItems } from '@/shared/stock/stock-queries'
+import { modelItemsQuery } from '@/shared/stock/stock-queries'
 
 const texts = messages.delivery
 
@@ -19,10 +19,7 @@ export function SentModels({ originId, value, error, onChange }: SentModelsProps
     <GoodsByModel
       value={value}
       onChange={onChange}
-      itemsQuery={(modelId) => ({
-        queryKey: ['stock', 'items', modelId, originId],
-        queryFn: () => listModelItems(client, modelId, originId),
-      })}
+      itemsQuery={(modelId) => modelItemsQuery(client, modelId, originId)}
       fillText={texts.sendAll}
       fillAllText={texts.sendEverything}
     >

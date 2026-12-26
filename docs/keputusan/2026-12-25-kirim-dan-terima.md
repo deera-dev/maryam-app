@@ -6,7 +6,7 @@ Menerapkan PRD 4.11, bagian kirim ke toko. Pesanan wilayah dan online belum dibu
 
 - Pengirim memilih asal, tujuan, dan jumlah per warna dan ukuran. Setelah disimpan, stok asal langsung berkurang dan surat jalan terbit dengan nomor SJ.
 - Selama belum diterima, barangnya tidak ada di stok mana pun. Jumlahnya tampil di halaman stok kode itu sebagai sedang dikirim, dan surat jalannya berstatus Dikirim.
-- Penerima mengisi jumlah yang benar-benar datang. Yang masuk ke stok tujuan jumlah itu, bukan jumlah di surat jalan.
+- Penerima mengisi jumlah yang benar-benar datang. Sejak 26 Des 2026 isiannya sudah terisi sesuai surat jalan dan diubah kalau beda: `2026-12-26-terima-lalu-kirim.md`. Yang masuk ke stok tujuan jumlah itu, bukan jumlah di surat jalan.
 - Kiriman bisa dibatalkan selama belum diterima, dan barangnya kembali ke stok asal. Setelah diterima, barang dikembalikan dengan kiriman baru.
 - Lokasi yang masih menunggu atau mengirim barang tidak bisa diarsipkan.
 

@@ -33,6 +33,7 @@ export function PiecesGroup(props: PiecesGroupProps) {
             inputMode="numeric"
             autoComplete="off"
             value={typed[size.id] ?? ''}
+            onFocus={({ target }) => target.select()}
             onChange={({ target }) => onChange({ ...typed, [size.id]: target.value })}
           />
         ))}

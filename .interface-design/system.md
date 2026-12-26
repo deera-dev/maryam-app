@@ -90,6 +90,7 @@ Patokan Denny: aplikasi ini untuk memudahkan dan mempercepat pekerjaan. Tujuh at
 - `DraftForm`: dipakai semua formulir data. Satu baris di atas untuk draf (Mulai baru, Ambil alih), `SaveBar` di bawah, lalu keterangan draf. `total` menaruh angka di dalam `SaveBar`.
 - `ListScreen`: semua daftar. Kotak cari, Filter, Urutkan, label filter, muat bertahap, dan hasil kosong sudah di dalamnya. `isGrid` menampilkannya sebagai kotak dua kolom, dipakai Produk.
 - `file` di `ListScreen` menambah tombol Unduh yang mengambil semua baris sesuai filter jadi CSV.
+- `CodeAmounts`: satu kode satu baris dengan totalnya, warna dan ukurannya dibuka dengan ditekan. Dipakai di Terima barang, Kirim barang, dan Serahkan barang.
 - `RecordRows`: daftar di dalam halaman detail, dengan alat yang sama. Dua `RecordRows` boleh ada di satu halaman.
 - `RecordTable`: tampilan tabel dari `ListScreen` dan `RecordRows`, dipasang lewat `table`. Lebar 56 rem ke atas jadi tabel biasa, di bawahnya nama satu baris penuh dan angka 2 sampai 3 kolom. Kalau angkanya cuma satu, angkanya di kanan nama.
 - `EntryTable`: isian banyak baris di dalam `DraftForm` dengan `isWide`. Mulai 1280 px jadi tabel, di bawahnya kartu bertumpuk. Jenis kolomnya pilihan, angka, teks, dan tanggal (dibaca tanggal dulu, baru bulan). `MissingPanel` untuk nama yang belum ada di daftar.

@@ -1,5 +1,7 @@
 import { formatNumber } from '@/shared/format'
+import { joinFacts } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
+import type { ReceivedModel } from '@/shared/stock/received-goods'
 import type { DeliveredModel } from './delivery-requests'
 
 const texts = messages.delivery
@@ -22,6 +24,17 @@ export function groupItems<Item extends SentItem>(items: Item[]) {
     const sizes = items.filter(({ color_name }) => color_name === name)
     return { name, sizes, sent: sizes.reduce((sum, { sent }) => sum + sent, 0) }
   })
+}
+
+export function sentModels(models: DeliveredModel[]): ReceivedModel[] {
+  return models.map(({ id, code, period_label, items }) => ({
+    id,
+    code: joinFacts([code, period_label]),
+    colors: groupItems(items).map(({ name, sizes }) => ({
+      name,
+      sizes: sizes.map(({ id, size_name, sent }) => ({ id, name: size_name, sent })),
+    })),
+  }))
 }
 
 export function describeSent(sizes: SentItem[]) {

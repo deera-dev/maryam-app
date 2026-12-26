@@ -9,11 +9,13 @@ import { messages } from '@/shared/messages'
 import { RecordRow, rowClasses } from '@/shared/records/record-row'
 import { RoleOnly } from '@/shared/records/role-only'
 import { inUse } from '@/shared/records/use-choices'
+import { ReceiveLink, ReceiveRow } from '@/shared/stock/receive-row'
+import { useReceivingPlaces } from '@/shared/stock/receiving-places'
 import { formatPieces } from '@/shared/stock/stock-lines'
 import { locationKeepers, stockReaders } from '@/shared/stock/stock-roles'
 import { useStockLocations } from '@/shared/stock/use-stock-locations'
 import { Button } from '@/shared/ui/button'
-import { listDeliveries } from './delivery-requests'
+import { type DeliveryRow, listDeliveries } from './delivery-requests'
 import { DeliveryStatus } from './delivery-status'
 import { deliveryTable } from './delivery-table'
 import { describeRoute } from './describe-delivery'
@@ -32,6 +34,15 @@ function DeliveryList() {
   const client = useClient()
   const { brand } = useCurrentStaff()
   const locations = inUse(useStockLocations().data)
+  const places = useReceivingPlaces()
+
+  const receive = ({ id, status, to_name, document_number }: DeliveryRow) =>
+    status === 'sent' && places.includes(to_name) ? (
+      <ReceiveLink
+        name={document_number}
+        page={{ to: '/deliveries/$deliveryId/receive', params: { deliveryId: id } }}
+      />
+    ) : null
 
   return (
     <ListScreen
@@ -54,7 +65,7 @@ function DeliveryList() {
       queryKey={['stock', 'deliveries', brand.id]}
       loadPage={(page) => listDeliveries(client, brand.id, page)}
       empty={texts.empty}
-      table={deliveryTable}
+      table={{ ...deliveryTable, action: receive }}
       action={
         holdsRole(brand, locationKeepers) ? (
           <Button asChild className="sm:self-start">
@@ -67,24 +78,26 @@ function DeliveryList() {
       }
     >
       {(row) => (
-        <Link
-          to="/deliveries/$deliveryId"
-          params={{ deliveryId: row.id }}
-          className={rowClasses}
-        >
-          <RecordRow
-            name={describeRoute(row)}
-            detail={[
-              row.document_number,
-              formatPieces(row.quantity),
-              formatDayAndTime(row.created_at),
-              row.created_by_name,
-            ]
-              .filter(Boolean)
-              .join(' · ')}
-            badge={<DeliveryStatus status={row.status} />}
-          />
-        </Link>
+        <ReceiveRow action={receive(row)}>
+          <Link
+            to="/deliveries/$deliveryId"
+            params={{ deliveryId: row.id }}
+            className={rowClasses}
+          >
+            <RecordRow
+              name={describeRoute(row)}
+              detail={[
+                row.document_number,
+                formatPieces(row.quantity),
+                formatDayAndTime(row.created_at),
+                row.created_by_name,
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+              badge={<DeliveryStatus status={row.status} />}
+            />
+          </Link>
+        </ReceiveRow>
       )}
     </ListScreen>
   )
