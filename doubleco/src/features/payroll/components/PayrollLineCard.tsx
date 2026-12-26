@@ -405,7 +405,7 @@ export function PayrollLineCard({
           )}
           {line.additions.map((addition) => (
             <div
-              key={addition.id}
+              key={`${addition.id} ${addition.notes}`}
               className="flex items-center gap-3 rounded-2xl border px-4 py-2"
             >
               <span className="min-w-0 flex-1 truncate">

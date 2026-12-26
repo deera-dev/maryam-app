@@ -176,7 +176,7 @@ export function PayrollPage({ payOn }: { payOn: string | null }) {
     data && (
       <PayrollLineCard
         line={line}
-        isLocked={isLocked}
+        isLocked={isLocked || line.isLocked}
         payOn={data.payOn}
         currentPayOn={data.currentPayOn}
         onEditRepayment={() => setDialog({ kind: 'repayment', line })}

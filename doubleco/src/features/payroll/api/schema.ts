@@ -20,6 +20,8 @@ export const payrollLineSchema = z.object({
   transferAmount: z.number(),
   advanceBalance: z.number(),
   status: z.enum(['draft', 'paid']),
+  /** Closed for this person, while others of the same week may still be open. */
+  isLocked: z.boolean().default(false),
   paidAt: z.string().nullable(),
   pieces: z.number(),
   cards: z.array(

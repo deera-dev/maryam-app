@@ -99,8 +99,9 @@ Sampai di sini aplikasinya sudah hidup, tapi kosong. Tidak ada biaya, jadi boleh
 | 16 | Cadangan malam dan foto pindah ke production: ulangi **Menyalakan cadangan malam** di runbook untuk Supabase prod, dengan bucket baru dan kata sandi berkas baru. Isi environment `backup` di GitHub diganti, bukan ditambah, jadi sejak itu dev tidak dicadangkan | Denny | Gratis sampai 10 GB, lalu sekitar $7 per TB sebulan | **Actions**, **Nightly backup**, **Run workflow** hijau semua |
 | 17 | Uji pulihkan dengan tangan sekali, dari berkas langkah 16 | Denny | Gratis | Tertulis "Restored. All ... tables have the same rows." |
 | 18 | Pantau dari luar dengan UptimeRobot, alamat `https://maryam.bynamed.com` | Denny | Gratis | Email percobaannya masuk |
-| 19 | Hari percobaan di `maryam-dev.bynamed.com`: 2 sampai 3 staf asli mencoba tugasnya sendiri tanpa diajari, dengan HP Android, printer struk, printer label, dan notifikasi yang asli | Denny dan staf | - | Setiap tugas selesai tanpa ditolong. Yang macet dibetulkan dulu |
+| 19 | Hari percobaan di `maryam-dev.bynamed.com`, dan di `doubleco-coba.bynamed.com` untuk pengguna Doubleco: 2 sampai 3 staf asli mencoba tugasnya sendiri tanpa diajari, dengan HP Android, printer struk, printer label, dan notifikasi yang asli | Denny dan staf | - | Setiap tugas selesai tanpa ditolong. Yang macet dibetulkan dulu |
 | 20 | Di production: isi toko, rekening dan laci kas, nama staf, tukang potong, dan harga | Denny dan om | - | Setiap toko punya laci kas, setiap staf bisa masuk |
+| 21 | Siapkan **Layar Doubleco di production** di bawah | Denny | Gratis | Semua baris di tabelnya sudah dicek |
 
 Percobaannya di dev, bukan di production, karena catatan di production tidak bisa dihapus.
 
@@ -108,15 +109,29 @@ Setelah langkah 16, pasang yang terbaru dulu dengan **Rilis berikutnya** di bawa
 
 ### Bagian 3, hari dipakai
 
-Pilih awal minggu yang tidak ramai, tepat setelah gajian Sabtu.
+Pilih awal minggu yang tidak ramai, tepat setelah gajian Sabtu. Pengguna Doubleco tetap memakai layar yang sama, yang berganti cuma alamat dan databasenya. Database Doubleco yang lama tidak disentuh dan disimpan sebagai cadangan.
 
 | No | Langkah | Siapa | Cara ceknya |
 |---|---|---|---|
-| 21 | Kunci gajian minggu itu di Doubleco, lalu berhenti mencatat di sana. Jangan hapus apa pun di Doubleco | Denny | Minggunya tertulis terkunci |
-| 22 | Unduh salinan terbaru dari Doubleco, lalu masukkan lewat `/settings/doubleco`: **Cek dulu**, baru **Pindahkan sekarang**. Lanjut foto sampel WO dan nomor rekening penjahit. Langkahnya di runbook | Denny | **Cek dulu** tidak menemukan masalah, dan jumlahnya sama dengan Doubleco |
-| 23 | Isi saldo awal dari hitungan fisik, boleh ditempel dari Excel: kas (**Keuangan**, **Isi saldo awal**), barang jadi (**Produk**, **Stok awal**), bahan (**Bahan**, **Stok awal**), alat (**Alat**, **Stok awal**), dan sisa utang supplier (**Keuangan**, **Tempo supplier**, **Catat utang lama**). Harga kain atau alat yang belum tahu dikosongkan dulu, lalu diisi lewat **Isi harga** | Om dan staf | Saldo dan stok di aplikasi sama dengan hitungan |
-| 24 | Jalankan cadangan sekali lagi: **Actions**, **Nightly backup**, **Run workflow** | Denny | Hijau semua |
-| 25 | Mulai mencatat di Maryam. Minggu pertama kas ditutup tiap hari dan stok beberapa model dicek acak | Semua | Tidak ada selisih yang tidak bisa dijelaskan |
+| 22 | Kunci gajian Sabtu itu di Doubleco yang lama, lalu tandai semuanya dibayar. Semua orang berhenti mencatat sampai langkah 26. Jangan hapus apa pun di sana | Denny | Minggunya tertulis terkunci, dan semua penjahit tertulis dibayar |
+| 23 | Unduh salinan terbaru dari Doubleco, lalu masukkan lewat `/settings/doubleco`: **Cek dulu**, baru **Pindahkan sekarang**. Lanjut foto sampel WO dan nomor rekening penjahit. Langkahnya di runbook | Denny | **Cek dulu** tidak menemukan masalah, dan jumlah kartu, sisa kasbon, dan gajian terakhirnya sama dengan Doubleco |
+| 24 | Isi saldo awal dari hitungan fisik, boleh ditempel dari Excel: kas (**Keuangan**, **Isi saldo awal**), barang jadi (**Produk**, **Stok awal**), bahan (**Bahan**, **Stok awal**), alat (**Alat**, **Stok awal**), dan sisa utang supplier (**Keuangan**, **Tempo supplier**, **Catat utang lama**). Harga kain atau alat yang belum tahu dikosongkan dulu, lalu diisi lewat **Isi harga** | Om dan staf | Saldo dan stok di aplikasi sama dengan hitungan |
+| 25 | Jalankan cadangan sekali lagi: **Actions**, **Nightly backup**, **Run workflow** | Denny | Hijau semua |
+| 26 | Pengguna Doubleco membuka alamat barunya dan masuk dengan akun Maryam. Coba satu kartu lama: scan, lalu lihat datanya | Denny dan pengguna Doubleco | Kartunya ketemu, dan tidak ada tanda UJI COBA |
+| 27 | Mulai mencatat, di Doubleco dengan alamat baru atau di Maryam. Minggu pertama kas ditutup tiap hari dan stok beberapa model dicek acak | Semua | Tidak ada selisih yang tidak bisa dijelaskan |
+
+### Layar Doubleco di production
+
+Layar Doubleco yang dipakai sekarang tetap jalan sampai hari pindah. Yang disiapkan di sini adalah layar yang sama, memakai database production Maryam. Boleh disiapkan jauh hari, asal alamatnya belum dibagikan.
+
+| No | Langkah | Siapa | Cara ceknya |
+|---|---|---|---|
+| A | Buat versi production layar Doubleco lewat PR: tanpa tanda UJI COBA, dan hanya bisa dibangun dari branch `main`. Salinan uji coba tetap ada untuk dev | Claude, setelah Denny minta | Tanda UJI COBA hilang di versi ini saja |
+| B | Tentukan alamatnya, misalnya `doubleco.bynamed.com` **[Default]**. Jangan pakai alamat Doubleco yang sekarang, supaya yang lama tetap bisa dibuka | Denny | Alamatnya belum dipakai yang lain |
+| C | Buat Worker baru untuk branch `main`, seperti **Menyambungkan pertama kali**. Perintah build `pnpm build:doubleco`, kunci `sb_publishable_` dari Supabase prod. Perintah deploy dan nama Worker mengikuti PR di langkah A | Denny | Alamatnya terbuka dan menampilkan halaman masuk |
+| D | Buat akun Maryam untuk tiap pengguna Doubleco. Kode aktivasi dan akun lama tidak berlaku. Peran jahit dan potong cukup untuk kerja harian. Tarif, ukuran, tukang potong, CMT, dan upah khusus butuh admin | Denny atau om | Tiap orang sudah bisa masuk sekali |
+| E | Isi minimal satu rekening atau kas di **Pengaturan**. Tanpa itu gajian tidak bisa ditandai dibayar | Denny | Pilihan kas muncul saat menandai dibayar |
+| F | Atur ulang printer label di komputer yang dipakai, karena pilihannya tersimpan per alamat | Pengguna Doubleco | Satu label contoh tercetak pas |
 
 ### Kalau gagal
 
@@ -125,7 +140,7 @@ Pilih awal minggu yang tidak ramai, tepat setelah gajian Sabtu.
 | Layar rusak setelah versi baru | Cloudflare, Worker `maryam-app-prod`, **Deployments**, pilih versi sebelumnya, **Rollback**. Databasenya tetap, karena migrasi selalu menerima aplikasi versi sebelumnya |
 | Migrasi gagal | Berkas yang gagal tidak terpasang sama sekali. Jangan merge ke `main`. Perbaiki lewat PR baru, lalu pasang lagi |
 | Data rusak | Pulihkan cadangan ke proyek baru yang kosong, lihat runbook **Memulihkan data asli**. Yang lama jangan ditimpa |
-| Hari pertama kacau | Kembali ke Doubleco dan catatan lama. Datanya masih utuh karena tidak ada yang dihapus. Yang sudah telanjur dicatat di Maryam disalin dari menu **Unduh**. Batasnya sampai gajian Sabtu pertama: setelah itu lebih aman membetulkan Maryam daripada pindah balik |
+| Hari pertama kacau | Pengguna Doubleco kembali ke alamat lama, staf lain ke catatan lama. Datanya masih utuh sampai gajian terakhir karena tidak ada yang dihapus. Yang sudah telanjur dicatat hari itu, dari layar Doubleco baru atau dari Maryam, diunduh dari Maryam lewat **Unduh**, lalu diketik ulang di Doubleco lama. Umumkan satu alamat saja, supaya tidak ada yang mencatat di dua database. Batasnya sampai gajian Sabtu pertama: setelah itu lebih aman membetulkan Maryam daripada pindah balik |
 
 ### Rilis berikutnya
 

@@ -43,6 +43,7 @@ export const payrollActions: Actions = {
     async ({ lineId, payOn, amount: repayment, confirmed }) => {
       const line = (await listLines(payOn)).lines.find((open) => open.line_id === lineId)
       if (!line) throw new Rejection('PAYROLL_LINE_NOT_FOUND')
+      if (line.wage_payment_id) throw new Rejection('PAYROLL_LOCKED')
       const transfer = line.transfer_amount + line.repayment - repayment
       confirmFirst(transfer < 0 ? [negativeTransfer(line, transfer)] : [], confirmed)
       await run(
