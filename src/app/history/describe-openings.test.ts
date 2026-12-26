@@ -35,3 +35,29 @@ it('opens the page of an old debt, and the list for a debt from a purchase', () 
     to: '/finance/debts',
   })
 })
+
+it('still knows what was voided', () => {
+  const change = (source_table: string, record_id: string, first_data: object) =>
+    titleOf(
+      describeSave(
+        savedOnce({
+          entries: [
+            savedEntry({
+              source_table,
+              record_id,
+              action: 'void',
+              before_data: { voided_at: null },
+              after_data: { voided_at: '2026-12-26T07:20:00Z' },
+              first_data: { ...first_data },
+            }),
+          ],
+          names,
+        }),
+      ),
+    )
+  expect(change('purchases', 'opening', { payment: 'opening' })).toBe(
+    'Stok awal SA-2612-0001',
+  )
+  expect(change('purchases', 'opening', { payment: 'credit' })).toMatch(/^Pembelian/)
+  expect(change('payables', 'debt', { source_type: null })).toBe('Utang lama NK-12')
+})

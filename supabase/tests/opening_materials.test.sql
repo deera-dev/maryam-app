@@ -2,7 +2,7 @@ begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
 \ir fixtures/reports.psql
-select plan(56);
+select plan(57);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'opening_material', 'SA');
@@ -215,6 +215,12 @@ select isnt_empty(
 select is(tests.money_moved(), 0::bigint, 'still no money has moved');
 
 select public.void_purchase(tests.id('opening', 'added'), 'Counted twice');
+select is(
+  (select max(value -> 'first_data' ->> 'payment')
+   from public.list_history(tests.id('brand', 'a'), only_actions => '{void}'), jsonb_array_elements(entries)
+   where value ->> 'source_table' = 'purchases' and value ->> 'action' = 'void'),
+  'opening', 'the whole history still knows it as opening stock'
+);
 select is(tests.openings('fabric', 'crepe'), '{}', 'a voided one leaves the list');
 select is((select sum(remaining) from public.get_fabric_stock(tests.id('fabric', 'new'))), 0::numeric, 'and the stock');
 select throws_ok($$ select tests.price('added', tests.lot_of('added', 'white'), 1) $$, 'PC002', null, 'it takes no more prices');
