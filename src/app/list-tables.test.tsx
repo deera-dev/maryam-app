@@ -6,6 +6,7 @@ import { openSewing } from '../../tests/fake-sewing'
 import { openStock } from '../../tests/fake-stock'
 import { openCounts } from '../../tests/fake-stock-counts'
 import { openApp } from '../../tests/fake-supabase'
+import { openWorkOrders } from '../../tests/fake-work-orders'
 import { tableShown } from '../../tests/table-shown'
 
 const master = { id: 'one', name: 'Nama contoh', archived_at: null }
@@ -42,6 +43,17 @@ const lists: [string, () => unknown, Record<string, string>][] = [
       Tanggal: '24 Des 2026',
       'Dicatat oleh': 'Rina',
       'Jumlah (Rp)': '+3.000',
+    },
+  ],
+  [
+    'Kartu WO',
+    () => openWorkOrders('/cutting/orders'),
+    {
+      'Tanggal WO': '24 Des 2026',
+      'Tukang potong': 'Wawan',
+      'Kode pola': 'POLA-7',
+      Ukuran: 'Midi',
+      'Dibanding sampel': 'Ada perubahan',
     },
   ],
   [

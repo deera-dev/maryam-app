@@ -43,6 +43,7 @@ Mode terang lembut: kain pink muda, tulisan merah tua, dan satu tombol utama ros
 - `field-border`: garis isian, supaya terlihat di layar yang redup.
 - `foreground`, `muted-foreground`, `destructive`, `border`.
 - `paper`: putih di kedua mode, untuk kode yang dipindai, struk, dan foto produk.
+- `paper-changed` dan `paper-same`: merah dan biru di kartu WO cetak, sama di kedua mode.
 
 Kelas kain ada di `src/app/satin.css`, dan warna latarnya hanya benar kalau dipasang bersama kelasnya:
 

@@ -5,6 +5,7 @@ import { ChoiceField } from '@/shared/records/choice-field'
 import { useChoices } from '@/shared/records/use-choices'
 import { FormField } from '@/shared/ui/form-field'
 import { TextAreaField } from '@/shared/ui/text-area-field'
+import type { WorkOrder } from '@/shared/work-orders/work-order-queries'
 import { FabricsField } from './fabrics-field'
 import { ModelCodeFields } from './model-code-fields'
 import { ResultsField } from './results-field'
@@ -12,7 +13,9 @@ import { type CuttingForm, useCuttingPreview } from './use-cutting-preview'
 
 const texts = messages.cutting
 
-export function CuttingFields({ form }: { form: CuttingForm }) {
+type CuttingFieldsProps = { form: CuttingForm; order: WorkOrder | undefined }
+
+export function CuttingFields({ form, order }: CuttingFieldsProps) {
   const { register, control, watch, formState } = form
   const { errors } = formState
   const cutters = useChoices('cutters')
@@ -21,13 +24,15 @@ export function CuttingFields({ form }: { form: CuttingForm }) {
 
   return (
     <>
-      <ChoiceField
-        table="cutters"
-        label={messages.cutter.title}
-        {...(cutters.data && !hasCutters ? { hint: texts.noCutters } : {})}
-        control={control}
-        name="cutter_id"
-      />
+      {order ? null : (
+        <ChoiceField
+          table="cutters"
+          label={messages.cutter.title}
+          {...(cutters.data && !hasCutters ? { hint: texts.noCutters } : {})}
+          control={control}
+          name="cutter_id"
+        />
+      )}
       <FormField
         label={texts.date}
         type="date"
@@ -56,13 +61,14 @@ export function CuttingFields({ form }: { form: CuttingForm }) {
               <ResultsField
                 fabrics={watch('fabrics')}
                 mainFabricId={preview.fabric_id ?? ''}
+                sizeIds={order?.sizes.map(({ id }) => id)}
                 value={field.value}
                 error={fieldState.error?.message}
                 onChange={field.onChange}
               />
             )}
           />
-          <ModelCodeFields form={form} preview={preview} />
+          {order ? null : <ModelCodeFields form={form} preview={preview} />}
         </>
       ) : null}
       <TextAreaField

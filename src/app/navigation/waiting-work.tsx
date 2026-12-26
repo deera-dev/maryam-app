@@ -21,6 +21,7 @@ const waitingPages: Record<WaitingKind, { page: PageId; status?: string }> = {
   stock_count: { page: 'stockCounts', status: 'open' },
   incoming_delivery: { page: 'deliveries', status: 'sent' },
   delivery_difference: { page: 'deliveries', status: 'difference' },
+  uncut_work_order: { page: 'workOrders', status: 'uncut' },
 }
 
 function linkTo(kind: WaitingKind): Pick<LinkProps, 'to' | 'search'> {
