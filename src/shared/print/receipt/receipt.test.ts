@@ -10,7 +10,12 @@ import { receiptJob } from './receipt-job'
 import { centeredLines, pairLines, toPlainText, wrapText } from './receipt-lines'
 
 const makePrinter = () =>
-  createBluetoothPrinter({ storageKey: 'test', unknownCode: 'unknown', awayCode: 'away' })
+  createBluetoothPrinter({
+    storageKey: 'test',
+    unknownCode: 'unknown',
+    awayCode: 'away',
+    onChange: vi.fn(),
+  })
 const bytes = Uint8Array.from([1, 2, 3])
 
 beforeEach(() => localStorage.clear())
@@ -109,7 +114,18 @@ it('waits for an answer now and then, so a slow printer keeps up', async () => {
   offerBluetooth(async () => device)
   await makePrinter().send(new Uint8Array(180 * 9))
   expect(received).toHaveLength(9)
-  expect(writer.writeValueWithResponse).toHaveBeenCalledTimes(1)
+  expect(writer.writeValueWithResponse).toHaveBeenCalledTimes(2)
+})
+
+it('starts a fresh connection for the next receipt', async () => {
+  vi.useFakeTimers()
+  const { device, gatt } = fakePrinter()
+  offerBluetooth(async () => device)
+  await makePrinter().send(bytes, { staysOpen: false })
+  expect(gatt.connected).toBe(true)
+  await vi.advanceTimersByTimeAsync(1_500)
+  expect(gatt.connected).toBe(false)
+  vi.useRealTimers()
 })
 
 it('refuses a device without a printer inside', async () => {

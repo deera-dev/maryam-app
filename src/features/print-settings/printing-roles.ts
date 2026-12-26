@@ -9,3 +9,4 @@ export const directPrintingStaff: StaffRole[] = [
 ]
 export const shiftingStaff: StaffRole[] = ['sewing']
 export const printingStaff: StaffRole[] = [...directPrintingStaff, ...receiptStaff]
+export const labelStaff: StaffRole[] = ['sewing', 'cutting', 'fabric_warehouse']

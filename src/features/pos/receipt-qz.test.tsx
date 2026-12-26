@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import type { UserEvent } from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { receiptPrinter } from '@/shared/print/receipt/receipt-printer'
+import { thermalPrinter } from '@/shared/print/thermal-printer'
 import {
   fakePrinter,
   offerBluetooth,
@@ -30,8 +30,9 @@ beforeEach(() => {
   Object.assign(state, { isRunning: true, isConnected: false })
   print.mockClear()
 })
-afterEach(() => {
+afterEach(async () => {
   removeBluetooth()
+  await thermalPrinter.forget()
   vi.restoreAllMocks()
 })
 
@@ -65,7 +66,7 @@ it('uses the connected Bluetooth printer while QZ Tray is away', async () => {
   state.isRunning = false
   const { printed, device } = fakePrinter({ service: '000018f0' })
   offerBluetooth(async () => device)
-  await receiptPrinter.choose()
+  await thermalPrinter.chooseNearby()
   const { user } = openSales('/sales/sale/return')
   await returnOne(user)
   await waitFor(() => expect(printed()).toContain('RT-2612-0001'))

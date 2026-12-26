@@ -143,12 +143,22 @@ Printernya boleh lewat kabel USB atau Bluetooth, asal memakai perintah ESC/POS.
 
 Pilihannya hanya untuk laptop dan browser itu. Kalau QZ Tray sedang mati, jalankan lagi lalu tekan **Cetak struk** di halaman penjualannya.
 
-## Printer struk Bluetooth
-Printernya harus mendukung Bluetooth BLE dan perintah ESC/POS. Dipakai dari Chrome di HP Android.
-1. Nyalakan printer dan Bluetooth HP. Jangan disambungkan lewat pengaturan Bluetooth HP, cukup lewat aplikasi.
-2. Di aplikasi: **Cari**, ketik "printer", buka **Printer**. Pilih lebar kertas, tekan **Sambungkan printer**, lalu pilih printernya.
-3. Contoh struknya tampil di layar yang sama, mengikuti lebar kertas. Tekan **Cetak contoh struk**. Garis putus-putusnya harus pas satu baris dari tepi ke tepi. Kalau turun ke baris kedua, pilih 58 mm. Kalau hanya sebagian, pilih 80 mm.
-4. Jual satu barang. Struknya keluar sendiri.
+## Printer struk dan label di HP Android
+Satu printer thermal bisa dipakai untuk dua kertas: label 40 x 30 mm dan struk 80 mm. Aplikasinya bicara lewat dua jalan, dan memilih sendiri mana yang cocok:
+- **Bluetooth klasik:** printernya diingat, jadi cukup dipilih sekali. Butuh Chrome 138 atau lebih baru, dan printernya sudah dipasangkan di pengaturan Bluetooth HP.
+- **Bluetooth BLE:** cadangan untuk printer yang tidak punya Bluetooth klasik. Chrome tidak mengingatnya, jadi dipilih lagi setiap aplikasi dibuka.
 
-Kalau printernya tidak muncul di daftar: matikan dan nyalakan lagi, dekatkan, dan pastikan tidak sedang tersambung ke HP lain. Kalau tetap tidak ada, kemungkinan printernya Bluetooth lama tanpa BLE, dan tidak bisa dipakai dari browser.
-Kalau aplikasinya bilang alatnya bukan printer struk yang dikenal, catat merek dan modelnya, lalu minta developer menambah kode layanannya di `src/shared/print/bluetooth-writer.ts`.
+Tes pertama:
+1. Cek versi Chrome: titik tiga, **Setelan**, **Tentang Chrome**. Harus 138 atau lebih.
+2. Nyalakan printer, pasang kertas struk. Kalau printernya punya mode label dan struk, pilih struk.
+3. Di pengaturan Bluetooth HP, pasangkan printernya. PIN biasanya 0000 atau 1234. Kalau muncul dua nama, pilih yang tidak berakhiran LE atau BLE.
+4. Di aplikasi: **Cari**, ketik "printer", buka **Printer**. Pastikan lebar kertasnya 80 mm, tekan **Pilih printer**, lalu pilih printernya.
+5. Baca keterangannya. "Diingat di alat ini" artinya lewat Bluetooth klasik. "Harus dipilih lagi setiap aplikasi dibuka" artinya lewat BLE.
+6. Tekan **Cetak contoh struk**. Kalau yang keluar huruf acak, kertas kosong, atau tidak keluar apa-apa, pilih **Cara 2**, lalu cetak lagi. Cara 1 untuk printer struk (ESC/POS), Cara 2 untuk printer label (TSPL).
+7. Garis putus-putusnya harus pas satu baris dari tepi ke tepi. Kalau turun ke baris kedua, pilih 58 mm. Kalau hanya sebagian, pilih 80 mm.
+8. Tutup Maryam sampai hilang dari daftar aplikasi, buka lagi, lalu jual satu barang. Struknya harus keluar tanpa memilih printer.
+9. Matikan printernya, lalu jual satu barang. Harus muncul "belum keluar". Nyalakan lagi, tekan **Cetak lagi**.
+10. Ganti ke kertas label dan cetak satu label, lalu jual satu barang. Aplikasinya harus minta kertas struk dulu, bukan mencetak di label.
+
+Kalau printernya tidak muncul di **Pilih printer**: tutup daftarnya, lalu tekan **Cari di sekitar**. Kalau tetap tidak ada, matikan dan nyalakan lagi, dekatkan, dan pastikan tidak sedang tersambung ke HP lain.
+Kalau aplikasinya bilang alatnya bukan printer yang dikenal, catat merek dan modelnya, lalu minta developer menambah kode layanannya di `src/shared/print/bluetooth-writer.ts`.

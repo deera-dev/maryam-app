@@ -36,8 +36,8 @@ Tutup kas harian:
 - Kasir mengetik jumlah uangnya dulu. Baru setelah itu tampil seharusnya berapa dan dari mana asalnya: penjualan tunai, uang kembali retur, dan lainnya. Owner menandai selisih yang sudah dicek.
 
 Struk:
-- Di HP Android lewat Web Bluetooth ke printer ESC/POS, dan printernya wajib mendukung Bluetooth BLE. Di laptop lewat QZ Tray, printernya cukup dipilih sekali.
-- Lebar 58 atau 80 mm mengikuti printer yang dibeli **[Menunggu om]**. Dua-duanya sudah bisa, dipilih per HP di Pengaturan, Printer.
+- Di HP Android lewat Bluetooth klasik (Web Serial, Chrome 138 ke atas), dan printernya cukup dipilih sekali. Printer yang hanya punya BLE tetap bisa, tapi dipilih lagi tiap aplikasi dibuka. Perintah ESC/POS dan TSPL dua-duanya didukung. Di laptop lewat QZ Tray, printernya cukup dipilih sekali.
+- Kertas toko 80 mm (Denny, 26 Des 2026). Lebar 58 mm juga bisa, dipilih per HP di Pengaturan, Printer.
 - Wajib dites di HP Android dan printer asli sebelum hari dipakai.
 
 Jangan pernah menulis atau menjanjikan kasir yang jalan tanpa internet. Aplikasi butuh internet.

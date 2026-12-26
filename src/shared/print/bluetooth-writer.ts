@@ -29,7 +29,9 @@ export async function writeInParts(writer: Writer, data: Uint8Array) {
   let parts = 0
   while (sent < data.length) {
     const part = data.slice(sent, sent + size)
-    const waits = write && (!writeWithoutResponse || (parts + 1) % partsPerAnswer === 0)
+    const isLast = sent + part.length >= data.length
+    const isCheck = isLast || (parts + 1) % partsPerAnswer === 0
+    const waits = write && (!writeWithoutResponse || isCheck)
     try {
       await (waits
         ? writer.writeValueWithResponse(part)

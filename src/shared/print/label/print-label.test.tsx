@@ -60,7 +60,7 @@ it('explains a device that is not a label printer', async () => {
   offerBluetooth(async () => device)
   const { user, sheet } = await openLabel()
   await user.click(sheet.getByRole('button', { name: 'Cetak 1 label' }))
-  expect(await sheet.findByText(/bukan printer label/)).toBeVisible()
+  expect(await sheet.findByText(/bukan printer yang dikenal/)).toBeVisible()
 })
 
 it('stays quiet when nobody picks a printer', async () => {

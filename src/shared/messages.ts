@@ -2545,8 +2545,23 @@ export const messages = {
     saveShift: 'Simpan geseran',
     shiftSaved: 'Geseran disimpan',
   },
+  thermalPrinter: {
+    title: 'Printer Bluetooth',
+    about: 'Satu printer untuk struk dan label.',
+    choose: 'Pilih printer',
+    change: 'Ganti printer',
+    forget: 'Lepas printer',
+    none: 'Belum ada printer.',
+    remembered: 'Printer siap, dan diingat di alat ini.',
+    forgetful: 'Printer siap. Yang ini harus dipilih lagi setiap aplikasi dibuka.',
+    notListed:
+      'Printernya tidak ada di daftar? Pasangkan dulu di pengaturan Bluetooth alat ini, lalu pilih lagi. Kalau tetap tidak ada, cari di sekitar.',
+    nearby: 'Cari di sekitar',
+  },
   label: {
     title: 'Cetak label',
+    paperFirst:
+      'Pasang kertas label 40 × 30 mm dulu. Printernya terakhir dipakai untuk struk.',
     open: 'Cetak label',
     preview: 'Label {code}',
     copies: 'Jumlah label',
@@ -3267,7 +3282,7 @@ export const messages = {
     title: 'Struk',
     of: 'Struk {number}',
     print: 'Cetak struk',
-    see: 'Lihat struk',
+    printAgain: 'Cetak lagi',
     otherWay: 'Cara cetak lain',
     printer: 'Printer struk',
     about:
@@ -3277,13 +3292,12 @@ export const messages = {
       'Butuh aplikasi QZ Tray yang sedang jalan di komputer ini. Printernya cukup dipilih sekali.',
     findOnComputer: 'Cari printer di komputer ini',
     notOnComputer: 'Tidak dipakai',
-    bluetooth: 'Printer Bluetooth',
-    bluetoothAbout: 'Untuk HP Android. Printernya dipilih lagi setiap aplikasi dibuka.',
-    connect: 'Sambungkan printer',
     connectNow: 'Sambungkan printer struk',
-    change: 'Ganti printer',
-    connected: 'Printer struk siap',
-    notConnected: 'Printer struk belum tersambung',
+    language: 'Cara cetak',
+    languages: { escpos: 'Cara 1', tspl: 'Cara 2' },
+    languageHint:
+      'Kalau yang keluar huruf acak, kertas kosong, atau tidak keluar apa-apa, pilih cara yang satunya, lalu cetak contohnya lagi.',
+    paperFirst: 'Pasang kertas struk dulu. Printernya terakhir dipakai untuk label.',
     width: 'Lebar kertas',
     widths: { '58': '58 mm', '80': '80 mm' },
     printTest: 'Cetak contoh struk',
@@ -3917,10 +3931,9 @@ export const messages = {
     notPayday: 'Upah dikunci untuk hari Sabtu, paling jauh Sabtu minggu ini.',
     overWage: 'Potongan kasbonnya lebih dari upah minggu ini.',
     noBluetooth: 'Browser ini tidak bisa Bluetooth. Pakai Chrome di HP Android.',
-    notALabelPrinter: 'Alat ini bukan printer label yang dikenal. Pilih yang lain.',
-    notAReceiptPrinter: 'Alat ini bukan printer struk yang dikenal. Pilih yang lain.',
-    receiptPrinterAway: 'Printer belum tersambung. Nyalakan printer, lalu coba lagi.',
-    labelPrinterAway: 'Printernya tidak menjawab. Nyalakan dan dekatkan, lalu coba lagi.',
+    notAPrinter: 'Alat ini bukan printer yang dikenal. Pilih yang lain.',
+    printerAway:
+      'Printernya tidak menjawab. Nyalakan dan dekatkan ke alat ini, lalu cetak lagi.',
     qzRefused:
       'Printer di komputer ini belum mau mencetak. Cek printernya dan izin di QZ Tray, lalu coba lagi.',
     qzAway:

@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import type { UserEvent } from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { receiptPrinter } from '@/shared/print/receipt/receipt-printer'
+import { thermalPrinter } from '@/shared/print/thermal-printer'
 import {
   fakePrinter,
   offerBluetooth,
@@ -31,9 +31,11 @@ async function sellOne(user: UserEvent) {
 beforeEach(() => {
   fakeCanvas()
   localStorage.setItem('maryam-receipt-printer', 'printer')
+  localStorage.setItem('maryam-receipt-width', '58')
 })
-afterEach(() => {
+afterEach(async () => {
   removeBluetooth()
+  await thermalPrinter.forget()
   vi.restoreAllMocks()
 })
 
@@ -52,16 +54,19 @@ it('prints by itself after paying, once the printer is connected', async () => {
   expect(request).toHaveBeenCalledTimes(1)
 })
 
-it('offers the receipt when the printer went away before paying', async () => {
-  const { request } = setUpPrinter()
-  await receiptPrinter.choose()
+it('says that a receipt did not come out, and prints it again on one tap', async () => {
+  const { gatt, printed } = setUpPrinter()
+  await thermalPrinter.chooseNearby()
+  const connect = gatt.connect
   turnOffPrinters()
   const { user } = openSales('/sales/new')
   await sellOne(user)
   expect(await screen.findByText('Struk ST-2612-0001 belum keluar')).toBeInTheDocument()
-  expect(request).toHaveBeenCalledTimes(1)
-  await user.click(screen.getByRole('button', { name: 'Lihat struk' }))
-  expect(await screen.findByRole('article', { name: 'Struk ST-2612-0001' })).toBeVisible()
+  expect(screen.getByText(/Printernya tidak menjawab/)).toBeInTheDocument()
+  gatt.connect = connect
+  await user.click(screen.getByRole('button', { name: 'Cetak lagi' }))
+  expect(await screen.findByText('Struk dikirim ke printer')).toBeInTheDocument()
+  expect(printed()).toContain('ST-2612-0001')
 })
 
 it('prints an earlier sale again, and explains a printer that is not one', async () => {
@@ -69,7 +74,7 @@ it('prints an earlier sale again, and explains a printer that is not one', async
   const { user } = openSales('/sales/sale')
   request.mockResolvedValueOnce(fakePrinter({ service: 'none' }).device)
   await user.click(await screen.findByRole('button', { name: 'Cetak struk' }))
-  expect(await screen.findByText(/bukan printer struk/)).toBeVisible()
+  expect(await screen.findByText(/bukan printer yang dikenal/)).toBeVisible()
   await user.click(screen.getByRole('button', { name: 'Cetak struk' }))
   expect(await screen.findByText('Struk dikirim ke printer')).toBeVisible()
   expect(printed()).toContain('Kembalian                100.000')
@@ -97,11 +102,11 @@ it('lets a cashier connect a printer, choose the paper and print a test', async 
   await waitFor(() => expect(sample().style.width).toBe('58mm'))
   await user.click(section.getByLabelText('80 mm'))
   expect(sample().style.width).toBe('80mm')
-  await user.click(section.getByRole('button', { name: /^(Sambungkan|Ganti) printer$/ }))
+  await user.click(section.getByRole('button', { name: 'Pilih printer' }))
   await user.click(await section.findByRole('button', { name: 'Cetak contoh struk' }))
   await waitFor(() => expect(printed()).toContain(`${'-'.repeat(48)}\n`))
   expect(printed()).toContain('CONTOH')
-  expect(section.getByRole('status')).toHaveTextContent('Printer struk siap')
+  expect(section.getByRole('status')).toHaveTextContent(/harus dipilih lagi/)
 })
 
 it('says when this browser has no Bluetooth', async () => {
@@ -113,7 +118,7 @@ it('says when this browser has no Bluetooth', async () => {
 
 it('prints the receipt of a return by itself, and again from its page', async () => {
   const { printed, received } = setUpPrinter()
-  await receiptPrinter.choose()
+  await thermalPrinter.chooseNearby()
   const { user } = openSales('/sales/sale/return')
   await user.click(await screen.findByRole('button', { name: 'Tambah 4 · Merah' }))
   await user.click(screen.getByRole('button', { name: 'Simpan' }))
@@ -123,7 +128,7 @@ it('prints the receipt of a return by itself, and again from its page', async ()
   expect(screen.getByRole('article', { name: 'Struk RT-2612-0001' })).toBeVisible()
   received.length = 0
   await user.click(screen.getByRole('button', { name: 'Cetak struk' }))
-  await waitFor(() => expect(printed()).toContain('RT-2612-0001'))
+  await waitFor(() => expect(printed()).toContain('RT-2612-0001'), { timeout: 3_000 })
   await user.click(screen.getByRole('link', { name: 'Cara cetak lain' }))
   expect(await screen.findByRole('article', { name: 'Struk RT-2612-0001' })).toBeVisible()
   expect(screen.getByRole('link', { name: 'RT-2612-0001' })).toHaveAttribute(
