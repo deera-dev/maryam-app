@@ -25,6 +25,9 @@ export function sourcePage(
   if (source_type === 'sale') {
     return { to: '/sales/$saleId', params: { saleId: source_id } }
   }
+  if (source_type === 'sales_return') {
+    return { to: '/sales/returns/$returnId', params: { returnId: source_id } }
+  }
   return null
 }
 

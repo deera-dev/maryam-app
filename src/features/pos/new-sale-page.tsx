@@ -3,16 +3,14 @@ import { useState } from 'react'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { DraftForm } from '@/shared/drafts/draft-form'
-import { LoadingPage } from '@/shared/loading'
 import { messages } from '@/shared/messages'
 import { NewRecordPage } from '@/shared/records/new-record-page'
-import { RetryMessage } from '@/shared/retry-message'
 import { SaleFields } from './sale-fields'
 import { recordSale } from './sale-requests'
 import { saleStaff } from './sale-roles'
 import { saleRules } from './sale-rules'
 import { SellingBar } from './selling-bar'
-import { useSellingStores } from './use-stores'
+import { SellingStores, type Stores } from './selling-stores'
 
 const texts = messages.sale
 
@@ -36,27 +34,18 @@ export function NewSalePage() {
       listTitle={texts.title}
       roles={saleStaff}
     >
-      {(draftId) => <NewSale draftId={draftId} />}
+      {(draftId) => (
+        <SellingStores>
+          {(stores) => <SaleForm draftId={draftId} stores={stores} />}
+        </SellingStores>
+      )}
     </NewRecordPage>
   )
 }
 
-function NewSale({ draftId }: { draftId: string | undefined }) {
-  const stores = useSellingStores()
-  if (!stores.isLoaded) {
-    return stores.error ? (
-      <RetryMessage error={stores.error} onRetry={() => stores.refetch()} />
-    ) : (
-      <LoadingPage />
-    )
-  }
-  if (stores.choices.length === 0) return <p>{messages.location.noneKept}</p>
-  return <SaleForm draftId={draftId} stores={stores} />
-}
-
 type SaleFormProps = {
   draftId: string | undefined
-  stores: ReturnType<typeof useSellingStores>
+  stores: Stores
 }
 
 function SaleForm({ draftId, stores }: SaleFormProps) {

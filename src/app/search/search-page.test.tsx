@@ -48,6 +48,7 @@ it('starts from the bar at the bottom, ready to type, with the daily pages', asy
   expect(await namesIn('list', 'Sering dipakai')).toEqual([
     'Jual',
     'Penjualan',
+    'Tutup kas',
     'Surat jalan',
     'Produk',
     'Stok opname',

@@ -1,6 +1,7 @@
 import { formatNumber, formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { formatPieces } from '@/shared/stock/stock-lines'
+import { GoodsList } from './goods-list'
 import type { SaleLine } from './sale-requests'
 
 const texts = messages.sale
@@ -13,51 +14,30 @@ function describeAmount({ unit, set_count, quantity, price }: SaleLine) {
     .replace('{price}', formatRupiah(price))
 }
 
+function describeLine({ unit, items, price, listed_price }: SaleLine) {
+  const returned = items.reduce((sum, item) => sum + item.returned, 0)
+  const colors = items.map(({ color_name, quantity }) =>
+    unit === 'color_set' ? color_name : `${color_name}: ${formatNumber(quantity)}`,
+  )
+  return [
+    colors.join(', '),
+    ...(listed_price !== null && listed_price !== price
+      ? [messages.selling.usualPrice.replace('{price}', formatRupiah(listed_price))]
+      : []),
+    ...(returned > 0 ? [texts.returned.replace('{pieces}', formatPieces(returned))] : []),
+  ]
+}
+
 export function SoldGoods({ lines }: { lines: SaleLine[] }) {
   return (
-    <section className="flex flex-col gap-2">
-      <h2 className="title text-2xl">{texts.goods}</h2>
-      <ul aria-label={texts.goods} className="panel overflow-hidden px-4">
-        {lines.map((line) => {
-          const returned = line.items.reduce((sum, item) => sum + item.returned, 0)
-          return (
-            <li
-              key={line.line_number}
-              className="flex flex-col gap-1 border-b py-3.5 last:border-b-0"
-            >
-              <span className="flex items-baseline justify-between gap-3 font-bold text-lg">
-                <span className="min-w-0 break-words">
-                  {`${line.code} ${line.size_name}`}
-                </span>
-                <span className="shrink-0">{formatRupiah(line.amount)}</span>
-              </span>
-              <span>{describeAmount(line)}</span>
-              <span className="break-words text-muted-foreground">
-                {line.items
-                  .map(({ color_name, quantity }) =>
-                    line.unit === 'color_set'
-                      ? color_name
-                      : `${color_name}: ${formatNumber(quantity)}`,
-                  )
-                  .join(', ')}
-              </span>
-              {line.listed_price !== null && line.listed_price !== line.price ? (
-                <span className="text-muted-foreground">
-                  {messages.selling.usualPrice.replace(
-                    '{price}',
-                    formatRupiah(line.listed_price),
-                  )}
-                </span>
-              ) : null}
-              {returned > 0 ? (
-                <span className="font-semibold">
-                  {texts.returned.replace('{pieces}', formatPieces(returned))}
-                </span>
-              ) : null}
-            </li>
-          )
-        })}
-      </ul>
-    </section>
+    <GoodsList
+      goods={lines.map((line) => ({
+        id: line.line_number,
+        name: `${line.code} ${line.size_name}`,
+        worth: line.amount,
+        amount: describeAmount(line),
+        facts: describeLine(line),
+      }))}
+    />
   )
 }

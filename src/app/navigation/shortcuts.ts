@@ -22,7 +22,7 @@ const roleShortcuts: Record<StaffRole, PageId[]> = {
     'workers',
   ],
   finishing: ['recordFinishingWork', 'handOverGoods', 'finishing', 'finishingWorkers'],
-  cashier: ['sell', 'sales', 'deliveries', 'products', 'stockCounts'],
+  cashier: ['sell', 'sales', 'closeDrawer', 'deliveries', 'products', 'stockCounts'],
   distribution: [
     'newOrder',
     'orders',

@@ -408,9 +408,11 @@ Alur jual:
 
 Retur:
 - **[Default]** Retur menambah stok toko dan mencatat uang kembali sebagai kas keluar. Tukar barang = retur + penjualan baru.
+- Retur dicatat dari halaman penjualannya, jadi kasir tinggal memilih barang yang kembali. Uangnya dihitung dari yang dibayar pembeli setelah diskon, lewat laci atau transfer. Setelah retur ada tombol **Jual penggantinya**.
 
 Tutup kas harian:
 - Kasir menutup kas laci tokonya di akhir hari dengan menghitung uang fisik. Aplikasi membandingkan dengan saldo laci itu dan menampilkan selisihnya. **[Default]** Selisih wajib diberi catatan dan dicatat sebagai penyesuaian kas, dan tampil di Menunggu owner. Wajib di minggu pertama setelah hari dipakai (lihat 10.4).
+- Kasir mengetik jumlah uangnya dulu. Baru setelah itu tampil seharusnya berapa dan dari mana asalnya: penjualan tunai, uang kembali retur, dan lainnya. Owner menandai selisih yang sudah dicek.
 
 Struk:
 - Web Bluetooth ke printer ESC/POS di Chrome Android. Printer wajib mendukung Bluetooth BLE.
@@ -548,8 +550,8 @@ Semua berjalan di database. Kolom uang dan modal hanya bisa dicari, difilter, at
 | 4.9 Stok | Stok opname | nomor opname, kode model | lokasi, status (berjalan, selesai, batal), ada selisih, tanggal | terbaru, jumlah selisih |
 | 4.10 Kasir | Riwayat penjualan | nomor nota, nama pembeli, kode model | toko, kasir, cara bayar (tunai, transfer, QRIS), seri atau satuan, status (lunas, ada retur, batal), tanggal | terbaru, terlama, total |
 | 4.10 Kasir | Pilih barang di kasir | kode model, warna | ukuran, warna, mode Kode atau Foto | paling laku, terbaru, kode |
-| 4.10 Kasir | Retur | nomor retur, nomor nota, kode model | toko, kasir, status (selesai, batal), tanggal | terbaru, total |
-| 4.10 Kasir | Tutup kas | nama kasir, catatan | toko, kasir, ada selisih, tanggal | terbaru, selisih |
+| 4.10 Kasir | Retur | nomor retur, nomor nota, kode model | toko, kasir, status (tercatat, batal), tanggal | terbaru, terlama, total |
+| 4.10 Kasir | Tutup kas | nama kasir, catatan | toko, kasir, status (pas, belum dicek, sudah dicek, batal), tanggal | terbaru, terlama, selisih terbesar |
 | 4.11 Distribusi | Surat jalan | nomor surat jalan, kode model | dari lokasi, ke lokasi, status (dikirim, diterima, selisih), tanggal | terbaru, terlama, nomor, pcs terbanyak |
 | 4.11 Distribusi | Pesanan | nomor pesanan, nama pemesan, kode model | jenis (wilayah, online), status (Baru, Dikemas, Dikirim, Diterima, batal), sudah dibayar atau belum, tanggal | terbaru, total |
 | 4.12 Keuangan | Kas masuk dan keluar | keterangan, nomor dokumen | akun kas (laci toko, rekening), jenis, kategori, tanggal | terbaru, jumlah |

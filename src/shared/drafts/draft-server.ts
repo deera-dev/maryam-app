@@ -58,6 +58,8 @@ export type FormName =
   | 'payable_payment'
   | 'opening_balances'
   | 'sale'
+  | 'sales_return'
+  | 'cash_closing'
   | 'store_accounts'
 export type DraftContent = Record<string, string>
 export type DraftTarget = {
