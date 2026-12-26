@@ -52,7 +52,7 @@ export function ModelContent({ model }: { model: ProductModel }) {
             <Link to="/cutting">{texts.again}</Link>
           </Button>
           <OrderOfCut modelId={model.id} />
-          {model.can_void && model.results.length > 0 ? (
+          {model.can_correct && model.results.length > 0 ? (
             <Button asChild variant="outline">
               <Link to="/products/$modelId/correct" params={{ modelId: model.id }}>
                 {texts.correct}

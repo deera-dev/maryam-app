@@ -23,6 +23,7 @@ export const waitingPages: Record<WaitingKind, WaitingPage> = {
   finishing_work: { page: 'finishing', status: 'at_finishing' },
   uncarded_cut: { to: '/sewing/cards/new' },
   uncut_work_order: { page: 'workOrders', status: 'uncut' },
+  unfilled_cut: { page: 'cutFabrics' },
   unsent_order: { page: 'orders', status: 'new,packed' },
   over_limit_order: { page: 'orders', status: 'new,packed' },
 }

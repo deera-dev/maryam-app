@@ -68,6 +68,25 @@ it('corrects only the pieces of a cut whose fabric was never recorded', async ()
   )
 })
 
+it('keeps the pieces without a color of a cut whose fabric was recorded late', async () => {
+  const { server, user } = openCorrection({
+    is_uncolored: true,
+    results: [{ id: 'wolfis-2', sizes: [{ id: 'midi', quantity: 9 }] }],
+  })
+  const wolfis = within(await screen.findByRole('group', { name: 'Wolfis' }))
+  await user.type(await wolfis.findByLabelText('3 · Merah'), '1')
+  const results = within(await screen.findByRole('region', { name: 'Hasil potong' }))
+  expect(await results.findByRole('group', { name: '2 · Putih' })).toBeVisible()
+  await user.type(screen.getByLabelText('Alasan'), 'Salah ketik')
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  await waitFor(() =>
+    expect(server.lastBody('correct_cutting')).toMatchObject({
+      usages: [{ colorway_id: 'wolfis-1' }, { colorway_id: 'wolfis-3', quantity: 21 }],
+      results: [{ colorway_id: 'wolfis-2', size_id: 'midi', quantity: 9 }],
+    }),
+  )
+})
+
 it('leaves a voided cut alone', async () => {
   openCorrection({ is_voided: true })
   expect(await screen.findByText('Potongan ini sudah dibatalkan.')).toBeVisible()

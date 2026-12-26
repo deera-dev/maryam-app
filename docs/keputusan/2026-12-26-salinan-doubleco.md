@@ -23,7 +23,7 @@ Memakai akun Maryam, nama pengguna dan kata sandi yang sama. Kode aktivasi Doubl
 | Nomor WO dan kode produk | Dibuat Maryam, misalnya W-187-VCS. Tidak diketik |
 | Kode bahan | Harus 3 huruf |
 | WO yang sudah dipotong | Terkunci, tidak bisa diubah |
-| Hasil potong | Dicatat tanpa warna dan tanpa pemakaian kain. Stok kain tidak berkurang dan HPP-nya belum lengkap |
+| Hasil potong | Dicatat tanpa warna dan tanpa pemakaian kain. Kainnya diisi gudang bahan di Maryam, sampai itu stok kain belum berkurang dan HPP-nya belum lengkap |
 | Pemeriksaan | Perbaikan dan rusak wajib pilih penyebab |
 | Cicilan kasbon | Tidak bisa lebih besar dari sisa kasbon |
 | Tandai dibayar, kasbon tunai, cicilan tunai | Mengurangi atau menambah kas, jadi butuh kas atau rekening di Pengaturan Maryam |
@@ -33,6 +33,17 @@ Memakai akun Maryam, nama pengguna dan kata sandi yang sama. Kode aktivasi Doubl
 | Produk, kode pola, warna | Tidak ditambah dari Master Data, muncul dari WO dan penerimaan bahan |
 | Tanda "sudah dicetak" | Hanya di kartu jahit |
 
-## Belum diputuskan
+## Kain untuk hasil potongnya
 
-Siapa yang mengisi kain untuk hasil potong yang dicatat dari sini. Sekarang potongannya memakai warna "Belum dicatat", dan setelah kartunya dibuat kainnya belum bisa disusulkan.
+**Kata Denny:** "Gudang bahan isi di Maryam". Layar Doubleco tidak berubah.
+
+- Potongan dari Doubleco yang belum ada kainnya muncul di Menunggu milik gudang bahan, admin, dan owner. Sekali tekan membuka **Isi kain potongan** (`/fabrics/cuts`), juga ada di menu Bahan.
+- Satu tabel untuk semua kode yang menunggu. Kain utama, kain kombinasi dari WO, dan warna yang masih ada stoknya sudah terisi, tinggal ketik yard. Yang dikosongkan tidak ikut disimpan.
+- Stok kain berkurang dari lot paling lama, sama seperti Catat potong. HPP ikut terhitung.
+- Kalau warnanya cuma satu, semua pcs dan kartu jahitnya ikut warna itu. Kalau lebih, gudang mengisi pcs tiap warna, jumlahnya harus sama dengan hasil potong. Ukuran dan kartu dibagi sebanding, karena satu ampar berisi semua ukuran **[Default]**.
+- Kalau ada kartu yang sudah diperiksa dan warnanya lebih dari satu, kainnya tetap tercatat tapi pcs-nya tetap "Belum dicatat" **[Default]**.
+- Kartu tambahan dari Doubleco setelah kainnya diisi ikut warna yang sudah ada.
+- Yang mengisi bisa membetulkan sendiri dalam 15 menit lewat Betulkan potongan. Setelah itu butuh izin Batalkan transaksi.
+- Kode lama yang dipindahkan dari Doubleco tidak ikut menunggu, karena kainnya sudah habis sebelum stok awal dihitung.
+
+Di database: kolom `product_models.is_counted_by_cards` menandai potongan yang jumlahnya mengikuti kartu. Bacaannya `list_unfilled_cuts`, simpannya `record_cut_fabrics`.

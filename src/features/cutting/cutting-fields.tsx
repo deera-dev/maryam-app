@@ -16,6 +16,7 @@ export type KnownCut = {
   modelId?: string
   sizeIds?: string[]
   colorwayIds?: string[]
+  hasFabric?: boolean
 }
 
 type CuttingFieldsProps = { form: CuttingForm; known?: KnownCut | undefined }
@@ -46,7 +47,7 @@ export function CuttingFields({ form, known }: CuttingFieldsProps) {
         error={errors.cut_on?.message}
         {...register('cut_on')}
       />
-      {known?.colorwayIds ? null : (
+      {known?.hasFabric === false ? null : (
         <Controller
           control={control}
           name="fabrics"

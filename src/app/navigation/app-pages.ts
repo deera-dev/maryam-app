@@ -73,6 +73,12 @@ export const appPages: Record<PageId, AppPage> = {
     icon: 'warehouse',
     roles: fabricReaders,
   },
+  cutFabrics: {
+    to: '/fabrics/cuts',
+    name: messages.cutFabric.title,
+    icon: 'scissors',
+    roles: fabricEditors,
+  },
   receiveFabric: {
     to: '/fabrics/receive',
     name: messages.receiveFabric.title,

@@ -20,7 +20,7 @@ Alur bahan masuk:
 3. Simpan. Setiap warna yang diterima jadi satu lot dengan kode sendiri, dalam satu nomor pembelian.
 4. Kalau tunai, kas keluar tercatat otomatis. Kalau tempo, utang tempo tercatat otomatis.
 
-Alur bahan keluar: terjadi dari cutting (4.4). Setiap baris `fabric_usages` selalu menyimpan lot asalnya.
+Alur bahan keluar: terjadi dari cutting (4.4). Setiap baris `fabric_usages` selalu menyimpan lot asalnya. Potongan yang dicatat di salinan Doubleco kainnya diisi belakangan di Isi kain potongan (`/fabrics/cuts`): `docs/keputusan/2026-12-26-salinan-doubleco.md`.
 
 Yang terlihat:
 - Sisa bahan per bahan dan per lot.

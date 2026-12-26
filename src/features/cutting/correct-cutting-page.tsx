@@ -80,7 +80,7 @@ function CorrectionForm({ cut }: { cut: RecordedCut }) {
       rules={rulesFor(cut)}
       labels={cuttingLabels}
       load={async () => toCuttingInput((await getCutting(client, cut.id)) ?? cut)}
-      save={(values, draft) => correctCutting(client, cut.id, values, draft)}
+      save={(values, draft) => correctCutting(client, cut, values, draft)}
       onSaved={async () => {
         await refreshRecords(queryClient)
         await navigate({
@@ -96,7 +96,8 @@ function CorrectionForm({ cut }: { cut: RecordedCut }) {
             form={form}
             known={{
               modelId: cut.id,
-              ...(cut.usages.length > 0
+              hasFabric: cut.usages.length > 0,
+              ...(cut.usages.length > 0 && !cut.is_uncolored
                 ? {}
                 : { colorwayIds: cut.results.map(({ id }) => id) }),
             }}

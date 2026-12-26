@@ -46,6 +46,8 @@ export const errorTexts: Record<string, string> = {
   CT006: messages.error.cutAfterSewing,
   CT007: messages.error.cardsHoldMore,
   CT008: messages.error.colorInStock,
+  CT009: messages.error.cutFabricRecorded,
+  CT010: messages.error.cutPiecesDiffer,
   WO001: messages.error.orderVoided,
   WO002: messages.error.orderCut,
   WO003: messages.workOrder.checkSizes,
