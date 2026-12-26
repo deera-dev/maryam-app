@@ -2,7 +2,7 @@ begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
 \ir fixtures/finished_goods.psql
-select plan(69);
+select plan(74);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values (tests.id('brand', 'a'), 'delivery_note', 'SJ');
 insert into public.staff_brand_roles (company_id, staff_id, brand_id, role) values
@@ -18,10 +18,10 @@ as $$
     and fabric_colorway_id = tests.id('colorway', color)
 $$;
 create function tests.line(
-  color text, quantity integer, reason text default null, note text default null, size text default 'a'
+  color text, quantity integer, reason text default null, note text default null, size text default 'a', model text default 'first'
 ) returns jsonb language sql
 as $$
-  select jsonb_build_object('product_item_id', tests.item(color, size), 'quantity', quantity, 'reason', reason, 'note', note)
+  select jsonb_build_object('product_item_id', tests.item(color, size, model), 'quantity', quantity, 'reason', reason, 'note', note)
 $$;
 create function tests.send(
   delivery text, pieces jsonb, destination text default 'a', origin text default 'warehouse', brand text default 'a'
@@ -233,6 +233,27 @@ select is_empty('select * from public.delivery_note_items', 'nor their goods');
 select is(public.count_goods_in_transit(tests.id('model', 'first')), 0, 'nor what is on its way');
 select tests.sign_in_as('admin_a');
 select throws_ok('update public.delivery_note_items set received_quantity = 1', '42501', null, 'nobody writes a note by hand');
+
+select tests.sign_in_as('sender');
+select tests.open_stock('second', 'second', jsonb_build_array(tests.goods('white', 3)));
+select tests.send('there', jsonb_build_array(tests.line('white', 3, model => 'second')));
+select tests.sign_in_as('owner');
+select throws_ok(
+  $$ select public.void_cutting(tests.id('model', 'second'), 'Wrong') $$, 'ST004', null, 'a cut on its way to a store stays'
+);
+select tests.receive('there', jsonb_build_array(tests.line('white', 3, model => 'second')));
+select throws_ok(
+  $$ select public.void_cutting(tests.id('model', 'second'), 'Wrong') $$, 'ST004', null, 'and one that arrived'
+);
+select tests.send('home', jsonb_build_array(tests.line('white', 3, model => 'second')), 'warehouse', 'a');
+select tests.receive('home', jsonb_build_array(tests.line('white', 3, model => 'second')));
+select throws_ok(
+  $$ select public.void_cutting(tests.id('model', 'second'), 'Wrong') $$, 'ST004', null, 'also once the goods are back'
+);
+select lives_ok($$ select public.void_opening_stock(tests.id('opening', 'second'), 'Wrong') $$, 'until they leave the stock');
+select lives_ok(
+  $$ select public.void_cutting(tests.id('model', 'second'), 'Wrong') $$, 'then its deliveries do not keep the cut'
+);
 
 select * from finish();
 rollback;
