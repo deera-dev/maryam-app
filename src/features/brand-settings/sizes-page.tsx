@@ -41,18 +41,18 @@ export function SizesPage() {
               rows,
             ),
         }}
+        tools={
+          <Button asChild variant="outline" size="sm">
+            <Link to="/settings/sizes/order">{texts.order}</Link>
+          </Button>
+        }
         action={
-          <div className="flex flex-wrap gap-2">
-            <Button asChild>
-              <Link to="/settings/sizes/new">
-                <Plus aria-hidden className="size-5" />
-                {texts.add}
-              </Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/settings/sizes/order">{texts.order}</Link>
-            </Button>
-          </div>
+          <Button asChild>
+            <Link to="/settings/sizes/new">
+              <Plus aria-hidden className="size-5" />
+              {texts.add}
+            </Link>
+          </Button>
         }
       >
         {(row) => (

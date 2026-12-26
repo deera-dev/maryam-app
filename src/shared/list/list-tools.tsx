@@ -20,11 +20,13 @@ export function FilterSheet<FilterId extends string>({
   onChange,
   onClear,
 }: FilterProps<FilterId> & { name: string }) {
-  const amount = filters.reduce(
-    (total, { id, isDates }) =>
-      total + (isDates ? 1 : chosen[id].length) * Number(chosen[id].length > 0),
-    0,
-  )
+  const amount = filters
+    .filter(({ isShownAbove }) => !isShownAbove)
+    .reduce(
+      (total, { id, isDates }) =>
+        total + (isDates ? 1 : chosen[id].length) * Number(chosen[id].length > 0),
+      0,
+    )
   return (
     <Sheet
       name={name}
@@ -128,7 +130,8 @@ export function ActiveFilters<FilterId extends string>({
   onChange,
   onClear,
 }: FilterProps<FilterId>) {
-  const active = filters.flatMap(({ id, options, isDates }) => {
+  const active = filters.flatMap(({ id, options, isDates, isShownAbove }) => {
+    if (isShownAbove) return []
     if (isDates) {
       const label = describeDates(chosen[id])
       return label ? [{ id, value: 'dates', label, rest: [] }] : []

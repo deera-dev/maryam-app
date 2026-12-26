@@ -91,6 +91,8 @@ it('opens this month, with the total of everything that was sold', async () => {
     '24 Des 2026Rp 600.0002 nota3 pcsDiskon Rp 10.000Ongkir masuk Rp 20.000',
   )
   expect(screen.getByText('Rp 700.000')).toBeVisible()
+  expect(screen.getByRole('combobox', { name: 'Waktu' })).toHaveValue('this_month')
+  expect(screen.queryByRole('button', { name: /^Hapus filter/ })).not.toBeInTheDocument()
   expect(asked()).toMatchObject({
     report: 'sales',
     counted_by: 'day',

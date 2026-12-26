@@ -43,18 +43,18 @@ export function TasksPage() {
               rows,
             ),
         }}
+        tools={
+          <Button asChild variant="outline" size="sm">
+            <Link to="/settings/finishing-tasks/order">{texts.order}</Link>
+          </Button>
+        }
         action={
-          <div className="flex flex-wrap gap-2">
-            <Button asChild>
-              <Link to="/settings/finishing-tasks/new">
-                <Plus aria-hidden className="size-5" />
-                {texts.add}
-              </Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/settings/finishing-tasks/order">{texts.order}</Link>
-            </Button>
-          </div>
+          <Button asChild>
+            <Link to="/settings/finishing-tasks/new">
+              <Plus aria-hidden className="size-5" />
+              {texts.add}
+            </Link>
+          </Button>
         }
       >
         {(row) => (
