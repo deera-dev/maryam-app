@@ -1,3 +1,4 @@
+import { formatDay } from '@/shared/format'
 import type { HistoryTables } from '@/shared/history/describe-history'
 import { messages } from '@/shared/messages'
 
@@ -15,7 +16,7 @@ export const staffHistoryTables: HistoryTables = {
       username: { label: messages.field.username },
       full_name: { label: text.fullName },
       phone: { label: text.phone },
-      birth_date: { label: text.birthDate },
+      birth_date: { label: text.birthDate, show: (value) => formatDay(String(value)) },
       avatar_path: { label: text.photo, show: () => text.photo },
       status: {
         label: messages.staff.statusLabel,

@@ -36,6 +36,14 @@ export const salaryHistoryTables: HistoryTables = {
       paid_on: { label: messages.payroll.paidOn, show: showDay },
       cash_account_id: { label: messages.purchase.cashAccount },
     },
+    quiet: [
+      'base',
+      'allowances',
+      'fixed_deductions',
+      'additions',
+      'deductions',
+      'balance_after',
+    ],
   },
   salary_adjustments: {
     added: adjustment.added,

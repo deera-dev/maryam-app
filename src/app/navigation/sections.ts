@@ -78,7 +78,7 @@ const sections: Record<SectionId, Section> = {
       'passwordRequests',
     ],
   },
-  settings: { icon: 'label', pages: ['settings', 'problemReports'] },
+  settings: { icon: 'label', pages: ['settings', 'history', 'problemReports'] },
 }
 
 export function menuSections(brand: StaffBrand) {

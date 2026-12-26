@@ -29,9 +29,12 @@ export const orderHistory: HistoryTables = {
       packed_at: { label: texts.packedStep, labelOnly: true },
       sent_at: { label: texts.sentStep, labelOnly: true },
       received_at: { label: texts.receivedStep, labelOnly: true },
+      allowed_at: { label: texts.allowedOver, labelOnly: true },
+      allowed_total: { label: texts.allowedTotal, show: showMoney },
       courier: { label: texts.courier },
       tracking_number: { label: texts.trackingNumber },
     },
+    quiet: ['reseller_id', 'delivery_number'],
   },
   sales_order_items: {
     added: texts.itemAdded,
@@ -57,6 +60,8 @@ export const orderHistory: HistoryTables = {
       amount: { label: texts.amount, show: showMoney },
       cash_account_id: { label: texts.paidInto },
       paid_on: { label: texts.paidOn, show: showDay },
+      order_return_id: { label: texts.fromReturn },
+      credit_id: { label: texts.moneySource, show: () => texts.movedCredit },
     },
   },
   stock_movements: {

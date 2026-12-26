@@ -21,7 +21,9 @@ export const cardHistoryTables: HistoryTables = {
       completed_on: { label: texts.completedOn, show: showDay },
       pays_on: { label: messages.payroll.week, show: showDay },
       print_count: { label: texts.printed },
+      wage_payment_id: { label: texts.onSlip, isOnlyChange: true },
     },
+    quiet: ['number', 'is_past'],
   },
   inspections: {
     added: messages.inspection.added,
@@ -42,5 +44,6 @@ export const cardHistoryTables: HistoryTables = {
         show: (value) => formatNumber(Number(value)),
       },
     },
+    quiet: ['cutting_result_id'],
   },
 }
