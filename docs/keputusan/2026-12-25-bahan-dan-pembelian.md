@@ -60,6 +60,16 @@ Sebelumnya setiap seri warna dicatat sebagai bahan sendiri dengan singkatan send
 - Di tab Riwayat, angka harga hanya tampil untuk yang punya izin Lihat modal.
 - **[Default]** Harga di draf pembelian terlihat oleh rekan gudang yang melanjutkan drafnya, supaya isian yang tertutup tidak hilang. Pilihan lain: disembunyikan. Tidak dipakai, karena yang mengetik ikut kehilangan harganya saat membuka lagi.
 
+## Harga per yard di layar, 26 Desember 2026
+
+Kata Denny: "di bahan harusnya ada harga bahan per yardnya juga".
+
+- Harga per yard, atau per panel untuk bahan panel, tampil di daftar bahan (tabel dan kartu), di halaman bahan per warna, dan di bahan masuk. Judul kolomnya menyebut satuannya.
+- Angkanya dari pembelian dan stok awal, bukan isian kedua di bahan.
+- Yang dihitung kain yang masih ada sisanya. Kalau warnanya sudah habis, yang tampil harga terakhirnya **[Default]**.
+- Kalau harganya beda, yang tampil rentangnya, misal "Rp 20.000 sampai Rp 21.500 per yard". Stok awal tanpa harga tertulis "Harga belum diisi".
+- Aturan siapa yang melihat harga tidak berubah. Yang tidak berhak tidak menerima angkanya, juga tidak tahu mana yang belum diisi, dan tidak ada urutan, pencarian, atau unduhan yang membocorkannya.
+
 ## Belum termasuk
 
 - Impor bahan dari Excel.

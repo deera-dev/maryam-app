@@ -174,8 +174,11 @@ select results_eq(
 );
 select results_eq(
   $$ select supplier_name, colors, last_price, unused_capital from public.list_fabrics(tests.id('brand', 'a'), 'wolfis') $$,
-  $$ values ('House a', '[{"name": "1 Black", "remaining": 10.00}, {"name": "2 White", "remaining": 5.50}]'::jsonb, 20000::bigint, null::bigint) $$,
-  'with the colors and the last price next to it, but no capital'
+  $$ values ('House a', '[
+    {"name": "1 Black", "remaining": 10.00, "lowest_price": 20000, "highest_price": 20000, "is_unpriced": false},
+    {"name": "2 White", "remaining": 5.50, "lowest_price": 20000, "highest_price": 20000, "is_unpriced": false}
+  ]'::jsonb, 20000::bigint, null::bigint) $$,
+  'with the colors and their prices next to it, but no capital'
 );
 select results_eq(
   $$ select right(code, 6), price_per_unit from public.list_fabric_lots(tests.id('brand', 'a')) $$,

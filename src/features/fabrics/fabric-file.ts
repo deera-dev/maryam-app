@@ -22,6 +22,8 @@ export function fabricFileRows(fabrics: FabricRow[]): FileRows {
       [texts.colors, ({ color }) => color?.name ?? null],
       [texts.stock, ({ fabric, color }) => (color ? color.remaining : fabric.remaining)],
       [texts.unit, ({ fabric }) => texts.units[fabric.unit]],
+      [texts.lowestPrice, ({ color }) => color?.lowest_price ?? null],
+      [texts.highestPrice, ({ color }) => color?.highest_price ?? null],
       [texts.lastPrice, ({ fabric }) => fabric.last_price],
       [messages.settings.statusLabel, ({ fabric }) => activeOrArchived(fabric)],
     ],

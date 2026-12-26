@@ -1,6 +1,7 @@
 import { cleanup, screen, waitFor, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import type { StaffRole } from '@/shared/current-staff'
+import { priced } from '../../../tests/fabric-price'
 import { choiceAnswers } from '../../../tests/fake-choices'
 import { fakeMasters, namesShown } from '../../../tests/fake-masters'
 import { openApp } from '../../../tests/fake-supabase'
@@ -15,8 +16,8 @@ const fabric = (changes: Record<string, unknown> = {}) => ({
   type_name: 'Polos',
   supplier_name: 'Toko Kain',
   colors: [
-    { name: '1 Hitam', remaining: 10.5 },
-    { name: '2 Putih', remaining: 0 },
+    { name: '1 Hitam', remaining: 10.5, ...priced(20_000, 21_500) },
+    { name: '2 Putih', remaining: 0, ...priced(9_000) },
   ],
   remaining: 10.5,
   last_price: 20_000 as number | null,
@@ -35,6 +36,8 @@ const lace = {
   colors: Array.from({ length: 8 }, (_, place) => ({
     name: `Warna ${place + 1}`,
     remaining: 8 - place,
+    ...priced(null),
+    is_unpriced: true,
   })),
   remaining: 36,
   last_price: null,
@@ -55,7 +58,7 @@ it('opens a list as a table that holds the figures of each row', async () => {
     'Supplier',
     'Sisa per warna',
     'Sisa',
-    'Harga terakhir (Rp)',
+    'Harga per yard atau panel (Rp)',
     'Terakhir masuk',
   ])
   expect(rows[0]?.name).toContain('MJF 256 Wolfis')
@@ -63,13 +66,13 @@ it('opens a list as a table that holds the figures of each row', async () => {
     'Toko Kain',
     '1 Hitam 10,5 · 2 Putih 0',
     '10,5 yard',
-    '20.000',
+    '20.000 sampai 21.500',
     '20 Des 2026',
   ])
   expect(rows[1]?.cells.slice(1)).toEqual([
     'Warna 1 8 · Warna 2 7 · Warna 3 6 · Warna 4 5 · Warna 5 4 · Warna 6 3 · 2 warna lagi',
     '36 panel',
-    '-',
+    'Belum diisi',
     '',
   ])
   expect(screen.queryByRole('list', { name: 'Bahan' })).not.toBeInTheDocument()
@@ -104,10 +107,15 @@ it('sorts from the headings of the table', async () => {
 })
 
 it('leaves out the columns this person may not see', async () => {
-  open([fabric({ last_price: null, unused_capital: 210_000 })])
+  open([
+    fabric({
+      colors: [{ name: '1 Hitam', remaining: 10.5, ...priced(null) }],
+      unused_capital: 210_000,
+    }),
+  ])
   const { headings } = await tableShown('Bahan')
   expect(headings).toContain('Modal sisa (Rp)')
-  expect(headings).not.toContain('Harga terakhir (Rp)')
+  expect(headings).not.toContain('Harga per yard (Rp)')
 })
 
 it('opens a row', async () => {

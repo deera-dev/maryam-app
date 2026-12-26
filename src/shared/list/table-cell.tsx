@@ -1,5 +1,6 @@
 import { cn } from '@/shared/cn'
 import { formatNumber } from '@/shared/format'
+import { messages } from '@/shared/messages'
 import { isNumberColumn, type NumberColumn, type TableColumn } from './list-table'
 
 const cellClasses =
@@ -17,12 +18,22 @@ export function TableCell<Row, Sort extends string>({
   )
 }
 
+function describeAmount(amount: number, until: number, isSigned = false) {
+  if (until > amount) {
+    return messages.list.between
+      .replace('{from}', formatNumber(amount))
+      .replace('{until}', formatNumber(until))
+  }
+  return `${isSigned && amount > 0 ? '+' : ''}${formatNumber(amount)}`
+}
+
 function NumberCell<Row, Sort extends string>({
   column,
   row,
 }: CellProps<Row, NumberColumn<Row, Sort>>) {
   const amount = column.amount(row)
   const isEmpty = typeof amount !== 'number'
+  const until = column.until?.(row) ?? amount
   return (
     <td
       className={cn(
@@ -32,8 +43,8 @@ function NumberCell<Row, Sort extends string>({
       )}
     >
       {isEmpty
-        ? '-'
-        : `${column.isSigned && amount > 0 ? '+' : ''}${formatNumber(amount)}`}
+        ? (column.missing?.(row) ?? '-')
+        : describeAmount(amount, until ?? amount, column.isSigned)}
       {isEmpty || !column.unit ? null : (
         <span className="font-medium text-muted-foreground">{` ${column.unit(row)}`}</span>
       )}

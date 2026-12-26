@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { formatQuantity } from '@/shared/fabrics/fabric-names'
+import { describeFabricPrice } from '@/shared/fabrics/fabric-price'
 import { type FabricUnit, getFabricStock } from '@/shared/fabrics/fabric-queries'
 import { formatRupiah } from '@/shared/format'
 import { RowSkeleton } from '@/shared/list/row-skeleton'
@@ -33,13 +34,18 @@ export function FabricStock({ fabricId, unit }: FabricStockProps) {
   return (
     <div className="flex max-w-xl flex-col gap-6">
       <ul aria-label={texts.stock} className="panel px-4">
-        {shown.map(({ colorway_id, code, color_name, remaining }) => (
+        {shown.map(({ colorway_id, code, color_name, remaining, ...price }) => (
           <li
             key={colorway_id}
             className="flex min-h-14 items-center justify-between gap-4 border-b py-3 last:border-b-0"
           >
-            <span className="min-w-0 break-words font-semibold">
-              {[code, color_name].filter(Boolean).join(' · ')}
+            <span className="flex min-w-0 flex-col">
+              <span className="break-words font-semibold">
+                {[code, color_name].filter(Boolean).join(' · ')}
+              </span>
+              <span className="break-words text-muted-foreground">
+                {describeFabricPrice(price, unit)}
+              </span>
             </span>
             <span className="shrink-0 font-bold text-lg">
               {formatQuantity(remaining, unit)}

@@ -57,7 +57,9 @@ export function RecordTable<Row extends { id: string }, Sort extends string>(
               <TableHeading
                 key={column.id}
                 {...sorting}
-                label={column.label}
+                label={
+                  (isNumberColumn(column) && column.labelFor?.(rows)) || column.label
+                }
                 sort={column.sort}
                 isNumber={isNumberColumn(column)}
               />

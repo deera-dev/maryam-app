@@ -2,7 +2,7 @@ begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
 \ir fixtures/reports.psql
-select plan(57);
+select plan(60);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'opening_material', 'SA');
@@ -92,6 +92,11 @@ select is(
   '{0001-1 Wolfis Black 100.00 21000 2100000,0001-2 Wolfis Black 5.00 25000 125000,0001-3 Wolfis White 30.00 - -,0001-4 Lace White 3.00 40000 120000}',
   'meters become yards, one color may have two prices, and an unknown price stays unknown'
 );
+select results_eq(
+  $$ select color_name, lowest_price, highest_price, is_unpriced from public.get_fabric_stock(tests.id('fabric', 'wolfis')) $$,
+  $$ values ('Black', 21000::bigint, 25000::bigint, false), ('White', null::bigint, null::bigint, true) $$,
+  'a color shows the lowest and highest price of what is left, and what still lacks one'
+);
 select is(tests.total('first'), 2345000::bigint, 'the total adds up what has a price');
 select is(tests.money_moved(), 0::bigint, 'no money leaves and nothing is owed');
 select results_eq(
@@ -141,6 +146,14 @@ select tests.sign_in_as('no_role');
 select throws_ok($$ select tests.open_fabrics('cutting', jsonb_build_array(tests.counted('black', 1))) $$, '42501', null, 'cutting staff do not enter it');
 select is(tests.openings('fabric', 'lace'), '{0001 Lace\, MJF 256 Wolfis 4 1 -}', 'but see it, without the money');
 select throws_ok($$ select tests.price('first', tests.lot_of('first', 'white'), 1) $$, '42501', null, 'and set no prices');
+select results_eq(
+  $$ select distinct lowest_price, highest_price, is_unpriced from public.get_fabric_stock(tests.id('fabric', 'wolfis')) $$,
+  $$ values (null::bigint, null::bigint, false) $$, 'nor read them per color'
+);
+select is_empty(
+  $$ select from public.list_fabrics(tests.id('brand', 'a')), jsonb_array_elements(colors) as color
+     where color ->> 'lowest_price' is not null or (color ->> 'is_unpriced')::boolean $$, 'or in the list of fabrics'
+);
 
 select tests.sign_in_as('admin_a');
 select matches(
