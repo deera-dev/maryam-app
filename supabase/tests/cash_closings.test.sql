@@ -3,7 +3,7 @@ begin;
 \ir fixtures/fabric_stock.psql
 \ir fixtures/finished_goods.psql
 \ir fixtures/store_sales.psql
-select plan(34);
+select plan(35);
 
 create function tests.close(name text, recorded bigint, counted bigint, note text default null) returns void language sql
 as $$
@@ -90,6 +90,17 @@ select is(tests.balance('drawer'), 145000::bigint, 'with its difference');
 
 select tests.sign_in_as('finance_a_b');
 select is(cardinality(tests.closings()), 1, 'finance reads closings');
+select results_eq(
+  $$ select distinct source_type::text, record_id, description from public.list_cash_movements(tests.id('brand', 'a'), 'parking')
+     union
+     select distinct source_type::text, record_id, null from public.list_cash_movements(tests.id('brand', 'a'))
+     where source_type in ('sale', 'sales_return') and record_id in (tests.id('sale', 'one'), tests.id('return', 'one'))
+     order by 1 $$,
+  $$ select 'cash_closing', tests.id('closing', 'short'), location.name || ' · Parking' from public.locations as location where location.id = tests.id('location', 'a')
+     union all select 'sale', tests.id('sale', 'one'), null
+     union all select 'sales_return', tests.id('return', 'one'), null $$,
+  'the cash book opens each of them'
+);
 select throws_ok($$ select tests.close('x', 145000, 145000) $$, '42501', null, 'but closes no drawer');
 select tests.sign_in_as('sender');
 select is_empty($$ select id from public.cash_closings $$, 'the warehouse reads none');
