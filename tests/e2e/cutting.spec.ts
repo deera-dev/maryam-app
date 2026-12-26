@@ -70,6 +70,7 @@ test('an admin records a cut and its supplies, sees the cost, then voids it', as
   await expect(page.getByLabel('Kode model, baris 1')).toHaveValue('W-001-WLF')
   await page.getByLabel('Alat, baris 1').fill('benang')
   await page.getByRole('option', { name: /Benang putih/ }).click()
+  await expect(page.getByLabel('Per baju, baris 1')).toBeFocused()
   await page.getByLabel('Per baju, baris 1').fill('4')
   await expect(page.getByLabel('Jumlah, baris 1')).toHaveAttribute('placeholder', '40')
   await expectToFit(page, testInfo, 'supply-use')
