@@ -68,7 +68,7 @@ export function TableName<Row, Sort extends string>({
               {text}
             </span>
           ))}
-        {table.action?.(row)}
+        {table.action ? <div className="relative z-1">{table.action(row)}</div> : null}
       </div>
     </th>
   )

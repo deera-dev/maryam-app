@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { Link, useNavigate, useParams } from '@tanstack/react-router'
+import { Link, Navigate, useParams } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
 import { formatDay } from '@/shared/format'
@@ -37,8 +37,7 @@ function OpenLine() {
   const payday = readPayday(params.payday)
   const lines = useQuery({
     queryKey: ['payroll', 'line', brand.id, payday, workerId],
-    queryFn: () =>
-      listPayroll(client, brand.id, payday, { statuses: ['open'], workerId }),
+    queryFn: () => listPayroll(client, brand.id, payday, { workerId }),
   })
   const back = (
     <BackLink to="/payroll/$payday" params={{ payday }}>
@@ -53,7 +52,13 @@ function OpenLine() {
       <LoadingPage />
     )
   }
-  const [line] = lines.data
+  const line = lines.data.find(({ status }) => status === 'open')
+  const slipId = lines.data.find(
+    ({ wage_payment_id }) => wage_payment_id,
+  )?.wage_payment_id
+  if (!line && slipId) {
+    return <Navigate to="/payroll/slips/$slipId" params={{ slipId }} replace />
+  }
   if (!line) return <ScreenMessage title={texts.nothingOpen} back={back} />
   return (
     <section className="flex flex-col gap-4 pb-6">
@@ -74,7 +79,6 @@ function OpenLine() {
 }
 
 function LineActions({ line, payday }: { line: PayLine; payday: string }) {
-  const navigate = useNavigate()
   const owed = line.balance_after + line.repayment
   return (
     <>
@@ -103,14 +107,7 @@ function LineActions({ line, payday }: { line: PayLine; payday: string }) {
         <MoveCards workerId={line.worker_id} payday={payday} />
       </div>
       <div className="flex flex-col gap-2">
-        <LockWages
-          payday={payday}
-          lines={[line]}
-          isAlone
-          onLocked={() =>
-            navigate({ to: '/payroll/$payday', params: { payday }, replace: true })
-          }
-        />
+        <LockWages payday={payday} lines={[line]} isAlone />
         <p className="text-muted-foreground">{texts.lockOneHint}</p>
       </div>
     </>
