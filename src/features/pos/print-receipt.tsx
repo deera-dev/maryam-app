@@ -5,38 +5,35 @@ import { useCurrentStaff } from '@/shared/current-staff'
 import { messages } from '@/shared/messages'
 import { hasBluetooth } from '@/shared/print/bluetooth'
 import { useReceiptPrinting } from '@/shared/print/receipt/use-receipt-printing'
+import type { PageLink } from '@/shared/records/role-only'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
 import { receiptBrandQuery } from './receipt-brand'
-import { writeSaleReceipt } from './receipt-text'
-import type { Sale } from './sale-requests'
+import type { WriteReceipt } from './receipt-parts'
 
 const texts = messages.receipt
 
-export function PrintReceipt({ sale }: { sale: Sale }) {
+type PrintReceiptProps = { write: WriteReceipt; page: PageLink }
+
+export function PrintReceipt({ write, page }: PrintReceiptProps) {
   const client = useClient()
   const { brand } = useCurrentStaff()
-  const shop = useQuery(receiptBrandQuery(client, brand))
+  const { data: shop } = useQuery(receiptBrandQuery(client, brand))
   const printing = useReceiptPrinting()
-  const { data } = shop
   return (
     <>
       {hasBluetooth() ? (
         <Button
           variant="outline"
-          disabled={!data}
+          disabled={!shop}
           pending={printing.isPending}
-          onClick={() =>
-            data && printing.mutate((columns) => writeSaleReceipt(sale, data, columns))
-          }
+          onClick={() => shop && printing.mutate((columns) => write(shop, columns))}
         >
           {texts.print}
         </Button>
       ) : null}
       <Button asChild variant="outline">
-        <Link to="/print/sales/$saleId" params={{ saleId: sale.id }}>
-          {texts.see}
-        </Link>
+        <Link {...page}>{texts.see}</Link>
       </Button>
       <FormError error={printing.error} />
     </>

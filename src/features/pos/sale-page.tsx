@@ -15,6 +15,7 @@ import { Tabs } from '@/shared/ui/tabs'
 import { TotalPanel } from '@/shared/ui/total-panel'
 import { OpenedSale, SalesLink } from './opened-sale'
 import { PrintReceipt } from './print-receipt'
+import { writeSaleReceipt } from './receipt-text'
 import { saleHistory } from './sale-history'
 import { type Sale, voidSale } from './sale-requests'
 import { SaleReturns } from './sale-returns'
@@ -78,7 +79,12 @@ function SaleContent({ sale }: { sale: Sale }) {
             <Link to="/sales/new">{texts.sellAgain}</Link>
           </Button>
         ) : null}
-        {sale.status === 'voided' ? null : <PrintReceipt sale={sale} />}
+        {sale.status === 'voided' ? null : (
+          <PrintReceipt
+            write={writeSaleReceipt(sale)}
+            page={{ to: '/print/sales/$saleId', params: { saleId: sale.id } }}
+          />
+        )}
         {sale.can_return ? (
           <Button asChild variant="outline">
             <Link to="/sales/$saleId/return" params={{ saleId: sale.id }}>

@@ -103,3 +103,31 @@ it('says when this browser has no Bluetooth', async () => {
   const section = within(await screen.findByRole('region', { name: 'Printer struk' }))
   expect(section.getByText(/Browser ini tidak bisa Bluetooth/)).toBeVisible()
 })
+
+it('prints the receipt of a return by itself, and again from its page', async () => {
+  const { printed, received } = setUpPrinter()
+  await receiptPrinter.choose()
+  const { user } = openSales('/sales/sale/return')
+  await user.click(await screen.findByRole('button', { name: 'Tambah 4 · Merah' }))
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  await screen.findByRole('heading', { name: 'RT-2612-0001' })
+  await waitFor(() => expect(printed()).toContain('Uang kembali          Rp 233.333'))
+  expect(printed()).toContain('Dari struk: ST-2612-0001')
+  received.length = 0
+  await user.click(screen.getByRole('button', { name: 'Cetak struk' }))
+  await waitFor(() => expect(printed()).toContain('RT-2612-0001'))
+  await user.click(screen.getByRole('link', { name: 'Lihat struk' }))
+  expect(await screen.findByRole('article', { name: 'Struk RT-2612-0001' })).toBeVisible()
+  expect(screen.getByRole('link', { name: 'RT-2612-0001' })).toHaveAttribute(
+    'href',
+    '/sales/returns/return',
+  )
+})
+
+it('says when the return of a receipt does not exist', async () => {
+  const { server } = openSales('/print/returns/gone')
+  Object.assign(server.state.answers, {
+    'POST /rest/v1/rpc/get_sales_return': () => [[]],
+  })
+  expect(await screen.findByText('Data ini tidak ada')).toBeVisible()
+})

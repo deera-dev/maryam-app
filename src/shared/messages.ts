@@ -1601,9 +1601,11 @@ export const messages = {
       'Kamera belum diizinkan. Izinkan di pengaturan HP, atau tulis nomor kartunya.',
     unavailable: 'Kamera tidak bisa dipakai di sini. Tulis nomor kartunya.',
     number: 'Nomor kartu',
-    numberHint: 'Misal 2612-0042.',
+    numberHint:
+      'Kartu bulan ini cukup angka belakangnya, misal 42. Selain itu 2611-0042.',
     open: 'Buka kartu',
-    checkNumber: 'Tulis nomor kartu yang lengkap, misal 2612-0042.',
+    checkNumber:
+      'Tulis angka belakangnya, misal 42, atau nomor lengkapnya, misal 2611-0042.',
     notCard: 'QR ini bukan kartu jahit.',
     notFound: 'Kartu {number} tidak ditemukan.',
     another: 'Scan kartu lain',
@@ -2988,7 +2990,7 @@ export const messages = {
     see: 'Lihat struk',
     printer: 'Printer struk',
     about:
-      'Printer Bluetooth untuk HP kasir. Setelah tersambung, struk keluar sendiri setiap selesai bayar.',
+      'Printer Bluetooth untuk HP kasir. Setelah tersambung, struk keluar sendiri setiap selesai bayar atau retur.',
     connect: 'Sambungkan printer',
     connectNow: 'Sambungkan printer struk',
     change: 'Ganti printer',
@@ -3010,6 +3012,9 @@ export const messages = {
     customer: 'Pembeli: {name}',
     whatsapp: 'WA {number}',
     voided: 'DIBATALKAN',
+    returnTitle: 'RETUR',
+    fromSale: 'Dari struk: {number}',
+    refundedBy: 'Lewat',
   },
   salesReturn: {
     title: 'Retur',

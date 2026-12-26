@@ -408,7 +408,7 @@ Alur jual:
 
 Retur:
 - **[Default]** Retur menambah stok toko dan mencatat uang kembali sebagai kas keluar. Tukar barang = retur + penjualan baru.
-- Retur dicatat dari halaman penjualannya, jadi kasir tinggal memilih barang yang kembali. Uangnya dihitung dari yang dibayar pembeli setelah diskon, lewat laci atau transfer. Setelah retur ada tombol **Jual penggantinya**.
+- Retur dicatat dari halaman penjualannya, jadi kasir tinggal memilih barang yang kembali. Uangnya dihitung dari yang dibayar pembeli setelah diskon, lewat laci atau transfer. Struk returnya keluar sendiri kalau printernya tersambung, dan bisa dicetak lagi dari halaman returnya. Setelah retur ada tombol **Jual penggantinya**.
 
 Tutup kas harian:
 - Kasir menutup kas laci tokonya di akhir hari dengan menghitung uang fisik. Aplikasi membandingkan dengan saldo laci itu dan menampilkan selisihnya. **[Default]** Selisih wajib diberi catatan dan dicatat sebagai penyesuaian kas, dan tampil di Menunggu owner. Wajib di minggu pertama setelah hari dipakai (lihat 10.4).
