@@ -28,6 +28,17 @@ Penjahit, CMT luar dan harganya, tarif S, M, L, buku kasbon, nota upah yang suda
 - Kartu yang tanggal setornya lebih awal dari tanggal ambilnya memakai tanggal setor untuk keduanya.
 - Penjahit yang tidak aktif masuk sebagai arsip.
 
+## Foto sampel WO
+
+**Kata Denny:** "Bikinin sekarang".
+
+Salinan datanya hanya berisi nama file foto, jadi fotonya diunduh Denny sendiri dari penyimpanan `work-order-photos` milik Doubleco (langkahnya di `docs/runbook.md`). Saat data dipindahkan, nama file setiap WO disimpan di `private.old_sample_photos`. Di `/settings/doubleco` Denny memilih satu folder, dan setiap foto dipasangkan ke WO-nya lewat nama file itu.
+
+- Fotonya dikecilkan dulu di perangkat, sama seperti foto lain.
+- Foto WO juga jadi foto produknya kalau produknya belum punya foto.
+- WO yang sudah punya foto tidak ditimpa. Kalau terputus di tengah, yang diminta lagi hanya sisanya.
+- Hanya akun developer yang bisa.
+
 ## Potong ulang, pilihan Denny: "Dipisah"
 
 Satu kode tetap satu kali potong. `WO_W-129 VCS_2` jadi model sendiri dengan kode `W-129-VCS_2`, lengkap dengan hasil potong, kartu, tarif, dan modalnya sendiri. WO-nya juga begitu. Angkanya disimpan di `repeat_number` pada `product_models` dan `work_orders`, yang nilainya 1 untuk potongan biasa.
@@ -42,7 +53,6 @@ Hanya data Doubleco yang memakai akhiran ini. Potongan baru di Maryam selalu men
 
 - **Nomor rekening**, sengaja tidak diunduh. Diisi langsung di Maryam.
 - WO yang dibatalkan sebelum dipotong, dan kartu yang dibatalkan.
-- **Foto sampel WO.** Salinannya hanya berisi nama file. Fotonya ada di penyimpanan `work-order-photos` milik Doubleco.
 - Pemeriksaan dan usulan potongan. Belum pernah dipakai di Doubleco. Kalau nanti ada, jumlahnya tampil saat dicek.
 
 Repo ini publik, jadi data asli tidak boleh masuk ke sini, ke tes, atau ke catatan GitHub. Tesnya memakai data buatan (`supabase/tests/doubleco.test.sql`).

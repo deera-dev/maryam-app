@@ -34,6 +34,11 @@ const sections: Record<SectionId, Section> = {
     pages: ['deliveries', 'orders', 'resellers'],
     actions: ['newOrder', 'shipGoods'],
   },
+  money: {
+    icon: 'wallet',
+    pages: ['cash', 'cashBalances', 'cashTransfers', 'cashCategories'],
+    actions: ['recordCash'],
+  },
   staff: {
     icon: 'people',
     pages: [

@@ -136,6 +136,13 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
       cashAccountId
         ? { to: '/settings/cash-accounts/$cashAccountId', params: { cashAccountId } }
         : { to: '/settings/cash-accounts/new', search: { draft: id } },
+    cash_entry: (id) => ({ to: '/finance/entries/new', search: { draft: id } }),
+    cash_transfer: (id) => ({ to: '/finance/transfers/new', search: { draft: id } }),
+    opening_balances: (id) => ({ to: '/finance/opening', search: { draft: id } }),
+    cash_category: (id, categoryId) =>
+      categoryId
+        ? { to: '/finance/categories/$categoryId', params: { categoryId } }
+        : { to: '/finance/categories/new', search: { draft: id } },
   }
 
 function isFormName(name: string): name is FormName {

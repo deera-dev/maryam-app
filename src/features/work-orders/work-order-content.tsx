@@ -97,7 +97,7 @@ function OrderFacts({ order }: { order: WorkOrder }) {
   return (
     <div className="panel flex items-start gap-4 p-4">
       <ProductPhoto
-        code={texts.noPhoto}
+        code={order.photo_path ? texts.photo : texts.noPhoto}
         path={order.photo_path}
         width="large"
         className="aspect-3/4 w-32 shrink-0 rounded-control sm:w-48"

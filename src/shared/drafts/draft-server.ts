@@ -44,6 +44,10 @@ export type FormName =
   | 'price_list'
   | 'sales_order'
   | 'reseller'
+  | 'cash_category'
+  | 'cash_entry'
+  | 'cash_transfer'
+  | 'opening_balances'
 export type DraftContent = Record<string, string>
 export type DraftTarget = {
   brandId: string

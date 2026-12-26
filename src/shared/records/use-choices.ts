@@ -34,16 +34,24 @@ export function useChoices(table: ChoiceTable) {
   return useQuery(choicesQuery(client, brand.id, table))
 }
 
-export function useOnlyChoice() {
+export function useChoiceLoader() {
   const client = useClient()
   const queryClient = useQueryClient()
   const { brand } = useCurrentStaff()
 
-  return async function findOnlyChoice(table: ChoiceTable) {
+  return async function loadChoices(table: ChoiceTable) {
     const choices = await queryClient
       .ensureQueryData(choicesQuery(client, brand.id, table))
       .catch(() => [])
-    const [only, ...others] = inUse(choices)
+    return inUse(choices)
+  }
+}
+
+export function useOnlyChoice() {
+  const loadChoices = useChoiceLoader()
+
+  return async function findOnlyChoice(table: ChoiceTable) {
+    const [only, ...others] = await loadChoices(table)
     return only && others.length === 0 ? only.value : ''
   }
 }

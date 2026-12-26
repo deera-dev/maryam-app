@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import { today } from '@/shared/format'
 import { watchDownloads } from '../../tests/downloaded-file'
+import { openFinance } from '../../tests/fake-finance'
 import { fakeMasters } from '../../tests/fake-masters'
 import { openOrders } from '../../tests/fake-orders'
 import { openProducts } from '../../tests/fake-products'
@@ -120,6 +121,18 @@ it.each(files)('downloads the list %s', async (name, open, lines) => {
   await expect.poll(() => downloads.files.length).toBe(1)
   expect(downloads.files[0]?.name).toBe(`${name}-${today()}.csv`)
   expect(await downloads.lines()).toEqual(lines)
+})
+
+it('downloads the money with in and out apart', async () => {
+  const downloads = watchDownloads()
+  const { user } = openFinance('/finance')
+  await user.click(await screen.findByRole('button', { name: 'Unduh' }))
+  await expect.poll(() => downloads.files.length).toBe(1)
+  expect(downloads.files[0]?.name).toBe(`kas-${today()}.csv`)
+  expect((await downloads.lines()).slice(0, 2)).toEqual([
+    'Tanggal;Nomor;Kategori;Keterangan;Akun;Masuk (Rp);Keluar (Rp);Saldo akun (Rp);Dicatat oleh',
+    '2026-12-24;BL-2612-0001;Belanja bahan;Toko Kain;Rekening contoh;;300000;700000;Rina',
+  ])
 })
 
 it('gives every size and place of the products its own column', async () => {

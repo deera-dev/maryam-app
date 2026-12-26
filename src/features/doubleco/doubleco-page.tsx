@@ -12,6 +12,7 @@ import { FormField } from '@/shared/ui/form-field'
 import { moveDoubleco } from './doubleco-requests'
 import { MoveOutcome } from './move-result'
 import { type OldData, readExport } from './read-export'
+import { SamplePhotos } from './sample-photos'
 
 const texts = messages.doubleco
 
@@ -26,6 +27,7 @@ export function DoublecoPage() {
         title={texts.title}
         back={<BackLink to="/settings">{messages.settings.title}</BackLink>}
       />
+      <SamplePhotos brandId={brand.id} />
       <p>{texts.body.replace('{brand}', brand.name)}</p>
       <MoveForm brandId={brand.id} />
     </section>
@@ -65,7 +67,6 @@ function MoveForm({ brandId }: { brandId: string }) {
         error={unreadable}
         type="file"
         accept=".csv,.json,.txt"
-        className="py-3"
         disabled={move.isPending}
         onChange={({ target }) => choose(target.files?.[0])}
       />

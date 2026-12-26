@@ -6,14 +6,14 @@ import { productReaders } from '@/features/products/product-roles'
 import { sewingReaders, sewingStaff } from '@/features/sewing/sewing-roles'
 import { supplierRoles } from '@/features/suppliers/supplier-roles'
 import { workerReaders } from '@/features/workers/worker-roles'
-import type { StaffBrand } from '@/shared/current-staff'
+import { isOpenTo, type PageRoles, type StaffBrand } from '@/shared/current-staff'
 import { fabricEditors, fabricReaders } from '@/shared/fabrics/fabric-names'
 import type { IconName } from '@/shared/icons/shapes'
 import { messages } from '@/shared/messages'
 import { cuttingRecorders } from '@/shared/product-models/model-roles'
 import { stockReaders } from '@/shared/stock/stock-roles'
 import { distributionPages } from './distribution-pages'
-import { isOpenTo, type PageRoles } from './page-roles'
+import { financePages } from './finance-pages'
 import { salaryPages } from './salary-pages'
 
 export type PageId = keyof typeof messages.page
@@ -165,6 +165,7 @@ export const appPages: Record<PageId, AppPage> = {
     roles: sewingReaders,
   },
   ...distributionPages,
+  ...financePages,
   staff: { to: '/staff', name: messages.staff.title, icon: 'people', roles: [] },
   ...salaryPages,
   passwordRequests: {

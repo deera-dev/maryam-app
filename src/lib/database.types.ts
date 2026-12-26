@@ -5169,6 +5169,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_old_sample_photo: {
+        Args: { photo_id: string; work_order_id: string }
+        Returns: undefined
+      }
       add_pending_staff: {
         Args: { brand_subdomain: string; user_id: string; username: string }
         Returns: undefined
@@ -5324,6 +5328,75 @@ export type Database = {
           balance: number
           worker_code: string
           worker_name: string
+        }[]
+      }
+      get_cash_balances: {
+        Args: { brand_id: string; from_day: string; until_day: string }
+        Returns: {
+          archived_at: string
+          cash_account_id: string
+          closing: number
+          has_opening_balance: boolean
+          kind: Database['public']['Enums']['cash_account_kind']
+          money_in: number
+          money_out: number
+          moved: number
+          name: string
+          opened: number
+          opening: number
+        }[]
+      }
+      get_cash_by_category: {
+        Args: {
+          brand_id: string
+          from_day: string
+          only_account_id?: string
+          until_day: string
+        }
+        Returns: {
+          cash_category_id: string
+          is_business_expense: boolean
+          money_in: number
+          money_out: number
+          name: string
+        }[]
+      }
+      get_cash_days: {
+        Args: {
+          brand_id: string
+          from_day: string
+          only_account_id?: string
+          until_day: string
+        }
+        Returns: {
+          closing: number
+          day: string
+          money_in: number
+          money_out: number
+        }[]
+      }
+      get_cash_entry: {
+        Args: { cash_entry_id: string }
+        Returns: {
+          amount: number
+          can_void: boolean
+          cash_account_id: string
+          cash_account_name: string
+          category_name: string
+          created_at: string
+          created_by_name: string
+          document_number: string
+          fee: number
+          id: string
+          kind: Database['public']['Enums']['cash_entry_kind']
+          note: string
+          occurred_on: string
+          own_void_until: string
+          to_account_id: string
+          to_account_name: string
+          void_reason: string
+          voided_at: string
+          voided_by_name: string
         }[]
       }
       get_cutting: { Args: { product_model_id: string }; Returns: Json }
@@ -5862,6 +5935,83 @@ export type Database = {
           worker_name: string
         }[]
       }
+      list_cash_categories: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_business_expenses?: boolean
+          only_kinds?: Database['public']['Enums']['cash_category_kind'][]
+          only_statuses?: Database['public']['Enums']['master_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['cash_category_sort']
+        }
+        Returns: {
+          archived_at: string
+          id: string
+          is_automatic: boolean
+          is_business_expense: boolean
+          kind: Database['public']['Enums']['cash_category_kind']
+          name: string
+        }[]
+      }
+      list_cash_movements: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          occurred_from?: string
+          occurred_until?: string
+          only_account_ids?: string[]
+          only_category_ids?: string[]
+          only_kinds?: Database['public']['Enums']['cash_category_kind'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['amount_sort']
+        }
+        Returns: {
+          amount: number
+          balance: number
+          cash_account_id: string
+          cash_account_name: string
+          category_name: string
+          description: string
+          document_number: string
+          id: string
+          is_reversal: boolean
+          is_reversed: boolean
+          kind: Database['public']['Enums']['cash_category_kind']
+          occurred_on: string
+          other_account_name: string
+          record_id: string
+          recorded_by_name: string
+          source_type: Database['public']['Enums']['money_source']
+        }[]
+      }
+      list_cash_transfers: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          occurred_from?: string
+          occurred_until?: string
+          only_from_ids?: string[]
+          only_statuses?: Database['public']['Enums']['purchase_status'][]
+          only_to_ids?: string[]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['amount_sort']
+        }
+        Returns: {
+          amount: number
+          document_number: string
+          fee: number
+          from_account_name: string
+          id: string
+          note: string
+          occurred_on: string
+          to_account_name: string
+          voided_at: string
+        }[]
+      }
       list_cutters: {
         Args: {
           after_id?: string
@@ -6021,6 +6171,14 @@ export type Database = {
           id: string
           kind: Database['public']['Enums']['location_kind']
           name: string
+        }[]
+      }
+      list_missing_sample_photos: {
+        Args: { brand_id: string }
+        Returns: {
+          code: string
+          file_name: string
+          work_order_id: string
         }[]
       }
       list_model_items: {
@@ -7064,6 +7222,34 @@ export type Database = {
         }
         Returns: undefined
       }
+      record_cash_entry: {
+        Args: {
+          amount: number
+          brand_id: string
+          cash_account_id: string
+          cash_category_id: string
+          draft_id?: string
+          editing_key?: string
+          kind: Database['public']['Enums']['cash_category_kind']
+          note?: string
+          occurred_on: string
+        }
+        Returns: string
+      }
+      record_cash_transfer: {
+        Args: {
+          amount: number
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          fee: number
+          from_account_id: string
+          note?: string
+          occurred_on: string
+          to_account_id: string
+        }
+        Returns: string
+      }
       record_cutting: {
         Args: {
           brand_id: string
@@ -7114,6 +7300,16 @@ export type Database = {
       record_inspection: {
         Args: { inspected_on: string; items: Json; note?: string; sewing_card_id: string }
         Returns: undefined
+      }
+      record_opening_balances: {
+        Args: {
+          balances: Json
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          occurred_on: string
+        }
+        Returns: number
       }
       record_opening_stock: {
         Args: {
@@ -7282,6 +7478,18 @@ export type Database = {
           editing_key?: string
           kind: Database['public']['Enums']['cash_account_kind']
           location_id?: string
+          name: string
+        }
+        Returns: undefined
+      }
+      save_cash_category: {
+        Args: {
+          brand_id: string
+          cash_category_id: string
+          draft_id?: string
+          editing_key?: string
+          is_business_expense: boolean
+          kind: Database['public']['Enums']['cash_category_kind']
           name: string
         }
         Returns: undefined
@@ -7592,6 +7800,10 @@ export type Database = {
         Args: { archived: boolean; cash_account_id: string }
         Returns: undefined
       }
+      set_cash_category_archived: {
+        Args: { archived: boolean; cash_category_id: string }
+        Returns: undefined
+      }
       set_cutter_archived: {
         Args: { archived: boolean; cutter_id: string }
         Returns: undefined
@@ -7717,6 +7929,10 @@ export type Database = {
         Args: { cash_advance_movement_id: string; reason: string }
         Returns: undefined
       }
+      void_cash_entry: {
+        Args: { cash_entry_id: string; reason: string }
+        Returns: undefined
+      }
       void_cutting: {
         Args: { product_model_id: string; reason: string }
         Returns: undefined
@@ -7795,6 +8011,7 @@ export type Database = {
       cash_advance_sort: 'newest' | 'largest' | 'name'
       cash_advance_status: 'running' | 'settled'
       cash_category_kind: 'money_in' | 'money_out' | 'internal'
+      cash_category_sort: 'name' | 'newest'
       cash_entry_kind: 'money_in' | 'money_out' | 'transfer' | 'opening_balance'
       deduction_decision: 'pending' | 'deduct' | 'waive'
       delivery_status: 'sent' | 'difference' | 'received' | 'voided'
@@ -8081,6 +8298,7 @@ export const Constants = {
       cash_advance_sort: ['newest', 'largest', 'name'],
       cash_advance_status: ['running', 'settled'],
       cash_category_kind: ['money_in', 'money_out', 'internal'],
+      cash_category_sort: ['name', 'newest'],
       cash_entry_kind: ['money_in', 'money_out', 'transfer', 'opening_balance'],
       deduction_decision: ['pending', 'deduct', 'waive'],
       delivery_status: ['sent', 'difference', 'received', 'voided'],
