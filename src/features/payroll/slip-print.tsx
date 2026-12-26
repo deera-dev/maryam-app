@@ -3,6 +3,7 @@ import { messages } from '@/shared/messages'
 import { PrintHeading } from '@/shared/print/print-heading'
 import type { PayLine } from './payroll-requests'
 import type { PayrollExtra } from './report-requests'
+import { transferLabel } from './split-transfers'
 import type { LevelRow } from './week-recap'
 
 const texts = messages.payrollPrint
@@ -76,8 +77,8 @@ export function SlipPrint({ line, payday, levels, extras }: SlipPrintProps) {
           </div>
         ))}
         <div className="mt-[1mm] flex items-baseline justify-between border-current border-t-[0.3mm] pt-[1.5mm] font-bold text-[4.2mm]">
-          <dt>{messages.payroll.transfer}</dt>
-          <dd className="tabular-nums">{formatRupiah(line.transfer_amount)}</dd>
+          <dt>{transferLabel(line.transfer_amount)}</dt>
+          <dd className="tabular-nums">{formatRupiah(Math.abs(line.transfer_amount))}</dd>
         </div>
         <div className="flex items-baseline justify-between">
           <dt>{messages.cashAdvance.left}</dt>

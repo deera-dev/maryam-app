@@ -12,7 +12,9 @@ import { FormError } from '@/shared/ui/form-error'
 import { FormField } from '@/shared/ui/form-field'
 import { SelectField } from '@/shared/ui/select-field'
 import { Sheet } from '@/shared/ui/sheet'
+import { BroughtNote } from './brought-note'
 import { payWages } from './payroll-requests'
+import { splitTransfers } from './split-transfers'
 
 const texts = messages.payroll
 
@@ -20,9 +22,11 @@ type Unpaid = { wage_payment_id: string | null; transfer_amount: number }
 
 export function PayWages({ lines }: { lines: Unpaid[] }) {
   const title =
-    lines.length === 1
-      ? texts.pay
-      : texts.payAll.replace('{people}', formatNumber(lines.length))
+    lines.length > 1
+      ? texts.payAll.replace('{people}', formatNumber(lines.length))
+      : isOnlyBrought(lines)
+        ? texts.bring
+        : texts.pay
   return (
     <Sheet
       name="pay-wages"
@@ -32,6 +36,10 @@ export function PayWages({ lines }: { lines: Unpaid[] }) {
       {(close) => <PayForm lines={lines} onPaid={close} />}
     </Sheet>
   )
+}
+
+function isOnlyBrought(lines: Unpaid[]) {
+  return lines.every(({ transfer_amount: amount }) => amount < 0)
 }
 
 function PayForm({ lines, onPaid }: { lines: Unpaid[]; onPaid: () => void }) {
@@ -44,6 +52,8 @@ function PayForm({ lines, onPaid }: { lines: Unpaid[]; onPaid: () => void }) {
   const [isChecked, setChecked] = useState(false)
   const { likelyChoice, keepChoice } = useLastChoice('wage-account')
   const account = chosen || likelyChoice(choices)
+  const { paid, brought } = splitTransfers(lines)
+  const isBrought = isOnlyBrought(lines)
   const isValid = account !== '' && day !== '' && day <= today()
   const paying = useMutation({
     mutationFn: () =>
@@ -71,13 +81,13 @@ function PayForm({ lines, onPaid }: { lines: Unpaid[]; onPaid: () => void }) {
       }}
     >
       <p>
-        {texts.payBody.replace(
-          '{total}',
-          formatRupiah(lines.reduce((sum, line) => sum + line.transfer_amount, 0)),
-        )}
+        {isBrought
+          ? texts.bringBody.replace('{total}', formatRupiah(brought))
+          : texts.payBody.replace('{total}', formatRupiah(paid))}
       </p>
+      {isBrought ? null : <BroughtNote lines={lines} />}
       <SelectField
-        label={messages.purchase.cashAccount}
+        label={isBrought ? messages.cashAdvance.cashInto : messages.purchase.cashAccount}
         hint={
           accounts.data && choices.length === 0
             ? messages.purchase.noCashAccount
@@ -98,7 +108,7 @@ function PayForm({ lines, onPaid }: { lines: Unpaid[]; onPaid: () => void }) {
       />
       <FormError error={paying.error} />
       <Button type="submit" pending={paying.isPending}>
-        {texts.markPaid}
+        {isBrought ? texts.markBrought : texts.markPaid}
       </Button>
     </form>
   )

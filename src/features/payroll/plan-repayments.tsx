@@ -12,7 +12,7 @@ import { FormError } from '@/shared/ui/form-error'
 import { MoneyField } from '@/shared/ui/money-field'
 import { Sheet } from '@/shared/ui/sheet'
 import { type PayLine, planRepayment } from './payroll-requests'
-import { repaymentLimits } from './repayment-limits'
+import { checkRepayment, repaymentLimits } from './repayment-limits'
 
 const texts = messages.payroll
 
@@ -42,20 +42,31 @@ function RepaymentsForm(props: PlanRepaymentsProps & { onSaved: () => void }) {
   const queryClient = useQueryClient()
   const { brand } = useCurrentStaff()
   const [typed, setTyped] = useState<Record<string, string>>({})
+  const [isAsked, setAsked] = useState(false)
   const planned = lines.map((line) => {
     const text = typed[line.worker_id] ?? (line.repayment ? String(line.repayment) : '')
-    return { line, text, amount: Number(text), ...repaymentLimits(line) }
+    const amount = Number(text)
+    return {
+      line,
+      text,
+      amount,
+      isChanged: amount !== line.repayment,
+      ...repaymentLimits(line),
+      ...checkRepayment(line, amount),
+    }
   })
-  const isValid = planned.every(({ amount, most }) => amount <= most)
+  const isValid = planned.every(({ error }) => !error)
+  const hasAbove = planned.some(({ isAbove, isChanged }) => isAbove && isChanged)
   const saving = useMutation({
     mutationFn: async () => {
-      for (const { line, amount } of planned) {
-        if (amount === line.repayment) continue
+      for (const { line, amount, isAbove, isChanged } of planned) {
+        if (!isChanged) continue
         await planRepayment(client, {
           brand_id: brand.id,
           worker_id: line.worker_id,
           pays_on: payday,
           amount,
+          ...(isAbove ? { is_confirmed: true } : {}),
         })
       }
     },
@@ -73,23 +84,27 @@ function RepaymentsForm(props: PlanRepaymentsProps & { onSaved: () => void }) {
       onKeyDown={moveToNextField}
       onSubmit={(event) => {
         event.preventDefault()
-        if (isValid) saving.mutate()
+        if (!isValid) return
+        if (hasAbove && !isAsked) setAsked(true)
+        else saving.mutate()
       }}
     >
-      {planned.map(({ line, text, amount, owed, wage, most }) => (
+      {planned.map(({ line, text, owed, wage, error, warning }) => (
         <MoneyField
           key={line.worker_id}
           label={`${line.worker_code} · ${line.worker_name}`}
-          hint={texts.owedAndWage
-            .replace('{owed}', formatRupiah(owed))
-            .replace('{wage}', formatRupiah(wage))}
-          error={
-            amount > most
-              ? texts.checkRepayment.replace('{amount}', formatRupiah(most))
-              : undefined
+          hint={
+            warning ??
+            texts.owedAndWage
+              .replace('{owed}', formatRupiah(owed))
+              .replace('{wage}', formatRupiah(wage))
           }
+          error={error}
           value={text}
-          onChange={(next) => setTyped({ ...typed, [line.worker_id]: next })}
+          onChange={(next) => {
+            setAsked(false)
+            setTyped({ ...typed, [line.worker_id]: next })
+          }}
         />
       ))}
       <FormError error={saving.error} />
@@ -100,7 +115,7 @@ function RepaymentsForm(props: PlanRepaymentsProps & { onSaved: () => void }) {
         )}
       </p>
       <Button type="submit" pending={saving.isPending}>
-        {messages.form.save}
+        {hasAbove && isAsked ? texts.confirmRepayment : messages.form.save}
       </Button>
     </form>
   )

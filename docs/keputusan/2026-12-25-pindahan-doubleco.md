@@ -31,7 +31,7 @@ Tukang potong, bahan, warna, ukuran, riwayat perubahan, dan akun sudah ada di Ma
 |---|---|---|---|
 | Upah barang salah jahit | Kartu yang disetor dibayar penuh. Rusak permanen jadi potongan kalau owner setuju | Belum dibayar sampai diperbaiki dan lolos (keputusan Denny, 20 Des 2026) | Doubleco, keputusan Denny 25 Des 2026. Lihat `2026-12-25-upah-jahit-ikut-doubleco.md` |
 | Dasar upah | Tingkat S, M, L, atau upah khusus per WO | Upah per pcs per kode model | **Usul, belum ditanyakan:** dua-duanya. Kode model diberi tingkat, atau upah khusus |
-| Cicilan kasbon | Boleh melebihi sisa kasbon atau upah minggu itu, setelah dikonfirmasi | Tidak boleh **[Default]** | **Usul, belum ditanyakan:** ikut Doubleco, karena dibuat dari cara kerja kepala produksi |
+| Cicilan kasbon | Boleh melebihi sisa kasbon atau upah minggu itu, setelah dikonfirmasi | Tidak boleh **[Default]** | Doubleco untuk upah, keputusan Denny 26 Des 2026. Lihat `2026-12-26-potong-kasbon-di-atas-upah.md` |
 | Kasbon baru | Ikut transfer Sabtu, atau diserahkan langsung | Tidak diatur | Doubleco. Yang diserahkan langsung mencatat kas keluar hari itu |
 | Kapan nama penjahit dicatat | Saat kartu kembali. Saat dibagikan, namanya ditulis tangan di kartu | Saat barang diserahkan | Boleh dicatat saat diserahkan, wajib terisi saat setor. Kartu yang belum ada namanya tampil sebagai "Penjahit belum dicatat" |
 | Warna di kartu | Sejak akhir Oktober kartu dihitung per iketan per ukuran, tanpa warna | Stok dan seri butuh warna | Satu kartu satu ukuran, isinya satu warna atau lebih, diambil dari hasil potong |
