@@ -3204,7 +3204,7 @@ export const messages = {
     phone: {
       title: 'Notifikasi di perangkat ini',
       off: 'Kabar penting masuk ke sini walau aplikasinya ditutup.',
-      on: 'Menyala. Kabar penting masuk ke sini walau aplikasinya ditutup.',
+      on: 'Menyala di {place}. Kabar penting masuk ke sini walau aplikasinya ditutup.',
       blocked:
         'Diblokir di perangkat ini. Izinkan notifikasi Maryam di pengaturan browser atau HP, lalu buka lagi halaman ini.',
       install:
@@ -3213,7 +3213,45 @@ export const messages = {
       turnOn: 'Nyalakan notifikasi',
       turnOff: 'Matikan',
       try: 'Coba kirim',
-      tried: 'Dikirim. Biasanya muncul dalam satu menit.',
+      waiting: 'Sedang dikirim, tunggu paling lama 15 detik.',
+      arrived: 'Sudah sampai di {place}.',
+      notSeen: 'Tidak muncul di layar?',
+      missing: 'Belum sampai di {place}. Periksa ini, lalu coba kirim lagi.',
+      reconnect: 'Pastikan internet menyala. Tekan Matikan, lalu nyalakan lagi.',
+      places: {
+        iphone: 'iPhone atau iPad ini',
+        android: 'HP ini',
+        mac: 'Mac ini',
+        windows: 'komputer ini',
+        other: 'perangkat ini',
+      },
+      steps: {
+        iphone: [
+          'Buka Pengaturan, pilih Notifikasi, lalu pilih Maryam.',
+          'Nyalakan Izinkan Notifikasi.',
+          'Matikan mode Fokus atau Jangan Ganggu.',
+        ],
+        android: [
+          'Buka Pengaturan HP, pilih Aplikasi, lalu pilih Maryam atau Chrome.',
+          'Buka Notifikasi, lalu nyalakan.',
+          'Matikan Jangan Ganggu dan Penghemat Baterai.',
+        ],
+        mac: [
+          'Buka System Settings, pilih Notifications, lalu pilih browser ini.',
+          'Nyalakan Allow notifications.',
+          'Matikan Focus atau Do Not Disturb.',
+        ],
+        windows: [
+          'Buka Settings, pilih System, lalu Notifications.',
+          'Nyalakan notifikasi untuk browser ini.',
+          'Matikan Do not disturb.',
+        ],
+        other: [
+          'Buka pengaturan notifikasi di perangkat ini.',
+          'Izinkan notifikasi dari browser ini.',
+          'Matikan mode jangan ganggu.',
+        ],
+      },
     },
   },
   dailySummary: {

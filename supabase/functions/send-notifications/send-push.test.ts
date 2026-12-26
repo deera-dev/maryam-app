@@ -71,6 +71,7 @@ it('sends a message that only the phone can read', async () => {
   const headers = new Headers(request?.headers)
   expect(headers.get('content-encoding')).toBe('aes128gcm')
   expect(headers.get('ttl')).toBe('43200')
+  expect(headers.get('urgency')).toBe('high')
   const body = Buffer.from(request?.body as Uint8Array)
   expect(body.toString()).not.toContain('Notifikasi')
   expect(openOnPhone(body)).toMatchObject({
