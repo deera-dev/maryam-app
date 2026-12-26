@@ -1,10 +1,13 @@
+\o /work/content/versions.txt
+\i /scripts/versions.psql
+\o
 begin isolation level repeatable read read only;
 select pg_export_snapshot() as snapshot \gset
 \setenv SNAPSHOT :snapshot
-\o /work/content/versions.txt
-select version from supabase_migrations.schema_migrations order by version;
 \o /work/content/fingerprints.txt
 \i /scripts/fingerprints.psql
 \o
 \! pg_dump "$DATABASE_URL" --snapshot="$SNAPSHOT" --data-only --no-owner --table='public.*' --table='private.*' --table=auth.users --table=auth.identities --file=/work/content/data.sql && touch /work/dumped
 commit;
+\o /work/versions-after.txt
+\i /scripts/versions.psql

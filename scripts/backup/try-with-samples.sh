@@ -17,6 +17,13 @@ with sample as (
 select public.add_pending_staff(id, 'backup.' || left(id::text, 8), 'contoh-satu') from sample;
 SQL
 
+docker exec -i supabase_db_maryam-app psql -U postgres -Xq -v ON_ERROR_STOP=1 <<'SQL'
+alter table private.draft_forms rename only_money_roles to moved;
+alter table private.draft_forms add only_money_roles boolean not null default false;
+update private.draft_forms set only_money_roles = moved;
+alter table private.draft_forms drop moved;
+SQL
+
 "$scripts/create.sh" "$folder/backup.tar.gpg"
 "$scripts/check.sh" "$folder/backup.tar.gpg"
 
