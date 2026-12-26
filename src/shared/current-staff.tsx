@@ -40,12 +40,13 @@ export function seesSalaries({ is_owner, roles, permissions }: StaffBrand) {
   )
 }
 
-export type PageRoles = StaffRole[] | 'owner' | 'money' | 'salary' | 'cost'
+export type PageRoles = StaffRole[] | 'owner' | 'money' | 'salary' | 'cost' | 'profit'
 
 export function isOpenTo(brand: StaffBrand, roles: PageRoles) {
   if (roles === 'owner') return brand.is_owner
   if (roles === 'salary') return seesSalaries(brand)
   if (roles === 'cost') return seesCosts(brand)
+  if (roles === 'profit') return seesCosts(brand) && holdsRole(brand, ['finance'])
   return roles === 'money' ? seesMoney(brand) : holdsRole(brand, roles)
 }
 

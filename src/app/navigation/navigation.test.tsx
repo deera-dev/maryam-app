@@ -16,6 +16,7 @@ const everySection = [
   'Kasir',
   'Kirim barang',
   'Keuangan',
+  'Laporan',
   'Staf',
   'Pengaturan',
 ]
@@ -112,6 +113,7 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
         'Bahan masuk',
         'Pembelian alat',
         'Supplier',
+        'Laporan penjualan',
       ],
       menu: [
         'Produk',
@@ -124,6 +126,7 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
         'Kasir',
         'Kirim barang',
         'Keuangan',
+        'Laporan',
       ],
     },
   ],
@@ -141,6 +144,7 @@ it('gives an owner every part and a home page without empty places', async () =>
   expect(await namesIn('navigation', 'Tugas')).toEqual([
     'Produk',
     'Penjualan',
+    'Laporan laba',
     'Kas',
     'Bayar upah',
     'Pesanan',

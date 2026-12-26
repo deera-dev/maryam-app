@@ -1,0 +1,27 @@
+create function tests.report(
+  report text, counted_by text, keys text[], search text default '', from_day date default null, until_day date default null,
+  places uuid[] default '{}', of_id uuid default null, sort text default 'name'
+) returns text[] language sql
+as $$
+  select array(
+    select concat_ws(
+      ' ', coalesce(rows.name, rows.day::text), rows.tag,
+      (select string_agg(coalesce(rows.amounts ->> wanted.key, '-'), ' ' order by wanted.place)
+       from unnest(keys) with ordinality as wanted (key, place))
+    )
+    from public.get_report(
+      tests.id('brand', 'a'), report::public.report_kind, counted_by::public.report_grouping, search, from_day, until_day,
+      places, of_id, sort
+    ) with ordinality as rows (id, name, detail, day, tag, record_kind, record_id, amounts, totals, place)
+    order by rows.place
+  )
+$$;
+create function tests.report_total(
+  report text, counted_by text, key text, search text default '', from_day date default null, until_day date default null
+) returns numeric language sql
+as $$
+  select (totals ->> key)::numeric from public.get_report(
+    tests.id('brand', 'a'), report::public.report_kind, counted_by::public.report_grouping, search, from_day, until_day
+  ) limit 1
+$$;
+grant execute on all functions in schema tests to authenticated;

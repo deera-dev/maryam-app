@@ -6784,6 +6784,32 @@ export type Database = {
         }[]
       }
       get_push_key: { Args: Record<PropertyKey, never>; Returns: string }
+      get_report: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          counted_by: Database['public']['Enums']['report_grouping']
+          from_day?: string
+          of_id?: string
+          only_place_ids?: string[]
+          page_size?: number
+          report: Database['public']['Enums']['report_kind']
+          search?: string
+          sort?: string
+          until_day?: string
+        }
+        Returns: {
+          amounts: Json
+          day: string
+          detail: string
+          id: string
+          name: string
+          record_id: string
+          record_kind: string
+          tag: string
+          totals: Json
+        }[]
+      }
       get_salary_month: {
         Args: { brand_id: string }
         Returns: {
@@ -10003,6 +10029,31 @@ export type Database = {
       purchase_status: 'kept' | 'voided'
       quantity_sort: 'newest' | 'oldest' | 'code' | 'quantity'
       quantity_unit: 'yard' | 'meter' | 'centimeter' | 'panel'
+      report_grouping:
+        | 'day'
+        | 'month'
+        | 'place'
+        | 'model'
+        | 'document'
+        | 'stage'
+        | 'worker'
+        | 'payday'
+        | 'advance'
+        | 'category'
+        | 'account'
+        | 'fabric'
+        | 'supply'
+        | 'reason'
+        | 'supplier'
+      report_kind:
+        | 'sales'
+        | 'profit'
+        | 'stock'
+        | 'production'
+        | 'wages'
+        | 'cash'
+        | 'materials'
+        | 'rejects'
       reseller_sort: 'name' | 'newest' | 'unpaid'
       salary_line_kind:
         | 'base'
@@ -10362,6 +10413,33 @@ export const Constants = {
       purchase_status: ['kept', 'voided'],
       quantity_sort: ['newest', 'oldest', 'code', 'quantity'],
       quantity_unit: ['yard', 'meter', 'centimeter', 'panel'],
+      report_grouping: [
+        'day',
+        'month',
+        'place',
+        'model',
+        'document',
+        'stage',
+        'worker',
+        'payday',
+        'advance',
+        'category',
+        'account',
+        'fabric',
+        'supply',
+        'reason',
+        'supplier',
+      ],
+      report_kind: [
+        'sales',
+        'profit',
+        'stock',
+        'production',
+        'wages',
+        'cash',
+        'materials',
+        'rejects',
+      ],
       reseller_sort: ['name', 'newest', 'unpaid'],
       salary_line_kind: ['base', 'allowance', 'fixed_deduction', 'addition', 'deduction'],
       salary_sort: ['name', 'amount'],

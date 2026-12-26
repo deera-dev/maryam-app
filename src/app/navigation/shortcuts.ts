@@ -42,12 +42,14 @@ const roleShortcuts: Record<StaffRole, PageId[]> = {
     'fabricLots',
     'supplyPurchases',
     'suppliers',
+    'salesReport',
   ],
 }
 
 const ownerShortcuts: PageId[] = [
   'products',
   'sales',
+  'profitReport',
   'cash',
   'payWages',
   'orders',

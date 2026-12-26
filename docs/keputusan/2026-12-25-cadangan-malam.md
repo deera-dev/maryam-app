@@ -15,6 +15,8 @@ Menerapkan PRD 7.4.
 4. Berkas unduhan itu dipulihkan ke database kosong. Jumlah baris dan sidik isi setiap tabel harus sama dengan aslinya.
 5. Kalau satu langkah gagal, GitHub mengirim email ke pemilik jadwal.
 
+Sidik isi tabel tidak bergantung pada urutan kolom. Urutannya bisa beda di database yang dulu pernah dipasangi migrasi dengan tangan, padahal isinya sama. Daftar migrasi dibaca sebelum dan sesudah datanya, bukan selama itu, supaya cadangan tidak menahan migrasi yang sedang dipasang. Kalau di tengah jalan ada migrasi baru, datanya dibaca ulang.
+
 **Isinya:** semua tabel di `public` dan `private`, akun masuk (`auth.users`, `auth.identities`), dan berkas migrasi yang sudah terpasang di database itu. Jadi satu berkas cukup untuk membangun ulang tanpa repo.
 
 **Yang tidak ikut:**

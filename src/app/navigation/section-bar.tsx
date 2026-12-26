@@ -37,7 +37,7 @@ export function SectionBar() {
                   className={linkClasses}
                 >
                   {isAction ? <Plus aria-hidden className="size-4.5" /> : null}
-                  {appPages[page].name}
+                  {appPages[page].shortName ?? appPages[page].name}
                 </Link>
               </li>
             ))}

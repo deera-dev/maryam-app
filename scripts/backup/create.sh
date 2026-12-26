@@ -9,8 +9,19 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/content/migrations"
 
-DATABASE_URL=$address run_psql "$work" dump.psql
-[ -e "$work/dumped" ] || { echo "The data could not be read completely." >&2; exit 1; }
+read_database() {
+  rm -f "$work/dumped"
+  DATABASE_URL=$address run_psql "$work" dump.psql
+  [ -e "$work/dumped" ] || { echo "The data could not be read completely." >&2; exit 1; }
+}
+
+read_database
+if ! cmp --silent "$work/content/versions.txt" "$work/versions-after.txt"; then
+  echo "A migration was installed while the data was read. Reading again."
+  read_database
+  cmp --silent "$work/content/versions.txt" "$work/versions-after.txt" ||
+    { echo "Migrations are still being installed. Run again later." >&2; exit 1; }
+fi
 [ -s "$work/content/versions.txt" ] || { echo "The database has no migrations." >&2; exit 1; }
 
 while read -r version; do

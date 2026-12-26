@@ -18,7 +18,7 @@ export type NumberColumn<Row, Sort extends string = string> = ColumnBase<Sort> &
 export type TableColumn<Row, Sort extends string = string> =
   TextColumn<Row, Sort> | NumberColumn<Row, Sort>
 
-export type RowPage = Pick<LinkProps, 'to' | 'params'>
+export type RowPage = Pick<LinkProps, 'to' | 'params' | 'search'>
 
 export type ListTable<Row, Sort extends string = string> = {
   label: string

@@ -19,6 +19,7 @@ import { ErrorPage, NotFoundPage } from './pages'
 import { payrollRoutes } from './payroll-routes'
 import { printRoutes } from './print-routes'
 import { productRoutes } from './product-routes'
+import { reportRoutes } from './report-routes'
 import { printSalariesRoute, salaryRoutes } from './salary-routes'
 import { salesRoutes } from './sales-routes'
 import { settingsRoutes } from './settings-routes'
@@ -129,6 +130,7 @@ const routeTree = rootRoute.addChildren([
       ...finishingRoutes,
       ...payrollRoutes,
       ...financeRoutes,
+      ...reportRoutes,
       ...salaryRoutes,
       ...settingsRoutes,
       ...notificationRoutes,
