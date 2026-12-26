@@ -52,7 +52,7 @@ export function useReportChoices(report: Report) {
     ...(view.usualSort ? { [view.usualSort]: texts.inOrder } : {}),
     name: texts.nameSort,
     ...Object.fromEntries(
-      view.columns.map(({ key: id, label }) => [
+      [...view.columns, ...(view.moreSorts ?? [])].map(({ key: id, label }) => [
         id,
         texts.mostOf.replace('{name}', label),
       ]),

@@ -21,7 +21,9 @@ it('locks the week, marks it paid, and shows the numbers on the way', async () =
     lock.getByText(/Upah 1 pekerja sampai Sabtu .* totalnya Rp 37.000/),
   ).toBeVisible()
   await user.click(lock.getByRole('button', { name: 'Kunci upah minggu ini' }))
-  expect(await screen.findByText('Belum dibayar')).toBeVisible()
+  expect(
+    await screen.findByRole('button', { name: 'Tandai sudah dibayar' }),
+  ).toBeVisible()
   expect(server.lastBody('close_payroll')).toEqual({
     brand_id: expect.any(String),
     pays_on: payday,

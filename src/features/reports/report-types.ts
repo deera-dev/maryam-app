@@ -27,6 +27,7 @@ export type ReportView = {
   rowNames?: Record<string, string>
   unnamed?: string
   usualSort?: string
+  moreSorts?: ReportColumn[]
   detail?: (row: ReportRow) => string | null
   open: (row: ReportRow, search: ReportSearch) => ReportLink | null
 }

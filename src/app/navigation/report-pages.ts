@@ -15,7 +15,7 @@ export const reportPages = {
     to: '/reports/profit',
     name: titles.profit,
     shortName: shortTitles.profit,
-    icon: 'coins',
+    icon: 'bars',
     roles: 'profit',
   },
   stockReport: {
