@@ -55,4 +55,8 @@ Tidak dipakai: menyambungkan branch `main` ke Supabase seperti dev, karena migra
 | Admin bisa membuka lagi akun yang ditutup | Hanya owner |
 | Orang keuangan yang punya izin Lihat gaji bisa mengubah dan membayar gajinya sendiri | Gaji, bonus, denda, dan kasbon sendiri tidak bisa diurus sendiri, kecuali owner |
 | Orang keuangan tanpa izin Lihat gaji bisa menghitung total gaji dari selisih saldo | Dibiarkan. Menyembunyikan saldonya membuat kas tidak bisa dicocokkan |
-| Dev ikut membayar sekitar $10 sebulan setelah organisasinya naik ke Pro | Dev pindah ke organisasi gratis sendiri. Belum dipindah |
+| Dev ikut membayar sekitar $10 sebulan setelah organisasinya naik ke Pro | Production yang pindah ke organisasi sendiri, bukan dev. Belum dipindah |
+
+Kenapa production yang pindah: biayanya sama, $25 sebulan, dan production masih kosong. Supabase menolak memindahkan proyek yang tersambung ke GitHub, jadi kalau dev yang pindah, sambungannya harus diputus lalu dipasang lagi, dan selama itu migrasi yang di-merge tidak terpasang. Caranya di `docs/deploy.md`, **Organisasi production**.
+
+Akibatnya konektor Claude kemungkinan tidak menjangkau production lagi, jadi SQL di langkah menyalakan production dijalankan Denny sendiri.
