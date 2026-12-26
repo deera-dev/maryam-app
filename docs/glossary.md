@@ -104,7 +104,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Pintasan | `shortcut` | Tombol besar di Beranda untuk kerja harian satu peran |
 | Menunggu | `waiting_work` | Pekerjaan yang menunggu orang ini, dihitung di database dan tampil di Beranda |
 | Akun kas | `cash_account` | Tempat uang: laci kasir tiap toko atau rekening bank |
-| Pindah dana | `cash_transfer` | Uang pindah antar akun kas, misal setor tunai ke bank. Tidak mengubah total kas |
+| Pindah dana | `cash_entry` jenis `transfer` | Uang pindah antar akun kas, misal setor tunai ke bank. Tidak mengubah total kas |
 | Tutup kas | `cash_closing` | Kasir menghitung uang fisik di akhir hari |
 | Arsip | `archive`, kolom `archived_at` | Data master yang tidak dipakai lagi, tetap ada di laporan |
 | Batal | `void`, kolom `voided_at` | Transaksi yang dibatalkan dengan alasan, tidak dihapus |
@@ -124,10 +124,13 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Kirim jahit | `sewing_dispatch` | Potongan dikirim ke penjahit |
 | Penjualan / struk | `sale` / `receipt` | |
 | Pembeli | `customer` | |
-| Utang tempo / bayar tempo | `payable` / `payable_payment` | Utang ke supplier dan cicilannya |
+| Utang tempo / bayar tempo | `payable` / `payable_payment` | Utang ke supplier dan pembayarannya, boleh sebagian dan boleh untuk beberapa nota sekaligus |
 | Laci kasir / rekening bank | `cash_drawer` / `bank_account` | Jenis akun kas |
 | Uang masuk dan keluar | `cash_movement` | Satu baris per kejadian. Masuk plus, keluar minus |
 | Baris balik | `reversed_movement_id` | Baris kas yang membatalkan baris lain |
+| Catatan uang | `cash_entry` | Uang masuk lain, uang keluar lain, pindah dana, atau saldo awal yang dicatat sendiri |
+| Kategori uang | `cash_category` | Golongan uang masuk atau keluar, misal Listrik dan air |
+| Biaya usaha | `business_expense` | Uang keluar yang mengurangi untung, di luar yang sudah masuk HPP |
 | Asal uang | `money_source` | Kejadian yang menulis kas atau utang, misal pembelian |
 | Staf | `staff` | Bentuk tunggal dan jamaknya sama |
 | Pekerja | `worker` | Penjahit, pekerja finishing, atau pembuat sampel. Bukan staf |
