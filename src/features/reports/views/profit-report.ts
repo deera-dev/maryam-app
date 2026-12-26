@@ -1,4 +1,4 @@
-import { seesSalaries } from '@/shared/current-staff'
+import { seesMoney, seesSalaries } from '@/shared/current-staff'
 import { messages } from '@/shared/messages'
 import { formatPieces } from '@/shared/stock/stock-lines'
 import { oneDay, oneMonth } from '../report-period'
@@ -81,7 +81,12 @@ export const profitReport: Report = {
   ],
   totals: [
     { key: 'net_profit', label: amounts.netProfit, kind: 'money' },
-    { key: 'gross_profit', label: amounts.grossProfit, kind: 'money', open: toModels },
+    {
+      key: 'gross_profit',
+      label: amounts.grossProfit,
+      kind: 'money',
+      open: (search) => toModels(search),
+    },
     {
       key: 'amount',
       label: amounts.sales,
@@ -91,9 +96,25 @@ export const profitReport: Report = {
         search: drillSearch(search, 'document'),
       }),
     },
-    { key: 'cost', label: amounts.soldCost, kind: 'money', open: toModels },
+    {
+      key: 'cost',
+      label: amounts.soldCost,
+      kind: 'money',
+      open: (search) => toModels(search),
+    },
     { key: 'shipping', label: amounts.shipping, kind: 'money' },
-    { key: 'expenses', label: amounts.expenses, kind: 'money' },
+    {
+      key: 'expenses',
+      label: amounts.expenses,
+      kind: 'money',
+      open: ({ period }, brand) =>
+        seesMoney(brand)
+          ? {
+              to: '/reports/cash',
+              search: { by: 'category', sort: 'expenses', ...(period ? { period } : {}) },
+            }
+          : null,
+    },
   ],
   note: ({ uncosted, expenses }, brand) => {
     const notes = [

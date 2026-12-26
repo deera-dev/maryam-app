@@ -1,7 +1,7 @@
 import { formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
+import { Facts } from '@/shared/records/facts'
 import type { DrawerPreview } from './closing-requests'
-import { Facts } from './facts'
 
 const texts = messages.cashClosing
 

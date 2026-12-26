@@ -2813,6 +2813,7 @@ export type Database = {
           device: string | null
           error_log_id: string | null
           id: string
+          reporter_id: string | null
           screen: string | null
           source: Database['public']['Enums']['problem_report_source']
           status: Database['public']['Enums']['problem_report_status']
@@ -2827,6 +2828,7 @@ export type Database = {
           device?: string | null
           error_log_id?: string | null
           id?: string
+          reporter_id?: string | null
           screen?: string | null
           source?: Database['public']['Enums']['problem_report_source']
           status?: Database['public']['Enums']['problem_report_status']
@@ -2840,6 +2842,7 @@ export type Database = {
           device?: string | null
           error_log_id?: string | null
           id?: string
+          reporter_id?: string | null
           screen?: string | null
           source?: Database['public']['Enums']['problem_report_source']
           status?: Database['public']['Enums']['problem_report_status']
@@ -2855,6 +2858,13 @@ export type Database = {
           {
             foreignKeyName: 'problem_reports_created_by_fkey'
             columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'problem_reports_reporter_id_fkey'
+            columns: ['reporter_id']
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id']
@@ -6538,6 +6548,15 @@ export type Database = {
           tasks: Json
         }[]
       }
+      get_key_numbers: {
+        Args: { brand_id: string }
+        Returns: {
+          cash: number
+          low_supplies: number
+          profit_this_month: number
+          sales_today: number
+        }[]
+      }
       get_last_fabric_purchase: {
         Args: { brand_id: string; fabric_id: string }
         Returns: {
@@ -6630,6 +6649,22 @@ export type Database = {
         }[]
       }
       get_price_list: { Args: { brand_id: string }; Returns: Json }
+      get_problem_report: {
+        Args: { report_id: string }
+        Returns: {
+          app_version: string
+          created_at: string
+          description: string
+          device: string
+          has_error: boolean
+          id: string
+          recorded_by_name: string
+          reporter_name: string
+          screen: string
+          source: Database['public']['Enums']['problem_report_source']
+          status: Database['public']['Enums']['problem_report_status']
+        }[]
+      }
       get_product: {
         Args: { product_model_id: string }
         Returns: {
@@ -7909,6 +7944,32 @@ export type Database = {
           wage_payment_id: string
         }[]
       }
+      list_problem_reports: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_sources?: Database['public']['Enums']['problem_report_source'][]
+          only_statuses?: Database['public']['Enums']['problem_report_status'][]
+          page_size?: number
+          reported_from?: string
+          reported_until?: string
+          search?: string
+          sort?: Database['public']['Enums']['problem_report_sort']
+        }
+        Returns: {
+          app_version: string
+          created_at: string
+          description: string
+          device: string
+          has_error: boolean
+          id: string
+          recorded_by_name: string
+          reporter_name: string
+          screen: string
+          source: Database['public']['Enums']['problem_report_source']
+          status: Database['public']['Enums']['problem_report_status']
+        }[]
+      }
       list_product_costs: {
         Args: {
           after_id?: string
@@ -9085,6 +9146,17 @@ export type Database = {
         }
         Returns: string
       }
+      record_problem_report: {
+        Args: {
+          brand_id: string
+          description: string
+          draft_id?: string
+          editing_key?: string
+          reporter_id?: string
+          source: Database['public']['Enums']['problem_report_source']
+        }
+        Returns: string
+      }
       record_salary_adjustment: {
         Args: {
           amount: number
@@ -9638,6 +9710,13 @@ export type Database = {
         Returns: undefined
       }
       set_pay_day: { Args: { brand_id: string; pay_day: number }; Returns: undefined }
+      set_problem_report_status: {
+        Args: {
+          report_id: string
+          status: Database['public']['Enums']['problem_report_status']
+        }
+        Returns: undefined
+      }
       set_product_model_archived: {
         Args: { archived: boolean; product_model_id: string }
         Returns: undefined
@@ -9946,6 +10025,7 @@ export type Database = {
       payment_method: 'cash' | 'transfer' | 'qris'
       payroll_sort: 'name' | 'code' | 'transfer' | 'pieces'
       printed_paper: 'sewing_card' | 'work_order_card' | 'production_receipt'
+      problem_report_sort: 'newest' | 'oldest'
       problem_report_source: 'app' | 'whatsapp' | 'daily_lead'
       problem_report_status: 'new' | 'in_progress' | 'done'
       product_gap: 'photo' | 'price'
@@ -9966,6 +10046,7 @@ export type Database = {
         | 'model'
         | 'document'
         | 'stage'
+        | 'position'
         | 'worker'
         | 'payday'
         | 'advance'
@@ -10037,6 +10118,7 @@ export type Database = {
         | 'cash_entry'
         | 'payable_payment'
         | 'cash_category'
+        | 'problem_report'
       search_state: 'in_use' | 'archived' | 'voided' | 'closed'
       sellable_sort: 'best_selling' | 'newest' | 'code'
       sewing_card_sort: 'newest' | 'oldest' | 'model' | 'last_handed_in'
@@ -10091,6 +10173,7 @@ export type Database = {
         | 'cash_difference'
         | 'unclosed_drawer'
         | 'due_payable'
+        | 'problem_report'
       work_kind: 'sewing' | 'finishing' | 'samples'
       work_order_sort: 'uncut_first' | 'newest' | 'oldest' | 'code'
       work_order_status: 'uncut' | 'cut' | 'voided'
@@ -10327,6 +10410,7 @@ export const Constants = {
       payment_method: ['cash', 'transfer', 'qris'],
       payroll_sort: ['name', 'code', 'transfer', 'pieces'],
       printed_paper: ['sewing_card', 'work_order_card', 'production_receipt'],
+      problem_report_sort: ['newest', 'oldest'],
       problem_report_source: ['app', 'whatsapp', 'daily_lead'],
       problem_report_status: ['new', 'in_progress', 'done'],
       product_gap: ['photo', 'price'],
@@ -10347,6 +10431,7 @@ export const Constants = {
         'model',
         'document',
         'stage',
+        'position',
         'worker',
         'payday',
         'advance',
@@ -10415,6 +10500,7 @@ export const Constants = {
         'cash_entry',
         'payable_payment',
         'cash_category',
+        'problem_report',
       ],
       search_state: ['in_use', 'archived', 'voided', 'closed'],
       sellable_sort: ['best_selling', 'newest', 'code'],
@@ -10472,6 +10558,7 @@ export const Constants = {
         'cash_difference',
         'unclosed_drawer',
         'due_payable',
+        'problem_report',
       ],
       work_kind: ['sewing', 'finishing', 'samples'],
       work_order_sort: ['uncut_first', 'newest', 'oldest', 'code'],

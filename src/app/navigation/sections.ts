@@ -55,7 +55,19 @@ const sections: Record<SectionId, Section> = {
     pages: ['cash', 'debts', 'cashBalances', 'cashTransfers', 'cashCategories'],
     actions: ['recordCash'],
   },
-  reports: { icon: 'bars', pages: ['salesReport', 'profitReport', 'stockReport'] },
+  reports: {
+    icon: 'bars',
+    pages: [
+      'salesReport',
+      'profitReport',
+      'stockReport',
+      'productionReport',
+      'wagesReport',
+      'cashReport',
+      'materialsReport',
+      'rejectsReport',
+    ],
+  },
   staff: {
     icon: 'people',
     pages: [
@@ -66,7 +78,7 @@ const sections: Record<SectionId, Section> = {
       'passwordRequests',
     ],
   },
-  settings: { icon: 'label', pages: ['settings'] },
+  settings: { icon: 'label', pages: ['settings', 'problemReports'] },
 }
 
 export function menuSections(brand: StaffBrand) {

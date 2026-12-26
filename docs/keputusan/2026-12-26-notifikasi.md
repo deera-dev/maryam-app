@@ -6,7 +6,7 @@
 
 - **Lonceng** ada di kanan atas semua halaman, dengan jumlah yang belum dibaca. Isinya di `/notifications`, bisa dicari, disaring, dan diurutkan. Menekan satu baris menandainya sudah dibaca dan membuka halaman yang dimaksud. Tombol kembali membuka daftar notifikasi.
 - **Notifikasi HP** dinyalakan di halaman yang sama, per orang dan per perangkat. Setelah menyala, satu notifikasi percobaan dikirim, dan ada tombol **Coba kirim**.
-- **Ringkasan harian** dibuka dari notifikasinya, halaman `/daily-summary`, bisa pindah hari. Setiap angka membuka daftarnya.
+- **Ringkasan harian** dibuka dari notifikasinya, halaman `/daily-summary`, bisa pindah hari. Setiap angka membuka daftarnya, dan ada jalan ke Laporan penjualan hari itu.
 - **Jam dan isi** diatur owner atau admin di Pengaturan > Ringkasan harian.
 
 ## Yang masuk lonceng
@@ -55,5 +55,4 @@ Aplikasi sekarang punya service worker, `public/notification-worker.js`, hanya u
 
 ## Yang belum ada
 
-- Layar untuk menandai laporan masalah selesai. Notifikasinya sudah siap dan berbunyi begitu statusnya jadi `done` di database.
 - Belum dicoba di HP asli. Tes otomatis memakai layanan notifikasi tiruan dan service worker asli di Chromium.

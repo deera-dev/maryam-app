@@ -140,6 +140,10 @@ export const recordPlaces: Record<SearchKind, RecordPlace> = {
       params: { locationId },
     }),
   },
+  problem_report: {
+    icon: 'clipboard',
+    link: (reportId) => ({ to: '/problem-reports/$reportId', params: { reportId } }),
+  },
   size: {
     icon: 'measuringTape',
     link: (sizeId) => ({ to: '/settings/sizes/$sizeId', params: { sizeId } }),

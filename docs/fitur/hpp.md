@@ -36,7 +36,7 @@ Yang sudah jadi (26 Des 2026), penjelasannya di `docs/keputusan/2026-12-26-hpp-l
 - Tab **HPP** di halaman produk: rincian, upah finishing per pekerjaan, barang rusak dan alasannya, dan tautan ke kartu jahit dan finishing.
 - **Atur biaya model**: puring dan bordir, per pcs atau total sekali potong.
 
-Belum: laporan rugi reject per penjahit, per penyebab, dan per supplier kain (masuk bagian laporan). Untung penjualan sudah dihitung ulang sendiri waktu HPP jadi final, karena laporan laba selalu memakai HPP terbaru.
+Rugi reject per penjahit, penyebab, supplier kain, dan kode ada di menu Laporan. Untung penjualan sudah dihitung ulang sendiri waktu HPP jadi final, karena laporan laba selalu memakai HPP terbaru.
 
 Tampilan: daftar kode model dengan rincian tiap komponen, dan setiap angka bisa dibuka sampai ke asalnya (lot bahan, pembelian alat, setoran).
 

@@ -22,6 +22,7 @@ const waitingPages: Record<WaitingKind, { page: PageId; status?: string }> = {
   unclosed_drawer: { page: 'closeDrawer' },
   cash_difference: { page: 'cashClosings', status: 'unchecked' },
   due_payable: { page: 'debts', status: 'due_soon' },
+  problem_report: { page: 'problemReports', status: 'new' },
   stock_count: { page: 'stockCounts', status: 'open' },
   incoming_delivery: { page: 'deliveries', status: 'sent' },
   delivery_difference: { page: 'deliveries', status: 'difference' },

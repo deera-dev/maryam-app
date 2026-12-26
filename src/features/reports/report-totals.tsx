@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { ChevronRight } from 'lucide-react'
 import { cn } from '@/shared/cn'
+import { useCurrentStaff } from '@/shared/current-staff'
 import { formatAmount } from './format-amount'
 import type { Amounts } from './report-requests'
 import type { ReportSearch } from './report-search'
@@ -17,6 +18,7 @@ type ReportTotalsProps = {
 }
 
 export function ReportTotals({ label, totals, amounts, search }: ReportTotalsProps) {
+  const { brand } = useCurrentStaff()
   const shown = totals.flatMap((total) => {
     const amount = amounts[total.key]
     return typeof amount === 'number' ? [{ ...total, amount }] : []
@@ -25,6 +27,7 @@ export function ReportTotals({ label, totals, amounts, search }: ReportTotalsPro
     <ul aria-label={label} className="grid grid-cols-2 gap-2.5 xl:grid-cols-3">
       {shown.map(({ key, label: name, kind, amount, open }, index) => {
         const isMain = index === 0
+        const link = open?.(search, brand)
         const content = (
           <>
             <span
@@ -34,7 +37,7 @@ export function ReportTotals({ label, totals, amounts, search }: ReportTotalsPro
               )}
             >
               {name}
-              {open ? <ChevronRight aria-hidden className="size-5 shrink-0" /> : null}
+              {link ? <ChevronRight aria-hidden className="size-5 shrink-0" /> : null}
             </span>{' '}
             <span
               className={cn(
@@ -46,7 +49,6 @@ export function ReportTotals({ label, totals, amounts, search }: ReportTotalsPro
             </span>
           </>
         )
-        const link = open?.(search)
         return (
           <li
             key={key}

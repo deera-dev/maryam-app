@@ -10,6 +10,13 @@ import type { ReportSearch } from './report-search'
 import type { ReportView } from './report-types'
 
 const { tags } = messages.report
+const tagStatuses = {
+  provisional: 'pending',
+  missing: 'voided',
+  unpaid: 'pending',
+  expense: 'draft',
+  sewing_fault: 'draft',
+} as const
 const unbreakable = '\u00a0'
 
 function TagBadge({ tag }: { tag: string | null }) {
@@ -17,7 +24,7 @@ function TagBadge({ tag }: { tag: string | null }) {
   const label = tags[tag as keyof typeof tags]
   return (
     <span className="self-start">
-      <StatusBadge status={tag === 'missing' ? 'voided' : 'pending'} label={label} />
+      <StatusBadge status={tagStatuses[tag as keyof typeof tags]} label={label} />
     </span>
   )
 }

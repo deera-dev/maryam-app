@@ -4,6 +4,8 @@ const formats = {
   money: '#,##0',
   pieces: '#,##0',
   documents: '#,##0',
+  number: '#,##0.##',
+  models: '#,##0',
   percent: '0.0',
   date: 'd mmm yyyy',
   text: '@',

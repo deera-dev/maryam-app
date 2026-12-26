@@ -49,6 +49,7 @@ export function useReportChoices(report: Report) {
   const view = viewOf(report, search.by)
   const sorts: Record<string, string> = {
     ...(view.isDated ? texts.daySorts : {}),
+    ...(view.usualSort ? { [view.usualSort]: texts.inOrder } : {}),
     name: texts.nameSort,
     ...Object.fromEntries(
       view.columns.map(({ key: id, label }) => [
@@ -57,7 +58,7 @@ export function useReportChoices(report: Report) {
       ]),
     ),
   }
-  const usualSort = view.isDated ? 'newest' : view.main
+  const usualSort = view.usualSort ?? (view.isDated ? 'newest' : view.main)
   const placeOptions = (places.data ?? []).map(({ id, name }) => ({
     value: id,
     label: name,
@@ -68,9 +69,12 @@ export function useReportChoices(report: Report) {
     options: [],
     isDates: true,
   }
-  const filters: ListFilter<ReportFilter>[] = report.hasPlaces
-    ? [dates, { id: 'places', label: texts.place, options: placeOptions }]
-    : [dates]
+  const filters: ListFilter<ReportFilter>[] = [
+    ...(view.isNow ? [] : [dates]),
+    ...(report.hasPlaces
+      ? [{ id: 'places' as const, label: texts.place, options: placeOptions }]
+      : []),
+  ]
 
   const change = useCallback(
     (changed: ReportChange) => {
@@ -102,7 +106,7 @@ export function useReportChoices(report: Report) {
     search: search.q ?? '',
     sort: search.sort && search.sort in sorts ? search.sort : usualSort,
     chosen: {
-      dates: daysOf(period) ?? [],
+      dates: view.isNow ? [] : (daysOf(period) ?? []),
       places: report.hasPlaces
         ? (search.place?.split(',') ?? []).filter((id) => idPattern.test(id))
         : [],
