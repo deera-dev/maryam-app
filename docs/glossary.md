@@ -81,6 +81,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Upah | `wage` | Bayaran penjahit per pcs setor |
 | Tingkat upah | `wage_level`: `easy`, `medium`, `hard` | Kesulitan menjahit satu model. Tampil sebagai S, M, L. Bukan ukuran baju |
 | Tarif upah | `wage_rate` | Upah per pcs untuk satu tingkat, berlaku mulai tanggal tertentu |
+| Upah WO | `work_order_wage` | Tingkat dan upah khusus yang dipilih saat WO dibuat, disalin ke modelnya waktu dipotong |
 | Tempat jahit luar, CMT | `sewing_workshop` | Usaha jahit lain yang ikut menjahit potongan, dengan harga sendiri. Tidak ikut gajian Sabtu |
 | Kasbon | `cash_advance` | Pinjaman penjahit atau staf, dipotong saat upah atau gaji |
 | Gaji | `salary` | Bayaran staf: pokok, tunjangan, potongan |

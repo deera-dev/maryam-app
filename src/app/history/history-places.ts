@@ -57,6 +57,7 @@ const places: Record<string, Place> = {
   suppliers: { kind: 'supplier' },
   cutters: { kind: 'cutter' },
   work_orders: { kind: 'work_order' },
+  work_order_wages: ofParent('work_order'),
   work_order_sizes: ofParent('work_order'),
   work_order_combinations: ofParent('work_order'),
   sewing_cards: { kind: 'sewing_card' },

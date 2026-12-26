@@ -6189,6 +6189,59 @@ export type Database = {
           },
         ]
       }
+      work_order_wages: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          level: Database['public']['Enums']['wage_level']
+          own_wage: number | null
+          work_order_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          level: Database['public']['Enums']['wage_level']
+          own_wage?: number | null
+          work_order_id: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          level?: Database['public']['Enums']['wage_level']
+          own_wage?: number | null
+          work_order_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'work_order_wages_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'work_order_wages_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'work_order_wages_work_order_id_brand_id_fkey'
+            columns: ['work_order_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'work_orders'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
       work_orders: {
         Row: {
           brand_id: string
@@ -6547,6 +6600,27 @@ export type Database = {
         }
         Returns: undefined
       }
+      correct_doubleco_advance: {
+        Args: {
+          amount: number
+          cash_account_id: string
+          cash_advance_movement_id: string
+          note: string
+          occurred_on: string
+          reason: string
+        }
+        Returns: undefined
+      }
+      correct_doubleco_card: {
+        Args: {
+          quantity: number
+          reason: string
+          sewing_card_id: string
+          sewing_workshop_id: string
+          worker_id: string
+        }
+        Returns: undefined
+      }
       correct_sewing_card: {
         Args: { colors: Json; reason: string; sewing_card_id: string }
         Returns: undefined
@@ -6776,6 +6850,8 @@ export type Database = {
           voided_by_name: string
         }[]
       }
+      get_doubleco_card: { Args: { brand_id: string; number: string }; Returns: Json }
+      get_doubleco_order: { Args: { order_id: string }; Returns: Json }
       get_fabric_capital: {
         Args: { brand_id: string; fabric_id?: string }
         Returns: {
@@ -7813,6 +7889,40 @@ export type Database = {
           status: Database['public']['Enums']['delivery_status']
           to_name: string
         }[]
+      }
+      list_doubleco_advances: { Args: { brand_id: string }; Returns: Json }
+      list_doubleco_cards: {
+        Args: {
+          brand_id: string
+          handed_in_on?: string
+          numbers?: string[]
+          only_to_inspect?: boolean
+          order_id?: string
+          page?: number
+          page_size?: number
+          search?: string
+          status?: string
+          worker_id?: string
+        }
+        Returns: Json
+      }
+      list_doubleco_orders: {
+        Args: {
+          brand_id: string
+          cutter_id?: string
+          fabric_id?: string
+          level?: Database['public']['Enums']['wage_level']
+          page?: number
+          page_size?: number
+          search?: string
+          sort?: string
+          status?: string
+        }
+        Returns: Json
+      }
+      list_doubleco_pay_items: {
+        Args: { brand_id: string; pays_on: string }
+        Returns: Json
       }
       list_drafts: {
         Args: { brand_id: string; only_form?: string }
@@ -9528,6 +9638,10 @@ export type Database = {
         }
         Returns: string
       }
+      record_doubleco_bundles: {
+        Args: { bundles: Json; order_id: string; taken_on: string }
+        Returns: string[]
+      }
       record_error: {
         Args: {
           app_version?: string
@@ -9836,6 +9950,10 @@ export type Database = {
         Returns: undefined
       }
       remove_push_device: { Args: { endpoint: string }; Returns: undefined }
+      reopen_doubleco_payroll: {
+        Args: { brand_id: string; pays_on: string; reason: string }
+        Returns: number
+      }
       reopen_staff: {
         Args: { staff_id: string }
         Returns: Database['public']['Enums']['staff_status']
@@ -9935,6 +10053,41 @@ export type Database = {
           send_time?: string
         }
         Returns: undefined
+      }
+      save_doubleco_order: {
+        Args: {
+          brand_id: string
+          change_note?: string
+          combination_name?: string
+          cutter_name: string
+          fabric_name: string
+          level?: Database['public']['Enums']['wage_level']
+          note?: string
+          order_id: string
+          ordered_on: string
+          pattern_code?: string
+          short_code?: string
+          size_names?: string[]
+        }
+        Returns: string
+      }
+      save_doubleco_samples: {
+        Args: {
+          brand_id: string
+          high: number
+          low: number
+          occurred_on: string
+          worker_id: string
+        }
+        Returns: undefined
+      }
+      save_doubleco_wage: {
+        Args: {
+          level?: Database['public']['Enums']['wage_level']
+          order_id: string
+          own_wage?: number
+        }
+        Returns: number
       }
       save_draft: {
         Args: { content?: Json; draft_id: string; editing_key: string }
@@ -10300,6 +10453,10 @@ export type Database = {
         Args: { archived: boolean; cutter_id: string }
         Returns: undefined
       }
+      set_doubleco_photo: {
+        Args: { order_id: string; photo_id: string }
+        Returns: undefined
+      }
       set_fabric_archived: {
         Args: { archived: boolean; fabric_id: string }
         Returns: undefined
@@ -10452,6 +10609,10 @@ export type Database = {
       }
       void_delivery: {
         Args: { delivery_note_id: string; reason: string }
+        Returns: undefined
+      }
+      void_doubleco_order: {
+        Args: { order_id: string; reason: string; with_cards?: boolean }
         Returns: undefined
       }
       void_finishing_batch: {

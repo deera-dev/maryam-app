@@ -1,0 +1,151 @@
+import { z } from 'zod'
+
+export const workOrderStatusSchema = z.enum([
+  'draft',
+  'cutting',
+  'sewing',
+  'done',
+  'cancelled',
+])
+export const changeStatusSchema = z.enum(['changed', 'follow_sample'])
+
+export const workOrderItemSchema = z.object({
+  id: z.string().uuid(),
+  sizeId: z.string().uuid(),
+  sizeName: z.string(),
+  colorId: z.string().uuid().nullable(),
+  colorName: z.string().nullable(),
+  cutQuantity: z.number().nullable(),
+  assignedQuantity: z.number(),
+  submittedQuantity: z.number(),
+  cardCount: z.number(),
+})
+
+export const workOrderSchema = z.object({
+  id: z.string().uuid(),
+  number: z.string(),
+  orderedOn: z.string(),
+  status: workOrderStatusSchema,
+  productId: z.string().uuid(),
+  productCode: z.string(),
+  productName: z.string().nullable(),
+  category: z.enum(['S', 'M', 'L']).nullable(),
+  fabricId: z.string().uuid(),
+  fabricName: z.string(),
+  seriesId: z.string().uuid().nullable(),
+  seriesName: z.string().nullable(),
+  fabricCombinationId: z.string().uuid().nullable(),
+  fabricCombination: z.string().nullable(),
+  cutterId: z.string().uuid(),
+  cutterName: z.string(),
+  patternId: z.string().uuid().nullable(),
+  patternCode: z.string().nullable(),
+  changeStatus: changeStatusSchema,
+  changeNotes: z.string().nullable(),
+  additionalInfo: z.string().nullable(),
+  /** The WO's own wage per pcs; null = the S/M/L rate of its category. */
+  wageRate: z.number().nullable().default(null),
+  sizes: z.array(z.string()),
+  colors: z.array(z.string()),
+  items: z.array(workOrderItemSchema),
+  totals: z.object({ cut: z.number(), assigned: z.number(), submitted: z.number() }),
+  hasCards: z.boolean(),
+  hasPhoto: z.boolean(),
+  isCut: z.boolean(),
+  hasFabricRecord: z.boolean(),
+  photoUrl: z.string().url().nullable(),
+})
+
+export const workOrderListSchema = z.object({
+  summary: z.object({
+    active: z.number(),
+    done: z.number(),
+    cancelled: z.number(),
+    all: z.number(),
+  }),
+  total: z.number(),
+  page: z.number(),
+  pageSize: z.number(),
+  workOrders: z.array(workOrderSchema),
+})
+
+export const formOptionsSchema = z.object({
+  products: z.array(
+    z.object({
+      id: z.string().uuid(),
+      code: z.string(),
+      name: z.string().nullable(),
+      category: z.enum(['S', 'M', 'L']).nullable(),
+      defaultPatternId: z.string().uuid().nullable(),
+    }),
+  ),
+  fabrics: z.array(
+    z.object({
+      id: z.string().uuid(),
+      name: z.string(),
+      kind: z.enum(['motif', 'plain']),
+      code: z.string().nullable(),
+      colors: z.array(z.object({ id: z.string().uuid(), name: z.string() })),
+    }),
+  ),
+  sizes: z.array(z.object({ id: z.string().uuid(), name: z.string() })),
+  cutters: z.array(z.object({ id: z.string().uuid(), name: z.string() })),
+  patterns: z.array(z.object({ id: z.string(), code: z.string() })),
+})
+
+export const numberPreviewSchema = z.object({ number: z.string().nullable() })
+export const savedIdSchema = z.object({ id: z.string().uuid() })
+export const countSchema = z.object({ count: z.number() })
+
+export const printDataSchema = z.object({
+  workOrder: workOrderSchema,
+  offsets: z.object({ top: z.number(), left: z.number() }),
+})
+
+const requiredLabel = (message: string) => z.string().trim().min(1, message).max(60)
+
+export const workOrderFormSchema = z
+  .object({
+    orderedOn: z.string().date('Pilih tanggal'),
+    fabricCode: z
+      .string()
+      .trim()
+      .regex(/^[a-z]{3}$/i, 'Isi 3 huruf'),
+    category: z
+      .enum(['', 'S', 'M', 'L'])
+      .refine((value) => value !== '', 'Pilih kategori S, M, atau L'),
+    cutter: requiredLabel('Isi tukang potong'),
+    pattern: z.string().trim().max(40),
+    fabric: requiredLabel('Isi bahan'),
+    combination: z.string().trim().max(200),
+    changeStatus: changeStatusSchema,
+    changeNotes: z.string().trim().max(1000),
+    additionalInfo: z.string().trim().max(1000),
+    sizes: z.array(z.string()).min(1, 'Pilih minimal satu ukuran'),
+  })
+  .superRefine((values, context) => {
+    if (values.changeStatus === 'changed' && values.changeNotes === '') {
+      context.addIssue({
+        code: 'custom',
+        path: ['changeNotes'],
+        message: 'Tulis perubahannya',
+      })
+    }
+    const key = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '')
+    if (values.combination !== '' && key(values.combination) === key(values.fabric)) {
+      context.addIssue({
+        code: 'custom',
+        path: ['combination'],
+        message: 'Kombinasi tidak boleh sama dengan bahan utama',
+      })
+    }
+  })
+
+export type WorkOrder = z.infer<typeof workOrderSchema>
+export type WorkOrderItem = z.infer<typeof workOrderItemSchema>
+export type WorkOrderStatus = z.infer<typeof workOrderStatusSchema>
+export type WorkOrderList = z.infer<typeof workOrderListSchema>
+export type FormOptions = z.infer<typeof formOptionsSchema>
+export type PrintData = z.infer<typeof printDataSchema>
+export type WorkOrderFormInput = z.input<typeof workOrderFormSchema>
+export type WorkOrderFormValues = z.output<typeof workOrderFormSchema>

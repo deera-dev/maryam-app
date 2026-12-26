@@ -11,6 +11,8 @@ Dua alamat, dua branch, dua database, dari satu repo. Tidak ada yang dicampur.
 
 Setiap branch itu berubah, Cloudflare membangun dan memasang aplikasinya sendiri. Merge `dev` ke `main` hanya oleh Denny.
 
+Ada satu alamat tambahan untuk uji coba: `doubleco-coba.bynamed.com`, Worker `maryam-doubleco-trial`, dari branch `dev` dan database dev yang sama. Perintah build `pnpm build:doubleco`, perintah deploy `pnpm deploy:doubleco`, variabel build `VITE_SUPABASE_PUBLISHABLE_KEY` dari Supabase dev. Lihat `docs/keputusan/2026-12-26-salinan-doubleco.md`.
+
 ## Pengaman
 
 - `config/deploy-target.ts` memasangkan branch dengan database. Build dari `dev` selalu memakai database dev, dan build dari branch lain ditolak.

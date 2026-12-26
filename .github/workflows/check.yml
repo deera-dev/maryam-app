@@ -29,6 +29,7 @@ jobs:
       - run: pnpm check
       - run: pnpm deploy:dev --dry-run
       - run: pnpm deploy:prod --dry-run
+      - run: pnpm deploy:doubleco --dry-run
 
   database:
     runs-on: ubuntu-24.04

@@ -4,12 +4,17 @@ const printerBridge = [8181, 8282, 8383, 8484]
   .map((port) => `wss://localhost:${port}`)
   .join(' ')
 
-export function securityHeaders(databaseUrl: string | undefined) {
+type ExtraSources = { 'style-src'?: string; 'font-src'?: string }
+
+export function securityHeaders(
+  databaseUrl: string | undefined,
+  extra: ExtraSources = {},
+) {
   const database = databaseUrl ? new URL(databaseUrl).origin : ''
   const contentSecurityPolicy = {
     'default-src': "'self'",
-    'style-src': "'self' 'unsafe-inline'",
-    'font-src': "'self' data:",
+    'style-src': `'self' 'unsafe-inline' ${extra['style-src'] ?? ''}`,
+    'font-src': `'self' data: ${extra['font-src'] ?? ''}`,
     'img-src': `'self' data: blob: ${database}`,
     'connect-src': `'self' ${[database, printerBridge].filter(Boolean).join(' ')}`,
     'object-src': "'none'",
@@ -30,8 +35,11 @@ export function securityHeaders(databaseUrl: string | undefined) {
   }
 }
 
-export function securityHeadersPlugin(databaseUrl: string | undefined): Plugin {
-  const headers = securityHeaders(databaseUrl)
+export function securityHeadersPlugin(
+  databaseUrl: string | undefined,
+  extra?: ExtraSources,
+): Plugin {
+  const headers = securityHeaders(databaseUrl, extra)
   return {
     name: 'security-headers',
     config: () => ({ preview: { headers } }),
