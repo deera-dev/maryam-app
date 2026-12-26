@@ -8,6 +8,7 @@ export type ListFilter<FilterId extends string = string> = {
   label: string
   options: { value: string; label: string }[]
   isDates?: boolean
+  isShownAbove?: boolean
 }
 
 export type ChosenFilters<FilterId extends string> = Record<FilterId, string[]>

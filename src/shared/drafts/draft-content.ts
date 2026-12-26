@@ -27,6 +27,8 @@ export function mergeChanges<Values extends DraftContent>(
 export function continueDraft<Values extends DraftContent>(
   latest: Values,
   draft: OpenedDraft | null,
+  isNew = false,
 ) {
-  return mergeChanges(draft?.original ?? latest, draft?.content ?? latest, latest)
+  const merged = mergeChanges(draft?.original ?? latest, draft?.content ?? latest, latest)
+  return isNew ? { ...merged, conflicts: [] } : merged
 }

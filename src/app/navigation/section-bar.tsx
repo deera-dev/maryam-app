@@ -6,7 +6,22 @@ import { appPages, type PageId } from './app-pages'
 import { sectionAt } from './sections'
 
 const linkClasses =
-  'press flex min-h-11 items-center gap-1.5 rounded-full bg-card px-4 font-semibold text-foreground shadow-card outline-none focus-visible:ring-[3px] focus-visible:ring-on-satin/70 aria-[current=page]:bg-main aria-[current=page]:text-on-main'
+  'press flex min-h-11 items-center gap-1.5 rounded-full bg-card px-3.5 font-semibold text-foreground shadow-card outline-none sm:px-4 focus-visible:ring-[3px] focus-visible:ring-on-satin/70 aria-[current=page]:bg-main aria-[current=page]:text-on-main'
+
+const buttonsBelow: Partial<Record<PageId, PageId>> = {
+  finishing: 'recordFinishingWork',
+  finishingWork: 'recordFinishingWork',
+  finishingBatches: 'handOverGoods',
+  sales: 'sell',
+  cashClosings: 'closeDrawer',
+  deliveries: 'shipGoods',
+  orders: 'newOrder',
+  cash: 'recordCash',
+}
+
+function actionsBeside(page: PageId | undefined, actions: PageId[]) {
+  return actions.filter((action) => !page || action !== buttonsBelow[page])
+}
 
 export function SectionBar() {
   const { brand } = useCurrentStaff()
@@ -18,17 +33,17 @@ export function SectionBar() {
   const here = pages.find(isHere)
   const links = [
     ...pages.map((page) => ({ page, isAction: false })),
-    ...actions.map((page) => ({ page, isAction: true })),
+    ...actionsBeside(here, actions).map((page) => ({ page, isAction: true })),
   ]
 
   return (
     <>
       {here ? (
-        <p className="max-w-xl font-medium text-lg">{messages.page[here]}</p>
+        <p className="max-w-xl font-medium sm:text-lg">{messages.page[here]}</p>
       ) : null}
       {links.length > 1 ? (
         <nav aria-label={messages.menu.inside.replace('{section}', name)}>
-          <ul className="flex flex-wrap gap-2 pt-1 pb-2">
+          <ul className="flex flex-wrap gap-1.5 pt-1 pb-2 sm:gap-2">
             {links.map(({ page, isAction }) => (
               <li key={page}>
                 <Link
