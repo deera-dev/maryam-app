@@ -21,8 +21,13 @@ Sidik isi tabel tidak bergantung pada urutan kolom. Urutannya bisa beda di datab
 
 **Yang tidak ikut:**
 - Sesi masuk. Setelah dipulihkan, semua orang masuk lagi.
-- Berkas di Supabase Storage, misal logo dan foto. Perlu ditambahkan sebelum foto asli masuk.
 - Rahasia di Vault, Edge Function, dan pengaturan dashboard. Dipasang ulang mengikuti `docs/deploy.md`.
+
+**Foto** (ditambahkan 26 Desember 2026): foto produk dan foto sampel WO, dan nanti semua berkas lain di Supabase Storage.
+- Disimpan sekali per berkas di folder `photos/`, terkunci dengan kata sandi yang sama. Setiap malam hanya yang baru yang dikirim, karena foto tidak pernah ditimpa atau dihapus.
+- Akun `backup_reader` tetap hanya bisa membaca. Ia meminta tiket satu jam dari database, lalu Edge Function `photo-links` menukarnya dengan alamat unduh sepuluh menit. Kunci S3 Supabase tidak dipakai, karena kunci itu juga bisa menghapus.
+- Setiap malam satu foto acak dari penyimpanan dibuka lagi. Kalau kata sandi berkasnya pernah diganti, langkah ini gagal dan ketahuan.
+- Pulihkan dengan `scripts/backup/restore-photos.sh`, setelah databasenya. Setiap PR yang mengubahnya mencoba simpan dan pulihkan dengan foto contoh.
 
 **Pengaman:**
 - Akun `backup_reader` hanya bisa membaca. Tidak bisa mengubah data, walau kuncinya bocor.

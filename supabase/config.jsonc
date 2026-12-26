@@ -51,6 +51,9 @@
     "forgot-password": {
       "verify_jwt": false
     },
+    "photo-links": {
+      "verify_jwt": false
+    },
     "sign-print": {
       "verify_jwt": false
     }

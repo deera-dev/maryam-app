@@ -16,8 +16,8 @@ Kerangka awal. Lengkapi saat fondasi dibangun.
 
 ## Menyalakan cadangan malam
 Sekali saja, setelah tempat penyimpanannya dipilih.
-1. Buat bucket tertutup, dengan kunci akses yang hanya berlaku untuk bucket itu. Kunci berkasnya supaya tidak bisa dihapus selama 30 hari. Hapus otomatis isi `daily/` setelah 60 hari, dan biarkan `monthly/`.
-2. Buat dua kata sandi panjang, misal dengan `openssl rand -hex 32`: satu untuk akun pembaca, satu untuk mengunci berkas. Simpan di pengelola kata sandi. **Tanpa kata sandi berkas, cadangan tidak bisa dibuka siapa pun.**
+1. Buat bucket tertutup, dengan kunci akses yang hanya berlaku untuk bucket itu. Kunci berkasnya supaya tidak bisa dihapus selama 30 hari. Hapus otomatis isi `daily/` setelah 60 hari, dan biarkan `monthly/` dan `photos/`.
+2. Buat dua kata sandi panjang, misal dengan `openssl rand -hex 32`: satu untuk akun pembaca, satu untuk mengunci berkas. Simpan di pengelola kata sandi. **Tanpa kata sandi berkas, cadangan tidak bisa dibuka siapa pun.** Jangan diganti di tengah jalan: foto lama tetap terkunci dengan kata sandi lama. Kalau harus diganti, pakai bucket baru.
 3. Di SQL Editor Supabase: `alter role backup_reader login password '...';`
 4. Di GitHub: **Settings**, **Environments**, buat `backup`, batasi ke branch `dev`, lalu isi:
 
@@ -57,8 +57,15 @@ Sekali per brand, dengan akun developer, dan di production hanya dengan persetuj
 Hanya dengan persetujuan Denny, dan selalu ke proyek Supabase baru yang kosong, bukan menimpa yang lama.
 1. Buat proyek baru di Singapura, salin alamat **Session pooler** akun `postgres`.
 2. `RESTORE_DATABASE_URL='...' BACKUP_PASSPHRASE='...' scripts/backup/restore.sh berkas.tar.gpg`. Skrip menolak database yang sudah ada isinya, dan mencocokkan setiap tabel di akhir.
-3. Pasang ulang pengaturan dan Edge Function mengikuti `docs/deploy.md`.
-4. Ganti alamat database di `config/deploy-target.ts` dan kunci publiknya di Cloudflare.
+3. Pulihkan fotonya. Butuh AWS CLI, alamat dan kunci penyimpanan seperti di tabel cadangan malam, dan kunci `sb_secret_` proyek baru itu. Boleh diulang kalau terputus.
+   ```
+   BACKUP_PASSPHRASE='...' BACKUP_BUCKET='...' AWS_DEFAULT_REGION='...' AWS_ENDPOINT_URL='...' \
+   AWS_ACCESS_KEY_ID='...' AWS_SECRET_ACCESS_KEY='...' \
+   RESTORE_PROJECT_URL='https://KODE_PROYEK_BARU.supabase.co' RESTORE_SECRET_KEY='...' \
+   scripts/backup/restore-photos.sh
+   ```
+4. Pasang ulang pengaturan dan Edge Function mengikuti `docs/deploy.md`.
+5. Ganti alamat database di `config/deploy-target.ts` dan kunci publiknya di Cloudflare.
 
 ## Owner pertama
 Hanya sekali per perusahaan, dan di production hanya dengan persetujuan Denny.
