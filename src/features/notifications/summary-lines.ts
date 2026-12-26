@@ -8,12 +8,14 @@ const texts = messages.dailySummary
 type PageLink = Pick<LinkProps, 'to' | 'params' | 'search'>
 type LineName = SummaryLine['line']
 
+const madeOn = (period: string) => ({ by: 'model', period })
+
 const listOf: Record<LineName, (dates: string) => PageLink> = {
   sales: (dates) => ({ to: '/sales', search: { dates } }),
   sales_returns: (dates) => ({ to: '/sales/returns', search: { dates } }),
   sales_orders: (dates) => ({ to: '/orders', search: { dates } }),
-  pieces_cut: (dates) => ({ to: '/products', search: { dates } }),
-  pieces_sewn: () => ({ to: '/sewing-cards' }),
+  pieces_cut: (dates) => ({ to: '/reports/production', search: madeOn(dates) }),
+  pieces_sewn: (dates) => ({ to: '/reports/production', search: madeOn(dates) }),
   pieces_finished: (dates) => ({ to: '/finishing/batches', search: { dates } }),
   money_in: (dates) => ({ to: '/finance', search: { dates } }),
   money_out: (dates) => ({ to: '/finance', search: { dates } }),

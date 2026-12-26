@@ -66,7 +66,11 @@ export function useListChoices<Sort extends string, FilterId extends string>({
   const { q: search = '', status, dates }: ListSearch = useSearch({ strict: false })
   const isAsked = Boolean(status || dates)
   const asked: Record<string, unknown> | undefined = isAsked
-    ? { statuses: status?.split(','), dates: dates?.split('..') }
+    ? {
+        statuses: status?.split(','),
+        levels: status?.split(','),
+        dates: dates?.split('..'),
+      }
     : kept.filters
 
   const sort = sorts.find((option) => option === kept.sort) ?? sorts[0]

@@ -51,7 +51,13 @@ function OpenReport({ report }: { report: Report }) {
           onChange={choices.changeSearch}
         />
       </div>
-      <ReportControls report={report} by={view.by} search={search} onChange={change} />
+      <ReportControls
+        report={report}
+        by={view.by}
+        isNow={Boolean(view.isNow)}
+        search={search}
+        onChange={change}
+      />
       {totals ? (
         <ReportTotals
           label={report.title}

@@ -49,7 +49,7 @@ export function makeReportFile(options: ReportFileOptions): ReportFile {
     title: report.title,
     about: [
       brandName,
-      describeDates(days) ?? texts.periods.all,
+      view.isNow ? texts.now : (describeDates(days) ?? texts.periods.all),
       [`${texts.countedBy} ${view.label.toLowerCase()}`, ...about]
         .filter(Boolean)
         .join(', '),

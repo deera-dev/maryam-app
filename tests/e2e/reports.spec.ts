@@ -1,7 +1,14 @@
 import { expect, test } from '@playwright/test'
 import { runSql } from '../run-sql'
 import { expectHeading, expectToFit } from './accounts-helpers'
-import { addBrand, addStore, allow, signInAsAdmin } from './brand-helpers'
+import {
+  addBrand,
+  addCut,
+  addPassedPieces,
+  addStore,
+  allow,
+  signInAsAdmin,
+} from './brand-helpers'
 
 function sellTwoPieces(subdomain: string) {
   runSql(`
@@ -85,4 +92,82 @@ test('profit waits for permission, and stock counts what the store holds', async
   await expectHeading(page, 'Laporan stok')
   await expect(page.getByText(/^24.pcs$/).first()).toBeVisible()
   await expectToFit(page, testInfo, 'report-stock')
+})
+
+test('finance sees where the work and the money are', async ({ page }, testInfo) => {
+  test.setTimeout(90_000)
+  const subdomain = addBrand()
+  addCut(subdomain)
+  addPassedPieces(subdomain)
+  await signInAsAdmin(page, subdomain, 'finance')
+
+  await page.goto('/finance/entries/new')
+  await page.getByLabel('Jumlah').fill('750000')
+  await page.getByLabel('Untuk apa').selectOption('Listrik dan air')
+  await page.getByLabel('Dibayar dari').selectOption('Rekening contoh')
+  await page.getByRole('button', { name: 'Simpan' }).click()
+  await expect(page.getByRole('list', { name: 'Kas', exact: true })).toBeVisible()
+
+  await page.goto('/reports/production')
+  await expect(page.getByRole('link', { name: /^Di finishing/ })).toContainText('10')
+  await expectToFit(page, testInfo, 'report-production')
+  await page.getByRole('link', { name: /^Di finishing/ }).click()
+  await expect(page.getByRole('link', { name: /W-001-WLF/ })).toBeVisible()
+  await expectToFit(page, testInfo, 'report-production-models')
+
+  await page.goto('/reports/wages')
+  await expectHeading(page, 'Laporan upah')
+  await expectToFit(page, testInfo, 'report-wages')
+
+  await page.goto('/reports/cash')
+  await page.getByRole('link', { name: /^Listrik dan air/ }).click()
+  await expectToFit(page, testInfo, 'report-cash')
+  await page.getByRole('link', { name: /^KU-/ }).click()
+  await expect(page.getByText(/^KU-/).first()).toBeVisible()
+  await expect(page).toHaveURL(/finance\/entries/)
+})
+
+test('materials and rejects open to their models, and an owner has key numbers', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(90_000)
+  const subdomain = addBrand()
+  addCut(subdomain)
+  addPassedPieces(subdomain)
+  const username = await signInAsAdmin(page, subdomain)
+  allow(subdomain, 'view_cost')
+  runSql(`
+    insert into public.fabric_usages (brand_id, product_model_id, fabric_lot_id, quantity)
+    select models.brand_id, models.id, lots.id, 5
+    from public.product_models as models
+    join public.brands on brands.id = models.brand_id and brands.subdomain = '${subdomain}'
+    join public.fabric_lots as lots on lots.brand_id = models.brand_id
+    limit 1;
+    insert into public.finishing_defects (brand_id, product_item_id, outcome, reject_reason_id, quantity, found_on)
+    select items.brand_id, items.id, 'rejected', reasons.id, 1, '2026-12-23'
+    from public.product_items as items
+    join public.brands on brands.id = items.brand_id and brands.subdomain = '${subdomain}'
+    join public.reject_reasons as reasons on reasons.brand_id = items.brand_id
+    limit 1
+  `)
+
+  await page.goto('/reports/materials?period=all')
+  await expect(page.getByRole('link', { name: /^Wolfis/ })).toContainText('100.000')
+  await expectToFit(page, testInfo, 'report-materials')
+
+  await page.goto('/reports/rejects?by=reason&period=all')
+  await page.getByRole('link', { name: /^Jahitan miring/ }).click()
+  await expectToFit(page, testInfo, 'report-rejects')
+  await page.getByRole('link', { name: /W-001-WLF/ }).click()
+  await expect(page).toHaveURL(/finishing\//)
+
+  runSql(`
+    insert into public.company_owners (company_id, staff_id)
+    select company_id, id from public.staff where username = '${username}'
+  `)
+  await page.goto('/')
+  await expect(page.getByRole('link', { name: /^Total kas -?Rp/ })).toBeVisible()
+  await expectToFit(page, testInfo, 'home-key-numbers')
+  await page.getByRole('link', { name: /^Alat menipis/ }).click()
+  await expect(page.getByRole('button', { name: /^Hapus filter Menipis/ })).toBeVisible()
 })

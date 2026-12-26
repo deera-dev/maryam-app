@@ -42,6 +42,10 @@ it('shows what is left after costs and expenses, down to one model', async () =>
     },
   ])
   expect(screen.getByText(/^Biaya usaha diambil dari Kas/)).toBeVisible()
+  expect(screen.getByRole('link', { name: /^Biaya usaha/ })).toHaveAttribute(
+    'href',
+    '/reports/cash?by=category&sort=expenses&period=this_month',
+  )
   await user.click(screen.getByRole('link', { name: /^Desember/ }))
   await user.click(await screen.findByRole('link', { name: /^24/ }))
   expect(await screen.findByText('HPP belum lengkap')).toBeVisible()

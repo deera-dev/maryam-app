@@ -55,7 +55,19 @@ const sections: Record<SectionId, Section> = {
     pages: ['cash', 'debts', 'cashBalances', 'cashTransfers', 'cashCategories'],
     actions: ['recordCash'],
   },
-  reports: { icon: 'bars', pages: ['salesReport', 'profitReport', 'stockReport'] },
+  reports: {
+    icon: 'bars',
+    pages: [
+      'salesReport',
+      'profitReport',
+      'stockReport',
+      'productionReport',
+      'wagesReport',
+      'cashReport',
+      'materialsReport',
+      'rejectsReport',
+    ],
+  },
   staff: {
     icon: 'people',
     pages: [
