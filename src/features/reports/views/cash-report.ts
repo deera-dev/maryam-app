@@ -54,6 +54,7 @@ export const cashReport: Report = {
       nameLabel: texts.names.category,
       main: 'net',
       usualSort: 'name',
+      moreSorts: [expenses],
       columns: [moneyIn, moneyOut, net],
       open: toRecords,
     },

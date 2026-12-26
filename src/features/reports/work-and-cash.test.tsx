@@ -117,6 +117,14 @@ it('opens a money category down to where each amount came from', async () => {
   expect(asked()).toMatchObject({ counted_by: 'document', of_id: categoryId })
 })
 
+it('puts the running costs first when the profit report asks for them', async () => {
+  const { asked } = openReport('/reports/cash?by=category&sort=expenses', cash)
+  expect(
+    await screen.findByRole('button', { name: 'Urutkan: Biaya usaha terbesar' }),
+  ).toBeVisible()
+  expect(asked()).toMatchObject({ counted_by: 'category', sort: 'expenses' })
+})
+
 it('is closed to an admin', async () => {
   openReport('/reports/cash', cash, { roles: ['admin'] })
   expect(await screen.findByText(/^Belum ada izin untuk ini/)).toBeVisible()

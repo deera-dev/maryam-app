@@ -21,7 +21,6 @@ type LockWagesProps = {
     'worker_id' | 'transfer_amount' | 'has_account' | 'waiting_deductions'
   >[]
   isAlone?: boolean
-  onLocked?: () => void
 }
 
 export function LockWages(props: LockWagesProps) {
@@ -38,7 +37,7 @@ export function LockWages(props: LockWagesProps) {
 }
 
 function LockForm(props: LockWagesProps & { title: string; onClosed: () => void }) {
-  const { payday, lines, isAlone = false, title, onClosed, onLocked } = props
+  const { payday, lines, isAlone = false, title, onClosed } = props
   const client = useClient()
   const queryClient = useQueryClient()
   const { brand } = useCurrentStaff()
@@ -61,7 +60,6 @@ function LockForm(props: LockWagesProps & { title: string; onClosed: () => void 
     onSuccess: () => {
       onClosed()
       toast(texts.locked)
-      onLocked?.()
     },
     onSettled: () => refreshRecords(queryClient),
   })
