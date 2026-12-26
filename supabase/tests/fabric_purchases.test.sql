@@ -1,6 +1,6 @@
 begin;
 \ir fixtures/two_brands.psql
-select plan(71);
+select plan(73);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'purchase', 'BL'), (tests.id('brand', 'b'), 'purchase', 'BL');
@@ -223,7 +223,18 @@ select throws_ok(
   $$ select public.void_purchase(tests.id('purchase', 'cash'), 'Mine') $$, '42501', null, 'a colleague needs the permission to void it'
 );
 
+select is_empty(
+  $$ select from public.list_fabrics(tests.id('brand', 'a')), jsonb_array_elements(colors) as color
+     where color ->> 'lowest_price' is not null or (color ->> 'is_unpriced')::boolean $$,
+  'nor from the colors of a fabric, not even which one has no price'
+);
+
 select tests.sign_in_as('finance_a_b');
+select results_eq(
+  $$ select color ->> 'lowest_price', (color ->> 'is_unpriced')::boolean
+     from public.list_fabrics(tests.id('brand', 'b')), jsonb_array_elements(colors) as color $$,
+  $$ values (null::text, true) $$, 'finance sees that a fabric nobody bought yet has no price'
+);
 select is(
   (select total_price from public.get_purchase(tests.id('purchase', 'credit'))), 200000::bigint, 'finance sees every price'
 );
