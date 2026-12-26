@@ -106,6 +106,15 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
     }),
     cash_advance: (id) => ({ to: '/cash-advances/new', search: { draft: id } }),
     pay_adjustment: (id) => ({ to: '/pay-adjustments/new', search: { draft: id } }),
+    salary_components: (_, staffId) => ({
+      to: '/salaries/staff/$staffId/parts',
+      params: { staffId: staffId ?? '' },
+    }),
+    salary_adjustment: (id) => ({
+      to: '/salary-adjustments/new',
+      search: { draft: id },
+    }),
+    staff_cash_advance: (id) => ({ to: '/staff-advances/new', search: { draft: id } }),
     sewing_cards: (_, modelId) => ({
       to: '/sewing/$modelId/new',
       params: { modelId: modelId ?? '' },

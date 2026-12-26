@@ -1,6 +1,6 @@
 begin;
 \ir fixtures/two_brands.psql
-select plan(26);
+select plan(31);
 
 insert into public.document_prefixes (brand_id, document_type, prefix)
 select tests.id('brand', name), 'sewing_card', 'KJ' from unnest(array['a', 'b']) as name;
@@ -41,7 +41,8 @@ create function tests.old_data() returns jsonb language sql as $$
     'inspections', null,
     'fabrics', jsonb_build_array(
       jsonb_build_object('id', tests.id('old_fabric', 'wlf'), 'code', 'WLF', 'name', 'Wolfis', 'created_at', '2026-10-01T00:00:00Z'),
-      jsonb_build_object('id', tests.id('old_fabric', 'dl'), 'code', 'DL', 'name', 'Short code', 'created_at', '2026-10-01T00:00:00Z')
+      jsonb_build_object('id', tests.id('old_fabric', 'dl'), 'code', 'DL', 'name', 'Short code', 'created_at', '2026-10-01T00:00:00Z'),
+      jsonb_build_object('id', tests.id('old_fabric', 'lining'), 'code', null, 'name', 'Lining example', 'created_at', '2026-10-01T00:00:00Z')
     ),
     'cutters', jsonb_build_array(
       jsonb_build_object('id', tests.id('old_cutter', 'w'), 'name', 'Wati', 'is_active', true, 'created_at', '2026-10-01T00:00:00Z')
@@ -51,15 +52,26 @@ create function tests.old_data() returns jsonb language sql as $$
       jsonb_build_object('id', tests.id('old_size', 'new'), 'name', 'Extra', 'sort_order', 2, 'is_active', true, 'created_at', '2026-10-01T00:00:00Z'),
       jsonb_build_object('id', tests.id('old_size', 'unused'), 'name', 'Unused', 'sort_order', 3, 'is_active', true, 'created_at', '2026-10-01T00:00:00Z')
     ),
+    'patterns', jsonb_build_array(jsonb_build_object('id', tests.id('pattern', 's'), 'code', 's 100')),
+    'work_order_sizes', (
+      select jsonb_agg(jsonb_build_object('work_order_id', tests.id('order', name), 'size_id', tests.id('old_size', size)))
+      from (values ('first', 'a'), ('again', 'a'), ('short', 'new'), ('uncut', 'a'), ('uncut', 'new'), ('dropped', 'a')) as chosen (name, size)
+    ),
     'work_orders', (
       select jsonb_agg(jsonb_build_object(
         'id', tests.id('order', name), 'number', number, 'ordered_on', ordered_on, 'fabric_id', tests.id('old_fabric', fabric),
-        'cutter_id', tests.id('old_cutter', 'w'), 'repeat_no', repeat_no, 'created_at', ordered_on
+        'cutter_id', tests.id('old_cutter', 'w'), 'repeat_no', repeat_no, 'created_at', ordered_on,
+        'status', status, 'fabric_combination_id', tests.id('old_fabric', combined), 'pattern_id', tests.id('pattern', pattern),
+        'change_status', case when change is null then 'follow_sample' else 'changed' end, 'change_notes', change,
+        'additional_info', info
       ))
       from (values
-        ('first', 'WO_W-101 WLF', '2026-11-20', 'wlf', 1), ('again', 'WO_W-101 WLF_2', '2026-11-25', 'wlf', 2),
-        ('short', 'WO_W-102 DL', '2026-12-01', 'dl', 1), ('uncut', 'WO_W-103 WLF', '2026-12-07', 'wlf', 1)
-      ) as orders (name, number, ordered_on, fabric, repeat_no)
+        ('first', 'WO_W-101 WLF', '2026-11-20', 'wlf', 1, 'done', 'lining', 's', 'Buttons', null),
+        ('again', 'WO_W-101 WLF_2', '2026-11-25', 'wlf', 2, 'sewing', null, null, '', null),
+        ('short', 'WO_W-102 DL', '2026-12-01', 'dl', 1, 'sewing', 'wlf', null, null, 'Ask first'),
+        ('uncut', 'WO_W-103 WLF', '2026-12-07', 'wlf', 1, 'draft', 'lining', null, null, null),
+        ('dropped', 'WO_W-104 WLF', '2026-12-07', 'wlf', 1, 'cancelled', null, null, null, null)
+      ) as orders (name, number, ordered_on, fabric, repeat_no, status, combined, pattern, change, info)
     ),
     'work_order_items', (
       select jsonb_agg(jsonb_build_object(
@@ -105,8 +117,8 @@ select results_eq(
   $$ select problems, moved, left_behind from tests.move(false) $$,
   $$ values (
     '[]'::jsonb,
-    '{"workers": 3, "models": 3, "cards": 4, "cards_at_sewers": 1, "slips": 1, "adjustments": 3, "cash_advances": 5}'::jsonb,
-    '{"uncut_orders": 1, "cancelled_cards": 1, "inspections": 0, "undecided_deductions": 0}'::jsonb
+    '{"workers": 3, "models": 3, "work_orders": 4, "uncut_orders": 1, "cards": 4, "cards_at_sewers": 1, "slips": 1, "adjustments": 3, "cash_advances": 5}'::jsonb,
+    '{"cancelled_orders": 1, "cancelled_cards": 1, "inspections": 0, "undecided_deductions": 0}'::jsonb
   ) $$,
   'a trial tells what would move'
 );
@@ -136,6 +148,11 @@ select results_eq(
   $$ select tests.problems(tests.edited('work_orders', 1, '{"number": "WO_W-101 WLF", "repeat_no": 1}')) $$,
   array['order_twice WO_W-101 WLF']::text[],
   'a cut number that is used twice is found'
+);
+select results_eq(
+  $$ select tests.problems(tests.old_data() || '{"work_order_sizes": []}') $$,
+  array['order_sizes WO_W-103 WLF']::text[],
+  'a work order without sizes is found'
 );
 select results_eq(
   $$ select tests.problems(tests.edited('sewing_cards', 3, '{"wage_rate": 1500}')) $$,
@@ -178,6 +195,37 @@ select results_eq(
     'W-102-DLX|2026-12-01|Dari Doubleco: WO_W-102 DL (01-12-2026)|Extra|30'
   ],
   'a repeated cut keeps a code of its own, and a size that exists is used'
+);
+select results_eq(
+  $$ select concat_ws('|', listed.code, listed.status, shown.ordered_on, shown.pattern_code, shown.change_note, shown.note,
+       (select string_agg(chosen ->> 'name', '+') from jsonb_array_elements(shown.combinations) as chosen),
+       (select string_agg(chosen ->> 'name', '+') from jsonb_array_elements(shown.sizes) as chosen),
+       (select code from public.product_models where id = shown.product_model_id))
+     from public.list_work_orders(tests.id('brand', 'a'), sort => 'code') as listed
+     cross join lateral public.get_work_order(listed.id) as shown $$,
+  array[
+    'W-101-WLF|cut|2026-11-20|S 100|Buttons|Lining example|Size a|W-101-WLF',
+    'W-101-WLF_2|cut|2026-11-25|Ada perubahan|Size a|W-101-WLF_2',
+    'W-102-DLX|cut|2026-12-01|Ask first|Wolfis|Extra|W-102-DLX',
+    'W-103-WLF|uncut|2026-12-07|Lining example|Size a+Extra'
+  ],
+  'work orders come along, tied to their cut'
+);
+select results_eq(
+  $$ select concat_ws('|', short_code, name) from public.fabrics where name = 'Lining example' $$,
+  array['LNN|Lining example'],
+  'a fabric without a code gets one, once'
+);
+select is(
+  public.preview_work_order_code(
+    tests.id('brand', 'a'), (select id from public.cutters where initials = 'W' and brand_id = tests.id('brand', 'a')),
+    (select id from public.fabrics where short_code = 'WLF' and brand_id = tests.id('brand', 'a'))
+  ),
+  'W-104-WLF', 'the next number comes after the work order that is still uncut'
+);
+select results_eq(
+  $$ select tests.problems(tests.old_data()) as problem intersect select 'order_taken W-103-WLF' $$,
+  array['order_taken W-103-WLF']::text[], 'a work order number that exists is found'
 );
 reset role;
 select results_eq(

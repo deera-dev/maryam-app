@@ -31,7 +31,7 @@ const roleShortcuts: Record<StaffRole, PageId[]> = {
     'products',
     'stockCounts',
   ],
-  finance: ['orders', 'fabricLots', 'supplyPurchases', 'suppliers'],
+  finance: ['salaries', 'orders', 'fabricLots', 'supplyPurchases', 'suppliers'],
 }
 
 const ownerShortcuts: PageId[] = ['products', 'payWages', 'orders', 'deliveries', 'staff']

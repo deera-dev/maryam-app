@@ -8,7 +8,8 @@ Dipakai: staf keuangan dengan izin lihat gaji. Minggu 5.
 
 - Komponen gaji per staf: gaji pokok, tunjangan, potongan (`salary_components`).
 - Kasbon staf di buku mutasi kasbon yang sama dengan penjahit, dipotong saat gajian.
-- Gaji karyawan dibayar bulanan (keputusan Denny, 20 Des 2026). **[Default]** Tanggal gajian diatur di pengaturan brand.
+- Gaji karyawan dibayar bulanan (keputusan Denny, 20 Des 2026). **[Default]** Tanggal gajian diatur di layar Gaji staf, disimpan di pengaturan brand.
+- Rincian aturan dan pilihan yang belum ditanyakan: `docs/keputusan/2026-12-26-gaji-bulanan.md`.
 
 ```
 gaji diterima = gaji pokok + Σ tunjangan − Σ potongan tetap + Σ tambahan manual − Σ potongan manual − potongan kasbon

@@ -34,7 +34,16 @@ const sections: Record<SectionId, Section> = {
     pages: ['deliveries', 'orders', 'resellers'],
     actions: ['newOrder', 'shipGoods'],
   },
-  staff: { icon: 'people', pages: ['staff', 'passwordRequests'] },
+  staff: {
+    icon: 'people',
+    pages: [
+      'staff',
+      'salaries',
+      'staffAdvances',
+      'salaryAdjustments',
+      'passwordRequests',
+    ],
+  },
   settings: { icon: 'label', pages: ['settings'] },
 }
 

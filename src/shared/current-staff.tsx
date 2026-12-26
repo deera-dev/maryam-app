@@ -32,6 +32,14 @@ export function holdsRole(brand: StaffBrand, roles: StaffRole[]) {
   return managesBrand(brand) || roles.some((role) => brand.roles.includes(role))
 }
 
+export function seesSalaries({ is_owner, roles, permissions }: StaffBrand) {
+  return (
+    is_owner ||
+    (permissions.includes('view_salary') &&
+      roles.some((role) => role === 'admin' || role === 'finance'))
+  )
+}
+
 export function seesMoney({ is_owner, roles }: StaffBrand) {
   return is_owner || roles.includes('finance')
 }

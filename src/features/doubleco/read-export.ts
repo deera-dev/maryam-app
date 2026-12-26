@@ -17,6 +17,8 @@ const tables = [
   'inspections',
   'work_orders',
   'work_order_items',
+  'work_order_sizes',
+  'patterns',
   'fabrics',
   'cutters',
   'sizes',

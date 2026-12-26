@@ -6,17 +6,17 @@ import { productReaders } from '@/features/products/product-roles'
 import { sewingReaders, sewingStaff } from '@/features/sewing/sewing-roles'
 import { supplierRoles } from '@/features/suppliers/supplier-roles'
 import { workerReaders } from '@/features/workers/worker-roles'
-import { holdsRole, type StaffBrand, type StaffRole } from '@/shared/current-staff'
+import type { StaffBrand } from '@/shared/current-staff'
 import { fabricEditors, fabricReaders } from '@/shared/fabrics/fabric-names'
 import type { IconName } from '@/shared/icons/shapes'
 import { messages } from '@/shared/messages'
 import { cuttingRecorders } from '@/shared/product-models/model-roles'
 import { stockReaders } from '@/shared/stock/stock-roles'
 import { distributionPages } from './distribution-pages'
+import { isOpenTo, type PageRoles } from './page-roles'
+import { salaryPages } from './salary-pages'
 
 export type PageId = keyof typeof messages.page
-
-export type PageRoles = StaffRole[] | 'owner'
 
 export type AppPage = {
   to: NonNullable<LinkProps['to']>
@@ -166,6 +166,7 @@ export const appPages: Record<PageId, AppPage> = {
   },
   ...distributionPages,
   staff: { to: '/staff', name: messages.staff.title, icon: 'people', roles: [] },
+  ...salaryPages,
   passwordRequests: {
     to: '/staff/password-requests',
     name: messages.passwordRequest.title,
@@ -178,10 +179,6 @@ export const appPages: Record<PageId, AppPage> = {
     icon: 'label',
     roles: [],
   },
-}
-
-export function isOpenTo(brand: StaffBrand, roles: PageRoles) {
-  return roles === 'owner' ? brand.is_owner : holdsRole(brand, roles)
 }
 
 export function mayOpen(brand: StaffBrand, page: PageId) {
