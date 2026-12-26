@@ -33,6 +33,7 @@ export const staffTable: ListTable<
       label: texts.signedUpOn,
       sort: 'newest',
       text: ({ created_at }) => formatDay(created_at),
+      isNamed: true,
     },
   ],
 }

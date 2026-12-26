@@ -47,7 +47,7 @@ it('opens as a table with the roles and the day someone signed up', async () => 
     ['', '', '25 Des 2026'],
     ['Kasir', 'budi', '25 Des 2026'],
   ])
-  expect(rows[0]?.name).toContain('dewiMenunggu')
+  expect(rows[0]?.name).toContain('dewiMenungguTanggal daftar 25 Des 2026')
 })
 
 it('searches a moment after typing stops and keeps the words in the address', async () => {
