@@ -1,6 +1,6 @@
 import { formatNumber } from '@/shared/format'
 import { messages } from '@/shared/messages'
-import type { DeliveredItem, DeliveredModel } from './delivery-requests'
+import type { DeliveredModel } from './delivery-requests'
 
 const texts = messages.delivery
 
@@ -14,7 +14,9 @@ export function describeRoute({
   return texts.route.replace('{from}', from_name).replace('{to}', to_name)
 }
 
-export function groupItems(items: DeliveredItem[]) {
+export type SentItem = { color_name: string; size_name: string; sent: number }
+
+export function groupItems<Item extends SentItem>(items: Item[]) {
   const names = [...new Set(items.map(({ color_name }) => color_name))]
   return names.map((name) => {
     const sizes = items.filter(({ color_name }) => color_name === name)
@@ -22,7 +24,7 @@ export function groupItems(items: DeliveredItem[]) {
   })
 }
 
-export function describeSent(sizes: DeliveredItem[]) {
+export function describeSent(sizes: SentItem[]) {
   return sizes.map(({ size_name, sent }) => `${size_name} ${formatNumber(sent)}`)
 }
 

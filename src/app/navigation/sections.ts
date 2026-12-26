@@ -29,7 +29,11 @@ const sections: Record<SectionId, Section> = {
     icon: 'coins',
     pages: ['payWages', 'workers', 'cashAdvances', 'payAdjustments', 'deductions'],
   },
-  deliveries: { icon: 'box', pages: ['deliveries'], actions: ['shipGoods'] },
+  deliveries: {
+    icon: 'box',
+    pages: ['deliveries', 'orders', 'resellers'],
+    actions: ['newOrder', 'shipGoods'],
+  },
   money: {
     icon: 'wallet',
     pages: ['cash', 'debts', 'cashBalances', 'cashTransfers', 'cashCategories'],

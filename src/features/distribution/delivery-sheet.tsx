@@ -2,8 +2,7 @@ import { MaryamMark } from '@/shared/brand/maryam-mark'
 import { formatDayAndTime } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { formatPieces } from '@/shared/stock/stock-lines'
-import type { Delivery } from './delivery-requests'
-import { describeSent, groupItems } from './describe-delivery'
+import { describeSent, groupItems, type SentItem } from './describe-delivery'
 
 const texts = messages.delivery
 
@@ -13,12 +12,30 @@ type Sender = {
   document_footer: string | null
 } | null
 
-type DeliverySheetProps = { delivery: Delivery; brandName: string; sender: Sender }
+export type DeliveryPaper = {
+  number: string
+  sentAt: string
+  from: string
+  to: (string | null)[]
+  address: string | null
+  models: {
+    id: string
+    code: string
+    period_name: string
+    sent: number
+    items: SentItem[]
+  }[]
+  quantity: number
+  notes: (string | null)[]
+}
 
-export function DeliverySheet({ delivery, brandName, sender }: DeliverySheetProps) {
+type DeliverySheetProps = { paper: DeliveryPaper; brandName: string; sender: Sender }
+
+export function DeliverySheet({ paper, brandName, sender }: DeliverySheetProps) {
+  const [receiver, ...contacts] = paper.to.filter(Boolean)
   return (
     <article
-      aria-label={delivery.document_number}
+      aria-label={paper.number}
       className="mb-10 flex max-w-3xl flex-col gap-6 rounded-card bg-paper p-5 text-shade sm:p-8 print:mb-0 print:max-w-none print:rounded-none print:p-0"
     >
       <header className="flex flex-wrap items-start justify-between gap-4 border-current border-b-2 pb-4">
@@ -35,27 +52,27 @@ export function DeliverySheet({ delivery, brandName, sender }: DeliverySheetProp
         </div>
         <div>
           <h2 className="font-bold text-2xl">{texts.title}</h2>
-          <p className="font-bold">{delivery.document_number}</p>
-          <p className="text-base">{formatDayAndTime(delivery.created_at)}</p>
+          <p className="font-bold">{paper.number}</p>
+          <p className="text-base">{formatDayAndTime(paper.sentAt)}</p>
         </div>
       </header>
       <dl className="grid grid-cols-2 gap-4">
         <div className="min-w-0">
           <dt className="text-base">{texts.from}</dt>
-          <dd className="break-words font-bold">{delivery.from_name}</dd>
+          <dd className="break-words font-bold">{paper.from}</dd>
         </div>
         <div className="min-w-0">
           <dt className="text-base">{texts.to}</dt>
-          <dd className="break-words font-bold">{delivery.to_name}</dd>
-          {delivery.to_address ? (
-            <dd className="whitespace-pre-line break-words text-base">
-              {delivery.to_address}
+          <dd className="break-words font-bold">{receiver}</dd>
+          {[...contacts, paper.address].filter(Boolean).map((line) => (
+            <dd key={line} className="whitespace-pre-line break-words text-base">
+              {line}
             </dd>
-          ) : null}
+          ))}
         </div>
       </dl>
       <div>
-        {delivery.models.map((model) => (
+        {paper.models.map((model) => (
           <section
             key={model.id}
             className="break-inside-avoid border-current border-b py-3"
@@ -76,10 +93,14 @@ export function DeliverySheet({ delivery, brandName, sender }: DeliverySheetProp
         ))}
         <p className="flex justify-between gap-4 pt-3 font-bold text-lg">
           <span>{messages.purchase.total}</span>
-          <span>{formatPieces(delivery.quantity)}</span>
+          <span>{formatPieces(paper.quantity)}</span>
         </p>
       </div>
-      {delivery.note ? <p className="break-words">{delivery.note}</p> : null}
+      {paper.notes.filter(Boolean).map((note) => (
+        <p key={note} className="break-words">
+          {note}
+        </p>
+      ))}
       <div className="grid break-inside-avoid grid-cols-2 gap-6 pt-2 text-center text-base">
         {[texts.signatures.sent, texts.signatures.received].map((label) => (
           <p key={label} className="border-current border-b pb-20">

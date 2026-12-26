@@ -54,6 +54,10 @@ insert into public.work_orders (id, brand_id, fiscal_period_id, cutter_id, seque
 select
   tests.id('order', 'a'), models.brand_id, models.fiscal_period_id, models.cutter_id, 90, tests.id('fabric', 'sample'), 'SMP', 'W-090-SMP', tests.today()
 from public.product_models as models where models.id = tests.id('model', 'first');
+insert into public.resellers (id, brand_id, name, region) values
+  (tests.id('reseller', 'a'), tests.id('brand', 'a'), 'Sample reseller', 'Sample region');
+insert into public.sales_orders (id, brand_id, kind, document_number, reseller_id, customer_name, location_id, ordered_on) values
+  (tests.id('sales_order', 'a'), tests.id('brand', 'a'), 'regional', 'PS-SAMPLE', tests.id('reseller', 'a'), 'Sample reseller', tests.id('location', 'warehouse'), tests.today());
 insert into public.staff_salaries (id, brand_id, staff_id) values (tests.id('salary', 'a'), tests.id('brand', 'a'), tests.id('staff', 'admin_a'));
 insert into public.salary_payments (
   brand_id, staff_salary_id, month, document_number, base, allowances, fixed_deductions, additions, deductions, repayment, balance_after, paid_on
@@ -88,13 +92,15 @@ select is(tests.kinds(), '{product,work_order,fabric,fabric_purchase,supplier,co
 select tests.sign_in_as('cashier_a');
 select is(tests.kinds(), '{product,delivery_note,stock_count,stock_opening}', 'a cashier finds products and stock papers');
 select tests.sign_in_as('sender');
-select is(tests.kinds(), '{product,delivery_note,stock_count,stock_opening}', 'so does distribution');
+select is(
+  tests.kinds(), '{product,sales_order,reseller,delivery_note,stock_count,stock_opening}', 'distribution also finds orders and resellers'
+);
 select tests.sign_in_as('finishing');
 select is(tests.kinds(), '{product,delivery_note,stock_count,stock_opening}', 'and finishing');
 select tests.sign_in_as('finance_a_b');
 select is(
   tests.kinds(),
-  '{product,model_to_sew,sewing_card,worker,cash_advance,wage_payment,fabric,fabric_purchase,supply,supply_purchase,supplier,delivery_note,stock_count,stock_opening,staff_salary,salary_payment}',
+  '{product,model_to_sew,sewing_card,worker,cash_advance,wage_payment,fabric,fabric_purchase,supply,supply_purchase,supplier,sales_order,reseller,delivery_note,stock_count,stock_opening,staff_salary,salary_payment}',
   'finance allowed to see salaries finds everything but the settings and the staff'
 );
 select tests.sign_in_as('admin_a');

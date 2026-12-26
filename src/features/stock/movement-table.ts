@@ -1,3 +1,4 @@
+import type { StaffBrand } from '@/shared/current-staff'
 import { formatDayAndTime } from '@/shared/format'
 import { joinFacts, type ListTable } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
@@ -7,12 +8,14 @@ import { describeSizes } from '@/shared/stock/stock-lines'
 
 const texts = messages.stockMovement
 
-export const movementTable: ListTable<StockMovement, QuantitySort> = {
+export const movementTable = (
+  brand: StaffBrand,
+): ListTable<StockMovement, QuantitySort> => ({
   label: messages.cutting.code,
   sort: 'code',
   name: ({ model_code, period_label }) => joinFacts([model_code, period_label]),
   detail: ({ document_number }) => document_number ?? '',
-  page: sourcePage,
+  page: (movement) => sourcePage(movement, brand),
   columns: [
     { id: 'source', label: texts.source, text: describeSource },
     {
@@ -46,4 +49,4 @@ export const movementTable: ListTable<StockMovement, QuantitySort> = {
       isSigned: true,
     },
   ],
-}
+})

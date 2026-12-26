@@ -12,6 +12,7 @@ import { lazyPage } from './lazy-page'
 import { materialRoutes } from './material-routes'
 import { HomePage } from './navigation/home-page'
 import { MenuPage } from './navigation/menu-page'
+import { orderRoutes, printOrderRoute } from './order-routes'
 import { ErrorPage, NotFoundPage } from './pages'
 import { payrollRoutes } from './payroll-routes'
 import { printRoutes } from './print-routes'
@@ -118,6 +119,7 @@ const routeTree = rootRoute.addChildren([
       ...stockRoutes,
       ...stockCountRoutes,
       ...deliveryRoutes,
+      ...orderRoutes,
       ...sewingRoutes,
       ...payrollRoutes,
       ...financeRoutes,
@@ -125,6 +127,7 @@ const routeTree = rootRoute.addChildren([
       ...settingsRoutes,
     ]),
     printDeliveryRoute,
+    printOrderRoute,
     printWorkOrderRoute,
     printCardsRoute,
     printSalariesRoute,

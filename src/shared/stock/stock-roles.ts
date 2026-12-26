@@ -8,3 +8,4 @@ export const stockReaders: StaffRole[] = [
 ]
 export const stockKeepers: StaffRole[] = ['distribution']
 export const locationKeepers: StaffRole[] = ['distribution', 'cashier']
+export const orderReaders: StaffRole[] = ['distribution', 'finance']

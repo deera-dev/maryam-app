@@ -42,6 +42,8 @@ export type FormName =
   | 'receive_delivery'
   | 'product_prices'
   | 'price_list'
+  | 'sales_order'
+  | 'reseller'
   | 'cash_category'
   | 'cash_entry'
   | 'cash_transfer'

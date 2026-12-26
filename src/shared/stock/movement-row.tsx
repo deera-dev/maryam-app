@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
+import { useCurrentStaff } from '@/shared/current-staff'
 import { formatDayAndTime, formatNumber } from '@/shared/format'
 import { rowClasses } from '@/shared/records/record-row'
 import type { StockMovement } from './movement-queries'
@@ -9,7 +10,8 @@ import { describeSizes } from './stock-lines'
 type SourceLinkProps = { movement: StockMovement; children: ReactNode }
 
 function SourceLink({ movement, children }: SourceLinkProps) {
-  const page = sourcePage(movement)
+  const { brand } = useCurrentStaff()
+  const page = sourcePage(movement, brand)
   if (page) {
     return (
       <Link {...page} className={rowClasses}>

@@ -188,3 +188,21 @@ export function addCut(subdomain: string) {
     join public.sizes on sizes.brand_id = model.brand_id
   `)
 }
+
+export function addGoodsForSale(subdomain: string) {
+  addCut(subdomain)
+  runSql(`
+    with priced as (
+      insert into public.product_prices (brand_id, product_model_id, size_id, price)
+      select models.brand_id, models.id, sizes.id, case sizes.name when 'Midi' then 100000 else 120000 end
+      from public.product_models as models
+      join public.brands on brands.id = models.brand_id and brands.subdomain = '${subdomain}'
+      join public.sizes on sizes.brand_id = models.brand_id
+    )
+    insert into public.stock_movements (brand_id, product_item_id, location_id, quantity, source_type, source_id)
+    select items.brand_id, items.id, locations.id, 5, 'opening_stock', gen_random_uuid()
+    from public.product_items as items
+    join public.brands on brands.id = items.brand_id and brands.subdomain = '${subdomain}'
+    join public.locations on locations.brand_id = items.brand_id and locations.kind = 'finished_goods_warehouse'
+  `)
+}

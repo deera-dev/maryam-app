@@ -23,20 +23,35 @@ const roleShortcuts: Record<StaffRole, PageId[]> = {
   ],
   finishing: ['products', 'deliveries'],
   cashier: ['deliveries', 'products', 'stockCounts'],
-  distribution: ['shipGoods', 'deliveries', 'products', 'stockCounts'],
+  distribution: [
+    'newOrder',
+    'orders',
+    'shipGoods',
+    'deliveries',
+    'products',
+    'stockCounts',
+  ],
   finance: [
     'cash',
     'recordCash',
     'debts',
     'salaries',
     'cashBalances',
+    'orders',
     'fabricLots',
     'supplyPurchases',
     'suppliers',
   ],
 }
 
-const ownerShortcuts: PageId[] = ['products', 'cash', 'payWages', 'deliveries', 'staff']
+const ownerShortcuts: PageId[] = [
+  'products',
+  'cash',
+  'payWages',
+  'orders',
+  'deliveries',
+  'staff',
+]
 
 export function homeShortcuts(brand: StaffBrand) {
   const wanted = [
