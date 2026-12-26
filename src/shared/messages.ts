@@ -29,6 +29,8 @@ export const messages = {
     account: 'Akun',
     bar: 'Menu bawah',
     side: 'Menu samping',
+    fold: 'Kecilkan menu',
+    unfold: 'Lebarkan menu',
   },
   menu: {
     list: 'Semua menu',
@@ -3226,6 +3228,7 @@ export const messages = {
     alreadyMerged: 'Pembeli ini baru saja digabung atau dipisah orang lain. Buka lagi.',
     pickSomeoneElse: 'Pilih pembeli yang lain.',
   },
+  pageActions: { label: 'Tombol tambah', more: 'Pilihan lain' },
   stepper: { less: 'Kurangi {name}', more: 'Tambah {name}' },
   selling: {
     catalog: 'Pilih barang',

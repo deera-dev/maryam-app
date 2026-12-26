@@ -1,16 +1,15 @@
 import { Link, useLocation } from '@tanstack/react-router'
-import { Plus } from 'lucide-react'
-import { useCurrentStaff } from '@/shared/current-staff'
+import { type StaffBrand, useCurrentStaff } from '@/shared/current-staff'
 import { messages } from '@/shared/messages'
 import { appPages, type PageId } from './app-pages'
 import { PaySideSwitch } from './pay-side-switch'
 import { bothSides, hideOtherSide } from './pay-sides'
 import { placeAt } from './sections'
 
-const linkClasses =
-  'press flex min-h-11 items-center gap-1.5 rounded-full bg-card px-3.5 font-semibold text-foreground shadow-card outline-none sm:px-4 focus-visible:ring-[3px] focus-visible:ring-on-satin/70 aria-[current=page]:bg-main aria-[current=page]:text-on-main'
+const tabClasses =
+  'flex min-h-11 items-center rounded-t-lg border-transparent border-b-[3px] font-semibold text-on-satin outline-none hover:border-on-satin/30 focus-visible:ring-[3px] focus-visible:ring-on-satin/70 aria-[current=page]:border-main aria-[current=page]:font-bold'
 
-const buttonsBelow: Partial<Record<PageId, PageId>> = {
+const ownActions: Partial<Record<PageId, PageId>> = {
   finishing: 'recordFinishingWork',
   finishingWork: 'recordFinishingWork',
   finishingBatches: 'handOverGoods',
@@ -21,8 +20,14 @@ const buttonsBelow: Partial<Record<PageId, PageId>> = {
   cash: 'recordCash',
 }
 
-function actionsBeside(page: PageId | undefined, actions: PageId[]) {
-  return actions.filter((action) => !page || action !== buttonsBelow[page])
+export function sectionActions(brand: StaffBrand, path: string) {
+  const place = placeAt(brand, path)
+  if (!place || appPages[place.page].to !== path) return []
+  const { page, group } = place
+  if (!group.pages.includes(page)) return []
+  return group.actions
+    .filter((action) => action !== ownActions[page])
+    .map((action) => ({ to: appPages[action].to, label: appPages[action].name }))
 }
 
 export function SectionBar() {
@@ -32,27 +37,23 @@ export function SectionBar() {
   if (!place || appPages[place.page].to !== pathname) return null
   const { section, group } = place
   const here = group.pages.find((page) => page === place.page)
-  const links = [
-    ...hideOtherSide(group.pages, here).map((page) => ({ page, isAction: false })),
-    ...actionsBeside(here, group.actions).map((page) => ({ page, isAction: true })),
-  ]
+  const pages = hideOtherSide(group.pages, here)
 
   return (
     <>
       {here ? (
         <p className="max-w-xl font-medium sm:text-lg">{messages.page[here]}</p>
       ) : null}
-      {links.length > 1 ? (
+      {pages.length > 1 ? (
         <nav aria-label={messages.menu.inside.replace('{section}', section.name)}>
-          <ul className="flex flex-wrap gap-1.5 pt-1 pb-2 sm:gap-2">
-            {links.map(({ page, isAction }) => (
+          <ul className="flex flex-wrap gap-x-5 pb-2 sm:gap-x-7">
+            {pages.map((page) => (
               <li key={page}>
                 <Link
                   to={appPages[page].to}
                   activeOptions={{ exact: true, includeSearch: false }}
-                  className={linkClasses}
+                  className={tabClasses}
                 >
-                  {isAction ? <Plus aria-hidden className="size-4.5" /> : null}
                   {appPages[page].shortName ?? appPages[page].name}
                 </Link>
               </li>

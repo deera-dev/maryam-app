@@ -9,12 +9,12 @@ type TabsProps = {
 export function Tabs({ tabs, first = tabs[0]?.id }: TabsProps) {
   return (
     <Primitive.Root defaultValue={first}>
-      <Primitive.List className="flex gap-1 rounded-[2rem] bg-wash p-1.5 sm:self-start">
+      <Primitive.List className="flex flex-wrap gap-x-6 border-b sm:gap-x-8">
         {tabs.map(({ id, label }) => (
           <Primitive.Trigger
             key={id}
             value={id}
-            className="press min-h-13 min-w-0 flex-1 rounded-full px-2 font-semibold text-muted-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50 data-[state=active]:bg-chosen data-[state=active]:shadow-card data-[state=active]:font-bold data-[state=active]:text-on-chosen sm:flex-none sm:px-6"
+            className="-mb-px min-h-13 rounded-t-lg border-transparent border-b-[3px] font-semibold text-lg text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-primary/50 data-[state=active]:border-primary data-[state=active]:font-bold data-[state=active]:text-primary"
           >
             {label}
           </Primitive.Trigger>
