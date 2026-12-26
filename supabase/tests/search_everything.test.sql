@@ -54,6 +54,10 @@ insert into public.work_orders (id, brand_id, fiscal_period_id, cutter_id, seque
 select
   tests.id('order', 'a'), models.brand_id, models.fiscal_period_id, models.cutter_id, 90, tests.id('fabric', 'sample'), 'SMP', 'W-090-SMP', tests.today()
 from public.product_models as models where models.id = tests.id('model', 'first');
+insert into public.staff_salaries (id, brand_id, staff_id) values (tests.id('salary', 'a'), tests.id('brand', 'a'), tests.id('staff', 'admin_a'));
+insert into public.salary_payments (
+  brand_id, staff_salary_id, month, document_number, base, allowances, fixed_deductions, additions, deductions, repayment, balance_after, paid_on
+) values (tests.id('brand', 'a'), tests.id('salary', 'a'), '2026-12-01', 'NT-0002', 1000, 0, 0, 0, 0, 0, 0, tests.today());
 
 create function tests.search(
   search text, words jsonb default '{}', kind public.search_kind default null, page_size integer default 5, brand text default 'a'
@@ -90,13 +94,15 @@ select is(tests.kinds(), '{product,delivery_note,stock_count,stock_opening}', 'a
 select tests.sign_in_as('finance_a_b');
 select is(
   tests.kinds(),
-  '{product,model_to_sew,sewing_card,worker,cash_advance,wage_payment,fabric,fabric_purchase,supply,supply_purchase,supplier,delivery_note,stock_count,stock_opening}',
-  'finance finds everything but the settings and the staff'
+  '{product,model_to_sew,sewing_card,worker,cash_advance,wage_payment,fabric,fabric_purchase,supply,supply_purchase,supplier,delivery_note,stock_count,stock_opening,staff_salary,salary_payment}',
+  'finance allowed to see salaries finds everything but the settings and the staff'
 );
 select tests.sign_in_as('admin_a');
-select is(tests.kinds(), enum_range(null::public.search_kind)::text[], 'an admin finds every kind');
+select is(
+  tests.kinds() || '{staff_salary,salary_payment}', enum_range(null::public.search_kind)::text[], 'an admin finds every kind but the salaries'
+);
 select tests.sign_in_as('owner');
-select is(tests.kinds(), enum_range(null::public.search_kind)::text[], 'and so does an owner');
+select is(tests.kinds(), enum_range(null::public.search_kind)::text[], 'an owner finds every kind');
 select is(tests.search('dodi', brand => 'b'), '{"worker Dodi Sample"}', 'each brand is searched by itself');
 
 select tests.sign_in_as('admin_b');
