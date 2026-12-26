@@ -153,6 +153,10 @@
   border-radius: 2rem;
 }
 
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-description] {
+  color: inherit;
+}
+
 [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-button] {
   @apply h-10 rounded-full bg-paper px-4 font-bold text-base text-satin-deep;
 }
