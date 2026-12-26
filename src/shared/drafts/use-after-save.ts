@@ -15,7 +15,7 @@ function saySaved(description?: string, startAgain?: () => void) {
   })
 }
 
-function goBack(router: AnyRouter) {
+export function goBack(router: AnyRouter) {
   return new Promise<void>((resolve) => {
     const stop = router.subscribe('onResolved', () => {
       stop()

@@ -37,6 +37,23 @@ export function describeLacking(lacking: OfferedColor[]) {
   return texts.shortSet.replace('{colors}', () => colors.join(', '))
 }
 
+export function addOneSet(
+  model: PickedLine['model'],
+  size: SellableSize,
+  lines: SoldLine[],
+): SoldLine | null {
+  const id = lineId(model.id, size.id, 'color_set')
+  const known = lines.find((line) => line.id === id)
+  const price = known?.price ?? String(size.price ?? '')
+  const colors = offeredColors(size, lines, id)
+  const quantity = (known?.items[0]?.quantity ?? 0) + 1
+  const isWhole = !known || known.items.length === colors.length
+  if (colors.length < 2 || !Number(price) || !isWhole) return null
+  if (splitSet(colors, quantity).lacking.length > 0) return null
+  const items = colors.map(({ id: itemId, name }) => ({ id: itemId, name, quantity }))
+  return buildLine({ model, size, unit: 'color_set', price, items })
+}
+
 type PickedLine = {
   model: Pick<SellableModel, 'id' | 'code'>
   size: SellableSize

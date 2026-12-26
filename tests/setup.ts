@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest'
-import { cleanup, configure } from '@testing-library/react'
+import { cleanup, configure, waitFor } from '@testing-library/react'
 import { toast } from 'sonner'
-import { afterEach, vi } from 'vitest'
+import { afterEach, expect, vi } from 'vitest'
 
 configure({ asyncUtilTimeout: 4000 })
 
@@ -16,7 +16,10 @@ vi.stubGlobal(
   },
 )
 
-afterEach(() => {
+const leavingToast = '[data-sonner-toast][data-removed="true"]'
+
+afterEach(async () => {
+  await waitFor(() => expect(document.querySelector(leavingToast)).toBeNull())
   toast.dismiss()
   cleanup()
   localStorage.clear()

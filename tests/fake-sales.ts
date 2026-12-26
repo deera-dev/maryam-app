@@ -9,11 +9,22 @@ type Setup = {
   brand?: Partial<StaffBrand>
   own?: string[]
   sale?: Partial<ReturnType<typeof sampleSale>>
+  stock?: number
+}
+
+function holding(model: (typeof sellableModels)[number], quantity: number) {
+  const sizes = model.sizes.map((size) => ({
+    ...size,
+    quantity: quantity * size.colors.length,
+    set_count: quantity,
+    colors: size.colors.map((color) => ({ ...color, quantity })),
+  }))
+  return { ...model, sizes }
 }
 
 export function openSales(
   path: string,
-  { brand = { roles: ['cashier'] }, own = ['store'], sale = {} }: Setup = {},
+  { brand = { roles: ['cashier'] }, own = ['store'], sale = {}, stock }: Setup = {},
 ) {
   const server = fakeMasters('locations', [], brand)
   const opened = { ...sampleSale(), ...sale }
@@ -33,11 +44,15 @@ export function openSales(
     ],
     'GET /rest/v1/staff_locations': () => [own.map((location_id) => ({ location_id }))],
     'POST /rest/v1/rpc/list_sellable_models': ({ search }: { search: string }) => [
-      sellableModels.filter(({ code }) =>
-        code.toLowerCase().includes(search.toLowerCase()),
-      ),
+      sellableModels
+        .filter(({ code }) => code.toLowerCase().includes(search.toLowerCase()))
+        .map((model) => (stock ? holding(model, stock) : model)),
     ],
-    'POST /rest/v1/rpc/record_sale': () => [null, 204],
+    'POST /rest/v1/rpc/record_sale': ({ draft_id }: { draft_id?: string }) => {
+      const place = server.drafts.kept.findIndex(({ id }) => id === draft_id)
+      if (place >= 0) server.drafts.kept.splice(place, 1)
+      return [null, 204]
+    },
     'POST /rest/v1/rpc/get_sale': () => [[opened]],
     'POST /rest/v1/rpc/list_sales': () => [
       [opened, { ...opened, id: 'plain', customer_name: null, status: 'voided' }],

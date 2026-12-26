@@ -13,17 +13,29 @@ import { messages } from '@/shared/messages'
 import { inUse, useChoices } from '@/shared/records/use-choices'
 import { useSizes } from '@/shared/records/use-sizes'
 import { Button } from '@/shared/ui/button'
+import { addOneSet } from './pick-rules'
 import { SellableRow, SellableTile } from './sellable-item'
-import { listSellableModels, type SellableSort } from './sellable-queries'
-import { putLine, type SoldLine } from './sold-lines'
+import {
+  listSellableModels,
+  type SellableModel,
+  type SellableSize,
+  type SellableSort,
+} from './sellable-queries'
+import { lineId, putLine, type SoldLine, takeOneSet } from './sold-lines'
 
 const texts = messages.selling
+export const pickedToast = 'picked-goods'
+
+function sayAdded(text: string, line: Pick<SoldLine, 'code' | 'size_name'>) {
+  return text.replace('{code}', () => `${line.code} ${line.size_name}`)
+}
+
 const sorts = Object.keys(texts.sorts) as SellableSort[]
 
 type SellableCatalogProps = {
   locationId: string
   lines: SoldLine[]
-  onChange: (lines: SoldLine[]) => void
+  onChange: (change: (lines: SoldLine[]) => SoldLine[]) => void
 }
 
 export function SellableCatalog({ locationId, lines, onChange }: SellableCatalogProps) {
@@ -60,14 +72,27 @@ export function SellableCatalog({ locationId, lines, onChange }: SellableCatalog
   }
 
   function pick(line: SoldLine) {
-    onChange(putLine(lines, line))
-    toast(
-      texts.added.replace('{code}', () => `${line.code} ${line.size_name}`),
-      {
-        id: 'picked-goods',
-        duration: 2000,
+    onChange((current) => putLine(current, line))
+    toast(sayAdded(texts.added, line), { id: pickedToast, duration: 2000, action: null })
+  }
+
+  function addSet(model: SellableModel, size: SellableSize) {
+    onChange((current) => {
+      const line = addOneSet(model, size, current)
+      return line ? putLine(current, line) : current
+    })
+    const line = { code: model.code, size_name: size.name }
+    toast(sayAdded(texts.addedSet, line), {
+      id: pickedToast,
+      duration: 5000,
+      action: {
+        label: texts.undo,
+        onClick: () =>
+          onChange((current) =>
+            takeOneSet(current, lineId(model.id, size.id, 'color_set')),
+          ),
       },
-    )
+    })
   }
 
   return (
@@ -107,9 +132,9 @@ export function SellableCatalog({ locationId, lines, onChange }: SellableCatalog
       >
         {(model) =>
           view === 'photo' ? (
-            <SellableTile model={model} lines={lines} onPick={pick} />
+            <SellableTile model={model} lines={lines} onPick={pick} onAddSet={addSet} />
           ) : (
-            <SellableRow model={model} lines={lines} onPick={pick} />
+            <SellableRow model={model} lines={lines} onPick={pick} onAddSet={addSet} />
           )
         }
       </ListResults>

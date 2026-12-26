@@ -87,6 +87,17 @@ function readBuyer({ customer_id, customer_name, customer_phone }: TypedBuyer) {
 export type SaleInput = z.input<typeof saleRules>
 export type SaleOutput = z.output<typeof saleRules>
 
+export type PaidSale = { id: string; storeId: string; total: number; change: number }
+
+export function addUpPaid({ location_id, lines, discount, cash_received }: SaleOutput) {
+  const worth = lines
+    .flatMap(({ price, items }) => items.map(({ quantity }) => price * quantity))
+    .reduce((sum, amount) => sum + amount, 0)
+  const total = worth - discount
+  const change = cash_received === undefined ? 0 : cash_received - total
+  return { storeId: location_id, total, change }
+}
+
 const notes = [50_000, 100_000]
 
 export function likelyCash(total: number) {

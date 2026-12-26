@@ -20,13 +20,13 @@ test('a cashier sells sets and single pieces for cash, with change', async ({
   )
   await expectToFit(page, testInfo, 'sale-catalog')
   await page.getByRole('button', { name: /^Midi/ }).click()
-  await picker.getByRole('button', { name: 'Tambah Jumlah seri' }).click()
-  await expect(picker.getByRole('status')).toContainText('4 pcs')
-  await expectToFit(page, testInfo, 'sale-pick-set')
-  await picker.getByRole('button', { name: 'Masukkan' }).click()
+  await page.getByRole('button', { name: /^Midi/ }).click()
+  await expect(page.getByRole('button', { name: /^Midi/ })).toContainText(
+    '2 seri di keranjang',
+  )
 
-  await page.getByRole('button', { name: /^Jumbo/ }).click()
-  await picker.getByText('Satuan').click()
+  await page.getByRole('button', { name: 'Satuan W-001-WLF' }).click()
+  await picker.getByText('Jumbo', { exact: true }).click()
   await picker.getByRole('button', { name: 'Tambah 2 · Putih' }).click()
   await picker.getByLabel('Harga per pcs').fill('260000')
   await expect(picker.getByText(/Harga biasa Rp.275.000/)).toBeVisible()
@@ -35,13 +35,14 @@ test('a cashier sells sets and single pieces for cash, with change', async ({
   await expect(picker).toBeHidden()
   await expectToFit(page, testInfo, 'sale-catalog-picked')
 
-  if (isPhone) await page.getByRole('button', { name: 'Keranjang' }).click()
+  if (isPhone) await page.getByRole('button', { name: 'Keranjang', exact: true }).click()
   await page.getByLabel('Diskon', { exact: true }).fill('10000')
   await page.getByRole('button', { name: /^Rp.1.300.000$/ }).click()
   await expect(page.getByText('Kembalian')).toBeVisible()
   await expectToFit(page, testInfo, 'sale-cart')
   await page.getByRole('button', { name: 'Bayar' }).click()
 
+  await page.getByRole('link', { name: 'Buka penjualannya' }).click()
   await expect(page.getByRole('heading', { name: /^ST-/ })).toBeVisible()
   await expect(page.getByText(/^Rp.1.250.000$/).first()).toBeVisible()
   await expect(page.getByText(/^Rp.50.000$/).first()).toBeVisible()

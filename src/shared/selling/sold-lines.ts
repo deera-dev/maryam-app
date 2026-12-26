@@ -40,6 +40,14 @@ export function putLine(lines: SoldLine[], line: SoldLine) {
     : [...lines, line]
 }
 
+export function takeOneSet(lines: SoldLine[], setId: string) {
+  return lines.flatMap((line) => {
+    if (line.id !== setId) return [line]
+    const items = line.items.map((item) => ({ ...item, quantity: item.quantity - 1 }))
+    return items.some(({ quantity }) => quantity > 0) ? [{ ...line, items }] : []
+  })
+}
+
 export function countPieces(lines: Pick<SoldLine, 'items'>[]) {
   return lines
     .flatMap(({ items }) => items)

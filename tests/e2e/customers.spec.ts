@@ -5,8 +5,7 @@ import { addBrand, addStore, signInAsAdmin, signInAsCashier } from './brand-help
 async function sellOne(page: Page, isPhone: boolean) {
   await page.goto('/sales/new')
   await page.getByRole('button', { name: /^Midi/ }).first().click()
-  await page.getByRole('button', { name: 'Masukkan' }).click()
-  if (isPhone) await page.getByRole('button', { name: 'Keranjang' }).click()
+  if (isPhone) await page.getByRole('button', { name: 'Keranjang', exact: true }).click()
 }
 
 async function orderOne(page: Page) {
@@ -58,7 +57,7 @@ test('buyers fill the list themselves and are picked the next time', async ({
   await page.getByLabel('Nama pembeli').fill('Contoh Toko')
   await expectToFit(page, testInfo, 'sale-new-buyer')
   await page.getByRole('button', { name: 'Bayar' }).click()
-  await expect(page.getByRole('heading', { name: /^ST-/ })).toBeVisible()
+  await expect(page.getByText(/^ST-.+ tersimpan/)).toBeVisible()
 
   await page.goto('/customers')
   const people = page.getByRole('table', { name: 'Pembeli' })
@@ -93,7 +92,7 @@ test('a cashier finds a buyer without seeing the contact', async ({ page }, test
   await page.getByLabel(/^Nama atau nomor HP pembeli/).fill('Contoh Toko')
   await page.getByLabel('Nomor HP', { exact: true }).fill('0812 3333 4444')
   await page.getByRole('button', { name: 'Bayar' }).click()
-  await expect(page.getByRole('heading', { name: /^ST-/ })).toBeVisible()
+  await expect(page.getByText(/^ST-.+ tersimpan/)).toBeVisible()
 
   await sellOne(page, isPhone)
   await page.getByLabel(/^Nama atau nomor HP pembeli/).fill('conto')
@@ -104,7 +103,7 @@ test('a cashier finds a buyer without seeing the contact', async ({ page }, test
   await known.getByRole('button').click()
   await expectToFit(page, testInfo, 'sale-picked-buyer')
   await page.getByRole('button', { name: 'Bayar' }).click()
-  await expect(page.getByRole('heading', { name: /^ST-/ })).toBeVisible()
+  await expect(page.getByText(/^ST-.+ tersimpan/)).toBeVisible()
   await page.goto('/customers')
   await expect(page.getByText(/Belum ada izin/)).toBeVisible()
 })
