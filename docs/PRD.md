@@ -430,6 +430,7 @@ Dipakai: gudang dan admin order. Minggu 6.
 - Kirim ke toko dengan pola serah terima: gudang menekan **Kirim** dan surat jalan dibuat, toko menekan **Terima**. Stok tercatat per lokasi. **[Default]** selama barang di jalan, stok tercatat di status "Dikirim" dan belum masuk toko.
 - Pesanan wilayah (reseller) dan online, dengan status Baru, Dikemas, Dikirim, Diterima. Pesanan bisa per seri atau satuan, sama seperti kasir.
 - **[Default]** Pembayaran pesanan dicatat sebagai kas masuk saat dibayar. Stok berkurang saat pesanan dikirim.
+- **[Default]** Pesanan yang sudah dikirim bisa diretur sebagian dengan alasan: stok kembali, tagihan turun, dan lebih bayar dikembalikan atau disimpan. Reseller bisa diberi batas utang; pesanan yang melewatinya baru bisa dikirim setelah diizinkan owner atau admin.
 - **[Default]** Kalau toko menerima jumlah berbeda dengan surat jalan, selisih dicatat dengan alasan dan muncul di Menunggu admin. Admin memilih barangnya ternyata masih di pengirim atau memang tidak ada.
 
 Selesai kalau stok gudang dan toko ikut berubah dengan benar dan surat jalan PDF keluar.
@@ -555,6 +556,7 @@ Semua berjalan di database. Kolom uang dan modal hanya bisa dicari, difilter, at
 | 4.10 Kasir | Tutup kas | nama kasir, catatan | toko, kasir, status (pas, belum dicek, sudah dicek, batal), tanggal | terbaru, terlama, selisih terbesar |
 | 4.11 Distribusi | Surat jalan | nomor surat jalan, kode model | dari lokasi, ke lokasi, status (dikirim, diterima, selisih), tanggal | terbaru, terlama, nomor, pcs terbanyak |
 | 4.11 Distribusi | Pesanan | nomor pesanan, nama pemesan, kode model | jenis (wilayah, online), status (Baru, Dikemas, Dikirim, Diterima, batal), sudah dibayar atau belum, tanggal | terbaru, total |
+| 4.11 Distribusi | Retur pesanan | nomor retur, nomor pesanan, nama pemesan, kode model | jenis (wilayah, online), lokasi, status (tercatat, batal), tanggal | terbaru, terlama, total |
 | 4.12 Keuangan | Kas masuk dan keluar | keterangan, nomor dokumen | akun kas (laci toko, rekening), jenis, kategori, tanggal | terbaru, jumlah |
 | 4.12 Keuangan | Tempo dan utang | nama supplier, nomor dokumen | status (belum jatuh tempo, lewat jatuh tempo, lunas), supplier | jatuh tempo, sisa |
 | 4.12 Keuangan | Pindah dana | keterangan, nomor dokumen | dari akun, ke akun, status (selesai, batal), tanggal | terbaru, jumlah |

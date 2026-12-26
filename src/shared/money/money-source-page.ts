@@ -13,6 +13,7 @@ const sourcePages: Partial<Record<MoneySource, (recordId: string) => RowPage>> =
     params: { staffId },
   }),
   sales_order: (orderId) => ({ to: '/orders/$orderId', params: { orderId } }),
+  order_refund: (orderId) => ({ to: '/orders/$orderId', params: { orderId } }),
   payable_payment: (paymentId) => ({
     to: '/finance/debts/payments/$paymentId',
     params: { paymentId },
