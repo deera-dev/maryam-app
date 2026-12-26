@@ -13,7 +13,7 @@ export async function createLogin(password: string) {
   const id = crypto.randomUUID()
   const { error } = await auth.admin.createUser({
     id,
-    email: `${id}@staff.invalid`,
+    email: `${crypto.randomUUID()}@staff.invalid`,
     password,
     email_confirm: true,
   })
