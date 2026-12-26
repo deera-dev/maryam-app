@@ -1,5 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
+import type { StaffRole } from '@/shared/current-staff'
 import { fakeMasters, namesShown } from '../../../tests/fake-masters'
 import { openApp } from '../../../tests/fake-supabase'
 
@@ -23,9 +24,9 @@ const kept = {
   own_void_until: '2026-12-25T07:35:00Z' as string | null,
 }
 
-function open(changes: Partial<typeof kept> = {}) {
+function open(changes: Partial<typeof kept> = {}, role: StaffRole = 'fabric_warehouse') {
   let purchase = { ...kept, ...changes }
-  const server = fakeMasters('fabrics', [], { roles: ['fabric_warehouse'] })
+  const server = fakeMasters('fabrics', [], { roles: [role] })
   const line = {
     id: 'lot-1',
     code: 'BL-2612-0001-1',
@@ -106,5 +107,39 @@ it('leads a supply purchase back to the supplies', async () => {
   expect(screen.getByRole('link', { name: 'Pembelian alat' })).toHaveAttribute(
     'href',
     '/supplies/purchases',
+  )
+})
+
+it('shows finance what is left of a debt, and leads to paying it', async () => {
+  const { server } = open({ payment: 'credit', due_date: '2020-01-15' }, 'finance')
+  server.state.answers['POST /rest/v1/rpc/get_purchase_debt'] = () => [
+    [
+      {
+        id: 'debt',
+        supplier_id: 'cotton',
+        amount: 400_000,
+        paid: 100_000,
+        remaining: 300_000,
+        due_date: '2020-01-15',
+        payments: [
+          {
+            id: 'bt-1',
+            document_number: 'BT-2612-0001',
+            paid_on: '2026-12-24',
+            amount: 100_000,
+          },
+        ],
+      },
+    ],
+  ]
+  expect(await screen.findByText('Rp 300.000')).toBeVisible()
+  expect(screen.getByText('Lewat tempo')).toBeVisible()
+  expect(screen.getByRole('link', { name: 'BT-2612-0001' })).toHaveAttribute(
+    'href',
+    '/finance/debts/payments/bt-1',
+  )
+  expect(screen.getByRole('link', { name: 'Bayar tempo' })).toHaveAttribute(
+    'href',
+    '/finance/debts/pay?supplier=cotton&debt=debt',
   )
 })

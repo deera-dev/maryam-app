@@ -33,18 +33,6 @@ export async function getSupplier(client: AppClient, supplierId: string) {
   return data
 }
 
-export async function listDebts(client: AppClient, supplierId: string) {
-  const { data, error } = await client
-    .from('payables')
-    .select('id, document_number, amount, due_date')
-    .eq('supplier_id', supplierId)
-    .is('voided_at', null)
-    .order('due_date')
-    .order('id')
-  if (error) throw error
-  return data
-}
-
 export async function saveSupplier(
   client: AppClient,
   ids: { brand_id: string; supplier_id: string },

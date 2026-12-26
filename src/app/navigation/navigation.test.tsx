@@ -89,6 +89,7 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
       shortcuts: [
         'Kas',
         'Catat uang',
+        'Tempo supplier',
         'Saldo',
         'Bahan masuk',
         'Pembelian alat',

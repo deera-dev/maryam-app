@@ -1,5 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
+import { debtAnswers } from '../../../tests/fake-debts'
 import { fakeMasters, namesShown } from '../../../tests/fake-masters'
 import { openApp } from '../../../tests/fake-supabase'
 
@@ -63,14 +64,14 @@ it('adds a supplier', async () => {
 
 it('shows finance each debt with its due date', async () => {
   const server = fakeMasters('suppliers', [sample(500)], { roles: ['finance'] })
-  server.state.answers['GET /rest/v1/payables'] = () => [
-    [{ id: 'p', document_number: 'BL-2612-0001', amount: 500, due_date: '2027-01-15' }],
-  ]
+  Object.assign(server.state.answers, debtAnswers())
   const user = openApp('/suppliers/cotton')
   await user.click(await screen.findByRole('tab', { name: 'Tempo' }))
-  expect(await namesShown('Tempo')).toEqual([
-    'Rp 500BL-2612-0001 · Jatuh tempo 15 Jan 2027',
-  ])
+  const [, far] = await namesShown('Tempo')
+  expect(far).toBe('Toko KainRp 700.000BL-2612-0002 · jatuh tempo 15 Jan 2099Bayar')
+  expect(server.lastBody('list_payables')).toMatchObject({
+    only_supplier_ids: ['cotton'],
+  })
 })
 
 it('keeps the debts of a supplier from others, and archives', async () => {
