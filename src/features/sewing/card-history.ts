@@ -23,7 +23,7 @@ export const cardHistoryTables: HistoryTables = {
       print_count: { label: texts.printed },
       wage_payment_id: { label: texts.onSlip, isOnlyChange: true },
     },
-    quiet: ['number', 'is_past'],
+    quiet: ['number', 'is_past', 'card_batch_id'],
   },
   inspections: {
     added: messages.inspection.added,

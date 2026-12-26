@@ -174,10 +174,10 @@ Aturannya di `docs/keputusan/2026-12-25-pekerja-borongan.md` dan `docs/keputusan
 
 | Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
 |---|---|---|---|
-| `product_model_wages` | `product_model_id` (satu per kode model), `level`, `own_wage` (upah khusus, kosong kalau ikut tingkat) | Jahit, keuangan, admin, owner | `issue_sewing_cards` (tingkat, sekali), `save_model_wage`: admin, owner |
+| `product_model_wages` | `product_model_id` (satu per kode model), `level`, `own_wage` (upah khusus, kosong kalau ikut tingkat) | Jahit, keuangan, admin, owner | `issue_sewing_cards`, `issue_cards_for_models` (tingkat, sekali), `save_model_wage`: admin, owner |
 | `print_offsets` | `paper` (kertasnya), `top_mm`, `left_mm` (geser cetakan, minus berarti naik atau ke kiri) | Jahit, potong, gudang bahan, keuangan, admin, owner | `save_print_offset`: jahit, admin, owner |
-| `sewing_cards` | `number`, `product_model_id`, `size_id`, `taken_on`, `worker_id` atau `sewing_workshop_id`, `wage_rate` (upah saat itu), `handed_in_on`, `is_incomplete`, `completed_on`, `print_count`, `pays_on` (Sabtu pilihan, kosong kalau ikut minggunya sendiri) | Jahit, keuangan, admin, owner | `issue_sewing_cards`, `hand_in_sewing_card`, `complete_sewing_card`, `undo_sewing_card_hand_in`, `set_sewing_card_maker`, `move_cards_to_payday`, `void_sewing_card`: jahit, admin, owner |
-| `sewing_card_items` | `sewing_card_id`, `cutting_result_id`, `quantity` | Jahit, keuangan, admin, owner | `issue_sewing_cards` |
+| `sewing_cards` | `number`, `product_model_id`, `size_id`, `taken_on`, `worker_id` atau `sewing_workshop_id`, `wage_rate` (upah saat itu), `handed_in_on`, `is_incomplete`, `completed_on`, `print_count`, `pays_on` (Sabtu pilihan, kosong kalau ikut minggunya sendiri), `card_batch_id` (sama untuk semua kartu yang dibuat dalam satu simpan banyak kode, kosong untuk yang lain) | Jahit, keuangan, admin, owner | `issue_sewing_cards`, `issue_cards_for_models`, `hand_in_sewing_card`, `complete_sewing_card`, `undo_sewing_card_hand_in`, `set_sewing_card_maker`, `move_cards_to_payday`, `void_sewing_card`: jahit, admin, owner |
+| `sewing_card_items` | `sewing_card_id`, `cutting_result_id`, `quantity` | Jahit, keuangan, admin, owner | `issue_sewing_cards`, `issue_cards_for_models` |
 | `reject_reasons` | `name`, `is_sewing_fault` | Semua staf brand itu | `save_reject_reason`, `set_reject_reason_archived`: admin, owner |
 | `inspections` | `sewing_card_id`, `round`, `inspected_on`, `note` | Jahit, keuangan, admin, owner | `record_inspection`, `void_inspection`: jahit, admin, owner |
 | `inspection_items` | `inspection_id`, `sewing_card_item_id`, `outcome` (`passed`, `repair`, `rejected`), `reject_reason_id`, `quantity` | Jahit, keuangan, admin, owner | `record_inspection` |
@@ -244,6 +244,7 @@ Dibaca dan ditulis hanya oleh owner, dan admin atau keuangan dengan izin `view_s
 | `save_work_order` (sudah dibuat) | work_orders dengan kode yang dipesan, ukuran, dan kain kombinasinya |
 | `void_work_order` (sudah dibuat) | work_orders ditandai batal, nomornya bebas lagi. Ditolak kalau sudah dipotong |
 | `issue_sewing_cards` (sudah dibuat) | sewing_cards satu per ikat dengan nomornya, sewing_card_items per warna, tingkat upah model |
+| `issue_cards_for_models` (sudah dibuat) | Sama seperti `issue_sewing_cards` untuk banyak kode sekaligus. Satu kode ditolak, semuanya batal, dan kodenya disebut |
 | `close_payroll` (sudah dibuat) | wage_payments satu per pekerja, tanda nota di kartu, tambahan, potongan, dan kasbon baru, cash_advance_movements untuk potongan kasbon |
 | `pay_wages` (sudah dibuat) | tanggal bayar di wage_payments, cash_movements keluar, atau masuk kalau pekerjanya yang menyetor |
 | `record_cash_advance` (sudah dibuat) | cash_advance_movements, cash_movements kalau uangnya langsung dikasih |

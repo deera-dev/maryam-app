@@ -1,4 +1,5 @@
 import type { StaffRole } from '@/shared/current-staff'
+import { modelsToCard } from './fake-cards-to-make'
 import { fakeMasters } from './fake-masters'
 import { openApp } from './fake-supabase'
 
@@ -83,6 +84,8 @@ export function openSewing(
     'POST /rest/v1/rpc/issue_sewing_cards': () => [
       [{ id: 'first', number: 'KJ-2612-0001' }],
     ],
+    'POST /rest/v1/rpc/list_models_to_card': () => [modelsToCard()],
+    'POST /rest/v1/rpc/issue_cards_for_models': () => ['batch-1'],
     'POST /rest/v1/rpc/save_model_wage': () => [null, 204],
     'POST /rest/v1/rpc/list_sewing_cards': () => [[row]],
     'POST /rest/v1/rpc/get_sewing_card': () => [[shown]],

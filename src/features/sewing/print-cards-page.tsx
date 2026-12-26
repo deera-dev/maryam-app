@@ -32,7 +32,7 @@ function PrintCards() {
   const queryClient = useQueryClient()
   const { brand } = useCurrentStaff()
   const choice: PrintChoice = useSearch({ strict: false })
-  const { model = '', card = '' } = choice
+  const { model, batch } = choice
   const cards = useQuery({
     queryKey: ['printed-cards', choice],
     queryFn: async () => {
@@ -47,15 +47,7 @@ function PrintCards() {
     mutationFn: (ids: string[]) => recordPrints(client, ids),
     onSettled: () => refreshRecords(queryClient),
   })
-  const back = card ? (
-    <BackLink to="/sewing-cards/$cardId" params={{ cardId: card }}>
-      {messages.sewingCard.title}
-    </BackLink>
-  ) : (
-    <BackLink to="/sewing/$modelId" params={{ modelId: model }}>
-      {messages.sewingCard.title}
-    </BackLink>
-  )
+  const back = <PrintedFrom choice={choice} />
 
   if (cards.data === undefined) {
     return cards.isError ? (
@@ -66,7 +58,11 @@ function PrintCards() {
   }
   if (cards.data.length === 0) {
     return (
-      <ScreenMessage title={texts.title} body={texts.nothing} back={back}>
+      <ScreenMessage
+        title={texts.title}
+        body={batch ? texts.nothingInBatch : texts.nothing}
+        back={back}
+      >
         {choice.new && model ? (
           <Button asChild variant="outline">
             <Link to="/print/sewing-cards" search={{ model }}>
@@ -97,5 +93,22 @@ function PrintCards() {
         <CardSheet key={one.id} card={one} brandName={brand.name} qr={qr} />
       ))}
     </PrintPage>
+  )
+}
+
+function PrintedFrom({ choice: { model, card } }: { choice: PrintChoice }) {
+  if (card) {
+    return (
+      <BackLink to="/sewing-cards/$cardId" params={{ cardId: card }}>
+        {messages.sewingCard.title}
+      </BackLink>
+    )
+  }
+  return model ? (
+    <BackLink to="/sewing/$modelId" params={{ modelId: model }}>
+      {messages.sewingCard.title}
+    </BackLink>
+  ) : (
+    <BackLink to="/sewing">{messages.sewing.title}</BackLink>
   )
 }

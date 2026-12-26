@@ -19,6 +19,8 @@ Alur per tahap dengan serah terima:
 
 Yang sudah dibuat (25 Des 2026): kartu jahit dari hasil potong, cetak kartu, scan setor, sisa yang menyusul, daftar kartu, dan pemeriksaan dengan alasan reject. Aturannya di `docs/keputusan/2026-12-25-kartu-jahit.md` dan `docs/keputusan/2026-12-25-pemeriksaan-jahitan.md`.
 
+Kartu untuk banyak kode dibuat sekaligus di `/sewing/cards/new`, lalu dicetak sekali tekan (26 Des 2026, `docs/keputusan/2026-12-26-kartu-banyak-kode.md`).
+
 Yang terlihat:
 - Posisi setiap potongan: di cutting, di penjahit mana, di finishing, di gudang.
 - Barang yang terlalu lama di penjahit muncul di daftar Menunggu owner. **[Default: batas hari diatur di pengaturan brand]**.

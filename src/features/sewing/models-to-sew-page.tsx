@@ -1,15 +1,17 @@
 import { Link } from '@tanstack/react-router'
+import { Plus } from 'lucide-react'
 import { useClient } from '@/lib/supabase'
-import { useCurrentStaff } from '@/shared/current-staff'
+import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
 import { formatNumber } from '@/shared/format'
 import { ListScreen } from '@/shared/list/list-screen'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
 import { RecordRow, rowClasses } from '@/shared/records/record-row'
 import { RoleOnly } from '@/shared/records/role-only'
+import { Button } from '@/shared/ui/button'
 import { listModelsToSew } from './model-requests'
 import { modelTable } from './model-table'
-import { sewingReaders } from './sewing-roles'
+import { sewingReaders, sewingStaff } from './sewing-roles'
 
 const texts = messages.sewing
 
@@ -43,6 +45,16 @@ export function ModelsToSewPage() {
         queryKey={['sewing_cards', 'models', brand.id]}
         loadPage={(page) => listModelsToSew(client, brand.id, page)}
         empty={texts.empty}
+        action={
+          holdsRole(brand, sewingStaff) ? (
+            <Button asChild>
+              <Link to="/sewing/cards/new">
+                <Plus aria-hidden className="size-5" />
+                {messages.manyCards.title}
+              </Link>
+            </Button>
+          ) : null
+        }
         table={modelTable}
       >
         {(model) => (
