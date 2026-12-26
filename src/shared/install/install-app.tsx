@@ -2,6 +2,7 @@ import { EllipsisVertical, Share } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { messages } from '@/shared/messages'
 import { Sheet } from '@/shared/ui/sheet'
+import { StepList } from '@/shared/ui/step-list'
 import { askToInstall, useInstallWay } from './install-way'
 
 const texts = messages.install
@@ -32,19 +33,7 @@ export function InstallApp({ className, children }: InstallAppProps) {
       }
     >
       {() => (
-        <ol className="flex flex-col gap-4 pb-2">
-          {texts.steps[way].map((step, index) => (
-            <li key={step} className="flex items-center gap-4">
-              <span
-                aria-hidden
-                className="flex size-12 shrink-0 items-center justify-center rounded-full bg-wash font-bold text-lg text-primary"
-              >
-                {index === 0 ? <FirstIcon className="size-6" /> : index + 1}
-              </span>
-              <span className="min-w-0">{step}</span>
-            </li>
-          ))}
-        </ol>
+        <StepList steps={texts.steps[way]} firstIcon={<FirstIcon className="size-6" />} />
       )}
     </Sheet>
   )

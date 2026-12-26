@@ -1590,9 +1590,11 @@ export const messages = {
       'Kamera belum diizinkan. Izinkan di pengaturan HP, atau tulis nomor kartunya.',
     unavailable: 'Kamera tidak bisa dipakai di sini. Tulis nomor kartunya.',
     number: 'Nomor kartu',
-    numberHint: 'Misal 2612-0042.',
+    numberHint:
+      'Kartu bulan ini cukup angka belakangnya, misal 42. Selain itu 2611-0042.',
     open: 'Buka kartu',
-    checkNumber: 'Tulis nomor kartu yang lengkap, misal 2612-0042.',
+    checkNumber:
+      'Tulis angka belakangnya, misal 42, atau nomor lengkapnya, misal 2611-0042.',
     notCard: 'QR ini bukan kartu jahit.',
     notFound: 'Kartu {number} tidak ditemukan.',
     another: 'Scan kartu lain',
@@ -2886,7 +2888,7 @@ export const messages = {
     see: 'Lihat struk',
     printer: 'Printer struk',
     about:
-      'Printer Bluetooth untuk HP kasir. Setelah tersambung, struk keluar sendiri setiap selesai bayar.',
+      'Printer Bluetooth untuk HP kasir. Setelah tersambung, struk keluar sendiri setiap selesai bayar atau retur.',
     connect: 'Sambungkan printer',
     connectNow: 'Sambungkan printer struk',
     change: 'Ganti printer',
@@ -2908,6 +2910,9 @@ export const messages = {
     customer: 'Pembeli: {name}',
     whatsapp: 'WA {number}',
     voided: 'DIBATALKAN',
+    returnTitle: 'RETUR',
+    fromSale: 'Dari struk: {number}',
+    refundedBy: 'Lewat',
   },
   salesReturn: {
     title: 'Retur',
@@ -3337,7 +3342,7 @@ export const messages = {
     phone: {
       title: 'Notifikasi di perangkat ini',
       off: 'Kabar penting masuk ke sini walau aplikasinya ditutup.',
-      on: 'Menyala. Kabar penting masuk ke sini walau aplikasinya ditutup.',
+      on: 'Menyala di {place}. Kabar penting masuk ke sini walau aplikasinya ditutup.',
       blocked:
         'Diblokir di perangkat ini. Izinkan notifikasi Maryam di pengaturan browser atau HP, lalu buka lagi halaman ini.',
       install:
@@ -3346,7 +3351,45 @@ export const messages = {
       turnOn: 'Nyalakan notifikasi',
       turnOff: 'Matikan',
       try: 'Coba kirim',
-      tried: 'Dikirim. Biasanya muncul dalam satu menit.',
+      waiting: 'Sedang dikirim, tunggu paling lama 15 detik.',
+      arrived: 'Sudah sampai di {place}.',
+      notSeen: 'Tidak muncul di layar?',
+      missing: 'Belum sampai di {place}. Periksa ini, lalu coba kirim lagi.',
+      reconnect: 'Pastikan internet menyala. Tekan Matikan, lalu nyalakan lagi.',
+      places: {
+        iphone: 'iPhone atau iPad ini',
+        android: 'HP ini',
+        mac: 'Mac ini',
+        windows: 'komputer ini',
+        other: 'perangkat ini',
+      },
+      steps: {
+        iphone: [
+          'Buka Pengaturan, pilih Notifikasi, lalu pilih Maryam.',
+          'Nyalakan Izinkan Notifikasi.',
+          'Matikan mode Fokus atau Jangan Ganggu.',
+        ],
+        android: [
+          'Buka Pengaturan HP, pilih Aplikasi, lalu pilih Maryam atau Chrome.',
+          'Buka Notifikasi, lalu nyalakan.',
+          'Matikan Jangan Ganggu dan Penghemat Baterai.',
+        ],
+        mac: [
+          'Buka System Settings, pilih Notifications, lalu pilih browser ini.',
+          'Nyalakan Allow notifications.',
+          'Matikan Focus atau Do Not Disturb.',
+        ],
+        windows: [
+          'Buka Settings, pilih System, lalu Notifications.',
+          'Nyalakan notifikasi untuk browser ini.',
+          'Matikan Do not disturb.',
+        ],
+        other: [
+          'Buka pengaturan notifikasi di perangkat ini.',
+          'Izinkan notifikasi dari browser ini.',
+          'Matikan mode jangan ganggu.',
+        ],
+      },
     },
   },
   dailySummary: {

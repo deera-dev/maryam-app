@@ -37,7 +37,7 @@ export function EditedForm<Values extends DraftContent, Output>(
     onSaved: props.onSaved,
   })
   const { keeper, status } = useDraftKeeper(server, draft, latest)
-  const [start] = useState(() => continueDraft(latest, draft))
+  const [start] = useState(() => continueDraft(latest, draft, target.recordId === null))
   const [known, setKnown] = useState(latest)
   const [conflicts, setConflicts] = useState(start.conflicts)
   const form = useForm<Values, unknown, Output>({

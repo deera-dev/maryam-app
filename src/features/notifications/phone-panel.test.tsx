@@ -1,79 +1,26 @@
 import { act, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { openNotices } from '../../../tests/fake-notifications'
-
-type Answers = Parameters<typeof openNotices>[2]
-const endpoint = 'https://fcm.googleapis.com/fcm/send/example'
-
-function holdPhone({
-  permission = 'default' as NotificationPermission,
-  answer = 'granted' as NotificationPermission,
-  isSubscribed = false,
-} = {}) {
-  const phone = { isSubscribed, permission }
-  const workers = new EventTarget()
-  const subscription = {
-    endpoint,
-    toJSON: () => ({ endpoint, keys: { p256dh: 'public', auth: 'secret' } }),
-    unsubscribe: vi.fn(async () => {
-      phone.isSubscribed = false
-    }),
-  }
-  const pushManager = {
-    getSubscription: async () => (phone.isSubscribed ? subscription : null),
-    subscribe: vi.fn(async (_options: PushSubscriptionOptionsInit) => {
-      phone.isSubscribed = true
-      return subscription
-    }),
-  }
-  const register = vi.fn(async () => undefined)
-  vi.stubGlobal('PushManager', class {})
-  vi.stubGlobal('Notification', {
-    get permission() {
-      return phone.permission
-    },
-    requestPermission: async () => {
-      phone.permission = answer
-      return answer
-    },
-  })
-  Object.defineProperty(navigator, 'serviceWorker', {
-    configurable: true,
-    value: Object.assign(workers, {
-      register,
-      ready: Promise.resolve({ pushManager }),
-      getRegistration: async () => ({ pushManager }),
-    }),
-  })
-  return { phone, workers, subscription, pushManager, register }
-}
-
-function openPhone(answers: Answers = {}) {
-  return openNotices('/notifications', undefined, {
-    'POST /rest/v1/rpc/keep_push_device': () => [true],
-    'POST /rest/v1/rpc/get_push_key': () => ['AQID_-8'],
-    'POST /rest/v1/rpc/save_push_device': () => [null, 204],
-    'POST /rest/v1/rpc/remove_push_device': () => [null, 204],
-    'POST /rest/v1/rpc/try_push_device': () => [null, 204],
-    ...answers,
-  })
-}
+import {
+  arrival,
+  dropPhone,
+  endpoint,
+  holdPhone,
+  openPhone,
+} from '../../../tests/fake-phone'
 
 const turnOn = { name: 'Nyalakan notifikasi' }
 
 beforeEach(() => localStorage.clear())
-afterEach(() => {
-  Reflect.deleteProperty(navigator, 'serviceWorker')
-  vi.restoreAllMocks()
-  vi.unstubAllGlobals()
-})
+afterEach(dropPhone)
 
 it('turns this phone on, tries it and turns it off', async () => {
-  const { pushManager, subscription, register } = holdPhone()
+  const { pushManager, subscription, register, workers } = holdPhone()
   const { user, lastBody } = openPhone()
   await user.click(await screen.findByRole('button', turnOn))
   await user.click(await screen.findByRole('button', { name: 'Coba kirim' }))
-  expect(await screen.findByText(/Biasanya muncul dalam satu menit/)).toBeVisible()
+  expect(await screen.findByText(/tunggu paling lama 15 detik/)).toBeVisible()
+  act(() => workers.dispatchEvent(arrival()))
+  expect(await screen.findByText('Sudah sampai di perangkat ini.')).toBeVisible()
   expect(register).toHaveBeenCalledWith('/notification-worker.js')
   expect(pushManager.subscribe).toHaveBeenCalledWith({
     userVisibleOnly: true,
@@ -144,7 +91,7 @@ it('opens the page of a pressed message and answers the phone', async () => {
     port1.onmessage = ({ data }) => resolve(data)
   })
   act(() => {
-    workers.dispatchEvent(new MessageEvent('message', { data: { kind: 'arrived' } }))
+    workers.dispatchEvent(arrival())
     workers.dispatchEvent(
       new MessageEvent('message', {
         data: { kind: 'open', path: '/notifications/summary' },

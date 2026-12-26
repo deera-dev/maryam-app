@@ -12,9 +12,9 @@ const typeNumber = async (user: ReturnType<typeof openSewing>['user'], text: str
 it('takes a card back by its number and is ready for the next', async () => {
   const { server, user } = openSewing('/sewing/scan')
   expect(await screen.findByText(/Kamera tidak bisa dipakai di sini/)).toBeVisible()
-  await typeNumber(user, '12')
+  await typeNumber(user, 'kartu')
   expect(screen.getByLabelText('Nomor kartu')).toHaveAccessibleDescription(
-    'Tulis nomor kartu yang lengkap, misal 2612-0042.',
+    'Tulis angka belakangnya, misal 42, atau nomor lengkapnya, misal 2611-0042.',
   )
   await user.clear(screen.getByLabelText('Nomor kartu'))
   await typeNumber(user, 'kj 2612 0001')
@@ -138,4 +138,20 @@ it('inspects from the queue and goes on by itself', async () => {
   await user.click(await screen.findByRole('button', { name: 'Catat pemeriksaan' }))
   expect(await screen.findByLabelText('Nomor kartu')).toBeVisible()
   expect(server.sent('/rest/v1/rpc/record_inspection')).toHaveLength(1)
+})
+
+it('takes a card back from its own page', async () => {
+  const { server, user } = openSewing('/sewing-cards/first')
+  await user.click(await screen.findByRole('button', { name: 'Terima setoran' }))
+  const form = within(screen.getByRole('region', { name: 'Terima setoran' }))
+  await user.click(form.getByLabelText('Penjahit'))
+  await user.click(await screen.findByRole('button', { name: '29 · Sari' }))
+  await user.click(form.getByRole('button', { name: 'Catat setor' }))
+
+  expect(await screen.findByText('Setoran dicatat')).toBeVisible()
+  expect(server.lastBody('hand_in_sewing_card')).toMatchObject({
+    sewing_card_id: 'first',
+    worker_id: 'sari',
+  })
+  expect(screen.queryByRole('button', { name: 'Terima setoran' })).toBeNull()
 })

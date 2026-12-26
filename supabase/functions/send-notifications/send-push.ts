@@ -14,6 +14,7 @@ export async function sendPush(delivery: Delivery, keys: PushKeys, sender: strin
     JSON.stringify(writePushMessage(delivery)),
     {
       TTL: secondsToLive,
+      urgency: 'high',
       vapidDetails: { subject: sender, publicKey: keys.public, privateKey: keys.private },
     },
   )
