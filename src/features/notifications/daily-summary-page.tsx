@@ -33,11 +33,21 @@ export function DailySummaryPage() {
         />
         <DayBar day={day} />
         <DayContent day={day} />
-        {managesBrand(brand) ? (
-          <Button asChild variant="link" size="inline" className="self-start">
-            <Link to="/settings/daily-summary">{texts.change}</Link>
+        <div className="flex flex-wrap gap-x-6">
+          <Button asChild variant="link" size="inline">
+            <Link
+              to="/reports/sales"
+              search={{ by: 'document', period: `${day}..${day}` }}
+            >
+              {messages.report.titles.sales}
+            </Link>
           </Button>
-        ) : null}
+          {managesBrand(brand) ? (
+            <Button asChild variant="link" size="inline">
+              <Link to="/settings/daily-summary">{texts.change}</Link>
+            </Button>
+          ) : null}
+        </div>
       </section>
     </RoleOnly>
   )

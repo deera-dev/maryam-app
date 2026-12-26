@@ -73,6 +73,8 @@ insert into public.salary_payments (
 ) values (tests.id('brand', 'a'), tests.id('salary', 'a'), '2026-12-01', 'NT-0002', 1000, 0, 0, 0, 0, 0, 0, tests.today());
 insert into public.cash_categories (id, brand_id, name, kind) values
   (tests.id('category', 'a'), tests.id('brand', 'a'), 'Sample expense', 'money_out');
+insert into public.problem_reports (brand_id, description, created_by) values
+  (tests.id('brand', 'a'), 'Sample problem', tests.id('staff', 'owner'));
 insert into public.cash_entries (brand_id, kind, document_number, cash_account_id, cash_category_id, amount, occurred_on) values
   (tests.id('brand', 'a'), 'money_out', 'KU-SAMPLE', tests.id('cash', 'a'), tests.id('category', 'a'), 1, tests.today());
 insert into public.payable_payments (brand_id, supplier_id, cash_account_id, document_number, amount, paid_on) values

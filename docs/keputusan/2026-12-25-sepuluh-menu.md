@@ -16,7 +16,7 @@
 | Kirim barang | Surat jalan | Kirim barang |
 | Laporan (26 Des 2026, `2026-12-26-laporan.md`) | Penjualan, Laba (yang punya izin), Stok | |
 | Staf | Staf, Lupa kata sandi (owner) | |
-| Pengaturan | Semua daftar pengaturan, dan Pindahkan data Doubleco (developer) | |
+| Pengaturan | Semua daftar pengaturan, Laporan masalah, dan Pindahkan data Doubleco (developer) | |
 
 **Aturannya:**
 - Setiap menu dan setiap halaman di dalamnya punya satu kalimat soal fungsinya, di `section` dan `page` dalam `messages.ts`. Kalimat halaman tampil di bawah judulnya.
