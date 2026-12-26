@@ -5,6 +5,7 @@ on:
     paths:
       - supabase/migrations/**
       - scripts/backup/**
+      - supabase/functions/photo-links/**
       - .github/workflows/backup*.yml
       - package.json
 
@@ -33,5 +34,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: sudo ss -tanp '( sport >= :54320 and sport <= :54329 )'
-      - run: pnpm supabase db start
+      - run: pnpm db:start
       - run: scripts/backup/try-with-samples.sh
+      - run: scripts/backup/try-photos-with-samples.sh

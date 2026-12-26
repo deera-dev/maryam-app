@@ -41,3 +41,13 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.BACKUP_STORAGE_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_STORAGE_KEY }}
       - run: scripts/backup/check.sh "$RUNNER_TEMP/stored.tar.gpg"
+      - if: ${{ !cancelled() }}
+        run: scripts/backup/store-photos.sh
+        env:
+          BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+          BACKUP_DATABASE_PASSWORD: ${{ secrets.BACKUP_DATABASE_PASSWORD }}
+          BACKUP_BUCKET: ${{ vars.BACKUP_BUCKET }}
+          AWS_DEFAULT_REGION: ${{ vars.BACKUP_STORAGE_REGION }}
+          AWS_ENDPOINT_URL: ${{ secrets.BACKUP_STORAGE_URL }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.BACKUP_STORAGE_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_STORAGE_KEY }}
