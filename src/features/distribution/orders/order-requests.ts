@@ -1,8 +1,9 @@
-import { z } from 'zod'
+import type { z } from 'zod'
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
 import type { DraftKey } from '@/shared/drafts/draft-form'
 import type { ListPage } from '@/shared/list/use-listed-rows'
+import { orderRowRules } from './opened-order-rules'
 
 type Functions = Database['public']['Functions']
 type Enums = Database['public']['Enums']
@@ -29,56 +30,20 @@ type EmptyColumn =
   | 'void_reason'
   | 'own_take_back_until'
   | 'own_void_until'
+  | 'allowed_at'
+  | 'allowed_by_name'
 
 export type OrderStatusName = Enums['sales_order_status']
 export type PaymentStatus = Enums['order_payment_status']
 export type OrderFilter = 'kinds' | 'statuses' | 'payments' | 'regions' | 'dates'
 
-const itemRules = z.object({
-  id: z.string(),
-  color_name: z.string(),
-  size_id: z.string(),
-  size_name: z.string(),
-})
-const modelRules = z.array(
-  z.object({
-    id: z.string(),
-    code: z.string(),
-    period_label: z.string().nullable(),
-    period_name: z.string(),
-    sent: z.number(),
-    price: z.number(),
-    sets: z.array(
-      z.object({
-        size_id: z.string(),
-        size_name: z.string(),
-        set_count: z.number(),
-        pieces: z.number(),
-        price: z.number(),
-        left_out: z.array(z.object({ id: z.string(), name: z.string() })),
-      }),
-    ),
-    singles: z.array(itemRules.extend({ quantity: z.number(), price: z.number() })),
-    items: z.array(itemRules.extend({ sent: z.number(), in_stock: z.number() })),
-  }),
-)
-const paymentRules = z.array(
-  z.object({
-    id: z.string(),
-    amount: z.number(),
-    paid_on: z.string(),
-    cash_account_name: z.string(),
-    created_by_name: z.string().nullable(),
-    can_void: z.boolean(),
-    own_void_until: z.string().nullable(),
-  }),
-)
+type OrderParts = z.infer<typeof orderRowRules>
 
-export type OrderedModel = z.infer<typeof modelRules>[number]
-export type OrderPayment = z.infer<typeof paymentRules>[number]
-export type Order = Omit<Opened, EmptyColumn | 'models' | 'payments'> & {
+export type OrderedModel = OrderParts['models'][number]
+export type OrderPayment = OrderParts['payments'][number]
+export type Order = Omit<Opened, EmptyColumn | keyof OrderParts> & {
   [Column in EmptyColumn]: string | null
-} & { models: OrderedModel[]; payments: OrderPayment[] }
+} & OrderParts
 export type OrderRow = Omit<ListedOrder, 'region' | 'created_by_name'> & {
   region: string | null
   created_by_name: string | null
@@ -115,13 +80,7 @@ export async function getOrder(
     .rpc('get_sales_order', { sales_order_id: orderId })
     .maybeSingle()
   if (error) throw error
-  return (
-    data && {
-      ...data,
-      models: modelRules.parse(data.models),
-      payments: paymentRules.parse(data.payments),
-    }
-  )
+  return data && { ...data, ...orderRowRules.parse(data) }
 }
 
 export async function saveOrder(
@@ -161,22 +120,6 @@ export async function takeOrderBack(client: AppClient, orderId: string, reason: 
 export async function voidOrder(client: AppClient, orderId: string, reason: string) {
   const { error } = await client.rpc('void_sales_order', {
     sales_order_id: orderId,
-    reason,
-  })
-  if (error) throw error
-}
-
-export async function recordPayment(
-  client: AppClient,
-  payment: Functions['record_order_payment']['Args'],
-) {
-  const { error } = await client.rpc('record_order_payment', payment)
-  if (error) throw error
-}
-
-export async function voidPayment(client: AppClient, paymentId: string, reason: string) {
-  const { error } = await client.rpc('void_order_payment', {
-    payment_id: paymentId,
     reason,
   })
   if (error) throw error

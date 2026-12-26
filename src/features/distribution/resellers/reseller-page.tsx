@@ -9,6 +9,7 @@ import { refreshRecords } from '@/shared/records/refresh-records'
 import { orderReaders } from '@/shared/stock/stock-roles'
 import { Button } from '@/shared/ui/button'
 import { orderKeepers } from '../orders/order-roles'
+import { ResellerDebt } from './reseller-debt'
 import { ResellerForm } from './reseller-form'
 import { resellerHistory } from './reseller-history'
 import { ResellerOrders } from './reseller-orders'
@@ -37,6 +38,7 @@ export function ResellerPage() {
       duplicateText={texts.duplicate}
       load={() => getReseller(client, resellerId)}
       archive={(archived) => archiveReseller(client, resellerId, archived)}
+      summary={<ResellerDebt resellerId={resellerId} />}
       leadingTabs={[
         {
           id: 'orders',

@@ -1,7 +1,9 @@
 import { z } from 'zod'
 import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
+import type { DraftKey } from '@/shared/drafts/draft-form'
 import type { ListPage } from '@/shared/list/use-listed-rows'
+import type { ReturnedOrderItem } from './return-rules'
 
 type Functions = Database['public']['Functions']
 type Enums = Database['public']['Enums']
@@ -79,5 +81,29 @@ export async function voidOrderReturn(
     order_return_id: returnId,
     reason,
   })
+  if (error) throw error
+}
+
+export async function previewOrderReturn(
+  client: AppClient,
+  orderId: string,
+  items: ReturnedOrderItem[],
+) {
+  const { data, error } = await client
+    .rpc('preview_order_return', { sales_order_id: orderId, items })
+    .maybeSingle()
+  if (error) throw error
+  return data
+}
+
+export async function recordOrderReturn(
+  client: AppClient,
+  returned: Omit<
+    Functions['record_order_return']['Args'],
+    'draft_id' | 'editing_key' | 'items'
+  > & { items: ReturnedOrderItem[] },
+  draft: DraftKey,
+) {
+  const { error } = await client.rpc('record_order_return', { ...returned, ...draft })
   if (error) throw error
 }

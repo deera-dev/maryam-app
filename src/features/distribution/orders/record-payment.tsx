@@ -13,18 +13,20 @@ import { FormField } from '@/shared/ui/form-field'
 import { MoneyField } from '@/shared/ui/money-field'
 import { SelectField } from '@/shared/ui/select-field'
 import { Sheet } from '@/shared/ui/sheet'
-import { type Order, recordPayment } from './order-requests'
+import { recordPayment, recordRefund } from './order-money'
+import type { Order } from './order-requests'
 
 const texts = messages.order
 
 export function RecordPayment({ order }: { order: Order }) {
+  const title = order.paid > order.total_price ? texts.giveBack : texts.recordPayment
   return (
     <Sheet
       name="record-payment"
-      title={texts.recordPayment}
+      title={title}
       trigger={
         <Button variant="outline" className="self-start">
-          {texts.recordPayment}
+          {title}
         </Button>
       }
     >
@@ -36,7 +38,8 @@ export function RecordPayment({ order }: { order: Order }) {
 function PaymentForm({ order, onPaid }: { order: Order; onPaid: () => void }) {
   const client = useClient()
   const queryClient = useQueryClient()
-  const left = order.total_price - order.paid
+  const isRefund = order.paid > order.total_price
+  const left = Math.abs(order.total_price - order.paid)
   const accounts = useChoices('cash_accounts')
   const choices = inUse(accounts.data)
   const { likelyChoice, keepChoice } = useLastChoice('order-account')
@@ -55,14 +58,17 @@ function PaymentForm({ order, onPaid }: { order: Order; onPaid: () => void }) {
     ? wrong
     : { amount: undefined, account: undefined, day: undefined }
   const paying = useMutation({
-    mutationFn: () =>
-      recordPayment(client, {
+    mutationFn: () => {
+      const payment = {
         payment_id: paymentId,
         sales_order_id: order.id,
         cash_account_id: account,
-        amount: Number(amount),
         paid_on: day,
-      }),
+      }
+      return isRefund
+        ? recordRefund(client, payment)
+        : recordPayment(client, { ...payment, amount: Number(amount) })
+    },
     onSuccess: () => {
       keepChoice(account)
       onPaid()
@@ -81,15 +87,19 @@ function PaymentForm({ order, onPaid }: { order: Order; onPaid: () => void }) {
         if (!Object.values(wrong).some(Boolean)) paying.mutate()
       }}
     >
-      <MoneyField
-        label={texts.amount}
-        hint={texts.left.replace('{amount}', formatRupiah(left))}
-        error={shown.amount}
-        value={amount}
-        onChange={setAmount}
-      />
+      {isRefund ? (
+        <p>{texts.giveBackBody.replace('{amount}', formatRupiah(left))}</p>
+      ) : (
+        <MoneyField
+          label={texts.amount}
+          hint={texts.left.replace('{amount}', formatRupiah(left))}
+          error={shown.amount}
+          value={amount}
+          onChange={setAmount}
+        />
+      )}
       <SelectField
-        label={texts.paidInto}
+        label={isRefund ? messages.orderReturn.refundFrom : texts.paidInto}
         hint={
           accounts.data && choices.length === 0
             ? messages.purchase.noCashAccount
@@ -101,7 +111,7 @@ function PaymentForm({ order, onPaid }: { order: Order; onPaid: () => void }) {
         onChange={({ target }) => setChosen(target.value)}
       />
       <FormField
-        label={texts.paidOn}
+        label={isRefund ? texts.givenBackOn : texts.paidOn}
         type="date"
         max={today()}
         error={shown.day}
