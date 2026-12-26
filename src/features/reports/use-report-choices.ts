@@ -68,6 +68,7 @@ export function useReportChoices(report: Report) {
     label: texts.period,
     options: [],
     isDates: true,
+    isShownAbove: true,
   }
   const filters: ListFilter<ReportFilter>[] = [
     ...(view.isNow ? [] : [dates]),
