@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { cleanup, screen, waitFor, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import type { StaffRole } from '@/shared/current-staff'
 import { choiceAnswers } from '../../../tests/fake-choices'
@@ -47,10 +47,8 @@ function open(rows = [fabric(), fabric(lace)], role: StaffRole = 'fabric_warehou
   return { server, user: openApp('/fabrics') }
 }
 
-it('switches a list to a table that holds the figures of each row', async () => {
-  const { user } = open()
-  expect(await namesShown('Bahan')).toHaveLength(2)
-  await user.click(screen.getByRole('button', { name: 'Tabel' }))
+it('opens a list as a table that holds the figures of each row', async () => {
+  open()
   const { headings, rows } = await tableShown('Bahan')
   expect(headings).toEqual([
     'Bahan',
@@ -77,17 +75,21 @@ it('switches a list to a table that holds the figures of each row', async () => 
   expect(screen.queryByRole('list', { name: 'Bahan' })).not.toBeInTheDocument()
 })
 
-it('keeps the table for the next list, until the cards are asked back', async () => {
-  localStorage.setItem('maryam-list-view:rina', 'table')
+it('keeps the cards someone picked, until the table is asked back', async () => {
   const { user } = open()
-  expect((await tableShown('Bahan')).rows).toHaveLength(2)
-  await user.click(screen.getByRole('button', { name: 'Daftar' }))
+  await user.click(await screen.findByRole('button', { name: 'Daftar' }))
   expect(await namesShown('Bahan')).toHaveLength(2)
-  expect(localStorage.getItem('maryam-list-view:rina')).toBeNull()
+  cleanup()
+  const { user: later } = open()
+  expect(await namesShown('Bahan')).toHaveLength(2)
+  await later.click(screen.getByRole('button', { name: 'Tabel' }))
+  expect((await tableShown('Bahan')).rows).toHaveLength(2)
+  cleanup()
+  open()
+  expect((await tableShown('Bahan')).rows).toHaveLength(2)
 })
 
 it('sorts from the headings of the table', async () => {
-  localStorage.setItem('maryam-list-view:rina', 'table')
   const { server, user } = open()
   await user.click(await screen.findByRole('button', { name: 'Urutkan Sisa' }))
   await waitFor(() =>
@@ -102,7 +104,6 @@ it('sorts from the headings of the table', async () => {
 })
 
 it('leaves out the columns this person may not see', async () => {
-  localStorage.setItem('maryam-list-view:rina', 'table')
   open([fabric({ last_price: null, unused_capital: 210_000 })])
   const { headings } = await tableShown('Bahan')
   expect(headings).toContain('Modal sisa (Rp)')
@@ -110,7 +111,6 @@ it('leaves out the columns this person may not see', async () => {
 })
 
 it('opens a row', async () => {
-  localStorage.setItem('maryam-list-view:rina', 'table')
   const { user } = open([fabric()])
   await user.click(await screen.findByRole('link', { name: 'MJF 256 Wolfis' }))
   await waitFor(() => expect(user.history.location.pathname).toBe('/fabrics/wolfis'))

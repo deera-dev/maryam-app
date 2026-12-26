@@ -1,8 +1,11 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { namesShown } from '../../../../tests/fake-masters'
 import { openOrders } from '../../../../tests/fake-orders'
+import { showCards } from '../../../../tests/show-cards'
 import { tableShown } from '../../../../tests/table-shown'
+
+beforeEach(showCards)
 
 it('lists returns, as rows and as a table', async () => {
   const { server, user } = openOrders('/orders/returns', 'finance')

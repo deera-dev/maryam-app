@@ -40,7 +40,7 @@ test('a buyer brings one piece back, and the drawer is closed after that', async
   await expect(page.getByText('Ada retur')).toBeVisible()
   await expectToFit(page, testInfo, 'sale-returned')
   await page.goto('/sales/returns')
-  await expect(page.getByText(/^Rp.250.000$/)).toBeVisible()
+  await expect(page.getByRole('table', { name: 'Retur' })).toContainText('250.000')
   await expectToFit(page, testInfo, 'returns')
 
   await page.goto('/')
@@ -53,6 +53,8 @@ test('a buyer brings one piece back, and the drawer is closed after that', async
   await expect(page.getByRole('heading', { name: /^TK-/ })).toBeVisible()
   await expectToFit(page, testInfo, 'closing')
   await page.goto('/cash-closings')
-  await expect(page.getByText(/^Kurang Rp.10.000$/)).toBeVisible()
+  await expect(page.getByRole('table', { name: 'Riwayat tutup kas' })).toContainText(
+    '-10.000',
+  )
   await expectToFit(page, testInfo, 'closings')
 })

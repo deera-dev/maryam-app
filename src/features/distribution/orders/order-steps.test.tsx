@@ -1,7 +1,10 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it, vi } from 'vitest'
+import { beforeEach, expect, it, vi } from 'vitest'
 import { namesShown } from '../../../../tests/fake-masters'
 import { openOrders } from '../../../../tests/fake-orders'
+import { showCards } from '../../../../tests/show-cards'
+
+beforeEach(showCards)
 
 it('takes an order from new to received', async () => {
   const { server, user } = openOrders('/orders', 'distribution')

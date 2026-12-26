@@ -1,7 +1,10 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it, vi } from 'vitest'
+import { beforeEach, expect, it, vi } from 'vitest'
 import { openDeliveries } from '../../../tests/fake-deliveries'
 import { namesShown } from '../../../tests/fake-masters'
+import { showCards } from '../../../tests/show-cards'
+
+beforeEach(showCards)
 
 it('sends goods that the origin has', async () => {
   const { server, user } = openDeliveries('/deliveries/new', 'distribution')

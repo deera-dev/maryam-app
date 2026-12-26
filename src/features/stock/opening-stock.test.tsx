@@ -1,7 +1,10 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { namesShown } from '../../../tests/fake-masters'
 import { openStock } from '../../../tests/fake-stock'
+import { showCards } from '../../../tests/show-cards'
+
+beforeEach(showCards)
 
 const savedSheet = (server: ReturnType<typeof openStock>['server']) =>
   server.lastBody('record_opening_stocks')

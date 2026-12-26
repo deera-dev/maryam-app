@@ -59,7 +59,6 @@ const lists: [string, string, Record<string, string>][] = [
 ]
 
 it.each(lists)('compares rows in a table: %s', async (name, path, shown) => {
-  localStorage.setItem('maryam-list-view:rina', 'table')
   openFinishing(path)
   const { headings, rows } = await tableShown(name)
   const cells = rows[0]?.cells ?? []

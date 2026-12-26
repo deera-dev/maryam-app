@@ -1,6 +1,9 @@
 import { screen, waitFor } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { openPayroll } from '../../../tests/fake-payroll'
+import { showCards } from '../../../tests/show-cards'
+
+beforeEach(showCards)
 
 it('walks through a form with Enter and saves with Ctrl and Enter', async () => {
   const { server, user } = openPayroll('/pay-adjustments/new?worker=sari')

@@ -22,8 +22,8 @@ test('a problem goes from a report to done', async ({ page }, testInfo) => {
   await expectToFit(page, testInfo, 'problem-report-new')
   await page.getByRole('button', { name: 'Simpan' }).click()
 
-  const list = page.getByRole('list', { name: 'Laporan masalah' })
-  await expect(list.getByRole('listitem')).toHaveCount(2)
+  const list = page.getByRole('table', { name: 'Laporan masalah' })
+  await expect(list.locator('tbody tr')).toHaveCount(2)
   await expectToFit(page, testInfo, 'problem-reports')
   await list.getByRole('link', { name: /Tombol Simpan/ }).click()
   await expectToFit(page, testInfo, 'problem-report')

@@ -61,11 +61,11 @@ test('buyers fill the list themselves and are picked the next time', async ({
   await expect(page.getByRole('heading', { name: /^ST-/ })).toBeVisible()
 
   await page.goto('/customers')
-  const people = page.getByRole('list', { name: 'Pembeli' })
-  await expect(people.getByRole('listitem')).toHaveCount(2)
+  const people = page.getByRole('table', { name: 'Pembeli' })
+  await expect(people.locator('tbody tr')).toHaveCount(2)
   await expectToFit(page, testInfo, 'customers')
   await people.getByRole('link', { name: /Pembeli Contoh/ }).click()
-  await expect(page.getByRole('list', { name: 'Belanja' })).toContainText('PS-')
+  await expect(page.getByRole('table', { name: 'Belanja' })).toContainText('PS-')
   await expectToFit(page, testInfo, 'customer')
   await page.getByRole('tab', { name: 'Isi' }).click()
   await page.getByRole('button', { name: 'Gabungkan' }).click()
@@ -78,9 +78,9 @@ test('buyers fill the list themselves and are picked the next time', async ({
   )
   await expectToFit(page, testInfo, 'customer-merged')
   await page.getByRole('tab', { name: 'Belanja' }).click()
-  await expect(page.getByRole('list', { name: 'Belanja' })).toContainText('ST-')
+  await expect(page.getByRole('table', { name: 'Belanja' })).toContainText('ST-')
   await page.goto('/customers')
-  await expect(people.getByRole('listitem')).toHaveCount(1)
+  await expect(people.locator('tbody tr')).toHaveCount(1)
 })
 
 test('a cashier finds a buyer without seeing the contact', async ({ page }, testInfo) => {

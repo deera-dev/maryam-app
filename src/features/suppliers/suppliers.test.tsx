@@ -1,8 +1,11 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { debtAnswers } from '../../../tests/fake-debts'
 import { fakeMasters, namesShown } from '../../../tests/fake-masters'
 import { openApp } from '../../../tests/fake-supabase'
+import { showCards } from '../../../tests/show-cards'
+
+beforeEach(showCards)
 
 const sample = (debt: number | null = null) => ({
   id: 'cotton',

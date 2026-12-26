@@ -64,10 +64,10 @@ test('a cashier sells sets and single pieces for cash, with change', async ({
   await expectToFit(page, testInfo, 'receipt-printer')
 
   await page.goto('/sales')
-  await expect(page.getByText(/^Rp.1.250.000$/)).toBeVisible()
+  await expect(page.getByRole('table', { name: 'Penjualan' })).toContainText('1.250.000')
   await expectToFit(page, testInfo, 'sales')
   await page.goto('/stock/movements')
-  await expect(page.getByText('Terjual, Toko 1').first()).toBeVisible()
+  await expect(page.getByRole('row', { name: /Terjual.*Toko 1/ }).first()).toBeVisible()
 })
 
 test('a store without a bank account says where to choose one', async ({

@@ -1,6 +1,9 @@
 import { screen, waitFor } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { modelId, openReport, reportRow } from '../../../tests/fake-report'
+import { showCards } from '../../../tests/show-cards'
+
+beforeEach(showCards)
 
 const fabricId = '30000000-0000-4000-8000-000000000005'
 const reasonId = '30000000-0000-4000-8000-000000000006'

@@ -32,14 +32,10 @@ test('finance pays a supplier in parts, and takes one payment back', async ({
   await signInAsAdmin(page, subdomain, 'finance')
 
   await page.goto('/finance/debts')
-  const debts = page.getByRole('list', { name: 'Tempo supplier' })
-  await expect(debts.getByRole('listitem')).toHaveCount(2)
+  const debts = page.getByRole('table', { name: 'Tempo supplier' })
+  await expect(debts.locator('tbody tr')).toHaveCount(2)
   await expect(page.getByText('Rp 17.250.000')).toBeVisible()
   await expectToFit(page, testInfo, 'debts')
-  await page.getByRole('button', { name: 'Tabel' }).click()
-  await expect(page.getByRole('table', { name: 'Tempo supplier' })).toBeVisible()
-  await expectToFit(page, testInfo, 'debts-table')
-  await page.getByRole('button', { name: 'Daftar' }).click()
 
   await debts.getByRole('link', { name: 'Bayar' }).first().click()
   await expect(page.getByLabel('Jumlah dibayar')).toHaveValue('Rp 4.500.000')
@@ -48,10 +44,10 @@ test('finance pays a supplier in parts, and takes one payment back', async ({
   await expect(page.getByText(/BL-CONTOH-2 sisa Rp 11.250.000/)).toBeVisible()
   await expectToFit(page, testInfo, 'debt-payment-new')
   await page.getByRole('button', { name: 'Simpan' }).click()
-  await expect(debts.getByRole('listitem')).toHaveCount(1)
+  await expect(debts.locator('tbody tr')).toHaveCount(1)
   await expect(page.getByText('Rp 11.250.000').first()).toBeVisible()
 
-  await debts.getByRole('link', { name: /BL-CONTOH-2/ }).click()
+  await debts.locator('tbody tr').getByRole('link').first().click()
   await expectHeading(page, 'BL-CONTOH-2')
   await expect(page.getByText('Sisa yang belum dibayar')).toBeVisible()
   await expectToFit(page, testInfo, 'purchase-with-debt')
@@ -65,5 +61,5 @@ test('finance pays a supplier in parts, and takes one payment back', async ({
   await expect(page.getByText(/Alasan: Salah tulis/)).toBeVisible()
 
   await page.goto('/finance/debts')
-  await expect(debts.getByRole('listitem')).toHaveCount(2)
+  await expect(debts.locator('tbody tr')).toHaveCount(2)
 })

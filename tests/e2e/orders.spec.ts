@@ -102,7 +102,7 @@ test('an online order is paid when it is written down', async ({ page }, testInf
 
   await page.goto('/')
   await page.getByText('pesanan belum dikirim').click()
-  await expect(page.getByRole('list', { name: 'Pesanan' })).toContainText(
+  await expect(page.getByRole('table', { name: 'Pesanan' })).toContainText(
     'Pembeli Contoh',
   )
 })

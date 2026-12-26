@@ -12,6 +12,7 @@ import { RetryPage } from '@/shared/retry-message'
 import { Button } from '@/shared/ui/button'
 import { listStaff, type StaffFilter, type StaffListRow } from './staff-requests'
 import { describeRoles, StaffStatus, staffName, toOptions } from './staff-status'
+import { staffTable } from './staff-table'
 import { useStores } from './use-stores'
 
 export function StaffPage() {
@@ -50,6 +51,7 @@ export function StaffPage() {
       queryKey={['staff', 'list', brand.id]}
       loadPage={(page) => listStaff(client, brand.id, page)}
       empty={messages.staff.empty}
+      table={staffTable}
     >
       {(staff) => <StaffRow staff={staff} />}
     </ListScreen>

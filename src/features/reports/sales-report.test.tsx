@@ -1,6 +1,9 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, expect, it, vi } from 'vitest'
 import { modelId, openReport, placeId, reportRow } from '../../../tests/fake-report'
+import { showCards } from '../../../tests/show-cards'
+
+beforeEach(showCards)
 
 const sold = { documents: 2, quantity: 3, gross: 610_000, discount: 10_000 }
 const sales = {

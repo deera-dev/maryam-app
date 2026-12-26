@@ -79,6 +79,7 @@ export const defectTable: ListTable<FinishingDefect, DefectSort> = {
       label: messages.supplyUsage.recordedBy,
       text: ({ recorded_by_name }) => recorded_by_name,
     },
+    { id: 'note', label: messages.purchase.noteShort, text: ({ note }) => note },
     {
       id: 'void-reason',
       label: messages.payAdjustment.voidReason,

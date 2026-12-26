@@ -1,8 +1,12 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import { act } from 'react'
-import { expect, it, vi } from 'vitest'
+import { beforeEach, expect, it, vi } from 'vitest'
 import { fakeStaffScreen, sampleStaff } from '../../../tests/fake-staff'
 import { openApp } from '../../../tests/fake-supabase'
+import { showCards } from '../../../tests/show-cards'
+import { tableShown } from '../../../tests/table-shown'
+
+beforeEach(showCards)
 
 const people = () => [
   sampleStaff({ id: 'newcomer', username: 'dewi', status: 'pending', roles: [] }),
@@ -31,6 +35,19 @@ it('opens from the task on the home page and shows who is waiting', async () => 
     'Budi HartonoKasir',
     'sariKeuangan, Jahit dan setor',
   ])
+})
+
+it('opens as a table with the roles and the day someone signed up', async () => {
+  localStorage.clear()
+  fakeStaffScreen(people())
+  openApp('/staff')
+  const { headings, rows } = await tableShown('Staf')
+  expect(headings).toEqual(['Staf', 'Peran', 'Nama pengguna', 'Tanggal daftar'])
+  expect(rows.slice(0, 2).map(({ cells }) => cells)).toEqual([
+    ['', '', '25 Des 2026'],
+    ['Kasir', 'budi', '25 Des 2026'],
+  ])
+  expect(rows[0]?.name).toContain('dewiMenunggu')
 })
 
 it('searches a moment after typing stops and keeps the words in the address', async () => {

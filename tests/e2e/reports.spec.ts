@@ -106,10 +106,10 @@ test('finance sees where the work and the money are', async ({ page }, testInfo)
   await page.getByLabel('Untuk apa').selectOption('Listrik dan air')
   await page.getByLabel('Dibayar dari').selectOption('Rekening contoh')
   await page.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByRole('list', { name: 'Kas', exact: true })).toBeVisible()
+  await expect(page.getByRole('table', { name: 'Kas', exact: true })).toBeVisible()
 
   await page.goto('/reports/production')
-  await expect(page.getByRole('link', { name: /^Di finishing/ })).toContainText('10')
+  await expect(page.getByRole('row', { name: /^Di finishing/ })).toContainText('10')
   await expectToFit(page, testInfo, 'report-production')
   await page.getByRole('link', { name: /^Di finishing/ }).click()
   await expect(page.getByRole('link', { name: /W-001-WLF/ })).toBeVisible()
@@ -152,7 +152,7 @@ test('materials and rejects open to their models, and an owner has key numbers',
   `)
 
   await page.goto('/reports/materials?period=all')
-  await expect(page.getByRole('link', { name: /^Wolfis/ })).toContainText('100.000')
+  await expect(page.getByRole('row', { name: /^Wolfis/ })).toContainText('100.000')
   await expectToFit(page, testInfo, 'report-materials')
 
   await page.goto('/reports/rejects?by=reason&period=all')

@@ -44,7 +44,7 @@ it('filters and sorts one of two lists on a page', async () => {
   const server = openScan()
   const user = openApp('/sewing/scan')
   await screen.findByRole('list', { name: 'Menunggu diperiksa' })
-  await screen.findByRole('list', { name: 'Setoran hari ini' })
+  await screen.findByRole('table', { name: 'Setoran hari ini' })
   await user.click(screen.getByRole('button', { name: 'Urutkan: Setor terlama' }))
   await user.click(await screen.findByRole('button', { name: 'Pcs terbanyak' }))
   await waitFor(() =>
@@ -76,8 +76,6 @@ it('filters and sorts one of two lists on a page', async () => {
 
 it('sorts a list inside a page from the heading of its table', async () => {
   const { server, user } = openSewing('/sewing/one')
-  await screen.findByRole('list', { name: 'Kartu jahit' })
-  await user.click(screen.getByRole('button', { name: 'Tabel' }))
   const { rows } = await tableShown('Kartu jahit')
   expect(rows[0]?.name).toContain('KJ-2612-0001')
   const expectSort = (sort: string) =>

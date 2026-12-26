@@ -7,7 +7,7 @@ test('an admin adds a worker with an account', async ({ page }, testInfo) => {
   await page.goto('/workers')
   await expect(page.getByText(/Belum ada pekerja/)).toBeVisible()
   await expectToFit(page, testInfo, 'worker-empty')
-  const workers = page.getByRole('list', { name: 'Pekerja' }).getByRole('listitem')
+  const workers = page.getByRole('table', { name: 'Pekerja' }).locator('tbody tr')
   for (const [code, name] of [
     ['29', 'Dodi Contoh'],
     ['30', 'Dodit Contoh'],
@@ -102,8 +102,8 @@ test('an admin makes sewing cards, prints them and takes one back', async ({
   await page.getByRole('button', { name: '29 · Dodi Contoh' }).click()
   await expectToFit(page, testInfo, 'hand-in')
   await page.getByRole('button', { name: 'Catat setor' }).click()
-  const handedIn = page.getByRole('list', { name: 'Setoran hari ini' })
-  await expect(handedIn.getByRole('listitem')).toHaveCount(1)
+  const handedIn = page.getByRole('table', { name: 'Setoran hari ini' })
+  await expect(handedIn.locator('tbody tr')).toHaveCount(1)
   await expectToFit(page, testInfo, 'scan-lists')
   await page.getByRole('button', { name: 'Urutkan: Setor terlama' }).click()
   await page.getByRole('button', { name: 'Pcs terbanyak' }).click()
@@ -132,18 +132,15 @@ test('an admin makes sewing cards, prints them and takes one back', async ({
   await search.fill('zzz')
   await expect(page.getByText('Tidak ada yang cocok')).toBeVisible()
   await search.fill('dodi')
-  await page.getByRole('button', { name: 'Tabel' }).click()
   await expect(
     page.getByRole('table', { name: 'Potongan barang rusak' }).getByRole('row'),
   ).toHaveCount(2)
-  await expectToFit(page, testInfo, 'deductions-table')
-  await page.getByRole('button', { name: 'Daftar', exact: true }).click()
   await page.goto('/settings/reject-reasons')
   await expect(page.getByRole('link', { name: /Jahitan miring/ })).toBeVisible()
   await expectToFit(page, testInfo, 'reject-reasons')
   await page.goto('/sewing-cards')
   await expect(
-    page.getByRole('list', { name: 'Kartu jahit' }).getByRole('listitem'),
+    page.getByRole('table', { name: 'Kartu jahit' }).locator('tbody tr'),
   ).toHaveCount(2)
   await expectToFit(page, testInfo, 'sewing-cards')
 })

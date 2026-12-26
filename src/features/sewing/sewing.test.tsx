@@ -1,7 +1,10 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it, vi } from 'vitest'
+import { beforeEach, expect, it, vi } from 'vitest'
 import { namesShown } from '../../../tests/fake-masters'
 import { modelToSew, openSewing as open } from '../../../tests/fake-sewing'
+import { showCards } from '../../../tests/show-cards'
+
+beforeEach(showCards)
 
 const save = () => screen.getByRole('button', { name: 'Simpan' })
 

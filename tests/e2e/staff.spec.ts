@@ -10,7 +10,7 @@ import {
 } from './accounts-helpers'
 
 function rows(page: Page) {
-  return page.getByRole('list', { name: 'Staf' }).getByRole('link')
+  return page.getByRole('table', { name: 'Staf' }).locator('tbody tr')
 }
 
 async function openStaff(page: Page, username: string) {
@@ -33,7 +33,7 @@ test('an owner approves someone who signed up, who then starts working', async (
   await expectToFit(page, testInfo, 'staff-list')
 
   await openStaff(page, newcomer)
-  await rows(page).first().click()
+  await rows(page).first().getByRole('link').click()
   await expectHeading(page, newcomer)
   await page.locator('label', { hasText: /^Kasir$/ }).click()
   await page.getByText('Toko 1', { exact: true }).click()
@@ -88,7 +88,7 @@ test('a closed account cannot be used until it is opened again', async ({
   await signOut(page)
   await signInAsStaff(page, 'admin')
   await openStaff(page, username)
-  await rows(page).first().click()
+  await rows(page).first().getByRole('link').click()
   await expect(page.getByText('Menunggu disetujui owner.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Tolak' })).toBeHidden()
   await expectToFit(page, testInfo, 'staff-admin-view')
@@ -96,7 +96,7 @@ test('a closed account cannot be used until it is opened again', async ({
 
   await signInAsStaff(page, 'owner')
   await openStaff(page, username)
-  await rows(page).first().click()
+  await rows(page).first().getByRole('link').click()
   await page.getByRole('button', { name: 'Tolak' }).click()
   await expectToFit(page, testInfo, 'staff-refuse')
   await page.getByRole('dialog').getByRole('button', { name: 'Tolak' }).click()

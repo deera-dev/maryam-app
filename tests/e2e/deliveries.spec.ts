@@ -22,7 +22,7 @@ test('goods go from the warehouse to a store, one of them missing', async ({
   await page.getByLabel('Kode model, baris 1').press('Enter')
   await page.getByLabel('Midi, baris 1').fill('5')
   await page.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByRole('list', { name: 'Stok awal' })).toContainText('5')
+  await expect(page.getByRole('table', { name: 'Stok awal' })).toContainText('5')
 
   await page.goto('/deliveries')
   await expect(page.getByText('Belum ada surat jalan.')).toBeVisible()
@@ -55,7 +55,7 @@ test('goods go from the warehouse to a store, one of them missing', async ({
 
   await page.goto('/')
   await page.getByText('surat jalan ada selisihnya').click()
-  await expect(page.getByRole('list', { name: 'Surat jalan' })).toContainText('Toko 1')
+  await expect(page.getByRole('table', { name: 'Surat jalan' })).toContainText('Toko 1')
   await expectToFit(page, testInfo, 'deliveries')
   await page.getByRole('link', { name: /Gudang jadi ke Toko 1/ }).click()
   await page.getByRole('button', { name: 'Masih di Gudang jadi' }).click()

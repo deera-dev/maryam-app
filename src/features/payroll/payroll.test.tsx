@@ -1,8 +1,11 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { messages } from '@/shared/messages'
 import { openPayroll } from '../../../tests/fake-payroll'
+import { showCards } from '../../../tests/show-cards'
 import { thisPayday } from './payday'
+
+beforeEach(showCards)
 
 const payday = thisPayday()
 

@@ -87,11 +87,11 @@ test('an admin records a cut and its supplies, sees the cost, then voids it', as
   await page.getByRole('button', { name: 'Simpan' }).click()
   await expect(page.getByText('Rp 78.000', { exact: true })).toBeVisible()
   await page.goto('/products/costs')
-  await expect(page.getByRole('link', { name: /W-001-WLF/ })).toContainText('Sementara')
+  await expect(page.getByRole('row', { name: /W-001-WLF/ })).toContainText('Sementara')
   await expectToFit(page, testInfo, 'product-costs')
 
   await page.goto('/supplies')
-  await page.getByRole('list', { name: 'Alat' }).getByRole('link').click()
+  await page.getByRole('table', { name: 'Alat' }).getByRole('link').click()
   await expect(page.getByText('Sisa 80 roll')).toBeVisible()
   await page.getByRole('tab', { name: 'Pakai' }).click()
   await expect(page.getByRole('link', { name: /W-001-WLF/ })).toBeVisible()
