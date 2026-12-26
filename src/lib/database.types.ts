@@ -5495,6 +5495,35 @@ export type Database = {
           voided_by_name: string
         }[]
       }
+      get_payable_payment: {
+        Args: { payable_payment_id: string }
+        Returns: {
+          amount: number
+          can_void: boolean
+          cash_account_name: string
+          created_at: string
+          created_by_name: string
+          document_number: string
+          id: string
+          items: Json
+          note: string
+          own_void_until: string
+          paid_on: string
+          supplier_id: string
+          supplier_name: string
+          void_reason: string
+          voided_at: string
+          voided_by_name: string
+        }[]
+      }
+      get_payable_totals: {
+        Args: { brand_id: string }
+        Returns: {
+          due_soon: number
+          late: number
+          remaining: number
+        }[]
+      }
       get_price_list: { Args: { brand_id: string }; Returns: Json }
       get_product: {
         Args: { product_model_id: string }
@@ -5588,6 +5617,18 @@ export type Database = {
           void_reason: string
           voided_at: string
           voided_by_name: string
+        }[]
+      }
+      get_purchase_debt: {
+        Args: { purchase_id: string }
+        Returns: {
+          amount: number
+          due_date: string
+          id: string
+          paid: number
+          payments: Json
+          remaining: number
+          supplier_id: string
         }[]
       }
       get_salary_month: {
@@ -6322,6 +6363,32 @@ export type Database = {
           quantity: number
           title: string
           unit_wage: number
+        }[]
+      }
+      list_payables: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          due_from?: string
+          due_until?: string
+          only_statuses?: Database['public']['Enums']['payable_status'][]
+          only_supplier_ids?: string[]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['payable_sort']
+        }
+        Returns: {
+          amount: number
+          document_number: string
+          due_date: string
+          id: string
+          incurred_on: string
+          paid: number
+          purchase_id: string
+          remaining: number
+          supplier_id: string
+          supplier_name: string
+          voided_at: string
         }[]
       }
       list_payroll: {
@@ -7374,6 +7441,19 @@ export type Database = {
         }
         Returns: undefined
       }
+      record_payable_payment: {
+        Args: {
+          brand_id: string
+          cash_account_id: string
+          draft_id?: string
+          editing_key?: string
+          items: Json
+          note?: string
+          paid_on: string
+          supplier_id: string
+        }
+        Returns: string
+      }
       record_salary_adjustment: {
         Args: {
           amount: number
@@ -7957,6 +8037,10 @@ export type Database = {
         Args: { pay_adjustment_id: string; reason: string }
         Returns: undefined
       }
+      void_payable_payment: {
+        Args: { payable_payment_id: string; reason: string }
+        Returns: undefined
+      }
       void_purchase: { Args: { purchase_id: string; reason: string }; Returns: undefined }
       void_salary_adjustment: {
         Args: { reason: string; salary_adjustment_id: string }
@@ -8051,6 +8135,8 @@ export type Database = {
       pay_direction: 'addition' | 'deduction'
       pay_item_kind: 'card' | 'addition' | 'deduction' | 'defect' | 'advance'
       pay_line_status: 'open' | 'unpaid' | 'paid' | 'voided'
+      payable_sort: 'due' | 'remaining' | 'newest'
+      payable_status: 'due_soon' | 'late' | 'not_due' | 'paid' | 'voided'
       payment_account_kind: 'bank' | 'e_wallet'
       payroll_sort: 'name' | 'code' | 'transfer' | 'pieces'
       printed_paper: 'sewing_card' | 'work_order_card' | 'production_receipt'
@@ -8337,6 +8423,8 @@ export const Constants = {
       pay_direction: ['addition', 'deduction'],
       pay_item_kind: ['card', 'addition', 'deduction', 'defect', 'advance'],
       pay_line_status: ['open', 'unpaid', 'paid', 'voided'],
+      payable_sort: ['due', 'remaining', 'newest'],
+      payable_status: ['due_soon', 'late', 'not_due', 'paid', 'voided'],
       payment_account_kind: ['bank', 'e_wallet'],
       payroll_sort: ['name', 'code', 'transfer', 'pieces'],
       printed_paper: ['sewing_card', 'work_order_card', 'production_receipt'],

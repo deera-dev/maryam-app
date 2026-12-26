@@ -27,6 +27,7 @@ const roleShortcuts: Record<StaffRole, PageId[]> = {
   finance: [
     'cash',
     'recordCash',
+    'debts',
     'salaries',
     'cashBalances',
     'fabricLots',

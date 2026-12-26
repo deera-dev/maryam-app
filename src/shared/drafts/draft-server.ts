@@ -45,6 +45,7 @@ export type FormName =
   | 'cash_category'
   | 'cash_entry'
   | 'cash_transfer'
+  | 'payable_payment'
   | 'opening_balances'
 export type DraftContent = Record<string, string>
 export type DraftTarget = {

@@ -14,6 +14,12 @@ export const financePages = {
     icon: 'coins',
     roles: 'money',
   },
+  debts: {
+    to: '/finance/debts',
+    name: messages.debt.title,
+    icon: 'shop',
+    roles: 'money',
+  },
   cashTransfers: {
     to: '/finance/transfers',
     name: messages.cashTransfer.title,
@@ -29,6 +35,12 @@ export const financePages = {
   recordCash: {
     to: '/finance/entries/new',
     name: messages.cashEntry.title,
+    icon: 'moneyOut',
+    roles: 'money',
+  },
+  payDebt: {
+    to: '/finance/debts/pay',
+    name: messages.debt.payTitle,
     icon: 'moneyOut',
     roles: 'money',
   },

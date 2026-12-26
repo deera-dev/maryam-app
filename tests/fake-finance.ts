@@ -70,7 +70,7 @@ const movements = [
     balance: 1_100_000,
     category_name: 'Uang masuk lain',
     document_number: 'XX-1',
-    source_type: 'payable_payment',
+    source_type: 'unheard_of',
     record_id: 'later',
     is_reversal: true,
   }),

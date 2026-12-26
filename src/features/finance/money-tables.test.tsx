@@ -1,8 +1,19 @@
 import { expect, it } from 'vitest'
+import { openDebts } from '../../../tests/fake-debts'
 import { openFinance } from '../../../tests/fake-finance'
 import { tableShown } from '../../../tests/table-shown'
 
 const lists: [string, () => unknown, Record<string, string>][] = [
+  [
+    'Tempo supplier',
+    () => openDebts('/finance/debts'),
+    {
+      'Jatuh tempo': '15 Jan 2020',
+      'Total (Rp)': '500.000',
+      'Dibayar (Rp)': '200.000',
+      'Sisa (Rp)': '300.000',
+    },
+  ],
   [
     'Kas',
     () => openFinance('/finance'),
