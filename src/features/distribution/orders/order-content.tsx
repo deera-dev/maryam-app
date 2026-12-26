@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
+import { CustomerLink } from '@/shared/customers/customer-link'
 import { messages } from '@/shared/messages'
 import { VoidRecord } from '@/shared/records/void-record'
 import { Button } from '@/shared/ui/button'
@@ -42,6 +43,7 @@ export function OrderContent({ order }: { order: Order }) {
       <OrderReturns returns={order.returns} />
       <OrderPayments order={order} />
       <OrderFacts order={order} />
+      <CustomerLink table="sales_orders" documentId={order.id} />
       <OrderStamps order={order} />
       <div className="flex flex-wrap items-start gap-3">
         {order.can_change && order.status === 'new' ? (

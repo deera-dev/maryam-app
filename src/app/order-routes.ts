@@ -91,6 +91,32 @@ export const orderRoutes = [
       'ResellerPage',
     ),
   }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/customers',
+    validateSearch: readListSearch,
+    component: lazyPage(
+      () => import('@/features/customers/customers-page'),
+      'CustomersPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/customers/new',
+    validateSearch: readDraftSearch,
+    component: lazyPage(
+      () => import('@/features/customers/new-customer-page'),
+      'NewCustomerPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/customers/$customerId',
+    component: lazyPage(
+      () => import('@/features/customers/customer-page'),
+      'CustomerPage',
+    ),
+  }),
 ] as const
 
 export const printOrderRoute = createRoute({

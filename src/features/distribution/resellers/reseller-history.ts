@@ -17,6 +17,7 @@ export const resellerHistory: HistoryTables = {
         label: texts.debtLimit,
         show: (value) => formatRupiah(Number(value)),
       },
+      customer_id: { label: messages.customer.listedAs },
     },
   },
 }

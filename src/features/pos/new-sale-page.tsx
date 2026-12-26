@@ -19,7 +19,9 @@ const texts = messages.sale
 const labels = {
   location_id: texts.store,
   lines: messages.selling.picked,
+  customer_id: messages.customer.one,
   customer_name: texts.customer,
+  customer_phone: messages.customer.phone,
   discount_kind: texts.discountKind,
   discount: texts.discount,
   payment_method: texts.payment,
@@ -70,7 +72,9 @@ function SaleForm({ draftId, stores }: SaleFormProps) {
       load={async () => ({
         location_id: stores.likelyStore,
         lines: '[]',
+        customer_id: '',
         customer_name: '',
+        customer_phone: '',
         discount_kind: 'amount',
         discount: '',
         payment_method: 'cash',

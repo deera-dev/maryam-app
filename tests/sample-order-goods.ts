@@ -1,6 +1,7 @@
 export const reseller = {
   id: 'dewi',
   name: 'Bu Dewi',
+  customer_id: 'dewi-person',
   region: 'Contoh Timur',
   phone: '0812000',
   address: 'Jalan Contoh 1',

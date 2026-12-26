@@ -13,6 +13,7 @@ import { ResellerDebt } from './reseller-debt'
 import { ResellerForm } from './reseller-form'
 import { resellerHistory } from './reseller-history'
 import { ResellerOrders } from './reseller-orders'
+import { ResellerPurchases } from './reseller-purchases'
 import { archiveReseller, getReseller } from './reseller-requests'
 
 const texts = messages.reseller
@@ -44,14 +45,17 @@ export function ResellerPage() {
           label: messages.order.title,
           content: (
             <div className="flex flex-col gap-4">
-              {isKeeper ? (
-                <Button asChild className="self-start">
-                  <Link to="/orders/new" search={{ reseller: resellerId }}>
-                    <Plus aria-hidden className="size-5" />
-                    {messages.order.add}
-                  </Link>
-                </Button>
-              ) : null}
+              <div className="flex flex-wrap gap-3">
+                {isKeeper ? (
+                  <Button asChild>
+                    <Link to="/orders/new" search={{ reseller: resellerId }}>
+                      <Plus aria-hidden className="size-5" />
+                      {messages.order.add}
+                    </Link>
+                  </Button>
+                ) : null}
+                <ResellerPurchases resellerId={resellerId} />
+              </div>
               <ResellerOrders resellerId={resellerId} />
             </div>
           ),

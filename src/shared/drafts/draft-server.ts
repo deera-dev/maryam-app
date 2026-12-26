@@ -55,6 +55,7 @@ export type FormName =
   | 'sales_order'
   | 'order_return'
   | 'reseller'
+  | 'customer'
   | 'cash_category'
   | 'cash_entry'
   | 'cash_transfer'

@@ -2,13 +2,13 @@ import { useId } from 'react'
 import { z } from 'zod'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
+import { useRegions } from '@/shared/customers/use-regions'
 import { DraftForm } from '@/shared/drafts/draft-form'
 import { optionalPhone, requiredText } from '@/shared/form-rules'
 import { messages } from '@/shared/messages'
 import { FormField } from '@/shared/ui/form-field'
 import { TextAreaField } from '@/shared/ui/text-area-field'
 import { getReseller, saveReseller } from './reseller-requests'
-import { useRegions } from './use-regions'
 
 const texts = messages.reseller
 
@@ -52,7 +52,14 @@ export function ResellerForm({ resellerId, draftId, onSaved }: ResellerFormProps
         phone: texts.phone,
         address: texts.address,
       }}
-      duplicate={{ field: 'name', message: texts.duplicate }}
+      duplicate={[
+        {
+          field: 'phone',
+          message: messages.customer.duplicate,
+          constraint: 'customers_brand_id_phone_key',
+        },
+        { field: 'name', message: texts.duplicate },
+      ]}
       load={load}
       save={(values, draft) =>
         saveReseller(

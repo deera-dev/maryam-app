@@ -31,6 +31,7 @@ const recordKeys = [
   'purchases',
   'sales_orders',
   'resellers',
+  'customers',
   'stock',
   'sales',
   'problem_reports',

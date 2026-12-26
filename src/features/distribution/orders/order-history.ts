@@ -18,6 +18,7 @@ export const orderHistory: HistoryTables = {
         show: (kind) => texts.kinds[kind === 'online' ? 'online' : 'regional'],
       },
       customer_name: { label: texts.customer },
+      customer_id: { label: messages.customer.listedAs },
       region: { label: messages.reseller.region },
       phone: { label: texts.phone },
       address: { label: texts.address },

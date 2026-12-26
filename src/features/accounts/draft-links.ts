@@ -61,6 +61,10 @@ export const draftLinks: Record<
     resellerId
       ? { to: '/resellers/$resellerId', params: { resellerId } }
       : { to: '/resellers/new', search: { draft: id } },
+  customer: (id, customerId) =>
+    customerId
+      ? { to: '/customers/$customerId', params: { customerId } }
+      : { to: '/customers/new', search: { draft: id } },
   receive_delivery: (_, deliveryId) => ({
     to: '/deliveries/$deliveryId/receive',
     params: { deliveryId: deliveryId ?? '' },

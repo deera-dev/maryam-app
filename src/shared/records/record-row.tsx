@@ -17,6 +17,7 @@ type RecordRowProps = {
   badge?: ReactNode
   code?: string
   amount?: { value: string; unit: string }
+  isLink?: boolean
 }
 
 export function RecordRow({
@@ -26,6 +27,7 @@ export function RecordRow({
   badge,
   code,
   amount,
+  isLink = true,
 }: RecordRowProps) {
   return (
     <>
@@ -49,9 +51,10 @@ export function RecordRow({
           <span className="title text-2xl">{amount.value}</span>
           <span className="text-muted-foreground">{amount.unit}</span>
         </span>
-      ) : (
+      ) : null}
+      {isLink && !amount ? (
         <ChevronRight aria-hidden className="size-5 shrink-0 text-muted-foreground" />
-      )}
+      ) : null}
     </>
   )
 }

@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
-import { listRegions } from './reseller-requests'
+import { listRegions } from './customer-requests'
 
 export function useRegions() {
   const client = useClient()

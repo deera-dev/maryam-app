@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { requiredChoice } from '@/shared/form-rules'
+import { optionalPhone, requiredChoice } from '@/shared/form-rules'
 import { messages } from '@/shared/messages'
 import {
   linesWorth,
@@ -28,11 +28,16 @@ export function addUpSale({ lines, discount_kind, discount, cash_received }: Typ
   }
 }
 
+export const isPhoneNumber = (typed: string) =>
+  typed.trim() !== '' && optionalPhone.safeParse(typed).success
+
 export const saleRules = z
   .object({
     location_id: requiredChoice,
     lines: soldLinesField,
+    customer_id: z.string(),
     customer_name: z.string().trim().max(100, messages.check.tooLong),
+    customer_phone: optionalPhone,
     discount_kind: z.string().pipe(z.enum(discountKinds)),
     discount: z.string(),
     payment_method: z.string().pipe(z.enum(paymentMethods)),
@@ -60,7 +65,7 @@ export const saleRules = z
     return {
       location_id: sale.location_id,
       lines: toLineArgs(sale.lines),
-      customer_name: sale.customer_name,
+      ...readBuyer(sale),
       payment_method: sale.payment_method,
       discount,
       ...(isCash && sale.cash_received !== ''
@@ -68,6 +73,16 @@ export const saleRules = z
         : {}),
     }
   })
+
+type TypedBuyer = Record<'customer_id' | 'customer_name' | 'customer_phone', string>
+
+function readBuyer({ customer_id, customer_name, customer_phone }: TypedBuyer) {
+  if (customer_id !== '') return { customer_id, customer_name }
+  if (customer_phone === '' && isPhoneNumber(customer_name)) {
+    return { customer_name: '', customer_phone: customer_name }
+  }
+  return { customer_name, ...(customer_phone === '' ? {} : { customer_phone }) }
+}
 
 export type SaleInput = z.input<typeof saleRules>
 export type SaleOutput = z.output<typeof saleRules>

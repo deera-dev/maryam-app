@@ -1,4 +1,5 @@
 import type { StaffBrand } from '@/shared/current-staff'
+import { buyerAnswers } from './fake-buyers'
 import { choiceAnswers } from './fake-choices'
 import { fakeMasters } from './fake-masters'
 import { openApp } from './fake-supabase'
@@ -19,6 +20,8 @@ export function openSales(
   const returned = sampleReturn()
   Object.assign(server.state.answers, {
     ...choiceAnswers,
+    ...buyerAnswers(false),
+    'GET /rest/v1/sales': () => [[{ customer_id: 'ani' }]],
     'GET /rest/v1/sizes': () => [[{ id: 'midi', name: 'Midi' }]],
     'GET /rest/v1/locations': (_body: never, query: URLSearchParams) => [
       [sampleStore('store', 'Toko 1'), sampleStore('other', 'Toko 2')].filter(

@@ -1,4 +1,5 @@
 import type { StaffRole } from '@/shared/current-staff'
+import { buyerAnswers } from './fake-buyers'
 import { fakeOrderReturns, orderedLines, orderReturnSummary } from './fake-order-returns'
 import { openStock } from './fake-stock'
 import { orderedModels, reseller, sellableItems } from './sample-order-goods'
@@ -111,12 +112,14 @@ export function openOrders(
     return [null, 204]
   }
   Object.assign(opened.server.state.answers, fakeOrderReturns(paid > 0), {
+    ...buyerAnswers(true),
     'GET /rest/v1/brand_settings': () => [
       { address: 'Blok F', whatsapp_number: '62812', document_footer: 'Terima kasih' },
     ],
     'GET /rest/v1/cash_accounts': () => [
       [{ id: 'drawer', name: 'Laci depan', archived_at: null }],
     ],
+    'GET /rest/v1/sales_orders': () => [[{ customer_id: 'dewi-person' }]],
     'GET /rest/v1/resellers': () => [[reseller]],
     'POST /rest/v1/rpc/list_reseller_regions': () => [['Contoh Timur', 'Contoh Barat']],
     'POST /rest/v1/rpc/list_resellers': () => [[reseller]],

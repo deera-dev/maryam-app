@@ -106,6 +106,10 @@ export const recordPlaces: Record<SearchKind, RecordPlace> = {
     icon: 'people',
     link: (resellerId) => ({ to: '/resellers/$resellerId', params: { resellerId } }),
   },
+  customer: {
+    icon: 'people',
+    link: (customerId) => ({ to: '/customers/$customerId', params: { customerId } }),
+  },
   delivery_note: {
     icon: 'box',
     link: (deliveryId) => ({ to: '/deliveries/$deliveryId', params: { deliveryId } }),
