@@ -21,6 +21,11 @@ const brandPlace: Place = {
   title: messages.brandSettings.title,
   page: { to: '/settings/brand' },
 }
+const openingPlace: Place = {
+  kind: 'supply_opening',
+  title: messages.purchase.sources.opening,
+}
+const oldDebtPlace: Place = { kind: 'opening_payable' }
 const salaryPlace: Place = { kind: 'staff_salary', key: 'salary_staff_id' }
 
 const places: Record<string, Place> = {
@@ -168,6 +173,10 @@ function joinWith(mark: string, words: (string | null | false | undefined)[]) {
 
 function placeFor(entry: SavedEntry): Place {
   const place = places[entry.source_table] ?? { title: messages.historyList.otherData }
-  if (entry.source_table !== 'cash_advance_movements') return place
-  return entry.salary_staff_id ? salaryPlace : place
+  const { payment, source_type } = { ...entry.first_data, ...entry.after_data }
+  if (entry.source_table === 'purchases' && payment === 'opening') return openingPlace
+  if (entry.source_table === 'payables' && source_type === null) return oldDebtPlace
+  return entry.salary_staff_id && entry.source_table === 'cash_advance_movements'
+    ? salaryPlace
+    : place
 }

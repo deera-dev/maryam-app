@@ -11,7 +11,7 @@ import { RoleOnly } from '@/shared/records/role-only'
 import { formatPieces } from '@/shared/stock/stock-lines'
 import { type ListedCost, listProductCosts } from './cost-requests'
 import { costFile, costTable, nameOfCost } from './cost-table'
-import { CostStatusBadge } from './model-cost'
+import { CostStatusBadge, showUnitCost } from './model-cost'
 
 const texts = messages.productModelCost
 const filters = [
@@ -60,7 +60,7 @@ function CostList() {
 }
 
 function CostRow({ cost }: { cost: ListedCost }) {
-  const { status, pieces, rejected, unit_cost, reject_loss } = cost
+  const { status, pieces, rejected, reject_loss } = cost
   return (
     <Link
       to="/products/$modelId"
@@ -85,9 +85,7 @@ function CostRow({ cost }: { cost: ListedCost }) {
         <CostStatusBadge status={status} />
       </span>
       <span className="flex shrink-0 flex-col items-end leading-tight">
-        <span className="title text-xl">
-          {unit_cost === null ? '-' : formatRupiah(unit_cost)}
-        </span>
+        <span className="title text-xl">{showUnitCost(cost)}</span>
         <span className="text-muted-foreground">{texts.unit}</span>
       </span>
     </Link>

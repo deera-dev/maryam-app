@@ -1450,8 +1450,8 @@ export type Database = {
           id: string
           purchase_id: string
           quantity: number
-          total_price: number
-          unit_price: number
+          total_price: number | null
+          unit_price: number | null
         }
         ComputedFields: never
         Insert: {
@@ -1464,8 +1464,8 @@ export type Database = {
           id?: string
           purchase_id: string
           quantity: number
-          total_price: number
-          unit_price: number
+          total_price?: number | null
+          unit_price?: number | null
         }
         Update: {
           brand_id?: string
@@ -1477,8 +1477,8 @@ export type Database = {
           id?: string
           purchase_id?: string
           quantity?: number
-          total_price?: number
-          unit_price?: number
+          total_price?: number | null
+          unit_price?: number | null
         }
         Relationships: [
           {
@@ -2837,8 +2837,8 @@ export type Database = {
           due_date: string
           id: string
           incurred_on: string
-          source_id: string
-          source_type: Database['public']['Enums']['money_source']
+          source_id: string | null
+          source_type: Database['public']['Enums']['money_source'] | null
           supplier_id: string
           void_reason: string | null
           voided_at: string | null
@@ -2854,8 +2854,8 @@ export type Database = {
           due_date: string
           id?: string
           incurred_on: string
-          source_id: string
-          source_type: Database['public']['Enums']['money_source']
+          source_id?: string | null
+          source_type?: Database['public']['Enums']['money_source'] | null
           supplier_id: string
           void_reason?: string | null
           voided_at?: string | null
@@ -2870,8 +2870,8 @@ export type Database = {
           due_date?: string
           id?: string
           incurred_on?: string
-          source_id?: string
-          source_type?: Database['public']['Enums']['money_source']
+          source_id?: string | null
+          source_type?: Database['public']['Enums']['money_source'] | null
           supplier_id?: string
           void_reason?: string | null
           voided_at?: string | null
@@ -3444,8 +3444,8 @@ export type Database = {
           note: string | null
           payment: Database['public']['Enums']['purchase_payment']
           purchased_on: string
-          supplier_id: string
-          total_price: number
+          supplier_id: string | null
+          total_price: number | null
           void_reason: string | null
           voided_at: string | null
           voided_by: string | null
@@ -3463,8 +3463,8 @@ export type Database = {
           note?: string | null
           payment: Database['public']['Enums']['purchase_payment']
           purchased_on: string
-          supplier_id: string
-          total_price: number
+          supplier_id?: string | null
+          total_price?: number | null
           void_reason?: string | null
           voided_at?: string | null
           voided_by?: string | null
@@ -3481,8 +3481,8 @@ export type Database = {
           note?: string | null
           payment?: Database['public']['Enums']['purchase_payment']
           purchased_on?: string
-          supplier_id?: string
-          total_price?: number
+          supplier_id?: string | null
+          total_price?: number | null
           void_reason?: string | null
           voided_at?: string | null
           voided_by?: string | null
@@ -5649,7 +5649,7 @@ export type Database = {
           purchase_id: string
           quantity: number
           supply_id: string
-          total_price: number
+          total_price: number | null
         }
         ComputedFields: never
         Insert: {
@@ -5660,7 +5660,7 @@ export type Database = {
           purchase_id: string
           quantity: number
           supply_id: string
-          total_price: number
+          total_price?: number | null
         }
         Update: {
           brand_id?: string
@@ -5670,7 +5670,7 @@ export type Database = {
           purchase_id?: string
           quantity?: number
           supply_id?: string
-          total_price?: number
+          total_price?: number | null
         }
         Relationships: [
           {
@@ -6780,6 +6780,7 @@ export type Database = {
         Args: { brand_id: string; fabric_id?: string }
         Returns: {
           total: number
+          unpriced: number
           unused: number
           used: number
         }[]
@@ -6884,6 +6885,28 @@ export type Database = {
           person_name: string
           source_id: string
           summary_day: string
+        }[]
+      }
+      get_opening_payable: {
+        Args: { payable_id: string }
+        Returns: {
+          amount: number
+          can_void: boolean
+          created_at: string
+          created_by_name: string
+          document_number: string
+          due_date: string
+          id: string
+          incurred_on: string
+          own_void_until: string
+          paid: number
+          payments: Json
+          remaining: number
+          supplier_id: string
+          supplier_name: string
+          void_reason: string
+          voided_at: string
+          voided_by_name: string
         }[]
       }
       get_opening_sheet: { Args: { brand_id: string }; Returns: Json }
@@ -7012,6 +7035,7 @@ export type Database = {
           total_cost: number
           typed: Json
           unit_cost: number
+          unpriced: number
         }[]
       }
       get_product_model: {
@@ -7072,6 +7096,7 @@ export type Database = {
       get_purchase: {
         Args: { purchase_id: string }
         Returns: {
+          can_price: boolean
           can_void: boolean
           cash_account_name: string
           created_at: string
@@ -7811,6 +7836,7 @@ export type Database = {
           only_statuses?: Database['public']['Enums']['purchase_status'][]
           only_stock?: Database['public']['Enums']['stock_level'][]
           only_supplier_ids?: string[]
+          only_unpriced?: boolean
           page_size?: number
           purchased_from?: string
           purchased_until?: string
@@ -7822,6 +7848,7 @@ export type Database = {
           colorway_name: string
           fabric_name: string
           id: string
+          is_unpriced: boolean
           payment: Database['public']['Enums']['purchase_payment']
           price_per_unit: number
           purchase_id: string
@@ -8205,6 +8232,31 @@ export type Database = {
           summary_day: string
         }[]
       }
+      list_opening_materials: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          counted_from?: string
+          counted_until?: string
+          kind: Database['public']['Enums']['purchase_kind']
+          only_statuses?: Database['public']['Enums']['purchase_status'][]
+          only_unpriced?: boolean
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['purchase_sort']
+        }
+        Returns: {
+          counted_on: string
+          created_by_name: string
+          document_number: string
+          id: string
+          lines: number
+          names: string
+          total_price: number
+          unpriced: number
+          voided_at: string
+        }[]
+      }
       list_opening_stock: {
         Args: {
           after_id?: string
@@ -8460,6 +8512,7 @@ export type Database = {
           supply_cost: number
           total_cost: number
           unit_cost: number
+          unpriced: number
         }[]
       }
       list_product_models: {
@@ -9083,6 +9136,7 @@ export type Database = {
           only_statuses?: Database['public']['Enums']['purchase_status'][]
           only_supplier_ids?: string[]
           only_supply_id?: string
+          only_unpriced?: boolean
           page_size?: number
           purchased_from?: string
           purchased_until?: string
@@ -9092,6 +9146,7 @@ export type Database = {
         Returns: {
           document_number: string
           id: string
+          is_unpriced: boolean
           payment: Database['public']['Enums']['purchase_payment']
           price_per_unit: number
           purchase_id: string
@@ -9538,6 +9593,29 @@ export type Database = {
         }
         Returns: number
       }
+      record_opening_fabrics: {
+        Args: {
+          brand_id: string
+          counted_on: string
+          draft_id?: string
+          editing_key?: string
+          lines: Json
+          new_fabrics?: Json
+          note?: string
+          purchase_id: string
+        }
+        Returns: string
+      }
+      record_opening_payables: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          lines: Json
+          new_suppliers?: Json
+        }
+        Returns: number
+      }
       record_opening_stock: {
         Args: {
           brand_id: string
@@ -9563,6 +9641,19 @@ export type Database = {
           past_models?: Json
         }
         Returns: undefined
+      }
+      record_opening_supplies: {
+        Args: {
+          brand_id: string
+          counted_on: string
+          draft_id?: string
+          editing_key?: string
+          lines: Json
+          new_supplies?: Json
+          note?: string
+          purchase_id: string
+        }
+        Returns: string
       }
       record_order_payment: {
         Args: {
@@ -9915,6 +10006,15 @@ export type Database = {
           list: Database['public']['Enums']['name_list']
           name: string
           name_id: string
+        }
+        Returns: undefined
+      }
+      save_opening_prices: {
+        Args: {
+          draft_id?: string
+          editing_key?: string
+          prices: Json
+          purchase_id: string
         }
         Returns: undefined
       }
@@ -10369,6 +10469,10 @@ export type Database = {
         Args: { inspection_id: string; reason: string }
         Returns: undefined
       }
+      void_opening_payable: {
+        Args: { payable_id: string; reason: string }
+        Returns: undefined
+      }
       void_opening_stock: {
         Args: { reason: string; stock_opening_id: string }
         Returns: undefined
@@ -10493,6 +10597,8 @@ export type Database = {
         | 'sales_return'
         | 'cash_closing'
         | 'order_return'
+        | 'opening_material'
+        | 'opening_payable'
       fabric_sort: 'code' | 'name' | 'stock' | 'last_purchase'
       fabric_unit: 'yard' | 'panel'
       finishing_batch_status: 'sent' | 'received' | 'voided'
@@ -10581,7 +10687,7 @@ export type Database = {
       product_model_status: 'in_use' | 'archived' | 'voided'
       product_sort: 'newest' | 'oldest' | 'code' | 'quantity'
       purchase_kind: 'fabric' | 'supply'
-      purchase_payment: 'cash' | 'credit'
+      purchase_payment: 'cash' | 'credit' | 'opening'
       purchase_sort: 'newest' | 'oldest' | 'quantity' | 'price'
       purchase_status: 'kept' | 'voided'
       quantity_sort: 'newest' | 'oldest' | 'code' | 'quantity'
@@ -10668,6 +10774,9 @@ export type Database = {
         | 'problem_report'
         | 'order_return'
         | 'customer'
+        | 'fabric_opening'
+        | 'supply_opening'
+        | 'opening_payable'
       search_state: 'in_use' | 'archived' | 'voided' | 'closed'
       sellable_sort: 'best_selling' | 'newest' | 'code'
       sewing_card_sort: 'newest' | 'oldest' | 'model' | 'last_handed_in'
@@ -10913,6 +11022,8 @@ export const Constants = {
         'sales_return',
         'cash_closing',
         'order_return',
+        'opening_material',
+        'opening_payable',
       ],
       fabric_sort: ['code', 'name', 'stock', 'last_purchase'],
       fabric_unit: ['yard', 'panel'],
@@ -10999,7 +11110,7 @@ export const Constants = {
       product_model_status: ['in_use', 'archived', 'voided'],
       product_sort: ['newest', 'oldest', 'code', 'quantity'],
       purchase_kind: ['fabric', 'supply'],
-      purchase_payment: ['cash', 'credit'],
+      purchase_payment: ['cash', 'credit', 'opening'],
       purchase_sort: ['newest', 'oldest', 'quantity', 'price'],
       purchase_status: ['kept', 'voided'],
       quantity_sort: ['newest', 'oldest', 'code', 'quantity'],
@@ -11083,6 +11194,9 @@ export const Constants = {
         'problem_report',
         'order_return',
         'customer',
+        'fabric_opening',
+        'supply_opening',
+        'opening_payable',
       ],
       search_state: ['in_use', 'archived', 'voided', 'closed'],
       sellable_sort: ['best_selling', 'newest', 'code'],

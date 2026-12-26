@@ -32,7 +32,7 @@ export function receiptColumns(fabrics: FabricDirectory, unit: PriceUnit): Entry
     {
       id: 'quantity',
       label: messages.purchase.quantity,
-      headings: ['Qty', 'Jml', 'Yard', 'Panel', 'Meter', 'Banyak'],
+      headings: ['Qty', 'Jml', 'Yard', 'Panel', 'Meter', 'Banyak', 'Sisa', 'Stok'],
       kind: 'quantity',
     },
     {

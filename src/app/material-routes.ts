@@ -100,4 +100,30 @@ export const materialRoutes = [
       'PurchasePage',
     ),
   }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/fabrics/openings',
+    validateSearch: readListSearch,
+    component: lazyPage(
+      () => import('@/features/purchases/openings-page'),
+      'FabricOpeningsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/fabrics/openings/new',
+    validateSearch: readDraftSearch,
+    component: lazyPage(
+      () => import('@/features/fabrics/new-opening-page'),
+      'NewFabricOpeningPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/purchases/$purchaseId/prices',
+    component: lazyPage(
+      () => import('@/features/purchases/opening-prices-page'),
+      'OpeningPricesPage',
+    ),
+  }),
 ] as const

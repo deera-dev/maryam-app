@@ -23,6 +23,7 @@ Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di datab
 - **Alat:** cari nama, kode. Filter jenis, aktif atau arsip, stok menipis. Urutkan nama, sisa paling sedikit, terbaru.
 - **Pembelian alat:** cari nomor, nama alat, supplier. Filter supplier, tanggal, tunai atau tempo. Urutkan tanggal, total.
 - **Pemakaian alat:** cari nama alat, kode model. Filter tanggal. Urutkan tanggal, jumlah, modal.
-- Ketiganya ada di menu Alat: Alat, Pembelian alat, dan Pemakaian alat.
+- **Stok awal alat** (`/supplies/openings`): cari nomor, nama alat. Filter dan urutannya sama dengan stok awal bahan.
+- Semuanya ada di menu Alat.
 
 Selesai kalau pemakaian alat masuk ke modal kode model dan pembelian masuk ke keuangan.

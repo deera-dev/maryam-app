@@ -14,12 +14,12 @@ const sections: Record<SectionId, Section> = {
   },
   fabrics: {
     icon: 'foldedFabric',
-    pages: ['fabrics', 'fabricLots'],
+    pages: ['fabrics', 'fabricLots', 'fabricOpenings'],
     actions: ['receiveFabric'],
   },
   supplies: {
     icon: 'spool',
-    pages: ['supplies', 'supplyPurchases', 'supplyUsages'],
+    pages: ['supplies', 'supplyPurchases', 'supplyUsages', 'supplyOpenings'],
     actions: ['buySupply', 'useSupply'],
   },
   suppliers: { icon: 'shop', pages: ['suppliers'] },

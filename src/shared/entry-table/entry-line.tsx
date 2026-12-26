@@ -5,9 +5,10 @@ import { messages } from '@/shared/messages'
 import type { CellPlace } from './cell-frame'
 import { ChoiceCell } from './choice-cell'
 import type { Choice } from './directory'
-import type { EntryColumn } from './entry-column'
+import { type EntryColumn, isNumberColumn } from './entry-column'
 import type { EntryRow, RowProblem } from './entry-rows'
 import { NumberCell } from './number-cell'
+import { TextCell } from './text-cell'
 
 const texts = messages.entryTable
 
@@ -53,14 +54,14 @@ function EveryLine(props: EntryLineProps) {
     repeated,
     actions,
   } = props
-  const numbers = columns.filter(({ kind }) => kind !== 'choice').length
+  const numbers = columns.filter(isNumberColumn).length
   const number = String(place + 1)
   const first = columns.find(({ id }) => id !== repeated)?.id
 
   return (
     <tr
       className={cn(
-        'group relative grid grid-cols-2 gap-2 border-b px-4 py-4 last:border-b-0 xl:table-row',
+        'group relative grid grid-cols-2 gap-2 border-b px-4 py-4 last:border-b-0 sm:pr-17 xl:table-row',
         numbers > 2 ? 'min-[22rem]:grid-cols-3 sm:grid-cols-6' : 'sm:grid-cols-4',
       )}
     >
@@ -87,15 +88,20 @@ function EveryLine(props: EntryLineProps) {
             if (isHandled) event.preventDefault()
           },
         }
-        return column.kind === 'choice' ? (
-          <ChoiceCell
-            key={id}
-            {...cell}
-            column={column}
-            onChoose={(choice) => actions.choose(place, id, choice)}
-          />
-        ) : (
+        if (column.kind === 'choice') {
+          return (
+            <ChoiceCell
+              key={id}
+              {...cell}
+              column={column}
+              onChoose={(choice) => actions.choose(place, id, choice)}
+            />
+          )
+        }
+        return isNumberColumn(column) ? (
           <NumberCell key={id} {...cell} column={column} />
+        ) : (
+          <TextCell key={id} {...cell} column={column} />
         )
       })}
       <td className="absolute top-5 right-3 xl:static xl:w-14 xl:border-b xl:p-1 xl:align-top xl:group-last:border-b-0">

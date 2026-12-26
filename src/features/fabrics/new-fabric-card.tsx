@@ -12,6 +12,7 @@ type NewFabricCardProps = {
   title: string
   fabric: NewFabric
   problems: FabricProblems
+  asksSupplier?: boolean
   onChange: (changes: Partial<NewFabric>) => void
   onRemove: () => void
 }
@@ -19,6 +20,7 @@ type NewFabricCardProps = {
 export function NewFabricCard(props: NewFabricCardProps) {
   const { title, fabric, problems, onChange, onRemove } = props
   const types = useChoices('fabric_types')
+  const suppliers = useChoices('suppliers')
   const field = (name: 'name' | 'vendor_code' | 'short_code') => ({
     value: fabric[name],
     error: problems[name],
@@ -63,6 +65,17 @@ export function NewFabricCard(props: NewFabricCardProps) {
           hint={texts.vendorCodeHint}
           {...field('vendor_code')}
         />
+        {props.asksSupplier ? (
+          <SelectField
+            label={messages.openingMaterial.supplier}
+            choices={[
+              { value: '', label: messages.openingMaterial.unknownSupplier },
+              ...inUse(suppliers.data, fabric.supplier_id),
+            ]}
+            value={fabric.supplier_id}
+            onChange={({ target }) => onChange({ supplier_id: target.value })}
+          />
+        ) : null}
       </div>
       <Button variant="link" size="inline" className="mt-2" onClick={onRemove}>
         {messages.entryTable.unregister}

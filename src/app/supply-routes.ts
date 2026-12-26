@@ -65,4 +65,22 @@ export const supplyRoutes = [
     path: '/supplies/$supplyId',
     component: lazyPage(() => import('@/features/supplies/supply-page'), 'SupplyPage'),
   }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/supplies/openings',
+    validateSearch: readListSearch,
+    component: lazyPage(
+      () => import('@/features/purchases/openings-page'),
+      'SupplyOpeningsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/supplies/openings/new',
+    validateSearch: readDraftSearch,
+    component: lazyPage(
+      () => import('@/features/supplies/new-opening-page'),
+      'NewSupplyOpeningPage',
+    ),
+  }),
 ] as const

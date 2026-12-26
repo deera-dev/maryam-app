@@ -1,6 +1,6 @@
 import { type ReactNode, useRef } from 'react'
 import { cn } from '@/shared/cn'
-import type { EntryColumn } from './entry-column'
+import { type EntryColumn, isNumberColumn } from './entry-column'
 import { EntryLine } from './entry-line'
 import { type EntryRow, type RowProblems, readRows } from './entry-rows'
 import { focusFirstProblem } from './move-between-cells'
@@ -64,7 +64,7 @@ export function EntryTable(props: EntryTableProps) {
                   scope="col"
                   className={cn(
                     'border-b px-4 py-3 text-left align-bottom leading-tight',
-                    column.kind !== 'choice' && 'text-right',
+                    isNumberColumn(column) && 'text-right',
                   )}
                 >
                   {column.label}

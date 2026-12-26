@@ -37,10 +37,10 @@ export function describeDebt(debt: Debt) {
   ])
 }
 
-export function debtPage({ purchase_id }: Debt) {
+export function debtPage({ id, purchase_id }: Pick<Debt, 'id' | 'purchase_id'>) {
   return purchase_id
-    ? { to: '/purchases/$purchaseId', params: { purchaseId: purchase_id } }
-    : null
+    ? { to: '/purchases/$purchaseId' as const, params: { purchaseId: purchase_id } }
+    : { to: '/finance/debts/$debtId' as const, params: { debtId: id } }
 }
 
 type PayLinkProps = { debtId: string; supplierId: string; label?: string }

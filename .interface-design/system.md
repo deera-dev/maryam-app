@@ -88,7 +88,7 @@ Patokan Denny: aplikasi ini untuk memudahkan dan mempercepat pekerjaan. Tujuh at
 - `file` di `ListScreen` menambah tombol Unduh yang mengambil semua baris sesuai filter jadi CSV.
 - `RecordRows`: daftar di dalam halaman detail, dengan alat yang sama. Dua `RecordRows` boleh ada di satu halaman.
 - `RecordTable`: tampilan tabel dari `ListScreen` dan `RecordRows`, dipasang lewat `table`. Lebar 56 rem ke atas jadi tabel biasa, di bawahnya nama satu baris penuh dan angka 2 sampai 3 kolom. Kalau angkanya cuma satu, angkanya di kanan nama.
-- `EntryTable`: isian banyak baris di dalam `DraftForm` dengan `isWide`. Mulai 1280 px jadi tabel, di bawahnya kartu bertumpuk. `MissingPanel` untuk nama yang belum ada di daftar.
+- `EntryTable`: isian banyak baris di dalam `DraftForm` dengan `isWide`. Mulai 1280 px jadi tabel, di bawahnya kartu bertumpuk. Jenis kolomnya pilihan, angka, teks, dan tanggal (dibaca tanggal dulu, baru bulan). `MissingPanel` untuk nama yang belum ada di daftar.
 - `ChoiceChips`: pilih beberapa dari sedikit pilihan, turun baris kalau tidak muat. `Tabs`: 2 sampai 4 tab pendek.
 - `RecordHistory`: isi tab Riwayat di setiap halaman detail.
 - `LoadingPage` untuk halaman, `Loading` untuk bagian halaman, `RouteProgress` untuk pindah halaman. Semuanya baru terlihat setelah 300 milidetik.

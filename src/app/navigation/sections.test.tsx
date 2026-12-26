@@ -38,6 +38,7 @@ it('keeps the pages of one part together, with its actions as buttons', async ()
     'Alat',
     'Pembelian alat',
     'Pemakaian alat',
+    'Stok awal',
     'Beli alat',
     'Catat pemakaian alat',
   ])
@@ -61,6 +62,7 @@ it('leaves out the links someone may not use', async () => {
     'Alat',
     'Pembelian alat',
     'Pemakaian alat',
+    'Stok awal',
   ])
 })
 

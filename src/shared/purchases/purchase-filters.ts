@@ -11,7 +11,12 @@ export function usePurchaseFilters() {
     payments: {
       id: 'payments' as const,
       label: texts.payment,
-      options: toOptions(texts.payments),
+      options: toOptions(texts.sources),
+    },
+    prices: {
+      id: 'prices' as const,
+      label: messages.openingMaterial.price,
+      options: toOptions(messages.openingMaterial.priceStates),
     },
     suppliers: {
       id: 'suppliers' as const,

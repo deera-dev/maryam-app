@@ -1,53 +1,24 @@
-import { useQuery } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
 import { useMemo, useState } from 'react'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { DraftForm } from '@/shared/drafts/draft-form'
 import { fabricEditors } from '@/shared/fabrics/fabric-names'
-import { Loading } from '@/shared/loading'
 import { messages } from '@/shared/messages'
 import { emptyPurchase, purchaseLabels } from '@/shared/purchases/purchase-rules'
 import { NewRecordPage } from '@/shared/records/new-record-page'
-import { RetryMessage } from '@/shared/retry-message'
-import {
-  buildFabricDirectory,
-  type FabricDirectory,
-  listFabricsWithColors,
-} from './fabric-directory'
+import type { FabricDirectory } from './fabric-directory'
 import { PurchaseTotal } from './purchase-total'
+import { receiptDuplicates, receiptLabels } from './receipt-texts'
 import { ReceiveFields } from './receive-fields'
 import { receiveFabrics } from './receive-requests'
-import { receiveRules } from './receive-rules'
+import { emptyReceipt, readTypedReceipt, receiveRules } from './receive-rules'
+import { WithFabrics } from './with-fabrics'
 
 const texts = messages.receiveFabric
 
-const labels = {
-  ...purchaseLabels,
-  unit: texts.unit,
-  rows: texts.table,
-  new_fabrics: texts.fabric,
-  new_colors: messages.color.title,
-}
-
-const duplicates = [
-  {
-    field: 'new_fabrics' as const,
-    message: messages.fabric.duplicateShortCode,
-    constraint: 'fabrics_short_code_key',
-  },
-  {
-    field: 'new_fabrics' as const,
-    message: messages.fabric.duplicateVendorCode,
-    constraint: 'fabrics_vendor_code_key',
-  },
-  {
-    field: 'rows' as const,
-    message: messages.fabric.duplicateColor,
-    constraint: 'fabric_colorways_code_key',
-  },
-  { field: 'rows' as const, message: messages.purchase.alreadySaved },
-]
+const labels = { ...purchaseLabels, ...receiptLabels, rows: texts.table }
+const duplicates = receiptDuplicates(messages.purchase.alreadySaved)
 
 export function ReceiveFabricPage() {
   return (
@@ -59,33 +30,16 @@ export function ReceiveFabricPage() {
       listTitle={messages.fabricLot.title}
       roles={fabricEditors}
     >
-      {(draftId) => <OpenReceipt draftId={draftId} />}
+      {(draftId) => (
+        <WithFabrics>
+          {(fabrics) => <ReceiveForm draftId={draftId} fabrics={fabrics} />}
+        </WithFabrics>
+      )}
     </NewRecordPage>
   )
 }
 
-type OpenReceiptProps = { draftId: string | undefined }
-
-function OpenReceipt({ draftId }: OpenReceiptProps) {
-  const client = useClient()
-  const { brand } = useCurrentStaff()
-  const fabrics = useQuery({
-    queryKey: ['fabrics', 'with-colors', brand.id],
-    queryFn: () => listFabricsWithColors(client, brand.id),
-  })
-  const directory = useMemo(
-    () => fabrics.data && buildFabricDirectory(fabrics.data),
-    [fabrics.data],
-  )
-  if (directory) return <ReceiveForm draftId={draftId} fabrics={directory} />
-  return fabrics.isError ? (
-    <RetryMessage error={fabrics.error} onRetry={() => fabrics.refetch()} />
-  ) : (
-    <Loading />
-  )
-}
-
-type ReceiveFormProps = OpenReceiptProps & { fabrics: FabricDirectory }
+type ReceiveFormProps = { draftId: string | undefined; fabrics: FabricDirectory }
 
 function ReceiveForm({ draftId, fabrics }: ReceiveFormProps) {
   const client = useClient()
@@ -104,10 +58,7 @@ function ReceiveForm({ draftId, fabrics }: ReceiveFormProps) {
       isWide
       load={async () => ({
         ...emptyPurchase(),
-        unit: 'yard',
-        rows: '',
-        new_fabrics: '',
-        new_colors: '',
+        ...emptyReceipt(),
       })}
       save={(values, draft) =>
         receiveFabrics(
@@ -120,7 +71,9 @@ function ReceiveForm({ draftId, fabrics }: ReceiveFormProps) {
       onSaved={() =>
         navigate({ to: '/purchases/$purchaseId', params: { purchaseId }, replace: true })
       }
-      total={(form) => <PurchaseTotal form={form} fabrics={fabrics} />}
+      total={(form) => (
+        <PurchaseTotal lines={readTypedReceipt(form.watch(), fabrics).lines} />
+      )}
     >
       {(form) => <ReceiveFields form={form} fabrics={fabrics} />}
     </DraftForm>

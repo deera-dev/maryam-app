@@ -15,4 +15,8 @@ export type NumberColumn = ColumnTexts & {
   unit?: (row: EntryRow) => string | undefined
   isClosed?: (row: EntryRow) => boolean
 }
-export type EntryColumn = ChoiceColumn | NumberColumn
+export type TextColumn = ColumnTexts & { kind: 'text' | 'date'; mostLetters?: number }
+export type EntryColumn = ChoiceColumn | NumberColumn | TextColumn
+
+export const isNumberColumn = (column: EntryColumn): column is NumberColumn =>
+  column.kind === 'quantity' || column.kind === 'pieces' || column.kind === 'money'
