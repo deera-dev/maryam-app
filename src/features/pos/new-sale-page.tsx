@@ -1,17 +1,21 @@
-import { useNavigate } from '@tanstack/react-router'
+import { useNavigate, useRouter } from '@tanstack/react-router'
 import { useState } from 'react'
+import { toast } from 'sonner'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { DraftForm } from '@/shared/drafts/draft-form'
+import { goBack } from '@/shared/drafts/use-after-save'
 import { messages } from '@/shared/messages'
 import { NewRecordPage } from '@/shared/records/new-record-page'
+import { pickedToast } from '@/shared/selling/sellable-catalog'
 import { ConnectReceiptPrinter } from './connect-receipt-printer'
 import { SaleFields } from './sale-fields'
 import { recordSale } from './sale-requests'
 import { saleStaff } from './sale-roles'
-import { saleRules } from './sale-rules'
+import { addUpPaid, type PaidSale, saleRules } from './sale-rules'
 import { SellingBar } from './selling-bar'
 import { SellingStores, type Stores } from './selling-stores'
+import { useCart } from './use-cart'
 import { usePrintAfterSale } from './use-print-after-sale'
 
 const texts = messages.sale
@@ -58,9 +62,20 @@ type SaleFormProps = {
 function SaleForm({ draftId, stores }: SaleFormProps) {
   const client = useClient()
   const navigate = useNavigate()
+  const router = useRouter()
+  const cart = useCart()
   const printAfterSale = usePrintAfterSale()
   const { brand } = useCurrentStaff()
-  const [saleId] = useState(() => crypto.randomUUID())
+  const [saleId, setSaleId] = useState(() => crypto.randomUUID())
+  const [lastSale, setLastSale] = useState<PaidSale>()
+
+  async function startNext() {
+    toast.dismiss(pickedToast)
+    void printAfterSale(saleId)
+    setSaleId(crypto.randomUUID())
+    if (cart.isOpen) await goBack(router)
+    if (draftId) await navigate({ to: '/sales/new', replace: true })
+  }
 
   return (
     <DraftForm
@@ -70,7 +85,7 @@ function SaleForm({ draftId, stores }: SaleFormProps) {
       labels={labels}
       isWide
       load={async () => ({
-        location_id: stores.likelyStore,
+        location_id: lastSale?.storeId ?? stores.likelyStore,
         lines: '[]',
         customer_id: '',
         customer_name: '',
@@ -87,14 +102,12 @@ function SaleForm({ draftId, stores }: SaleFormProps) {
           draft,
         )
         stores.keepStore(values.location_id)
+        setLastSale({ id: saleId, ...addUpPaid(values) })
       }}
-      onSaved={() => {
-        void printAfterSale(saleId)
-        return navigate({ to: '/sales/$saleId', params: { saleId }, replace: true })
-      }}
+      onSaved={startNext}
       bar={(form, pending) => <SellingBar form={form} pending={pending} />}
     >
-      {(form) => <SaleFields form={form} stores={stores.choices} />}
+      {(form) => <SaleFields form={form} stores={stores.choices} lastSale={lastSale} />}
     </DraftForm>
   )
 }

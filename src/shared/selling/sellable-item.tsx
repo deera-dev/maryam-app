@@ -1,21 +1,21 @@
 import type { ReactNode } from 'react'
-import { formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { ProductPhoto } from '@/shared/product-models/product-photo'
-import { formatPieces, formatSets } from '@/shared/stock/stock-lines'
+import { formatPieces } from '@/shared/stock/stock-lines'
+import { Button } from '@/shared/ui/button'
 import { Sheet } from '@/shared/ui/sheet'
 import { PickForm } from './pick-form'
 import type { SellableModel, SellableSize } from './sellable-queries'
-import type { SoldLine } from './sold-lines'
+import { SizeChip } from './size-chip'
+import type { SaleUnit, SoldLine } from './sold-lines'
 
 const texts = messages.selling
-const focusClasses =
-  'press outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50'
 
 type SellableItemProps = {
   model: SellableModel
   lines: SoldLine[]
   onPick: (line: SoldLine) => void
+  onAddSet: (model: SellableModel, size: SellableSize) => void
 }
 
 export function codeOf({
@@ -25,19 +25,22 @@ export function codeOf({
   return [code, period_label].filter(Boolean).join(' · ')
 }
 
-type PickSheetProps = SellableItemProps & { size?: SellableSize; trigger: ReactNode }
+type PickSheetProps = Omit<SellableItemProps, 'onAddSet'> & {
+  start?: { sizeId?: string; unit?: SaleUnit }
+  trigger: ReactNode
+}
 
-function PickSheet({ model, lines, onPick, size, trigger }: PickSheetProps) {
+function PickSheet({ model, lines, onPick, start = {}, trigger }: PickSheetProps) {
   return (
     <Sheet
-      name={`pick:${model.id}:${size?.id ?? ''}`}
+      name={['pick', model.id, start.sizeId, start.unit].join(':')}
       title={codeOf(model)}
       trigger={trigger}
     >
       {(close) => (
         <PickForm
           model={model}
-          {...(size ? { start: { sizeId: size.id } } : {})}
+          start={start}
           lines={lines}
           onPick={(line) => {
             close()
@@ -58,80 +61,83 @@ function SoldToday({ model }: { model: SellableModel }) {
   )
 }
 
+function SizeChips({ onAddSet, ...props }: SellableItemProps) {
+  const { model, lines } = props
+  return model.sizes.map((size) => (
+    <SizeChip key={size.id} model={model} size={size} lines={lines} onAddSet={onAddSet}>
+      {(trigger) => (
+        <PickSheet {...props} start={{ sizeId: size.id }} trigger={trigger} />
+      )}
+    </SizeChip>
+  ))
+}
+
 export function SellableRow(props: SellableItemProps) {
-  const { model } = props
+  const { model, lines, onPick } = props
+  const comesInSets = model.sizes.some(({ colors }) => colors.length > 1)
   return (
     <div className="flex flex-col gap-2.5 py-3.5">
-      <p className="flex flex-wrap items-baseline justify-between gap-x-3">
-        <span className="break-words font-bold text-lg leading-tight tracking-tight">
-          {codeOf(model)}
-        </span>
-        <SoldToday model={model} />
-      </p>
-      <div className="flex flex-wrap gap-2">
-        {model.sizes.map((size) => (
+      <div className="flex items-center justify-between gap-3">
+        <p className="flex min-w-0 flex-col">
+          <span className="break-words font-bold text-lg leading-tight tracking-tight">
+            {codeOf(model)}
+          </span>
+          <SoldToday model={model} />
+        </p>
+        {comesInSets ? (
           <PickSheet
-            key={size.id}
-            {...props}
-            size={size}
+            {...{ model, lines, onPick }}
+            start={{ unit: 'single_piece' }}
             trigger={
-              <button
-                type="button"
-                className={`${focusClasses} flex min-h-13 flex-col items-start justify-center rounded-3xl bg-wash px-4 py-2 text-left leading-tight`}
+              <Button
+                variant="outline"
+                size="sm"
+                aria-label={texts.piecesOf.replace('{code}', () => codeOf(model))}
               >
-                <span className="font-bold">
-                  {size.name}{' '}
-                  <span className="text-primary">
-                    {size.price === null ? texts.priceless : formatRupiah(size.price)}
-                  </span>
-                </span>{' '}
-                <span className="text-muted-foreground">{describeStock(size)}</span>
-              </button>
+                {texts.pieces}
+              </Button>
             }
           />
-        ))}
+        ) : null}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <SizeChips {...props} />
       </div>
     </div>
   )
 }
 
 export function SellableTile(props: SellableItemProps) {
-  const { model } = props
+  const { model, lines, onPick } = props
   return (
-    <PickSheet
-      {...props}
-      trigger={
-        <button
-          type="button"
-          className={`${focusClasses} panel flex w-full min-w-0 flex-col overflow-hidden text-left`}
-        >
-          <ProductPhoto
-            code={codeOf(model)}
-            path={model.photo_path}
-            width="small"
-            className="aspect-square w-full"
-          />
-          <span className="flex min-w-0 flex-col gap-0.5 p-3.5">
-            {model.photo_path ? (
-              <span className="break-words font-bold text-lg leading-tight tracking-tight">
-                {codeOf(model)}
-              </span>
-            ) : null}
-            {model.sizes.map((size) => (
-              <span key={size.id} className="break-words text-muted-foreground">
-                {`${size.name}: ${describeStock(size)}`}
-              </span>
-            ))}
-            <SoldToday model={model} />
-          </span>
-        </button>
-      }
-    />
+    <div className="panel flex w-full min-w-0 flex-col overflow-hidden">
+      <PickSheet
+        {...{ model, lines, onPick }}
+        trigger={
+          <button
+            type="button"
+            className="press flex w-full min-w-0 flex-col text-left outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50 focus-visible:ring-inset"
+          >
+            <ProductPhoto
+              code={codeOf(model)}
+              path={model.photo_path}
+              width="small"
+              className="aspect-square w-full"
+            />
+            <span className="flex min-w-0 flex-col gap-0.5 px-3.5 pt-3.5">
+              {model.photo_path ? (
+                <span className="break-words font-bold text-lg leading-tight tracking-tight">
+                  {codeOf(model)}
+                </span>
+              ) : null}
+              <SoldToday model={model} />
+            </span>
+          </button>
+        }
+      />
+      <div className="flex flex-col gap-2 p-2.5">
+        <SizeChips {...props} />
+      </div>
+    </div>
   )
-}
-
-function describeStock({ colors, quantity, set_count }: SellableSize) {
-  return colors.length > 1 && set_count > 0
-    ? formatSets(set_count)
-    : formatPieces(quantity)
 }

@@ -10,8 +10,6 @@ async function addSet(user: UserEvent) {
   const goods = within(await screen.findByRole('list', { name: 'Pilih barang' }))
   const [midi] = goods.getAllByRole('button', { name: /^Midi/ })
   if (midi) await user.click(midi)
-  const sheet = within(await screen.findByRole('dialog'))
-  await user.click(sheet.getByRole('button', { name: 'Masukkan' }))
 }
 
 const buyer = () => screen.findByLabelText('Nama atau nomor HP pembeli')

@@ -52,6 +52,7 @@
 - Membatalkan penjualan ikut aturan umum: punya sendiri dalam 15 menit, atau yang punya izin membatalkan. Yang sudah ada returnya tidak bisa dibatalkan.
 
 **Layar:**
+- Sejak 26 Des 2026 satu tekan di ukuran langsung memasukkan 1 seri, dan setelah bayar layarnya tetap di Jual: `2026-12-26-kasir-lebih-cepat.md`.
 - Jual jadi tombol paling besar di Beranda kasir, bukan layar pertama yang terbuka sendiri **[Default]**, karena kiriman barang yang harus diterima juga tampil di Beranda.
 - Di HP, daftar barang dan keranjang bergantian. Di laptop keduanya berdampingan.
 - Menu barunya Kasir, berisi Penjualan dan tombol Jual.

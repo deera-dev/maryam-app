@@ -309,3 +309,37 @@ export function addStore(subdomain: string) {
     select items.brand_id, items.id, store.id, 6, 'opening_stock', gen_random_uuid() from public.product_items as items join store using (brand_id)
   `)
 }
+
+export function addCodesForSale(subdomain: string, codes: number) {
+  addStore(subdomain)
+  runSql(`
+    with first as (
+      select models.* from public.product_models as models
+      join public.brands on brands.id = models.brand_id and brands.subdomain = '${subdomain}'
+    ), more as (
+      insert into public.product_models (
+        brand_id, fiscal_period_id, cutter_id, sequence_number, main_fabric_id, short_code, code, cut_on
+      )
+      select
+        brand_id, fiscal_period_id, cutter_id, place, main_fabric_id, short_code,
+        'W-' || lpad(place::text, 3, '0') || '-WLF', cut_on
+      from first cross join generate_series(2, ${codes}) as place
+      returning id, brand_id, main_fabric_id
+    ), prices as (
+      insert into public.product_prices (brand_id, product_model_id, size_id, price)
+      select more.brand_id, more.id, sizes.id, 200000
+      from more join public.sizes on sizes.brand_id = more.brand_id
+    )
+    insert into public.cutting_results (brand_id, product_model_id, fabric_colorway_id, size_id, quantity)
+    select more.brand_id, more.id, colorways.id, sizes.id, 10
+    from more
+    join public.fabric_colorways as colorways on colorways.fabric_id = more.main_fabric_id
+    join public.sizes on sizes.brand_id = more.brand_id;
+    insert into public.stock_movements (brand_id, product_item_id, location_id, quantity, source_type, source_id)
+    select items.brand_id, items.id, locations.id, 6, 'opening_stock', gen_random_uuid()
+    from public.product_items as items
+    join public.product_models as models on models.id = items.product_model_id and models.sequence_number > 1
+    join public.brands on brands.id = items.brand_id and brands.subdomain = '${subdomain}'
+    join public.locations on locations.brand_id = items.brand_id and locations.kind = 'store'
+  `)
+}

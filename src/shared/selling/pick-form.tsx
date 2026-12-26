@@ -9,7 +9,7 @@ const texts = messages.selling
 
 type PickFormProps = {
   model: SellableModel
-  start?: { sizeId: string; unit?: SaleUnit }
+  start?: { sizeId?: string; unit?: SaleUnit }
   lines: SoldLine[]
   replaces?: string
   onPick: (line: SoldLine) => void

@@ -5,13 +5,11 @@ import { addBrand, addStore, signInAsCashier } from './brand-helpers'
 async function sellOneSet(page: Page, testInfo: TestInfo) {
   await page.goto('/sales/new')
   await page.getByRole('button', { name: /^Midi/ }).click()
-  const picker = page.getByRole('dialog', { name: 'W-001-WLF' })
-  await picker.getByRole('button', { name: 'Masukkan' }).click()
-  await expect(picker).toBeHidden()
   if (testInfo.project.name.startsWith('phone')) {
-    await page.getByRole('button', { name: 'Keranjang' }).click()
+    await page.getByRole('button', { name: 'Keranjang', exact: true }).click()
   }
   await page.getByRole('button', { name: 'Bayar' }).click()
+  await page.getByRole('link', { name: 'Buka penjualannya' }).click()
   await expect(page.getByRole('heading', { name: /^ST-/ })).toBeVisible()
 }
 

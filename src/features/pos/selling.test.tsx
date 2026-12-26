@@ -15,8 +15,14 @@ async function openSize(user: UserEvent, name: RegExp, place = 0) {
 }
 
 async function addSet(user: UserEvent) {
-  const sheet = await openSize(user, /^Midi/)
-  await user.click(sheet.getByRole('button', { name: 'Masukkan' }))
+  const [midi] = within(await goods()).getAllByRole('button', { name: /^Midi/ })
+  if (midi) await user.click(midi)
+}
+
+async function openPieces(user: UserEvent) {
+  await goods()
+  await press(user, 'Satuan W-002-WLF')
+  return within(await screen.findByRole('dialog', { name: 'W-002-WLF' }))
 }
 
 it('sells one set for cash in few taps, exact money needs no typing', async () => {
@@ -25,7 +31,7 @@ it('sells one set for cash in few taps, exact money needs no typing', async () =
   expect(within(await picked()).getByText(/1 seri, 2 pcs x Rp.250\.000/)).toBeVisible()
   await press(user, 'Keranjang')
   await press(user, 'Bayar')
-  await screen.findByRole('heading', { name: 'ST-2612-0001' })
+  expect(await screen.findByText(/^ST-2612-0001 tersimpan, Rp.500\.000$/)).toBeVisible()
   expect(server.lastBody('record_sale')).toMatchObject({
     location_id: 'store',
     lines: [
@@ -47,19 +53,21 @@ it('sells one set for cash in few taps, exact money needs no typing', async () =
 
 it('leaves out a colour that has run out, and says so on the button', async () => {
   const { user } = openSales('/sales/new')
+  await addSet(user)
   const sheet = await openSize(user, /^Midi/)
   await user.click(sheet.getByRole('button', { name: 'Tambah Jumlah seri' }))
   expect(sheet.getByRole('alert')).toHaveTextContent(
     'Seri tidak lengkap: 2 · Putih tinggal 1.',
   )
-  await user.click(sheet.getByRole('button', { name: 'Masukkan tanpa 2 · Putih' }))
+  await user.click(sheet.getByRole('button', { name: 'Ubah' }))
   expect(within(await picked()).getByText('1 · Hitam')).toBeVisible()
 })
 
 it('sells single pieces at another price, with a discount in percent and change', async () => {
   const { server, user } = openSales('/sales/new')
-  const sheet = await openSize(user, /^Midi/)
-  await user.click(sheet.getByLabelText('Satuan'))
+  const sheet = await openPieces(user)
+  await user.click(sheet.getByLabelText('Midi'))
+  expect(sheet.getByLabelText('Satuan')).toBeChecked()
   await user.click(sheet.getByRole('button', { name: 'Masukkan' }))
   expect(sheet.getByRole('alert')).toHaveTextContent('Isi jumlahnya dulu.')
   await user.click(sheet.getByRole('button', { name: 'Tambah 1 · Hitam' }))
@@ -136,6 +144,7 @@ it('shows photos when asked, and remembers it on this device', async () => {
   const { user } = openSales('/sales/new')
   await goods()
   await press(user, 'Foto')
+  expect(within(await goods()).getAllByRole('button', { name: /^Midi/ })).toHaveLength(2)
   await user.click(within(await goods()).getByRole('button', { name: /W-003-WLF/ }))
   const sheet = within(await screen.findByRole('dialog', { name: 'W-003-WLF · 2026' }))
   await user.click(sheet.getByRole('button', { name: 'Tambah 4 · Merah' }))
@@ -155,7 +164,8 @@ it('lets the owner pick the store first', async () => {
   await user.click(screen.getByLabelText('QRIS'))
   expect(screen.queryByLabelText('Uang diterima')).toBeNull()
   await press(user, 'Bayar')
-  expect(await screen.findByRole('heading', { name: 'ST-2612-0001' })).toBeVisible()
+  expect(await screen.findByText(/^ST-2612-0001 tersimpan/)).toBeVisible()
+  expect(screen.getByLabelText('Toko')).toHaveValue('other')
 })
 
 it('explains why a cashier without a store cannot sell', async () => {

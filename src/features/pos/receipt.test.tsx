@@ -21,11 +21,9 @@ const setUpPrinter = () => {
 async function sellOne(user: UserEvent) {
   const goods = within(await screen.findByRole('list', { name: 'Pilih barang' }))
   await user.click(goods.getAllByRole('button', { name: /^Midi/ })[0] as HTMLElement)
-  const sheet = within(await screen.findByRole('dialog'))
-  await user.click(sheet.getByRole('button', { name: 'Masukkan' }))
   await user.click(screen.getByRole('button', { name: 'Keranjang' }))
   await user.click(screen.getByRole('button', { name: 'Bayar' }))
-  await screen.findByRole('heading', { name: 'ST-2612-0001' })
+  await screen.findByRole('region', { name: 'Penjualan terakhir' })
 }
 
 beforeEach(() => {
