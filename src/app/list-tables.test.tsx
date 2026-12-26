@@ -89,6 +89,8 @@ const lists: [string, () => unknown, Record<string, string>][] = [
     'Kartu jahit',
     () => openSewing('/sewing-cards'),
     {
+      Warna: '1 · Hitam (7), 2 · Putih (5)',
+      Ukuran: 'Midi',
       Penjahit: 'Penjahit belum dicatat',
       'Tanggal diserahkan': '20 Des 2026',
       Pcs: '12',
@@ -114,7 +116,8 @@ const lists: [string, () => unknown, Record<string, string>][] = [
       Lokasi: 'Gudang barang jadi',
       Tanggal: '25 Des 2026 14.20',
       'Dicatat oleh': 'Rina',
-      'Warna dan ukuran': '1 · Hitam: Midi 5; 2 · Putih: Midi 3 · Jumbo 1',
+      Warna: '1 · Hitam (5), 2 · Putih (4)',
+      Ukuran: 'Midi (8), Jumbo (1)',
       Pcs: '+9',
     },
   ],

@@ -12,10 +12,13 @@ type OrNull<Row, Name extends keyof Row> = Omit<Row, Name> & {
 
 export type CardStatus = Enums['sewing_card_status']
 export type CardColor = { id: string; name: string; quantity: number }
-export type CardRow = OrNull<
-  Returned<'list_sewing_cards'>,
-  'maker_code' | 'maker_name' | 'handed_in_on' | 'days_out'
->
+export type CardRow = Omit<
+  OrNull<
+    Returned<'list_sewing_cards'>,
+    'maker_code' | 'maker_name' | 'handed_in_on' | 'days_out'
+  >,
+  'colors'
+> & { colors: CardColor[] }
 export type SewingCard = Omit<
   OrNull<
     Returned<'get_sewing_card'>,
@@ -41,14 +44,12 @@ export type PrintedCard = Omit<
 > & { colors: CardColor[]; wage_level: WageLevel | null }
 export type Maker = { worker_id: string | null; sewing_workshop_id: string | null }
 
+type CardFilter = 'dates' | 'statuses' | 'sizes' | 'workers' | 'workshops'
+
 export async function listCards(
   client: AppClient,
   brandId: string,
-  {
-    chosen,
-    after_id,
-    ...page
-  }: ListPage<Enums['sewing_card_sort'], 'dates' | 'statuses' | 'workers' | 'workshops'>,
+  { chosen, after_id, ...page }: ListPage<Enums['sewing_card_sort'], CardFilter>,
   narrowed: { only_product_model_id?: string; handed_in_from?: string } = {},
 ): Promise<CardRow[]> {
   const [taken_from, taken_until] = chosen.dates
@@ -60,11 +61,12 @@ export async function listCards(
     ...narrowed,
     brand_id: brandId,
     only_statuses: chosen.statuses as CardStatus[],
+    only_size_ids: chosen.sizes,
     only_worker_ids: chosen.workers,
     only_workshop_ids: chosen.workshops,
   })
   if (error) throw error
-  return data
+  return data as unknown as CardRow[]
 }
 
 export async function getCard(client: AppClient, cardId: string) {

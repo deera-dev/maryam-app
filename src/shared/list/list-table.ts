@@ -7,6 +7,7 @@ export type TextColumn<Row, Sort extends string = string> = ColumnBase<Sort> & {
   text: (row: Row) => string | null | undefined
   isNamed?: boolean
   hasOwnLine?: boolean
+  hasOwnColumn?: boolean
 }
 
 export type NumberColumn<Row, Sort extends string = string> = ColumnBase<Sort> & {
@@ -29,7 +30,7 @@ export type ListTable<Row, Sort extends string = string> = {
   name: (row: Row) => string
   detail?: (row: Row) => string
   badge?: (row: Row) => ReactNode
-  page: (row: Row) => RowPage | null
+  page?: (row: Row) => RowPage | null
   action?: (row: Row) => ReactNode
   lead?: ((row: Row) => ReactNode) | undefined
   columns: TableColumn<Row, Sort>[]
@@ -39,6 +40,10 @@ export function isNumberColumn<Row, Sort extends string>(
   column: TableColumn<Row, Sort>,
 ): column is NumberColumn<Row, Sort> {
   return 'amount' in column
+}
+
+export function hasOwnColumn<Row, Sort extends string>(column: TableColumn<Row, Sort>) {
+  return isNumberColumn(column) || column.hasOwnColumn === true
 }
 
 export function filledColumns<Row, Sort extends string>(

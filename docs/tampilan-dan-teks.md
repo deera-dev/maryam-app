@@ -213,6 +213,7 @@ Daftar yang punya tabel terbuka sebagai tabel, di HP dan di laptop (Denny, 26 De
 - Angka yang dibandingkan ada di barisnya, tanpa membuka halaman detail. Baris tetap bisa ditekan untuk membuka detailnya.
 - Kolom yang kosong di semua baris tidak tampil. Jadi harga dan modal hanya muncul untuk yang boleh melihatnya, karena databasenya mengirim kosong ke yang lain.
 - Uang di dalam tabel ditulis tanpa Rp, dan judul kolomnya memakai "(Rp)".
+- Warna dan ukuran selalu dua kolom terpisah, di tabel dan di unduhan (Denny, 26 Des 2026: "di tabel, warna dan ukuran dipisah ya"). Keduanya bisa diurutkan atau difilter kalau daftarnya menyediakan.
 - Judul kolom yang punya urutan bisa ditekan untuk mengurutkan.
 - Daftar baru mendaftarkan kolomnya lewat `table` di `ListScreen` atau `RecordRows`. Bentuknya di `src/shared/list/list-table.ts`.
 

@@ -2,7 +2,7 @@ begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
 \ir fixtures/finishing.psql
-select plan(23);
+select plan(24);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'cash_advance', 'KB'), (tests.id('brand', 'a'), 'payment_slip', 'NT');
@@ -45,6 +45,11 @@ select results_eq(
   $$ select kind::text, title, detail, quantity, unit_wage, amount
      from public.list_pay_items(tests.id('brand', 'a'), tests.id('worker', 'rina'), tests.payday()) $$,
   $$ values ('finishing', 'Ironing', 'W-001-WLF', 9, 500::bigint, 4500::bigint) $$, 'finishing work is listed by task'
+);
+select results_eq(
+  $$ select kind::text, model_code, size_name
+     from public.list_pay_items(tests.id('brand', 'a'), tests.id('worker', 'sari'), tests.payday()) $$,
+  $$ values ('card', 'W-001-WLF', 'Size a'), ('finishing', 'W-001-WLF', null) $$, 'the code and the size stand apart'
 );
 select results_eq(
   $$ select reasons, inspected_on, quantity, amount from public.list_deductions(tests.id('brand', 'a')) $$,

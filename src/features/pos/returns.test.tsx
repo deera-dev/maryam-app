@@ -49,7 +49,7 @@ it('offers only what was not returned yet', async () => {
     sale: { lines, returns, payment_method: 'qris', status: 'returned' },
   })
   expect(await namesShown('Retur')).toHaveLength(1)
-  expect(screen.getByText('Diretur 1 pcs')).toBeVisible()
+  expect(screen.getAllByText('Diretur 1 pcs')[0]).toBeVisible()
   await user.click(screen.getByRole('link', { name: 'Retur barang' }))
   expect(await screen.findByText('4 · Merah: sudah diretur semua')).toBeVisible()
   expect(screen.getByLabelText('Transfer')).toBeChecked()

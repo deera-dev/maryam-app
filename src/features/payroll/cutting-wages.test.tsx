@@ -3,6 +3,7 @@ import { beforeEach, expect, it } from 'vitest'
 import { namesShown } from '../../../tests/fake-masters'
 import { openPayroll } from '../../../tests/fake-payroll'
 import { showCards } from '../../../tests/show-cards'
+import { tableShown } from '../../../tests/table-shown'
 
 beforeEach(showCards)
 
@@ -12,10 +13,16 @@ it('adds up the cuts of the week, each with its spreads and rate', async () => {
   user.history.push('/payroll/2026-12-26/sari')
   expect(await screen.findByText('Upah potong')).toBeVisible()
   expect(screen.getByText('Rp 900.000')).toBeVisible()
-  expect((await namesShown('Rincian')).slice(-2)).toEqual([
-    'Potong · W-003-WLF2x gelaran · 100 × Rp 4.000 · 24 Des 2026Rp 400.000',
-    'Potong · W-004-WLF3x gelaran · 100 × Rp 5.000 · 24 Des 2026Rp 500.000',
+  const { headings, rows } = await tableShown('Rincian')
+  const shown = rows.slice(-2).map(({ name, cells }) => ({
+    name,
+    ...Object.fromEntries(cells.map((cell, place) => [headings[place + 1], cell])),
+  }))
+  expect(shown).toMatchObject([
+    { Catatan: '2x gelaran', 'Upah per pcs': 'Rp 4.000', 'Jumlah (Rp)': '400.000' },
+    { Catatan: '3x gelaran', 'Upah per pcs': 'Rp 5.000', 'Jumlah (Rp)': '500.000' },
   ])
+  expect(shown[0]?.name).toContain('Potong · W-003-WLF')
   user.history.push('/payroll')
   expect((await namesShown('Bayar upah'))[0]).toContain('200 pcs dipotong')
 })

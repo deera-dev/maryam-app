@@ -16,13 +16,13 @@ type Optional =
 type CardRow = Functions['list_finishing_cards']['Returns'][number]
 
 export type DefectStatus = Enums['finishing_defect_status']
-export type DefectSort = Enums['quantity_sort']
+export type DefectSort = Enums['finishing_defect_sort']
 export type FinishingDefect = Omit<DefectRow, Optional> & Record<Optional, string | null>
 export type FinishingCard = Omit<CardRow, 'maker_code' | 'maker_name'> & {
   maker_code: string | null
   maker_name: string | null
 }
-export type DefectPage = ListPage<DefectSort, 'statuses' | 'reasons' | 'dates'>
+export type DefectPage = ListPage<DefectSort, 'statuses' | 'reasons' | 'sizes' | 'dates'>
 
 export async function listDefects(
   client: AppClient,
@@ -36,6 +36,7 @@ export async function listDefects(
     brand_id: brandId,
     only_statuses: chosen.statuses as DefectStatus[],
     only_reason_ids: chosen.reasons,
+    only_size_ids: chosen.sizes,
     ...(modelId ? { only_model_id: modelId } : {}),
     ...(from ? { found_from: from } : {}),
     ...(until ? { found_until: until } : {}),

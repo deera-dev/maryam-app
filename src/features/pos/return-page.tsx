@@ -1,7 +1,8 @@
 import { Link, useParams } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
-import { formatNumber, formatRupiah } from '@/shared/format'
+import { formatRupiah } from '@/shared/format'
+import { listAmounts } from '@/shared/list/goods-columns'
 import { messages } from '@/shared/messages'
 import { ReceiptPreview } from '@/shared/print/receipt/receipt-preview'
 import { Facts } from '@/shared/records/facts'
@@ -9,7 +10,7 @@ import { OpenedDocument } from '@/shared/records/opened-document'
 import { RecordStamps } from '@/shared/records/record-stamps'
 import { BackLink, RoleOnly } from '@/shared/records/role-only'
 import { VoidRecord } from '@/shared/records/void-record'
-import { GoodsList } from '@/shared/sale-goods/goods-list'
+import { GoodsTable } from '@/shared/sale-goods/goods-table'
 import { formatPieces } from '@/shared/stock/stock-lines'
 import { Button } from '@/shared/ui/button'
 import { StatusBadge } from '@/shared/ui/status-badge'
@@ -81,21 +82,18 @@ function ReturnContent({ returned }: { returned: SalesReturn }) {
           </Link>
         </Button>
       </div>
-      <GoodsList
+      <GoodsTable
         goods={returned.lines.map((line) => ({
-          id: line.line_number,
-          name: `${line.code} ${line.size_name}`,
+          id: String(line.line_number),
+          code: line.code,
+          colors: listAmounts(
+            line.items.map(({ color_name: name, quantity }) => ({ name, quantity })),
+          ),
+          size: line.size_name,
           worth: line.amount,
           amount: messages.selling.times
             .replace('{amount}', formatPieces(line.quantity))
             .replace('{price}', formatRupiah(line.price)),
-          facts: [
-            line.items
-              .map(
-                ({ color_name, quantity }) => `${color_name}: ${formatNumber(quantity)}`,
-              )
-              .join(', '),
-          ],
         }))}
       />
       <Facts

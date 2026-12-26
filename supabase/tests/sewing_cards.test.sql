@@ -1,7 +1,7 @@
 begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
-select plan(61);
+select plan(63);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'sewing_card', 'KJ');
@@ -167,6 +167,13 @@ select is(tests.shown(only_statuses => '{voided}'), array['3'], 'the voided are 
 select is(
   tests.shown(only_worker_ids => array[tests.id('worker', 'sari')], only_workshop_ids => array[tests.id('workshop', 'x')]),
   array['4', '1'], 'workers and workshops filter together'
+);
+select is(tests.shown(sort => 'size'), array['1', '2', '4', '5'], 'sorted by size, in the order of the sizes');
+select results_eq(
+  $$ select right(number, 1), size_name, jsonb_path_query_array(colors, '$[*].name')
+     from public.list_sewing_cards(tests.id('brand', 'a'), only_size_ids => array[tests.id('size', 'large')], sort => 'size') $$,
+  $$ values ('4', 'Large', '["1 · Black"]'::jsonb), ('5', 'Large', '["1 · Black"]'::jsonb) $$,
+  'one size alone, each card with its colors'
 );
 select is(
   (select array_agg(right(number, 1)) from public.list_sewing_cards(tests.id('brand', 'a'), after_id => tests.card(4))),

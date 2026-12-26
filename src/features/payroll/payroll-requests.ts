@@ -17,7 +17,7 @@ export type PayLine = { id: string } & Missing<
 >
 export type PayItem = Missing<
   Functions['list_pay_items']['Returns'][number],
-  'title' | 'detail' | 'quantity' | 'unit_wage'
+  'title' | 'detail' | 'quantity' | 'unit_wage' | 'model_code' | 'size_name'
 >
 export type Slip = Missing<
   Functions['get_wage_payment']['Returns'][number],

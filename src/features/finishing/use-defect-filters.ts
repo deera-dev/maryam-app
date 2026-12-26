@@ -1,13 +1,16 @@
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
+import { useSizeFilter } from '@/shared/records/use-size-filter'
 import { useReasons } from './defects-field'
 
 const texts = messages.finishingDefect
 
 export function useDefectFilters() {
   const reasons = useReasons()
+  const sizes = useSizeFilter()
   return [
     { id: 'dates' as const, label: texts.day, options: [], isDates: true },
+    sizes,
     {
       id: 'reasons' as const,
       label: messages.inspection.reason,

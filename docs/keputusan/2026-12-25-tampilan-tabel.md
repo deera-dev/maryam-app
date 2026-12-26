@@ -17,3 +17,10 @@
 **Tambahan 26 Desember:** potongan barang rusak juga punya tabel, dengan tombol keputusannya di baris.
 
 **Tabel jadi tampilan awal, 26 Desember.** Kata Denny: "default tampilannya tabel aja ya untuk semuanya". Semua daftar yang punya tabel terbuka sebagai tabel, di HP dan di laptop, termasuk daftar di dalam halaman detail dan laporan. Yang memilih kartu tetap melihat kartu di perangkat itu. Produk tetap ubin foto. Staf sekarang punya tabel: peran, nama pengguna, dan tanggal daftar. Catatan dan nomor nota yang dulu cuma ada di kartu finishing ikut masuk ke tabelnya.
+
+**Warna dan ukuran dipisah, 26 Desember.** Kata Denny: "di tabel, warna dan ukuran dipisah ya". Setiap tabel sekarang punya kolom Warna dan kolom Ukuran sendiri: kartu jahit (juga di halaman jahit satu kode dan Setoran hari ini), barang rusak, potong upah (ukuran), keluar masuk stok, dan bahan masuk (warna). Isi halaman detail yang tadinya baris seperti "W-001, Hitam, M" jadi tabel: barang di pesanan, stok yang kurang, penjualan, retur toko, retur pesanan, selisih kiriman, selisih opname, barang yang kembali ke finishing, dan rincian upah. Unduhan kartu jahit punya kolom Warna di samping Ukuran.
+
+- Kartu jahit dan barang rusak bisa diurutkan dan difilter menurut ukuran. Barang rusak juga bisa diurutkan dan dicari menurut warna.
+- Keluar masuk stok menulis jumlah per warna dan jumlah per ukuran **[Default]**. Rincian warna per ukuran ada di dokumennya dan di tampilan Daftar.
+- Yang tetap: kartu, cetakan, struk, pilihan di formulir, dan catatan Riwayat.
+- Di database: `list_sewing_cards` mengirim warna, `list_finishing_defects` menerima filter ukuran, dan `list_pay_items` mengirim kode model dan ukuran terpisah (`20261227010200_color_and_size_columns.sql`).

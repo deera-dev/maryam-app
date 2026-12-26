@@ -17,7 +17,7 @@ import { Tabs } from '@/shared/ui/tabs'
 import { countHistory } from './count-history'
 import { type StockCount, voidStockCount } from './count-requests'
 import { CountStatus } from './count-status'
-import { CountedModels } from './counted-models'
+import { CountDifferences, CountedModels } from './counted-models'
 import { useStockCount } from './use-stock-count'
 
 const texts = messages.stockCount
@@ -95,7 +95,10 @@ function CountContent({ stockCount }: { stockCount: StockCount }) {
         </Button>
       ) : null}
       {models.length > 0 ? (
-        <CountedModels stockCount={stockCount} />
+        <>
+          <CountDifferences models={models} />
+          <CountedModels stockCount={stockCount} />
+        </>
       ) : (
         <p className="text-muted-foreground">{texts.noModels}</p>
       )}

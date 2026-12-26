@@ -2,6 +2,9 @@ import { Link } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { formatDayAndTime } from '@/shared/format'
 import { RecordHistory } from '@/shared/history/record-history'
+import { colorColumn, sizeColumn } from '@/shared/list/goods-columns'
+import type { ListTable } from '@/shared/list/list-table'
+import { RecordTable } from '@/shared/list/record-table'
 import { messages } from '@/shared/messages'
 import { RecordStamps } from '@/shared/records/record-stamps'
 import { RoleOnly } from '@/shared/records/role-only'
@@ -10,7 +13,7 @@ import { ScreenHeader } from '@/shared/screen-header'
 import { formatPieces, StockLines } from '@/shared/stock/stock-lines'
 import { Button } from '@/shared/ui/button'
 import { Tabs } from '@/shared/ui/tabs'
-import { type Batch, voidBatch } from './batch-requests'
+import { type Batch, type BatchItem, voidBatch } from './batch-requests'
 import { BatchStatus } from './batch-status'
 import {
   batchHistory,
@@ -104,20 +107,27 @@ function BatchContent({ batch }: { batch: Batch }) {
   )
 }
 
+const returnedTable: ListTable<BatchItem, never> = {
+  label: messages.cutting.code,
+  name: ({ model_code }) => model_code,
+  columns: [
+    colorColumn({ text: ({ color_name }) => color_name }),
+    sizeColumn({ text: ({ size_name }) => size_name }),
+    {
+      id: 'quantity',
+      label: messages.sewingCard.pieces,
+      amount: ({ quantity }) => quantity,
+    },
+  ],
+}
+
 function ReturnedPieces({ batch }: { batch: Batch }) {
   const returned = returnedItems(batch.items)
   if (returned.length === 0) return null
   return (
-    <section className="panel flex flex-col gap-2 p-4">
+    <section className="flex flex-col gap-2">
       <h2 className="font-bold text-lg">{texts.returned}</h2>
-      <ul aria-label={texts.returned}>
-        {returned.map(({ id, name, quantity }) => (
-          <li key={id} className="flex justify-between gap-4">
-            <span className="min-w-0 break-words">{name}</span>
-            <span className="shrink-0 font-semibold">{formatPieces(quantity)}</span>
-          </li>
-        ))}
-      </ul>
+      <RecordTable label={texts.returned} rows={returned} table={returnedTable} />
     </section>
   )
 }

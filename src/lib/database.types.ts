@@ -8489,10 +8489,11 @@ export type Database = {
           found_until?: string
           only_model_id?: string
           only_reason_ids?: string[]
+          only_size_ids?: string[]
           only_statuses?: Database['public']['Enums']['finishing_defect_status'][]
           page_size?: number
           search?: string
-          sort?: Database['public']['Enums']['quantity_sort']
+          sort?: Database['public']['Enums']['finishing_defect_sort']
         }
         Returns: {
           card_number: string
@@ -8953,7 +8954,9 @@ export type Database = {
           fits: boolean
           id: string
           kind: Database['public']['Enums']['pay_item_kind']
+          model_code: string
           quantity: number
+          size_name: string
           title: string
           unit_wage: number
         }[]
@@ -9494,6 +9497,7 @@ export type Database = {
           taken_until?: string
         }
         Returns: {
+          colors: Json
           days_out: number
           handed_in_on: string
           id: string
@@ -11358,6 +11362,7 @@ export type Database = {
       fabric_sort: 'code' | 'name' | 'stock' | 'last_purchase'
       fabric_unit: 'yard' | 'panel'
       finishing_batch_status: 'sent' | 'received' | 'voided'
+      finishing_defect_sort: 'newest' | 'oldest' | 'code' | 'color' | 'size' | 'quantity'
       finishing_defect_status: 'in_repair' | 'returned' | 'rejected' | 'voided'
       finishing_rate_scope: 'base' | 'model'
       finishing_stage: 'at_finishing' | 'on_its_way' | 'finished'
@@ -11548,7 +11553,7 @@ export type Database = {
         | 'opening_payable'
       search_state: 'in_use' | 'archived' | 'voided' | 'closed'
       sellable_sort: 'best_selling' | 'newest' | 'code'
-      sewing_card_sort: 'newest' | 'oldest' | 'model' | 'last_handed_in'
+      sewing_card_sort: 'newest' | 'oldest' | 'model' | 'last_handed_in' | 'size'
       sewing_card_status: 'at_sewer' | 'incomplete' | 'handed_in' | 'voided'
       sign_up_answer: 'allowed' | 'too_many_attempts' | 'unknown_brand' | 'username_taken'
       size_sort: 'place' | 'name'
@@ -11808,6 +11813,7 @@ export const Constants = {
       fabric_sort: ['code', 'name', 'stock', 'last_purchase'],
       fabric_unit: ['yard', 'panel'],
       finishing_batch_status: ['sent', 'received', 'voided'],
+      finishing_defect_sort: ['newest', 'oldest', 'code', 'color', 'size', 'quantity'],
       finishing_defect_status: ['in_repair', 'returned', 'rejected', 'voided'],
       finishing_rate_scope: ['base', 'model'],
       finishing_stage: ['at_finishing', 'on_its_way', 'finished'],
@@ -12001,7 +12007,7 @@ export const Constants = {
       ],
       search_state: ['in_use', 'archived', 'voided', 'closed'],
       sellable_sort: ['best_selling', 'newest', 'code'],
-      sewing_card_sort: ['newest', 'oldest', 'model', 'last_handed_in'],
+      sewing_card_sort: ['newest', 'oldest', 'model', 'last_handed_in', 'size'],
       sewing_card_status: ['at_sewer', 'incomplete', 'handed_in', 'voided'],
       sign_up_answer: ['allowed', 'too_many_attempts', 'unknown_brand', 'username_taken'],
       size_sort: ['place', 'name'],

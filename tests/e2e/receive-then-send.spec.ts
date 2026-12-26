@@ -57,9 +57,9 @@ test('one differing size is changed without deleting the old number', async ({
   await expect(code).toContainText('1 beda')
   await expectToFit(page, testInfo, 'receive-one-differing')
   await page.getByRole('button', { name: 'Terima, 1 beda' }).click()
-  await expect(page.getByRole('list', { name: 'Kembali ke finishing' })).toContainText(
-    '2 pcs',
-  )
+  await expect(
+    page.getByRole('table', { name: 'Kembali ke finishing' }).getByRole('cell'),
+  ).toHaveText([/Hitam|Putih/, 'Midi', '2'])
   await page.goBack()
   await expect(
     page.locator('tbody tr').getByText('Diterima', { exact: true }),

@@ -1,6 +1,12 @@
 import { Link } from '@tanstack/react-router'
 import { cn } from '@/shared/cn'
-import { isNumberColumn, joinFacts, type ListTable, type TableColumn } from './list-table'
+import {
+  hasOwnColumn,
+  isNumberColumn,
+  joinFacts,
+  type ListTable,
+  type TableColumn,
+} from './list-table'
 
 type TableNameProps<Row, Sort extends string> = {
   table: ListTable<Row, Sort>
@@ -15,12 +21,13 @@ export function TableName<Row, Sort extends string>({
   row,
   isWide,
 }: TableNameProps<Row, Sort>) {
-  const page = table.page(row)
+  const page = table.page?.(row)
   const detail = table.detail?.(row)
   const badge = table.badge?.(row)
   const facts = columns.flatMap((column) => {
-    const text = isNumberColumn(column) ? null : column.text(row)
-    if (!text || isNumberColumn(column)) return []
+    if (isNumberColumn(column) || hasOwnColumn(column)) return []
+    const text = column.text(row)
+    if (!text) return []
     const { id, hasOwnLine = false } = column
     return [{ id, hasOwnLine, text: column.isNamed ? `${column.label} ${text}` : text }]
   })

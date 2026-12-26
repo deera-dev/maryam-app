@@ -41,14 +41,17 @@ it('shows what came in of one fabric', async () => {
   expect(server.lastBody('list_fabric_lots')).toMatchObject({ only_fabric_id: 'wolfis' })
   await user.click(screen.getByRole('button', { name: 'Tabel' }))
   const { headings, rows } = await tableShown('Bahan masuk')
-  expect(headings.slice(3)).toEqual([
+  expect(headings.slice(1)).toEqual([
+    'Warna',
+    'Supplier',
+    'Tanggal beli',
     'Masuk',
     'Sisa',
     'Harga per yard (Rp)',
     'Total (Rp)',
   ])
   expect(rows.map(({ cells }) => cells)).toEqual([
-    ['Toko Kain', '20 Des 2026', '20 yard', '20 yard', '20.000', '400.000'],
-    ['Toko Kain', '20 Des 2026 · Tempo', '20 yard', '5 yard', '20.000', '-'],
+    ['1 Hitam', 'Toko Kain', '20 Des 2026', '20 yard', '20 yard', '20.000', '400.000'],
+    ['1 Hitam', 'Toko Kain', '20 Des 2026 · Tempo', '20 yard', '5 yard', '20.000', '-'],
   ])
 })

@@ -1,5 +1,6 @@
 import type { Database } from '@/lib/database.types'
 import { formatDay } from '@/shared/format'
+import { sizeColumn } from '@/shared/list/goods-columns'
 import type { ListTable } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
 import { describeMaker } from '../maker-field'
@@ -15,8 +16,7 @@ export const deductionTable: ListTable<
   label: messages.worker.title,
   sort: 'name',
   name: ({ worker_code, worker_name }) => describeMaker(worker_code, worker_name) ?? '',
-  detail: ({ card_number, model_code, size_name }) =>
-    `${card_number} · ${model_code} ${size_name}`,
+  detail: ({ card_number, model_code }) => `${card_number} · ${model_code}`,
   badge: ({ decision }) => <DecisionBadge decision={decision} />,
   page: ({ sewing_card_id }) => ({
     to: '/sewing-cards/$cardId',
@@ -24,6 +24,7 @@ export const deductionTable: ListTable<
   }),
   action: (deduction) => <DeductionActions deduction={deduction} />,
   columns: [
+    sizeColumn({ text: ({ size_name }) => size_name }),
     {
       id: 'cause',
       label: texts.cause,

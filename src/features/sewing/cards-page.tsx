@@ -23,7 +23,7 @@ export function CardsPage() {
 function CardList() {
   const client = useClient()
   const { brand } = useCurrentStaff()
-  const { statuses, dates, workers, workshops } = useCardFilters()
+  const { statuses, sizes, dates, workers, workshops } = useCardFilters()
 
   return (
     <ListScreen
@@ -33,7 +33,7 @@ function CardList() {
       title={texts.title}
       searchLabel={texts.search}
       sorts={texts.sorts}
-      filters={[statuses, dates, workers, workshops]}
+      filters={[statuses, sizes, dates, workers, workshops]}
       queryKey={['sewing_cards', 'cards', brand.id]}
       loadPage={(page) => listCards(client, brand.id, page)}
       empty={texts.empty}

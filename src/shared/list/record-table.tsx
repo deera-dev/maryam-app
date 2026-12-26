@@ -1,5 +1,5 @@
 import { cn } from '@/shared/cn'
-import { filledColumns, isNumberColumn, type ListTable } from './list-table'
+import { filledColumns, hasOwnColumn, isNumberColumn, type ListTable } from './list-table'
 import { TableCell } from './table-cell'
 import { TableHeading } from './table-heading'
 import { TableName } from './table-name'
@@ -20,7 +20,7 @@ const gridClasses = [
 type RecordTableProps<Row, Sort extends string> = {
   label: string
   rows: Row[]
-  isBusy: boolean
+  isBusy?: boolean
   table: ListTable<Row, Sort>
   sort?: Sort | undefined
   onSort?: ((sort: Sort) => void) | undefined
@@ -29,11 +29,11 @@ type RecordTableProps<Row, Sort extends string> = {
 export function RecordTable<Row extends { id: string }, Sort extends string>(
   props: RecordTableProps<Row, Sort>,
 ) {
-  const { label, rows, isBusy, table, sort, onSort } = props
+  const { label, rows, isBusy = false, table, sort, onSort } = props
   const columns = filledColumns(table.columns, rows)
-  const numbers = columns.filter(isNumberColumn).length
-  const line = cn(lineClasses, gridClasses[numbers] ?? gridClasses.at(-1))
-  const isSideBySide = numbers === 1
+  const aligned = columns.filter(hasOwnColumn)
+  const line = cn(lineClasses, gridClasses[aligned.length] ?? gridClasses.at(-1))
+  const isSideBySide = aligned.length === 1
   const sorting = { chosen: sort, onSort }
 
   return (
@@ -49,7 +49,7 @@ export function RecordTable<Row extends { id: string }, Sort extends string>(
               line,
               'last:border-b',
               isSideBySide && 'grid-cols-1',
-              numbers === 0 && 'sr-only @4xl:not-sr-only',
+              aligned.length === 0 && 'sr-only @4xl:not-sr-only',
             )}
           >
             <TableHeading {...sorting} label={table.label} sort={table.sort} isName />
@@ -62,6 +62,7 @@ export function RecordTable<Row extends { id: string }, Sort extends string>(
                 }
                 sort={column.sort}
                 isNumber={isNumberColumn(column)}
+                isShown={hasOwnColumn(column)}
               />
             ))}
           </tr>

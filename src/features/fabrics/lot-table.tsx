@@ -1,4 +1,5 @@
 import { priceHeading } from '@/shared/fabrics/fabric-price'
+import { colorColumn } from '@/shared/list/goods-columns'
 import type { ListTable } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
 import { type PurchaseSort, purchaseColumns } from '@/shared/purchases/purchase-columns'
@@ -11,7 +12,7 @@ const unitOf = ({ unit }: FabricLot) => messages.fabric.units[unit].toLowerCase(
 
 export const lotTable: ListTable<FabricLot, PurchaseSort> = {
   label: messages.fabric.title,
-  name: ({ fabric_name, colorway_name }) => `${fabric_name} · ${colorway_name}`,
+  name: ({ fabric_name }) => fabric_name,
   detail: ({ code }) => code,
   badge: ({ voided_at }) => (voided_at ? <StatusBadge status="voided" /> : null),
   page: ({ purchase_id }) => ({
@@ -19,6 +20,7 @@ export const lotTable: ListTable<FabricLot, PurchaseSort> = {
     params: { purchaseId: purchase_id },
   }),
   columns: [
+    colorColumn({ text: ({ colorway_name }) => colorway_name, isLong: true }),
     supplier,
     date,
     {

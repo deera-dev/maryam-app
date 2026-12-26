@@ -1,15 +1,56 @@
-import { Link } from '@tanstack/react-router'
-import { cn } from '@/shared/cn'
-import { formatDay, formatNumber, formatRupiah } from '@/shared/format'
+import { formatDay, formatRupiah } from '@/shared/format'
+import { sizeColumn } from '@/shared/list/goods-columns'
+import { joinFacts, type ListTable } from '@/shared/list/list-table'
+import { RecordTable } from '@/shared/list/record-table'
 import { RowSkeleton } from '@/shared/list/row-skeleton'
 import { messages } from '@/shared/messages'
-import { cardClasses, cardListClasses, rowClasses } from '@/shared/records/record-row'
 import { RetryMessage } from '@/shared/retry-message'
+import { StatusBadge } from '@/shared/ui/status-badge'
 import type { PayItem, PayItemKind } from './payroll-requests'
 import { type PayItemsOf, usePayItems } from './use-pay-items'
 
 const texts = messages.payroll
-const takenKinds = new Set<PayItemKind>(['deduction', 'defect', 'cutting_deduction'])
+const taken = new Set<PayItemKind>(['deduction', 'defect', 'cutting_deduction'])
+
+function describeNote({ kind, model_code, detail }: PayItem) {
+  if (model_code) return null
+  return kind === 'cutting' && detail
+    ? messages.cuttingWage.spreads.replace('{amount}', detail)
+    : detail
+}
+
+const itemTable: ListTable<PayItem, never> = {
+  label: texts.items,
+  name: ({ kind, title }) =>
+    kind === 'card' ? (title ?? '') : joinFacts([texts.kinds[kind], title]),
+  badge: ({ fits }) =>
+    fits ? null : <StatusBadge status="pending" label={texts.waitsNext} />,
+  page: ({ kind, id }) =>
+    kind === 'card' ? { to: '/sewing-cards/$cardId', params: { cardId: id } } : null,
+  columns: [
+    { id: 'day', label: messages.stockMovement.date, text: ({ day }) => formatDay(day) },
+    {
+      id: 'note',
+      label: messages.purchase.noteShort,
+      text: describeNote,
+      hasOwnLine: true,
+    },
+    { id: 'code', label: messages.cutting.code, text: ({ model_code }) => model_code },
+    {
+      id: 'unit-wage',
+      label: messages.sewingCard.wage,
+      text: ({ unit_wage }) => (unit_wage === null ? null : formatRupiah(unit_wage)),
+      isNamed: true,
+    },
+    sizeColumn({ text: ({ size_name }) => size_name }),
+    { id: 'pieces', label: texts.pieces, amount: ({ quantity }) => quantity },
+    {
+      id: 'amount',
+      label: texts.amountInTable,
+      amount: ({ kind, amount }) => (taken.has(kind) ? -amount : amount),
+    },
+  ],
+}
 
 export function PayItems(props: PayItemsOf) {
   const items = usePayItems(props)
@@ -25,64 +66,7 @@ export function PayItems(props: PayItemsOf) {
   return (
     <section className="flex flex-col gap-3">
       <h2 className="title text-2xl">{texts.items}</h2>
-      <ul aria-label={texts.items} className={cardListClasses}>
-        {items.data.map((item) => (
-          <li key={item.id} className={cardClasses}>
-            {item.kind === 'card' ? (
-              <Link
-                to="/sewing-cards/$cardId"
-                params={{ cardId: item.id }}
-                className={rowClasses}
-              >
-                <ItemText item={item} />
-              </Link>
-            ) : (
-              <div className={cn(rowClasses, 'hover:bg-transparent')}>
-                <ItemText item={item} />
-              </div>
-            )}
-          </li>
-        ))}
-      </ul>
+      <RecordTable label={texts.items} rows={items.data} table={itemTable} />
     </section>
-  )
-}
-
-function describe({ kind, detail, quantity, unit_wage, day, fits }: PayItem) {
-  return [
-    kind === 'cutting' && detail
-      ? messages.cuttingWage.spreads.replace('{amount}', detail)
-      : detail,
-    quantity &&
-      (unit_wage
-        ? `${formatNumber(quantity)} × ${formatRupiah(unit_wage)}`
-        : messages.cutting.pieces.replace('{amount}', formatNumber(quantity))),
-    formatDay(day),
-    fits ? null : texts.waitsNext,
-  ]
-    .filter(Boolean)
-    .join(' · ')
-}
-
-function ItemText({ item }: { item: PayItem }) {
-  const isTaken = takenKinds.has(item.kind)
-  return (
-    <>
-      <span className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="break-words font-bold text-lg leading-tight">
-          {item.kind === 'card' ? item.title : texts.kinds[item.kind]}
-          {item.kind !== 'card' && item.title ? ` · ${item.title}` : ''}
-        </span>
-        <span className="break-words text-muted-foreground">{describe(item)}</span>
-      </span>
-      <span
-        className={cn(
-          'shrink-0 font-bold text-lg',
-          !item.fits && 'text-muted-foreground line-through',
-        )}
-      >
-        {formatRupiah(isTaken ? -item.amount : item.amount)}
-      </span>
-    </>
   )
 }

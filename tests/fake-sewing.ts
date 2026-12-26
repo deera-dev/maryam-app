@@ -26,12 +26,17 @@ export const modelToSew = () => ({
     { id: 'jumbo', name: 'Jumbo', quantity: 7, remaining: 0, colors: [] },
   ],
 })
+const colors = [
+  { id: 'black', name: '1 · Hitam', quantity: 7 },
+  { id: 'white', name: '2 · Putih', quantity: 5 },
+]
 const row = {
   id: 'first',
   number: 'KJ-2612-0001',
   model_code: 'W-001-WLF',
   size_name: 'Midi',
   quantity: 12,
+  colors,
   taken_on: '2026-12-20',
   maker_code: null,
   maker_name: null,
@@ -44,10 +49,6 @@ const card = () => ({
   product_model_id: 'one',
   period_label: '26',
   cutter_name: 'Wawan',
-  colors: [
-    { id: 'black', name: '1 · Hitam', quantity: 7 },
-    { id: 'white', name: '2 · Putih', quantity: 5 },
-  ],
   wage_level: 'medium',
   wage_rate: 2000,
   worker_id: null as string | null,

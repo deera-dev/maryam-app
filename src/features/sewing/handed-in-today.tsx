@@ -10,14 +10,14 @@ import { cardTable } from './card-table'
 import { useCardFilters } from './use-card-filters'
 
 const texts = messages.scan
-const { last_handed_in, model, newest, oldest } = messages.sewingCard.sorts
+const { last_handed_in, model, newest, oldest, size } = messages.sewingCard.sorts
 const { handed_in, incomplete } = messages.sewingCard.statuses
 
 export function HandedInToday() {
   const client = useClient()
   const { brand } = useCurrentStaff()
   const day = today()
-  const { statuses, dates, workers, workshops } = useCardFilters()
+  const { statuses, sizes, dates, workers, workshops } = useCardFilters()
 
   return (
     <section className="flex flex-col gap-3">
@@ -25,9 +25,10 @@ export function HandedInToday() {
       <RecordRows
         label={texts.today}
         searchLabel={messages.sewingCard.search}
-        sorts={{ last_handed_in, model, newest, oldest }}
+        sorts={{ last_handed_in, model, newest, oldest, size }}
         filters={[
           { ...statuses, options: toOptions({ handed_in, incomplete }) },
+          sizes,
           dates,
           workers,
           workshops,

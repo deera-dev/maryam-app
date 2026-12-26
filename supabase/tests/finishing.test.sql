@@ -2,7 +2,7 @@ begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
 \ir fixtures/finishing.psql
-select plan(65);
+select plan(69);
 
 create function tests.price(task text, amount bigint, model text default null, wait integer default 0) returns void language sql
 as $$
@@ -126,6 +126,21 @@ select is(tests.at_finishing(), 'at_finishing 12 9 0 3 0 0', 'a repair comes bac
 select results_eq(
   $$ select status::text, quantity, maker_name from public.list_finishing_defects(tests.id('brand', 'a'), only_statuses => '{returned}') $$,
   $$ values ('returned', 2, 'Sari') $$, 'the list remembers it'
+);
+select is(
+  array(select color_name || ' ' || size_name from public.list_finishing_defects(tests.id('brand', 'a'), sort => 'color')),
+  array['1 · Black Size a', '1 · Black Size a', '2 · White Size a', '2 · White Size a'], 'sorted by color'
+);
+select is(
+  (select count(*)::integer from public.list_finishing_defects(tests.id('brand', 'a'), sort => 'size', only_size_ids => array[tests.id('size', 'a')])),
+  4, 'found by size'
+);
+select is_empty(
+  $$ select id from public.list_finishing_defects(tests.id('brand', 'a'), only_size_ids => array[tests.id('size', 'large')]) $$,
+  'and no other size'
+);
+select is(
+  (select count(*)::integer from public.list_finishing_defects(tests.id('brand', 'a'), 'white')), 2, 'searched by color'
 );
 
 select tests.sign_in_as('sewing');

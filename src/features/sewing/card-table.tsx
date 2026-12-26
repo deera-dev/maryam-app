@@ -1,5 +1,6 @@
 import type { Database } from '@/lib/database.types'
 import { formatDay } from '@/shared/format'
+import { colorColumn, listAmounts, sizeColumn } from '@/shared/list/goods-columns'
 import type { ListTable } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
 import type { CardRow } from './card-requests'
@@ -14,11 +15,13 @@ export const cardTable: ListTable<
 > = {
   label: messages.cutting.code,
   sort: 'model',
-  name: ({ model_code, size_name }) => `${model_code} · ${size_name}`,
+  name: ({ model_code }) => model_code,
   detail: ({ number }) => number,
   badge: ({ status }) => <CardStatusBadge status={status} />,
   page: ({ id }) => ({ to: '/sewing-cards/$cardId', params: { cardId: id } }),
   columns: [
+    colorColumn({ text: ({ colors }) => listAmounts(colors), isLong: true }),
+    sizeColumn({ text: ({ size_name }) => size_name, sort: 'size' }),
     {
       id: 'maker',
       label: texts.maker,
