@@ -67,3 +67,25 @@ it('renames and archives a color', async () => {
     }),
   )
 })
+
+it.each(['colors', 'fabric_types', 'supply_types'])(
+  'shows right away that a name in %s is archived',
+  async (list) => {
+    let archivedAt: string | null = null
+    const server = fakeSupabase({
+      brands: [sampleBrand({ roles: ['admin'] })],
+      answers: {
+        ...fakeDrafts().answers,
+        [`GET /rest/v1/${list}`]: () => [[{ ...black, archived_at: archivedAt }]],
+        'POST /rest/v1/rpc/set_name_archived': () => {
+          archivedAt = '2026-12-26T07:36:41Z'
+          return [null, 204]
+        },
+      },
+    })
+    server.keepSignedIn()
+    const user = openApp(`/settings/names/${list}/black`)
+    await user.click(await screen.findByRole('button', { name: 'Arsipkan' }))
+    expect(await screen.findByRole('button', { name: 'Pulihkan' })).toBeVisible()
+  },
+)

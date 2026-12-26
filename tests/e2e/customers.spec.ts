@@ -19,7 +19,7 @@ async function orderOne(page: Page) {
   await page.getByRole('button', { name: 'Selesai, 1 dipilih' }).click()
   await page
     .getByRole('region', { name: 'W-001-WLF' })
-    .getByRole('group', { name: 'Jual per set' })
+    .getByRole('group', { name: 'Jual per seri' })
     .getByLabel('Midi')
     .fill('1')
 }

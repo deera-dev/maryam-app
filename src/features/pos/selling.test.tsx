@@ -99,6 +99,16 @@ it('asks for goods first, and for a discount below the total', async () => {
   expect(await screen.findByText(/Diskonnya harus lebih kecil/)).toBeVisible()
 })
 
+it('asks for the money first, then for a discount and the buyer', async () => {
+  const { user } = openSales('/sales/new')
+  await addSet(user)
+  const received = await screen.findByLabelText('Uang diterima')
+  for (const later of ['Diskon', /^Nama .*pembeli/]) {
+    const place = received.compareDocumentPosition(screen.getByLabelText(later))
+    expect(place).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+  }
+})
+
 it('asks for a price when the size has none yet', async () => {
   const { user } = openSales('/sales/new')
   const sheet = await openSize(user, /^Jumbo Belum ada harga/)
