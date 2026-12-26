@@ -19,6 +19,7 @@ gaji diterima = gaji pokok + tunjangan − potongan tetap + bonus − denda − 
 
 ## Yang boleh melihat
 - Owner, dan admin atau keuangan yang diberi izin **Lihat gaji**. Izinnya saja tanpa peran itu tidak cukup. Admin tanpa izin itu tidak melihat apa pun, termasuk drafnya.
+- Gaji sendiri hanya bisa dilihat, tidak bisa diubah, dibayar, atau dibatalkan sendiri, termasuk bonus, denda, dan kasbonnya (keputusan Denny, 26 Des 2026). Yang dikecualikan hanya owner. Dijaga trigger `keep_own_salary` di empat tabelnya, jadi fungsi baru ikut terjaga.
 - Staf tidak bisa membuka slipnya sendiri di aplikasi. Slipnya dicetak atau dikirim oleh yang membayar.
 - Baris gaji dan kasbon staf di kas (`salary_payment`, `staff_cash_advance`) hanya bisa dibaca yang boleh melihat gaji. Saldo akun tetap benar untuk semua orang keuangan, karena dijumlah lewat `private.cash_balance`.
 - Pencarian menemukan gaji staf (dari namanya) dan slip gaji (dari nomornya) hanya untuk mereka, tanpa angka di hasilnya. Hitungan "staf belum digaji" di Menunggu juga hanya untuk mereka.

@@ -98,8 +98,24 @@ it('lets an owner give special permissions', async () => {
   })
 })
 
+it('leaves giving the admin and finance roles to the owner', async () => {
+  const finance = sampleStaff({ roles: ['cashier', 'finance'] })
+  const server = fakeStaffScreen([finance])
+  const user = openApp(`/staff/${finance.id}`)
+  expect(await screen.findByRole('checkbox', { name: 'Admin' })).toBeDisabled()
+  expect(
+    screen.getByText('Peran admin dan keuangan hanya bisa diberikan owner.'),
+  ).toBeVisible()
+  await user.click(box('Keuangan'))
+  await user.click(press('Simpan'))
+  expect(await screen.findByText('Tersimpan')).toBeVisible()
+  expect(server.lastBody('set_staff_access')).toMatchObject({ roles: ['cashier'] })
+  expect(screen.queryByRole('button', { name: 'Batalkan' })).not.toBeInTheDocument()
+  await waitFor(() => expect(box('Keuangan')).toBeDisabled())
+})
+
 it('undoes a saved change', async () => {
-  const server = fakeStaffScreen([sampleStaff()])
+  const server = fakeStaffScreen([sampleStaff()], [], true)
   const user = openApp(`/staff/${sampleStaff().id}`)
   await user.click(await screen.findByRole('checkbox', { name: 'Keuangan' }))
   await user.click(press('Simpan'))

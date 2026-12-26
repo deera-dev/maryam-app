@@ -7,7 +7,7 @@ const changedByOthers = 'SF002'
 
 type StaffChange<Input, Output> = {
   change: (client: AppClient, input: Input) => Promise<Output>
-  onDone?: (output: Output) => unknown
+  onDone?: (output: Output, input: Input) => unknown
   onRefused?: (error: { code?: string }) => unknown
 }
 
@@ -21,7 +21,7 @@ export function useStaffChange<Input = void, Output = unknown>({
   return useMutation({
     mutationFn: (input: Input) => change(client, input),
     gcTime: 0,
-    onSuccess: (output) => onDone?.(output),
+    onSuccess: (output, input) => onDone?.(output, input),
     onError: (error: { code?: string }) => {
       if (error.code === changedByOthers) announce(describeError(error))
       onRefused?.(error)

@@ -696,6 +696,7 @@ export const messages = {
     roles: 'Peran',
     stores: 'Toko',
     permissions: 'Izin khusus',
+    rolesHint: 'Peran admin dan keuangan hanya bisa diberikan owner.',
     permissionsHint: 'Hanya owner yang bisa mengubah izin khusus.',
     ownerHint: 'Owner bisa membuka semua bagian.',
     developerAccess: 'Akses developer tidak bisa diubah dari aplikasi.',
@@ -2344,6 +2345,7 @@ export const messages = {
   salary: {
     title: 'Gaji staf',
     closed: 'Belum ada izin lihat gaji. Minta ke owner.',
+    own: 'Gaji sendiri tidak bisa diubah atau dibayar sendiri. Minta ke owner.',
     empty: 'Belum ada staf. Buatkan akunnya dulu di menu Staf.',
     month: 'Bulan gaji',
     monthBefore: 'Bulan sebelumnya',

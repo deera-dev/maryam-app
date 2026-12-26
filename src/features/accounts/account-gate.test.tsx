@@ -3,6 +3,7 @@ import { expect, it } from 'vitest'
 import { fakeSupabase, openApp } from '../../../tests/fake-supabase'
 
 const account = {
+  id: 'me',
   username: 'rina',
   full_name: null,
   status: 'active' as const,
