@@ -8737,6 +8737,16 @@ export type Database = {
           size_name: string
         }[]
       }
+      list_models_for_supplies: {
+        Args: { brand_id: string }
+        Returns: {
+          code: string
+          cut_on: string
+          has_supplies: boolean
+          id: string
+          pieces: number
+        }[]
+      }
       list_models_to_card: {
         Args: { brand_id: string }
         Returns: {
@@ -9763,6 +9773,13 @@ export type Database = {
           unit: Database['public']['Enums']['supply_unit']
         }[]
       }
+      list_supplies_left: {
+        Args: { brand_id: string }
+        Returns: {
+          id: string
+          remaining: number
+        }[]
+      }
       list_supply_purchases: {
         Args: {
           after_id?: string
@@ -10251,6 +10268,18 @@ export type Database = {
       }
       record_inspection: {
         Args: { inspected_on: string; items: Json; note?: string; sewing_card_id: string }
+        Returns: undefined
+      }
+      record_model_supplies: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          note?: string
+          save_id: string
+          usages: Json
+          used_on: string
+        }
         Returns: undefined
       }
       record_opening_balances: {

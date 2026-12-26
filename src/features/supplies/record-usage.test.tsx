@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, expect, it } from 'vitest'
 import { today } from '@/shared/format'
 import { fakeMasters, namesShown } from '../../../tests/fake-masters'
@@ -26,18 +26,34 @@ const model = {
   cut_on: '2026-12-20',
 }
 
+const codes = [
+  { id: 'first', code: 'W-002-WLF', cut_on: '2026-12-20', pieces: 40 },
+  { id: 'second', code: 'W-003-WLF', cut_on: '2026-12-19', pieces: 10 },
+  { id: 'third', code: 'W-004-WLF', cut_on: '2026-12-18', pieces: 10 },
+].map((code) => ({ ...code, has_supplies: code.id === 'third' }))
+
 function open(path: string) {
-  const rows = [supply('white', 'Benang putih', 'roll'), supply('label', 'Label', 'pack')]
+  const rows = [
+    supply('white', 'Benang putih', 'roll'),
+    supply('button', 'Kancing', 'dozen'),
+  ]
   const server = fakeMasters('supplies', rows)
   Object.assign(server.state.answers, {
     'GET /rest/v1/supplies': (_body: never, query: URLSearchParams) => [
-      rows.filter(({ id }) => query.get('id') === `eq.${id}`),
+      rows.filter(({ id }) => !query.has('id') || query.get('id') === `eq.${id}`),
     ],
     'GET /rest/v1/product_models': () => [[model]],
     'POST /rest/v1/rpc/get_supply_stock': () => [[{ remaining: 12.5, level: 'enough' }]],
     'POST /rest/v1/rpc/list_product_models': () => [[model]],
     'POST /rest/v1/rpc/list_supply_purchases': () => [[]],
-    'POST /rest/v1/rpc/record_supply_usages': () => [null, 204],
+    'POST /rest/v1/rpc/record_model_supplies': () => [null, 204],
+    'POST /rest/v1/rpc/list_models_for_supplies': () => [codes],
+    'POST /rest/v1/rpc/list_supplies_left': () => [
+      [
+        { id: 'white', remaining: 12.5 },
+        { id: 'button', remaining: 100 },
+      ],
+    ],
     'POST /rest/v1/rpc/get_product_model': () => [[]],
     'POST /rest/v1/rpc/get_product_costs': () => [[]],
     'POST /rest/v1/rpc/list_supply_usages': () => [
@@ -57,55 +73,81 @@ function open(path: string) {
   return { server, user: openApp(path) }
 }
 
-type User = ReturnType<typeof openApp>
+const cell = (column: string, row: number) =>
+  screen.findByLabelText(`${column}, baris ${row}`)
 
-async function pickSupply(user: User, name: string, label = 'Alat yang dipakai') {
-  await user.click(await screen.findByRole('button', { name: label }))
-  const sheet = within(await screen.findByRole('dialog', { name: 'Pilih alat' }))
-  await user.click(await sheet.findByRole('button', { name: new RegExp(name) }))
-  await user.click(sheet.getByRole('button', { name: /^Selesai/ }))
-  return screen.findByLabelText(name)
-}
-
-it('records several supplies for one model', async () => {
+it('counts the total from what one piece takes, for several supplies of a model', async () => {
   const { server, user } = open('/supplies/use')
   await user.click(await screen.findByRole('button', { name: 'Simpan' }))
-  expect(
-    await screen.findByText('Pilih alatnya, lalu isi jumlahnya.'),
-  ).toBeInTheDocument()
-  await user.click(screen.getByRole('button', { name: 'Kode model' }))
-  const sheet = within(await screen.findByRole('dialog', { name: 'Pilih kode model' }))
-  await user.click(await sheet.findByRole('button', { name: /W-002-WLF/ }))
+  expect(await screen.findByText('Isi alatnya, minimal satu.')).toBeVisible()
 
-  const thread = await pickSupply(user, 'Benang putih')
-  expect(thread).toHaveAccessibleDescription('Sisa 12,5 roll')
-  await user.type(thread, '13')
-  expect(thread).toHaveAccessibleDescription(
-    'Sisanya tinggal 12,5 roll. Kurangi jumlahnya.',
-  )
-  await user.clear(thread)
-  await user.type(thread, '4,5')
-  await user.type(await pickSupply(user, 'Label', 'Tambah alat lain'), '2')
+  await user.type(await cell('Kode model', 1), 'w002{Enter}')
+  expect(await cell('Kode model', 1)).toHaveAccessibleDescription('20 Des 2026 · 40 pcs')
+  await user.type(await cell('Alat', 1), 'kancing{Enter}')
+  await user.type(await cell('Per baju', 1), '6')
+  expect(await cell('Per baju', 1)).toHaveAccessibleDescription('pcs')
+  expect(await cell('Jumlah', 1)).toHaveAttribute('placeholder', '20')
+  expect(await cell('Jumlah', 1)).toHaveAccessibleDescription('lusin')
+
+  expect(await cell('Kode model', 2)).toHaveValue('W-002-WLF')
+  await user.type(await cell('Alat', 2), 'benang{Enter}')
+  await user.type(await cell('Jumlah', 2), '13')
+  expect(
+    await screen.findByText('Sisanya tinggal 12,5 roll. Kurangi jumlahnya.'),
+  ).toBeVisible()
+  await user.clear(await cell('Jumlah', 2))
+  await user.type(await cell('Jumlah', 2), '4,5')
   await user.click(screen.getByRole('button', { name: 'Simpan' }))
   await waitFor(() =>
-    expect(server.lastBody('record_supply_usages')).toMatchObject({
-      product_model_id: 'first',
+    expect(server.lastBody('record_model_supplies')).toMatchObject({
+      save_id: expect.any(String),
       used_on: today(),
       usages: [
-        { supply_id: 'white', quantity: 4.5 },
-        { supply_id: 'label', quantity: 2 },
+        { product_model_id: 'first', supply_id: 'button', quantity: 20 },
+        { product_model_id: 'first', supply_id: 'white', quantity: 4.5 },
       ],
     }),
   )
   await waitFor(() => expect(user.history.location.pathname).toBe('/products/first'))
 })
 
-it('starts with the model it was opened from, and lets a supply go', async () => {
-  const { user } = open('/supplies/use?model=first')
-  expect(await screen.findByText('W-002-WLF')).toBeVisible()
-  await pickSupply(user, 'Label')
-  await user.click(screen.getByRole('button', { name: 'Keluarkan Label' }))
-  expect(screen.queryByLabelText('Label')).not.toBeInTheDocument()
+it('copies the supplies of one code to the others without any', async () => {
+  const { server, user } = open('/supplies/use?model=first')
+  expect(await cell('Kode model', 1)).toHaveValue('W-002-WLF')
+  expect(screen.queryByRole('button', { name: 'Samakan ke kode lain' })).toBeNull()
+  await user.type(await cell('Alat', 1), 'kancing{Enter}')
+  await user.type(await cell('Per baju', 1), '3')
+  await user.click(screen.getByRole('button', { name: 'Samakan ke kode lain' }))
+  const sheet = within(await screen.findByRole('dialog'))
+  expect(sheet.getAllByRole('checkbox')).toHaveLength(1)
+  await user.click(sheet.getByRole('button', { name: 'Centang semua' }))
+  await user.click(sheet.getByRole('button', { name: 'Salin ke 1 kode' }))
+  expect(await screen.findByText('2 kode')).toBeVisible()
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  await waitFor(() =>
+    expect(server.lastBody('record_model_supplies')).toMatchObject({
+      usages: [
+        { product_model_id: 'first', quantity: 10 },
+        { product_model_id: 'second', quantity: 2.5 },
+      ],
+    }),
+  )
+  await waitFor(() => expect(user.history.location.pathname).toBe('/products/costs'))
+})
+
+it('takes the list from Excel, and marks what is wrong', async () => {
+  const { server, user } = open('/supplies/use')
+  fireEvent.paste(await cell('Kode model', 1), {
+    clipboardData: {
+      getData: () =>
+        'Kode\tAlat\tPer baju\nW-002-WLF\tKancing\t3\n\tKancing\t2\nX-1\tLabel\t1',
+    },
+  })
+  expect(await screen.findByText(/^Alat ini sudah ada di atas/)).toBeVisible()
+  expect(screen.getAllByText(/^Belum ada di daftar/)).toHaveLength(2)
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  expect(await screen.findByText('2 baris perlu dibetulkan.')).toBeVisible()
+  expect(server.lastBody('record_model_supplies')).toBeUndefined()
 })
 
 it('shows which models a supply went to', async () => {

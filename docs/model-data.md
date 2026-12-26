@@ -255,7 +255,7 @@ Dibaca dan ditulis hanya oleh owner, dan admin atau keuangan dengan izin `view_s
 | `record_cash_advance` (sudah dibuat) | cash_advance_movements, cash_movements kalau uangnya langsung dikasih |
 | `receive_fabrics` (sudah dibuat) | purchases, fabric_lots satu per warna, cash_movements atau payables, nomor pembelian, dan fabrics, colors, fabric_colorways yang baru |
 | `buy_supplies` (sudah dibuat) | purchases, supply_lots satu per alat, cash_movements atau payables, nomor pembelian, dan supplies yang baru |
-| `record_supply_usages` (sudah dibuat) | supply_usages satu baris per alat, supply_usage_lots per pembelian asal |
+| `record_model_supplies` (sudah dibuat) | supply_usages satu baris per alat, supply_usage_lots per pembelian asal |
 | `void_supply_usage` (sudah dibuat) | supply_usages ditandai batal, alatnya kembali ke sisa |
 | `record_opening_stocks` (sudah dibuat) | Banyak kode sekaligus: kode lama dan warna baru, lalu `record_opening_stock` untuk tiap kode |
 | `record_opening_fabrics`, `record_opening_supplies` (sudah dibuat) | purchases dengan `payment` = `opening`, lot, nomor SA, dan bahan, warna, atau alat yang baru. Tidak menyentuh cash_movements dan payables |
