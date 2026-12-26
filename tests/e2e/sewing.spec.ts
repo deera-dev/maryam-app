@@ -71,7 +71,7 @@ test('an admin makes sewing cards, prints them and takes one back', async ({
   await page.goto('/sewing')
   await expectToFit(page, testInfo, 'models-to-sew')
   await page.getByRole('link', { name: /W-001-WLF/ }).click()
-  await page.getByRole('link', { name: 'Bikin kartu jahit' }).click()
+  await page.getByRole('link', { name: 'Bikin kartu', exact: true }).click()
   await page.getByLabel('Tingkat upah model ini').selectOption('M (sedang)')
   await page.getByLabel('Isi satu ikat').fill('12')
   await expect(page.getByLabel('Midi')).toHaveValue('12 8')
@@ -133,7 +133,7 @@ test('an admin makes sewing cards, prints them and takes one back', async ({
   await expect(page.getByText('Tidak ada yang cocok')).toBeVisible()
   await search.fill('dodi')
   await expect(
-    page.getByRole('table', { name: 'Potongan barang rusak' }).getByRole('row'),
+    page.getByRole('table', { name: 'Potong upah' }).getByRole('row'),
   ).toHaveCount(2)
   await page.goto('/settings/reject-reasons')
   await expect(page.getByRole('link', { name: /Jahitan miring/ })).toBeVisible()

@@ -44,12 +44,14 @@ it('hands over what finishing still has', async () => {
 
 it('lets the warehouse count what it receives', async () => {
   const { server, user } = openFinishing('/finishing/batches', 'distribution')
-  expect(await namesShown('Serah ke gudang')).toEqual([
+  expect(await namesShown('Serahan ke gudang')).toEqual([
     'W-002-WLFSF-2612-0001 · 8 pcs · Gudang barang jadi · 25 Des 2026 14.20 · RinaBelum diterima',
   ])
-  expect(screen.queryByRole('link', { name: 'Serahkan barang' })).not.toBeInTheDocument()
+  expect(
+    screen.queryByRole('link', { name: 'Serahkan ke gudang' }),
+  ).not.toBeInTheDocument()
   await user.click(screen.getByRole('link', { name: /SF-2612-0001/ }))
-  await user.click(await screen.findByRole('link', { name: 'Terima barang' }))
+  await user.click(await screen.findByRole('link', { name: 'Terima dari finishing' }))
   await screen.findByRole('group', { name: '2 · Putih' })
   await user.click(screen.getByRole('button', { name: 'Simpan' }))
   expect(await screen.findByText(/Isi jumlah semua barangnya/)).toBeVisible()
@@ -82,7 +84,9 @@ it('takes back goods that were handed over by mistake', async () => {
   const { server, user } = openFinishing('/finishing/batches/batch')
   expect(await screen.findByText('Ke Gudang barang jadi')).toBeVisible()
   expect(screen.getByText('Dua karung')).toBeVisible()
-  expect(screen.queryByRole('link', { name: 'Terima barang' })).not.toBeInTheDocument()
+  expect(
+    screen.queryByRole('link', { name: 'Terima dari finishing' }),
+  ).not.toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Batalkan serahan' }))
   const sheet = within(await screen.findByRole('dialog', { name: 'Batalkan serahan' }))
   await user.type(sheet.getByLabelText('Alasan'), 'Salah hitung')

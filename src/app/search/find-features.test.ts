@@ -42,6 +42,23 @@ it.each([
   expect(first(text)).toBe(name)
 })
 
+it.each([
+  ['Serahkan ke penjahit', 'Bikin kartu jahit'],
+  ['Serah ke gudang', 'Serahan ke gudang'],
+  ['Serahan finishing', 'Serahan ke gudang'],
+  ['Serahkan barang', 'Serahkan ke gudang'],
+  ['Potongan barang rusak', 'Potong upah'],
+  ['Potong', 'Catat potong'],
+  ['buku kas', 'Uang masuk keluar'],
+])('still finds the old name "%s"', (text, name) => {
+  expect(first(text)).toBe(name)
+})
+
+it('offers the cash book to whoever types its old name', () => {
+  const found = findFeatures(openFeatures(owner, false), 'kas').map(({ name }) => name)
+  expect(found.slice(0, 4)).toContain('Uang masuk keluar')
+})
+
 it('finds nothing for a code, or for signs alone', () => {
   expect(first('W-002-VCS')).toBeUndefined()
   expect(first(' - ')).toBeUndefined()

@@ -66,7 +66,7 @@ it('receives goods, with a reason for what is missing', async () => {
     'Gudang barang jadi ke Toko 1SJ-2612-0001 · 8 pcs · 25 Des 2026 14.20 · RinaDikirim',
   ])
   await user.click(screen.getByRole('link', { name: /SJ-2612-0001/ }))
-  await user.click(await screen.findByRole('link', { name: 'Terima barang' }))
+  await user.click(await screen.findByRole('link', { name: 'Terima kiriman' }))
 
   const white = within(await screen.findByRole('group', { name: '2 · Putih' }))
   await user.click(screen.getByRole('button', { name: 'Simpan' }))
@@ -118,7 +118,7 @@ it('lets an admin settle every difference', async () => {
 it('calls goods back while they are on their way', async () => {
   const { server, user } = openDeliveries('/deliveries/delivery', 'distribution')
   await user.click(await screen.findByRole('button', { name: 'Batalkan kiriman' }))
-  expect(screen.queryByRole('link', { name: 'Terima barang' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: 'Terima kiriman' })).not.toBeInTheDocument()
   const sheet = within(await screen.findByRole('dialog', { name: 'Batalkan kiriman' }))
   await user.type(sheet.getByLabelText('Alasan'), 'Mobilnya mogok')
   await user.click(sheet.getByRole('button', { name: 'Batalkan kiriman' }))

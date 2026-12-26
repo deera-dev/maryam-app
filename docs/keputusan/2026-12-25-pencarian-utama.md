@@ -19,7 +19,7 @@
 **Akses:** jenis data per peran ada di `private.searchable_kinds`, sama dengan peran halamannya dan dites untuk setiap peran. Fitur memakai daftar peran di `app-pages.ts`.
 
 **Menambah halaman atau data baru:**
-- Halaman di `app-pages.ts`: beri kata lainnya di `messages.search.pages`.
+- Halaman di `app-pages.ts`: beri kata lainnya di `messages.search.pages`. Kalau halamannya ganti nama, nama lamanya ditulis di `messages.search.oldNames` supaya tetap ketemu.
 - Halaman tambah atau aksi: daftarkan di `src/app/search/new-record-places.ts`. Tes gagal kalau ada halaman yang belum terdaftar.
 - Jenis data: lihat bagian Pencarian utama di `docs/model-data.md`, lalu isi `record-places.ts` dan `messages.search.kinds`.
 

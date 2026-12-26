@@ -65,7 +65,7 @@ Daftar ini masih contoh dan **[Menunggu om]** untuk dikoreksi sesuai tim Maryam.
 | Admin | Mengatur staf dan data master | Staf, Model, Atur biaya model |
 | Gudang bahan | Bahan masuk dan keluar | Terima bahan, Catat potong |
 | Tukang potong / cutting | Catat hasil potong | Catat potong, Produk |
-| Jahit dan setor | Kirim ke penjahit, terima setoran, upah | Serahkan ke penjahit, Terima setoran, Bayar upah |
+| Jahit dan setor | Kirim ke penjahit, terima setoran, upah | Terima setoran, Bikin kartu jahit, Bayar upah |
 | Finishing | Terima setoran, catat hasil kerja per pekerja, lolos dan reject | Terima setoran, Catat kerja, Serahkan ke gudang |
 | Kasir | Jual, retur, tutup kas | Jual, Retur, Tutup kas |
 | Distribusi | Kirim ke toko, pesanan wilayah dan online | Kirim barang, Pesanan baru |
@@ -540,7 +540,7 @@ Semua berjalan di database. Kolom uang dan modal hanya bisa dicari, difilter, at
 | 4.5 HPP | Modal per pcs | kode model | status (sementara, final), tanggal potong, ada rugi reject | kode, modal per pcs, rugi reject |
 | 4.6 Jahit | Serah terima jahit | kode model, nomor potongan, nama penjahit | penjahit, status (di penjahit, sebagian setor, selesai), ukuran, ada reject, tanggal | tanggal serah, lama di penjahit, sisa belum setor |
 | 4.6 Jahit | Menunggu diperiksa | nomor kartu, kode model, penjahit | sudah pernah diperiksa atau belum, tanggal setor | setor terlama, setor terbaru, kode model, pcs terbanyak |
-| 4.6 Jahit | Potongan barang rusak | nomor kartu, kode model, penjahit | keputusan, tanggal periksa | terbaru, terlama, nama, potongan terbesar |
+| 4.6 Jahit | Potong upah | nomor kartu, kode model, penjahit | keputusan, tanggal periksa | terbaru, terlama, nama, potongan terbesar |
 | 4.6 Jahit | Pekerja | kode, nama | pekerjaan, aktif atau arsip (ada kasbon menyusul) | kode, nama, terbaru (sisa kasbon menyusul) |
 | 4.7 Upah dan kasbon | Upah penjahit | nama penjahit | periode Sabtu, status (belum dibayar, dibayar), penjahit | tanggal, total upah |
 | 4.7 Upah dan kasbon | Buku kasbon satu orang | nomor dokumen, kas, catatan | jenis, tanggal | terbaru, terlama, jumlah terbesar |
@@ -736,7 +736,7 @@ Detail di `docs/tampilan-dan-teks.md`.
 ### 8.1 Navigasi
 
 - HP dan tablet tegak: beranda tiap peran berisi 2 sampai 6 pintasan besar. Di bawah ada bar: **Beranda, Cari, Menu, Akun**.
-- Menu berisi sebelas bagian, masing-masing dengan satu kalimat penjelasan, sesuai peran (`docs/keputusan/2026-12-25-sepuluh-menu.md`).
+- Menu berisi sembilan bagian, masing-masing dengan satu kalimat penjelasan, sesuai peran (`docs/keputusan/2026-12-26-sembilan-menu.md`).
 - **Cari** menemukan semua data dan fitur dari satu kotak, sesuai peran. Di laptop juga lewat Ctrl+K (`docs/keputusan/2026-12-25-pencarian-utama.md`).
 - Tablet mendatar dan laptop: menu samping selalu tampil.
 - **Tombol kembali di HP** (aturan Denny, 24 Des 2026): tidak menutup aplikasi. Tombol kembali menutup modal, lembar, atau filter yang sedang terbuka, kalau tidak ada membuka halaman sebelumnya. Di Beranda aplikasi tetap terbuka. Formulir yang ditinggal tersimpan sebagai draf, tanpa pertanyaan. Halaman yang dibuka dari notifikasi punya halaman induk untuk kembali. Batas browser: sebelum layar disentuh pertama kali setelah aplikasi dibuka, Chrome Android masih bisa menutup aplikasi lewat tombol kembali. Rinciannya di `docs/tampilan-dan-teks.md`.

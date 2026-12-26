@@ -30,7 +30,7 @@ async function recordElectricity(page: Page) {
 }
 
 const cashRows = (page: Page) =>
-  page.getByRole('table', { name: 'Kas', exact: true }).locator('tbody tr')
+  page.getByRole('table', { name: 'Uang masuk keluar', exact: true }).locator('tbody tr')
 
 test('finance opens the accounts and records money by hand', async ({
   page,
@@ -46,7 +46,7 @@ test('finance opens the accounts and records money by hand', async ({
   await expect(page.getByText('Rp 126.500.000')).toBeVisible()
   await expectToFit(page, testInfo, 'cash-opening')
   await save(page)
-  await expectHeading(page, 'Kas')
+  await expectHeading(page, 'Uang masuk keluar')
   await expect(page.getByText('Rp 126.500.000')).toBeVisible()
 
   await recordElectricity(page)

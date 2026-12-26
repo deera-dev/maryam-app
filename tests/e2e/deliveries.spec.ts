@@ -44,7 +44,7 @@ test('goods go from the warehouse to a store, one of them missing', async ({
   await expectToFit(page, testInfo, 'delivery-print')
   await page.goBack()
 
-  await page.getByRole('link', { name: 'Terima barang' }).click()
+  await page.getByRole('link', { name: 'Terima kiriman' }).click()
   await page.getByRole('button', { name: 'Semua sesuai surat jalan' }).click()
   await black.getByLabel('Midi').fill('4')
   await page.getByLabel('Alasan').selectOption('Hilang')

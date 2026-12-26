@@ -55,7 +55,7 @@ export function approve(username: string, role = 'cashier') {
 }
 
 export async function openAccount(page: Page) {
-  await page.getByRole('link', { name: 'Akun' }).click()
+  await page.getByRole('link', { name: 'Akun', exact: true }).click()
 }
 
 export async function signOut(page: Page) {

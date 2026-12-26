@@ -47,7 +47,7 @@ Nama yang sama saja tidak pernah digabung. Kalau satu orang tercatat dua kali, t
 
 ## Di layar
 
-- Pembeli ada di dalam menu Kirim barang.
+- Pembeli ada di dalam menu Kirim & pesanan.
 - Pesanan online untuk pembeli lama: ketik beberapa huruf nama, tekan namanya. Sebelumnya nama, nomor, dan alamat diketik semua (3 isian). Dari halaman pembeli ada tombol untuk langsung mencatat pesanannya.
 - Di kasir isiannya boleh kosong, jadi jual tanpa nama tidak bertambah satu ketukan pun. Dengan pembeli lama: 1 ketikan dan 1 ketukan. Kalau yang diketik nomor baru, kolom namanya langsung muncul.
 

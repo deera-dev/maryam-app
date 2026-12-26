@@ -11,12 +11,14 @@ export const salaryPages = {
   staffAdvances: {
     to: '/staff-advances',
     name: messages.staffAdvance.title,
+    shortName: messages.cashAdvance.title,
     icon: 'wallet',
     roles: 'salary',
   },
   salaryAdjustments: {
     to: '/salary-adjustments',
     name: messages.salaryAdjustment.title,
+    shortName: messages.payAdjustment.title,
     icon: 'receipt',
     roles: 'salary',
   },

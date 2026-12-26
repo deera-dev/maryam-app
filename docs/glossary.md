@@ -53,7 +53,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Ikat | `bundle` | Tumpukan potongan satu ukuran yang dibawa satu penjahit. Satu ikat satu kartu |
 | Setor | `hand_in` | Penjahit mengembalikan barang yang sudah dijahit |
 | Pemeriksaan | `inspection` | Mengecek barang yang disetor. Bisa beberapa putaran kalau ada yang diperbaiki |
-| Usulan potongan, tampil sebagai Potongan barang rusak | `deduction_proposal` | Potongan upah untuk barang rusak permanen karena salah jahit, menunggu keputusan owner |
+| Usulan potongan, tampil sebagai Potong upah | `deduction_proposal` | Potongan upah untuk barang rusak permanen karena salah jahit, menunggu keputusan owner |
 | Belum tuntas | `is_incomplete` | Kartu yang sudah disetor tapi sebagian barangnya menyusul |
 | Reject | `reject` | Barang gagal cek, dicatat dengan alasan |
 | Salah jahit | `is_sewing_fault = true` | Penyebab reject dari penjahit. Yang rusak permanen bisa dipotong dari upah kalau owner setuju |
@@ -64,7 +64,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Upah finishing | `finishing_rate` / `finishing_wage` | Upah per pcs untuk satu pekerjaan, umum atau khusus satu model / total upahnya di satu nota |
 | Hasil kerja finishing | `finishing_work_log` | Satu pekerja, satu pekerjaan, satu kode model, dan jumlah pcs-nya |
 | Rusak di finishing | `finishing_defect` | Barang yang diperbaiki penjahit (`repair`) atau rusak permanen (`rejected`), ditemukan setelah lolos pemeriksaan jahit |
-| Serahan finishing | `finishing_batch` | Barang selesai yang diserahkan finishing, menunggu diterima gudang |
+| Serahan ke gudang | `finishing_batch` | Barang selesai yang diserahkan finishing, menunggu diterima gudang |
 | Borongan | `piece_rate` | Dibayar per pcs yang dikerjakan, bukan gaji tetap |
 | Gosok | `ironing` | Setrika |
 | Seri | `color_set` | Satu kode model, semua warnanya, dalam satu ukuran. Contoh: A-101-VCS midi, 5 warna = 1 seri isi 5 pcs. Penjualan grosir biasanya per seri, kadang satuan |

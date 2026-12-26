@@ -59,7 +59,7 @@ test('a form survives the change to a new version', async ({ page }) => {
   await expectHeading(page, 'Pengaturan brand')
   await removeFile(page, 'account-page', 1)
   await page.getByLabel('Nama brand').fill('Brand Setengah Jadi')
-  await page.getByRole('link', { name: 'Akun' }).first().click()
+  await page.getByRole('link', { name: 'Akun', exact: true }).first().click()
   await expectHeading(page, 'Akun')
   await page.goto('/settings/brand')
   await expect(page.getByLabel('Nama brand')).toHaveValue('Brand Setengah Jadi')

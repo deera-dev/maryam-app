@@ -44,7 +44,7 @@ it('shows what is left after costs and expenses, down to one model', async () =>
       cells: ['500.000', '200.000', '300.000', '20.000', '50.000', '270.000'],
     },
   ])
-  expect(screen.getByText(/^Biaya usaha diambil dari Kas/)).toBeVisible()
+  expect(screen.getByText(/^Biaya usaha diambil dari Uang masuk keluar/)).toBeVisible()
   expect(screen.getByRole('link', { name: /^Biaya usaha/ })).toHaveAttribute(
     'href',
     '/reports/cash?by=category&sort=expenses&period=this_month',

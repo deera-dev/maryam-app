@@ -10,9 +10,9 @@ const save = () => screen.getByRole('button', { name: 'Simpan' })
 
 it('lists what waits for a card', async () => {
   const { server, user } = open('/')
-  const [link] = await screen.findAllByRole('link', { name: 'Serahkan ke penjahit' })
+  const [link] = await screen.findAllByRole('link', { name: 'Bikin kartu jahit' })
   if (link) await user.click(link)
-  expect(await namesShown('Serahkan ke penjahit')).toEqual([
+  expect(await namesShown('Bikin kartu jahit')).toEqual([
     'W-001-WLF19 belum jadi kartu · 12 di penjahit · 9 sudah setor',
   ])
   await user.click(screen.getByRole('button', { name: 'Filter' }))
@@ -25,7 +25,7 @@ it('lists what waits for a card', async () => {
 
 it('turns the bundles into cards and opens the print', async () => {
   const { server, user } = open('/sewing/one')
-  await user.click(await screen.findByRole('link', { name: 'Bikin kartu jahit' }))
+  await user.click(await screen.findByRole('link', { name: 'Bikin kartu' }))
   await user.click(await screen.findByRole('button', { name: 'Simpan' }))
   expect(await screen.findByText('Isi minimal satu ikat.')).toBeVisible()
   await user.selectOptions(screen.getByLabelText('Tingkat upah model ini'), 'M (sedang)')

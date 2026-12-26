@@ -12,6 +12,7 @@ export type PlaceId = keyof typeof messages.search.places
 export type Feature = PageLink & {
   id: PageId | PlaceId
   name: string
+  oldNames?: readonly string[] | undefined
   about: string
   words: string
   icon: IconName
@@ -20,10 +21,20 @@ export type Feature = PageLink & {
 }
 
 const { pages: pageWords } = messages.search
+const oldNames: Partial<Record<PageId, readonly string[]>> = messages.search.oldNames
 
 function pageFeature(id: PageId): Feature {
   const { to, name, icon, roles } = appPages[id]
-  return { id, to, name, icon, roles, about: messages.page[id], words: pageWords[id] }
+  return {
+    id,
+    to,
+    name,
+    icon,
+    roles,
+    oldNames: oldNames[id],
+    about: messages.page[id],
+    words: pageWords[id],
+  }
 }
 
 export const allFeatures: Feature[] = [

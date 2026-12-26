@@ -49,7 +49,9 @@ test('one search finds records and features from any screen', async ({
 test('staff find only what they may open', async ({ page }) => {
   await signInAsStaff(page, 'sewing')
   await page.goto('/search?q=kasbon')
-  await expect(page.getByRole('link', { name: 'Kasbon', exact: true })).toBeVisible()
+  await expect(
+    page.getByRole('main').getByRole('link', { name: 'Kasbon', exact: true }).last(),
+  ).toBeVisible()
   await page.goto('/search?q=contoh+pencarian')
   await expect(page.getByText('Tidak ada yang cocok')).toBeVisible()
 })

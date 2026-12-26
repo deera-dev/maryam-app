@@ -9,7 +9,8 @@ import { HeaderNoteProvider } from '@/shared/screen-header'
 import { useSearchShortcut } from '../search/use-search-keys'
 import { NavRow, navRowClasses } from './nav-row'
 import { SectionBar } from './section-bar'
-import { menuSections, sectionAt } from './sections'
+import { SectionLinks } from './section-links'
+import { menuSections, placeAt } from './sections'
 
 type NavItem = {
   to: '/' | '/search' | '/menu' | '/account'
@@ -42,7 +43,7 @@ function NavIcon({ name, className }: { name: IconName; className: string }) {
 export function AppShell() {
   const { brand } = useCurrentStaff()
   const { pathname } = useLocation()
-  const current = sectionAt(brand, pathname)?.id
+  const place = placeAt(brand, pathname)
   useSearchShortcut()
 
   return (
@@ -73,15 +74,17 @@ export function AppShell() {
           ))}
         </ul>
         <ul aria-label={messages.menu.list}>
-          {menuSections(brand).map(({ id, to, icon, name, about }) => (
-            <li key={id}>
+          {menuSections(brand).map((section) => (
+            <li key={section.id}>
               <NavRow
-                to={to}
-                icon={icon}
-                name={name}
-                about={about}
-                isCurrent={id === current}
+                to={section.to}
+                icon={section.icon}
+                name={section.name}
+                about={section.about}
+                isCurrent={section.id === place?.section.id}
+                isCompact
               />
+              <SectionLinks section={section} here={place?.page} isCompact />
             </li>
           ))}
         </ul>
