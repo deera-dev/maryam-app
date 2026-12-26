@@ -1,6 +1,6 @@
 begin;
 \ir fixtures/two_brands.psql
-select plan(27);
+select plan(28);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'opening_payable', 'UL'), (tests.id('brand', 'a'), 'payable_payment', 'BT');
@@ -109,6 +109,13 @@ select tests.sign_in_as('owner');
 select lives_ok($$ select public.void_opening_payable(tests.debt('N-2'), 'Paid long ago') $$, 'the owner does');
 select isnt_empty(
   $$ select from public.audit_log where table_name = 'payables' and reason = 'Paid long ago' $$, 'and the history tells why'
+);
+
+select is(
+  (select max(value -> 'first_data' ->> 'document_number')
+   from public.list_history(tests.id('brand', 'a'), only_actions => '{void}'), jsonb_array_elements(entries)
+   where value ->> 'source_table' = 'payables' and value ->> 'action' = 'void'),
+  'N-2', 'the whole history still knows it as an old debt'
 );
 
 select * from finish();
