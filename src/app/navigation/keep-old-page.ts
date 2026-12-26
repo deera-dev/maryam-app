@@ -7,11 +7,19 @@ const loadingPart = '[data-loading]'
 
 type Places = { frame: HTMLElement; page: HTMLElement; oldPage: HTMLElement }
 
+function isWaiting(page: HTMLElement) {
+  return page.childElementCount === 0 || page.querySelector(loadingPart) !== null
+}
+
 function findReplaced(changes: MutationRecord[], page: HTMLElement) {
   return changes
     .filter(({ target }) => target === page)
     .flatMap(({ removedNodes }) => [...removedNodes])
     .filter((node) => node instanceof Element && !node.isConnected) as Element[]
+}
+
+function hasTitle(page: HTMLElement) {
+  return page.childElementCount > 0 && page.querySelector(loadingPage) === null
 }
 
 function wasReady(replaced: Element[]) {
@@ -44,13 +52,12 @@ export function keepOldPage(router: AnyRouter, { frame, page, oldPage }: Places)
         showNewPage()
         frame.dataset.late = ''
       },
-      longestWait[page.querySelector(loadingPage) ? 'page' : 'part'],
+      longestWait[hasTitle(page) ? 'part' : 'page'],
     )
   }
 
   function followPage(changes: MutationRecord[]) {
-    const isWaiting = page.querySelector(loadingPart) !== null
-    if (!isWaiting) {
+    if (!isWaiting(page)) {
       delete frame.dataset.late
       if (isKept()) showNewPage()
       return
@@ -58,13 +65,14 @@ export function keepOldPage(router: AnyRouter, { frame, page, oldPage }: Places)
     if (isKept()) return
     const replaced = findReplaced(changes, page)
     if (wasReady(replaced)) keep(replaced)
+    else if (changes.some(({ target }) => target === page)) frame.dataset.late = ''
   }
 
   function rememberScroll() {
     if (!isKept()) oldScroll = window.scrollY
   }
 
-  if (page.querySelector(loadingPart)) frame.dataset.late = ''
+  if (isWaiting(page)) frame.dataset.late = ''
   const observer = new MutationObserver(followPage)
   observer.observe(page, { childList: true, subtree: true })
   window.addEventListener('scroll', rememberScroll, { passive: true })
