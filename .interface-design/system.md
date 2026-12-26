@@ -58,7 +58,7 @@ Jangan memakai `bg-satin`, `bg-tile`, atau `bg-on-satin` sendirian, dan jangan m
 Warna bawaan brand adalah pink dari logo Maryam, `#be638a`. `brandTheme()` memudakannya untuk mode terang dan memekatkannya untuk mode gelap.
 
 ## Logo
-`MaryamMark` (`src/shared/brand/maryam-mark.tsx`) menggambar tiga kelopak logo dengan `currentColor`, jadi `satin-icon` di atas kain dan hitam di cetakan. Tampil di samping nama aplikasi, dan besar transparan di layar masuk dan daftar lewat `withMark`. Warna aslinya, pink dan hijau toska, hanya di ikon aplikasi (`public/`).
+`MaryamMark` (`src/shared/brand/maryam-mark.tsx`) menggambar tiga kelopak logo dengan `currentColor`, jadi `satin-icon` di atas kain dan hitam di cetakan. Tampil di samping nama aplikasi, dan besar transparan di layar masuk dan daftar lewat `withMark`. Lonceng (`BellLink`) ada di seberangnya, kanan atas semua halaman: ikon `satin-icon`, jumlah belum dibaca memakai `bg-main text-on-main`. Warna aslinya, pink dan hijau toska, hanya di ikon aplikasi (`public/`).
 
 Pilihan nyala atau mati memakai kelas `toggle` pada kotak centang biasa.
 

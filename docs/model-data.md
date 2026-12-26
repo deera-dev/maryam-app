@@ -43,7 +43,7 @@ Draf awal. Kolom detail ditentukan saat modulnya dibangun, lalu file ini diperba
 | `company_owners` | Staf yang jadi owner perusahaan | Tidak ada |
 | `company_developers` | Owner yang juga developer, diisi hanya lewat `private.make_developer()` | Tidak ada |
 | `brands` | `name`, `subdomain`, `archived_at` | Owner dan admin, hanya nama |
-| `brand_settings` | Satu baris per brand: logo, warna, alamat, WhatsApp, catatan kaki, fitur aktif, jam notifikasi, batas waktu sesi | Owner dan admin, kecuali fitur aktif |
+| `brand_settings` | Satu baris per brand: logo, warna, alamat, WhatsApp, catatan kaki, fitur aktif, jam dan isi ringkasan harian, batas waktu sesi | Owner dan admin, kecuali fitur aktif |
 | `locations` | `kind`: `fabric_warehouse`, `finished_goods_warehouse`, `store` | Owner dan admin |
 | `sizes` | `name`, `sort_order` | Owner dan admin |
 | `staff` | Milik perusahaan. `status`: `pending`, `active`, `closed`. `user_id` kosong untuk staf tanpa akun. `must_change_password`: kata sandi sementara belum diganti | Diri sendiri, hanya nama, nomor HP, tanggal lahir, foto |
@@ -56,6 +56,8 @@ Draf awal. Kolom detail ditentukan saat modulnya dibangun, lalu file ini diperba
 Status akun dan hak akses staf ditulis lewat RPC, satu transaksi per kejadian: `approve_staff`, `set_staff_access`, `close_staff`, `reopen_staff`. Dibaca lewat `list_staff` dan `get_staff`, selalu dengan brand yang sedang dibuka. Aturannya di `docs/keputusan/2026-12-25-staf-daftar-dan-riwayat.md`.
 
 Lokasi dan ukuran ditulis lewat `save_location`, `set_location_archived`, `save_size`, `set_size_archived`, dan `order_sizes`, dibaca lewat `list_locations` dan `list_sizes`. Aturannya di `docs/keputusan/2026-12-25-lokasi-dan-ukuran.md`.
+
+Notifikasi disimpan di skema `private`: `notifications` (satu baris per orang per kabar), `push_devices` (perangkat yang menyalakan notifikasi), `push_deliveries` (antrean kirim), dan `brand_daily_summaries` (hari yang ringkasannya sudah dibuat). Aplikasi hanya lewat RPC `list_notifications`, `count_unread_notifications`, `read_notifications`, `get_notification`, `get_daily_summary`, `save_daily_summary`, dan `*_push_device`. Aturannya di `docs/keputusan/2026-12-26-notifikasi.md`.
 
 ## Supplier dan uang
 

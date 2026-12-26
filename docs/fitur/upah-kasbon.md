@@ -32,7 +32,7 @@ Contoh (angka contoh dari surat kesepakatan): setor 80 pcs, upah Rp 2.400.000, p
 
 Upah finishing memakai alur yang sama (layar, nota, potong kasbon, kas keluar), dengan rumus dari 4.8. Upahnya masuk ke gajian Sabtu dari hari dikerjakannya. Satu nota upah bisa memuat upah jahit dan upah finishing kalau orangnya sama.
 
-Tambahan dan potongan manual (bonus, persenan, lembur, THR, uang makan, denda, ganti barang rusak): alasan wajib, ikut otomatis saat bayar, baris sendiri di slip atau nota, batal dengan alasan, tercatat di riwayat. Dicatat langsung oleh yang membayar, tanpa persetujuan, dan owner selalu dapat notifikasi bel serta ringkasan harian. Rinciannya di PRD 4.7.
+Tambahan dan potongan manual (bonus, persenan, lembur, THR, uang makan, denda, ganti barang rusak): alasan wajib, ikut otomatis saat bayar, baris sendiri di slip atau nota, batal dengan alasan, tercatat di riwayat. Dicatat langsung oleh yang membayar, tanpa persetujuan, dan owner selalu dapat notifikasi bel serta ringkasan harian (sudah dibuat, `docs/keputusan/2026-12-26-notifikasi.md`). Rinciannya di PRD 4.7.
 
 Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, siapa, kapan, alasan, pemberi izin) dan tampil di tab Riwayat halaman detail (PRD 4.17).
 

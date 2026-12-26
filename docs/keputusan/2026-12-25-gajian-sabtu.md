@@ -20,5 +20,5 @@ Langkah kelima pindahan Doubleco (`2026-12-25-pindahan-doubleco.md`).
 
 ## Belum ada
 - Bayaran tukang sampel masih dicatat sebagai tambahan dengan alasan **sampel**.
-- Notifikasi ke owner setiap ada tambahan atau potongan manual menunggu bagian notifikasi.
+- Notifikasi ke owner setiap ada tambahan atau potongan manual sudah ada sejak 26 Desember, lihat `2026-12-26-notifikasi.md`.
 - Cetakan (nota, rekap setoran, THP) ada di langkah berikutnya.

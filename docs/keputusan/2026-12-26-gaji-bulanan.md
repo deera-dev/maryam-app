@@ -43,4 +43,3 @@ Disimpan di `salary_adjustments`, terpisah dari `pay_adjustments` milik pekerja 
 
 ## Belum ada
 - Gaji untuk orang yang belum punya akun staf, rekening staf, gaji prorata, absen, dan pajak.
-- Notifikasi ke owner setiap ada bonus atau denda, menunggu bagian notifikasi.

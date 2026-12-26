@@ -13,7 +13,7 @@
 **Tombol kembali HP tetap sama.** Riwayat halaman di aplikasi yang terpasang bekerja seperti di browser, jadi aturan di `2026-12-24-tombol-kembali.md` tetap berlaku, termasuk batas sebelum sentuhan pertama.
 
 **Yang ikut diputuskan [Default]:**
-- **Tanpa service worker.** Syarat pasang Chrome yang sekarang tidak menyebutnya, dan aplikasi memang tidak punya mode tanpa internet.
+- **Tanpa service worker** (sejak 26 Desember ada satu, khusus notifikasi, lihat `2026-12-26-notifikasi.md`). Syarat pasang Chrome yang sekarang tidak menyebutnya, dan aplikasi memang tidak punya mode tanpa internet.
 - **Setelah dipasang di iPhone, staf masuk sekali lagi**, karena iPhone memisahkan data aplikasi terpasang dari Safari. Itu ditulis di langkahnya, dan tombolnya ada di layar masuk supaya bisa dipasang dulu.
 
 **Sumber:** web.dev (install criteria) dan panduan iPhone dari Apple dalam bahasa Indonesia. Dibaca 25 Desember 2026.
