@@ -36,11 +36,13 @@
 
 **Struk:**
 - Teks struk dibuat sekali (`receipt-text.ts`), lalu dipakai untuk printer, tampilan di layar, dan dialog cetak. Jadi yang terlihat di layar sama dengan yang tercetak.
+- Struknya langsung tampil di halaman penjualan setelah bayar, dan di halaman retur setelah disimpan, jadi kasir melihatnya tanpa membuka layar lain (permintaan Denny, 26 Des 2026). Cetak otomatis dan **Jual lagi** tidak berubah. Transaksi yang dibatalkan tidak menampilkan struk. Pengaturan, Printer menampilkan contoh struk memakai nama dan catatan kaki brand, sesuai lebar kertas, dan **Cetak contoh struk** mencetak isi yang sama.
 - 58 mm memuat 32 huruf per baris, 80 mm memuat 48. Lebarnya disimpan per HP, awalnya 58 mm **[Default]**. Kertas 80 mm juga dikirimi perintah potong.
 - Hurufnya memakai huruf bawaan printer, jadi cepat dan tajam. Huruf di luar abjad biasa diganti yang paling mirip. Hanya logo yang dikirim sebagai gambar.
 - Printernya disambungkan sekali tiap aplikasinya dibuka, karena Chrome meminta satu tekan untuk Bluetooth. Tombolnya tampil di layar Jual, dan hilang setelah tersambung. Setelah itu struk keluar sendiri, juga kalau printernya sempat mati lalu menyala lagi.
-- Kalau struknya gagal keluar, penjualannya tetap tersimpan, dan ada tombol **Lihat struk** untuk mencetak ulang.
-- iPhone dan laptop tanpa Bluetooth mencetak lewat dialog cetak.
+- Kalau struknya gagal keluar, penjualannya tetap tersimpan, dan bisa dicetak ulang dari halaman itu. **Cara cetak lain** membuka dialog cetak.
+- Di laptop, struk keluar lewat QZ Tray ke printer yang dipilih sekali di Pengaturan, Printer (Denny, 26 Des 2026: kasir memakai HP Android dan laptop, dan struknya tidak boleh ada tulisan tambahan). Pilihannya disimpan di komputer itu, jadi tidak ditanya lagi setelah dimuat ulang. Kalau QZ Tray tidak menjawab, struk lewat printer Bluetooth yang sedang tersambung. Kalau tidak ada, kasir diberi tahu, dan bisa mencetak lewat dialog.
+- iPhone, dan laptop tanpa QZ Tray atau Bluetooth, mencetak lewat dialog cetak.
 - Struk retur ikut keluar sendiri setelah retur disimpan, dan bisa dicetak lagi dari halaman returnya. Isinya nomor retur, nomor struk asalnya, barang yang kembali, potongan diskonnya, uang kembali, dan lewat apa. Alasan retur tidak dicetak **[Default]**, karena itu catatan toko.
 
 **Siapa:**

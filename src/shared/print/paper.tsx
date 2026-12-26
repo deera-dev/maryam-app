@@ -3,7 +3,7 @@ import type { Database } from '@/lib/database.types'
 import { cn } from '@/shared/cn'
 
 export type ShiftedPaper = Database['public']['Enums']['printed_paper']
-export type PrinterUse = ShiftedPaper | 'report' | 'label'
+export type PrinterUse = ShiftedPaper | 'report' | 'label' | 'receipt'
 export type Paper = {
   width: number
   height: number

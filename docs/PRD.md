@@ -404,7 +404,7 @@ Alur jual:
    - Harga banyak kode diisi sekaligus di Produk, tombol **Isi harga jual**: satu baris satu kode, satu kolom per ukuran, diketik atau ditempel dari Excel. Kotak yang dikosongkan tidak mengubah harga yang sekarang.
 6. Bayar: tunai, transfer, atau QRIS. **[Default]** kalau tunai, isi uang diterima dan tampil kembaliannya. Dikosongkan artinya uang pas. Tunai masuk ke laci toko itu, transfer dan QRIS ke rekening yang dipilih di Pengaturan, Lokasi, tab Pembayaran. **[Default]** Pembeli boleh dikosongkan. Kalau diisi, kasir mengetik nama atau nomornya lalu memilih pembeli lama, dan hanya melihat nama dan 3 angka terakhir nomornya.
 7. Simpan (RPC `record_sale`): menulis penjualan, mengurangi stok toko, menambah kas, dalam satu transaksi.
-8. Struk keluar otomatis lewat printer Bluetooth. Struk menampilkan seri sebagai satu baris dengan rincian warna di bawahnya.
+8. Struk keluar otomatis lewat printer Bluetooth. Struknya juga langsung tampil di layar setelah bayar. Struk menampilkan seri sebagai satu baris dengan rincian warna di bawahnya.
 
 Retur:
 - **[Default]** Retur menambah stok toko dan mencatat uang kembali sebagai kas keluar. Tukar barang = retur + penjualan baru.
@@ -415,7 +415,7 @@ Tutup kas harian:
 - Kasir mengetik jumlah uangnya dulu. Baru setelah itu tampil seharusnya berapa dan dari mana asalnya: penjualan tunai, uang kembali retur, dan lainnya. Owner menandai selisih yang sudah dicek.
 
 Struk:
-- Web Bluetooth ke printer ESC/POS di Chrome Android. Printer wajib mendukung Bluetooth BLE.
+- Di HP Android lewat Web Bluetooth ke printer ESC/POS, dan printernya wajib mendukung Bluetooth BLE. Di laptop lewat QZ Tray, printernya cukup dipilih sekali.
 - Lebar 58 atau 80 mm mengikuti printer yang dibeli **[Menunggu om]**. Dua-duanya sudah bisa, dipilih per HP di Pengaturan, Printer.
 - Wajib dites di HP Android dan printer asli sebelum hari dipakai.
 
@@ -669,7 +669,7 @@ Detail di `docs/arsitektur.md`.
 | Kunci rahasia dan layanan luar | Supabase Edge Functions |
 | PDF | @react-pdf/renderer di browser |
 | Excel | write-excel-file di browser (`docs/keputusan/2026-12-26-laporan.md`) |
-| Struk | Web Bluetooth ke printer ESC/POS BLE di Chrome Android |
+| Struk | Web Bluetooth ke printer ESC/POS BLE di Chrome Android, QZ Tray di laptop |
 | Notifikasi | PWA + Web Push, dikirim Edge Function terjadwal |
 | Tes | Vitest, Playwright, tes SQL untuk RLS dan fungsi database |
 | Pemantau error | Buatan sendiri (tabel `error_logs`), UptimeRobot |

@@ -7,7 +7,7 @@ import {
   writeGoods,
   writeReceipt,
   writeTotal,
-} from './receipt-parts'
+} from '@/shared/print/receipt/receipt-parts'
 import type { SalesReturn } from './return-requests'
 import type { Sale, SaleLine } from './sale-requests'
 

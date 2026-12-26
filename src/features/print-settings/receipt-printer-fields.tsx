@@ -1,38 +1,33 @@
+import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
+import { useClient } from '@/lib/supabase'
+import { useCurrentStaff } from '@/shared/current-staff'
 import { messages } from '@/shared/messages'
-import { hasBluetooth } from '@/shared/print/bluetooth'
-import {
-  centeredLines,
-  pairLines,
-  ruleLine,
-  startLines,
-} from '@/shared/print/receipt/receipt-lines'
+import { directPrinter, isComputer, keepPrinter } from '@/shared/print/printer-choice'
+import { receiptBrandQuery } from '@/shared/print/receipt/receipt-brand'
+import { ReceiptPreview } from '@/shared/print/receipt/receipt-preview'
 import {
   keepReceiptWidth,
   readReceiptWidth,
   useReceiptPrinterReady,
 } from '@/shared/print/receipt/receipt-printer'
 import { ReceiptWidthField } from '@/shared/print/receipt/receipt-width-field'
-import {
-  useReceiptConnecting,
-  useReceiptPrinting,
-} from '@/shared/print/receipt/use-receipt-printing'
+import { writeSampleReceipt } from '@/shared/print/receipt/sample-receipt'
+import { useReceiptPrinting } from '@/shared/print/receipt/use-receipt-printing'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
+import { BluetoothReceiptField } from './bluetooth-receipt-field'
+import { ComputerReceiptField } from './computer-receipt-field'
 
 const texts = messages.receipt
 
-const writeTest = (columns: number) => [
-  ...centeredLines(texts.test, columns).map((line) => ({ ...line, isStrong: true })),
-  ruleLine(columns),
-  ...pairLines(texts.testLeft, texts.testRight, columns),
-  ...startLines(texts.testRule, columns),
-]
-
 export function ReceiptPrinterFields() {
+  const client = useClient()
+  const { brand } = useCurrentStaff()
+  const { data: shop } = useQuery(receiptBrandQuery(client, brand))
   const [width, setWidth] = useState(readReceiptWidth)
-  const isReady = useReceiptPrinterReady()
-  const connecting = useReceiptConnecting()
+  const [printer, setPrinter] = useState(() => directPrinter('receipt') ?? '')
+  const isConnected = useReceiptPrinterReady()
   const printing = useReceiptPrinting()
 
   return (
@@ -51,31 +46,33 @@ export function ReceiptPrinterFields() {
           setWidth(next)
         }}
       />
-      {hasBluetooth() ? (
+      {isComputer() ? (
+        <ComputerReceiptField
+          printer={printer}
+          onChange={(next) => setPrinter(keepPrinter('receipt', next).receipt ?? '')}
+        />
+      ) : null}
+      {printer ? null : <BluetoothReceiptField />}
+      {printer || isConnected ? (
         <>
-          <p role="status">{isReady ? texts.connected : texts.notConnected}</p>
-          <div className="flex flex-wrap gap-2">
-            <Button
-              variant={isReady ? 'outline' : 'default'}
-              pending={connecting.isPending}
-              onClick={() => connecting.mutate()}
-            >
-              {isReady ? texts.change : texts.connect}
-            </Button>
-            {isReady ? (
-              <Button
-                pending={printing.isPending}
-                onClick={() => printing.mutate(writeTest)}
-              >
-                {texts.printTest}
-              </Button>
-            ) : null}
-          </div>
-          <FormError error={connecting.error ?? printing.error} />
+          <Button
+            disabled={!shop}
+            pending={printing.isPending}
+            onClick={() =>
+              shop && printing.mutate((columns) => writeSampleReceipt(shop, columns))
+            }
+          >
+            {texts.printTest}
+          </Button>
+          <p className="text-muted-foreground">{texts.testRule}</p>
+          <FormError error={printing.error} />
         </>
-      ) : (
-        <p>{messages.error.noBluetooth}</p>
-      )}
+      ) : null}
+      <div className="flex w-full flex-col gap-3">
+        <h3 className="font-semibold">{texts.preview}</h3>
+        <p>{texts.previewBody}</p>
+        <ReceiptPreview key={width} label={texts.preview} write={writeSampleReceipt} />
+      </div>
     </section>
   )
 }
