@@ -22,6 +22,7 @@ export function sampleBrand(changes: Partial<StaffBrand> = {}): StaffBrand {
     session_timeout_minutes: 30,
     is_owner: false,
     roles: ['cashier'],
+    permissions: [],
     ...changes,
   }
 }

@@ -23,6 +23,7 @@ export const settingsHistoryTables: HistoryTables = {
         label: brand.idle,
         show: (value) => idleTimes[String(value)] ?? String(value),
       },
+      pay_day: { label: messages.salary.payDay },
     },
   },
   document_prefixes: {

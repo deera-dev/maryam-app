@@ -16,6 +16,7 @@ const recordKeys = [
   'wage_rates',
   'sewing_cards',
   'payroll',
+  'salaries',
   'cash_advances',
   'pay_adjustments',
   'reject_reasons',
