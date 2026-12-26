@@ -20,7 +20,7 @@ gaji diterima = gaji pokok + Σ tunjangan − Σ potongan tetap + Σ tambahan ma
 - Slip gaji PDF, hanya bisa dibuka oleh yang punya izin lihat gaji.
 - Tidak termasuk: absen staf dan hitung pajak.
 
-Tambahan dan potongan manual (bonus, persenan, lembur, THR, uang makan, denda, ganti barang rusak): alasan wajib, ikut otomatis saat bayar, baris sendiri di slip atau nota, batal dengan alasan, tercatat di riwayat. Dicatat langsung oleh yang membayar, tanpa persetujuan, dan owner selalu dapat notifikasi bel serta ringkasan harian. Rinciannya di PRD 4.7.
+Tambahan dan potongan manual (bonus, persenan, lembur, THR, uang makan, denda, ganti barang rusak): alasan wajib, ikut otomatis saat bayar, baris sendiri di slip atau nota, batal dengan alasan, tercatat di riwayat. Dicatat langsung oleh yang membayar, tanpa persetujuan, dan owner selalu dapat notifikasi bel serta ringkasan harian (sudah dibuat, `docs/keputusan/2026-12-26-notifikasi.md`). Rinciannya di PRD 4.7.
 
 Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, siapa, kapan, alasan, pemberi izin) dan tampil di tab Riwayat halaman detail (PRD 4.17).
 

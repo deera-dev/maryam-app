@@ -30,6 +30,9 @@
     "daily-summary": {
       "verify_jwt": false
     },
+    "send-notifications": {
+      "verify_jwt": false
+    },
     "sign-in": {
       "verify_jwt": false
     },

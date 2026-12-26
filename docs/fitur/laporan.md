@@ -30,12 +30,15 @@ modal barang terjual = Σ (jumlah terjual × modal per pcs kode model)
 
 Ringkasan harian lewat notifikasi:
 - Dikirim sebagai notifikasi Web Push, bukan email.
-- Aplikasi dipasang sebagai PWA. Edge Function terjadwal mengirim notifikasi. Kunci VAPID disimpan sebagai rahasia Edge Function.
+- Aplikasi dipasang sebagai PWA. Edge Function terjadwal mengirim notifikasi. Kunci VAPID dibuat otomatis dan disimpan di Vault database (`2026-12-26-notifikasi.md`).
 - Menekan notifikasi membuka laporannya.
 - Berjalan di Chrome Android. Di iPhone, aplikasi harus ditambahkan ke layar utama dulu (iOS 16.4 ke atas).
 - Setiap orang mengizinkan notifikasi sekali.
 - Daftar notifikasi di dalam aplikasi (ikon lonceng) menyimpan semuanya.
 - Jam kirim dan isinya bisa diatur per brand.
+- Teks di HP hanya jumlah, tanpa rupiah, karena tampil di layar terkunci.
+
+Sudah dibuat: lonceng, notifikasi HP, ringkasan harian, dan pengaturannya. Aturannya di `docs/keputusan/2026-12-26-notifikasi.md`.
 
 Beranda owner: 3 sampai 4 angka penting di atas: penjualan hari ini, kas, stok menipis. Angka modal dan HPP hanya untuk yang punya izinnya.
 

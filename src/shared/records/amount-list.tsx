@@ -1,6 +1,5 @@
 import { Link, type LinkProps } from '@tanstack/react-router'
 import { type ReactNode, useId } from 'react'
-import { messages } from '@/shared/messages'
 
 const lineClasses = 'flex min-h-15 flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3'
 
@@ -28,7 +27,7 @@ type AmountLineProps = {
   name: string
   amount: string
   unit?: string
-  detail: string
+  detail?: string
   page: Pick<LinkProps, 'to' | 'params' | 'search'>
 }
 
@@ -44,9 +43,9 @@ export function AmountLine({ name, amount, unit, detail, page }: AmountLineProps
           <span className="title text-xl">{amount}</span>
           {unit ? <span className="text-muted-foreground">{unit}</span> : null}
         </span>
-        <span className="w-full break-words text-muted-foreground">
-          {detail || messages.cashBalance.unchanged}
-        </span>
+        {detail ? (
+          <span className="w-full break-words text-muted-foreground">{detail}</span>
+        ) : null}
       </Link>
     </li>
   )

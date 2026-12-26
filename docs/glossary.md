@@ -129,6 +129,9 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Pindah dana | `cash_entry` jenis `transfer` | Uang pindah antar akun kas, misal setor tunai ke bank. Tidak mengubah total kas |
 | Tutup kas | `cash_closing` | Kasir menghitung uang fisik di akhir hari |
 | Arsip | `archive`, kolom `archived_at` | Data master yang tidak dipakai lagi, tetap ada di laporan |
+| Notifikasi, lonceng | `notification` | Satu kabar untuk satu orang, disimpan dan tampil di lonceng |
+| Ringkasan harian | `daily_summary` | Jumlah kejadian satu hari, dikirim ke HP pada jam yang diatur |
+| Notifikasi HP | `push_device` | Perangkat yang dipakai seseorang untuk menerima notifikasi |
 | Batal | `void`, kolom `voided_at` | Transaksi yang dibatalkan dengan alasan, tidak dihapus |
 
 ## Istilah lain yang dipakai di kode
@@ -199,5 +202,5 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | `distribusi.md` | `distribution` |
 | `keuangan.md` | `finance` |
 | `gaji.md` | `salaries` |
-| `laporan.md` | `reports` |
+| `laporan.md` | `reports`, `notifications` |
 | `pendukung.md` | `support` |

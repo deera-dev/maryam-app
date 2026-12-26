@@ -74,4 +74,4 @@ Pengaturan Auth tidak ikut deploy apa pun. Isinya di `supabase/config.jsonc` han
 | Authentication, Rate Limits | Enable IP address forwarding menyala, supaya batas masuk dihitung per orang |
 | Edge Functions, Secrets | `RESEND_API_KEY` dan `SUMMARY_TO`, untuk ringkasan error harian. Buat API key Resend terpisah untuk production |
 
-Di production, Edge Function `sign-in`, `sign-up`, `create-staff`, `set-staff-password`, `change-password`, `forgot-password`, dan `sign-print` dipasang setelah migrasinya, dengan pemeriksaan JWT mati karena masing-masing memeriksa kunci publik atau sesi pemanggilnya sendiri. Langkah ringkasan harian ada di `docs/runbook.md`, dan dijalankan di dev maupun production.
+Di production, Edge Function `sign-in`, `sign-up`, `create-staff`, `set-staff-password`, `change-password`, `forgot-password`, `sign-print`, dan `send-notifications` dipasang setelah migrasinya, dengan pemeriksaan JWT mati karena masing-masing memeriksa kunci publik atau sesi pemanggilnya sendiri. Langkah ringkasan error harian dan notifikasi ada di `docs/runbook.md`, dan dijalankan di dev maupun production.

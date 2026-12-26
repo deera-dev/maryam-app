@@ -62,6 +62,7 @@
     "@types/qz-tray": "2.2.2",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/web-push": "3.6.4",
     "@vitejs/plugin-react": "^6.4.0",
     "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^31.3.0",
@@ -70,6 +71,7 @@
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2",
+    "web-push": "4.0.0",
     "wrangler": "4.177.0"
   }
 }

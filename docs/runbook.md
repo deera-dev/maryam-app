@@ -81,6 +81,18 @@ Sekali per proyek Supabase, setelah migrasinya terpasang.
 3. Di SQL Editor: `select vault.create_secret('https://<ref proyek>.supabase.co', 'project_url');`
 4. Coba sekarang: `select private.request_daily_summary();`, lalu lihat jawabannya dengan `select status_code, content from net._http_response order by id desc limit 1;`
 
+## Notifikasi HP
+
+Di dev tidak ada langkah. Di production, `project_url` harus sudah ada di Vault (langkah 3 di atas) dan Edge Function `send-notifications` terpasang. Dalam 5 menit kuncinya dibuat sendiri. Cek dengan `select count(*) from vault.secrets where name like 'push_%_key';`, hasilnya 3.
+
+Tidak ada notifikasi yang masuk:
+
+1. Di HP: buka lonceng, tekan **Coba kirim**. Kalau tertulis Diblokir, izinkan lewat pengaturan browser atau HP.
+2. Di database: `select status, return_message, start_time from cron.job_run_details where command like '%send_notifications%' order by start_time desc limit 5;`
+3. Error dari pengirimnya masuk ke ringkasan error harian dengan nama `send-notifications` dan `brand-daily-summary`.
+
+Jangan hapus `push_public_key` dan `push_private_key` dari Vault. Kalau hilang, semua orang harus menyalakan notifikasi lagi.
+
 ## Menghilangkan pertanyaan izin QZ Tray
 Cetak langsung sudah jalan tanpa langkah ini, hanya saja QZ Tray bertanya tiap kali mencetak.
 1. Di komputer yang memakai printer: klik kanan ikon QZ Tray, **Advanced**, **Site Manager**, **+**, **Create New**, lalu jawab Yes. QZ Tray membuat folder berisi `digital-certificate.txt` dan `private-key.pem`.

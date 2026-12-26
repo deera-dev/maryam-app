@@ -1,7 +1,7 @@
 import { formatRupiah } from '@/shared/format'
 import { joinFacts } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
-import { AmountLine, AmountList } from './amount-list'
+import { AmountLine, AmountList } from '@/shared/records/amount-list'
 import type { AccountBalance } from './cash-requests'
 
 const texts = messages.cashBalance

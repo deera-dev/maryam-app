@@ -101,6 +101,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           daily_notification_time: string | null
+          daily_summary_parts: Database['public']['Enums']['daily_summary_part'][]
           document_footer: string | null
           enabled_features: string[]
           logo_path: string | null
@@ -116,6 +117,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           daily_notification_time?: string | null
+          daily_summary_parts?: Database['public']['Enums']['daily_summary_part'][]
           document_footer?: string | null
           enabled_features?: string[]
           logo_path?: string | null
@@ -130,6 +132,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           daily_notification_time?: string | null
+          daily_summary_parts?: Database['public']['Enums']['daily_summary_part'][]
           document_footer?: string | null
           enabled_features?: string[]
           logo_path?: string | null
@@ -6200,6 +6203,7 @@ export type Database = {
           token: string
         }[]
       }
+      begin_push: { Args: { push_key: string }; Returns: Json }
       begin_sign_in: {
         Args: { ip_address: string; username: string }
         Returns: {
@@ -6280,6 +6284,7 @@ export type Database = {
         Returns: undefined
       }
       count_goods_in_transit: { Args: { product_model_id: string }; Returns: number }
+      count_unread_notifications: { Args: { brand_id: string }; Returns: number }
       decide_deduction: {
         Args: {
           decision: Database['public']['Enums']['deduction_decision']
@@ -6306,6 +6311,10 @@ export type Database = {
       }
       finish_daily_summary: { Args: { until: string }; Returns: undefined }
       finish_password_change: { Args: { user_id: string }; Returns: undefined }
+      finish_push: {
+        Args: { gone_ids: string[]; push_key: string; sent_ids: string[] }
+        Returns: undefined
+      }
       finish_sign_in: {
         Args: { ip_address: string; username: string }
         Returns: undefined
@@ -6434,6 +6443,15 @@ export type Database = {
         }[]
       }
       get_cutting: { Args: { product_model_id: string }; Returns: Json }
+      get_daily_summary: {
+        Args: { brand_id: string; day: string }
+        Returns: {
+          amount: number
+          line: Database['public']['Enums']['daily_summary_line']
+          part: Database['public']['Enums']['daily_summary_part']
+          quantity: number
+        }[]
+      }
       get_delivery_note: {
         Args: { delivery_note_id: string }
         Returns: {
@@ -6548,6 +6566,16 @@ export type Database = {
           pieces: number
           sizes: Json
           wage_level: Database['public']['Enums']['wage_level']
+        }[]
+      }
+      get_notification: {
+        Args: { brand_id: string; notification_id: string }
+        Returns: {
+          id: string
+          kind: Database['public']['Enums']['notification_kind']
+          person_name: string
+          source_id: string
+          summary_day: string
         }[]
       }
       get_opening_sheet: { Args: { brand_id: string }; Returns: Json }
@@ -6729,6 +6757,7 @@ export type Database = {
           supplier_id: string
         }[]
       }
+      get_push_key: { Args: Record<PropertyKey, never>; Returns: string }
       get_salary_month: {
         Args: { brand_id: string }
         Returns: {
@@ -7050,6 +7079,7 @@ export type Database = {
           number: string
         }[]
       }
+      keep_push_device: { Args: { endpoint: string }; Returns: boolean }
       leave_draft: {
         Args: { content?: Json; draft_id: string; editing_key: string }
         Returns: string
@@ -7651,6 +7681,33 @@ export type Database = {
           archived_at: string
           id: string
           name: string
+        }[]
+      }
+      list_notifications: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          matching_kinds?: Database['public']['Enums']['notification_kind'][]
+          only_kinds?: Database['public']['Enums']['notification_kind'][]
+          only_statuses?: Database['public']['Enums']['notification_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['notification_sort']
+        }
+        Returns: {
+          amount: number
+          created_at: string
+          direction: Database['public']['Enums']['pay_direction']
+          document_number: string
+          id: string
+          is_read: boolean
+          kind: Database['public']['Enums']['notification_kind']
+          note: string
+          person_name: string
+          recorded_by_name: string
+          source_id: string
+          summary_counts: Json
+          summary_day: string
         }[]
       }
       list_opening_stock: {
@@ -8760,6 +8817,10 @@ export type Database = {
         }
         Returns: string
       }
+      read_notifications: {
+        Args: { brand_id: string; notification_id?: string }
+        Returns: undefined
+      }
       receive_fabrics: {
         Args: {
           brand_id: string
@@ -9091,6 +9152,7 @@ export type Database = {
         Args: { product_model_id: string; stock_count_id: string }
         Returns: undefined
       }
+      remove_push_device: { Args: { endpoint: string }; Returns: undefined }
       reopen_staff: {
         Args: { staff_id: string }
         Returns: Database['public']['Enums']['staff_status']
@@ -9166,6 +9228,16 @@ export type Database = {
           editing_key?: string
           initials: string
           name: string
+        }
+        Returns: undefined
+      }
+      save_daily_summary: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          parts: Database['public']['Enums']['daily_summary_part'][]
+          send_time?: string
         }
         Returns: undefined
       }
@@ -9286,6 +9358,19 @@ export type Database = {
           phone: string
         }
         Returns: undefined
+      }
+      save_push_device: {
+        Args: {
+          auth_secret: string
+          brand_id: string
+          endpoint: string
+          public_key: string
+        }
+        Returns: undefined
+      }
+      save_push_keys: {
+        Args: { private_key: string; public_key: string; push_key: string }
+        Returns: Json
       }
       save_reject_reason: {
         Args: {
@@ -9617,6 +9702,7 @@ export type Database = {
         Args: { brand_id: string; names: string[]; taken?: string[] }
         Returns: string[]
       }
+      try_push_device: { Args: { endpoint: string }; Returns: undefined }
       undo_sewing_card_hand_in: {
         Args: { reason: string; sewing_card_id: string }
         Returns: undefined
@@ -9744,6 +9830,22 @@ export type Database = {
       cost_basis: 'per_piece' | 'total'
       cost_sort: 'newest' | 'code' | 'unit_cost' | 'reject_loss'
       cost_status: 'provisional' | 'final'
+      daily_summary_line:
+        | 'sales'
+        | 'sales_returns'
+        | 'sales_orders'
+        | 'pieces_cut'
+        | 'pieces_sewn'
+        | 'pieces_finished'
+        | 'money_in'
+        | 'money_out'
+        | 'wage_additions'
+        | 'wage_deductions'
+        | 'wage_voids'
+        | 'salary_additions'
+        | 'salary_deductions'
+        | 'salary_voids'
+      daily_summary_part: 'sales' | 'orders' | 'production' | 'cash' | 'adjustments'
       deduction_decision: 'pending' | 'deduct' | 'waive'
       delivery_status: 'sent' | 'difference' | 'received' | 'voided'
       difference_settlement: 'back_at_sender' | 'accepted'
@@ -9786,6 +9888,18 @@ export type Database = {
         | 'cash_closing'
       name_list: 'fabric_types' | 'colors' | 'supply_types'
       name_sort: 'name' | 'newest'
+      notification_kind:
+        | 'daily_summary'
+        | 'pay_adjustment_recorded'
+        | 'pay_adjustment_voided'
+        | 'salary_adjustment_recorded'
+        | 'salary_adjustment_voided'
+        | 'wage_payment_undone'
+        | 'wage_payment_voided'
+        | 'salary_payment_voided'
+        | 'problem_report_done'
+      notification_sort: 'newest' | 'oldest'
+      notification_status: 'unread' | 'read'
       order_payment_status: 'unpaid' | 'partly_paid' | 'paid'
       password_request_sort: 'newest' | 'oldest'
       password_request_status: 'waiting' | 'approved' | 'rejected' | 'used' | 'expired'
@@ -10074,6 +10188,23 @@ export const Constants = {
       cost_basis: ['per_piece', 'total'],
       cost_sort: ['newest', 'code', 'unit_cost', 'reject_loss'],
       cost_status: ['provisional', 'final'],
+      daily_summary_line: [
+        'sales',
+        'sales_returns',
+        'sales_orders',
+        'pieces_cut',
+        'pieces_sewn',
+        'pieces_finished',
+        'money_in',
+        'money_out',
+        'wage_additions',
+        'wage_deductions',
+        'wage_voids',
+        'salary_additions',
+        'salary_deductions',
+        'salary_voids',
+      ],
+      daily_summary_part: ['sales', 'orders', 'production', 'cash', 'adjustments'],
       deduction_decision: ['pending', 'deduct', 'waive'],
       delivery_status: ['sent', 'difference', 'received', 'voided'],
       difference_settlement: ['back_at_sender', 'accepted'],
@@ -10118,6 +10249,19 @@ export const Constants = {
       ],
       name_list: ['fabric_types', 'colors', 'supply_types'],
       name_sort: ['name', 'newest'],
+      notification_kind: [
+        'daily_summary',
+        'pay_adjustment_recorded',
+        'pay_adjustment_voided',
+        'salary_adjustment_recorded',
+        'salary_adjustment_voided',
+        'wage_payment_undone',
+        'wage_payment_voided',
+        'salary_payment_voided',
+        'problem_report_done',
+      ],
+      notification_sort: ['newest', 'oldest'],
+      notification_status: ['unread', 'read'],
       order_payment_status: ['unpaid', 'partly_paid', 'paid'],
       password_request_sort: ['newest', 'oldest'],
       password_request_status: ['waiting', 'approved', 'rejected', 'used', 'expired'],
