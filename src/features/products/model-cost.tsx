@@ -6,8 +6,9 @@ import { formatPieces } from '@/shared/stock/stock-lines'
 import { Button } from '@/shared/ui/button'
 import { StatusBadge } from '@/shared/ui/status-badge'
 import { TotalPanel } from '@/shared/ui/total-panel'
-import { CostParts } from './cost-parts'
+import { CostBreakdown } from './cost-breakdown'
 import type { CostStatus, ProductCosts } from './cost-requests'
+import { nameGaps } from './cost-table'
 
 const texts = messages.productModelCost
 
@@ -20,23 +21,19 @@ export function CostStatusBadge({ status }: { status: CostStatus }) {
   )
 }
 
-type UnitCost = Pick<ProductCosts, 'unit_cost' | 'unpriced'>
-
-export function showUnitCost({ unit_cost, unpriced }: UnitCost) {
-  if (unpriced > 0) return texts.incomplete
-  return unit_cost === null ? '-' : formatRupiah(unit_cost)
-}
-
 type ModelCostProps = { modelId: string; cost: ProductCosts }
 
 export function ModelCost({ modelId, cost }: ModelCostProps) {
   const { brand } = useCurrentStaff()
-  const { status, pieces, passed, typed, unpriced } = cost
+  const { status, pieces, passed, typed, gaps, unpriced, cost_so_far } = cost
   const isFinal = status === 'final'
 
   return (
     <div className="flex max-w-xl flex-col items-start gap-5">
-      <TotalPanel label={texts.perPiece} total={showUnitCost(cost)} />
+      <TotalPanel
+        label={gaps.length > 0 ? texts.soFar : texts.production}
+        total={cost_so_far === null ? texts.incomplete : formatRupiah(cost_so_far)}
+      />
       <div className="flex flex-col items-start gap-2">
         <CostStatusBadge status={status} />
         <p>
@@ -49,8 +46,13 @@ export function ModelCost({ modelId, cost }: ModelCostProps) {
             {texts.incompleteHint.replace('{amount}', String(unpriced))}
           </p>
         ) : null}
+        {gaps.length > 0 ? (
+          <p className="font-semibold">
+            {texts.notRecordedYet.replace('{names}', nameGaps(gaps))}
+          </p>
+        ) : null}
       </div>
-      <CostParts modelId={modelId} cost={cost} />
+      <CostBreakdown modelId={modelId} cost={cost} />
       {managesBrand(brand) ? (
         <div className="flex flex-col items-start gap-2">
           <Button asChild variant="outline">

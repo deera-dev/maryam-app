@@ -32,6 +32,7 @@ const recordKeys = [
   'products',
   'product_costs',
   'production',
+  'fixed_costs',
   'purchases',
   'sales_orders',
   'resellers',

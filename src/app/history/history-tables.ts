@@ -10,6 +10,7 @@ import { paymentHistoryTables } from '@/features/finance/debts/payment-history'
 import { financeHistoryTables } from '@/features/finance/finance-history'
 import { batchHistory } from '@/features/finishing/describe-batch'
 import { taskHistory } from '@/features/finishing/task-history'
+import { fixedCostHistory } from '@/features/fixed-costs/fixed-cost-history'
 import { slipHistoryTables } from '@/features/payroll/slip-history'
 import { saleHistory } from '@/features/pos/sale-history'
 import { modelHistoryTables } from '@/features/products/model-history'
@@ -48,6 +49,7 @@ export const allHistoryTables: HistoryTables = {
   ...slipHistoryTables,
   ...saleHistory,
   ...modelHistoryTables,
+  ...fixedCostHistory,
   ...purchaseHistoryTables,
   ...reasonHistory,
   ...salaryHistoryTables,

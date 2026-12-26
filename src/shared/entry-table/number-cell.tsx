@@ -28,7 +28,7 @@ export function NumberCell(props: CellProps<NumberColumn>) {
     <CellFrame
       {...props.position}
       label={column.label}
-      isWide={false}
+      isWide={column.isLong ?? false}
       problem={problem}
       noteId={id}
     >

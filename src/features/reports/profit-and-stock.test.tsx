@@ -69,6 +69,7 @@ it('tells someone who may not see salaries that these are left out', async () =>
     permissions: ['view_cost'],
   })
   expect(await screen.findByText(/Gaji karyawan belum dikurangi/)).toBeVisible()
+  expect(screen.getByText(/gaji dan sewa tidak ikut/)).toBeVisible()
 })
 
 it('keeps costs from people without the permission', async () => {

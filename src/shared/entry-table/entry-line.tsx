@@ -54,7 +54,8 @@ function EveryLine(props: EntryLineProps) {
     repeated,
     actions,
   } = props
-  const numbers = columns.filter(isNumberColumn).length
+  const numbers = columns.filter(isNumberColumn)
+  const isCrowded = numbers.length > 2 && !numbers.some(({ isLong }) => isLong)
   const number = String(place + 1)
   const first = columns.find(({ id }) => id !== repeated)?.id
 
@@ -62,7 +63,7 @@ function EveryLine(props: EntryLineProps) {
     <tr
       className={cn(
         'group relative grid grid-cols-2 gap-2 border-b px-4 py-4 last:border-b-0 sm:pr-17 xl:table-row',
-        numbers > 2 ? 'min-[22rem]:grid-cols-3 sm:grid-cols-6' : 'sm:grid-cols-4',
+        isCrowded ? 'min-[22rem]:grid-cols-3 sm:grid-cols-6' : 'sm:grid-cols-4',
       )}
     >
       {columns.map((column) => {

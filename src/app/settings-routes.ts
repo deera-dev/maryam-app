@@ -86,6 +86,22 @@ export const settingsRoutes = [
   }),
   createRoute({
     getParentRoute: () => shellRoute,
+    path: '/settings/fixed-costs',
+    component: lazyPage(
+      () => import('@/features/fixed-costs/fixed-costs-page'),
+      'FixedCostsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/fixed-costs/$sheetId',
+    component: lazyPage(
+      () => import('@/features/fixed-costs/fixed-cost-sheet-page'),
+      'FixedCostSheetPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
     path: '/settings/printing',
     component: lazyPage(
       () => import('@/features/print-settings/printing-page'),

@@ -1,13 +1,14 @@
 import { doublecoPlace, settingsPlaces } from '@/features/brand-settings/settings-places'
 import { printingStaff } from '@/features/print-settings/printing-roles'
-import type { StaffRole } from '@/shared/current-staff'
+import type { PageRoles } from '@/shared/current-staff'
 import { messages } from '@/shared/messages'
 import { nameLists } from '@/shared/records/name-lists'
 import type { Feature } from './features'
 
-const openTo: Record<string, StaffRole[]> = {
+const openTo: Record<string, PageRoles> = {
   colors: nameLists.colors.roles,
   printing: printingStaff,
+  fixedCosts: 'owner',
 }
 
 export const settingsFeatures: Feature[] = [...settingsPlaces, doublecoPlace].map(

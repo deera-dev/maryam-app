@@ -242,11 +242,15 @@ Komponen modal per pcs per kode model:
 | Upah jahit | Upah per pcs dari data penjahit dan kode model (4.6, 4.7) |
 | Puring dan bordir | Diisi per kode model di "Atur biaya model" (`product_model_costs`) |
 | Finishing | Total upah borongan finishing kode model itu (4.8) |
+| Biaya tetap | Gaji, listrik, dan sewa yang dibagi rata ke tiap pcs, dari Pengaturan (`fixed_costs`) |
+| Toko | Biaya tetap per toko, ditambahkan jadi HPP masuk toko |
 
 ```
 modal per pcs = (total bahan + total alat + total upah jahit + total puring/bordir + total finishing) / pcs lolos
 rugi reject per pcs = modal per pcs − (total modal / pcs hasil potong)
 ```
+
+**HPP produksi** = modal per pcs + biaya tetap per pcs. **HPP masuk toko** = HPP produksi + biaya tetap toko itu. Keduanya baru muncul kalau semua bagian sudah tercatat. Laporan laba memakai modal per pcs tanpa biaya tetap, supaya gaji dan sewa tidak dihitung dua kali. Rinciannya di `docs/keputusan/2026-12-26-hpp-asli-per-kode.md`.
 
 Contoh dari surat kesepakatan (angka contoh): kancing Rp 180.000 dan alat lain untuk 220 pcs W-001-WLF menjadi Rp 3.000 per pcs. Modal W-001-WLF Rp 168.000 per pcs dari bahan, alat, upah, dan finishing.
 
@@ -538,7 +542,7 @@ Semua berjalan di database. Kolom uang dan modal hanya bisa dicari, difilter, at
 | 4.4 Cutting | Kartu WO | kode, kode pola, kain, tukang potong | status, tukang potong, bahan utama, ukuran, perubahan, tanggal | belum dipotong dulu, terbaru, terlama, kode |
 | 4.4 Cutting | Tukang potong | nama, inisial | aktif atau arsip | nama, terbaru |
 | 4.4 dan 4.9 Produk | Produk (kode model, potongan, dan stoknya) | kode model, warna | stok (masih ada, habis, belum masuk), lokasi, ukuran, warna, belum ada foto atau harga, tanggal potong, tukang potong, bahan utama, status (dipakai, diarsipkan, dibatalkan) | terbaru, terlama, kode, stok terbanyak |
-| 4.5 HPP | Modal per pcs | kode model | status (sementara, final), tanggal potong, ada rugi reject | kode, modal per pcs, rugi reject |
+| 4.5 HPP | Modal per pcs | kode model | status (sementara, final), kelengkapan, tanggal potong, ada rugi reject | kode, modal per pcs, rugi reject |
 | 4.6 Jahit | Serah terima jahit | kode model, nomor potongan, nama penjahit | penjahit, status (di penjahit, sebagian setor, selesai), ukuran, ada reject, tanggal | tanggal serah, lama di penjahit, sisa belum setor |
 | 4.6 Jahit | Menunggu diperiksa | nomor kartu, kode model, penjahit | sudah pernah diperiksa atau belum, tanggal setor | setor terlama, setor terbaru, kode model, pcs terbanyak |
 | 4.6 Jahit | Potong upah | nomor kartu, kode model, penjahit | keputusan, tanggal periksa | terbaru, terlama, nama, potongan terbesar |

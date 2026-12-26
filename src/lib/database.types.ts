@@ -2193,6 +2193,140 @@ export type Database = {
           },
         ]
       }
+      fixed_cost_sheets: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          is_replaced: boolean
+          rounding_step: number
+          starts_on: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_replaced?: boolean
+          rounding_step: number
+          starts_on: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_replaced?: boolean
+          rounding_step?: number
+          starts_on?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'fixed_cost_sheets_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'fixed_cost_sheets_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'fixed_cost_sheets_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      fixed_costs: {
+        Row: {
+          amount: number
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          fixed_cost_sheet_id: string
+          id: string
+          location_id: string | null
+          name: string
+          sort_order: number
+          yearly_pieces: number | null
+          yearly_total: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          fixed_cost_sheet_id: string
+          id?: string
+          location_id?: string | null
+          name: string
+          sort_order: number
+          yearly_pieces?: number | null
+          yearly_total?: number | null
+        }
+        Update: {
+          amount?: number
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          fixed_cost_sheet_id?: string
+          id?: string
+          location_id?: string | null
+          name?: string
+          sort_order?: number
+          yearly_pieces?: number | null
+          yearly_total?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'fixed_costs_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'fixed_costs_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'fixed_costs_fixed_cost_sheet_id_brand_id_fkey'
+            columns: ['fixed_cost_sheet_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'fixed_cost_sheets'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'fixed_costs_location_id_brand_id_fkey'
+            columns: ['location_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'locations'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
       form_drafts: {
         Row: {
           brand_id: string
@@ -6942,6 +7076,26 @@ export type Database = {
           tasks: Json
         }[]
       }
+      get_fixed_costs: {
+        Args: { brand_id: string; fixed_cost_sheet_id?: string }
+        Returns: {
+          changed_final_count: number
+          created_at: string
+          created_by_name: string
+          ends_on: string
+          id: string
+          lines: Json
+          model_count: number
+          production_total: number
+          rounding_step: number
+          starts_on: string
+          status: Database['public']['Enums']['fixed_cost_sheet_status']
+          stores: Json
+          void_reason: string
+          voided_at: string
+          voided_by_name: string
+        }[]
+      }
       get_key_numbers: {
         Args: { brand_id: string }
         Returns: {
@@ -7124,18 +7278,24 @@ export type Database = {
         Args: { product_model_id: string }
         Returns: {
           code: string
+          cost_so_far: number
           embroidery_cost: number
           fabric_cost: number
           finishing_cost: number
           finishing_tasks: Json
+          fixed_cost: number
+          fixed_costs: Json
+          gaps: Database['public']['Enums']['cost_gap'][]
           lining_cost: number
           passed: number
           pieces: number
+          production_cost: number
           reject_loss: number
           reject_reasons: Json
           rejected: number
           sewing_cost: number
           status: Database['public']['Enums']['cost_status']
+          store_costs: Json
           supply_cost: number
           total_cost: number
           typed: Json
@@ -8235,6 +8395,26 @@ export type Database = {
           unpaid_wage: number
         }[]
       }
+      list_fixed_cost_sheets: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_statuses?: Database['public']['Enums']['fixed_cost_sheet_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['history_sort']
+        }
+        Returns: {
+          created_by_name: string
+          ends_on: string
+          id: string
+          names: string
+          production_total: number
+          starts_on: string
+          status: Database['public']['Enums']['fixed_cost_sheet_status']
+          store_total: number
+        }[]
+      }
       list_history: {
         Args: {
           after_id?: string
@@ -8657,6 +8837,7 @@ export type Database = {
           brand_id: string
           cut_from?: string
           cut_until?: string
+          only_complete?: boolean
           only_statuses?: Database['public']['Enums']['cost_status'][]
           only_with_loss?: boolean
           page_size?: number
@@ -8665,19 +8846,24 @@ export type Database = {
         }
         Returns: {
           code: string
+          cost_so_far: number
           cut_on: string
           extra_cost: number
           fabric_cost: number
           finishing_cost: number
+          fixed_cost: number
+          gaps: Database['public']['Enums']['cost_gap'][]
           id: string
           passed: number
           period_label: string
           photo_path: string
           pieces: number
+          production_cost: number
           reject_loss: number
           rejected: number
           sewing_cost: number
           status: Database['public']['Enums']['cost_status']
+          store_costs: Json
           supply_cost: number
           total_cost: number
           unit_cost: number
@@ -9607,6 +9793,16 @@ export type Database = {
           yards: number
         }[]
       }
+      preview_fixed_costs: {
+        Args: { brand_id: string; lines: Json; rounding_step: number; starts_on: string }
+        Returns: {
+          amounts: Json
+          changed_final_count: number
+          model_count: number
+          production_total: number
+          stores: Json
+        }[]
+      }
       preview_order_return: {
         Args: { items: Json; sales_order_id: string }
         Returns: {
@@ -10228,6 +10424,18 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_fixed_costs: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          is_confirmed?: boolean
+          lines: Json
+          rounding_step: number
+          starts_on: string
+        }
+        Returns: string
+      }
       save_location: {
         Args: {
           address: string
@@ -10725,6 +10933,10 @@ export type Database = {
         Args: { finishing_work_log_id: string; reason: string }
         Returns: undefined
       }
+      void_fixed_cost_sheet: {
+        Args: { fixed_cost_sheet_id: string; reason: string }
+        Returns: undefined
+      }
       void_inspection: {
         Args: { inspection_id: string; reason: string }
         Returns: undefined
@@ -10817,6 +11029,7 @@ export type Database = {
       cash_closing_status: 'even' | 'unchecked' | 'checked' | 'voided'
       cash_entry_kind: 'money_in' | 'money_out' | 'transfer' | 'opening_balance'
       cost_basis: 'per_piece' | 'total'
+      cost_gap: 'price' | 'fabric' | 'supply' | 'sewing' | 'finishing' | 'fixed_cost'
       cost_sort: 'newest' | 'code' | 'unit_cost' | 'reject_loss'
       cost_status: 'provisional' | 'final'
       customer_channel: 'reseller' | 'online' | 'store'
@@ -10866,6 +11079,7 @@ export type Database = {
       finishing_rate_scope: 'base' | 'model'
       finishing_stage: 'at_finishing' | 'on_its_way' | 'finished'
       finishing_work_status: 'unpaid' | 'on_slip' | 'paid' | 'voided'
+      fixed_cost_sheet_status: 'upcoming' | 'current' | 'past' | 'replaced' | 'voided'
       history_part:
         | 'products'
         | 'stock'
@@ -11252,6 +11466,7 @@ export const Constants = {
       cash_closing_status: ['even', 'unchecked', 'checked', 'voided'],
       cash_entry_kind: ['money_in', 'money_out', 'transfer', 'opening_balance'],
       cost_basis: ['per_piece', 'total'],
+      cost_gap: ['price', 'fabric', 'supply', 'sewing', 'finishing', 'fixed_cost'],
       cost_sort: ['newest', 'code', 'unit_cost', 'reject_loss'],
       cost_status: ['provisional', 'final'],
       customer_channel: ['reseller', 'online', 'store'],
@@ -11303,6 +11518,7 @@ export const Constants = {
       finishing_rate_scope: ['base', 'model'],
       finishing_stage: ['at_finishing', 'on_its_way', 'finished'],
       finishing_work_status: ['unpaid', 'on_slip', 'paid', 'voided'],
+      fixed_cost_sheet_status: ['upcoming', 'current', 'past', 'replaced', 'voided'],
       history_part: [
         'products',
         'stock',

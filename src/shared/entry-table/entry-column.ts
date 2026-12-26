@@ -14,6 +14,7 @@ export type NumberColumn = ColumnTexts & {
   hint?: (row: EntryRow) => string | undefined
   unit?: (row: EntryRow) => string | undefined
   isClosed?: (row: EntryRow) => boolean
+  isLong?: boolean
 }
 export type TextColumn = ColumnTexts & { kind: 'text' | 'date'; mostLetters?: number }
 export type EntryColumn = ChoiceColumn | NumberColumn | TextColumn
