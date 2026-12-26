@@ -76,7 +76,7 @@ test('a reseller stays within a limit, and part of an order comes back', async (
   await page.getByLabel('Alasan').fill('Salah warna')
   await expectToFit(page, testInfo, 'order-return-keep')
   await page.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByText('Lebih bayar Rp 100.000')).toBeVisible()
+  await expect(page.getByText('Lebih bayar Rp 100.000', { exact: true })).toBeVisible()
 
   await page.goto('/orders/new')
   await page.getByRole('button', { name: 'Reseller', exact: true }).click()
