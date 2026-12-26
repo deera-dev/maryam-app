@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
-import { expectHeading } from './accounts-helpers'
+import { expectHeading, password, signOut } from './accounts-helpers'
 import { addBrand, addMaterials, signInAsAdmin } from './brand-helpers'
 
 type Frame = { title: string; scroll: number }
@@ -96,6 +96,19 @@ test('the old page keeps its place while the new one loads', async ({
     .filter(({ title }) => title === 'Menu')
     .map(({ scroll }) => scroll)
   expect([...new Set(oldPlaces)]).toEqual([120])
+})
+
+test('the sign-in page stays in view until the home page is there', async ({ page }) => {
+  const username = await signInAsAdmin(page, addBrand())
+  await signOut(page)
+  await delayData(page, pause(100))
+  await recordFrames(page)
+  await page.getByLabel('Nama pengguna').fill(username)
+  await page.getByLabel('Kata sandi', { exact: true }).fill(password)
+  await page.getByRole('button', { name: 'Masuk' }).click()
+  await expect.poll(async () => (await readFrames(page)).at(-1)?.title).toMatch(/^Halo/)
+  const titles = (await readFrames(page)).map(({ title }) => title)
+  expect([...new Set(titles)]).toEqual(['Masuk', expect.stringMatching(/^Halo/)])
 })
 
 test('the app opens in the chosen look before its files arrive', async ({ page }) => {

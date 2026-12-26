@@ -11,7 +11,7 @@ Denny: "perpindahan pagenya kadang ga smooth ya? ada blank putihnya dulu".
 
 ## Yang dipasang [Default]
 
-- **Halaman lama tetap tampil** sampai yang baru siap digambar, di tempat gulirannya yang tadi. Paling lama setengah detik untuk halaman yang judulnya belum diketahui, dan seperempat detik kalau tinggal sebagian isinya. Lewat dari itu bentuk halamannya langsung tampil tanpa jeda. Garis tipis di atas muncul setelah 300 milidetik.
+- **Halaman lama tetap tampil** sampai yang baru siap digambar, di tempat gulirannya yang tadi. Paling lama setengah detik untuk halaman yang judulnya belum diketahui, dan seperempat detik kalau tinggal sebagian isinya. Lewat dari itu bentuk halamannya langsung tampil tanpa jeda. Garis tipis di atas muncul setelah 300 milidetik. Sesudah masuk, layar masuknya juga tetap tampil sampai Beranda siap.
 - **Judul halaman lama** tidak berubah sampai halamannya berganti. Menu yang ditekan tetap langsung menyala.
 - **Daftar dan kotak tugas** tetap naik sedikit, tapi tidak lagi dari transparan.
 - **Berkas halaman menu dimuat duluan** satu per satu setelah layar pertama selesai, hanya untuk menu yang boleh dibuka orang itu. Berhenti sebentar kalau halaman yang terbuka sedang mengambil data. Tidak jalan kalau HP-nya diatur hemat data atau jaringannya 2G. Karena sudah dimuat, versi baru juga lebih jarang membuat aplikasi buka ulang di tengah jalan.
