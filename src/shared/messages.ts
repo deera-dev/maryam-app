@@ -2941,7 +2941,6 @@ export const messages = {
     allow: 'Izinkan kirim',
     askToAllow: 'Minta izin owner atau admin, atau catat pembayarannya dulu.',
     allowedBy: 'Diizinkan lewat batas utang oleh {name}, {time}',
-    allowedStep: 'Diizinkan lewat batas utang',
   },
   orderReturn: {
     title: 'Retur pesanan',
@@ -2990,7 +2989,6 @@ export const messages = {
     withUnpaid: 'Masih ada yang belum dibayar',
     owes: 'Kurang {amount}',
     duplicate: 'Reseller ini sudah ada di daftar.',
-    debtLimit: 'Batas utang',
     added: 'Reseller ditambah',
     removed: 'Reseller dihapus',
     unpaid: 'Belum dibayar',

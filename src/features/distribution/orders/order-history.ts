@@ -34,7 +34,6 @@ export const orderHistory: HistoryTables = {
       allowed_total: { label: texts.allowedTotal, show: showMoney },
       courier: { label: texts.courier },
       tracking_number: { label: texts.trackingNumber },
-      allowed_total: { label: texts.allowedStep, show: showMoney },
     },
     quiet: ['reseller_id', 'delivery_number'],
   },
