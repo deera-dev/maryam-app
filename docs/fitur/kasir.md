@@ -23,7 +23,7 @@ Alur jual:
    - Kasir bisa mengubah harga barang atau memberi diskon saat jualan, seperti kasir Deera. Diskonnya satu untuk seluruh belanja, dalam rupiah atau persen. Harga biasanya tetap tercatat.
    - Mengubah harga di data produk hanya untuk yang punya izin ubah harga.
    - Harga banyak kode diisi sekaligus di Produk, tombol **Isi harga jual**: satu baris satu kode, satu kolom per ukuran, diketik atau ditempel dari Excel. Kotak yang dikosongkan tidak mengubah harga yang sekarang.
-6. Bayar: tunai, transfer, atau QRIS. **[Default]** kalau tunai, isi uang diterima dan tampil kembaliannya. Dikosongkan artinya uang pas. Tunai masuk ke laci toko itu, transfer dan QRIS ke rekening yang dipilih di Pengaturan, Lokasi, tab Pembayaran.
+6. Bayar: tunai, transfer, atau QRIS. **[Default]** kalau tunai, isi uang diterima dan tampil kembaliannya. Dikosongkan artinya uang pas. Tunai masuk ke laci toko itu, transfer dan QRIS ke rekening yang dipilih di Pengaturan, Lokasi, tab Pembayaran. **[Default]** Pembeli boleh dikosongkan. Kalau diisi, kasir mengetik nama atau nomornya lalu memilih pembeli lama, dan hanya melihat nama dan 3 angka terakhir nomornya (`docs/keputusan/2026-12-26-daftar-pembeli.md`).
 7. Simpan (RPC `record_sale`): menulis penjualan, mengurangi stok toko, menambah kas, dalam satu transaksi.
 8. Struk keluar otomatis lewat printer Bluetooth. Struk menampilkan seri sebagai satu baris dengan rincian warna di bawahnya.
 

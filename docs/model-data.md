@@ -132,19 +132,20 @@ Saldo per barang per lokasi di view `private.stock_balances`, seri lengkap di `p
 
 | Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
 |---|---|---|---|
-| `resellers` | `name`, `region`, `phone`, `address` | Distribusi, keuangan, admin, owner | `save_reseller`, `set_reseller_archived`: distribusi, admin, owner. `debt_limit` lewat `set_reseller_debt_limit`: admin, owner |
-| `sales_orders` | `kind` (`regional`, `online`), `document_number`, `reseller_id`, nama dan alamat saat itu, `location_id`, `ordered_on`, `discount`, `shipping_fee`, waktu dan orang di tiap langkah, `delivery_number`, `courier`, `tracking_number`, status batal | Sama dengan `resellers` | `save_sales_order`, `pack_sales_order`, `send_sales_order`, `receive_sales_order`, `step_back_sales_order`, `void_sales_order`: distribusi, admin, owner. `allow_over_debt_limit`: admin, owner |
+| `customers` | `name`, `phone`, `address`, `merged_into_id` (digabung ke), `archived_at` | Distribusi, keuangan, admin, owner. Kasir hanya lewat `find_customers`: nama dan akhir nomornya | Terisi sendiri dari `save_sales_order`, `record_sale`, dan `resellers`. `save_customer`, `set_customer_archived`, `merge_customers`, `separate_customer`: distribusi, admin, owner |
+| `resellers` | `customer_id`, `name`, `region`, `phone`, `address` | Distribusi, keuangan, admin, owner | `save_reseller`, `set_reseller_archived`: distribusi, admin, owner. `debt_limit` lewat `set_reseller_debt_limit`: admin, owner |
+| `sales_orders` | `kind` (`regional`, `online`), `document_number`, `reseller_id`, `customer_id`, nama dan alamat saat itu, `location_id`, `ordered_on`, `discount`, `shipping_fee`, waktu dan orang di tiap langkah, `delivery_number`, `courier`, `tracking_number`, status batal | Sama dengan `resellers` | `save_sales_order`, `pack_sales_order`, `send_sales_order`, `receive_sales_order`, `step_back_sales_order`, `void_sales_order`: distribusi, admin, owner. `allow_over_debt_limit`: admin, owner |
 | `sales_order_items` | `product_item_id`, `unit` (`color_set`, `single_piece`), `quantity`, `price` per pcs | Sama dengan `resellers` | `save_sales_order` |
 | `sales_order_payments` | `cash_account_id`, `amount` (minus berarti uang kembali), `paid_on`, `order_return_id`, `credit_id`, status batal | Sama dengan `resellers` | `record_order_payment`, `record_order_refund`, `use_reseller_credit`, `void_order_payment`: juga keuangan |
 | `order_returns`, `order_return_items` | `sales_order_id`, `location_id`, `document_number`, `total`, `reason`, status batal; isinya `sales_order_item_id`, `quantity` | Sama dengan `resellers` | `record_order_return`, `void_order_return`: distribusi, admin, owner |
 
-Total dan yang sudah dibayar dihitung di view `private.sales_order_totals`. Aturannya di `docs/keputusan/2026-12-26-pesanan.md`.
+Total dan yang sudah dibayar dihitung di view `private.sales_order_totals`. Belanja tiap pembeli di `private.customer_purchases`, dan satu orang setelah digabung di `private.customer_people`. Aturannya di `docs/keputusan/2026-12-26-pesanan.md` dan `docs/keputusan/2026-12-26-daftar-pembeli.md`.
 
 ## Kasir toko
 
 | Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
 |---|---|---|---|
-| `sales` | `location_id`, `document_number`, `customer_name`, `payment_method`, `cash_account_id`, `subtotal`, `discount`, `total`, `cash_received`, status batal | Kasir untuk tokonya, keuangan, admin, owner | `record_sale`, `void_sale` |
+| `sales` | `location_id`, `document_number`, `customer_id`, `customer_name`, `payment_method`, `cash_account_id`, `subtotal`, `discount`, `total`, `cash_received`, status batal | Kasir untuk tokonya, keuangan, admin, owner | `record_sale`, `void_sale` |
 | `sale_items` | `sale_id`, `line_number`, `product_item_id`, `unit`, `quantity`, `price`, `listed_price` | Sama dengan `sales` | `record_sale` |
 | `store_accounts` | `location_id`, `transfer_account_id`, `qris_account_id` | Semua staf brand itu | `save_store_accounts`: admin, owner |
 | `sales_returns` | `sale_id`, `location_id`, `document_number`, `refund_method` (`cash`, `transfer`), `cash_account_id`, `total` uang kembali, `reason`, status batal | Sama dengan `sales` | `record_sales_return`, `void_sales_return` |

@@ -402,7 +402,7 @@ Alur jual:
    - Kasir bisa mengubah harga barang atau memberi diskon saat jualan, seperti kasir Deera. Diskonnya satu untuk seluruh belanja, dalam rupiah atau persen. Harga biasanya tetap tercatat.
    - Mengubah harga di data produk hanya untuk yang punya izin ubah harga.
    - Harga banyak kode diisi sekaligus di Produk, tombol **Isi harga jual**: satu baris satu kode, satu kolom per ukuran, diketik atau ditempel dari Excel. Kotak yang dikosongkan tidak mengubah harga yang sekarang.
-6. Bayar: tunai, transfer, atau QRIS. **[Default]** kalau tunai, isi uang diterima dan tampil kembaliannya. Dikosongkan artinya uang pas. Tunai masuk ke laci toko itu, transfer dan QRIS ke rekening yang dipilih di Pengaturan, Lokasi, tab Pembayaran.
+6. Bayar: tunai, transfer, atau QRIS. **[Default]** kalau tunai, isi uang diterima dan tampil kembaliannya. Dikosongkan artinya uang pas. Tunai masuk ke laci toko itu, transfer dan QRIS ke rekening yang dipilih di Pengaturan, Lokasi, tab Pembayaran. **[Default]** Pembeli boleh dikosongkan. Kalau diisi, kasir mengetik nama atau nomornya lalu memilih pembeli lama, dan hanya melihat nama dan 3 angka terakhir nomornya.
 7. Simpan (RPC `record_sale`): menulis penjualan, mengurangi stok toko, menambah kas, dalam satu transaksi.
 8. Struk keluar otomatis lewat printer Bluetooth. Struk menampilkan seri sebagai satu baris dengan rincian warna di bawahnya.
 
@@ -429,6 +429,7 @@ Dipakai: gudang dan admin order. Minggu 6.
 
 - Kirim ke toko dengan pola serah terima: gudang menekan **Kirim** dan surat jalan dibuat, toko menekan **Terima**. Stok tercatat per lokasi. **[Default]** selama barang di jalan, stok tercatat di status "Dikirim" dan belum masuk toko.
 - Pesanan wilayah (reseller) dan online, dengan status Baru, Dikemas, Dikirim, Diterima. Pesanan bisa per seri atau satuan, sama seperti kasir.
+- **[Default]** Pembeli online, pembeli toko, dan reseller ada di satu daftar Pembeli yang terisi sendiri dari pesanan dan kasir (diminta Denny, 26 Des 2026). Nomor HP yang sama dianggap orang yang sama, nama saja tidak. Halamannya berisi riwayat belanja, retur, total, dan yang belum dibayar.
 - **[Default]** Pembayaran pesanan dicatat sebagai kas masuk saat dibayar. Stok berkurang saat pesanan dikirim.
 - **[Default]** Pesanan yang sudah dikirim bisa diretur sebagian dengan alasan: stok kembali, tagihan turun, dan lebih bayar dikembalikan atau disimpan. Reseller bisa diberi batas utang; pesanan yang melewatinya baru bisa dikirim setelah diizinkan owner atau admin.
 - **[Default]** Kalau toko menerima jumlah berbeda dengan surat jalan, selisih dicatat dengan alasan dan muncul di Menunggu admin. Admin memilih barangnya ternyata masih di pengirim atau memang tidak ada.
@@ -556,6 +557,8 @@ Semua berjalan di database. Kolom uang dan modal hanya bisa dicari, difilter, at
 | 4.10 Kasir | Tutup kas | nama kasir, catatan | toko, kasir, status (pas, belum dicek, sudah dicek, batal), tanggal | terbaru, terlama, selisih terbesar |
 | 4.11 Distribusi | Surat jalan | nomor surat jalan, kode model | dari lokasi, ke lokasi, status (dikirim, diterima, selisih), tanggal | terbaru, terlama, nomor, pcs terbanyak |
 | 4.11 Distribusi | Pesanan | nomor pesanan, nama pemesan, kode model | jenis (wilayah, online), status (Baru, Dikemas, Dikirim, Diterima, batal), sudah dibayar atau belum, tanggal | terbaru, total |
+| 4.11 Distribusi | Pembeli | nama, nomor HP | belanja lewat (reseller, online, toko), wilayah, belum lunas, status | terakhir belanja, nama, belanja terbanyak, belum dibayar terbesar, terbaru |
+| 4.11 Distribusi | Belanja satu pembeli | nomor, tempat, kode model | jenis, belum lunas, tanggal, status | terbaru, terlama, nilai terbesar |
 | 4.11 Distribusi | Retur pesanan | nomor retur, nomor pesanan, nama pemesan, kode model | jenis (wilayah, online), lokasi, status (tercatat, batal), tanggal | terbaru, terlama, total |
 | 4.12 Keuangan | Kas masuk dan keluar | keterangan, nomor dokumen | akun kas (laci toko, rekening), jenis, kategori, tanggal | terbaru, jumlah |
 | 4.12 Keuangan | Tempo dan utang | nama supplier, nomor dokumen | status (belum jatuh tempo, lewat jatuh tempo, lunas), supplier | jatuh tempo, sisa |
