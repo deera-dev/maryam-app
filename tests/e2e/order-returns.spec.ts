@@ -8,7 +8,10 @@ async function orderSets(page: Page, amount: string) {
   await picker.getByRole('button', { name: /W-001-WLF/ }).click()
   await page.getByRole('button', { name: 'Selesai, 1 dipilih' }).click()
   const goods = page.getByRole('region', { name: 'W-001-WLF' })
-  await goods.getByRole('group', { name: 'Jual per set' }).getByLabel('Midi').fill(amount)
+  await goods
+    .getByRole('group', { name: 'Jual per seri' })
+    .getByLabel('Midi')
+    .fill(amount)
   await page.getByRole('button', { name: 'Simpan' }).click()
   await expect(page.getByRole('heading', { name: 'Reseller Contoh' })).toBeVisible()
 }

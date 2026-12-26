@@ -11,7 +11,7 @@ it('takes goods of a paid order back, and the money with them', async () => {
   expect(await screen.findByLabelText('Masuk ke stok')).toHaveValue('warehouse')
   await user.click(screen.getByRole('button', { name: 'Simpan' }))
   expect(await screen.findByText('Isi jumlah barang yang kembali.')).toBeVisible()
-  const sets = within(screen.getByRole('group', { name: 'W-002-WLF Midi, Per set' }))
+  const sets = within(screen.getByRole('group', { name: 'W-002-WLF Midi, Per seri' }))
   await user.click(sets.getByRole('button', { name: 'Tambah 2 · Putih' }))
   expect(await screen.findByText('Pembeli jadi lebih bayar Rp 91.667.')).toBeVisible()
   expect(screen.getByLabelText('Uangnya keluar dari')).toHaveValue('drawer')
