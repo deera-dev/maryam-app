@@ -18,6 +18,7 @@ const waitingPages: Record<WaitingKind, { page: PageId; status?: string }> = {
   password_request: { page: 'passwordRequests' },
   deduction: { page: 'deductions' },
   unpaid_wage: { page: 'payWages' },
+  unpaid_salary: { page: 'salaries', status: 'unpaid' },
   stock_count: { page: 'stockCounts', status: 'open' },
   incoming_delivery: { page: 'deliveries', status: 'sent' },
   delivery_difference: { page: 'deliveries', status: 'difference' },

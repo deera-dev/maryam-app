@@ -57,6 +57,14 @@ export const messages = {
         title: 'Nota upah',
         words: 'nota upah gaji gajian bayaran slip',
       },
+      staff_salary: {
+        title: 'Gaji staf',
+        words: 'gaji staf karyawan pegawai bulanan tunjangan',
+      },
+      salary_payment: {
+        title: 'Slip gaji',
+        words: 'slip gaji staf karyawan pegawai bulanan',
+      },
       fabric: { title: 'Bahan', words: 'bahan kain' },
       fabric_purchase: {
         title: 'Pembelian bahan',
@@ -167,6 +175,7 @@ export const messages = {
       uncut_work_order: '{amount} WO belum dipotong',
       deduction: '{amount} usulan potongan upah',
       unpaid_wage: '{amount} pekerja belum dibayar',
+      unpaid_salary: '{amount} staf belum digaji',
       stock_count: '{amount} opname belum diselesaikan',
       incoming_delivery: '{amount} kiriman belum diterima',
       delivery_difference: '{amount} surat jalan ada selisihnya',
