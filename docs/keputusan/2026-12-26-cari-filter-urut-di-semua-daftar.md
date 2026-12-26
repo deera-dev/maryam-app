@@ -12,6 +12,6 @@
 - Menunggu diperiksa tetap mulai dari yang paling lama disetor.
 - Sisa di buku kasbon tetap sisa sesudah catatan itu, walaupun urutannya diubah atau sebagian disembunyikan.
 
-**Yang tetap apa adanya:** tab Riwayat, isi satu dokumen, dan urutan ukuran. Daftar Riwayat semua data untuk owner menyusul sesuai PRD 4.17.
+**Yang tetap apa adanya:** tab Riwayat, isi satu dokumen, dan urutan ukuran. Daftar Riwayat semua data untuk owner ada di `2026-12-26-riwayat-gabungan.md`.
 
 **Di database:** sembilan fungsi daftar menerima `sort`, dan tiga di antaranya juga `search` dan tanggal. Isian barunya punya nilai awal, jadi aplikasi versi lama tetap jalan. Izinnya tidak berubah.

@@ -22,6 +22,7 @@ export const saleHistory: HistoryTables = {
       discount: { label: texts.discount, show: showMoney },
       total: { label: texts.total, show: showMoney },
     },
+    quiet: ['cash_account_id', 'subtotal', 'cash_received'],
   },
   sales_returns: {
     added: messages.salesReturn.added,
@@ -34,6 +35,7 @@ export const saleHistory: HistoryTables = {
       total: { label: messages.salesReturn.moneyBack, show: showMoney },
       reason: { label: messages.salesReturn.reasonShort },
     },
+    quiet: ['cash_account_id', 'location_id'],
   },
   sales_return_items: {
     added: messages.salesReturn.itemAdded,
@@ -54,6 +56,7 @@ export const saleHistory: HistoryTables = {
         show: (value) => formatDayAndTime(String(value)),
       },
     },
+    quiet: ['cash_account_id'],
   },
   sale_items: {
     added: texts.itemSold,
@@ -63,5 +66,6 @@ export const saleHistory: HistoryTables = {
       quantity: { label: messages.purchase.quantity, show: showPieces },
       price: { label: messages.selling.price, show: showMoney },
     },
+    quiet: ['line_number', 'listed_price', 'unit'],
   },
 }

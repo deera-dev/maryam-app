@@ -15,12 +15,14 @@ export type Database = {
           device: string | null
           document_number: string | null
           id: number
+          linked_ids: string[] | null
           occurred_at: string
           parent_id: string | null
           permission_granted_by: string | null
           permission_id: string | null
           reason: string | null
           record_id: string
+          search_text: string | null
           staff_id: string | null
           table_name: string
         }
@@ -35,12 +37,14 @@ export type Database = {
           device?: string | null
           document_number?: string | null
           id?: never
+          linked_ids?: never
           occurred_at?: string
           parent_id?: string | null
           permission_granted_by?: string | null
           permission_id?: string | null
           reason?: string | null
           record_id: string
+          search_text?: never
           staff_id?: string | null
           table_name: string
         }
@@ -54,12 +58,14 @@ export type Database = {
           device?: string | null
           document_number?: string | null
           id?: never
+          linked_ids?: never
           occurred_at?: string
           parent_id?: string | null
           permission_granted_by?: string | null
           permission_id?: string | null
           reason?: string | null
           record_id?: string
+          search_text?: never
           staff_id?: string | null
           table_name?: string
         }
@@ -8044,6 +8050,54 @@ export type Database = {
           unpaid_wage: number
         }[]
       }
+      list_history: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          changed_from?: string
+          changed_until?: string
+          only_actions?: Database['public']['Enums']['audit_action'][]
+          only_givers?: string[]
+          only_parts?: Database['public']['Enums']['history_part'][]
+          only_staff?: string[]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['history_sort']
+        }
+        Returns: {
+          device: string
+          entries: Json
+          entry_count: number
+          id: string
+          names: Json
+          occurred_at: string
+          permission_granted_at: string
+          permission_granted_by: string
+          reason: string
+          staff_name: string
+        }[]
+      }
+      list_history_entries: {
+        Args: {
+          after_order?: number
+          brand_id: string
+          page_size?: number
+          save_id: string
+        }
+        Returns: {
+          entries: Json
+          names: Json
+        }[]
+      }
+      list_history_people: {
+        Args: { brand_id: string }
+        Returns: {
+          gave_permission: boolean
+          id: string
+          made_changes: boolean
+          name: string
+        }[]
+      }
       list_locations: {
         Args: {
           after_id?: string
@@ -10446,6 +10500,28 @@ export type Database = {
       finishing_rate_scope: 'base' | 'model'
       finishing_stage: 'at_finishing' | 'on_its_way' | 'finished'
       finishing_work_status: 'unpaid' | 'on_slip' | 'paid' | 'voided'
+      history_part:
+        | 'products'
+        | 'stock'
+        | 'fabrics'
+        | 'supplies'
+        | 'purchases'
+        | 'suppliers'
+        | 'cutting'
+        | 'sewing'
+        | 'finishing'
+        | 'wages'
+        | 'sales'
+        | 'deliveries'
+        | 'orders'
+        | 'money'
+        | 'staff'
+        | 'salaries'
+        | 'settings'
+        | 'problem_reports'
+        | 'drafts'
+      history_place: 'main' | 'detail' | 'effect' | 'hidden'
+      history_sort: 'newest' | 'oldest'
       inspection_outcome: 'passed' | 'repair' | 'rejected'
       location_kind: 'fabric_warehouse' | 'finished_goods_warehouse' | 'store'
       location_sort: 'name' | 'newest' | 'oldest'
@@ -10845,6 +10921,29 @@ export const Constants = {
       finishing_rate_scope: ['base', 'model'],
       finishing_stage: ['at_finishing', 'on_its_way', 'finished'],
       finishing_work_status: ['unpaid', 'on_slip', 'paid', 'voided'],
+      history_part: [
+        'products',
+        'stock',
+        'fabrics',
+        'supplies',
+        'purchases',
+        'suppliers',
+        'cutting',
+        'sewing',
+        'finishing',
+        'wages',
+        'sales',
+        'deliveries',
+        'orders',
+        'money',
+        'staff',
+        'salaries',
+        'settings',
+        'problem_reports',
+        'drafts',
+      ],
+      history_place: ['main', 'detail', 'effect', 'hidden'],
+      history_sort: ['newest', 'oldest'],
       inspection_outcome: ['passed', 'repair', 'rejected'],
       location_kind: ['fabric_warehouse', 'finished_goods_warehouse', 'store'],
       location_sort: ['name', 'newest', 'oldest'],

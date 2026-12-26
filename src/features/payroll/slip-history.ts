@@ -12,6 +12,7 @@ export const slipHistoryTables: HistoryTables = {
     removed: texts.unlocked,
     voided: texts.unlocked,
     columns: {
+      pays_on: { label: texts.week, show: showDay },
       sewing_wage: { label: texts.sewingWage, show: showMoney },
       finishing_wage: { label: texts.finishingWage, show: showMoney },
       additions: { label: texts.additions, show: showMoney },
@@ -22,5 +23,12 @@ export const slipHistoryTables: HistoryTables = {
       paid_on: { label: texts.paidOn, show: showDay },
       cash_account_id: { label: messages.purchase.cashAccount },
     },
+    quiet: [
+      'balance_after',
+      'account_kind',
+      'account_provider',
+      'account_number',
+      'account_holder',
+    ],
   },
 }

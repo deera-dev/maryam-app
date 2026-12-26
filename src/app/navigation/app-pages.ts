@@ -127,6 +127,12 @@ export const appPages: Record<PageId, AppPage> = {
     icon: 'clipboard',
     roles: [],
   },
+  history: {
+    to: '/settings/history',
+    name: messages.historyList.title,
+    icon: 'history',
+    roles: 'owner',
+  },
   settings: {
     to: '/settings',
     name: messages.settings.title,

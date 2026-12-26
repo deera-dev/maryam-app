@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query'
 import { Link, useParams } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
-import type { HistoryTables } from '@/shared/history/describe-history'
 import { RecordHistory } from '@/shared/history/record-history'
 import { LoadingPage } from '@/shared/loading'
 import { messages } from '@/shared/messages'
@@ -17,32 +16,10 @@ import { stockKeepers, stockReaders } from '@/shared/stock/stock-roles'
 import { Button } from '@/shared/ui/button'
 import { StatusBadge } from '@/shared/ui/status-badge'
 import { Tabs } from '@/shared/ui/tabs'
+import { openingHistory } from './opening-history'
 import { getOpening, type Opening, voidOpening } from './opening-requests'
 
 const texts = messages.openingStock
-
-const historyTables: HistoryTables = {
-  stock_openings: {
-    added: texts.added,
-    removed: texts.removed,
-    columns: {
-      product_model_id: { label: messages.cutting.code },
-      location_id: { label: messages.location.title },
-      note: { label: messages.purchase.noteShort },
-    },
-  },
-  stock_movements: {
-    added: messages.stockMovement.title,
-    removed: messages.stockMovement.title,
-    isShort: true,
-    columns: {
-      quantity: {
-        label: messages.purchase.quantity,
-        show: (value) => formatPieces(Number(value)),
-      },
-    },
-  },
-}
 
 export function OpeningPage() {
   return (
@@ -92,7 +69,7 @@ function OpenOpening() {
               <RecordHistory
                 table="stock_openings"
                 recordId={openingId}
-                tables={historyTables}
+                tables={openingHistory}
               />
             ),
           },

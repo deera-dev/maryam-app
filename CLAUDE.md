@@ -96,7 +96,7 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 
 ## Riwayat
 - Setiap tabel usaha wajib trigger ke `audit_log`: aksi, kolom berubah (lama dan baru), staf, waktu, perangkat, alasan, pemberi izin.
-- Tabel baru dipasangi trigger `private.write_audit_log()` di migrasi yang sama.
+- Tabel baru dipasangi trigger `private.write_audit_log()` di migrasi yang sama, dan diberi baris di `private.history_tables` serta kalimatnya di `src/app/history/`.
 - `audit_log` hanya insert. Tanpa kebijakan update atau delete.
 - Setiap detail punya tab Riwayat dalam kalimat biasa. Kolom rahasia disembunyikan untuk yang tidak berhak.
 - Draf ikut dicatat per sesi mengisi. Kata sandi dan kode tidak dicatat.

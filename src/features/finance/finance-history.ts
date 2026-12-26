@@ -39,5 +39,6 @@ export const financeHistoryTables: HistoryTables = {
       },
       is_business_expense: { label: categoryTexts.expense },
     },
+    quiet: ['source_key', 'is_automatic'],
   },
 }
