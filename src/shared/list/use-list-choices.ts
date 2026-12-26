@@ -14,12 +14,17 @@ export type ChosenFilters<FilterId extends string> = Record<FilterId, string[]>
 
 type Kept = { sort?: unknown; filters?: Record<string, unknown> }
 
-type ListSearch = { q?: string; status?: string }
+type ListSearch = { q?: string; status?: string; dates?: string }
 
-export function readListSearch({ q, status }: Record<string, unknown>): ListSearch {
+export function readListSearch({
+  q,
+  status,
+  dates,
+}: Record<string, unknown>): ListSearch {
   return {
     ...(q ? { q: String(q) } : {}),
     ...(typeof status === 'string' ? { status } : {}),
+    ...(typeof dates === 'string' ? { dates } : {}),
   }
 }
 
@@ -58,9 +63,10 @@ export function useListChoices<Sort extends string, FilterId extends string>({
   const key = `maryam-list:${username}:${screen}`
   const [kept, setKept] = useState(() => readKept(key))
   const navigate = useNavigate()
-  const { q: search = '', status }: ListSearch = useSearch({ strict: false })
-  const asked: Record<string, unknown> | undefined = status
-    ? { statuses: [status] }
+  const { q: search = '', status, dates }: ListSearch = useSearch({ strict: false })
+  const isAsked = Boolean(status || dates)
+  const asked: Record<string, unknown> | undefined = isAsked
+    ? { statuses: [status], dates: dates?.split('..') }
     : kept.filters
 
   const sort = sorts.find((option) => option === kept.sort) ?? sorts[0]
@@ -75,7 +81,7 @@ export function useListChoices<Sort extends string, FilterId extends string>({
 
   function keepFilters(filters: Kept['filters'], q = search) {
     keep({ ...kept, filters: filters ?? {} })
-    if (!status && q === search) return
+    if (!isAsked && q === search) return
     navigate({
       to: '.',
       search: readListSearch({ q }),
@@ -89,11 +95,11 @@ export function useListChoices<Sort extends string, FilterId extends string>({
     (next: string) =>
       navigate({
         to: '.',
-        search: readListSearch({ q: next, status }),
+        search: readListSearch({ q: next, status, dates }),
         replace: true,
         resetScroll: false,
       }),
-    [navigate, status],
+    [navigate, status, dates],
   )
 
   return {

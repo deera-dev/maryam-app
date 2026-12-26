@@ -7,6 +7,7 @@ import {
 import { readListSearch } from '@/shared/list/use-list-choices'
 import { cuttingRoutes } from './cutting-routes'
 import { deliveryRoutes, printDeliveryRoute } from './delivery-routes'
+import { financeRoutes } from './finance-routes'
 import { lazyPage } from './lazy-page'
 import { materialRoutes } from './material-routes'
 import { HomePage } from './navigation/home-page'
@@ -119,6 +120,7 @@ const routeTree = rootRoute.addChildren([
       ...deliveryRoutes,
       ...sewingRoutes,
       ...payrollRoutes,
+      ...financeRoutes,
       ...salaryRoutes,
       ...settingsRoutes,
     ]),

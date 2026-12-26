@@ -26,3 +26,17 @@ Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di datab
 - **Pindah dana:** cari keterangan, nomor dokumen. Filter dari akun, ke akun, status (selesai, batal), tanggal. Urutkan terbaru, jumlah.
 
 Selesai kalau saldo kas sama dengan jumlah baris mutasi dan semua transaksi otomatis tercatat.
+
+## Yang sudah jadi
+
+Buku kas (26 Des 2026), kode di `src/features/finance/`, alasannya di `docs/keputusan/2026-12-26-buku-kas.md` dan `docs/keputusan/2026-12-26-kategori-uang.md`:
+
+| Layar | Alamat | Isinya |
+|---|---|---|
+| Kas | `/finance` | Total, sisa tiap akun, semua baris uang; tiap baris membuka nota asalnya |
+| Buku satu akun | `/finance/accounts/$cashAccountId` | Baris akun itu dengan saldo sesudah tiap baris |
+| Catat uang | `/finance/entries/new` | Uang masuk atau keluar lain |
+| Pindah dana | `/finance/transfers` | Daftar dan formulirnya, dengan biaya admin kalau ada |
+| Saldo awal | `/finance/opening` | Semua akun dalam satu lembar, sekali tiap akun |
+| Saldo | `/finance/balances` | Per hari atau per bulan, per akun, per kategori, dan per hari |
+| Kategori uang | `/finance/categories` | Daftar, tambah, ubah, arsip |
