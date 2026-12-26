@@ -44,6 +44,16 @@ it('keeps the pages of one part together, with its actions as buttons', async ()
   expect(menu.getByRole('link', { name: 'Upah' })).not.toHaveAttribute('aria-current')
 })
 
+it('does not repeat the big button of the list in the bar above it', async () => {
+  signInAs(['finance'])
+  const user = openApp('/finance')
+  expect(await namesIn('navigation', 'Isi menu Keuangan')).not.toContain('Catat uang')
+  expect(screen.getByRole('link', { name: 'Catat uang' })).toBeVisible()
+  const bar = within(screen.getByRole('navigation', { name: 'Isi menu Keuangan' }))
+  await user.click(bar.getByRole('link', { name: 'Kategori uang' }))
+  expect(await namesIn('navigation', 'Isi menu Keuangan')).toContain('Catat uang')
+})
+
 it('leaves out the links someone may not use', async () => {
   signInAs(['finance'])
   openApp('/supplies')

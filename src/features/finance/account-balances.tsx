@@ -25,7 +25,7 @@ export function AccountBalances() {
     ({ has_opening_balance, archived_at }) => !has_opening_balance && !archived_at,
   )
   return (
-    <div className="flex max-w-xl flex-col items-start gap-3">
+    <div className="grid items-start gap-3 lg:grid-cols-2">
       <TotalPanel
         label={texts.total}
         total={formatRupiah(sumOf(balances.data, ({ closing }) => closing))}
@@ -45,7 +45,7 @@ export function AccountBalances() {
           </li>
         ))}
       </ul>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 lg:col-span-2">
         {isUnopened ? (
           <Button asChild variant="outline" size="sm">
             <Link to="/finance/opening" state={{ comesBack: true }}>
