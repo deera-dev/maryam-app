@@ -2,6 +2,7 @@ import { formatDay, formatNumber, formatRupiah } from '@/shared/format'
 import type { HistoryTables } from '@/shared/history/describe-history'
 import { messages } from '@/shared/messages'
 import { formatPieces } from '@/shared/stock/stock-lines'
+import { orderReturnHistory } from '../returns/order-return-history'
 
 const texts = messages.order
 const showMoney = (value: unknown) => formatRupiah(Number(value))
@@ -30,6 +31,7 @@ export const orderHistory: HistoryTables = {
       received_at: { label: texts.receivedStep, labelOnly: true },
       courier: { label: texts.courier },
       tracking_number: { label: texts.trackingNumber },
+      allowed_total: { label: texts.allowedStep, show: showMoney },
     },
   },
   sales_order_items: {
@@ -58,6 +60,7 @@ export const orderHistory: HistoryTables = {
       paid_on: { label: texts.paidOn, show: showDay },
     },
   },
+  ...orderReturnHistory,
   stock_movements: {
     added: texts.stockMoved,
     removed: messages.delivery.removed,

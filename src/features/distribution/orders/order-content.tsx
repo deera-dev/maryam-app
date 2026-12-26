@@ -3,9 +3,11 @@ import { useClient } from '@/lib/supabase'
 import { messages } from '@/shared/messages'
 import { VoidRecord } from '@/shared/records/void-record'
 import { Button } from '@/shared/ui/button'
+import { OverLimit } from './order-actions'
 import { OrderFacts, OrderStamps } from './order-facts'
 import { OrderPayments } from './order-payments'
 import { type Order, takeOrderBack, voidOrder } from './order-requests'
+import { OrderReturns } from './order-returns'
 import { OrderSteps } from './order-steps'
 import { OrderedGoods } from './ordered-goods'
 import { ShortGoods } from './short-goods'
@@ -18,15 +20,26 @@ export function OrderContent({ order }: { order: Order }) {
   return (
     <div className="flex max-w-xl flex-col items-stretch gap-6">
       <OrderSteps order={order} />
+      <OverLimit order={order} />
       <ShortGoods order={order} />
       {order.status === 'sent' || order.status === 'received' ? (
-        <Button asChild variant="outline" className="self-start">
-          <Link to="/print/orders/$orderId" params={params}>
-            {messages.delivery.print}
-          </Link>
-        </Button>
+        <div className="flex flex-wrap gap-3">
+          <Button asChild variant="outline">
+            <Link to="/print/orders/$orderId" params={params}>
+              {messages.delivery.print}
+            </Link>
+          </Button>
+          {order.can_return ? (
+            <Button asChild variant="outline">
+              <Link to="/orders/$orderId/return" params={params}>
+                {messages.orderReturn.record}
+              </Link>
+            </Button>
+          ) : null}
+        </div>
       ) : null}
       <OrderedGoods order={order} />
+      <OrderReturns returns={order.returns} />
       <OrderPayments order={order} />
       <OrderFacts order={order} />
       <OrderStamps order={order} />

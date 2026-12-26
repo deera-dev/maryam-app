@@ -21,7 +21,7 @@ export function SendOrder({ order }: { order: Order }) {
       trigger={
         <Button
           variant={order.status === 'packed' ? 'default' : 'outline'}
-          disabled={shortGoods(order).length > 0}
+          disabled={order.is_over_limit || shortGoods(order).length > 0}
         >
           {texts.send}
         </Button>

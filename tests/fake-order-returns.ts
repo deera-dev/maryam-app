@@ -1,8 +1,39 @@
+type Item = { quantity: number }
 type Voided = { voided_at: string | null }
 
 const day = '2026-12-26T04:20:00Z'
 
-export function fakeOrderReturns() {
+export const orderReturnSummary = {
+  id: 'return',
+  document_number: 'RP-2612-0001',
+  total: 91_667,
+  reason: 'Sobek',
+  created_at: day,
+  pieces: 1,
+}
+
+export function orderedLines(returned: number) {
+  const line = (id: string, unit: string, items: object[]) => ({
+    id,
+    code: 'W-002-WLF',
+    period_label: null,
+    size_name: 'Midi',
+    unit,
+    price: 100_000,
+    items,
+  })
+  return [
+    line('sets', 'color_set', [
+      { id: 'set-black', color_name: '1 · Hitam', quantity: 2, returned },
+      { id: 'set-white', color_name: '2 · Putih', quantity: 2, returned: 0 },
+    ]),
+    line('singles', 'single_piece', [
+      { id: 'single-black', color_name: '1 · Hitam', quantity: 2, returned: 0 },
+    ]),
+  ]
+}
+
+export function fakeOrderReturns(isPaid: boolean) {
   const state: Voided = { voided_at: null }
   const listed = () => ({
     id: 'return',
@@ -40,6 +71,12 @@ export function fakeOrderReturns() {
     ],
   })
   return {
+    'POST /rest/v1/rpc/preview_order_return': ({ items }: { items: Item[] }) => {
+      const pieces = items.reduce((sum, { quantity }) => sum + quantity, 0)
+      const total = pieces * 91_667
+      return [[{ total, money_back: isPaid ? total : 0 }]]
+    },
+    'POST /rest/v1/rpc/record_order_return': () => [null, 204],
     'POST /rest/v1/rpc/list_order_returns': () => [
       [
         listed(),

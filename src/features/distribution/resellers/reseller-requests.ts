@@ -61,3 +61,23 @@ export async function archiveReseller(client: AppClient, id: string, archived: b
   })
   if (error) throw error
 }
+
+export async function getResellerDebt(client: AppClient, resellerId: string) {
+  const { data, error } = await client
+    .rpc('get_reseller_debt', { reseller_id: resellerId })
+    .maybeSingle()
+  if (error) throw error
+  return data && { ...data, debt_limit: data.debt_limit as number | null }
+}
+
+export async function setDebtLimit(
+  client: AppClient,
+  resellerId: string,
+  limit: number | null,
+) {
+  const { error } = await client.rpc('set_reseller_debt_limit', {
+    reseller_id: resellerId,
+    ...(limit === null ? {} : { debt_limit: limit }),
+  })
+  if (error) throw error
+}

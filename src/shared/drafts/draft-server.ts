@@ -53,6 +53,7 @@ export type FormName =
   | 'product_costs'
   | 'price_list'
   | 'sales_order'
+  | 'order_return'
   | 'reseller'
   | 'cash_category'
   | 'cash_entry'
