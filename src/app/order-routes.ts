@@ -26,6 +26,23 @@ export const orderRoutes = [
   }),
   createRoute({
     getParentRoute: () => shellRoute,
+    path: '/orders/returns',
+    validateSearch: readListSearch,
+    component: lazyPage(
+      () => import('@/features/distribution/returns/order-returns-page'),
+      'OrderReturnsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/orders/returns/$returnId',
+    component: lazyPage(
+      () => import('@/features/distribution/returns/order-return-page'),
+      'OrderReturnPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
     path: '/orders/$orderId',
     component: lazyPage(
       () => import('@/features/distribution/orders/order-page'),

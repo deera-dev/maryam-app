@@ -97,7 +97,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Buku mutasi | `ledger`, tabel berakhiran `_movements` | Tabel yang mencatat setiap kejadian sebagai satu baris |
 | Barang | `product_item` | Satu kode model dalam satu warna dan satu ukuran. Yang dihitung di stok |
 | Mutasi stok, tampil sebagai Keluar masuk stok | `stock_movement` | Satu baris barang masuk (plus) atau keluar (minus) di satu lokasi |
-| Asal mutasi stok | `stock_source`: `production`, `opening_stock`, `stock_count`, `delivery_note`, `sales_order`, `sale`, `sales_return` | Kejadian yang mengubah stok |
+| Asal mutasi stok | `stock_source`: `production`, `opening_stock`, `stock_count`, `delivery_note`, `sales_order`, `order_return`, `sale`, `sales_return` | Kejadian yang mengubah stok |
 | Produk | `product` | Satu kode model dilihat dari sisi jualnya: foto, harga, ukuran, dan stok. Datanya tetap di `product_models` |
 | Harga jual | `product_price` | Harga per pcs untuk satu ukuran dari satu kode model |
 | Belum masuk stok | `product_level`: `not_stocked` | Kode yang belum pernah ada di gudang barang jadi atau toko. Beda dari `used_up`, yang sudah habis |
@@ -116,6 +116,10 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Pesanan online | `sales_order.kind = 'online'` | Pesanan dari pembeli online |
 | Status pesanan | `sales_order_status`: `new`, `packed`, `sent`, `received`, `voided` | Baru, dikemas, dikirim, diterima, dibatalkan |
 | Status bayar | `order_payment_status`: `unpaid`, `partly_paid`, `paid` | Belum dibayar, dibayar sebagian, lunas |
+| Retur pesanan | `order_return` | Barang pesanan yang dikembalikan sebagian atau semuanya |
+| Uang kembali pesanan | `order_refund` | Lebih bayar yang dikembalikan ke pemesan |
+| Lebih bayar | `credit` | Uang pemesan yang lebih dari tagihannya, bisa dikembalikan atau dipakai di pesanan lain |
+| Batas utang | `debt_limit` | Utang terbesar yang boleh dimiliki satu reseller. Kosong berarti tanpa batas |
 | Reseller | `reseller` | Pembeli tetap di satu wilayah yang menjual lagi |
 | Cara jual, tampil sebagai Jual per | `sale_unit`: `color_set`, `single_piece` | Per seri atau satuan |
 | Sudah dipesan | `promised` | Barang di pesanan lain yang belum dikirim |
