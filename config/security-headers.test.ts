@@ -30,3 +30,10 @@ it('leaves the camera to the app, because sewing cards are scanned', () => {
   expect(policy).toContain('camera=(self)')
   expect(policy).toContain('microphone=()')
 })
+
+it('lets another copy bring its own fonts', () => {
+  const extra = { 'font-src': 'https://fonts.example' }
+  const policy = securityHeaders(undefined, extra)['Content-Security-Policy']
+  expect(policy).toContain("font-src 'self' data: https://fonts.example;")
+  expect(policy).toContain("style-src 'self' 'unsafe-inline';")
+})

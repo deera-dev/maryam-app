@@ -307,6 +307,12 @@ as $$
       join public.colors on colors.id = colorways.color_id
       where items.sewing_card_id = card.id
     ),
+    'passed', case when card.inspection_step <> 'pending' then checked.passed end,
+    'rejected', case when card.inspection_step <> 'pending' then checked.rejected end,
+    'inspection_notes', (
+      select coalesce(jsonb_agg(rounds.note order by rounds.round), '[]') from public.inspections as rounds
+      where rounds.sewing_card_id = card.id and rounds.voided_at is null and rounds.note is not null
+    ),
     'order_id', coalesce(models.work_order_id, models.id),
     'code', models.code,
     'cutter_name', cutters.name,
@@ -316,6 +322,10 @@ as $$
   join public.cutters on cutters.id = models.cutter_id
   join public.fabrics on fabrics.id = models.main_fabric_id
   left join public.product_model_wages as wages on wages.product_model_id = models.id
+  cross join lateral (
+    select sum(items.passed) as passed, sum(items.rejected) as rejected
+    from private.inspected_items as items where items.sewing_card_id = card.id
+  ) as checked
   where models.id = card.product_model_id
 $$;
 

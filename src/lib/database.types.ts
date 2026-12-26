@@ -10452,6 +10452,10 @@ export type Database = {
         Args: { archived: boolean; cutter_id: string }
         Returns: undefined
       }
+      set_doubleco_photo: {
+        Args: { order_id: string; photo_id: string }
+        Returns: undefined
+      }
       set_fabric_archived: {
         Args: { archived: boolean; fabric_id: string }
         Returns: undefined

@@ -1,7 +1,7 @@
 begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
-select plan(62);
+select plan(66);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'sewing_card', 'KJ'),
@@ -59,7 +59,10 @@ as $$
   ) -> 'orders') as item
 $$;
 create function tests.card(place integer) returns uuid language sql security definer
-as $$ select id from public.sewing_cards where number like '%-' || lpad(place::text, 4, '0') $$;
+as $$
+  select id from public.sewing_cards
+  where brand_id = tests.id('brand', 'a') and number like '%-' || lpad(place::text, 4, '0')
+$$;
 create function tests.cards(status text default 'all', search text default '', only_to_inspect boolean default false)
 returns text language sql
 as $$
@@ -124,6 +127,16 @@ select is(
   (select jsonb_path_query_array(shown, '$.sizes[*].name') from public.get_doubleco_order(tests.id('order', 'two')) as shown),
   '["Size a", "Jumbo"]', 'sizes stay when they are not given'
 );
+select throws_ok(
+  $$ select public.set_doubleco_photo(tests.id('order', 'two'), tests.id('photo', 'x')) $$, 'PD001', null, 'a photo has to be stored first'
+);
+reset role;
+insert into storage.objects (bucket_id, name)
+select 'product-photos', concat_ws('/', tests.id('brand', 'a'), record.id, tests.id('photo', 'x'), width || '.jpg')
+from unnest('{large,small}'::text[]) as width
+cross join (values (tests.id('order', 'two')), (tests.id('model', 'real'))) as record (id);
+select tests.sign_in_as('admin_a');
+select lives_ok($$ select public.set_doubleco_photo(tests.id('order', 'two'), tests.id('photo', 'x')) $$, 'an order gets its photo');
 select is(tests.bundles('two', '{Jumbo,"size a",Jumbo}', '{5,4,6}'), 3, 'every bundle becomes a card');
 select is(tests.shown_order('two'), 'S-001-STT sewing hard 2500 15 15 0 3 []', 'the cut follows the bundles');
 select is(tests.shown_card(1), 'taken 5 2500 pending hard S-001-STT', 'a card takes the wage of its order');
@@ -162,6 +175,15 @@ select is(
     from public.get_doubleco_order(tests.id('model', 'real')) as shown),
   'R-001-WLF cutting 10 ["Black", "White"] true', 'shows as an order with its colors'
 );
+
+select tests.sign_in_as('admin_a');
+select lives_ok($$ select public.set_doubleco_photo(tests.id('model', 'real'), tests.id('photo', 'x')) $$, 'so does a cut');
+select is(
+  (select count(*) from jsonb_array_elements(public.list_doubleco_orders(tests.id('brand', 'a'), 'all') -> 'orders') as item
+    where item ->> 'photo_path' like '%' || tests.id('photo', 'x')),
+  2::bigint, 'the photo of an order goes along to its cut'
+);
+select tests.sign_in_as('no_role');
 
 select is(tests.listed(), 'W-001-WLF S-001-STT R-001-WLF', 'orders are listed by number');
 select is(tests.listed('active', 'w001'), 'W-001-WLF', 'a code is found without its dashes');

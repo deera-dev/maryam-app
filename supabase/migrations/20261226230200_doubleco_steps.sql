@@ -146,10 +146,11 @@ begin
     private.find_or_add_cutter(save_doubleco_order.brand_id, save_doubleco_order.cutter_name),
     save_doubleco_order.ordered_on,
     fabric_id,
-    case
-      when private.clean_text(save_doubleco_order.combination_name) is null then '{}'
-      else array[private.find_or_add_fabric(save_doubleco_order.brand_id, save_doubleco_order.combination_name)]
-    end,
+    array(
+      select private.find_or_add_fabric(save_doubleco_order.brand_id, wanted.name)
+      from regexp_split_to_table(save_doubleco_order.combination_name, ',') as wanted (name)
+      where private.clean_text(wanted.name) is not null
+    ),
     case
       when save_doubleco_order.size_names is null then array(
         select chosen.size_id from public.work_order_sizes as chosen where chosen.work_order_id = kept.id
@@ -350,6 +351,26 @@ begin
 end
 $$;
 
+create function public.set_doubleco_photo(order_id uuid, photo_id uuid) returns void
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  ordered private.doubleco_orders := private.lock_doubleco_order(set_doubleco_photo.order_id);
+  path text;
+begin
+  if ordered.product_model_id is not null then
+    perform public.set_product_photo(ordered.product_model_id, set_doubleco_photo.photo_id);
+    return;
+  end if;
+  perform private.lock_uncut_order(ordered.work_order_id);
+  if set_doubleco_photo.photo_id is not null then
+    path := concat_ws('/', ordered.brand_id, ordered.work_order_id, set_doubleco_photo.photo_id);
+    perform private.require_photo(path);
+  end if;
+  update public.work_orders as orders set photo_path = path where orders.id = ordered.work_order_id;
+end
+$$;
+
 create function public.correct_doubleco_card(
   sewing_card_id uuid,
   quantity integer,
@@ -508,6 +529,7 @@ grant execute on function
   public.save_doubleco_wage(uuid, public.wage_level, bigint),
   public.record_doubleco_bundles(uuid, date, jsonb),
   public.void_doubleco_order(uuid, text, boolean),
+  public.set_doubleco_photo(uuid, uuid),
   public.correct_doubleco_card(uuid, integer, uuid, uuid, text),
   public.reopen_doubleco_payroll(uuid, date, text),
   public.save_doubleco_samples(uuid, uuid, date, integer, integer),

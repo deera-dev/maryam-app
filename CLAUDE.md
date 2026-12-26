@@ -17,6 +17,7 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 - Deploy: otomatis dari branch `dev` dan `main`, lihat `docs/deploy.md`
 - Tipe database: `pnpm db:types`
 - Migrasi baru: `pnpm supabase migration new <name>`
+- Salinan Doubleco: `pnpm dev:doubleco`, `pnpm test:doubleco`
 
 ## Peta folder
 - `src/app` router, layout, menu per peran
@@ -26,6 +27,7 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 - `src/lib` klien Supabase, tipe hasil generate
 - `supabase/migrations` `supabase/functions` `supabase/tests` `supabase/seed.sql` `supabase/production` (isi awal production)
 - `tests/e2e` Playwright
+- `doubleco` salinan tampilan Doubleco untuk uji coba, hanya di dev: `docs/keputusan/2026-12-26-salinan-doubleco.md`
 
 ## Multi-brand
 - Semua tabel usaha wajib `brand_id NOT NULL` + RLS + indeks `brand_id` + `created_at`, `created_by`.

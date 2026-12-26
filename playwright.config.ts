@@ -4,6 +4,11 @@ import { readLocalSupabase } from './tests/local-supabase'
 const baseURL = 'http://127.0.0.1:4173'
 const local = readLocalSupabase()
 const phone = devices['Pixel 7']
+const doublecoURL = 'http://127.0.0.1:4183'
+const env = {
+  VITE_SUPABASE_URL: local.API_URL,
+  VITE_SUPABASE_PUBLISHABLE_KEY: local.PUBLISHABLE_KEY,
+}
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -17,13 +22,23 @@ export default defineConfig({
       name: 'laptop',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 768 } },
     },
-  ],
-  webServer: {
-    command: 'pnpm build && pnpm preview --host 127.0.0.1 --port 4173 --strictPort',
-    url: baseURL,
-    env: {
-      VITE_SUPABASE_URL: local.API_URL,
-      VITE_SUPABASE_PUBLISHABLE_KEY: local.PUBLISHABLE_KEY,
+    {
+      name: 'doubleco-trial',
+      testDir: './doubleco/e2e',
+      use: { ...phone, viewport: { width: 390, height: 844 }, baseURL: doublecoURL },
     },
-  },
+  ],
+  webServer: [
+    {
+      command: 'pnpm build && pnpm preview --host 127.0.0.1 --port 4173 --strictPort',
+      url: baseURL,
+      env,
+    },
+    {
+      command:
+        'pnpm build:doubleco && pnpm vite preview --config doubleco/vite.config.ts --host 127.0.0.1 --port 4183 --strictPort',
+      url: doublecoURL,
+      env,
+    },
+  ],
 })
