@@ -15,6 +15,7 @@ import { FormBody } from './form-body'
 import { SaveBar } from './save-bar'
 import { useAfterSave } from './use-after-save'
 import { describeStatus, useDraftKeeper } from './use-draft-keeper'
+import { useShownProblem } from './use-shown-problem'
 
 type EditedFormProps<Values extends DraftContent, Output> = DraftFormProps<
   Values,
@@ -126,9 +127,11 @@ export function EditedForm<Values extends DraftContent, Output>(
     },
   })
 
+  const shown = useShownProblem(form.formState.submitCount, submit.error)
   const isDuplicate = findDuplicate(submit.error, props.duplicate) !== undefined
   return (
     <FormBody
+      ref={shown}
       onSubmit={form.handleSubmit(() => submit.mutate())}
       isWide={props.isWide}
       disabled={submit.isPending || discard.isPending}
