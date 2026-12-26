@@ -5,13 +5,14 @@ import { useClient } from '@/lib/supabase'
 import { formatNumber, today } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { refreshRecords } from '@/shared/records/refresh-records'
+import type { Reason } from '@/shared/reject-reasons/reason-queries'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
 import { FormField } from '@/shared/ui/form-field'
 import { signal } from '../scan-signal'
 import { FaultField } from './fault-field'
 import { countPieces, type Fault, isFilled, newFault, toLines } from './inspected-pieces'
-import { type CardColor, type Reason, recordInspection } from './inspection-requests'
+import { type CardColor, recordInspection } from './inspection-requests'
 
 const texts = messages.inspection
 

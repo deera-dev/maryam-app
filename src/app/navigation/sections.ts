@@ -10,7 +10,7 @@ type Section = { icon: IconName; pages: PageId[]; actions?: PageId[] }
 const sections: Record<SectionId, Section> = {
   products: {
     icon: 'gown',
-    pages: ['products', 'stockCounts', 'stockMovements', 'openingStock'],
+    pages: ['products', 'productCosts', 'stockCounts', 'stockMovements', 'openingStock'],
   },
   fabrics: {
     icon: 'foldedFabric',
@@ -27,8 +27,14 @@ const sections: Record<SectionId, Section> = {
   sewing: { icon: 'needle', pages: ['handToTailor', 'sewingCards', 'receiveSewing'] },
   finishing: {
     icon: 'iron',
-    pages: ['finishingBatches'],
-    actions: ['handOverGoods'],
+    pages: [
+      'finishing',
+      'finishingWork',
+      'finishingDefects',
+      'finishingWorkers',
+      'finishingBatches',
+    ],
+    actions: ['recordFinishingWork', 'handOverGoods'],
   },
   wages: {
     icon: 'coins',

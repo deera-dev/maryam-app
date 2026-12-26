@@ -1,3 +1,5 @@
+import { sampleCosts } from './fake-costs'
+
 const kept = {
   id: 'first',
   code: 'W-002-WLF',
@@ -28,13 +30,6 @@ const kept = {
   ],
 }
 
-const cost = {
-  pieces: 10,
-  fabric_cost: 290_000,
-  supply_cost: 480_000,
-  total_cost: 770_000,
-  unit_cost: 77_000,
-}
 const supplyUsage = (price: number | null) => ({
   id: 'usage',
   product_model_id: 'first',
@@ -109,7 +104,7 @@ export function fakeCut(price: number | null) {
         },
       ],
     ],
-    'POST /rest/v1/rpc/get_product_model_cost': () => [price ? [cost] : []],
+    'POST /rest/v1/rpc/get_product_costs': () => [price ? [sampleCosts] : []],
     'POST /rest/v1/rpc/list_supply_usages': () => [usages],
     'POST /rest/v1/rpc/void_supply_usage': () => {
       usages.pop()

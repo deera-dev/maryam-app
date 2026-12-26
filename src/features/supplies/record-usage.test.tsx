@@ -36,7 +36,7 @@ function open(path: string) {
     'POST /rest/v1/rpc/list_supply_purchases': () => [[]],
     'POST /rest/v1/rpc/record_supply_usages': () => [null, 204],
     'POST /rest/v1/rpc/get_product_model': () => [[]],
-    'POST /rest/v1/rpc/get_product_model_cost': () => [[]],
+    'POST /rest/v1/rpc/get_product_costs': () => [[]],
     'POST /rest/v1/rpc/list_supply_usages': () => [
       [
         {

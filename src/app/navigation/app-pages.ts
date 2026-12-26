@@ -27,6 +27,12 @@ export const appPages: Record<PageId, AppPage> = {
     icon: 'gown',
     roles: productReaders,
   },
+  productCosts: {
+    to: '/products/costs',
+    name: messages.productModelCost.title,
+    icon: 'coins',
+    roles: 'cost',
+  },
   stockCounts: {
     to: '/stock/counts',
     name: messages.stockCount.title,

@@ -31,6 +31,13 @@ Pembagi modal adalah **jumlah pcs lolos**, dengan rincian rugi reject (keputusan
 - Selama barang potongan itu belum selesai semua di finishing, modal per pcs memakai angka sementara (total modal / pcs hasil potong). Sejak minggu 3 angka sementara berisi bahan dan alat, komponen lain menyusul bersama modulnya. **[Default]** Setelah semua selesai, angka menjadi final, dan untung barang yang sudah terjual dihitung ulang memakai angka final.
 - Laporan rugi reject per kode model, per penjahit, per penyebab, dan per supplier kain.
 
+Yang sudah jadi (26 Des 2026), penjelasannya di `docs/keputusan/2026-12-26-hpp-lengkap.md`:
+- Halaman **HPP** di menu Produk: semua kode dengan tiap komponen, bisa jadi tabel dan diunduh.
+- Tab **HPP** di halaman produk: rincian, upah finishing per pekerjaan, barang rusak dan alasannya, dan tautan ke kartu jahit dan finishing.
+- **Atur biaya model**: puring dan bordir, per pcs atau total sekali potong.
+
+Belum: laporan rugi reject per penjahit, per penyebab, dan per supplier kain (masuk bagian laporan), dan untung penjualan yang dihitung ulang waktu HPP jadi final.
+
 Tampilan: daftar kode model dengan rincian tiap komponen, dan setiap angka bisa dibuka sampai ke asalnya (lot bahan, pembelian alat, setoran).
 
 Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, siapa, kapan, alasan, pemberi izin) dan tampil di tab Riwayat halaman detail (PRD 4.17).

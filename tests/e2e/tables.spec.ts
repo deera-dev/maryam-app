@@ -3,9 +3,8 @@ import { runSql } from '../run-sql'
 import {
   addBrand,
   addCut,
-  addHandedInCard,
   addMaterials,
-  addSewer,
+  addPassedPieces,
   addSupply,
   allow,
 } from '../sample-brand'
@@ -144,14 +143,16 @@ const otherLists = [
   ['/workers', 'Pekerja', 'workers'],
   ['/suppliers', 'Supplier', 'suppliers'],
   ['/settings/cash-accounts', 'Akun kas', 'cash-accounts'],
+  ['/finishing', 'Di finishing', 'finishing'],
+  ['/products/costs', 'HPP', 'costs'],
 ] as const
 
 test('the other lists fit as a table too', async ({ page }, testInfo) => {
   const subdomain = addBrand()
   addCut(subdomain)
-  addSewer(subdomain)
-  addHandedInCard(subdomain)
+  addPassedPieces(subdomain)
   await signInAsAdmin(page, subdomain)
+  allow(subdomain, 'view_cost')
   await page.goto('/workers')
   await page.getByRole('button', { name: 'Tabel' }).click()
   for (const [path, name, picture] of otherLists) {

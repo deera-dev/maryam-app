@@ -4,13 +4,13 @@
 
 | Menu | Halaman di dalamnya | Tombol di dalamnya |
 |---|---|---|
-| Produk | Produk, Stok opname, Keluar masuk stok, Stok awal | |
+| Produk | Produk, HPP (yang punya izin), Stok opname, Keluar masuk stok, Stok awal | |
 | Bahan | Bahan, Bahan masuk | Terima bahan |
 | Alat | Alat, Pembelian alat, Pemakaian alat | Beli alat, Catat pemakaian alat |
 | Supplier | Supplier | |
 | Potong | Catat potong | |
 | Jahit | Serahkan ke penjahit, Kartu jahit, Terima setoran | |
-| Finishing (sejak 26 Des, `2026-12-26-finishing.md`) | Serah ke gudang | Serahkan barang |
+| Finishing (sejak 26 Des, `2026-12-26-finishing.md`) | Di finishing, Hasil kerja, Barang rusak, Upah berjalan, Serah ke gudang | Catat pekerjaan, Serahkan barang |
 | Upah | Bayar upah, Pekerja, Kasbon, Bonus dan denda, Potongan barang rusak | |
 | Kirim barang | Surat jalan | Kirim barang |
 | Staf | Staf, Lupa kata sandi (owner) | |

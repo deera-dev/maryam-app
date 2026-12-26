@@ -28,5 +28,9 @@
 **Gajian:** upah finishing masuk gajian Sabtu, nota, cetakan, dan rekap yang sama dengan upah jahit. Kalau orangnya sama, notanya satu.
 
 **Di layar:** Finishing jadi bagian kesebelas di menu, di antara Jahit dan Upah.
+- Satu layar untuk semua pekerjaan satu kode. Pilih orangnya, pcs terisi sendiri dengan sisanya. Kalau satu orang mengerjakan semuanya, cukup sekali pilih. Satu pekerjaan bisa dibagi ke beberapa orang.
+- Halaman satu kode menunjukkan sisa barang, sampai mana tiap pekerjaan, hasil kerja, dan yang rusak. Catat, serahkan, dan catat rusak dari situ sudah terisi kodenya.
+- Waktu mencatat barang rusak, kartu jahitnya terisi sendiri kalau hanya satu yang cocok.
+- **[Default]** Bagian jahit dan keuangan boleh melihat hasil kerja, barang rusak, dan upah berjalan, tapi yang mencatat finishing, admin, atau owner.
 
 **Di database:** `my_waiting_work` dan `searchable_kinds` diganti utuh dari versi terakhirnya. `searchable_records` dan `record_names` ditambah dari definisi yang sedang terpasang, karena bagian lain sedang menambahnya juga. Yang untuk `record_names` ada di migration sendiri, `20261226095900`, supaya jalan setelah migration pesanan yang menggantinya utuh. `20261226130000` menaruh lagi finishing di pencarian dan Menunggu kalau hilang karena bagian lain menggantinya.

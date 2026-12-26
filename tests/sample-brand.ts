@@ -143,6 +143,20 @@ export function addPassedPieces(subdomain: string) {
   `)
 }
 
+export function addFinishingTasks(subdomain: string) {
+  runSql(`
+    with tasks as (
+      insert into public.finishing_tasks (brand_id, name, sort_order)
+      select brands.id, task.name, task.place
+      from public.brands cross join (values ('Setrika', 1), ('Pasang kancing', 2)) as task (name, place)
+      where brands.subdomain = '${subdomain}'
+      returning id, brand_id
+    )
+    insert into public.finishing_rates (brand_id, finishing_task_id, amount, effective_from)
+    select brand_id, id, 500, '2026-12-01' from tasks
+  `)
+}
+
 export function addSupply(subdomain: string) {
   runSql(`
     with brand as (select id from public.brands where subdomain = '${subdomain}'),

@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import type { UserEvent } from '@testing-library/user-event'
 import { expect, it } from 'vitest'
+import { sampleCosts } from '../../../tests/fake-costs'
 import { namesShown } from '../../../tests/fake-masters'
 import { openProducts } from '../../../tests/fake-products'
 
@@ -84,8 +85,27 @@ it('shows the supplies of a cut with their purchase, and voids one', async () =>
 it('adds up the cost of a cut for who may see it', async () => {
   const { user } = openProducts('/products/first', 'finance', 290_000)
   await openTab(user, 'HPP')
-  expect(screen.getByText('Rp 77.000')).toBeVisible()
-  expect(screen.getByText('Rp 480.000')).toBeVisible()
-  expect(screen.getByText('Rp 770.000')).toBeVisible()
-  expect(screen.getByText(/finishing belum dihitung/)).toBeVisible()
+  expect(screen.getByText('Rp 90.000')).toBeVisible()
+  expect(screen.getByText('Sementara')).toBeVisible()
+  expect(screen.getByText(/^Dibagi 10 pcs hasil potong/)).toBeVisible()
+  expect(screen.getByText('Setrika 20.000 · Lipat 10.000')).toBeVisible()
+  expect(screen.getByRole('link', { name: 'Buka Upah jahit' })).toHaveAttribute(
+    'href',
+    '/sewing/first',
+  )
+  expect(screen.queryByRole('link', { name: 'Atur biaya model' })).not.toBeInTheDocument()
+})
+
+it('says how much of the cost comes from ruined pieces', async () => {
+  const { server } = openProducts('/products/first?tab=cost', 'admin', 290_000)
+  const reasons = [{ id: 'loose', name: 'Jahitan lepas', quantity: 2 }]
+  const final = { status: 'final', passed: 8, rejected: 2, reject_reasons: reasons }
+  server.state.answers['POST /rest/v1/rpc/get_product_costs'] = () => [
+    [{ ...sampleCosts, ...final, unit_cost: 112_500, reject_loss: 22_500 }],
+  ]
+  expect(await screen.findByText('Rp 112.500')).toBeVisible()
+  expect(screen.getByText('Dibagi 8 pcs yang lolos.')).toBeVisible()
+  expect(screen.getByText(/Rp 22.500 per pcs dari barang rusak/)).toBeVisible()
+  expect(await namesShown('Barang rusak')).toEqual(['Jahitan lepas2 pcs'])
+  expect(screen.getByText(/Puring dan bordir belum diisi/)).toBeVisible()
 })

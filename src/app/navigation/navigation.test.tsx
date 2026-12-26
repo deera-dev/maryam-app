@@ -60,13 +60,13 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
         'Kasbon',
         'Pekerja',
       ],
-      menu: ['Jahit', 'Upah'],
+      menu: ['Jahit', 'Finishing', 'Upah'],
     },
   ],
   [
     'finishing',
     {
-      shortcuts: ['Serahkan barang', 'Serah ke gudang', 'Produk'],
+      shortcuts: ['Catat pekerjaan', 'Serahkan barang', 'Di finishing', 'Upah berjalan'],
       menu: ['Produk', 'Finishing', 'Kirim barang'],
     },
   ],

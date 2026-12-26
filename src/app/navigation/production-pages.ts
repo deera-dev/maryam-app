@@ -1,5 +1,9 @@
 import { advanceReaders } from '@/features/cash-advances/advance-roles'
-import { batchListers, finishingStaff } from '@/features/finishing/finishing-roles'
+import {
+  batchListers,
+  finishingReaders,
+  finishingStaff,
+} from '@/features/finishing/finishing-roles'
 import { adjustmentStaff } from '@/features/pay-adjustments/adjustment-roles'
 import { payrollReaders } from '@/features/payroll/payroll-roles'
 import { sewingReaders, sewingStaff } from '@/features/sewing/sewing-roles'
@@ -38,6 +42,36 @@ export const productionPages = {
     name: messages.sewingCard.title,
     icon: 'clipboard',
     roles: sewingReaders,
+  },
+  finishing: {
+    to: '/finishing',
+    name: messages.finishing.title,
+    icon: 'iron',
+    roles: finishingReaders,
+  },
+  finishingWork: {
+    to: '/finishing/work',
+    name: messages.finishingWork.title,
+    icon: 'clipboard',
+    roles: finishingReaders,
+  },
+  recordFinishingWork: {
+    to: '/finishing/work/new',
+    name: messages.finishingWork.add,
+    icon: 'iron',
+    roles: finishingStaff,
+  },
+  finishingDefects: {
+    to: '/finishing/defects',
+    name: messages.finishingDefect.title,
+    icon: 'needle',
+    roles: finishingReaders,
+  },
+  finishingWorkers: {
+    to: '/finishing/workers',
+    name: messages.finishingWorker.title,
+    icon: 'coins',
+    roles: finishingReaders,
   },
   finishingBatches: {
     to: '/finishing/batches',
