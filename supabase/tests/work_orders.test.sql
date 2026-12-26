@@ -1,7 +1,7 @@
 begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
-select plan(58);
+select plan(61);
 
 insert into public.staff_brand_roles (company_id, staff_id, brand_id, role) values
   (tests.id('company', 'main'), tests.id('staff', 'finance_a_b'), tests.id('brand', 'a'), 'sewing');
@@ -201,6 +201,18 @@ select is(
    from public.list_record_history('work_orders', tests.id('order', 'first'))),
   '{"work_order_combinations create","work_order_combinations delete","work_order_sizes create","work_order_sizes delete","work_orders create","work_orders update"}',
   'the history holds every change'
+);
+
+reset role;
+update public.work_orders set repeat_number = 2 where id = tests.id('order', 'sixth');
+select tests.sign_in_as('no_role');
+select is(tests.order('sixth', pattern => 'ZZ'), 'W-003-WLF_2', 'a repeated work order keeps its ending');
+select is(
+  tests.cut_order('repeat', 'sixth', jsonb_build_array(tests.uses('white', 1)), jsonb_build_array(tests.pieces('white', 1))),
+  'W-003-WLF_2', 'also when it is cut'
+);
+select is(
+  (select repeat_number from public.product_models where id = tests.id('model', 'repeat')), 2, 'and the product knows it'
 );
 
 select tests.sign_in_as('finance_a_b');
