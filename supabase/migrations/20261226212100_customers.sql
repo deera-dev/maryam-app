@@ -50,6 +50,7 @@ create trigger write_audit_log after insert or update or delete on public.custom
 for each row execute function private.write_audit_log('merged_into_id');
 
 insert into private.draft_forms (form_name, roles) values ('customer', '{distribution}');
+insert into private.history_parents (child_table, parent_table) values ('customers', 'customers');
 
 alter table public.resellers add column customer_id uuid;
 alter table public.sales_orders add column customer_id uuid;
