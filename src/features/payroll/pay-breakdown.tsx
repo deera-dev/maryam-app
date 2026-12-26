@@ -1,5 +1,6 @@
 import { formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
+import { transferLabel } from './split-transfers'
 
 const texts = messages.payroll
 
@@ -29,8 +30,10 @@ export function PayBreakdown({ amounts }: { amounts: Amounts }) {
           <Part key={label} label={label} amount={amount} />
         ))}
       <div className="flex items-baseline justify-between gap-4 border-border border-t pt-3">
-        <dt className="font-bold">{texts.transfer}</dt>
-        <dd className="title text-2xl">{formatRupiah(amounts.transfer_amount)}</dd>
+        <dt className="font-bold">{transferLabel(amounts.transfer_amount)}</dt>
+        <dd className="title text-2xl">
+          {formatRupiah(Math.abs(amounts.transfer_amount))}
+        </dd>
       </div>
       <Part label={texts.balanceAfter} amount={amounts.balance_after} />
     </dl>

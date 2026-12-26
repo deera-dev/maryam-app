@@ -81,7 +81,13 @@ export async function getSlip(client: AppClient, id: string): Promise<Slip | nul
 
 export async function planRepayment(
   client: AppClient,
-  values: { brand_id: string; worker_id: string; pays_on: string; amount: number },
+  values: {
+    brand_id: string
+    worker_id: string
+    pays_on: string
+    amount: number
+    is_confirmed?: boolean
+  },
 ) {
   const { error } = await client.rpc('plan_repayment', values)
   if (error) throw error
