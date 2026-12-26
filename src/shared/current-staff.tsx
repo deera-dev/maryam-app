@@ -57,3 +57,7 @@ export function seesCosts({ is_owner, permissions }: StaffBrand) {
 export function seesMoney({ is_owner, roles }: StaffBrand) {
   return is_owner || roles.includes('finance')
 }
+
+export function voidsAll({ is_owner, permissions }: StaffBrand) {
+  return is_owner || permissions.includes('void_transaction')
+}
