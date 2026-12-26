@@ -22,6 +22,9 @@ export function sourcePage(
   if (source_type === 'sales_order' && holdsRole(brand, orderReaders)) {
     return { to: '/orders/$orderId', params: { orderId: source_id } }
   }
+  if (source_type === 'sale') {
+    return { to: '/sales/$saleId', params: { saleId: source_id } }
+  }
   return null
 }
 

@@ -137,6 +137,17 @@ Saldo per barang per lokasi di view `private.stock_balances`, seri lengkap di `p
 
 Total dan yang sudah dibayar dihitung di view `private.sales_order_totals`. Aturannya di `docs/keputusan/2026-12-26-pesanan.md`.
 
+## Kasir toko
+
+| Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
+|---|---|---|---|
+| `sales` | `location_id`, `document_number`, `customer_name`, `payment_method`, `cash_account_id`, `subtotal`, `discount`, `total`, `cash_received`, status batal | Kasir untuk tokonya, keuangan, admin, owner | `record_sale`, `void_sale` |
+| `sale_items` | `sale_id`, `line_number`, `product_item_id`, `unit`, `quantity`, `price`, `listed_price` | Sama dengan `sales` | `record_sale` |
+| `store_accounts` | `location_id`, `transfer_account_id`, `qris_account_id` | Semua staf brand itu | `save_store_accounts`: admin, owner |
+| `sales_returns`, `sales_return_items`, `cash_closings` | Tabelnya sudah ada, layarnya menyusul | Sama dengan `sales` | Belum ada |
+
+Satu baris belanja (`line_number`) bisa berisi banyak barang: satu seri disimpan sebagai satu baris per warna. Aturannya di `docs/keputusan/2026-12-26-kasir-toko.md`.
+
 ## Pekerja
 
 | Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
@@ -213,7 +224,8 @@ Dibaca dan ditulis hanya oleh owner, dan admin atau keuangan dengan izin `view_s
 
 | RPC | Yang ditulis dalam satu transaksi |
 |---|---|
-| `record_sale` | sales, sale_items, stock_movements (jual), cash_movements (masuk), nomor struk |
+| `record_sale` (sudah dibuat) | sales, sale_items, stock_movements (jual), cash_movements (masuk), nomor struk |
+| `void_sale` (sudah dibuat) | sales ditandai batal, baris balik di stock_movements dan cash_movements. Ditolak kalau sudah ada returnya |
 | `pay_wages` | wage_payments (jahit dan finishing), pay_adjustments yang menunggu (ditandai `paid`), cash_advance_movements (potongan), cash_movements (keluar), nomor nota |
 | `record_cutting` (sudah dibuat) | product_models dengan kodenya, fabric_usages per lot, cutting_results |
 | `void_cutting` (sudah dibuat) | product_models ditandai batal, kain dan alatnya kembali ke sisa. Ditolak kalau sudah ada kartu jahitnya |

@@ -1,0 +1,52 @@
+insert into public.document_prefixes (brand_id, document_type, prefix) values
+  (tests.id('brand', 'a'), 'receipt', 'ST'),
+  (tests.id('brand', 'a'), 'sales_return', 'RT'),
+  (tests.id('brand', 'a'), 'cash_closing', 'TK');
+insert into public.staff_locations (company_id, staff_id, brand_id, location_id) values
+  (tests.id('company', 'main'), tests.id('staff', 'cashier_a'), tests.id('brand', 'a'), tests.id('location', 'a'));
+insert into public.cash_accounts (id, brand_id, name, kind, location_id) values
+  (tests.id('account', 'drawer'), tests.id('brand', 'a'), 'Drawer', 'cash_drawer', tests.id('location', 'a')),
+  (tests.id('account', 'bank'), tests.id('brand', 'a'), 'Bank', 'bank_account', null),
+  (tests.id('account', 'bank_b'), tests.id('brand', 'b'), 'Bank', 'bank_account', null);
+insert into public.product_prices (brand_id, product_model_id, size_id, price) values
+  (tests.id('brand', 'a'), tests.id('model', 'first'), tests.id('size', 'a'), 100000);
+
+create function tests.item(color text, size text default 'a', model text default 'first') returns uuid
+language sql security definer
+as $$
+  select id from public.product_items
+  where product_model_id = tests.id('model', model) and size_id = tests.id('size', size)
+    and fabric_colorway_id = tests.id('colorway', color)
+$$;
+create function tests.piece(color text, quantity integer, size text default 'a', model text default 'first') returns jsonb
+language sql
+as $$ select jsonb_build_object('product_item_id', tests.item(color, size, model), 'quantity', quantity) $$;
+create function tests.line(unit text, price bigint, variadic pieces jsonb[]) returns jsonb
+language sql
+as $$ select jsonb_build_object('unit', unit, 'price', price, 'items', to_jsonb(pieces)) $$;
+create function tests.set_of(quantity integer, price bigint default 100000) returns jsonb
+language sql
+as $$ select tests.line('color_set', price, tests.piece('black', quantity), tests.piece('white', quantity)) $$;
+create function tests.sell(
+  sale text, lines jsonb, method public.payment_method default 'cash', discount bigint default 0,
+  received bigint default null, store text default 'a', customer text default null
+) returns void language sql
+as $$
+  select public.record_sale(
+    tests.id('sale', sale), tests.id('brand', 'a'), tests.id('location', store), lines, method, discount, received, customer
+  )
+$$;
+create function tests.balance(account text) returns bigint language sql security definer
+as $$
+  select coalesce(sum(amount), 0)::bigint from public.cash_movements where cash_account_id = tests.id('account', account)
+$$;
+create function tests.sold_item(sale text, color text, line integer default 1) returns uuid language sql security definer
+as $$
+  select id from public.sale_items
+  where sale_id = tests.id('sale', sale) and product_item_id = tests.item(color) and line_number = line
+$$;
+grant execute on all functions in schema tests to authenticated;
+
+select tests.sign_in_as('sender');
+select tests.open_stock('store', 'first', jsonb_build_array(tests.goods('black', 6), tests.goods('white', 4), tests.goods('black', 2, 'large')), 'a');
+reset role;

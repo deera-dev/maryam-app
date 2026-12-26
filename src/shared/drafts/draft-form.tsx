@@ -37,6 +37,7 @@ export type DraftFormProps<Values extends DraftContent, Output> = {
   describe?: Partial<Record<keyof Values & string, (value: string) => string>>
   isWide?: boolean
   total?: (form: UseFormReturn<Values, unknown, Output>) => ReactNode
+  bar?: (form: UseFormReturn<Values, unknown, Output>, pending: boolean) => ReactNode
   children: (form: UseFormReturn<Values, unknown, Output>) => ReactNode
 }
 

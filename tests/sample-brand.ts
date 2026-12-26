@@ -20,7 +20,7 @@ export function addBrand() {
     insert into public.document_prefixes (brand_id, document_type, prefix)
     select brand.id, document.type::public.document_type, document.prefix
     from brand
-    cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL'), ('sewing_card', 'KJ'), ('stock_count', 'SO'), ('cash_advance', 'KB'), ('sales_order', 'PS'), ('cash_entry', 'KU'), ('payable_payment', 'BT'), ('finishing_batch', 'SF'))
+    cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL'), ('sewing_card', 'KJ'), ('stock_count', 'SO'), ('cash_advance', 'KB'), ('sales_order', 'PS'), ('cash_entry', 'KU'), ('payable_payment', 'BT'), ('finishing_batch', 'SF'), ('sales_return', 'RT'), ('cash_closing', 'TK'))
       as document (type, prefix)
   `)
   return subdomain
@@ -251,5 +251,27 @@ export function addGoodsForSale(subdomain: string) {
     from public.product_items as items
     join public.brands on brands.id = items.brand_id and brands.subdomain = '${subdomain}'
     join public.locations on locations.brand_id = items.brand_id and locations.kind = 'finished_goods_warehouse'
+  `)
+}
+
+export function addStore(subdomain: string) {
+  addCut(subdomain)
+  runSql(`
+    with store as (
+      select locations.id, locations.brand_id from public.locations
+      join public.brands on brands.id = locations.brand_id and brands.subdomain = '${subdomain}'
+      where locations.kind = 'store'
+    ), drawer as (
+      insert into public.cash_accounts (brand_id, name, kind, location_id)
+      select brand_id, 'Laci Toko 1', 'cash_drawer', id from store
+    ), prices as (
+      insert into public.product_prices (brand_id, product_model_id, size_id, price)
+      select models.brand_id, models.id, sizes.id, case sizes.name when 'Midi' then 250000 else 275000 end
+      from store
+      join public.product_models as models on models.brand_id = store.brand_id
+      join public.sizes on sizes.brand_id = store.brand_id
+    )
+    insert into public.stock_movements (brand_id, product_item_id, location_id, quantity, source_type, source_id)
+    select items.brand_id, items.id, store.id, 6, 'opening_stock', gen_random_uuid() from public.product_items as items join store using (brand_id)
   `)
 }

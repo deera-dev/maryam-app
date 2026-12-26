@@ -21,7 +21,7 @@ test('an owner creates an account, and only the developer sets a new password fo
   await expectHeading(page, 'Buat akun')
   await page.getByLabel('Nama pengguna').fill(username)
   await page.getByLabel('Kata sandi sementara', { exact: true }).fill(password)
-  await page.getByText('Kasir', { exact: true }).click()
+  await page.locator('label', { hasText: /^Kasir$/ }).click()
   await page.getByText('Toko 1', { exact: true }).click()
   await expectToFit(page, testInfo, 'staff-new')
   await page.getByRole('button', { name: 'Buat akun' }).click()

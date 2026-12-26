@@ -148,7 +148,11 @@ export function EditedForm<Values extends DraftContent, Output>(
     >
       {children(form)}
       <FormError error={isDuplicate ? null : (submit.error ?? discard.error)} />
-      <SaveBar total={props.total?.(form)} pending={submit.isPending} />
+      {props.bar ? (
+        props.bar(form, submit.isPending)
+      ) : (
+        <SaveBar total={props.total?.(form)} pending={submit.isPending} />
+      )}
       <p role="status" className="min-h-6 text-muted-foreground">
         {describeStatus(status)}
       </p>

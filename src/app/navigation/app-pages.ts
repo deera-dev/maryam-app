@@ -10,6 +10,7 @@ import { distributionPages } from './distribution-pages'
 import { financePages } from './finance-pages'
 import { productionPages } from './production-pages'
 import { salaryPages } from './salary-pages'
+import { salesPages } from './sales-pages'
 
 export type PageId = keyof typeof messages.page
 
@@ -106,6 +107,7 @@ export const appPages: Record<PageId, AppPage> = {
     roles: supplierRoles,
   },
   ...productionPages,
+  ...salesPages,
   ...distributionPages,
   ...financePages,
   staff: { to: '/staff', name: messages.staff.title, icon: 'people', roles: [] },

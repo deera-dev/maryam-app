@@ -13,6 +13,7 @@ const everySection = [
   'Jahit',
   'Finishing',
   'Upah',
+  'Kasir',
   'Kirim barang',
   'Keuangan',
   'Staf',
@@ -73,8 +74,8 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
   [
     'cashier',
     {
-      shortcuts: ['Surat jalan', 'Produk', 'Stok opname'],
-      menu: ['Produk', 'Kirim barang'],
+      shortcuts: ['Jual', 'Penjualan', 'Surat jalan', 'Produk', 'Stok opname'],
+      menu: ['Produk', 'Kasir', 'Kirim barang'],
     },
   ],
   [
@@ -113,6 +114,7 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
         'Jahit',
         'Finishing',
         'Upah',
+        'Kasir',
         'Kirim barang',
         'Keuangan',
       ],
@@ -131,6 +133,7 @@ it('gives an owner every part and a home page without empty places', async () =>
   expect(await namesIn('list', 'Semua menu')).toEqual(everySection)
   expect(await namesIn('navigation', 'Tugas')).toEqual([
     'Produk',
+    'Penjualan',
     'Kas',
     'Bayar upah',
     'Pesanan',
@@ -149,6 +152,8 @@ it('shows the shortcuts of every role someone has, once', async () => {
   signInAs(['cashier', 'distribution'])
   openApp('/')
   expect(await namesIn('navigation', 'Tugas')).toEqual([
+    'Jual',
+    'Penjualan',
     'Surat jalan',
     'Produk',
     'Stok opname',

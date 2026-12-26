@@ -22,7 +22,7 @@ Contoh dan hitungannya: `docs/keputusan/2026-12-26-kerja-cepat.md`.
 - Yang layarnya belum jadi tidak ditampilkan.
 - HP dan tablet tegak: beranda per peran berisi 2 sampai 6 pintasan besar. Bar bawah: Beranda, Cari, Menu, Akun. Cari menemukan semua data dan fitur, sampai ke halaman di dalam menu.
 - Tablet mendatar dan laptop: menu samping selalu tampil.
-- Kasir langsung masuk ke layar kasir.
+- Tombol paling besar di Beranda kasir adalah Jual.
 
 ## Beranda
 - Tombol tugas, lalu daftar "Menunggu" (dihitung di database). Sekali tekan langsung ke layarnya.

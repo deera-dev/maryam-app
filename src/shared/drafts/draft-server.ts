@@ -57,6 +57,8 @@ export type FormName =
   | 'cash_transfer'
   | 'payable_payment'
   | 'opening_balances'
+  | 'sale'
+  | 'store_accounts'
 export type DraftContent = Record<string, string>
 export type DraftTarget = {
   brandId: string

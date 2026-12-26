@@ -40,6 +40,7 @@ const sections: Record<SectionId, Section> = {
     icon: 'coins',
     pages: ['payWages', 'workers', 'cashAdvances', 'payAdjustments', 'deductions'],
   },
+  sales: { icon: 'shoppingBag', pages: ['sales'], actions: ['sell'] },
   deliveries: {
     icon: 'box',
     pages: ['deliveries', 'orders', 'resellers'],

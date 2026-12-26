@@ -430,6 +430,107 @@ export type Database = {
           },
         ]
       }
+      cash_closings: {
+        Row: {
+          brand_id: string
+          cash_account_id: string
+          checked_at: string | null
+          checked_by: string | null
+          counted_amount: number
+          created_at: string
+          created_by: string | null
+          difference: number
+          document_number: string
+          id: string
+          location_id: string
+          note: string | null
+          recorded_amount: number
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          cash_account_id: string
+          checked_at?: string | null
+          checked_by?: string | null
+          counted_amount: number
+          created_at?: string
+          created_by?: string | null
+          difference?: never
+          document_number: string
+          id?: string
+          location_id: string
+          note?: string | null
+          recorded_amount: number
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          brand_id?: string
+          cash_account_id?: string
+          checked_at?: string | null
+          checked_by?: string | null
+          counted_amount?: number
+          created_at?: string
+          created_by?: string | null
+          difference?: never
+          document_number?: string
+          id?: string
+          location_id?: string
+          note?: string | null
+          recorded_amount?: number
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'cash_closings_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cash_closings_cash_account_id_brand_id_fkey'
+            columns: ['cash_account_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'cash_accounts'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'cash_closings_checked_by_fkey'
+            columns: ['checked_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cash_closings_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cash_closings_location_id_brand_id_fkey'
+            columns: ['location_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'locations'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'cash_closings_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       cash_entries: {
         Row: {
           amount: number
@@ -3624,6 +3725,159 @@ export type Database = {
           },
         ]
       }
+      sale_items: {
+        Row: {
+          brand_id: string
+          id: string
+          line_number: number
+          listed_price: number | null
+          price: number
+          product_item_id: string
+          quantity: number
+          sale_id: string
+          unit: Database['public']['Enums']['sale_unit']
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          id?: string
+          line_number: number
+          listed_price?: number | null
+          price: number
+          product_item_id: string
+          quantity: number
+          sale_id: string
+          unit: Database['public']['Enums']['sale_unit']
+        }
+        Update: {
+          brand_id?: string
+          id?: string
+          line_number?: number
+          listed_price?: number | null
+          price?: number
+          product_item_id?: string
+          quantity?: number
+          sale_id?: string
+          unit?: Database['public']['Enums']['sale_unit']
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'sale_items_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sale_items_product_item_id_brand_id_fkey'
+            columns: ['product_item_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_items'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'sale_items_sale_id_brand_id_fkey'
+            columns: ['sale_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'sales'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      sales: {
+        Row: {
+          brand_id: string
+          cash_account_id: string
+          cash_received: number | null
+          created_at: string
+          created_by: string | null
+          customer_name: string | null
+          discount: number
+          document_number: string
+          id: string
+          location_id: string
+          payment_method: Database['public']['Enums']['payment_method']
+          subtotal: number
+          total: number
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          cash_account_id: string
+          cash_received?: number | null
+          created_at?: string
+          created_by?: string | null
+          customer_name?: string | null
+          discount?: number
+          document_number: string
+          id?: string
+          location_id: string
+          payment_method: Database['public']['Enums']['payment_method']
+          subtotal: number
+          total?: never
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          brand_id?: string
+          cash_account_id?: string
+          cash_received?: number | null
+          created_at?: string
+          created_by?: string | null
+          customer_name?: string | null
+          discount?: number
+          document_number?: string
+          id?: string
+          location_id?: string
+          payment_method?: Database['public']['Enums']['payment_method']
+          subtotal?: number
+          total?: never
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'sales_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sales_cash_account_id_brand_id_fkey'
+            columns: ['cash_account_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'cash_accounts'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'sales_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sales_location_id_brand_id_fkey'
+            columns: ['location_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'locations'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'sales_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       sales_order_items: {
         Row: {
           brand_id: string
@@ -3913,6 +4167,148 @@ export type Database = {
           },
           {
             foreignKeyName: 'sales_orders_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      sales_return_items: {
+        Row: {
+          brand_id: string
+          id: string
+          quantity: number
+          sale_item_id: string
+          sales_return_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          id?: string
+          quantity: number
+          sale_item_id: string
+          sales_return_id: string
+        }
+        Update: {
+          brand_id?: string
+          id?: string
+          quantity?: number
+          sale_item_id?: string
+          sales_return_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'sales_return_items_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sales_return_items_sale_item_id_brand_id_fkey'
+            columns: ['sale_item_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'sale_items'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'sales_return_items_sales_return_id_brand_id_fkey'
+            columns: ['sales_return_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'sales_returns'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      sales_returns: {
+        Row: {
+          brand_id: string
+          cash_account_id: string
+          created_at: string
+          created_by: string | null
+          document_number: string
+          id: string
+          location_id: string
+          reason: string | null
+          refund_method: Database['public']['Enums']['payment_method']
+          sale_id: string
+          total: number
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          cash_account_id: string
+          created_at?: string
+          created_by?: string | null
+          document_number: string
+          id?: string
+          location_id: string
+          reason?: string | null
+          refund_method: Database['public']['Enums']['payment_method']
+          sale_id: string
+          total: number
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          brand_id?: string
+          cash_account_id?: string
+          created_at?: string
+          created_by?: string | null
+          document_number?: string
+          id?: string
+          location_id?: string
+          reason?: string | null
+          refund_method?: Database['public']['Enums']['payment_method']
+          sale_id?: string
+          total?: number
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'sales_returns_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sales_returns_cash_account_id_brand_id_fkey'
+            columns: ['cash_account_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'cash_accounts'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'sales_returns_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'sales_returns_location_id_brand_id_fkey'
+            columns: ['location_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'locations'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'sales_returns_sale_id_brand_id_fkey'
+            columns: ['sale_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'sales'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'sales_returns_voided_by_fkey'
             columns: ['voided_by']
             isOneToOne: false
             referencedRelation: 'staff'
@@ -4794,6 +5190,73 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id']
+          },
+        ]
+      }
+      store_accounts: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          location_id: string
+          qris_account_id: string | null
+          transfer_account_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          location_id: string
+          qris_account_id?: string | null
+          transfer_account_id?: string | null
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          location_id?: string
+          qris_account_id?: string | null
+          transfer_account_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'store_accounts_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'store_accounts_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'store_accounts_location_id_brand_id_fkey'
+            columns: ['location_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'locations'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'store_accounts_qris_account_id_brand_id_fkey'
+            columns: ['qris_account_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'cash_accounts'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'store_accounts_transfer_account_id_brand_id_fkey'
+            columns: ['transfer_account_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'cash_accounts'
+            referencedColumns: ['id', 'brand_id']
           },
         ]
       }
@@ -6256,6 +6719,35 @@ export type Database = {
           voided_by_name: string
         }[]
       }
+      get_sale: {
+        Args: { sale_id: string }
+        Returns: {
+          account_name: string
+          can_return: boolean
+          can_void: boolean
+          cash_received: number
+          change: number
+          created_at: string
+          created_by_name: string
+          customer_name: string
+          discount: number
+          document_number: string
+          id: string
+          lines: Json
+          location_address: string
+          location_id: string
+          location_name: string
+          own_void_until: string
+          payment_method: Database['public']['Enums']['payment_method']
+          returns: Json
+          status: Database['public']['Enums']['sale_status']
+          subtotal: number
+          total: number
+          void_reason: string
+          voided_at: string
+          voided_by_name: string
+        }[]
+      }
       get_sales_order: {
         Args: { sales_order_id: string }
         Returns: {
@@ -7473,6 +7965,41 @@ export type Database = {
           voided_at: string
         }[]
       }
+      list_sale_staff: {
+        Args: { brand_id: string }
+        Returns: {
+          id: string
+          name: string
+        }[]
+      }
+      list_sales: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_location_ids?: string[]
+          only_methods?: Database['public']['Enums']['payment_method'][]
+          only_staff_ids?: string[]
+          only_statuses?: Database['public']['Enums']['sale_status'][]
+          only_units?: Database['public']['Enums']['sale_unit'][]
+          page_size?: number
+          search?: string
+          sold_from?: string
+          sold_until?: string
+          sort?: Database['public']['Enums']['sale_sort']
+        }
+        Returns: {
+          created_at: string
+          created_by_name: string
+          customer_name: string
+          document_number: string
+          id: string
+          location_name: string
+          payment_method: Database['public']['Enums']['payment_method']
+          pieces: number
+          status: Database['public']['Enums']['sale_status']
+          total: number
+        }[]
+      }
       list_sales_orders: {
         Args: {
           after_id?: string
@@ -7513,6 +8040,26 @@ export type Database = {
           quantity: number
           size_id: string
           size_name: string
+        }[]
+      }
+      list_sellable_models: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          location_id: string
+          only_color_ids?: string[]
+          only_size_ids?: string[]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['sellable_sort']
+        }
+        Returns: {
+          code: string
+          id: string
+          period_label: string
+          photo_path: string
+          sizes: Json
+          sold_today: number
         }[]
       }
       list_sewing_cards: {
@@ -8326,6 +8873,21 @@ export type Database = {
         }
         Returns: undefined
       }
+      record_sale: {
+        Args: {
+          brand_id: string
+          cash_received?: number
+          customer_name?: string
+          discount?: number
+          draft_id?: string
+          editing_key?: string
+          lines: Json
+          location_id: string
+          payment_method: Database['public']['Enums']['payment_method']
+          sale_id: string
+        }
+        Returns: undefined
+      }
       record_sewing_card_prints: {
         Args: { sewing_card_ids: string[] }
         Returns: undefined
@@ -8656,6 +9218,16 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_store_accounts: {
+        Args: {
+          draft_id?: string
+          editing_key?: string
+          location_id: string
+          qris_account_id?: string
+          transfer_account_id?: string
+        }
+        Returns: undefined
+      }
       save_supplier: {
         Args: {
           address: string
@@ -8962,6 +9534,7 @@ export type Database = {
         Args: { reason: string; salary_payment_id: string }
         Returns: undefined
       }
+      void_sale: { Args: { reason: string; sale_id: string }; Returns: undefined }
       void_sales_order: {
         Args: { reason: string; sales_order_id: string }
         Returns: undefined
@@ -9027,6 +9600,8 @@ export type Database = {
         | 'payable_payment'
         | 'finishing_batch'
         | 'sales_order'
+        | 'sales_return'
+        | 'cash_closing'
       fabric_sort: 'code' | 'name' | 'stock' | 'last_purchase'
       fabric_unit: 'yard' | 'panel'
       finishing_batch_status: 'sent' | 'received' | 'voided'
@@ -9047,6 +9622,9 @@ export type Database = {
         | 'salary_payment'
         | 'staff_cash_advance'
         | 'sales_order'
+        | 'sale'
+        | 'sales_return'
+        | 'cash_closing'
       name_list: 'fabric_types' | 'colors' | 'supply_types'
       name_sort: 'name' | 'newest'
       order_payment_status: 'unpaid' | 'partly_paid' | 'paid'
@@ -9065,6 +9643,7 @@ export type Database = {
       payable_sort: 'due' | 'remaining' | 'newest'
       payable_status: 'due_soon' | 'late' | 'not_due' | 'paid' | 'voided'
       payment_account_kind: 'bank' | 'e_wallet'
+      payment_method: 'cash' | 'transfer' | 'qris'
       payroll_sort: 'name' | 'code' | 'transfer' | 'pieces'
       printed_paper: 'sewing_card' | 'work_order_card' | 'production_receipt'
       problem_report_source: 'app' | 'whatsapp' | 'daily_lead'
@@ -9089,6 +9668,8 @@ export type Database = {
         | 'deduction'
       salary_sort: 'name' | 'amount'
       salary_status: 'unset' | 'unpaid' | 'paid'
+      sale_sort: 'newest' | 'oldest' | 'total'
+      sale_status: 'paid' | 'returned' | 'voided'
       sale_unit: 'color_set' | 'single_piece'
       sales_order_kind: 'regional' | 'online'
       sales_order_sort: 'newest' | 'oldest' | 'total' | 'customer'
@@ -9126,6 +9707,7 @@ export type Database = {
         | 'staff_salary'
         | 'salary_payment'
       search_state: 'in_use' | 'archived' | 'voided' | 'closed'
+      sellable_sort: 'best_selling' | 'newest' | 'code'
       sewing_card_sort: 'newest' | 'oldest' | 'model' | 'last_handed_in'
       sewing_card_status: 'at_sewer' | 'incomplete' | 'handed_in' | 'voided'
       sign_up_answer: 'allowed' | 'too_many_attempts' | 'unknown_brand' | 'username_taken'
@@ -9153,6 +9735,8 @@ export type Database = {
         | 'stock_count'
         | 'delivery_note'
         | 'sales_order'
+        | 'sale'
+        | 'sales_return'
       supplier_sort: 'name' | 'debt'
       supply_level: 'enough' | 'low' | 'used_up'
       supply_sort: 'name' | 'least_stock' | 'newest'
@@ -9335,6 +9919,8 @@ export const Constants = {
         'payable_payment',
         'finishing_batch',
         'sales_order',
+        'sales_return',
+        'cash_closing',
       ],
       fabric_sort: ['code', 'name', 'stock', 'last_purchase'],
       fabric_unit: ['yard', 'panel'],
@@ -9356,6 +9942,9 @@ export const Constants = {
         'salary_payment',
         'staff_cash_advance',
         'sales_order',
+        'sale',
+        'sales_return',
+        'cash_closing',
       ],
       name_list: ['fabric_types', 'colors', 'supply_types'],
       name_sort: ['name', 'newest'],
@@ -9369,6 +9958,7 @@ export const Constants = {
       payable_sort: ['due', 'remaining', 'newest'],
       payable_status: ['due_soon', 'late', 'not_due', 'paid', 'voided'],
       payment_account_kind: ['bank', 'e_wallet'],
+      payment_method: ['cash', 'transfer', 'qris'],
       payroll_sort: ['name', 'code', 'transfer', 'pieces'],
       printed_paper: ['sewing_card', 'work_order_card', 'production_receipt'],
       problem_report_source: ['app', 'whatsapp', 'daily_lead'],
@@ -9388,6 +9978,8 @@ export const Constants = {
       salary_line_kind: ['base', 'allowance', 'fixed_deduction', 'addition', 'deduction'],
       salary_sort: ['name', 'amount'],
       salary_status: ['unset', 'unpaid', 'paid'],
+      sale_sort: ['newest', 'oldest', 'total'],
+      sale_status: ['paid', 'returned', 'voided'],
       sale_unit: ['color_set', 'single_piece'],
       sales_order_kind: ['regional', 'online'],
       sales_order_sort: ['newest', 'oldest', 'total', 'customer'],
@@ -9426,6 +10018,7 @@ export const Constants = {
         'salary_payment',
       ],
       search_state: ['in_use', 'archived', 'voided', 'closed'],
+      sellable_sort: ['best_selling', 'newest', 'code'],
       sewing_card_sort: ['newest', 'oldest', 'model', 'last_handed_in'],
       sewing_card_status: ['at_sewer', 'incomplete', 'handed_in', 'voided'],
       sign_up_answer: ['allowed', 'too_many_attempts', 'unknown_brand', 'username_taken'],
@@ -9454,6 +10047,8 @@ export const Constants = {
         'stock_count',
         'delivery_note',
         'sales_order',
+        'sale',
+        'sales_return',
       ],
       supplier_sort: ['name', 'debt'],
       supply_level: ['enough', 'low', 'used_up'],

@@ -11,6 +11,9 @@ Menerapkan bagian kategori di PRD 4.12. Ini dasar bagian keuangan, dipakai juga 
 | `payable_payment` | Bayar utang supplier |
 | `wage_payment` | Upah borongan |
 | `cash_advance` | Kasbon, juga waktu dikembalikan |
+| `sale` | Penjualan toko |
+| `sales_return` | Retur penjualan |
+| `cash_closing` | Selisih kas laci, biaya usaha, juga waktu uangnya lebih |
 | Baris balik | Sama dengan baris yang dibatalkan |
 | Asal yang belum dikenal | Uang masuk lain atau Uang keluar lain, lihat plus minusnya |
 
