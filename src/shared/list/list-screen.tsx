@@ -13,9 +13,6 @@ import { type ListFilter, useListChoices } from './use-list-choices'
 import { useListView } from './use-list-view'
 import { type ListPage, useListedRows } from './use-listed-rows'
 
-const floatingClasses =
-  'fixed right-(--gutter) bottom-[calc(6.75rem+env(safe-area-inset-bottom))] z-20 lg:static'
-
 type ListScreenProps<
   Row extends { id: string },
   Sort extends string,
@@ -87,6 +84,7 @@ export function ListScreen<
         sorts={sorts}
         filters={filters}
         view={table ? view : null}
+        action={action}
         tools={
           <>
             {tools}
@@ -105,7 +103,6 @@ export function ListScreen<
           </>
         }
       />
-      {action ? <div className={floatingClasses}>{action}</div> : null}
       <ListResults
         label={title}
         icon={icon}

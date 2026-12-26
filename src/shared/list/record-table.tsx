@@ -9,7 +9,7 @@ const lineClasses =
 
 const gridClasses = [
   '',
-  '',
+  'grid-cols-[minmax(0,1fr)_auto]',
   'grid-cols-2',
   'grid-cols-2 @min-[18.5rem]:grid-cols-3',
   'grid-cols-2 @xl:grid-cols-4',
@@ -33,6 +33,7 @@ export function RecordTable<Row extends { id: string }, Sort extends string>(
   const columns = filledColumns(table.columns, rows)
   const numbers = columns.filter(isNumberColumn).length
   const line = cn(lineClasses, gridClasses[numbers] ?? gridClasses.at(-1))
+  const isSideBySide = numbers === 1
   const sorting = { chosen: sort, onSort }
 
   return (
@@ -47,6 +48,7 @@ export function RecordTable<Row extends { id: string }, Sort extends string>(
             className={cn(
               line,
               'last:border-b',
+              isSideBySide && 'grid-cols-1',
               numbers === 0 && 'sr-only @4xl:not-sr-only',
             )}
           >
@@ -65,7 +67,12 @@ export function RecordTable<Row extends { id: string }, Sort extends string>(
         <tbody className="block @4xl:table-row-group">
           {rows.map((row) => (
             <tr key={row.id} className={cn(line, 'has-[a:hover]:bg-wash')}>
-              <TableName table={table} columns={columns} row={row} />
+              <TableName
+                table={table}
+                columns={columns}
+                row={row}
+                isWide={!isSideBySide}
+              />
               {columns.map((column) => (
                 <TableCell key={column.id} column={column} row={row} />
               ))}
