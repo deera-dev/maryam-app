@@ -5169,6 +5169,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_old_sample_photo: {
+        Args: { photo_id: string; work_order_id: string }
+        Returns: undefined
+      }
       add_pending_staff: {
         Args: { brand_subdomain: string; user_id: string; username: string }
         Returns: undefined
@@ -6021,6 +6025,14 @@ export type Database = {
           id: string
           kind: Database['public']['Enums']['location_kind']
           name: string
+        }[]
+      }
+      list_missing_sample_photos: {
+        Args: { brand_id: string }
+        Returns: {
+          code: string
+          file_name: string
+          work_order_id: string
         }[]
       }
       list_model_items: {
