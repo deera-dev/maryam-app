@@ -20,7 +20,7 @@ export function addBrand() {
     insert into public.document_prefixes (brand_id, document_type, prefix)
     select brand.id, document.type::public.document_type, document.prefix
     from brand
-    cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL'), ('sewing_card', 'KJ'), ('stock_count', 'SO'), ('cash_advance', 'KB'), ('sales_order', 'PS'), ('cash_entry', 'KU'), ('payable_payment', 'BT'), ('finishing_batch', 'SF'), ('sales_return', 'RT'), ('cash_closing', 'TK'))
+    cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL'), ('sewing_card', 'KJ'), ('stock_count', 'SO'), ('cash_advance', 'KB'), ('sales_order', 'PS'), ('order_return', 'RP'), ('cash_entry', 'KU'), ('payable_payment', 'BT'), ('finishing_batch', 'SF'), ('sales_return', 'RT'), ('cash_closing', 'TK'))
       as document (type, prefix)
   `)
   return subdomain

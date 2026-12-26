@@ -62,6 +62,13 @@ function OrderSum({ order }: { order: Order }) {
     [formatPieces(order.quantity), order.goods_price],
     [texts.discount, -order.discount],
     [texts.shippingFee, order.shipping_fee],
+    [
+      messages.orderReturn.returnedPieces.replace(
+        '{pieces}',
+        formatPieces(order.returned_quantity),
+      ),
+      -order.returned_price,
+    ],
   ].filter(([, amount]) => amount) as [string, number][]
   return (
     <dl className="flex flex-col gap-1 px-4">

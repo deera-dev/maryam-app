@@ -13,11 +13,11 @@ export const resellerHistory: HistoryTables = {
       region: { label: texts.region },
       phone: { label: texts.phone },
       address: { label: texts.address },
-      customer_id: { label: messages.customer.listedAs },
       debt_limit: {
         label: texts.debtLimit,
         show: (value) => formatRupiah(Number(value)),
       },
+      customer_id: { label: messages.customer.listedAs },
     },
   },
 }

@@ -59,6 +59,14 @@ export const orderRoutes = [
   }),
   createRoute({
     getParentRoute: () => shellRoute,
+    path: '/orders/$orderId/return',
+    component: lazyPage(
+      () => import('@/features/distribution/returns/new-order-return-page'),
+      'NewOrderReturnPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
     path: '/resellers',
     validateSearch: readListSearch,
     component: lazyPage(

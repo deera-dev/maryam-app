@@ -140,6 +140,10 @@ export const draftLinks: Record<
     params: { modelId: modelId ?? '' },
   }),
   sale: (id) => ({ to: '/sales/new', search: { draft: id } }),
+  order_return: (_, orderId) => ({
+    to: '/orders/$orderId/return',
+    params: { orderId: orderId ?? '' },
+  }),
   sales_return: (_, saleId) => ({
     to: '/sales/$saleId/return',
     params: { saleId: saleId ?? '' },
