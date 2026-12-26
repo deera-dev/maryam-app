@@ -30,7 +30,16 @@ const sections: Record<SectionId, Section> = {
     pages: ['payWages', 'workers', 'cashAdvances', 'payAdjustments', 'deductions'],
   },
   deliveries: { icon: 'box', pages: ['deliveries'], actions: ['shipGoods'] },
-  staff: { icon: 'people', pages: ['staff', 'passwordRequests'] },
+  staff: {
+    icon: 'people',
+    pages: [
+      'staff',
+      'salaries',
+      'staffAdvances',
+      'salaryAdjustments',
+      'passwordRequests',
+    ],
+  },
   settings: { icon: 'label', pages: ['settings'] },
 }
 

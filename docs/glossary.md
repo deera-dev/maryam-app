@@ -76,6 +76,12 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Tempat jahit luar, CMT | `sewing_workshop` | Usaha jahit lain yang ikut menjahit potongan, dengan harga sendiri. Tidak ikut gajian Sabtu |
 | Kasbon | `cash_advance` | Pinjaman penjahit atau staf, dipotong saat upah atau gaji |
 | Gaji | `salary` | Bayaran staf: pokok, tunjangan, potongan |
+| Gaji satu staf | `staff_salary` | Data gaji satu orang di satu brand: komponen, slip, bonus, dan kasbonnya |
+| Komponen gaji | `salary_component`: `base`, `allowance`, `fixed_deduction` | Gaji pokok, tunjangan, dan potongan tetap tiap bulan |
+| Slip gaji | `salary_payment` | Bukti bayar gaji satu orang untuk satu bulan |
+| Bonus dan denda staf | `salary_adjustment` | Sama dengan bonus dan denda pekerja, tapi ikut gaji bulanan |
+| Kasbon staf | `staff_cash_advance` | Kasbon yang dipotong dari gaji, di buku mutasi yang sama dengan pekerja |
+| Tanggal gajian | `pay_day` | Tanggal gaji dibayar tiap bulan. 31 berarti hari terakhir |
 | HPP | `cogs` / `unit_cost` | Biaya membuat satu pcs: bahan, alat, upah jahit, puring dan bordir, finishing. Di layar selalu ditulis HPP, bukan modal (keputusan Denny, 26 Des 2026) |
 | HPP sementara | `product_model_cost` | Biaya bahan dan alat satu kode model dibagi pcs hasil potong, sebelum upah dan finishing dihitung |
 | Rugi reject | `reject_loss` | Bagian HPP yang berasal dari barang reject akhir |
@@ -177,12 +183,12 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | `cutting.md` | `cutting` |
 | `hpp.md` | `cogs` |
 | `jahit.md` | `sewing` |
-| `upah-kasbon.md` | `workers`, `wages` |
+| `upah-kasbon.md` | `workers`, `wages`, `payroll` |
 | `finishing.md` | `finishing` |
 | `stok.md` | `products`, `stock`, `stock-counts` |
 | `kasir.md` | `pos` |
 | `distribusi.md` | `distribution` |
 | `keuangan.md` | `finance` |
-| `gaji.md` | `payroll` |
+| `gaji.md` | `salaries` |
 | `laporan.md` | `reports` |
 | `pendukung.md` | `support` |

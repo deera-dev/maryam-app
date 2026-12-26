@@ -26,7 +26,7 @@ Draf awal. Kolom detail ditentukan saat modulnya dibangun, lalu file ini diperba
 | Stok | `product_items`, `stock_movements`, `stock_openings`, `stock_counts`, `stock_count_items` (sudah dibuat) | Lihat bagian Stok barang jadi. Selisih opname jadi baris mutasi saat opname selesai |
 | Toko | `sales`, `sale_items` (simpan jenis jualnya: `color_set` atau `single_piece`, dan harga per pcs yang dipakai), `sales_returns`, `delivery_notes` dan `delivery_note_items` (sudah dibuat), `resellers`, `sales_orders`, `sales_order_items`, `sales_order_payments` (sudah dibuat), **[Saran]** `sales_return_items` (sale_item_id, quantity) | `sale_items` per barang (model + warna + ukuran), dengan tanda seri dan nomor grup seri. Isi seri dari `product_items`, harganya dari `product_prices` |
 | Uang | `cash_accounts`, `cash_movements`, `cash_categories`, `cash_entries` (uang lain, pindah dana, saldo awal), `payables`, `payable_payments`, `payable_payment_items` (sudah dibuat), `cash_closings` | `cash_accounts`: laci toko atau rekening. `cash_movements`: akun, kategori, sumber. Pindah dana = dua baris (keluar dan masuk) dalam satu transaksi |
-| Orang | `wage_payments` (satu baris per orang per periode upah), `cash_advance_movements`, `salary_payments`, `salary_components`, **[Saran]** `pay_adjustments` (orang, jenis, direction `addition` atau `deduction`, amount bigint, reason, periode, status `pending`, `paid`, atau `voided`, bukti bayar upah atau gaji yang membayarnya), `pay_adjustment_types` | `cash_advance_movements` untuk penjahit dan staf |
+| Orang | `wage_payments` (satu baris per orang per periode upah), `cash_advance_movements`, `salary_payments` dan `salary_components` (sudah dibuat, lihat Gaji staf), **[Saran]** `pay_adjustments` (orang, jenis, direction `addition` atau `deduction`, amount bigint, reason, periode, status `pending`, `paid`, atau `voided`, bukti bayar upah atau gaji yang membayarnya), `pay_adjustment_types` | `cash_advance_movements` untuk penjahit dan staf |
 | Modal | `product_model_costs`, view `product_model_cogs` | `product_model_costs`: puring dan bordir per kode model. Finishing dihitung dari `finishing_work_logs` |
 | Jejak (sudah dibuat) | `audit_log`, `document_prefixes`, `document_numbers` | `audit_log`: company_id, brand_id (kosong untuk data tingkat perusahaan), table_name, record_id, parent_id (data induknya, misal staf pemilik peran), document_number, action (`create`, `update`, `archive`, `restore`, `void`, `permission`, `delete`), before_data dan after_data jsonb (hanya kolom berubah), staff_id, occurred_at, device, app_version, reason, permission_id, permission_granted_by. Diisi trigger di setiap tabel usaha, hanya insert. `document_prefixes`: awalan per jenis dokumen per brand. `document_numbers`: nomor terakhir per brand, awalan, dan bulan. Rinciannya di `docs/keputusan/2026-12-25-riwayat-dan-nomor-dokumen.md` |
 | Lupa kata sandi (sudah dibuat) | `private.password_requests`, `private.password_request_tickets` | Permintaan per staf dengan status dan batas waktu, dan pasangan token HP (hanya sidiknya) dengan kode 4 angka. Hanya lewat fungsi. Rinciannya di `docs/keputusan/2026-12-25-lupa-kata-sandi.md` |
@@ -165,6 +165,18 @@ Aturannya di `docs/keputusan/2026-12-25-pekerja-borongan.md` dan `docs/keputusan
 | `planned_repayments` | `worker_id`, `pays_on`, `amount` (potongan kasbon yang sudah dipilih sebelum minggunya dikunci), `exceeds_wage` (dikonfirmasi lebih dari upahnya) | Jahit, keuangan, admin, owner | `plan_repayment`: jahit, admin, owner |
 
 Jumlah kartu tidak disimpan, tapi dijumlah dari isinya. Isinya menunjuk hasil potong, jadi pcs per warna dan ukuran selalu terbaca. Aturannya di `docs/keputusan/2026-12-25-kartu-jahit.md`.
+
+## Gaji staf
+
+| Tabel | Isi |
+|---|---|
+| `staff_salaries` | `staff_id`. Satu baris per staf per brand, induk dari semua tabel di bawah |
+| `salary_components` | `kind` (`base`, `allowance`, `fixed_deduction`), `label` (kosong untuk gaji pokok), `amount`, `starts_month`, `ends_month` (bulan pertama yang tidak lagi berlaku) |
+| `salary_payments` | `month`, `document_number`, `base`, `allowances`, `fixed_deductions`, `additions`, `deductions`, `repayment`, `amount` (dihitung database), `balance_after`, `paid_on`, `cash_account_id`, status batal |
+| `salary_payment_lines` | Rincian slip saat dibayar: `kind`, `label`, `amount` |
+| `salary_adjustments` | `direction` (`addition`, `deduction`), `amount`, `reason`, `occurred_on`, `salary_payment_id`, status batal |
+
+Dibaca dan ditulis hanya oleh owner, dan admin atau keuangan dengan izin `view_salary` (`private.salary_brand_ids()`). Ditulis lewat `save_salary_components`, `record_salary_adjustment`, `void_salary_adjustment`, `record_staff_cash_advance`, `void_staff_cash_advance`, `pay_salaries`, `void_salary_payment`, dan `set_pay_day`. Kasbon staf ada di `cash_advance_movements` dengan `staff_salary_id`. Aturannya di `docs/keputusan/2026-12-26-gaji-bulanan.md`.
 
 ## Kode model
 

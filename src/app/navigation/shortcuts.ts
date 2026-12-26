@@ -24,7 +24,7 @@ const roleShortcuts: Record<StaffRole, PageId[]> = {
   finishing: ['products', 'deliveries'],
   cashier: ['deliveries', 'products', 'stockCounts'],
   distribution: ['shipGoods', 'deliveries', 'products', 'stockCounts'],
-  finance: ['fabricLots', 'supplyPurchases', 'suppliers'],
+  finance: ['salaries', 'fabricLots', 'supplyPurchases', 'suppliers'],
 }
 
 const ownerShortcuts: PageId[] = ['products', 'payWages', 'deliveries', 'staff']

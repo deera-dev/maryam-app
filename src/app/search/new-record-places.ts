@@ -66,6 +66,20 @@ const places: Place[] = [
     roles: adjustmentStaff,
   },
   {
+    id: 'newStaffAdvance',
+    to: '/staff-advances/new',
+    name: messages.staffAdvance.add,
+    page: 'staffAdvances',
+    roles: 'salary',
+  },
+  {
+    id: 'newSalaryAdjustment',
+    to: '/salary-adjustments/new',
+    name: messages.salaryAdjustment.add,
+    page: 'salaryAdjustments',
+    roles: 'salary',
+  },
+  {
     id: 'newStockCount',
     to: '/stock/counts/new',
     name: messages.stockCount.start,

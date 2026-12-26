@@ -104,6 +104,7 @@ export type Database = {
           document_footer: string | null
           enabled_features: string[]
           logo_path: string | null
+          pay_day: number
           primary_color: string | null
           session_timeout_minutes: number | null
           whatsapp_number: string | null
@@ -118,6 +119,7 @@ export type Database = {
           document_footer?: string | null
           enabled_features?: string[]
           logo_path?: string | null
+          pay_day?: number
           primary_color?: string | null
           session_timeout_minutes?: number | null
           whatsapp_number?: string | null
@@ -131,6 +133,7 @@ export type Database = {
           document_footer?: string | null
           enabled_features?: string[]
           logo_path?: string | null
+          pay_day?: number
           primary_color?: string | null
           session_timeout_minutes?: number | null
           whatsapp_number?: string | null
@@ -266,11 +269,13 @@ export type Database = {
           kind: Database['public']['Enums']['cash_advance_kind']
           note: string | null
           occurred_on: string
+          salary_payment_id: string | null
+          staff_salary_id: string | null
           void_reason: string | null
           voided_at: string | null
           voided_by: string | null
           wage_payment_id: string | null
-          worker_id: string
+          worker_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -284,11 +289,13 @@ export type Database = {
           kind: Database['public']['Enums']['cash_advance_kind']
           note?: string | null
           occurred_on: string
+          salary_payment_id?: string | null
+          staff_salary_id?: string | null
           void_reason?: string | null
           voided_at?: string | null
           voided_by?: string | null
           wage_payment_id?: string | null
-          worker_id: string
+          worker_id?: string | null
         }
         Update: {
           amount?: number
@@ -301,11 +308,13 @@ export type Database = {
           kind?: Database['public']['Enums']['cash_advance_kind']
           note?: string | null
           occurred_on?: string
+          salary_payment_id?: string | null
+          staff_salary_id?: string | null
           void_reason?: string | null
           voided_at?: string | null
           voided_by?: string | null
           wage_payment_id?: string | null
-          worker_id?: string
+          worker_id?: string | null
         }
         Relationships: [
           {
@@ -328,6 +337,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cash_advance_movements_salary_payment_id_brand_id_fkey'
+            columns: ['salary_payment_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'salary_payments'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'cash_advance_movements_staff_salary_id_brand_id_fkey'
+            columns: ['staff_salary_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'staff_salaries'
+            referencedColumns: ['id', 'brand_id']
           },
           {
             foreignKeyName: 'cash_advance_movements_voided_by_fkey'
@@ -2769,6 +2792,315 @@ export type Database = {
           },
         ]
       }
+      salary_adjustments: {
+        Row: {
+          amount: number
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          direction: Database['public']['Enums']['pay_direction']
+          id: string
+          occurred_on: string
+          reason: string
+          salary_payment_id: string | null
+          staff_salary_id: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          direction: Database['public']['Enums']['pay_direction']
+          id?: string
+          occurred_on: string
+          reason: string
+          salary_payment_id?: string | null
+          staff_salary_id: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          amount?: number
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          direction?: Database['public']['Enums']['pay_direction']
+          id?: string
+          occurred_on?: string
+          reason?: string
+          salary_payment_id?: string | null
+          staff_salary_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'salary_adjustments_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'salary_adjustments_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'salary_adjustments_salary_payment_id_brand_id_fkey'
+            columns: ['salary_payment_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'salary_payments'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'salary_adjustments_staff_salary_id_brand_id_fkey'
+            columns: ['staff_salary_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'staff_salaries'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'salary_adjustments_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      salary_components: {
+        Row: {
+          amount: number
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          ends_month: string | null
+          id: string
+          kind: Database['public']['Enums']['salary_line_kind']
+          label: string | null
+          staff_salary_id: string
+          starts_month: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          ends_month?: string | null
+          id?: string
+          kind: Database['public']['Enums']['salary_line_kind']
+          label?: string | null
+          staff_salary_id: string
+          starts_month: string
+        }
+        Update: {
+          amount?: number
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          ends_month?: string | null
+          id?: string
+          kind?: Database['public']['Enums']['salary_line_kind']
+          label?: string | null
+          staff_salary_id?: string
+          starts_month?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'salary_components_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'salary_components_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'salary_components_staff_salary_id_brand_id_fkey'
+            columns: ['staff_salary_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'staff_salaries'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      salary_payment_lines: {
+        Row: {
+          amount: number
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: Database['public']['Enums']['salary_line_kind']
+          label: string | null
+          salary_payment_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind: Database['public']['Enums']['salary_line_kind']
+          label?: string | null
+          salary_payment_id: string
+        }
+        Update: {
+          amount?: number
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: Database['public']['Enums']['salary_line_kind']
+          label?: string | null
+          salary_payment_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'salary_payment_lines_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'salary_payment_lines_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'salary_payment_lines_salary_payment_id_brand_id_fkey'
+            columns: ['salary_payment_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'salary_payments'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      salary_payments: {
+        Row: {
+          additions: number
+          allowances: number
+          amount: number
+          balance_after: number
+          base: number
+          brand_id: string
+          cash_account_id: string | null
+          created_at: string
+          created_by: string | null
+          deductions: number
+          document_number: string
+          fixed_deductions: number
+          id: string
+          month: string
+          paid_on: string
+          repayment: number
+          staff_salary_id: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          additions: number
+          allowances: number
+          amount?: never
+          balance_after: number
+          base: number
+          brand_id: string
+          cash_account_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          deductions: number
+          document_number: string
+          fixed_deductions: number
+          id?: string
+          month: string
+          paid_on: string
+          repayment: number
+          staff_salary_id: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          additions?: number
+          allowances?: number
+          amount?: never
+          balance_after?: number
+          base?: number
+          brand_id?: string
+          cash_account_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          deductions?: number
+          document_number?: string
+          fixed_deductions?: number
+          id?: string
+          month?: string
+          paid_on?: string
+          repayment?: number
+          staff_salary_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'salary_payments_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'salary_payments_cash_account_id_brand_id_fkey'
+            columns: ['cash_account_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'cash_accounts'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'salary_payments_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'salary_payments_staff_salary_id_brand_id_fkey'
+            columns: ['staff_salary_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'staff_salaries'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'salary_payments_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       sales_order_items: {
         Row: {
           brand_id: string
@@ -3586,6 +3918,53 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id', 'company_id']
+          },
+        ]
+      }
+      staff_salaries: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          staff_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          staff_id: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          staff_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'staff_salaries_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'staff_salaries_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'staff_salaries_staff_id_fkey'
+            columns: ['staff_id']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
           },
         ]
       }
@@ -5135,6 +5514,40 @@ export type Database = {
           voided_by_name: string
         }[]
       }
+      get_salary_month: {
+        Args: { brand_id: string }
+        Returns: {
+          due_on: string
+          month: string
+          pay_day: number
+        }[]
+      }
+      get_salary_payment: {
+        Args: { salary_payment_id: string }
+        Returns: {
+          additions: number
+          allowances: number
+          amount: number
+          balance_after: number
+          base: number
+          cash_account_name: string
+          created_at: string
+          created_by_name: string
+          deductions: number
+          document_number: string
+          fixed_deductions: number
+          id: string
+          lines: Json
+          month: string
+          paid_on: string
+          repayment: number
+          staff_id: string
+          staff_name: string
+          void_reason: string
+          voided_at: string
+          voided_by_name: string
+        }[]
+      }
       get_sales_order: {
         Args: { sales_order_id: string }
         Returns: {
@@ -5231,6 +5644,16 @@ export type Database = {
           roles: Database['public']['Enums']['staff_role'][]
           status: Database['public']['Enums']['staff_status']
           username: string
+        }[]
+      }
+      get_staff_salary: {
+        Args: { brand_id: string; staff_id: string }
+        Returns: {
+          balance: number
+          is_closed: boolean
+          next_change: string
+          staff_name: string
+          staff_salary_id: string
         }[]
       }
       get_stock_count: {
@@ -5912,6 +6335,92 @@ export type Database = {
           unpaid: number
         }[]
       }
+      list_salaries: {
+        Args: {
+          brand_id: string
+          month: string
+          only_location_ids?: string[]
+          only_staff_id?: string
+          only_statuses?: Database['public']['Enums']['salary_status'][]
+          search?: string
+          sort?: Database['public']['Enums']['salary_sort']
+        }
+        Returns: {
+          additions: number
+          allowances: number
+          amount: number
+          balance: number
+          base: number
+          deductions: number
+          document_number: string
+          fixed_deductions: number
+          is_closed: boolean
+          paid_on: string
+          repayment: number
+          salary_payment_id: string
+          staff_id: string
+          staff_name: string
+          status: Database['public']['Enums']['salary_status']
+          waiting_deductions: number
+        }[]
+      }
+      list_salary_adjustments: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          occurred_from?: string
+          occurred_until?: string
+          only_directions?: Database['public']['Enums']['pay_direction'][]
+          only_statuses?: Database['public']['Enums']['pay_adjustment_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['amount_sort']
+        }
+        Returns: {
+          amount: number
+          direction: Database['public']['Enums']['pay_direction']
+          id: string
+          occurred_on: string
+          reason: string
+          recorded_by_name: string
+          salary_payment_id: string
+          slip_number: string
+          staff_id: string
+          staff_name: string
+          status: Database['public']['Enums']['pay_adjustment_status']
+          void_reason: string
+        }[]
+      }
+      list_salary_items: {
+        Args: { brand_id: string; month: string; staff_id: string }
+        Returns: {
+          amount: number
+          fits: boolean
+          id: string
+          kind: Database['public']['Enums']['salary_line_kind']
+          label: string
+        }[]
+      }
+      list_salary_payments: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_statuses?: Database['public']['Enums']['transaction_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['amount_sort']
+          staff_id: string
+        }
+        Returns: {
+          amount: number
+          document_number: string
+          id: string
+          month: string
+          paid_on: string
+          repayment: number
+          voided_at: string
+        }[]
+      }
       list_sales_orders: {
         Args: {
           after_id?: string
@@ -6059,6 +6568,50 @@ export type Database = {
           roles: Database['public']['Enums']['staff_role'][]
           status: Database['public']['Enums']['staff_status']
           username: string
+        }[]
+      }
+      list_staff_cash_advance_movements: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          occurred_from?: string
+          occurred_until?: string
+          only_kinds?: Database['public']['Enums']['cash_advance_kind'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['amount_sort']
+          staff_id: string
+        }
+        Returns: {
+          amount: number
+          balance: number
+          cash_account_name: string
+          document_number: string
+          id: string
+          kind: Database['public']['Enums']['cash_advance_kind']
+          note: string
+          occurred_on: string
+          recorded_by_name: string
+          salary_payment_id: string
+          slip_number: string
+          void_reason: string
+          voided_at: string
+        }[]
+      }
+      list_staff_cash_advances: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_statuses?: Database['public']['Enums']['cash_advance_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['cash_advance_sort']
+        }
+        Returns: {
+          balance: number
+          last_moved_on: string
+          staff_id: string
+          staff_name: string
         }[]
       }
       list_stock: {
@@ -6360,6 +6913,7 @@ export type Database = {
           id: string
           is_owner: boolean
           name: string
+          permissions: Database['public']['Enums']['staff_permission'][]
           primary_color: string
           roles: Database['public']['Enums']['staff_role'][]
           session_timeout_minutes: number
@@ -6396,6 +6950,17 @@ export type Database = {
       }
       order_sizes: { Args: { brand_id: string; size_ids: string[] }; Returns: undefined }
       pack_sales_order: { Args: { sales_order_id: string }; Returns: undefined }
+      pay_salaries: {
+        Args: {
+          brand_id: string
+          cash_account_id: string
+          expected_total: number
+          month: string
+          paid_on: string
+          payments: Json
+        }
+        Returns: number
+      }
       pay_wages: {
         Args: { cash_account_id: string; paid_on: string; wage_payment_ids: string[] }
         Returns: undefined
@@ -6610,8 +7175,35 @@ export type Database = {
         }
         Returns: undefined
       }
+      record_salary_adjustment: {
+        Args: {
+          amount: number
+          brand_id: string
+          direction: Database['public']['Enums']['pay_direction']
+          draft_id?: string
+          editing_key?: string
+          occurred_on: string
+          reason: string
+          staff_id: string
+        }
+        Returns: undefined
+      }
       record_sewing_card_prints: {
         Args: { sewing_card_ids: string[] }
+        Returns: undefined
+      }
+      record_staff_cash_advance: {
+        Args: {
+          amount: number
+          brand_id: string
+          cash_account_id?: string
+          draft_id?: string
+          editing_key?: string
+          kind: Database['public']['Enums']['cash_advance_kind']
+          note?: string
+          occurred_on: string
+          staff_id: string
+        }
         Returns: undefined
       }
       record_supply_purchase: {
@@ -6821,6 +7413,17 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_salary_components: {
+        Args: {
+          brand_id: string
+          components: Json
+          draft_id?: string
+          editing_key?: string
+          staff_id: string
+          starts_month: string
+        }
+        Returns: undefined
+      }
       save_sales_order: {
         Args: {
           address?: string
@@ -7006,6 +7609,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      set_pay_day: { Args: { brand_id: string; pay_day: number }; Returns: undefined }
       set_product_model_archived: {
         Args: { archived: boolean; product_model_id: string }
         Returns: undefined
@@ -7135,12 +7739,24 @@ export type Database = {
         Returns: undefined
       }
       void_purchase: { Args: { purchase_id: string; reason: string }; Returns: undefined }
+      void_salary_adjustment: {
+        Args: { reason: string; salary_adjustment_id: string }
+        Returns: undefined
+      }
+      void_salary_payment: {
+        Args: { reason: string; salary_payment_id: string }
+        Returns: undefined
+      }
       void_sales_order: {
         Args: { reason: string; sales_order_id: string }
         Returns: undefined
       }
       void_sewing_card: {
         Args: { reason: string; sewing_card_id: string }
+        Returns: undefined
+      }
+      void_staff_cash_advance: {
+        Args: { cash_advance_movement_id: string; reason: string }
         Returns: undefined
       }
       void_stock_count: {
@@ -7203,6 +7819,8 @@ export type Database = {
         | 'wage_payment'
         | 'cash_entry'
         | 'payable_payment'
+        | 'salary_payment'
+        | 'staff_cash_advance'
         | 'sales_order'
       name_list: 'fabric_types' | 'colors' | 'supply_types'
       name_sort: 'name' | 'newest'
@@ -7230,6 +7848,14 @@ export type Database = {
       quantity_sort: 'newest' | 'oldest' | 'code' | 'quantity'
       quantity_unit: 'yard' | 'meter' | 'centimeter' | 'panel'
       reseller_sort: 'name' | 'newest' | 'unpaid'
+      salary_line_kind:
+        | 'base'
+        | 'allowance'
+        | 'fixed_deduction'
+        | 'addition'
+        | 'deduction'
+      salary_sort: 'name' | 'amount'
+      salary_status: 'unset' | 'unpaid' | 'paid'
       sale_unit: 'color_set' | 'single_piece'
       sales_order_kind: 'regional' | 'online'
       sales_order_sort: 'newest' | 'oldest' | 'total' | 'customer'
@@ -7474,6 +8100,8 @@ export const Constants = {
         'wage_payment',
         'cash_entry',
         'payable_payment',
+        'salary_payment',
+        'staff_cash_advance',
         'sales_order',
       ],
       name_list: ['fabric_types', 'colors', 'supply_types'],
@@ -7502,6 +8130,9 @@ export const Constants = {
       quantity_sort: ['newest', 'oldest', 'code', 'quantity'],
       quantity_unit: ['yard', 'meter', 'centimeter', 'panel'],
       reseller_sort: ['name', 'newest', 'unpaid'],
+      salary_line_kind: ['base', 'allowance', 'fixed_deduction', 'addition', 'deduction'],
+      salary_sort: ['name', 'amount'],
+      salary_status: ['unset', 'unpaid', 'paid'],
       sale_unit: ['color_set', 'single_piece'],
       sales_order_kind: ['regional', 'online'],
       sales_order_sort: ['newest', 'oldest', 'total', 'customer'],
