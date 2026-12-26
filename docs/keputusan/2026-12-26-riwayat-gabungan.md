@@ -26,6 +26,7 @@ Halamannya di Pengaturan, Riwayat (`/settings/history`), hanya untuk owner. Data
 - Nomor rekening dan nomor HP tidak ikut dicari, dan tidak disimpan di kolom pencarian (`audit_log.search_text`). Harga dan gaji juga tidak bisa ditemukan lewat angkanya.
 - Nilai rahasia tetap mengikuti izin pembacanya (`private.secret_columns`). Kata sandi tidak pernah masuk `audit_log`.
 - Dicoba di database lokal dengan 1,5 juta baris riwayat buatan: buka, cari, filter, urut, dan halaman jauh semuanya di bawah 0,2 detik.
+- Nama data dicari oleh `private.names_of` dengan rencana query yang disimpan. Tanpa itu, database menyusun ulang rencana untuk puluhan tabel di setiap baris, dan daftarnya enam kali lebih lambat.
 
 ## Pilihan sendiri, belum ditanyakan
 - **[Default]** Draf tidak tampil kecuali Bagian "Draf" dipilih, karena jumlahnya paling banyak dan bukan data usaha.
