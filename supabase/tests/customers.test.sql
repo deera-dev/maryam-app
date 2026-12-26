@@ -3,7 +3,7 @@ begin;
 \ir fixtures/fabric_stock.psql
 \ir fixtures/finished_goods.psql
 \ir fixtures/store_sales.psql
-select plan(76);
+select plan(78);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'delivery_note', 'SJ'), (tests.id('brand', 'a'), 'sales_order', 'PS'),
@@ -227,6 +227,10 @@ select results_eq(
 select is(
   public.merge_customers(tests.person('Citra'), tests.person('Dewi Sari')), tests.person('Dewi Sari'), 'the reseller is the one who stays'
 );
+select public.set_reseller_archived(tests.id('reseller', 'dewi'), true);
+select is(tests.customers('dewi'), '{}', 'a reseller who is archived leaves the list of buyers too');
+select public.set_reseller_archived(tests.id('reseller', 'dewi'), false);
+select is(cardinality(tests.customers('dewi')), 1, 'and is back when restored');
 select public.set_customer_archived(tests.person('Ani'), true);
 select is(tests.customers('ani'), '{}', 'an archived buyer leaves the list');
 select tests.order_for('ani returns', 'Ani', '081200009999');

@@ -282,13 +282,24 @@ begin
   else
     select coalesce(customers.merged_into_id, customers.id) into person_id
     from public.customers where customers.id = new.customer_id;
-    perform private.change_customer(person_id, new.name, new.phone, new.address);
+    if (new.name, new.phone, new.address) is distinct from (old.name, old.phone, old.address) then
+      perform private.change_customer(person_id, new.name, new.phone, new.address);
+    end if;
+    if (new.archived_at is null) <> (old.archived_at is null) then
+      update public.customers as person set archived_at = new.archived_at
+      where person.id = person_id and not exists (
+        select from public.resellers as others
+        join public.customers as entries on entries.id = others.customer_id
+        where coalesce(entries.merged_into_id, entries.id) = person_id
+          and others.id <> new.id and others.archived_at is null
+      );
+    end if;
   end if;
   return new;
 end
 $$;
 
-create trigger keep_reseller_as_customer before insert or update of name, phone, address on public.resellers
+create trigger keep_reseller_as_customer before insert or update of name, phone, address, archived_at on public.resellers
 for each row execute function private.keep_reseller_as_customer();
 
 do $$
@@ -311,6 +322,13 @@ begin
       coalesce(earlier.address, (select customers.address from public.customers where customers.id = earlier.customer_id))
     );
   end loop;
+
+  update public.customers set archived_at = (
+    select max(resellers.archived_at) from public.resellers where resellers.customer_id = customers.id
+  )
+  where not exists (
+    select from public.resellers where resellers.customer_id = customers.id and resellers.archived_at is null
+  );
 
   update public.sales_orders as orders set customer_id = resellers.customer_id
   from public.resellers where resellers.id = orders.reseller_id;

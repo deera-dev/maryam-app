@@ -21,7 +21,7 @@ Nama yang sama saja tidak pernah digabung. Kalau satu orang tercatat dua kali, t
 
 - Nomor atau alamat baru di pesanan untuk pembeli yang **dipilih** jadi kontak terbarunya. Kalau dikenali lewat nomor, yang diisi hanya yang masih kosong.
 - Kasir tidak pernah mengubah kontak pembeli. Kontak reseller tidak berubah dari pesanan.
-- Pembeli yang diarsipkan aktif lagi kalau belanja lagi.
+- Pembeli yang diarsipkan aktif lagi kalau belanja lagi. Reseller yang diarsipkan ikut hilang dari daftar pembeli, dan kembali kalau dipulihkan.
 - Pesanan tetap menyimpan nama, nomor, dan alamat saat itu, jadi surat jalan lama tidak berubah.
 
 ## Siapa melihat apa [Default]
