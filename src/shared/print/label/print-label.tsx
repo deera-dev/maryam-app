@@ -40,9 +40,7 @@ function LabelForm({ code, sizes, onSent }: LabelText & { onSent: () => void }) 
     mutationFn: async (amount: number) => {
       const commands = labelJob(label.dots, amount)
       if (!printer) return labelPrinter.send(commands)
-      await sendCommands(client, printer, { commands, name: code }).catch(() => {
-        throw Object.assign(new Error('QZ Tray is away'), { code: 'qz_away' })
-      })
+      await sendCommands(client, printer, { commands, name: code })
     },
     onSuccess: (_, amount) => {
       onSent()

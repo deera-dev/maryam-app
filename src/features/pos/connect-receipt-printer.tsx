@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { messages } from '@/shared/messages'
 import { hasBluetooth } from '@/shared/print/bluetooth'
+import { directPrinter } from '@/shared/print/printer-choice'
 import {
   receiptPrinter,
   useReceiptPrinterReady,
@@ -12,7 +13,7 @@ import { FormError } from '@/shared/ui/form-error'
 export function ConnectReceiptPrinter() {
   const isReady = useReceiptPrinterReady()
   const connecting = useReceiptConnecting()
-  const isUsed = hasBluetooth() && receiptPrinter.wasChosen()
+  const isUsed = !directPrinter('receipt') && hasBluetooth() && receiptPrinter.wasChosen()
   const recalling = useQuery({
     queryKey: ['receipt_printer'],
     queryFn: async () => (await receiptPrinter.recall()) !== undefined,

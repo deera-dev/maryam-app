@@ -10,8 +10,9 @@ export const printerUses = [
   'report',
   'label',
 ] as const satisfies readonly PrinterUse[]
+const everyUse = [...printerUses, 'receipt'] as const satisfies readonly PrinterUse[]
 
-const printersSchema = z.partialRecord(z.enum(printerUses), z.string().min(1))
+const printersSchema = z.partialRecord(z.enum(everyUse), z.string().min(1))
 
 export type Printers = z.infer<typeof printersSchema>
 
@@ -23,9 +24,14 @@ export function readPrinters(): Printers {
   }
 }
 
-export function keepPrinters(printers: Printers) {
+export function keepPrinter(use: PrinterUse, printer: string): Printers {
+  const { [use]: _, ...others } = readPrinters()
+  const printers = printer ? { ...others, [use]: printer } : others
   keepOnDevice(storageKey, JSON.stringify(printers))
+  return printers
 }
 
 export const directPrinter = (use: PrinterUse | undefined) =>
   use ? readPrinters()[use] : undefined
+
+export const isComputer = () => !/Android|iPhone|iPad/.test(navigator.userAgent)
