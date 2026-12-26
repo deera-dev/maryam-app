@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import type { StaffRole } from '@/shared/current-staff'
 import { runSql } from './run-sql'
 
 export function addBrand() {
@@ -19,7 +20,7 @@ export function addBrand() {
     insert into public.document_prefixes (brand_id, document_type, prefix)
     select brand.id, document.type::public.document_type, document.prefix
     from brand
-    cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL'), ('sewing_card', 'KJ'), ('stock_count', 'SO'), ('cash_advance', 'KB'), ('sales_order', 'PS'), ('cash_entry', 'KU'), ('payable_payment', 'BT'))
+    cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL'), ('sewing_card', 'KJ'), ('stock_count', 'SO'), ('cash_advance', 'KB'), ('sales_order', 'PS'), ('cash_entry', 'KU'), ('payable_payment', 'BT'), ('finishing_batch', 'SF'))
       as document (type, prefix)
   `)
   return subdomain
@@ -120,6 +121,28 @@ export function addHandedInCard(subdomain: string) {
   `)
 }
 
+export function addPassedPieces(subdomain: string) {
+  addSewer(subdomain)
+  addHandedInCard(subdomain)
+  runSql(`
+    with parts as (
+      select parts.id, parts.brand_id, parts.sewing_card_id, parts.quantity
+      from public.sewing_card_items as parts
+      join public.brands on brands.id = parts.brand_id and brands.subdomain = '${subdomain}'
+    ), inspection as (
+      insert into public.inspections (brand_id, sewing_card_id, round, inspected_on)
+      select brand_id, sewing_card_id, 1, '2026-12-22' from parts
+      returning id, brand_id
+    ), helper as (
+      insert into public.workers (brand_id, code, name, does_sewing, does_finishing)
+      select brand_id, '30', 'Rina Contoh', false, true from parts
+    )
+    insert into public.inspection_items (brand_id, inspection_id, sewing_card_item_id, outcome, quantity)
+    select parts.brand_id, inspection.id, parts.id, 'passed', parts.quantity
+    from parts join inspection using (brand_id)
+  `)
+}
+
 export function addSupply(subdomain: string) {
   runSql(`
     with brand as (select id from public.brands where subdomain = '${subdomain}'),
@@ -149,6 +172,16 @@ export function allow(subdomain: string, permission: Permission) {
     from public.staff_brand_roles as granted
     join public.brands on brands.id = granted.brand_id
     where brands.subdomain = '${subdomain}'
+  `)
+}
+
+export function giveRole(subdomain: string, role: StaffRole) {
+  runSql(`
+    insert into public.staff_brand_roles (company_id, staff_id, brand_id, role)
+    select held.company_id, held.staff_id, held.brand_id, '${role}'
+    from public.staff_brand_roles as held
+    join public.brands on brands.id = held.brand_id
+    where brands.subdomain = '${subdomain}' and held.role = 'admin'
   `)
 }
 

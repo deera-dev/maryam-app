@@ -9,7 +9,7 @@ export type ColorGroup = {
 export function groupByColor(items: ModelItem[]) {
   const groups = new Map<string, ColorGroup>()
   for (const item of items) {
-    const id = item.colorway_id ?? item.color_id ?? ''
+    const id = item.colorway_id ?? item.color_id ?? item.color_name
     const group = groups.get(id) ?? { id, name: item.color_name, sizes: [] }
     group.sizes.push({
       id: item.size_id,

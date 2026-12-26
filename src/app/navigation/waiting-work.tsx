@@ -22,6 +22,8 @@ const waitingPages: Record<WaitingKind, { page: PageId; status?: string }> = {
   stock_count: { page: 'stockCounts', status: 'open' },
   incoming_delivery: { page: 'deliveries', status: 'sent' },
   delivery_difference: { page: 'deliveries', status: 'difference' },
+  finishing_goods: { page: 'finishingBatches', status: 'sent' },
+  finishing_work: { page: 'handOverGoods' },
   uncut_work_order: { page: 'workOrders', status: 'uncut' },
   unsent_order: { page: 'orders', status: 'new,packed' },
 }

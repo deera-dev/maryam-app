@@ -21,6 +21,7 @@ export function openSettings(drafts = fakeDrafts()) {
       { document_type: 'payment_slip', prefix: 'NT' },
       { document_type: 'purchase', prefix: 'BL' },
       { document_type: 'stock_count', prefix: 'SO' },
+      { document_type: 'finishing_batch', prefix: 'SF' },
     ],
   }
   let refusal: [unknown, number] | null = null

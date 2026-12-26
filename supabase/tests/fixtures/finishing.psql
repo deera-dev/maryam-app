@@ -1,0 +1,130 @@
+insert into public.document_prefixes (brand_id, document_type, prefix) values
+  (tests.id('brand', 'a'), 'sewing_card', 'KJ'), (tests.id('brand', 'a'), 'finishing_batch', 'SF');
+insert into auth.users (id, email) values
+  (tests.id('user', 'finisher'), 'finisher@example.test'), (tests.id('user', 'keeper'), 'keeper@example.test'),
+  (tests.id('user', 'sewing'), 'sewing@example.test');
+insert into public.staff (id, company_id, user_id, username, status)
+select tests.id('staff', name), tests.id('company', 'main'), tests.id('user', name), name, 'active'
+from unnest(array['finisher', 'keeper', 'sewing']) as name;
+insert into public.staff_brand_roles (company_id, staff_id, brand_id, role) values
+  (tests.id('company', 'main'), tests.id('staff', 'finisher'), tests.id('brand', 'a'), 'finishing'),
+  (tests.id('company', 'main'), tests.id('staff', 'keeper'), tests.id('brand', 'a'), 'distribution'),
+  (tests.id('company', 'main'), tests.id('staff', 'sewing'), tests.id('brand', 'a'), 'sewing');
+insert into public.locations (id, brand_id, name, kind) values
+  (tests.id('location', 'warehouse'), tests.id('brand', 'a'), 'Warehouse', 'finished_goods_warehouse'),
+  (tests.id('location', 'fabric'), tests.id('brand', 'a'), 'Fabric room', 'fabric_warehouse');
+insert into public.workers (id, brand_id, code, name, does_sewing, does_finishing) values
+  (tests.id('worker', 'sari'), tests.id('brand', 'a'), '29', 'Sari', true, true),
+  (tests.id('worker', 'rina'), tests.id('brand', 'a'), '30', 'Rina', false, true),
+  (tests.id('worker', 'tuti'), tests.id('brand', 'a'), '31', 'Tuti', true, false);
+insert into public.reject_reasons (id, brand_id, name, is_sewing_fault) values
+  (tests.id('reason', 'crooked'), tests.id('brand', 'a'), 'Crooked seam', true),
+  (tests.id('reason', 'stain'), tests.id('brand', 'a'), 'Stained fabric', false);
+insert into public.wage_rates (brand_id, level, amount, effective_from) values
+  (tests.id('brand', 'a'), 'medium', 2000, tests.today() - 30);
+insert into public.finishing_tasks (id, brand_id, name, sort_order) values
+  (tests.id('task', 'ironing'), tests.id('brand', 'a'), 'Ironing', 1),
+  (tests.id('task', 'buttons'), tests.id('brand', 'a'), 'Buttons', 2),
+  (tests.id('task', 'b'), tests.id('brand', 'b'), 'Ironing', 1);
+insert into public.finishing_rates (brand_id, finishing_task_id, amount, effective_from) values
+  (tests.id('brand', 'a'), tests.id('task', 'ironing'), 500, tests.today() - 30);
+
+create function tests.item(colorway text, model text default 'one') returns uuid language sql security definer
+as $$
+  select id from public.product_items
+  where product_model_id = tests.id('model', model) and fabric_colorway_id = tests.id('colorway', colorway)
+$$;
+create function tests.card(place integer) returns uuid language sql security definer
+as $$ select id from public.sewing_cards where number like '%-' || lpad(place::text, 4, '0') $$;
+create function tests.inspect(card integer, black integer, white integer, rejected integer default 0) returns void
+language sql security definer
+as $$
+  select public.record_inspection(tests.card(card), tests.today(), (
+    select jsonb_agg(line) from (
+      select jsonb_build_object(
+        'sewing_card_item_id', items.id, 'outcome', 'passed',
+        'quantity', case results.fabric_colorway_id when tests.id('colorway', 'black') then black else white end
+      ) as line
+      from public.sewing_card_items as items
+      join public.cutting_results as results on results.id = items.cutting_result_id
+      where items.sewing_card_id = tests.card(card)
+      union all
+      select jsonb_build_object(
+        'sewing_card_item_id', items.id, 'outcome', 'rejected', 'quantity', rejected,
+        'reject_reason_id', tests.id('reason', 'crooked')
+      )
+      from public.sewing_card_items as items
+      join public.cutting_results as results on results.id = items.cutting_result_id
+      where items.sewing_card_id = tests.card(card) and rejected > 0
+        and results.fabric_colorway_id = tests.id('colorway', 'black')
+    ) as entered
+    where (line ->> 'quantity')::integer > 0
+  ))
+$$;
+create function tests.did(task text, worker text, quantity integer) returns jsonb language sql
+as $$
+  select jsonb_build_object(
+    'finishing_task_id', tests.id('task', task), 'worker_id', tests.id('worker', worker), 'quantity', quantity
+  )
+$$;
+create function tests.work(variadic lines jsonb[]) returns void language sql
+as $$ select public.record_finishing_work(tests.id('model', 'one'), tests.today(), to_jsonb(lines), ' Two irons ') $$;
+create function tests.found(
+  outcome text, colorway text, quantity integer, reason text default 'crooked', card integer default null
+) returns void language sql
+as $$
+  select public.record_finishing_defects(tests.id('model', 'one'), tests.today(), jsonb_build_array(jsonb_build_object(
+    'product_item_id', tests.item(colorway), 'sewing_card_id', tests.card(card), 'outcome', outcome,
+    'reject_reason_id', tests.id('reason', reason), 'quantity', quantity
+  )))
+$$;
+create function tests.hand_over(batch text, black integer, white integer, location text default 'warehouse')
+returns void language sql
+as $$
+  select public.hand_over_finished_goods(
+    tests.id('batch', batch), tests.id('brand', 'a'), tests.id('location', location),
+    (
+      select jsonb_agg(jsonb_build_object('product_item_id', piece.id, 'quantity', piece.quantity))
+      from (values (tests.item('black'), black), (tests.item('white'), white)) as piece (id, quantity)
+      where piece.quantity > 0
+    )
+  )
+$$;
+create function tests.receive(batch text, black integer, white integer) returns void language sql
+as $$
+  select public.receive_finishing_batch(tests.id('batch', batch), jsonb_build_array(
+    jsonb_build_object('product_item_id', tests.item('black'), 'quantity', black),
+    jsonb_build_object('product_item_id', tests.item('white'), 'quantity', white)
+  ))
+$$;
+create function tests.at_finishing() returns text language sql
+as $$
+  select concat_ws(' ', stage, arrived, remaining, in_repair, rejected, on_its_way, received)
+  from public.list_finishing_models(tests.id('brand', 'a'), only_stages => '{at_finishing,on_its_way,finished}')
+$$;
+create function tests.log(task text, worker text) returns uuid language sql security definer
+as $$
+  select id from public.finishing_work_logs
+  where finishing_task_id = tests.id('task', task) and worker_id = tests.id('worker', worker) and voided_at is null
+$$;
+create function tests.defect(outcome text) returns uuid language sql security definer
+as $$
+  select id from public.finishing_defects
+  where finishing_defects.outcome::text = defect.outcome and voided_at is null
+$$;
+grant execute on all functions in schema tests to authenticated;
+
+select tests.sign_in_as('no_role');
+select tests.cut(
+  'one', jsonb_build_array(tests.uses('black', 6), tests.uses('white', 6)),
+  jsonb_build_array(tests.pieces('black', 10), tests.pieces('white', 10))
+);
+select tests.sign_in_as('sewing');
+select public.issue_sewing_cards(tests.id('model', 'one'), tests.today(), 'medium', jsonb_build_array(
+  jsonb_build_object('size_id', tests.id('size', 'a'), 'quantity', 12, 'worker_id', tests.id('worker', 'sari')),
+  jsonb_build_object('size_id', tests.id('size', 'a'), 'quantity', 8, 'worker_id', tests.id('worker', 'tuti'))
+));
+select public.hand_in_sewing_card(tests.card(1), tests.id('worker', 'sari'), null, tests.today());
+select public.hand_in_sewing_card(tests.card(2), tests.id('worker', 'tuti'), null, tests.today());
+select tests.inspect(1, 6, 6);
+reset role;

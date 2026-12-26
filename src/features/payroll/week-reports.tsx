@@ -20,6 +20,7 @@ function toRows(slips: PayLine[]) {
       messages.payroll.statuses[slip.status],
       slip.pieces,
       slip.sewing_wage,
+      slip.finishing_wage,
       slip.additions,
       slip.new_advances,
       slip.deductions,

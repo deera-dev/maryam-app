@@ -1,5 +1,6 @@
 import type { StaffRole } from '@/shared/current-staff'
 import { fakeMasters } from './fake-masters'
+import { fakePayItems } from './fake-pay-items'
 import { fakeReports } from './fake-reports'
 import { openApp } from './fake-supabase'
 
@@ -9,6 +10,8 @@ const amounts = {
   card_count: 2,
   pieces: 15,
   sewing_wage: 30_000,
+  finishing_wage: 0,
+  finishing_pieces: 0,
   additions: 3000,
   deductions: 1000,
   waiting_deductions: 0,
@@ -31,6 +34,7 @@ export function openPayroll(path: string, role: StaffRole = 'sewing', isOwner = 
     adjustment: 'waiting',
     movedTo: null as string | null,
     movementVoided: false,
+    finishing: 0,
   }
   const line = () => ({
     ...amounts,
@@ -43,8 +47,10 @@ export function openPayroll(path: string, role: StaffRole = 'sewing', isOwner = 
     document_number: state.status === 'open' ? null : 'NT-2612-0001',
     status: state.status,
     repayment: state.repayment,
+    finishing_wage: state.finishing * 500,
+    finishing_pieces: state.finishing,
     balance_after: state.owed - state.repayment,
-    transfer_amount: 37_000 - state.repayment,
+    transfer_amount: 37_000 + state.finishing * 500 - state.repayment,
     paid_on: state.status === 'paid' ? '2026-12-25' : null,
   })
   const slip = () => ({
@@ -77,32 +83,7 @@ export function openPayroll(path: string, role: StaffRole = 'sewing', isOwner = 
       const isFound = 'sari'.includes(String(search).toLowerCase())
       return [state.status !== 'voided' && isShown && isFound ? [line()] : []]
     },
-    'POST /rest/v1/rpc/list_pay_items': () => [
-      [
-        {
-          kind: 'card',
-          id: 'first',
-          day: '2026-12-24',
-          title: 'KJ-2612-0001',
-          detail: 'W-001-WLF Midi',
-          quantity: 15,
-          unit_wage: 2000,
-          amount: 30_000,
-          fits: true,
-        },
-        {
-          kind: 'defect',
-          id: 'fault',
-          day: '2026-12-24',
-          title: 'KJ-2612-0002',
-          detail: 'W-001-WLF Midi',
-          quantity: 20,
-          unit_wage: null,
-          amount: 40_000,
-          fits: false,
-        },
-      ],
-    ],
+    'POST /rest/v1/rpc/list_pay_items': () => [fakePayItems(state.finishing)],
     ...fakeReports(() => (state.status === 'open' ? null : 'slip')),
     'POST /rest/v1/rpc/plan_repayment': ({ amount }: Body) =>
       become({ repayment: Number(amount) })(),

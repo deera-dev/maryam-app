@@ -14,7 +14,7 @@ Data master:
 - **Pekerja borongan**: penjahit dan pekerja finishing. **[Saran]** satu tabel pekerja dengan tanda jenis kerja (jahit, finishing, atau keduanya), supaya kasbon dan nota upah memakai alur yang sama. Pekerja tidak wajib punya akun aplikasi.
 
 Alur:
-1. **Terima** setoran dari jahit (jumlah per ukuran).
+1. Barang yang lolos pemeriksaan jahit langsung tercatat di finishing, per warna dan ukuran. **[Default]** Tanpa tombol Terima: `docs/keputusan/2026-12-26-finishing.md`.
 2. Catat hasil kerja: pilih kode model, pekerjaan, pekerja, dan jumlah pcs. Satu pekerja boleh mengerjakan beberapa pekerjaan, dan satu pekerjaan di satu kode model boleh dibagi ke beberapa pekerja. **[Default]** dicatat oleh staf finishing atau ketua finishing, bukan oleh tiap pekerja.
 3. **[Default]** Aplikasi menolak jumlah pcs per pekerjaan yang melebihi jumlah yang diterima finishing untuk kode model itu.
 4. Catat lolos dan reject beserta alasannya. Yang bisa diperbaiki dikembalikan ke penjahit sesuai 4.6.

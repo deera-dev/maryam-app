@@ -27,7 +27,7 @@ cross join (values ('Midi', 1), ('Midi jumbo', 2), ('Standar', 3), ('Jumbo', 4))
 insert into public.document_prefixes (brand_id, document_type, prefix)
 select brands.id, document.type::public.document_type, document.prefix
 from public.brands
-cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL'), ('sewing_card', 'KJ'), ('stock_count', 'SO'), ('cash_advance', 'KB'), ('cash_entry', 'KU'), ('payable_payment', 'BT'), ('sales_order', 'PS')) as document (type, prefix);
+cross join (values ('delivery_note', 'SJ'), ('receipt', 'ST'), ('payment_slip', 'NT'), ('purchase', 'BL'), ('sewing_card', 'KJ'), ('stock_count', 'SO'), ('cash_advance', 'KB'), ('cash_entry', 'KU'), ('payable_payment', 'BT'), ('sales_order', 'PS'), ('finishing_batch', 'SF')) as document (type, prefix);
 
 insert into public.reject_reasons (brand_id, name, is_sewing_fault)
 select brands.id, reason.name, reason.is_sewing_fault
@@ -35,6 +35,12 @@ from public.brands
 cross join (values
   ('Jahitan miring', true), ('Kancing lepas', true), ('Noda kain', false), ('Salah potong', false)
 ) as reason (name, is_sewing_fault);
+
+insert into public.finishing_tasks (brand_id, name, sort_order)
+select brands.id, task.name, task.place
+from public.brands
+cross join unnest(array['Buang benang', 'Gosok', 'Label', 'Lipat', 'Seri', 'Pasang kancing'])
+  with ordinality as task (name, place);
 
 insert into public.suppliers (brand_id, name, phone)
 select brands.id, supplier.name, supplier.phone

@@ -39,6 +39,11 @@ export function payLineTable(payday: string): ListTable<PayLine, PayrollSort> {
         amount: ({ sewing_wage }) => sewing_wage,
       },
       {
+        id: 'finishing-wage',
+        label: rupiah(texts.finishingWage),
+        amount: ({ finishing_wage }) => finishing_wage || null,
+      },
+      {
         id: 'additions',
         label: rupiah(texts.additions),
         amount: ({ additions }) => additions || null,

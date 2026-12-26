@@ -321,7 +321,7 @@ sisa kasbon      = Σ kasbon − Σ potongan − Σ pelunasan
 
 Contoh (angka contoh dari surat kesepakatan): setor 80 pcs, upah Rp 2.400.000, potong kasbon Rp 200.000, dibayar Rp 2.200.000. Kasbon Rp 800.000 menjadi sisa Rp 600.000.
 
-Upah finishing memakai alur yang sama (layar, nota, potong kasbon, kas keluar), dengan rumus dari 4.8. Satu nota upah bisa memuat upah jahit dan upah finishing kalau orangnya sama.
+Upah finishing memakai alur yang sama (layar, nota, potong kasbon, kas keluar), dengan rumus dari 4.8. Upahnya masuk ke gajian Sabtu dari hari dikerjakannya. Satu nota upah bisa memuat upah jahit dan upah finishing kalau orangnya sama.
 
 Selesai kalau upah dan nota tiap penjahit dan pekerja finishing benar dan tes hitungan upah dan kasbon lolos.
 
@@ -337,7 +337,7 @@ Data master:
 - **Pekerja borongan**: penjahit dan pekerja finishing. **[Saran]** satu tabel pekerja dengan tanda jenis kerja (jahit, finishing, atau keduanya), supaya kasbon dan nota upah memakai alur yang sama. Pekerja tidak wajib punya akun aplikasi.
 
 Alur:
-1. **Terima** setoran dari jahit (jumlah per ukuran).
+1. Barang yang lolos pemeriksaan jahit langsung tercatat di finishing, per warna dan ukuran. **[Default]** Tanpa tombol Terima: `docs/keputusan/2026-12-26-finishing.md`.
 2. Catat hasil kerja: pilih kode model, pekerjaan, pekerja, dan jumlah pcs. Satu pekerja boleh mengerjakan beberapa pekerjaan, dan satu pekerjaan di satu kode model boleh dibagi ke beberapa pekerja. **[Default]** dicatat oleh staf finishing atau ketua finishing, bukan oleh tiap pekerja.
 3. **[Default]** Aplikasi menolak jumlah pcs per pekerjaan yang melebihi jumlah yang diterima finishing untuk kode model itu.
 4. Catat lolos dan reject beserta alasannya. Yang bisa diperbaiki dikembalikan ke penjahit sesuai 4.6.

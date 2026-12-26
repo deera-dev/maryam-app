@@ -65,7 +65,7 @@ it('downloads the transfers of locked slips', async () => {
   await user.click(await screen.findByRole('button', { name: 'Unduh daftar transfer' }))
   expect(downloads.files).toHaveLength(1)
   expect(await downloads.lines()).toContain(
-    "NT-2612-0001;29;Sari;Bank Contoh;'000111222;Sari;37000;Belum dibayar;15;30000;3000;5000;1000;0",
+    "NT-2612-0001;29;Sari;Bank Contoh;'000111222;Sari;37000;Belum dibayar;15;30000;0;3000;5000;1000;0",
   )
 })
 

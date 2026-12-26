@@ -29,6 +29,7 @@ export function levelRows(days: PayrollDay[], line: PayLine): LevelRow[] {
 
 const columns = [
   'sewing_wage',
+  'finishing_wage',
   'additions',
   'deductions',
   'new_advances',

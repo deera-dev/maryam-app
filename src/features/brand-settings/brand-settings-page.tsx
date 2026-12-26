@@ -29,6 +29,7 @@ const labels = {
   payment_slip_prefix: texts.paymentSlip,
   purchase_prefix: texts.purchase,
   stock_count_prefix: texts.stockCount,
+  finishing_batch_prefix: texts.finishingBatch,
 }
 
 const prefixes = [
@@ -37,6 +38,7 @@ const prefixes = [
   'payment_slip_prefix',
   'purchase_prefix',
   'stock_count_prefix',
+  'finishing_batch_prefix',
 ] as const
 
 const idleChoices = Object.entries(texts.idleChoices)
