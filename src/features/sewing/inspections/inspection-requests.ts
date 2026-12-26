@@ -75,6 +75,8 @@ export async function listCardsToInspect(
   return data
 }
 
+export type CardToInspect = Awaited<ReturnType<typeof listCardsToInspect>>[number]
+
 export async function listDeductions(
   client: AppClient,
   brandId: string,

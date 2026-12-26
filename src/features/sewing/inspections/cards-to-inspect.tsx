@@ -6,8 +6,10 @@ import { RecordRows } from '@/shared/list/record-rows'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
 import { RecordRow, rowClasses } from '@/shared/records/record-row'
+import { Button } from '@/shared/ui/button'
+import { StatusBadge } from '@/shared/ui/status-badge'
 import { describeMaker } from '../maker-field'
-import { listCardsToInspect } from './inspection-requests'
+import { type CardToInspect, listCardsToInspect } from './inspection-requests'
 
 const texts = messages.inspection
 const filters = [
@@ -24,7 +26,13 @@ const filters = [
   },
 ]
 
-export function CardsToInspect({ onOpen }: { onOpen: (number: string) => void }) {
+type CardsToInspectProps = {
+  isListed: (id: string) => boolean
+  onAdd: (cards: CardToInspect[]) => void
+  onAddAll: () => void
+}
+
+export function CardsToInspect({ isListed, onAdd, onAddAll }: CardsToInspectProps) {
   const client = useClient()
   const { brand } = useCurrentStaff()
 
@@ -39,12 +47,28 @@ export function CardsToInspect({ onOpen }: { onOpen: (number: string) => void })
         empty={texts.emptyQueue}
         queryKey={['sewing_cards', 'to-inspect', brand.id]}
         loadPage={(page) => listCardsToInspect(client, brand.id, page)}
+        action={(cards) => {
+          const missing = cards.filter(({ id }) => !isListed(id))
+          return missing.length > 0 ? (
+            <Button
+              variant="outline"
+              className="self-start"
+              onClick={() => {
+                onAdd(missing)
+                onAddAll()
+              }}
+            >
+              {texts.inspectAll.replace('{amount}', formatNumber(missing.length))}
+            </Button>
+          ) : null
+        }}
       >
         {(card) => (
           <button
             type="button"
             className={cn(rowClasses, 'w-[calc(100%+2rem)] text-left')}
-            onClick={() => onOpen(card.number)}
+            disabled={isListed(card.id)}
+            onClick={() => onAdd([card])}
           >
             <RecordRow
               name={`${card.model_code} · ${card.size_name}`}
@@ -56,7 +80,10 @@ export function CardsToInspect({ onOpen }: { onOpen: (number: string) => void })
               ]
                 .filter(Boolean)
                 .join(' · ')}
-              amount={{ value: formatNumber(card.remaining), unit: 'pcs' }}
+              isLink={false}
+              {...(isListed(card.id)
+                ? { badge: <StatusBadge status="inProgress" label={texts.listed} /> }
+                : { amount: { value: formatNumber(card.remaining), unit: 'pcs' } })}
             />
           </button>
         )}

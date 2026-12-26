@@ -22,9 +22,9 @@ Enter hanya memilih kalau yang cocok tinggal satu. Kalau lebih, Enter pindah ke 
 | Kerjaan | Sebelum | Sekarang |
 |---|---|---|
 | Bikin kartu | Isi tiap ukuran ditulis sendiri, misal `12 12 9` lima kali | Isi satu ikat ditulis sekali, semua ukuran dan warna langsung dibagi. Yang beda tinggal diubah |
-| Setoran dari penjahit yang sama | Tiap kartu: scan, buka daftar penjahit, cari, pilih, simpan | Pilih penjahitnya sekali, lalu tiap kartu: scan, simpan |
+| Setoran dari penjahit yang sama | Tiap kartu: scan, buka daftar penjahit, cari, pilih, simpan | Pilih penjahitnya sekali, scan semua kartunya, simpan sekali. Lihat `2026-12-26-terima-setoran-banyak-kartu.md` |
 | Kamera | Menyala dari awal lagi untuk setiap kartu | Tetap siap selama layar setoran dibuka |
-| Periksa dari daftar Menunggu diperiksa | Buka kartunya, simpan, kembali, cari yang berikutnya | Buka, simpan, dan layarnya kembali sendiri |
+| Periksa dari daftar Menunggu diperiksa | Buka kartunya, simpan, kembali, cari yang berikutnya | Tekan kartunya atau Periksa semua, simpan sekali |
 
 - Penjahit di kartu selalu menang atas penjahit yang dipilih sekali tadi.
 - Namanya tampil di isian sebelum disimpan dan di pemberitahuan setelahnya. Pilihannya hilang saat layar ditutup.

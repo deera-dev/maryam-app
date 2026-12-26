@@ -21,7 +21,7 @@ export function HandInHere({ card }: { card: SewingCard }) {
   return (
     <section aria-label={texts.title} className="panel flex w-full flex-col gap-5 p-4">
       <h2 className="title text-xl">{texts.title}</h2>
-      <HandInForm card={card} keptMaker={null} />
+      <HandInForm card={card} />
     </section>
   )
 }

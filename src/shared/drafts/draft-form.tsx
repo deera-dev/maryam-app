@@ -34,6 +34,7 @@ export type DraftFormProps<Values extends DraftContent, Output> = {
   load: () => Promise<Values>
   save: (values: Output, draft: DraftKey) => Promise<unknown>
   onSaved: () => unknown
+  describeSaved?: (typed: Values) => string
   duplicate?: DuplicateField<Values> | DuplicateField<Values>[]
   describe?: Partial<Record<keyof Values & string, (value: string) => string>>
   isWide?: boolean

@@ -52,6 +52,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Kartu jahit | `sewing_card` | Kartu ber-QR untuk satu ikat barang yang dijahit. Bukti serah terima ke penjahit |
 | Ikat | `bundle` | Tumpukan potongan satu ukuran yang dibawa satu penjahit. Satu ikat satu kartu |
 | Setor | `hand_in` | Penjahit mengembalikan barang yang sudah dijahit |
+| Setor banyak kartu | `record_hand_ins` | Banyak kartu disetor, dan kalau dipilih sekalian diperiksa, dalam satu kali simpan. Drafnya `sewing_hand_in` |
 | Pemeriksaan | `inspection` | Mengecek barang yang disetor. Bisa beberapa putaran kalau ada yang diperbaiki |
 | Usulan potongan, tampil sebagai Potong upah | `deduction_proposal` | Potongan upah untuk barang rusak permanen karena salah jahit, menunggu keputusan owner |
 | Belum tuntas | `is_incomplete` | Kartu yang sudah disetor tapi sebagian barangnya menyusul |

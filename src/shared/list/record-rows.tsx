@@ -21,6 +21,7 @@ type RecordRowsProps<
   queryKey: string[]
   loadPage: (page: ListPage<Sort, FilterId>) => Promise<Row[]>
   table?: ListTable<Row, NoInfer<Sort>>
+  action?: (rows: Row[]) => ReactNode
   children: (row: Row) => ReactNode
 }
 
@@ -37,6 +38,7 @@ export function RecordRows<
   queryKey,
   loadPage,
   table,
+  action,
   children,
 }: RecordRowsProps<Row, Sort, FilterId>) {
   const choices = useRowChoices({ sorts: Object.keys(sorts) as Sort[], filters })
@@ -62,6 +64,7 @@ export function RecordRows<
           />
         </>
       ) : null}
+      {list.rows?.length ? action?.(list.rows) : null}
       <ListResults
         label={label}
         list={list}

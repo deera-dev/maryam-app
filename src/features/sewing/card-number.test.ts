@@ -1,6 +1,5 @@
 import { expect, it } from 'vitest'
-import { today } from '@/shared/format'
-import { isCardCode, readCardPlace, readTypedPlace } from './card-number'
+import { isCardCode, readCardPlace, readTypedNumber } from './card-number'
 
 it.each([
   ['KJ-2612-0042', '2612-0042'],
@@ -16,10 +15,9 @@ it('tells a card from another code', () => {
   expect(isCardCode('https://example.com/26120042')).toBe(false)
 })
 
-it('takes the last digits as a card of this month', () => {
-  const thisMonth = today().slice(2, 7).replace('-', '')
-  expect(readTypedPlace(' 42 ')).toBe(`${thisMonth}-0042`)
-  expect(readTypedPlace('0042')).toBe(`${thisMonth}-0042`)
-  expect(readTypedPlace('KJ-2611-0042')).toBe('2611-0042')
-  expect(readTypedPlace('kartu')).toBeNull()
+it('takes the last digits or a whole number', () => {
+  expect(readTypedNumber(' 42 ')).toBe('42')
+  expect(readTypedNumber('0042')).toBe('0042')
+  expect(readTypedNumber('KJ-2611-0042')).toBe('2611-0042')
+  expect(readTypedNumber('kartu')).toBeNull()
 })

@@ -6637,6 +6637,21 @@ export type Database = {
       }
       discard_draft: { Args: { draft_id: string; editing_key: string }; Returns: string }
       end_password_requests: { Args: { user_id: string }; Returns: undefined }
+      find_cards_to_hand_in: {
+        Args: { brand_id: string; number_end: string }
+        Returns: {
+          id: string
+          is_handed_in: boolean
+          is_open: boolean
+          maker_code: string
+          maker_name: string
+          model_code: string
+          number: string
+          remaining: number
+          size_name: string
+          status: Database['public']['Enums']['sewing_card_status']
+        }[]
+      }
       find_customers: {
         Args: { brand_id: string; typed: string }
         Returns: {
@@ -9694,6 +9709,18 @@ export type Database = {
           note?: string
           product_model_id: string
           worked_on: string
+        }
+        Returns: undefined
+      }
+      record_hand_ins: {
+        Args: {
+          brand_id: string
+          cards: Json
+          draft_id?: string
+          editing_key?: string
+          handed_in_on: string
+          sewing_workshop_id?: string
+          worker_id?: string
         }
         Returns: undefined
       }
