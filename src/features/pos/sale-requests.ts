@@ -95,6 +95,8 @@ export async function listSaleStaff(client: AppClient, brandId: string) {
   return data
 }
 
+export const saleKey = (saleId: string) => ['sales', 'detail', saleId]
+
 export async function getSale(client: AppClient, saleId: string): Promise<Sale | null> {
   const { data, error } = await client.rpc('get_sale', { sale_id: saleId }).maybeSingle()
   if (error) throw error

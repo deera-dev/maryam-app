@@ -130,6 +130,8 @@ const byCode: Record<string, string> = {
   no_bluetooth: messages.error.noBluetooth,
   not_a_label_printer: messages.error.notALabelPrinter,
   label_printer_away: messages.error.labelPrinterAway,
+  not_a_receipt_printer: messages.error.notAReceiptPrinter,
+  receipt_printer_away: messages.error.receiptPrinterAway,
   qz_away: messages.error.qzAway,
   CE001: messages.error.categoryNotChoosable,
   CE002: messages.cashTransfer.check,

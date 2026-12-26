@@ -8,11 +8,12 @@ import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
 import { FormField } from '@/shared/ui/form-field'
 import { Sheet } from '@/shared/ui/sheet'
+import { hasBluetooth, isDismissed } from '../bluetooth'
 import { directPrinter } from '../printer-choice'
 import { sendCommands } from '../qz'
-import { hasBluetooth, isDismissed, sendOverBluetooth } from './bluetooth-printer'
 import { drawLabel, type LabelText } from './draw-label'
 import { labelJob, readCopies } from './label-job'
+import { labelPrinter } from './label-printer'
 
 const texts = messages.label
 
@@ -38,7 +39,7 @@ function LabelForm({ code, sizes, onSent }: LabelText & { onSent: () => void }) 
   const sending = useMutation({
     mutationFn: async (amount: number) => {
       const commands = labelJob(label.dots, amount)
-      if (!printer) return sendOverBluetooth(commands)
+      if (!printer) return labelPrinter.send(commands)
       await sendCommands(client, printer, { commands, name: code }).catch(() => {
         throw Object.assign(new Error('QZ Tray is away'), { code: 'qz_away' })
       })

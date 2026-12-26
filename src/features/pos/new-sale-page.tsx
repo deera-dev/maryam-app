@@ -5,12 +5,14 @@ import { useCurrentStaff } from '@/shared/current-staff'
 import { DraftForm } from '@/shared/drafts/draft-form'
 import { messages } from '@/shared/messages'
 import { NewRecordPage } from '@/shared/records/new-record-page'
+import { ConnectReceiptPrinter } from './connect-receipt-printer'
 import { SaleFields } from './sale-fields'
 import { recordSale } from './sale-requests'
 import { saleStaff } from './sale-roles'
 import { saleRules } from './sale-rules'
 import { SellingBar } from './selling-bar'
 import { SellingStores, type Stores } from './selling-stores'
+import { usePrintAfterSale } from './use-print-after-sale'
 
 const texts = messages.sale
 
@@ -35,9 +37,12 @@ export function NewSalePage() {
       roles={saleStaff}
     >
       {(draftId) => (
-        <SellingStores>
-          {(stores) => <SaleForm draftId={draftId} stores={stores} />}
-        </SellingStores>
+        <>
+          <ConnectReceiptPrinter />
+          <SellingStores>
+            {(stores) => <SaleForm draftId={draftId} stores={stores} />}
+          </SellingStores>
+        </>
       )}
     </NewRecordPage>
   )
@@ -51,6 +56,7 @@ type SaleFormProps = {
 function SaleForm({ draftId, stores }: SaleFormProps) {
   const client = useClient()
   const navigate = useNavigate()
+  const printAfterSale = usePrintAfterSale()
   const { brand } = useCurrentStaff()
   const [saleId] = useState(() => crypto.randomUUID())
 
@@ -78,9 +84,10 @@ function SaleForm({ draftId, stores }: SaleFormProps) {
         )
         stores.keepStore(values.location_id)
       }}
-      onSaved={() =>
-        navigate({ to: '/sales/$saleId', params: { saleId }, replace: true })
-      }
+      onSaved={() => {
+        void printAfterSale(saleId)
+        return navigate({ to: '/sales/$saleId', params: { saleId }, replace: true })
+      }}
       bar={(form, pending) => <SellingBar form={form} pending={pending} />}
     >
       {(form) => <SaleFields form={form} stores={stores.choices} />}

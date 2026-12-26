@@ -2,6 +2,8 @@ import { vi } from 'vitest'
 
 export function fakeCanvas() {
   const drawing = {
+    fill: vi.fn(),
+    scale: vi.fn(),
     fillRect: vi.fn(),
     fillText: vi.fn(),
     drawImage: vi.fn(),
@@ -13,6 +15,7 @@ export function fakeCanvas() {
       data: new Uint8ClampedArray(width * height * 4).fill(255),
     }),
   }
+  vi.stubGlobal('Path2D', class {})
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(drawing as never)
   vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL').mockReturnValue(
     'data:image/png;base64,AAAA',

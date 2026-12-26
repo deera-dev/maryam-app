@@ -1,0 +1,105 @@
+import { screen, waitFor, within } from '@testing-library/react'
+import type { UserEvent } from '@testing-library/user-event'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { receiptPrinter } from '@/shared/print/receipt/receipt-printer'
+import {
+  fakePrinter,
+  offerBluetooth,
+  removeBluetooth,
+  turnOffPrinters,
+} from '../../../tests/fake-bluetooth'
+import { fakeCanvas } from '../../../tests/fake-canvas'
+import { openSales } from '../../../tests/fake-sales'
+
+const setUpPrinter = () => {
+  const printer = fakePrinter({ service: '000018f0' })
+  const request = vi.fn(async (): Promise<unknown> => printer.device)
+  offerBluetooth(request)
+  return { ...printer, request }
+}
+
+async function sellOne(user: UserEvent) {
+  const goods = within(await screen.findByRole('list', { name: 'Pilih barang' }))
+  await user.click(goods.getAllByRole('button', { name: /^Midi/ })[0] as HTMLElement)
+  const sheet = within(await screen.findByRole('dialog'))
+  await user.click(sheet.getByRole('button', { name: 'Masukkan' }))
+  await user.click(screen.getByRole('button', { name: 'Keranjang' }))
+  await user.click(screen.getByRole('button', { name: 'Bayar' }))
+  await screen.findByRole('heading', { name: 'ST-2612-0001' })
+}
+
+beforeEach(() => {
+  fakeCanvas()
+  localStorage.setItem('maryam-receipt-printer', 'printer')
+})
+afterEach(() => {
+  removeBluetooth()
+  vi.restoreAllMocks()
+})
+
+it('prints by itself after paying, once the printer is connected', async () => {
+  const { printed, request } = setUpPrinter()
+  const { user } = openSales('/sales/new')
+  const name = 'Sambungkan printer struk'
+  await user.click(await screen.findByRole('button', { name }))
+  await waitFor(() => expect(screen.queryByRole('button', { name })).toBeNull())
+  await sellOne(user)
+  await waitFor(() => expect(screen.getByText('Struk dikirim ke printer')).toBeVisible())
+  expect(printed()).toContain('ST-2612-0001')
+  expect(printed()).toContain('Total                 Rp 700.000')
+  expect(request).toHaveBeenCalledTimes(1)
+})
+
+it('offers the receipt when the printer went away before paying', async () => {
+  const { request } = setUpPrinter()
+  await receiptPrinter.choose()
+  turnOffPrinters()
+  const { user } = openSales('/sales/new')
+  await sellOne(user)
+  expect(await screen.findByText('Struk ST-2612-0001 belum keluar')).toBeInTheDocument()
+  expect(request).toHaveBeenCalledTimes(1)
+  await user.click(screen.getByRole('button', { name: 'Lihat struk' }))
+  expect(await screen.findByRole('article', { name: 'Struk ST-2612-0001' })).toBeVisible()
+})
+
+it('prints an earlier sale again, and explains a printer that is not one', async () => {
+  const { printed, request } = setUpPrinter()
+  const { user } = openSales('/sales/sale')
+  request.mockResolvedValueOnce(fakePrinter({ service: 'none' }).device)
+  await user.click(await screen.findByRole('button', { name: 'Cetak struk' }))
+  expect(await screen.findByText(/bukan printer struk/)).toBeVisible()
+  await user.click(screen.getByRole('button', { name: 'Cetak struk' }))
+  expect(await screen.findByText('Struk dikirim ke printer')).toBeVisible()
+  expect(printed()).toContain('Kembalian                100.000')
+})
+
+it('shows the receipt on both paper widths, and prints it without Bluetooth', async () => {
+  const print = vi.spyOn(window, 'print').mockImplementation(() => undefined)
+  const { user } = openSales('/print/sales/sale')
+  const receipt = await screen.findByRole('article', { name: 'Struk ST-2612-0001' })
+  expect(receipt.style.width).toBe('58mm')
+  await user.click(screen.getByLabelText('80 mm'))
+  expect(screen.getByRole('article').style.width).toBe('80mm')
+  expect(localStorage.getItem('maryam-receipt-width')).toBe('80')
+  expect(screen.queryByRole('button', { name: 'Cetak struk' })).toBeNull()
+  await user.click(screen.getByRole('button', { name: 'Cetak lewat dialog' }))
+  expect(print).toHaveBeenCalled()
+})
+
+it('lets a cashier connect a printer, choose the paper and print a test', async () => {
+  const { printed } = setUpPrinter()
+  const { user } = openSales('/settings/printing')
+  const section = within(await screen.findByRole('region', { name: 'Printer struk' }))
+  expect(screen.queryByRole('region', { name: 'Cetak langsung' })).toBeNull()
+  await user.click(section.getByLabelText('80 mm'))
+  await user.click(section.getByRole('button', { name: /^(Sambungkan|Ganti) printer$/ }))
+  await user.click(await section.findByRole('button', { name: 'Cetak struk uji' }))
+  await waitFor(() => expect(printed()).toContain(`${'-'.repeat(48)}\n`))
+  expect(section.getByRole('status')).toHaveTextContent('Printer struk siap')
+})
+
+it('says when this browser has no Bluetooth', async () => {
+  openSales('/settings/printing')
+  const section = within(await screen.findByRole('region', { name: 'Printer struk' }))
+  expect(section.getByText(/Browser ini tidak bisa Bluetooth/)).toBeVisible()
+})

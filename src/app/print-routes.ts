@@ -26,6 +26,11 @@ export const printRoutes = [
   }),
   createRoute({
     getParentRoute: () => signedInRoute,
+    path: '/print/sales/$saleId',
+    component: lazyPage(() => import('@/features/pos/receipt-page'), 'ReceiptPage'),
+  }),
+  createRoute({
+    getParentRoute: () => signedInRoute,
     path: '/print/worker-books',
     validateSearch: readBookSearch,
     component: lazyPage(() => import('@/features/payroll/books-page'), 'BooksPage'),

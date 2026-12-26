@@ -34,6 +34,15 @@
 - Hanya tutup kas terakhir di satu laci yang bisa dibatalkan, supaya urutan saldonya tetap benar.
 - Sehari boleh ditutup lebih dari sekali, misal ganti shift **[Default]**.
 
+**Struk:**
+- Teks struk dibuat sekali (`receipt-text.ts`), lalu dipakai untuk printer, tampilan di layar, dan dialog cetak. Jadi yang terlihat di layar sama dengan yang tercetak.
+- 58 mm memuat 32 huruf per baris, 80 mm memuat 48. Lebarnya disimpan per HP, awalnya 58 mm **[Default]**. Kertas 80 mm juga dikirimi perintah potong.
+- Hurufnya memakai huruf bawaan printer, jadi cepat dan tajam. Huruf di luar abjad biasa diganti yang paling mirip. Hanya logo yang dikirim sebagai gambar.
+- Printernya disambungkan sekali tiap aplikasinya dibuka, karena Chrome meminta satu tekan untuk Bluetooth. Tombolnya tampil di layar Jual, dan hilang setelah tersambung. Setelah itu struk keluar sendiri, juga kalau printernya sempat mati lalu menyala lagi.
+- Kalau struknya gagal keluar, penjualannya tetap tersimpan, dan ada tombol **Lihat struk** untuk mencetak ulang.
+- iPhone dan laptop tanpa Bluetooth mencetak lewat dialog cetak.
+- Belum ada struk untuk retur.
+
 **Siapa:**
 - Kasir menjual untuk toko yang dipasang di Staf. Admin dan owner untuk semua toko. Keuangan hanya melihat.
 - Membatalkan penjualan ikut aturan umum: punya sendiri dalam 15 menit, atau yang punya izin membatalkan. Yang sudah ada returnya tidak bisa dibatalkan.
@@ -44,4 +53,4 @@
 - Menu barunya Kasir, berisi Penjualan dan tombol Jual.
 - Keranjangnya tersimpan sebagai draf, jadi tidak hilang kalau aplikasinya tertutup.
 
-**Di kode:** cara memilih barang ada di `src/shared/selling` supaya pesanan reseller dan online bisa memakainya. Layarnya di `src/features/pos`.
+**Di kode:** cara memilih barang ada di `src/shared/selling` supaya pesanan reseller dan online bisa memakainya. Layarnya di `src/features/pos`. Cara kirim ke printer Bluetooth ada di `src/shared/print/bluetooth-printer.ts`, dipakai printer label dan printer struk.

@@ -37,7 +37,7 @@ Tutup kas harian:
 
 Struk:
 - Web Bluetooth ke printer ESC/POS di Chrome Android. Printer wajib mendukung Bluetooth BLE.
-- Lebar 58 atau 80 mm mengikuti printer yang dibeli **[Menunggu om]**.
+- Lebar 58 atau 80 mm mengikuti printer yang dibeli **[Menunggu om]**. Dua-duanya sudah bisa, dipilih per HP di Pengaturan, Printer.
 - Wajib dites di HP Android dan printer asli sebelum hari dipakai.
 
 Jangan pernah menulis atau menjanjikan kasir yang jalan tanpa internet. Aplikasi butuh internet.
@@ -56,4 +56,4 @@ Periode: kode model tampil dengan label periode kecil (misal "27") di dokumen ce
 
 Selesai kalau jualan dari HP kasir mengurangi stok, menambah kas, dan mencetak struk di printer asli.
 
-Yang sudah ada: jual, riwayat penjualan, retur, dan tutup kas. Pilihannya dan alasannya di `docs/keputusan/2026-12-26-kasir-toko.md`. Menyusul: struk.
+Yang sudah ada: jual, riwayat penjualan, retur, tutup kas, dan struk. Pilihannya dan alasannya di `docs/keputusan/2026-12-26-kasir-toko.md`. Belum dicoba di printer asli.
