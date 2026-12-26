@@ -134,6 +134,15 @@ Pastikan dulu yang meminta memang orangnya, lewat telepon atau bertemu langsung.
 3. Lihat daftar Laporan masalah di Pengaturan.
 4. Perbaiki di branch fitur dengan tes yang mencegahnya muncul lagi.
 
+## Printer struk di laptop
+Printernya boleh lewat kabel USB atau Bluetooth, asal memakai perintah ESC/POS.
+1. Pasang printernya di laptop sampai muncul di daftar printer. Lalu pasang QZ Tray dari situs resminya dan jalankan.
+2. Di aplikasi: **Cari**, ketik "printer", buka **Printer**. Pilih lebar kertas, tekan **Cari printer di komputer ini**, lalu pilih printernya. Kalau Chrome bertanya soal aplikasi di perangkat ini, izinkan.
+3. Tekan **Cetak contoh struk**.
+4. Supaya QZ Tray tidak bertanya izin tiap struk, ikuti "Menghilangkan pertanyaan izin QZ Tray" di atas.
+
+Pilihannya hanya untuk laptop dan browser itu. Kalau QZ Tray sedang mati, jalankan lagi lalu tekan **Cetak struk** di halaman penjualannya.
+
 ## Printer struk Bluetooth
 Printernya harus mendukung Bluetooth BLE dan perintah ESC/POS. Dipakai dari Chrome di HP Android.
 1. Nyalakan printer dan Bluetooth HP. Jangan disambungkan lewat pengaturan Bluetooth HP, cukup lewat aplikasi.

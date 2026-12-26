@@ -146,6 +146,7 @@ const byCode: Record<string, string> = {
   not_a_receipt_printer: messages.error.notAReceiptPrinter,
   receipt_printer_away: messages.error.receiptPrinterAway,
   qz_away: messages.error.qzAway,
+  qz_refused: messages.error.qzRefused,
   CE001: messages.error.categoryNotChoosable,
   CE002: messages.cashTransfer.check,
   CE003: messages.error.openingExists,

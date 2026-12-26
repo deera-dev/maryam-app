@@ -1,6 +1,12 @@
 import { expect, type Page, test } from '@playwright/test'
 import { expectToFit } from './accounts-helpers'
-import { addBrand, addCut, signInAsAdmin } from './brand-helpers'
+import {
+  addBrand,
+  addCut,
+  addStore,
+  signInAsAdmin,
+  signInAsCashier,
+} from './brand-helpers'
 
 type Sent = { call?: string; uid?: string; params?: PrintJob }
 type PrintJob = {
@@ -34,7 +40,9 @@ test('an admin shifts the prints and prints without a dialog', async ({
   addCut(subdomain)
   await signInAsAdmin(page, subdomain)
   await page.goto('/settings/printing')
-  await expect(page.getByRole('button', { name: 'Cari printer' })).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Cari printer', exact: true }),
+  ).toBeVisible()
   await expectToFit(page, testInfo, 'printing')
   await page.getByRole('link', { name: 'Atur geseran' }).click()
   await expect(page.getByText('Belum digeser')).toBeVisible()
@@ -51,7 +59,7 @@ test('an admin shifts the prints and prints without a dialog', async ({
   await page.emulateMedia({ media: 'screen' })
 
   await page.getByRole('link', { name: 'Printer' }).click()
-  await page.getByRole('button', { name: 'Cari printer' }).click()
+  await page.getByRole('button', { name: 'Cari printer', exact: true }).click()
   await page.getByLabel('Kartu jahit, 6 × 10 cm').selectOption('Printer contoh')
   await page.getByLabel('Label, 40 × 30 mm').selectOption('Printer contoh')
   await expectToFit(page, testInfo, 'printing-printers')
@@ -75,4 +83,25 @@ test('an admin shifts the prints and prints without a dialog', async ({
   const label = Buffer.from(jobs[1]?.data[0]?.data ?? '', 'base64')
   expect(label.toString('latin1')).toMatch(/^SIZE 40 mm,30 mm[\s\S]*PRINT 1,3\r\n$/)
   expect(label.filter((byte) => byte !== 255).length).toBeGreaterThan(500)
+})
+
+test('a cashier picks the receipt printer of the laptop once', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name.startsWith('phone'), 'QZ Tray only runs on a computer')
+  const jobs = await fakeQzTray(page)
+  const subdomain = addBrand()
+  addStore(subdomain)
+  await signInAsCashier(page, subdomain)
+  await page.goto('/settings/printing')
+  await page.getByRole('button', { name: 'Cari printer di komputer ini' }).click()
+  await page
+    .getByRole('combobox', { name: 'Printer struk' })
+    .selectOption('Printer contoh')
+  await expectToFit(page, testInfo, 'receipt-computer')
+  await page.reload()
+  await page.getByRole('button', { name: 'Cetak contoh struk' }).click()
+  await expect(page.getByText('Struk dikirim ke printer')).toBeVisible()
+  const receipt = Buffer.from(jobs[0]?.data[0]?.data ?? '', 'base64')
+  expect(receipt.toString('latin1')).toMatch(/CONTOH[\s\S]*Total +Rp 400\.000/)
 })

@@ -5,13 +5,13 @@ import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { LoadingPage } from '@/shared/loading'
 import { messages } from '@/shared/messages'
-import { hasBluetooth } from '@/shared/print/bluetooth'
 import { PrintArea } from '@/shared/print/print-area'
 import { noShift } from '@/shared/print/print-shifts'
 import { receiptBrandQuery } from '@/shared/print/receipt/receipt-brand'
 import { type ReceiptLine, receiptColumns } from '@/shared/print/receipt/receipt-lines'
 import type { WriteReceipt } from '@/shared/print/receipt/receipt-parts'
 import {
+  canPrintReceipts,
   keepReceiptWidth,
   readReceiptWidth,
 } from '@/shared/print/receipt/receipt-printer'
@@ -68,7 +68,7 @@ function Receipt({ number, page, write }: ReceiptProps) {
             }}
           />
           <div className="flex flex-wrap gap-2">
-            {hasBluetooth() ? (
+            {canPrintReceipts() ? (
               <Button pending={printing.isPending} onClick={() => printing.mutate(write)}>
                 {texts.print}
               </Button>

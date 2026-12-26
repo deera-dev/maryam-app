@@ -3271,7 +3271,14 @@ export const messages = {
     otherWay: 'Cara cetak lain',
     printer: 'Printer struk',
     about:
-      'Printer Bluetooth untuk HP kasir. Setelah tersambung, struk keluar sendiri setiap selesai bayar atau retur.',
+      'Setelah printernya dipilih, struk keluar sendiri setiap selesai bayar atau retur.',
+    computer: 'Printer di komputer ini',
+    computerAbout:
+      'Butuh aplikasi QZ Tray yang sedang jalan di komputer ini. Printernya cukup dipilih sekali.',
+    findOnComputer: 'Cari printer di komputer ini',
+    notOnComputer: 'Tidak dipakai',
+    bluetooth: 'Printer Bluetooth',
+    bluetoothAbout: 'Untuk HP Android. Printernya dipilih lagi setiap aplikasi dibuka.',
     connect: 'Sambungkan printer',
     connectNow: 'Sambungkan printer struk',
     change: 'Ganti printer',
@@ -3914,6 +3921,8 @@ export const messages = {
     notAReceiptPrinter: 'Alat ini bukan printer struk yang dikenal. Pilih yang lain.',
     receiptPrinterAway: 'Printer belum tersambung. Nyalakan printer, lalu coba lagi.',
     labelPrinterAway: 'Printernya tidak menjawab. Nyalakan dan dekatkan, lalu coba lagi.',
+    qzRefused:
+      'Printer di komputer ini belum mau mencetak. Cek printernya dan izin di QZ Tray, lalu coba lagi.',
     qzAway:
       'QZ Tray atau printernya tidak menjawab. Cek di komputer ini, lalu coba lagi.',
     wagesChanged: 'Ada setoran yang baru masuk. Coba kunci lagi.',

@@ -3,10 +3,11 @@ import { type LinkProps, useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
+import { describeError } from '@/shared/error-messages'
 import { messages } from '@/shared/messages'
 import { receiptBrandQuery } from '@/shared/print/receipt/receipt-brand'
 import type { WriteReceipt } from '@/shared/print/receipt/receipt-parts'
-import { receiptPrinter, sendReceipt } from '@/shared/print/receipt/receipt-printer'
+import { printsReceiptsAlone, sendReceipt } from '@/shared/print/receipt/receipt-printer'
 import { writeReturnReceipt, writeSaleReceipt } from './receipt-text'
 import { getReturn, returnKey } from './return-requests'
 import { getSale, saleKey } from './sale-requests'
@@ -27,7 +28,7 @@ function usePrintSaved() {
   const { brand } = useCurrentStaff()
 
   return async <Row extends { document_number: string }>(printed: Printed<Row>) => {
-    if (!receiptPrinter.isReady()) return
+    if (!printsReceiptsAlone()) return
     const { queryKey, load, write, page } = printed
     let number = ''
     try {
@@ -37,11 +38,11 @@ function usePrintSaved() {
       ])
       if (!row) return
       number = row.document_number
-      await sendReceipt((columns) => write(row)(shop, columns), { mayAsk: false })
+      await sendReceipt(client, (columns) => write(row)(shop, columns), { mayAsk: false })
       toast(texts.sent)
-    } catch {
+    } catch (error) {
       toast.error(texts.notSent.replace(' {number}', number && ` ${number}`), {
-        description: messages.error.receiptPrinterAway,
+        description: describeError(error),
         action: { label: texts.see, onClick: () => navigate(page) },
       })
     }
