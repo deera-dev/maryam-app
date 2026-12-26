@@ -28,6 +28,12 @@ export const distributionPages = {
     icon: 'receipt',
     roles: orderKeepers,
   },
+  orderReturns: {
+    to: '/orders/returns',
+    name: messages.orderReturn.title,
+    icon: 'history',
+    roles: orderReaders,
+  },
   resellers: {
     to: '/resellers',
     name: messages.reseller.title,

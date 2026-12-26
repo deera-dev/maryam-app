@@ -1,4 +1,5 @@
 import type { StaffRole } from '@/shared/current-staff'
+import { fakeOrderReturns } from './fake-order-returns'
 import { openStock } from './fake-stock'
 
 type Status = 'new' | 'packed' | 'sent' | 'received' | 'voided'
@@ -131,7 +132,7 @@ export function openOrders(
     status = next
     return [null, 204]
   }
-  Object.assign(opened.server.state.answers, {
+  Object.assign(opened.server.state.answers, fakeOrderReturns(), {
     'GET /rest/v1/brand_settings': () => [
       { address: 'Blok F', whatsapp_number: '62812', document_footer: 'Terima kasih' },
     ],

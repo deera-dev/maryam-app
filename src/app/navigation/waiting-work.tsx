@@ -30,6 +30,7 @@ const waitingPages: Record<WaitingKind, { page: PageId; status?: string }> = {
   finishing_work: { page: 'finishing', status: 'at_finishing' },
   uncut_work_order: { page: 'workOrders', status: 'uncut' },
   unsent_order: { page: 'orders', status: 'new,packed' },
+  over_limit_order: { page: 'orders', status: 'new,packed' },
 }
 
 function linkTo(kind: WaitingKind): Pick<LinkProps, 'to' | 'search'> {

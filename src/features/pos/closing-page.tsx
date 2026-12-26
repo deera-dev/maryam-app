@@ -3,6 +3,7 @@ import { useParams } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { formatDayAndTime, formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
+import { OpenedDocument } from '@/shared/records/opened-document'
 import { RecordStamps } from '@/shared/records/record-stamps'
 import { refreshRecords } from '@/shared/records/refresh-records'
 import { BackLink, RoleOnly } from '@/shared/records/role-only'
@@ -19,7 +20,7 @@ import {
 import { describeDifference } from './closing-rules'
 import { ClosingStatus } from './closing-status'
 import { DrawerFacts } from './drawer-facts'
-import { OpenedDocument } from './opened-document'
+import { saleHistory } from './sale-history'
 import { saleReaders } from './sale-roles'
 
 const texts = messages.cashClosing
@@ -31,6 +32,8 @@ export function ClosingPage() {
     <RoleOnly title={texts.history} roles={saleReaders}>
       <OpenedDocument
         table="cash_closings"
+        group="sales"
+        tables={saleHistory}
         recordId={closingId}
         load={() => getClosing(client, closingId)}
         back={<BackLink to="/cash-closings">{texts.history}</BackLink>}
