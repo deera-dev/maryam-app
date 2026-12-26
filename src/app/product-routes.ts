@@ -28,6 +28,14 @@ export const productRoutes = [
   }),
   createRoute({
     getParentRoute: () => shellRoute,
+    path: '/products/$modelId/correct',
+    component: lazyPage(
+      () => import('@/features/cutting/correct-cutting-page'),
+      'CorrectCuttingPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
     path: '/products/$modelId/prices',
     component: lazyPage(() => import('@/features/products/prices-page'), 'PricesPage'),
   }),

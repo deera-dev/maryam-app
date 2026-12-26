@@ -71,10 +71,39 @@ export function fakeCuttingAnswers(rows: ReturnType<typeof fakeFabric>[]) {
   }
 }
 
+export const recordedCut = {
+  id: 'model',
+  code: 'W-001-WOL',
+  cutter_id: 'wawan',
+  main_fabric_id: 'wolfis',
+  cut_on: '2026-12-20',
+  note: 'Catatan lama' as string | null,
+  is_voided: false,
+  usages: [
+    { colorway_id: 'wolfis-1', lot_id: 'old', quantity: 10 },
+    { colorway_id: 'wolfis-1', lot_id: 'new', quantity: 4.5 },
+    { colorway_id: 'wolfis-3', lot_id: 'old', quantity: 2 },
+  ].map((usage) => ({ ...usage, fabric_id: 'wolfis', unit: 'yard' })),
+  results: [
+    { id: 'wolfis-1', sizes: [{ id: 'midi', quantity: 7 }] },
+    { id: 'wolfis-3', sizes: [{ id: 'jumbo', quantity: 2 }] },
+  ],
+}
+
+export function openCorrection(cut: Partial<typeof recordedCut> | null = {}) {
+  const opened = openCutting(undefined, '/products/model/correct')
+  Object.assign(opened.server.state.answers, {
+    'POST /rest/v1/rpc/get_cutting': () => [cut && { ...recordedCut, ...cut }],
+    'POST /rest/v1/rpc/correct_cutting': () => [null, 204],
+  })
+  return opened
+}
+
 export function openCutting(
   rows = [fakeFabric('wolfis', 'Wolfis'), fakeFabric('puring', 'Puring')],
+  path = '/cutting',
 ) {
   const server = fakeMasters('fabrics', rows, { roles: ['cutting'] })
   Object.assign(server.state.answers, choiceAnswers, fakeCuttingAnswers(rows))
-  return { server, user: openApp('/cutting') }
+  return { server, user: openApp(path) }
 }

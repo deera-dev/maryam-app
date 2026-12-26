@@ -15,7 +15,7 @@ const nothing: CuttingPreview = {
   colorways: [],
 }
 
-export function useCuttingPreview({ watch }: CuttingForm) {
+export function useCuttingPreview({ watch }: CuttingForm, modelId?: string) {
   const client = useClient()
   const { brand } = useCurrentStaff()
   const typedCode = watch('short_code').trim()
@@ -24,6 +24,7 @@ export function useCuttingPreview({ watch }: CuttingForm) {
     cutter_id: watch('cutter_id'),
     main_fabric_id: watch('main_fabric_id'),
     short_code: typedCode.length === 3 ? typedCode : '',
+    ...(modelId ? { product_model_id: modelId } : {}),
   }
   const preview = useQuery({
     queryKey: ['purchases', 'cutting-preview', brand.id, cut],

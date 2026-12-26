@@ -8,6 +8,7 @@ import { VoidRecord } from '@/shared/records/void-record'
 import { Button } from '@/shared/ui/button'
 import { type SewingCard, voidCard } from './card-requests'
 import { ChangeMaker } from './change-maker'
+import { CorrectCount } from './correct-count'
 import { CardInspection } from './inspections/card-inspection'
 import { describeMaker } from './maker-field'
 import { sewingStaff } from './sewing-roles'
@@ -62,6 +63,7 @@ export function CardContent({ card }: { card: SewingCard }) {
                 {card.print_count > 0 ? texts.printAgain : texts.print}
               </Link>
             </Button>
+            <CorrectCount card={card} />
           </div>
           {card.handed_in_on === null ? (
             <VoidRecord
