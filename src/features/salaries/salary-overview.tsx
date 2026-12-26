@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
-import { useCurrentStaff } from '@/shared/current-staff'
+import { handlesSalaryOf, useCurrentStaff } from '@/shared/current-staff'
 import { RowSkeleton } from '@/shared/list/row-skeleton'
 import { messages } from '@/shared/messages'
 import { RetryMessage } from '@/shared/retry-message'
@@ -18,7 +18,9 @@ type SalaryOverviewProps = { staffId: string; month: string; person: StaffSalary
 
 export function SalaryOverview({ staffId, month, person }: SalaryOverviewProps) {
   const client = useClient()
-  const { brand } = useCurrentStaff()
+  const current = useCurrentStaff()
+  const { brand } = current
+  const isHandled = handlesSalaryOf(current, staffId)
   const salary = useQuery({
     queryKey: ['salaries', 'one', brand.id, staffId, month],
     queryFn: async () => {
@@ -56,7 +58,9 @@ export function SalaryOverview({ staffId, month, person }: SalaryOverviewProps) 
       {line && status === 'unpaid' ? (
         <>
           <SalaryBreakdown lines={items} line={line} />
-          {month <= thisMonth() ? <PaySalaries lines={[line]} month={month} /> : null}
+          {isHandled && month <= thisMonth() ? (
+            <PaySalaries lines={[line]} month={month} />
+          ) : null}
         </>
       ) : null}
       {line?.salary_payment_id ? (
@@ -70,17 +74,22 @@ export function SalaryOverview({ staffId, month, person }: SalaryOverviewProps) 
       {person.next_change ? (
         <p>{texts.nextChange.replace('{month}', formatMonth(person.next_change))}</p>
       ) : null}
+      {isHandled ? null : <p>{texts.own}</p>}
       <div className="flex flex-wrap gap-3">
-        {parts}
-        <Button asChild variant="outline">
-          <Link
-            to="/salary-adjustments/new"
-            search={{ staff: staffId }}
-            state={{ comesBack: true }}
-          >
-            {messages.salaryAdjustment.add}
-          </Link>
-        </Button>
+        {isHandled ? (
+          <>
+            {parts}
+            <Button asChild variant="outline">
+              <Link
+                to="/salary-adjustments/new"
+                search={{ staff: staffId }}
+                state={{ comesBack: true }}
+              >
+                {messages.salaryAdjustment.add}
+              </Link>
+            </Button>
+          </>
+        ) : null}
         {status === 'paid' ? (
           <Button asChild variant="outline">
             <Link

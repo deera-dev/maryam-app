@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, useParams } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
+import { handlesSalaryOf, useCurrentStaff } from '@/shared/current-staff'
 import { formatDay } from '@/shared/format'
 import { RecordHistory } from '@/shared/history/record-history'
 import { LoadingPage } from '@/shared/loading'
@@ -97,6 +98,7 @@ function OpenSlip() {
 
 function SlipContent({ slip }: { slip: SalarySlip }) {
   const client = useClient()
+  const isHandled = handlesSalaryOf(useCurrentStaff(), slip.staff_id)
   return (
     <div className="flex max-w-xl flex-col items-start gap-6">
       <SalaryBreakdown lines={slip.lines} line={slip} balanceAfter={slip.balance_after} />
@@ -119,7 +121,7 @@ function SlipContent({ slip }: { slip: SalarySlip }) {
         </Button>
       )}
       <RecordStamps record={slip} />
-      {slip.voided_at ? null : (
+      {slip.voided_at || !isHandled ? null : (
         <VoidRecord
           name="void-salary"
           title={texts.voidSlip}

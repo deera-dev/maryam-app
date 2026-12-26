@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useClient } from '@/lib/supabase'
-import { useCurrentStaff } from '@/shared/current-staff'
+import { handlesSalaryOf, useCurrentStaff } from '@/shared/current-staff'
 import { PickerField } from '@/shared/list/picker-field'
 import { messages } from '@/shared/messages'
 import { thisMonth } from './salary-month'
@@ -16,7 +16,8 @@ type StaffPickerProps = {
 
 export function StaffPicker({ staffId, error, onPick }: StaffPickerProps) {
   const client = useClient()
-  const { brand } = useCurrentStaff()
+  const current = useCurrentStaff()
+  const { brand } = current
   const chosen = useQuery({
     queryKey: ['salaries', 'person', brand.id, staffId],
     queryFn: () => getStaffSalary(client, brand.id, staffId),
@@ -35,7 +36,9 @@ export function StaffPicker({ staffId, error, onPick }: StaffPickerProps) {
       loadPage={({ search, after_id }) =>
         after_id
           ? Promise.resolve([])
-          : listSalaries(client, brand.id, thisMonth(), { search })
+          : listSalaries(client, brand.id, thisMonth(), { search }).then((people) =>
+              people.filter(({ id }) => handlesSalaryOf(current, id)),
+            )
       }
       onPick={({ id }) => onPick(id)}
     >

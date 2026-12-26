@@ -12,12 +12,15 @@ import { type AdvanceMovement, voidAdvance } from './advance-requests'
 
 const texts = messages.cashAdvance
 
-export function AdvanceMovementRow({ movement }: { movement: AdvanceMovement }) {
+type AdvanceMovementRowProps = { movement: AdvanceMovement; isHandled: boolean }
+
+export function AdvanceMovementRow({ movement, isHandled }: AdvanceMovementRowProps) {
   const client = useClient()
   const { brand } = useCurrentStaff()
   const isVoided = movement.voided_at !== null
   const adds = movement.kind === 'advance' || movement.kind === 'opening'
   const canVoid =
+    isHandled &&
     !isVoided &&
     movement.salary_payment_id === null &&
     (movement.kind !== 'write_off' || brand.is_owner)

@@ -1,12 +1,14 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { type LinkProps, useNavigate } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
+import { describeError } from '@/shared/error-messages'
 import { messages } from '@/shared/messages'
-import { receiptPrinter, sendReceipt } from '@/shared/print/receipt/receipt-printer'
-import { receiptBrandQuery } from './receipt-brand'
-import type { WriteReceipt } from './receipt-parts'
+import { isDismissed } from '@/shared/print/bluetooth'
+import { needsOtherPaper } from '@/shared/print/loaded-paper'
+import { receiptBrandQuery } from '@/shared/print/receipt/receipt-brand'
+import type { WriteReceipt } from '@/shared/print/receipt/receipt-parts'
+import { printsReceiptsAlone, sendReceipt } from '@/shared/print/receipt/receipt-printer'
 import { writeReturnReceipt, writeSaleReceipt } from './receipt-text'
 import { getReturn, returnKey } from './return-requests'
 import { getSale, saleKey } from './sale-requests'
@@ -17,34 +19,42 @@ type Printed<Row> = {
   queryKey: string[]
   load: () => Promise<Row | null>
   write: (row: Row) => WriteReceipt
-  page: Pick<LinkProps, 'to' | 'params'>
 }
 
 function usePrintSaved() {
   const client = useClient()
   const queries = useQueryClient()
-  const navigate = useNavigate()
   const { brand } = useCurrentStaff()
 
   return async <Row extends { document_number: string }>(printed: Printed<Row>) => {
-    if (!receiptPrinter.isReady()) return
-    const { queryKey, load, write, page } = printed
+    if (!printsReceiptsAlone()) return
+    const { queryKey, load, write } = printed
+    const id = queryKey.join('-')
     let number = ''
-    try {
+
+    const send = async (mayAsk: boolean) => {
       const [row, shop] = await Promise.all([
         queries.fetchQuery({ queryKey, queryFn: load }),
         queries.fetchQuery(receiptBrandQuery(client, brand)),
       ])
       if (!row) return
       number = row.document_number
-      await sendReceipt((columns) => write(row)(shop, columns), { mayAsk: false })
+      if (!mayAsk && needsOtherPaper('receipt')) return warn(texts.paperFirst)
+      await sendReceipt(client, (columns) => write(row)(shop, columns), { mayAsk })
       toast(texts.sent)
-    } catch {
-      toast.error(texts.notSent.replace(' {number}', number && ` ${number}`), {
-        description: messages.error.receiptPrinterAway,
-        action: { label: texts.see, onClick: () => navigate(page) },
-      })
     }
+    const warn = (description: string) =>
+      toast.error(texts.notSent.replace(' {number}', number && ` ${number}`), {
+        id,
+        description,
+        duration: Number.POSITIVE_INFINITY,
+        action: { label: texts.printAgain, onClick: () => void attempt(true) },
+      })
+    const attempt = (mayAsk: boolean) =>
+      send(mayAsk).catch((error) =>
+        warn(isDismissed(error) ? messages.thermalPrinter.none : describeError(error)),
+      )
+    await attempt(false)
   }
 }
 
@@ -56,7 +66,6 @@ export function usePrintAfterSale() {
       queryKey: saleKey(saleId),
       load: () => getSale(client, saleId),
       write: writeSaleReceipt,
-      page: { to: '/print/sales/$saleId', params: { saleId } },
     })
 }
 
@@ -68,6 +77,5 @@ export function usePrintAfterReturn() {
       queryKey: returnKey(returnId),
       load: () => getReturn(client, returnId),
       write: writeReturnReceipt,
-      page: { to: '/print/returns/$returnId', params: { returnId } },
     })
 }

@@ -3,16 +3,20 @@ import { runSql } from '../run-sql'
 import { expectToFit } from './accounts-helpers'
 import { addBrand, addMaterials, signInAsAdmin } from './brand-helpers'
 
-function allowSalaries(subdomain: string) {
+function addColleagueAndAllowSalaries(subdomain: string) {
   runSql(`
     insert into public.staff_permissions (company_id, staff_id, brand_id, permission)
     select company_id, staff_id, brand_id, 'view_salary' from public.staff_brand_roles
     where brand_id = (select id from public.brands where subdomain = '${subdomain}');
-    update public.staff set full_name = 'Rina Contoh Nama Panjang Sekali'
-    where id in (
-      select staff_id from public.staff_brand_roles
-      where brand_id = (select id from public.brands where subdomain = '${subdomain}')
+    with newcomer as (
+      insert into public.staff (company_id, username, full_name, status)
+      select company_id, 'rina.${subdomain}', 'Rina Contoh Nama Panjang Sekali', 'active'
+      from public.brands where subdomain = '${subdomain}'
+      returning id, company_id
     )
+    insert into public.staff_brand_roles (company_id, staff_id, brand_id, role)
+    select newcomer.company_id, newcomer.id, brands.id, 'cashier'
+    from newcomer, public.brands where subdomain = '${subdomain}'
   `)
 }
 
@@ -23,7 +27,7 @@ test('a salary goes from its parts to a printed slip', async ({ page }, testInfo
   await signInAsAdmin(page, subdomain)
   await page.goto('/salaries')
   await expect(page.getByText('Belum ada izin lihat gaji.')).toBeVisible()
-  allowSalaries(subdomain)
+  addColleagueAndAllowSalaries(subdomain)
 
   await page.goto('/salaries')
   await expectToFit(page, testInfo, 'salaries-unset')

@@ -74,12 +74,13 @@ function AccountStatus({ userId }: { userId: string }) {
       </ScreenMessage>
     )
   }
-  return <ActiveAccount username={account.data.username} brands={account.data.brands} />
+  const { id, username, brands } = account.data
+  return <ActiveAccount id={id} username={username} brands={brands} />
 }
 
-type ActiveAccountProps = { username: string; brands: StaffBrand[] }
+type ActiveAccountProps = { id: string; username: string; brands: StaffBrand[] }
 
-function ActiveAccount({ username, brands }: ActiveAccountProps) {
+function ActiveAccount({ id, username, brands }: ActiveAccountProps) {
   const brand = brandToOpen(brands, window.location.hostname)
   useBrandColor(brand?.primary_color ?? null)
 
@@ -96,7 +97,7 @@ function ActiveAccount({ username, brands }: ActiveAccountProps) {
     )
   }
   return (
-    <CurrentStaffProvider value={{ username, brand }}>
+    <CurrentStaffProvider value={{ id, username, brand }}>
       <Outlet />
     </CurrentStaffProvider>
   )

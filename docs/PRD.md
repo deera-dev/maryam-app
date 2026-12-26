@@ -73,7 +73,7 @@ Daftar ini masih contoh dan **[Menunggu om]** untuk dikoreksi sesuai tim Maryam.
 
 Aturan peran:
 
-- Peran tetap, dipilih admin. Satu staf boleh punya lebih dari satu peran.
+- Peran tetap, dipilih admin. Peran admin dan keuangan hanya diberikan owner (keputusan Denny, 26 Des 2026). Satu staf boleh punya lebih dari satu peran.
 - Staf terhubung ke brand lewat `staff_brand_roles` (staf, brand, peran). Satu orang bisa punya peran berbeda di dua brand. Owner dicatat di `company_owners`, di tingkat perusahaan, jadi bisa melihat semua brand.
 - **Izin khusus** hanya bisa diberikan owner, dan daftarnya dijaga pendek:
   - lihat modal dan HPP
@@ -87,7 +87,7 @@ Aturan peran:
 - Ada dua cara punya akun (keputusan Denny, 25 Des 2026):
   - Staf daftar sendiri dengan nama pengguna dan kata sandi. Akunnya menunggu dan belum bisa membuka apa pun sampai owner menyetujui dan memilih peran serta izinnya.
   - Owner membuatkan akun: nama pengguna, kata sandi sementara, dan perannya. Saat pertama masuk, orangnya wajib membuat kata sandi sendiri, jadi owner tidak tahu kata sandi stafnya (keputusan Denny, 25 Des 2026).
-- Akun tidak memakai email. Hanya owner yang menyetujui dan membuatkan akun. Owner tidak boleh tahu kata sandi staf, jadi yang lupa kata sandi meminta lewat halaman "Lupa kata sandi", owner atau developer menyetujui, lalu orangnya membuat kata sandi baru sendiri. Mengisikan kata sandi untuk orang lain hanya bisa developer (keputusan Denny, 25 Des 2026). Admin mengatur peran staf yang sudah disetujui.
+- Akun tidak memakai email. Hanya owner yang menyetujui dan membuatkan akun. Owner tidak boleh tahu kata sandi staf, jadi yang lupa kata sandi meminta lewat halaman "Lupa kata sandi", owner atau developer menyetujui, lalu orangnya membuat kata sandi baru sendiri. Mengisikan kata sandi untuk orang lain hanya bisa developer (keputusan Denny, 25 Des 2026). Admin mengatur peran staf yang sudah disetujui, dan akun yang ditutup hanya dibuka lagi oleh owner.
 - Staf masuk dengan **nama pengguna dan kata sandi**, dan bisa mengganti kata sandinya sendiri di Akun.
 - Nama, nomor HP, foto profil, dan tanggal lahir diisi lewat edit profil dan tidak wajib.
 - Supabase Auth tetap butuh alamat di belakang. Server membuat alamat acak yang tidak bisa menerima email, dan memetakan nama pengguna ke alamat itu. Pesan error login tidak membedakan "nama pengguna tidak ada" dan "kata sandi salah".
@@ -404,7 +404,7 @@ Alur jual:
    - Harga banyak kode diisi sekaligus di Produk, tombol **Isi harga jual**: satu baris satu kode, satu kolom per ukuran, diketik atau ditempel dari Excel. Kotak yang dikosongkan tidak mengubah harga yang sekarang.
 6. Bayar: tunai, transfer, atau QRIS. **[Default]** kalau tunai, isi uang diterima dan tampil kembaliannya. Dikosongkan artinya uang pas. Tunai masuk ke laci toko itu, transfer dan QRIS ke rekening yang dipilih di Pengaturan, Lokasi, tab Pembayaran. **[Default]** Pembeli boleh dikosongkan. Kalau diisi, kasir mengetik nama atau nomornya lalu memilih pembeli lama, dan hanya melihat nama dan 3 angka terakhir nomornya.
 7. Simpan (RPC `record_sale`): menulis penjualan, mengurangi stok toko, menambah kas, dalam satu transaksi.
-8. Struk keluar otomatis lewat printer Bluetooth. Struk menampilkan seri sebagai satu baris dengan rincian warna di bawahnya.
+8. Struk keluar otomatis lewat printer Bluetooth. Struknya juga langsung tampil di layar setelah bayar. Struk menampilkan seri sebagai satu baris dengan rincian warna di bawahnya.
 
 Retur:
 - **[Default]** Retur menambah stok toko dan mencatat uang kembali sebagai kas keluar. Tukar barang = retur + penjualan baru.
@@ -415,7 +415,7 @@ Tutup kas harian:
 - Kasir mengetik jumlah uangnya dulu. Baru setelah itu tampil seharusnya berapa dan dari mana asalnya: penjualan tunai, uang kembali retur, dan lainnya. Owner menandai selisih yang sudah dicek.
 
 Struk:
-- Web Bluetooth ke printer ESC/POS di Chrome Android. Printer wajib mendukung Bluetooth BLE.
+- Di HP Android lewat Bluetooth klasik (Web Serial, Chrome 138 ke atas), dan printernya cukup dipilih sekali. Printer yang hanya punya BLE tetap bisa, tapi dipilih lagi tiap aplikasi dibuka. Perintah ESC/POS dan TSPL dua-duanya didukung. Di laptop lewat QZ Tray, printernya cukup dipilih sekali.
 - Lebar 58 atau 80 mm mengikuti printer yang dibeli **[Menunggu om]**. Dua-duanya sudah bisa, dipilih per HP di Pengaturan, Printer.
 - Wajib dites di HP Android dan printer asli sebelum hari dipakai.
 
@@ -669,7 +669,7 @@ Detail di `docs/arsitektur.md`.
 | Kunci rahasia dan layanan luar | Supabase Edge Functions |
 | PDF | @react-pdf/renderer di browser |
 | Excel | write-excel-file di browser (`docs/keputusan/2026-12-26-laporan.md`) |
-| Struk | Web Bluetooth ke printer ESC/POS BLE di Chrome Android |
+| Struk | Web Serial (Bluetooth klasik) atau Web Bluetooth di Chrome Android, QZ Tray di laptop |
 | Notifikasi | PWA + Web Push, dikirim Edge Function terjadwal |
 | Tes | Vitest, Playwright, tes SQL untuk RLS dan fungsi database |
 | Pemantau error | Buatan sendiri (tabel `error_logs`), UptimeRobot |

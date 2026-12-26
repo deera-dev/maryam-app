@@ -7,11 +7,13 @@ import { Button } from '@/shared/ui/button'
 import { PrinterFields } from './printer-fields'
 import {
   directPrintingStaff,
+  labelStaff,
   printingStaff,
   receiptStaff,
   shiftingStaff,
 } from './printing-roles'
 import { ReceiptPrinterFields } from './receipt-printer-fields'
+import { ThermalPrinterField } from './thermal-printer-field'
 
 const texts = messages.printing
 
@@ -28,7 +30,11 @@ export function PrintingPage() {
             ) : undefined
           }
         />
-        {holdsRole(brand, receiptStaff) ? <ReceiptPrinterFields /> : null}
+        {holdsRole(brand, receiptStaff) ? (
+          <ReceiptPrinterFields />
+        ) : holdsRole(brand, labelStaff) ? (
+          <ThermalPrinterField />
+        ) : null}
         {holdsRole(brand, directPrintingStaff) ? <PrinterFields /> : null}
         {holdsRole(brand, shiftingStaff) ? (
           <section className="flex max-w-xl flex-col items-start gap-4">

@@ -6,16 +6,21 @@ type PrinterOptions = {
   storageKey: string
   unknownCode: string
   awayCode: string
-  idleTime?: number
+  onChange: () => void
 }
 
+type SendOptions = { mayAsk?: boolean; staysOpen?: boolean }
+
 const patience = 8_000
+const idleTime = 60_000
+const settleTime = 1_500
+
+const wait = (time: number) => new Promise((resolve) => setTimeout(resolve, time))
 
 const failure = (code: string) => Object.assign(new Error(code), { code })
 
 export function createBluetoothPrinter(options: PrinterOptions) {
-  const { storageKey, unknownCode, awayCode, idleTime } = options
-  const listeners = new Set<() => void>()
+  const { storageKey, unknownCode, awayCode, onChange } = options
   let device: Device | undefined
   let kept: { link: Link; writer: Writer } | undefined
   let idleTimer: ReturnType<typeof setTimeout> | undefined
@@ -26,7 +31,7 @@ export function createBluetoothPrinter(options: PrinterOptions) {
     device = next
     isForgotten = next === undefined
     if (next) keepOnDevice(storageKey, next.id)
-    for (const listener of listeners) listener()
+    onChange()
   }
 
   const disconnect = () => {
@@ -95,11 +100,15 @@ export function createBluetoothPrinter(options: PrinterOptions) {
     })
   }
 
-  const send = async (commands: Uint8Array, mayAsk: boolean) => {
+  const send = async (
+    commands: Uint8Array,
+    { mayAsk = true, staysOpen = true }: SendOptions,
+  ) => {
     try {
+      if (!staysOpen) disconnect()
       const { writer } = await connect(mayAsk)
       await writeInParts(writer, commands)
-      if (idleTime) idleTimer = setTimeout(disconnect, idleTime)
+      if (staysOpen) idleTimer = setTimeout(disconnect, idleTime)
     } catch (error) {
       disconnect()
       throw error
@@ -108,18 +117,21 @@ export function createBluetoothPrinter(options: PrinterOptions) {
 
   return {
     choose,
+    forget: () => {
+      disconnect()
+      remember(undefined)
+      keepOnDevice(storageKey, null)
+    },
     recall,
     isReady: () => device !== undefined,
     wasChosen: () => readFromDevice(storageKey) !== null,
-    subscribe: (listener: () => void) => {
-      listeners.add(listener)
-      return () => {
-        listeners.delete(listener)
-      }
-    },
-    send: (commands: Uint8Array, { mayAsk = true } = {}) => {
-      const sending = queue.then(() => send(commands, mayAsk))
-      queue = sending.catch(() => undefined)
+    send: (commands: Uint8Array, options: SendOptions = {}) => {
+      const sending = queue.then(() => send(commands, options))
+      queue = sending
+        .then(() =>
+          options.staysOpen === false ? wait(settleTime).then(disconnect) : undefined,
+        )
+        .catch(() => undefined)
       return sending
     },
   }

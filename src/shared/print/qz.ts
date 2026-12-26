@@ -30,6 +30,10 @@ async function prepareQz(client: AppClient) {
   return qz
 }
 
+const failure = (code: string) => () => {
+  throw Object.assign(new Error(code), { code })
+}
+
 async function connect(client: AppClient) {
   const qz = await loadQz(client)
   if (!qz.websocket.isActive()) {
@@ -73,9 +77,11 @@ export async function sendCommands(
   printer: string,
   { commands, name }: { commands: Uint8Array; name: string },
 ) {
-  const qz = await connect(client)
+  const qz = await connect(client).catch(failure('qz_away'))
   const data = btoa(Array.from(commands, (byte) => String.fromCharCode(byte)).join(''))
-  await qz.print(qz.configs.create(printer, { jobName: name }), [
-    { type: 'raw', format: 'command', flavor: 'base64', data },
-  ])
+  await qz
+    .print(qz.configs.create(printer, { jobName: name }), [
+      { type: 'raw', format: 'command', flavor: 'base64', data },
+    ])
+    .catch(failure('qz_refused'))
 }

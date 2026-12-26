@@ -10,6 +10,7 @@ export type StaffBrand = Omit<BrandRow, 'primary_color' | 'session_timeout_minut
 }
 
 export type CurrentStaff = {
+  id: string
   username: string
   brand: StaffBrand
 }
@@ -38,6 +39,10 @@ export function seesSalaries({ is_owner, roles, permissions }: StaffBrand) {
     (permissions.includes('view_salary') &&
       roles.some((role) => role === 'admin' || role === 'finance'))
   )
+}
+
+export function handlesSalaryOf({ id, brand }: CurrentStaff, staffId: string) {
+  return brand.is_owner || id !== staffId
 }
 
 export type PageRoles = StaffRole[] | 'owner' | 'money' | 'salary' | 'cost' | 'profit'

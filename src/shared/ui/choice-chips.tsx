@@ -2,7 +2,7 @@ import { Check } from 'lucide-react'
 
 type ChoiceChipsProps = {
   label: string
-  options: readonly { value: string; label: string }[]
+  options: readonly { value: string; label: string; disabled?: boolean }[]
   chosen: readonly string[]
   onChange: (values: string[]) => void
   disabled?: boolean
@@ -30,6 +30,7 @@ export function ChoiceChips({
               type="checkbox"
               className="peer sr-only"
               checked={chosen.includes(option.value)}
+              disabled={option.disabled}
               onChange={({ target }) =>
                 onChange(
                   target.checked
