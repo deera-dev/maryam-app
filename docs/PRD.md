@@ -416,7 +416,7 @@ Tutup kas harian:
 
 Struk:
 - Web Bluetooth ke printer ESC/POS di Chrome Android. Printer wajib mendukung Bluetooth BLE.
-- Lebar 58 atau 80 mm mengikuti printer yang dibeli **[Menunggu om]**.
+- Lebar 58 atau 80 mm mengikuti printer yang dibeli **[Menunggu om]**. Dua-duanya sudah bisa, dipilih per HP di Pengaturan, Printer.
 - Wajib dites di HP Android dan printer asli sebelum hari dipakai.
 
 Jangan pernah menulis atau menjanjikan kasir yang jalan tanpa internet. Aplikasi butuh internet.

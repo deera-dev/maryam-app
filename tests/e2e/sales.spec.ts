@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { expectToFit } from './accounts-helpers'
 import { addBrand, addStore, signInAsAdmin, signInAsCashier } from './brand-helpers'
+import { addFakePrinter, printedBytes } from './fake-printer'
 
 test('a cashier sells sets and single pieces for cash, with change', async ({
   page,
@@ -8,6 +9,7 @@ test('a cashier sells sets and single pieces for cash, with change', async ({
   test.setTimeout(90_000)
   const subdomain = addBrand()
   addStore(subdomain)
+  await addFakePrinter(page)
   await signInAsCashier(page, subdomain)
   const isPhone = testInfo.project.name.startsWith('phone')
   const picker = page.getByRole('dialog', { name: 'W-001-WLF' })
@@ -44,6 +46,21 @@ test('a cashier sells sets and single pieces for cash, with change', async ({
   await expect(page.getByText(/^Rp.1.250.000$/).first()).toBeVisible()
   await expect(page.getByText(/^Rp.50.000$/).first()).toBeVisible()
   await expectToFit(page, testInfo, 'sale')
+
+  await page.getByRole('link', { name: 'Lihat struk' }).click()
+  const receipt = page.getByRole('article', { name: /^Struk ST-/ })
+  await expect(receipt).toContainText('Rp 1.250.000')
+  await expectToFit(page, testInfo, 'receipt-58')
+  await page.getByText('80 mm').click()
+  await expect(receipt).toHaveCSS('width', /^30[23]/)
+  await expectToFit(page, testInfo, 'receipt-80')
+  await page.getByRole('button', { name: 'Cetak struk' }).click()
+  await expect(page.getByText('Struk dikirim ke printer')).toBeVisible()
+  const printed = await printedBytes(page)
+  expect(String.fromCharCode(...printed)).toMatch(/Kembalian +50\.000/)
+  await page.getByRole('link', { name: 'Atur printer' }).click()
+  await expect(page.getByRole('region', { name: 'Printer struk' })).toBeVisible()
+  await expectToFit(page, testInfo, 'receipt-printer')
 
   await page.goto('/sales')
   await expect(page.getByText(/^Rp.1.250.000$/)).toBeVisible()

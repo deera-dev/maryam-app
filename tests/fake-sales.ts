@@ -25,6 +25,9 @@ export function openSales(
         ({ id }) => (query.get('id') ?? `eq.${id}`) === `eq.${id}`,
       ),
     ],
+    'GET /rest/v1/brand_settings': () => [
+      [{ whatsapp_number: '0812', document_footer: 'Terima kasih' }],
+    ],
     'GET /rest/v1/staff_locations': () => [own.map((location_id) => ({ location_id }))],
     'POST /rest/v1/rpc/list_sellable_models': ({ search }: { search: string }) => [
       sellableModels.filter(({ code }) =>

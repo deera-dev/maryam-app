@@ -5,7 +5,13 @@ import { BackLink, RoleOnly } from '@/shared/records/role-only'
 import { ScreenHeader } from '@/shared/screen-header'
 import { Button } from '@/shared/ui/button'
 import { PrinterFields } from './printer-fields'
-import { printingStaff, shiftingStaff } from './printing-roles'
+import {
+  directPrintingStaff,
+  printingStaff,
+  receiptStaff,
+  shiftingStaff,
+} from './printing-roles'
+import { ReceiptPrinterFields } from './receipt-printer-fields'
 
 const texts = messages.printing
 
@@ -22,7 +28,8 @@ export function PrintingPage() {
             ) : undefined
           }
         />
-        <PrinterFields />
+        {holdsRole(brand, receiptStaff) ? <ReceiptPrinterFields /> : null}
+        {holdsRole(brand, directPrintingStaff) ? <PrinterFields /> : null}
         {holdsRole(brand, shiftingStaff) ? (
           <section className="flex max-w-xl flex-col items-start gap-4">
             <div className="flex flex-col gap-1">
