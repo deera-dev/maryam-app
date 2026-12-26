@@ -105,6 +105,10 @@ const byCode: Record<string, string> = {
   not_a_label_printer: messages.error.notALabelPrinter,
   label_printer_away: messages.error.labelPrinterAway,
   qz_away: messages.error.qzAway,
+  CE001: messages.error.categoryNotChoosable,
+  CE002: messages.cashTransfer.check,
+  CE003: messages.error.openingExists,
+  CE004: messages.openingBalance.empty,
   DR001: messages.error.draftTaken,
   DR002: messages.error.draftGone,
 }

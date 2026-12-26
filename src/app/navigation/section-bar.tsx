@@ -33,7 +33,7 @@ export function SectionBar() {
               <li key={page}>
                 <Link
                   to={appPages[page].to}
-                  activeOptions={{ exact: true }}
+                  activeOptions={{ exact: true, includeSearch: false }}
                   className={linkClasses}
                 >
                   {isAction ? <Plus aria-hidden className="size-4.5" /> : null}

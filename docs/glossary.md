@@ -110,7 +110,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Reseller | `reseller` | Pembeli tetap di satu wilayah yang menjual lagi |
 | Cara jual | `sale_unit`: `color_set`, `single_piece` | Per seri atau satuan |
 | Sudah dipesan | `promised` | Barang di pesanan lain yang belum dikirim |
-| Bagian menu | `section` | Satu dari sepuluh menu, berisi beberapa halaman yang sejenis |
+| Bagian menu | `section` | Satu dari sebelas menu, berisi beberapa halaman yang sejenis |
 | Pencarian utama, tampil sebagai Cari | `search_everything` | Satu kotak untuk mencari semua data dan fitur |
 | Jenis hasil | `search_kind` | Misal produk, kartu jahit, atau pekerja. Hanya yang boleh dibuka orang itu |
 | Fitur | `feature` | Halaman atau aksi yang bisa dicari, misal Terima bahan |
