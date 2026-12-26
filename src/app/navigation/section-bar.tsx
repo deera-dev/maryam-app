@@ -31,6 +31,7 @@ export function SectionBar() {
   const { name, pages, actions } = section
   const isHere = (page: PageId) => appPages[page].to === pathname
   const here = pages.find(isHere)
+  if (!here && !actions.some(isHere)) return null
   const links = [
     ...pages.map((page) => ({ page, isAction: false })),
     ...actionsBeside(here, actions).map((page) => ({ page, isAction: true })),

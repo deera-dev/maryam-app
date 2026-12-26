@@ -37,17 +37,20 @@ export function CardContent({ card }: { card: SewingCard }) {
   const client = useClient()
   const { brand } = useCurrentStaff()
   const canEdit = holdsRole(brand, sewingStaff) && card.voided_at === null
+  const isToInspect = card.handed_in_on !== null && card.completed_on === null
 
   return (
     <div className="flex max-w-xl flex-col gap-6">
       <p className="font-bold text-2xl">
         {messages.cutting.pieces.replace('{amount}', formatNumber(card.quantity))}
       </p>
-      <dl className="panel flex flex-col gap-3 p-4">
+      {canEdit && !card.handed_in_on ? <HandInHere card={card} /> : null}
+      {isToInspect ? <CardInspection card={card} /> : null}
+      <dl className="panel grid grid-cols-2 gap-x-4 gap-y-3 p-4">
         {listFacts(card)
           .filter(([, value]) => value)
           .map(([label, value]) => (
-            <div key={label}>
+            <div key={label} className="min-w-0">
               <dt className="text-muted-foreground">{label}</dt>
               <dd className="break-words font-semibold">{value}</dd>
             </div>
@@ -57,7 +60,6 @@ export function CardContent({ card }: { card: SewingCard }) {
       {canEdit ? (
         <>
           <div className="flex flex-wrap gap-3">
-            {card.handed_in_on ? null : <HandInHere card={card} />}
             <Button asChild variant="outline">
               <Link to="/print/sewing-cards" search={{ card: card.id }}>
                 {card.print_count > 0 ? texts.printAgain : texts.print}
@@ -76,7 +78,7 @@ export function CardContent({ card }: { card: SewingCard }) {
           ) : null}
         </>
       ) : null}
-      {card.handed_in_on ? <CardInspection card={card} /> : null}
+      {card.completed_on ? <CardInspection card={card} /> : null}
     </div>
   )
 }
