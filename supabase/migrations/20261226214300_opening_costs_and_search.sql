@@ -142,3 +142,5 @@ grant execute on function
 to authenticated;
 
 drop function private.patch_function(regprocedure, text[], boolean);
+
+update private.history_tables as tables set place = 'detail', parts = '{money}' where tables.table_name = 'payables';
