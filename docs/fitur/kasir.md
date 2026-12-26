@@ -29,9 +29,11 @@ Alur jual:
 
 Retur:
 - **[Default]** Retur menambah stok toko dan mencatat uang kembali sebagai kas keluar. Tukar barang = retur + penjualan baru.
+- Retur dicatat dari halaman penjualannya, jadi kasir tinggal memilih barang yang kembali. Uangnya dihitung dari yang dibayar pembeli setelah diskon, lewat laci atau transfer. Setelah retur ada tombol **Jual penggantinya**.
 
 Tutup kas harian:
 - Kasir menutup kas laci tokonya di akhir hari dengan menghitung uang fisik. Aplikasi membandingkan dengan saldo laci itu dan menampilkan selisihnya. **[Default]** Selisih wajib diberi catatan dan dicatat sebagai penyesuaian kas, dan tampil di Menunggu owner. Wajib di minggu pertama setelah hari dipakai (lihat 10.4).
+- Kasir mengetik jumlah uangnya dulu. Baru setelah itu tampil seharusnya berapa dan dari mana asalnya: penjualan tunai, uang kembali retur, dan lainnya. Owner menandai selisih yang sudah dicek.
 
 Struk:
 - Web Bluetooth ke printer ESC/POS di Chrome Android. Printer wajib mendukung Bluetooth BLE.
@@ -47,11 +49,11 @@ Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, si
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
 - **Riwayat penjualan:** cari nomor nota, nama pembeli, kode model. Filter toko, kasir, cara bayar (tunai, transfer, QRIS), seri atau satuan, status (lunas, ada retur, batal), tanggal. Urutkan terbaru, terlama, total.
 - **Pilih barang di kasir:** cari kode model, warna. Filter ukuran, warna, mode Kode atau Foto. Urutkan paling laku, terbaru, kode.
-- **Retur:** cari nomor retur, nomor nota, kode model. Filter toko, kasir, status (selesai, batal), tanggal. Urutkan terbaru, total.
-- **Tutup kas:** cari nama kasir, catatan. Filter toko, kasir, ada selisih, tanggal. Urutkan terbaru, selisih.
+- **Retur:** cari nomor retur, nomor nota, nama pembeli, kode model. Filter toko, kasir, status (tercatat, batal), tanggal. Urutkan terbaru, terlama, total.
+- **Tutup kas:** cari nama kasir, catatan, nomor. Filter toko, kasir, status (pas, belum dicek, sudah dicek, batal), tanggal. Urutkan terbaru, terlama, selisih terbesar.
 
 Periode: kode model tampil dengan label periode kecil (misal "27") di dokumen cetak. Kalau kode punya stok di dua periode, staf memilih periodenya dengan satu tekan (PRD 4.4).
 
 Selesai kalau jualan dari HP kasir mengurangi stok, menambah kas, dan mencetak struk di printer asli.
 
-Yang sudah ada: jual dan riwayat penjualan. Pilihannya dan alasannya di `docs/keputusan/2026-12-26-kasir-toko.md`. Menyusul: retur, tutup kas, dan struk.
+Yang sudah ada: jual, riwayat penjualan, retur, dan tutup kas. Pilihannya dan alasannya di `docs/keputusan/2026-12-26-kasir-toko.md`. Menyusul: struk.

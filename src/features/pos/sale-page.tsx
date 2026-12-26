@@ -15,6 +15,7 @@ import { Facts } from './facts'
 import { OpenedSale, SalesLink } from './opened-sale'
 import { saleHistory } from './sale-history'
 import { type Sale, voidSale } from './sale-requests'
+import { SaleReturns } from './sale-returns'
 import { saleReaders, saleStaff } from './sale-roles'
 import { SaleStatus } from './sale-status'
 import { SoldGoods } from './sold-goods'
@@ -69,11 +70,20 @@ function SaleContent({ sale }: { sale: Sale }) {
       {change > 0 && sale.status === 'paid' ? (
         <TotalPanel label={texts.change} total={formatRupiah(change)} />
       ) : null}
-      {holdsRole(brand, saleStaff) ? (
-        <Button asChild className="self-start">
-          <Link to="/sales/new">{texts.sellAgain}</Link>
-        </Button>
-      ) : null}
+      <div className="flex flex-wrap gap-2">
+        {holdsRole(brand, saleStaff) ? (
+          <Button asChild>
+            <Link to="/sales/new">{texts.sellAgain}</Link>
+          </Button>
+        ) : null}
+        {sale.can_return ? (
+          <Button asChild variant="outline">
+            <Link to="/sales/$saleId/return" params={{ saleId: sale.id }}>
+              {messages.salesReturn.record}
+            </Link>
+          </Button>
+        ) : null}
+      </div>
       <SoldGoods lines={sale.lines} />
       <Facts
         facts={[
@@ -97,6 +107,7 @@ function SaleContent({ sale }: { sale: Sale }) {
           { label: texts.change, value: change > 0 ? formatRupiah(change) : null },
         ]}
       />
+      <SaleReturns returns={sale.returns} />
       <RecordStamps record={sale} />
       {sale.can_void ? (
         <VoidRecord

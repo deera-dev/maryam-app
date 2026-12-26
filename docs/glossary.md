@@ -110,6 +110,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Alasan selisih | `stock_difference_reason`: `lost`, `damaged`, `misrecorded`, `other` | Hilang, rusak, salah catat, atau lainnya dengan penjelasan |
 | Penjaga lokasi | `location keeper` | Distribusi untuk semua lokasi, kasir untuk tokonya sendiri |
 | Retur | `sales_return` | Barang dikembalikan pembeli |
+| Uang kembali | `refund` | Uang yang dibalikin ke pembeli saat retur. Beda dari kembalian (`change`) |
 | Pesanan | `sales_order` | Barang yang dipesan reseller atau pembeli online, dikirim dari gudang atau toko. Beda dari kartu WO (`work_order`) |
 | Pesanan wilayah, tampil sebagai Reseller | `sales_order.kind = 'regional'` | Pesanan reseller di daerah |
 | Pesanan online | `sales_order.kind = 'online'` | Pesanan dari pembeli online |

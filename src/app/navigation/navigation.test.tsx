@@ -74,7 +74,14 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
   [
     'cashier',
     {
-      shortcuts: ['Jual', 'Penjualan', 'Surat jalan', 'Produk', 'Stok opname'],
+      shortcuts: [
+        'Jual',
+        'Penjualan',
+        'Tutup kas',
+        'Surat jalan',
+        'Produk',
+        'Stok opname',
+      ],
       menu: ['Produk', 'Kasir', 'Kirim barang'],
     },
   ],
@@ -154,6 +161,7 @@ it('shows the shortcuts of every role someone has, once', async () => {
   expect(await namesIn('navigation', 'Tugas')).toEqual([
     'Jual',
     'Penjualan',
+    'Tutup kas',
     'Surat jalan',
     'Produk',
     'Stok opname',

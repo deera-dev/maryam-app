@@ -14,4 +14,22 @@ export const salesPages = {
     icon: 'receipt',
     roles: saleReaders,
   },
+  returns: {
+    to: '/sales/returns',
+    name: messages.salesReturn.title,
+    icon: 'history',
+    roles: saleReaders,
+  },
+  closeDrawer: {
+    to: '/cash-closings/new',
+    name: messages.cashClosing.title,
+    icon: 'coins',
+    roles: saleStaff,
+  },
+  cashClosings: {
+    to: '/cash-closings',
+    name: messages.cashClosing.history,
+    icon: 'clipboard',
+    roles: saleReaders,
+  },
 } as const

@@ -1,4 +1,4 @@
-import { formatRupiah } from '@/shared/format'
+import { formatDayAndTime, formatRupiah } from '@/shared/format'
 import type { HistoryTables } from '@/shared/history/describe-history'
 import { messages } from '@/shared/messages'
 import { formatPieces } from '@/shared/stock/stock-lines'
@@ -20,6 +20,38 @@ export const saleHistory: HistoryTables = {
       },
       discount: { label: texts.discount, show: showMoney },
       total: { label: texts.total, show: showMoney },
+    },
+  },
+  sales_returns: {
+    added: messages.salesReturn.added,
+    removed: messages.delivery.removed,
+    columns: {
+      refund_method: {
+        label: messages.salesReturn.refund,
+        show: (value) => texts.methods[value as keyof typeof texts.methods],
+      },
+      total: { label: messages.salesReturn.moneyBack, show: showMoney },
+      reason: { label: messages.salesReturn.reasonShort },
+    },
+  },
+  sales_return_items: {
+    added: messages.salesReturn.itemAdded,
+    removed: messages.delivery.removed,
+    columns: { quantity: { label: messages.purchase.quantity, show: showPieces } },
+  },
+  cash_closings: {
+    added: messages.cashClosing.added,
+    removed: messages.delivery.removed,
+    columns: {
+      location_id: { label: texts.store },
+      recorded_amount: { label: messages.cashClosing.recorded, show: showMoney },
+      counted_amount: { label: messages.cashClosing.counted, show: showMoney },
+      difference: { label: messages.cashClosing.difference, show: showMoney },
+      note: { label: messages.cashClosing.noteShort },
+      checked_at: {
+        label: messages.cashClosing.checkedAt,
+        show: (value) => formatDayAndTime(String(value)),
+      },
     },
   },
   sale_items: {

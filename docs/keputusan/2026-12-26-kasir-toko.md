@@ -17,6 +17,22 @@
 - Tunai masuk ke laci toko. Transfer dan QRIS masuk ke rekening yang dipilih per toko. Kalau rekening bank cuma satu, itu yang dipakai tanpa perlu dipilih.
 - Uang diterima boleh dikosongkan, artinya uang pas.
 
+**Retur:**
+- Harus dari penjualan yang tercatat **[Default]**, dan paling banyak sejumlah yang dibeli. Jadi harga dan diskonnya tidak perlu diingat.
+- Uang kembali = bagian barang itu dari yang benar-benar dibayar. Kalau semuanya kembali, jumlahnya persis sama dengan yang dibayar, walaupun returnya beberapa kali.
+- Barangnya masuk ke stok toko yang menjual. Uangnya keluar dari laci atau rekening transfer toko itu, tidak lewat QRIS.
+- Tukar barang = retur, lalu **Jual penggantinya**.
+- Membatalkan retur ikut aturan umum. Ditolak kalau barangnya sudah terjual lagi, karena stok tidak bisa minus.
+
+**Tutup kas:**
+- Kasir mengisi hasil hitungannya dulu, baru catatannya tampil. Laci kosong diisi 0.
+- Selisih wajib diberi catatan. Selisihnya langsung jadi baris kas dengan kategori Selisih kas laci, jadi besoknya laci mulai dari uang yang benar-benar ada.
+- Setoran ke bank dicatat sebagai pindah dana di Keuangan sebelum tutup kas, bukan sebagai selisih.
+- Kalau ada penjualan yang masuk saat kasir menghitung, simpanannya ditolak dan angka barunya ditampilkan.
+- Selisih menunggu owner menandainya **Sudah dicek**. Hanya owner yang bisa.
+- Hanya tutup kas terakhir di satu laci yang bisa dibatalkan, supaya urutan saldonya tetap benar.
+- Sehari boleh ditutup lebih dari sekali, misal ganti shift **[Default]**.
+
 **Siapa:**
 - Kasir menjual untuk toko yang dipasang di Staf. Admin dan owner untuk semua toko. Keuangan hanya melihat.
 - Membatalkan penjualan ikut aturan umum: punya sendiri dalam 15 menit, atau yang punya izin membatalkan. Yang sudah ada returnya tidak bisa dibatalkan.
