@@ -96,7 +96,7 @@ const lists: [string, () => unknown, Record<string, string>][] = [
     },
   ],
   [
-    'Serahkan ke penjahit',
+    'Bikin kartu jahit',
     () => openSewing('/sewing'),
     {
       'Tanggal potong': '1 Des 2026',

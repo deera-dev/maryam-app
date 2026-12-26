@@ -15,7 +15,7 @@ const lists: [string, () => unknown, Record<string, string>][] = [
     },
   ],
   [
-    'Kas',
+    'Uang masuk keluar',
     () => openFinance('/finance'),
     {
       Tanggal: '24 Des 2026',

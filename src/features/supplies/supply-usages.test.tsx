@@ -34,7 +34,7 @@ it('keeps what is left, bought and used one tap apart', async () => {
   ]
   const user = openApp('/supplies')
   expect(await screen.findByText('Belum ada alat.')).toBeVisible()
-  const tabs = within(screen.getByRole('navigation', { name: 'Isi menu Alat' }))
+  const tabs = within(screen.getByRole('navigation', { name: 'Isi menu Bahan & alat' }))
   expect(tabs.getByRole('link', { name: 'Alat' })).toHaveAttribute('aria-current', 'page')
   await user.click(tabs.getByRole('link', { name: 'Pembelian alat' }))
   expect(await screen.findByText('Belum ada pembelian alat.')).toBeVisible()

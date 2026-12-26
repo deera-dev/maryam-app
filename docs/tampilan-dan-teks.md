@@ -17,11 +17,14 @@ Target: staf baru bisa mencatat transaksi pertamanya tanpa diajari.
 Contoh dan hitungannya: `docs/keputusan/2026-12-26-kerja-cepat.md`.
 
 ## Navigasi
-- Menu punya sebelas bagian: Produk, Bahan, Alat, Supplier, Potong, Jahit, Upah, Kirim barang, Keuangan, Staf, Pengaturan (sepuluh yang pertama keputusan Denny, 25 Des 2026, `docs/keputusan/2026-12-25-sepuluh-menu.md`; Keuangan ditambahkan waktu bagiannya jadi). Setiap orang hanya melihat yang boleh dibukanya.
+- Menu punya sembilan bagian: Produk, Produksi, Bahan & alat, Kirim & pesanan, Kasir, Upah & gaji, Keuangan, Laporan, Pengaturan (disetujui Denny, 26 Des 2026, `docs/keputusan/2026-12-26-sembilan-menu.md`). Setiap orang hanya melihat yang boleh dibukanya.
 - Setiap menu dan halaman utama punya satu kalimat soal fungsinya. Aksi seperti Terima bahan jadi tombol di dalam menunya, bukan menu sendiri.
+- Bagian yang digabung punya tautan langsung di bawah namanya, misal Kartu WO, Jahit, dan Finishing di Produksi. Jadi halaman yang dulu dua kali tekan tetap dua kali tekan, dan di laptop satu kali.
+- Deretan tombol di bawah judul hanya berisi halaman yang satu pekerjaan, misal halaman finishing saja, bukan seisi bagian.
+- Kasbon dan Bonus dan denda cuma satu untuk penjahit dan staf, pindahnya lewat pilihan Borongan atau Staf di atas daftarnya. Pilihannya hanya muncul untuk yang boleh membuka dua-duanya.
 - Yang layarnya belum jadi tidak ditampilkan.
 - HP dan tablet tegak: beranda per peran berisi 2 sampai 6 pintasan besar. Bar bawah: Beranda, Cari, Menu, Akun. Cari menemukan semua data dan fitur, sampai ke halaman di dalam menu.
-- Tablet mendatar dan laptop: menu samping selalu tampil.
+- Tablet mendatar dan laptop: menu samping selalu tampil, berisi nama bagian dan tautan langsungnya. Kalimatnya ada di halaman Menu.
 - Tombol paling besar di Beranda kasir adalah Jual.
 
 ## Beranda

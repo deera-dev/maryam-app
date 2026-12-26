@@ -133,7 +133,7 @@ test('lists turn into tables that fit every screen', async ({
 
 const otherLists = [
   ['/sewing-cards', 'Kartu jahit', 'cards'],
-  ['/sewing', 'Serahkan ke penjahit', 'models-to-sew'],
+  ['/sewing', 'Bikin kartu jahit', 'models-to-sew'],
   ['/payroll/2026-12-26', 'Bayar upah', 'payroll'],
   ['/workers', 'Pekerja', 'workers'],
   ['/suppliers', 'Supplier', 'suppliers'],

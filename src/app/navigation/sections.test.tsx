@@ -20,21 +20,27 @@ it('explains every part of the menu in one sentence, on every phone', async () =
   expect(produk).toHaveAttribute('href', '/products')
 })
 
-it('keeps the pages of one part together, with its actions as buttons', async () => {
+it('keeps the pages of one kind of work together, with its actions as buttons', async () => {
   signInAs(['admin'])
   const user = openApp('/deductions')
-  expect(await namesIn('navigation', 'Isi menu Upah')).toEqual([
+  expect(await namesIn('navigation', 'Isi menu Upah & gaji')).toEqual([
     'Bayar upah',
     'Pekerja',
     'Kasbon',
     'Bonus dan denda',
-    'Potongan barang rusak',
+    'Potong upah',
   ])
   expect(screen.getByText('Potong upah untuk jahitan yang rusak permanen.')).toBeVisible()
   const menu = within(screen.getByRole('list', { name: 'Semua menu' }))
-  expect(menu.getByRole('link', { name: 'Upah' })).toHaveAttribute('aria-current', 'page')
+  const isHere = (name: string) =>
+    menu.getByRole('link', { name }).getAttribute('aria-current') === 'page'
+  expect([isHere('Upah & gaji'), isHere('Upah'), isHere('Kasbon')]).toEqual([
+    true,
+    true,
+    false,
+  ])
   await user.click(menu.getByRole('link', { name: 'Alat' }))
-  expect(await namesIn('navigation', 'Isi menu Alat')).toEqual([
+  expect(await namesIn('navigation', 'Isi menu Bahan & alat')).toEqual([
     'Alat',
     'Pembelian alat',
     'Pemakaian alat',
@@ -42,7 +48,23 @@ it('keeps the pages of one part together, with its actions as buttons', async ()
     'Beli alat',
     'Catat pemakaian alat',
   ])
-  expect(menu.getByRole('link', { name: 'Upah' })).not.toHaveAttribute('aria-current')
+  expect([isHere('Bahan & alat'), isHere('Alat'), isHere('Bahan')]).toEqual([
+    true,
+    true,
+    false,
+  ])
+  expect(isHere('Upah & gaji')).toBe(false)
+})
+
+it('keeps the shortcut of the work in sight while a record is made', async () => {
+  signInAs(['cutting'])
+  openApp('/cutting')
+  const menu = within(await screen.findByRole('list', { name: 'Semua menu' }))
+  expect(menu.getByRole('link', { name: 'Catat potong' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
+  expect(menu.getByRole('link', { name: 'Kartu WO' })).not.toHaveAttribute('aria-current')
 })
 
 it('does not repeat the big button of the list in the bar above it', async () => {
@@ -58,7 +80,7 @@ it('does not repeat the big button of the list in the bar above it', async () =>
 it('leaves out the links someone may not use', async () => {
   signInAs(['finance'])
   openApp('/supplies')
-  expect(await namesIn('navigation', 'Isi menu Alat')).toEqual([
+  expect(await namesIn('navigation', 'Isi menu Bahan & alat')).toEqual([
     'Alat',
     'Pembelian alat',
     'Pemakaian alat',

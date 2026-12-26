@@ -73,3 +73,11 @@ it('shows both new and packed orders as waiting', async () => {
     only_statuses: ['new', 'packed'],
   })
 })
+
+it('leaves out work that this version does not know yet', async () => {
+  const { state, keepSignedIn } = fakeSupabase()
+  keepSignedIn()
+  state.waiting = [{ kind: 'from_the_future' as never, amount: 2 }]
+  openApp('/')
+  expect(await screen.findByText('Tidak ada yang menunggu')).toBeVisible()
+})

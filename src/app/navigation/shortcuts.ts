@@ -14,8 +14,8 @@ const roleShortcuts: Record<StaffRole, PageId[]> = {
   ],
   cutting: ['recordCutting', 'workOrders', 'products', 'fabrics'],
   sewing: [
-    'handToTailor',
     'receiveSewing',
+    'handToTailor',
     'sewingCards',
     'payWages',
     'cashAdvances',

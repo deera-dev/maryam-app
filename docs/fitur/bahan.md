@@ -40,7 +40,7 @@ Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, si
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
 - **Bahan:** cari kode vendor, nama, singkatan. Filter jenis, supplier, warna, satuan harga, aktif atau arsip, sisa habis. Urutkan kode, nama, sisa yard, terakhir masuk.
 - **Bahan masuk (lot):** cari kode lot, kode bahan, supplier. Filter supplier, tanggal, tunai atau tempo, sisa lot habis atau belum. Urutkan tanggal, jumlah, harga.
-- Bahan dan bahan masuk ada di menu Bahan, pindahnya lewat tombol di bawah judul. Tampilan tabelnya berisi sisa per warna, harga terakhir, modal sisa, dan terakhir masuk.
+- Bahan dan bahan masuk ada di menu Bahan & alat, tautan Bahan, pindahnya lewat tombol di bawah judul. Tampilan tabelnya berisi sisa per warna, harga terakhir, modal sisa, dan terakhir masuk.
 - **Stok awal bahan** (`/fabrics/openings`): cari nomor, nama bahan, warna. Filter tanggal hitung, harga belum diisi, dibatalkan. Urutkan tanggal, jumlah baris, nilai. Aturannya di `docs/keputusan/2026-12-26-saldo-awal-bahan-alat-utang.md`.
 - **Supplier:** cari nama, nomor. Filter aktif atau arsip, punya tempo. Urutkan nama, sisa tempo.
 

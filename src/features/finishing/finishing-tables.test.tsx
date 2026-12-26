@@ -47,7 +47,7 @@ const lists: [string, string, Record<string, string>][] = [
     },
   ],
   [
-    'Serah ke gudang',
+    'Serahan ke gudang',
     '/finishing/batches',
     {
       Tanggal: '25 Des 2026 14.20',

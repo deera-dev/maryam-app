@@ -33,7 +33,7 @@ Buku kas (26 Des 2026), kode di `src/features/finance/`, alasannya di `docs/kepu
 
 | Layar | Alamat | Isinya |
 |---|---|---|
-| Kas | `/finance` | Total, sisa tiap akun, semua baris uang; tiap baris membuka nota asalnya |
+| Uang masuk keluar | `/finance` | Total, sisa tiap akun, semua baris uang; tiap baris membuka nota asalnya |
 | Buku satu akun | `/finance/accounts/$cashAccountId` | Baris akun itu dengan saldo sesudah tiap baris |
 | Catat uang | `/finance/entries/new` | Uang masuk atau keluar lain |
 | Pindah dana | `/finance/transfers` | Daftar dan formulirnya, dengan biaya admin kalau ada |

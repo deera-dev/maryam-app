@@ -4,7 +4,7 @@ import { addBrand, signInAsAdmin } from './brand-helpers'
 
 test('a problem goes from a report to done', async ({ page }, testInfo) => {
   await signInAsAdmin(page, addBrand())
-  await page.getByRole('link', { name: 'Akun' }).click()
+  await page.getByRole('link', { name: 'Akun', exact: true }).click()
   await page.getByRole('button', { name: 'Laporkan masalah' }).click()
   await page
     .getByLabel('Apa yang terjadi?')

@@ -110,7 +110,7 @@ it('shows deductions to sewing without the choice', async () => {
 it('searches, narrows and compares the deductions that were decided', async () => {
   const { server, user } = openDeductions({ is_owner: true, roles: [] })
   await user.click(await screen.findByRole('tab', { name: 'Sudah diputuskan' }))
-  await screen.findByRole('list', { name: 'Potongan barang rusak' })
+  await screen.findByRole('list', { name: 'Potong upah' })
   expect(server.lastBody('list_deductions')).toMatchObject({
     only_decisions: ['deduct', 'waive'],
     sort: 'newest',
@@ -131,7 +131,7 @@ it('searches, narrows and compares the deductions that were decided', async () =
     }),
   )
   await user.click(screen.getByRole('button', { name: 'Tabel' }))
-  const { rows } = await tableShown('Potongan barang rusak')
+  const { rows } = await tableShown('Potong upah')
   expect(rows[0]?.name).toContain('29 · Sari')
   expect(rows[0]?.cells.slice(0, 4)).toEqual([
     'Jahitan miring',
