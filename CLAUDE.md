@@ -70,6 +70,7 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 - Perubahan skema hanya lewat `supabase/migrations`.
 - Migrasi yang sudah jalan tidak diedit.
 - Urutan: dev, cadangan, production.
+- Dev: merge dulu, migrasi dan Edge Function terpasang sendiri. Jangan dipasang dengan tangan. Aturannya di `docs/deploy.md` bagian Database dev. Tidak pernah untuk production.
 - Hapus atau ganti nama kolom dalam dua tahap.
 - Setelah migrasi, generate ulang tipe dan commit.
 

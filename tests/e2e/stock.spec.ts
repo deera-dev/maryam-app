@@ -21,6 +21,7 @@ test('an admin records opening stock, reads it per set, then takes it back', asy
   await page.getByLabel('Kode model, baris 1').fill('w001')
   const codes = page.getByRole('listbox', { name: 'Kode model' }).getByRole('option')
   await codes.click()
+  await expect(page.getByLabel('Midi, baris 1')).toBeFocused()
   await page.getByLabel('Midi, baris 1').fill('5')
   await expect(page.getByLabel('Warna, baris 2')).toHaveValue('2 · Putih')
   await page.getByLabel('Midi, baris 2').fill('3')
