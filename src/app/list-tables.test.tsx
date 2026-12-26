@@ -2,6 +2,7 @@ import { expect, it } from 'vitest'
 import { openDeliveries } from '../../tests/fake-deliveries'
 import { fakeMasters } from '../../tests/fake-masters'
 import { openPayroll } from '../../tests/fake-payroll'
+import { openSalaries } from '../../tests/fake-salaries'
 import { openSewing } from '../../tests/fake-sewing'
 import { openStock } from '../../tests/fake-stock'
 import { openCounts } from '../../tests/fake-stock-counts'
@@ -43,6 +44,33 @@ const lists: [string, () => unknown, Record<string, string>][] = [
       Tanggal: '24 Des 2026',
       'Dicatat oleh': 'Rina',
       'Jumlah (Rp)': '+3.000',
+    },
+  ],
+  [
+    'Gaji staf',
+    () => openSalaries('/salaries'),
+    {
+      'Gaji pokok (Rp)': '-',
+      'Tunjangan (Rp)': '-',
+      'Bonus (Rp)': '-',
+      'Potongan (Rp)': '-',
+      'Potong kasbon (Rp)': '-',
+      'Diterima (Rp)': '-',
+    },
+  ],
+  [
+    'Kasbon staf',
+    () => openSalaries('/staff-advances'),
+    { Terakhir: '24 Des 2026', 'Sisa kasbon (Rp)': '200.000' },
+  ],
+  [
+    'Bonus dan denda staf',
+    () => openSalaries('/salary-adjustments'),
+    {
+      Alasan: 'Lembur',
+      Tanggal: '24 Des 2026',
+      'Dicatat oleh': 'Rina',
+      'Jumlah (Rp)': '+100.000',
     },
   ],
   [
