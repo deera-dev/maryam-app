@@ -9,6 +9,7 @@ import { stockReaders } from '@/shared/stock/stock-roles'
 import { distributionPages } from './distribution-pages'
 import { financePages } from './finance-pages'
 import { productionPages } from './production-pages'
+import { reportPages } from './report-pages'
 import { salaryPages } from './salary-pages'
 import { salesPages } from './sales-pages'
 
@@ -17,6 +18,7 @@ export type PageId = keyof typeof messages.page
 export type AppPage = {
   to: NonNullable<LinkProps['to']>
   name: string
+  shortName?: string
   icon: IconName
   roles: PageRoles
 }
@@ -110,6 +112,7 @@ export const appPages: Record<PageId, AppPage> = {
   ...salesPages,
   ...distributionPages,
   ...financePages,
+  ...reportPages,
   staff: { to: '/staff', name: messages.staff.title, icon: 'people', roles: [] },
   ...salaryPages,
   passwordRequests: {

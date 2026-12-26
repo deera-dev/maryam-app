@@ -663,7 +663,7 @@ Detail di `docs/arsitektur.md`.
 | Logika bisnis | Fungsi Postgres (RPC) dalam satu transaksi |
 | Kunci rahasia dan layanan luar | Supabase Edge Functions |
 | PDF | @react-pdf/renderer di browser |
-| Excel | exceljs di browser |
+| Excel | write-excel-file di browser (`docs/keputusan/2026-12-26-laporan.md`) |
 | Struk | Web Bluetooth ke printer ESC/POS BLE di Chrome Android |
 | Notifikasi | PWA + Web Push, dikirim Edge Function terjadwal |
 | Tes | Vitest, Playwright, tes SQL untuk RLS dan fungsi database |

@@ -6,6 +6,8 @@ Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan
 
 Dipakai: owner, dan bagian tertentu untuk admin dan keuangan. Minggu 8.
 
+**Sudah ada (26 Des 2026):** penjualan, laba, dan stok, dengan unduhan Excel dan PDF. Arti tiap angka ada di `docs/keputusan/2026-12-26-laporan.md`. Belum: produksi per tahap, upah dan kasbon, kas, bahan dan alat terpakai, rugi reject, dan angka penting di beranda owner.
+
 Halaman laporan:
 - Penjualan per hari, bulan, toko, kode model.
 - Stok per lokasi.
