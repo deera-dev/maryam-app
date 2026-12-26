@@ -38,9 +38,34 @@ Syarat: `bynamed.com` sudah Active di Cloudflare. Untuk production, branch `main
 
 Subdomain dan sertifikatnya dibuat Cloudflare sendiri saat deploy pertama.
 
+## Database dev
+
+Berlaku setelah disambungkan, statusnya di `docs/keputusan/2026-12-26-migrasi-dev-otomatis.md`. Hanya untuk `maryam-app-dev`. Production tidak pernah disambungkan dengan cara ini.
+
+Urutannya: PR hijau, merge ke `dev`, lalu Supabase memasang migrasi baru dan Edge Function yang berubah.
+
+- **Jangan memasang dengan tangan.** Tidak ada lagi migrasi, perubahan skema, atau Edge Function yang dipasang langsung ke dev, dan tabel riwayat migrasi tidak diubah. Versi di riwayat yang tidak punya berkas di `dev` menghentikan semua pemasangan berikutnya.
+- **Setelah merge, pastikan terpasang.** Baca daftar migrasi dev dan cari versinya, baru coba layarnya.
+- **Kalau gagal,** berkas itu tidak terpasang sama sekali dan yang sesudahnya ikut menunggu. Berkas yang gagal belum pernah jalan di dev, jadi boleh diperbaiki lewat PR baru. Berkas yang sudah jalan tetap tidak diedit.
+- **Tambah dulu, hapus belakangan.** Cloudflare selesai sekitar satu menit setelah merge dan tidak menunggu database. Layar baru boleh satu PR dengan migrasinya. Kalau mengubah fungsi atau kolom yang sudah dipakai layar, database harus tetap menerima aplikasi lama: masukkan PR databasenya dulu, lalu PR layarnya, dan hapus yang lama paling akhir.
+- **Satu berkas satu transaksi.** Tidak bisa memakai `create index concurrently`. Nilai enum baru ditaruh di berkas sendiri sebelum berkas yang memakainya.
+- **Migrasi yang mengubah isi tabel** dicek dulu dengan membaca data dev, karena CI hanya punya data contoh.
+- **Edge Function baru** wajib ditulis di `functions` pada `supabase/config.jsonc`, kalau tidak, ia tidak terpasang. Rahasianya tetap diisi di dashboard.
+
+### Menyambungkan
+
+Sekali saja, oleh Denny, di proyek `maryam-app-dev`.
+
+1. **Project Settings**, **Integrations**, bagian **GitHub Integration**, tekan **Authorize GitHub**, lalu **Authorize Supabase**. Kalau GitHub menanyakan repo, pilih hanya `maryam-app`.
+2. Pilih repo `deera-dev/maryam-app`.
+3. **Working directory** isi `.`
+4. **Deploy to production** menyala, dengan branch `dev`. Kata "production" di sini berarti database proyek itu sendiri, yaitu dev.
+5. **Automatic branching** mati, karena berbayar.
+6. Tekan **Enable integration**.
+
 ## Pengaturan Supabase
 
-Edge Function dan pengaturan Auth tidak ikut deploy Cloudflare. `supabase/config.jsonc` hanya berlaku untuk database lokal, jadi isian ini dipasang sendiri di dashboard tiap proyek.
+Pengaturan Auth tidak ikut deploy apa pun. Isinya di `supabase/config.jsonc` hanya berlaku untuk database lokal, jadi isian ini dipasang sendiri di dashboard tiap proyek.
 
 | Tempat | Isian |
 |---|---|
@@ -49,4 +74,4 @@ Edge Function dan pengaturan Auth tidak ikut deploy Cloudflare. `supabase/config
 | Authentication, Rate Limits | Enable IP address forwarding menyala, supaya batas masuk dihitung per orang |
 | Edge Functions, Secrets | `RESEND_API_KEY` dan `SUMMARY_TO`, untuk ringkasan error harian. Buat API key Resend terpisah untuk production |
 
-Edge Function `sign-in`, `sign-up`, `create-staff`, `set-staff-password`, `change-password`, dan `forgot-password` dipasang setelah migrasinya, dengan pemeriksaan JWT mati karena masing-masing memeriksa kunci publik atau sesi pemanggilnya sendiri. Langkah ringkasan harian ada di `docs/runbook.md`, dan dijalankan di dev maupun production.
+Di production, Edge Function `sign-in`, `sign-up`, `create-staff`, `set-staff-password`, `change-password`, `forgot-password`, dan `sign-print` dipasang setelah migrasinya, dengan pemeriksaan JWT mati karena masing-masing memeriksa kunci publik atau sesi pemanggilnya sendiri. Langkah ringkasan harian ada di `docs/runbook.md`, dan dijalankan di dev maupun production.
