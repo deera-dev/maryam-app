@@ -27,6 +27,7 @@ const recordKeys = [
   'reject_reasons',
   'product_models',
   'products',
+  'product_costs',
   'purchases',
   'sales_orders',
   'resellers',

@@ -12,6 +12,7 @@ type FinishingModelPickerProps = {
   label?: string
   picked?: readonly string[]
   stages?: FinishingStage[]
+  searchesAll?: boolean
   error?: string | undefined
   onPick: (modelId: string) => void
 }
@@ -20,7 +21,7 @@ const atFinishing: FinishingStage[] = ['at_finishing']
 
 export function FinishingModelPicker(props: FinishingModelPickerProps) {
   const { modelId = '', label = messages.cutting.code, picked, error, onPick } = props
-  const { stages = atFinishing } = props
+  const { stages = atFinishing, searchesAll = false } = props
   const client = useClient()
   const { brand } = useCurrentStaff()
   const model = useQuery({
@@ -38,7 +39,12 @@ export function FinishingModelPicker(props: FinishingModelPickerProps) {
       chosen={(modelId && model.data?.code) || null}
       error={error}
       queryKey={['finishing', 'picker', brand.id, ...stages]}
-      loadPage={(page) => listFinishingModels(client, brand.id, { ...page, stages })}
+      loadPage={(page) =>
+        listFinishingModels(client, brand.id, {
+          ...page,
+          stages: searchesAll && page.search ? [] : stages,
+        })
+      }
       picked={picked}
       onPick={({ id }) => onPick(id)}
     >

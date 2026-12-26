@@ -1,31 +1,82 @@
-import { formatNumber, formatRupiah } from '@/shared/format'
+import { Link } from '@tanstack/react-router'
+import { managesBrand, useCurrentStaff } from '@/shared/current-staff'
+import { formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
+import { formatPieces } from '@/shared/stock/stock-lines'
+import { Button } from '@/shared/ui/button'
+import { StatusBadge } from '@/shared/ui/status-badge'
 import { TotalPanel } from '@/shared/ui/total-panel'
-import type { ProductModelCost } from './model-requests'
+import { CostParts } from './cost-parts'
+import type { CostStatus, ProductCosts } from './cost-requests'
 
 const texts = messages.productModelCost
 
-export function ModelCost({ cost }: { cost: ProductModelCost }) {
-  const pieces = messages.cutting.pieces.replace('{amount}', formatNumber(cost.pieces))
-  const lines = [
-    [texts.fabric, formatRupiah(cost.fabric_cost)],
-    [texts.supply, formatRupiah(cost.supply_cost)],
-    [texts.total, formatRupiah(cost.total_cost)],
-    [messages.cutting.results, pieces],
-  ]
+export function CostStatusBadge({ status }: { status: CostStatus }) {
+  return (
+    <StatusBadge
+      status={status === 'final' ? 'done' : 'pending'}
+      label={texts.statuses[status]}
+    />
+  )
+}
+
+type ModelCostProps = { modelId: string; cost: ProductCosts }
+
+export function ModelCost({ modelId, cost }: ModelCostProps) {
+  const { brand } = useCurrentStaff()
+  const { status, pieces, passed, unit_cost, typed } = cost
+  const isFinal = status === 'final'
 
   return (
-    <div className="flex max-w-xl flex-col gap-4">
-      <TotalPanel label={texts.perPiece} total={formatRupiah(cost.unit_cost)} />
-      <dl className="panel px-4 py-2">
-        {lines.map(([label, value]) => (
-          <div key={label} className="flex flex-wrap justify-between gap-x-4 py-1">
-            <dt>{label}</dt>
-            <dd className="font-bold">{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="text-muted-foreground">{texts.missing}</p>
+    <div className="flex max-w-xl flex-col items-start gap-5">
+      <TotalPanel
+        label={texts.perPiece}
+        total={unit_cost === null ? '-' : formatRupiah(unit_cost)}
+      />
+      <div className="flex flex-col items-start gap-2">
+        <CostStatusBadge status={status} />
+        <p>
+          {isFinal
+            ? texts.dividedByPassed.replace('{amount}', formatPieces(passed))
+            : texts.dividedByCut.replace('{amount}', formatPieces(pieces))}
+        </p>
+      </div>
+      <CostParts modelId={modelId} cost={cost} />
+      {managesBrand(brand) ? (
+        <div className="flex flex-col items-start gap-2">
+          <Button asChild variant="outline">
+            <Link to="/products/$modelId/costs" params={{ modelId }}>
+              {texts.set}
+            </Link>
+          </Button>
+          {typed ? null : <p className="text-muted-foreground">{texts.nothingTyped}</p>}
+        </div>
+      ) : null}
+      <RejectedPieces cost={cost} />
     </div>
+  )
+}
+
+function RejectedPieces({ cost }: { cost: ProductCosts }) {
+  const { rejected, reject_loss, reject_reasons } = cost
+  if (rejected === 0) return null
+  return (
+    <section className="flex w-full flex-col gap-2">
+      <h2 className="title text-2xl">{texts.rejected}</h2>
+      <p>
+        {texts.rejectedPieces.replace('{amount}', formatPieces(rejected))}
+        {reject_loss === null
+          ? null
+          : ` · ${texts.rejectLossEach.replace('{amount}', formatRupiah(reject_loss))}`}
+      </p>
+      <ul aria-label={texts.rejected} className="panel px-4 py-2">
+        {reject_reasons.map(({ id, name, quantity }) => (
+          <li key={id} className="flex justify-between gap-4 py-1">
+            <span className="min-w-0 break-words">{name}</span>
+            <span className="shrink-0 font-bold">{formatPieces(quantity)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }

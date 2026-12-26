@@ -1,11 +1,12 @@
 import { X } from 'lucide-react'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
+import type { Reason } from '@/shared/reject-reasons/reason-queries'
 import { Button } from '@/shared/ui/button'
 import { FormField } from '@/shared/ui/form-field'
 import { SelectField } from '@/shared/ui/select-field'
 import type { Fault } from './inspected-pieces'
-import type { CardColor, Reason } from './inspection-requests'
+import type { CardColor } from './inspection-requests'
 
 const texts = messages.inspection
 

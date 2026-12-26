@@ -85,18 +85,6 @@ export async function archiveProductModel(
   if (error) throw error
 }
 
-export async function getProductModelCost(client: AppClient, modelId: string) {
-  const { data, error } = await client
-    .rpc('get_product_model_cost', { product_model_id: modelId })
-    .maybeSingle()
-  if (error) throw error
-  return data
-}
-
-export type ProductModelCost = NonNullable<
-  Awaited<ReturnType<typeof getProductModelCost>>
->
-
 export async function voidSupplyUsage(
   client: AppClient,
   usageId: string,

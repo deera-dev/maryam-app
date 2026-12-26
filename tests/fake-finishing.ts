@@ -1,4 +1,5 @@
 import type { StaffRole } from '@/shared/current-staff'
+import { fakeFinishingWork } from './fake-finishing-work'
 import { openStock } from './fake-stock'
 
 type Body = Record<string, unknown>
@@ -34,6 +35,7 @@ export function openFinishing(
   ]
   const state = {
     status: changes.status ?? 'sent',
+    tasks,
     received: [5, 3] as (number | null)[],
     rates: [
       {
@@ -138,6 +140,7 @@ export function openFinishing(
     'POST /rest/v1/rpc/list_product_models': () => [[model]],
     'POST /rest/v1/rpc/list_finishing_models': () => [[model]],
     'POST /rest/v1/rpc/get_finishing_model': () => [[model]],
+    ...fakeFinishingWork(),
     'POST /rest/v1/rpc/list_finishing_batches': () => [[batch()]],
     'POST /rest/v1/rpc/get_finishing_batch': () => [[batch()]],
     'POST /rest/v1/rpc/hand_over_finished_goods': () => [null, 204],

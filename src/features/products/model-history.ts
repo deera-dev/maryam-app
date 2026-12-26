@@ -3,6 +3,8 @@ import type { HistoryTables } from '@/shared/history/describe-history'
 import { messages } from '@/shared/messages'
 
 const texts = messages.productModel
+const { bases } = messages.productModelCost
+const showMoney = (value: unknown) => formatRupiah(Number(value))
 
 export const modelHistoryTables: HistoryTables = {
   product_models: {
@@ -59,6 +61,34 @@ export const modelHistoryTables: HistoryTables = {
         label: messages.purchase.quantity,
         show: (value) => formatNumber(Number(value)),
       },
+    },
+  },
+  finishing_work_logs: {
+    added: messages.finishingWork.recorded,
+    removed: messages.finishingWork.removed,
+    voided: messages.finishingWork.voided,
+    isShort: true,
+    columns: {
+      finishing_task_id: { label: messages.finishingWork.task },
+      worker_id: { label: messages.finishingWork.worker },
+      quantity: {
+        label: messages.purchase.quantity,
+        show: (value) =>
+          messages.cutting.pieces.replace('{amount}', formatNumber(Number(value))),
+      },
+    },
+  },
+  product_model_costs: {
+    added: messages.productModelCost.typed,
+    removed: messages.productModelCost.removed,
+    columns: {
+      basis: {
+        label: messages.productModelCost.basis,
+        show: (value) => (value === 'total' ? bases.total : bases.per_piece),
+      },
+      lining_cost: { label: messages.productModelCost.lining, show: showMoney },
+      embroidery_cost: { label: messages.productModelCost.embroidery, show: showMoney },
+      note: { label: messages.purchase.noteShort },
     },
   },
   fabric_usages: {

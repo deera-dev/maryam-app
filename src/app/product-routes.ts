@@ -23,7 +23,23 @@ export const productRoutes = [
   }),
   createRoute({
     getParentRoute: () => shellRoute,
+    path: '/products/costs',
+    validateSearch: readListSearch,
+    component: lazyPage(() => import('@/features/products/costs-page'), 'CostsPage'),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/products/$modelId/costs',
+    component: lazyPage(
+      () => import('@/features/products/set-costs-page'),
+      'SetCostsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
     path: '/products/$modelId',
+    validateSearch: ({ tab }: Record<string, unknown>): { tab?: 'cost' } =>
+      tab === 'cost' ? { tab } : {},
     component: lazyPage(() => import('@/features/products/product-page'), 'ProductPage'),
   }),
   createRoute({

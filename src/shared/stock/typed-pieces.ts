@@ -3,6 +3,10 @@ import { z } from 'zod'
 const typedPieces = z.record(z.string(), z.record(z.string(), z.string()))
 const wholeNumber = /^\d{1,6}$/
 
+export function countPieces(typed: string) {
+  return wholeNumber.test(typed.trim()) ? Number(typed) : Number.NaN
+}
+
 export type TypedPieces = z.infer<typeof typedPieces>
 
 export function readTypedPieces(content: string): TypedPieces {
@@ -20,7 +24,7 @@ export function filledPieces(content: string) {
       .map(([size, typed]) => ({
         group,
         size,
-        quantity: wholeNumber.test(typed.trim()) ? Number(typed) : Number.NaN,
+        quantity: countPieces(typed),
       })),
   )
 }

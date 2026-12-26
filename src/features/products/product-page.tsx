@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { useParams } from '@tanstack/react-router'
+import { useParams, useSearch } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
 import { RecordHistory } from '@/shared/history/record-history'
@@ -14,9 +14,9 @@ import { stockReaders } from '@/shared/stock/stock-roles'
 import { StatusBadge } from '@/shared/ui/status-badge'
 import { Tabs } from '@/shared/ui/tabs'
 import { CopyDetails } from './copy-details'
+import { getProductCosts } from './cost-requests'
 import { ModelCost } from './model-cost'
 import { modelHistoryTables } from './model-history'
-import { getProductModelCost } from './model-requests'
 import { ProductCut } from './product-cut'
 import { ProductFacts } from './product-facts'
 import { productReaders } from './product-roles'
@@ -37,10 +37,11 @@ export function ProductPage() {
 function OpenProduct({ modelId }: { modelId: string }) {
   const client = useClient()
   const { brand } = useCurrentStaff()
+  const { tab }: { tab?: string } = useSearch({ strict: false })
   const product = useProduct(modelId)
   const cost = useQuery({
-    queryKey: ['product_models', 'cost', modelId],
-    queryFn: () => getProductModelCost(client, modelId),
+    queryKey: ['product_costs', 'model', modelId],
+    queryFn: () => getProductCosts(client, modelId),
   })
   const back = <BackLink to="/products">{texts.title}</BackLink>
 
@@ -71,7 +72,7 @@ function OpenProduct({ modelId }: { modelId: string }) {
     {
       id: 'cost',
       label: messages.productModelCost.title,
-      content: cost.data ? <ModelCost cost={cost.data} /> : null,
+      content: cost.data ? <ModelCost modelId={modelId} cost={cost.data} /> : null,
       isShown: Boolean(cost.data),
     },
     {
@@ -87,6 +88,7 @@ function OpenProduct({ modelId }: { modelId: string }) {
       isShown: true,
     },
   ]
+  const shown = tabs.filter(({ isShown }) => isShown)
   return (
     <section className="flex flex-col gap-5 pb-6">
       <ScreenHeader title={code} isRecord back={back}>
@@ -98,7 +100,7 @@ function OpenProduct({ modelId }: { modelId: string }) {
       </ScreenHeader>
       <ProductFacts product={product.data} />
       <CopyDetails product={product.data} />
-      <Tabs tabs={tabs.filter(({ isShown }) => isShown)} />
+      <Tabs tabs={shown} first={shown.find(({ id }) => id === tab)?.id} />
     </section>
   )
 }

@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useNavigate } from '@tanstack/react-router'
+import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useState } from 'react'
 import { Controller } from 'react-hook-form'
 import { z } from 'zod'
@@ -85,6 +85,7 @@ function HandOverForm({ draftId }: { draftId: string | undefined }) {
   const locations = useStockLocations()
   const { findWarehouse, keepWarehouse } = useLikelyWarehouse()
   const [batchId] = useState(() => crypto.randomUUID())
+  const { model }: { model?: string } = useSearch({ strict: false })
 
   return (
     <DraftForm
@@ -98,7 +99,7 @@ function HandOverForm({ draftId }: { draftId: string | undefined }) {
       }}
       load={async () => ({
         location_id: await findWarehouse(),
-        pieces: '{}',
+        pieces: JSON.stringify(model ? { [model]: {} } : {}),
         note: '',
       })}
       save={async (values, draft) => {

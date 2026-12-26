@@ -3,6 +3,7 @@ import { expectToFit } from './accounts-helpers'
 import {
   addBrand,
   addCut,
+  addFinishingTasks,
   addPassedPieces,
   giveRole,
   signInAsAdmin,
@@ -92,4 +93,54 @@ test('finished goods go to the warehouse and into stock', async ({ page }, testI
   await expectToFit(page, testInfo, 'finishing-batches')
   await page.goto('/stock/movements')
   await expect(page.getByRole('list', { name: 'Keluar masuk stok' })).toContainText('+9')
+})
+
+test('finishing work is written down once and ends up in the wages', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(60_000)
+  const subdomain = addBrand()
+  addCut(subdomain)
+  addPassedPieces(subdomain)
+  addFinishingTasks(subdomain)
+  await signInAsAdmin(page, subdomain)
+
+  await page.goto('/finishing')
+  const goods = page.getByRole('list', { name: 'Di finishing' })
+  await expect(goods).toContainText('10 pcs di finishing')
+  await expectToFit(page, testInfo, 'finishing-models')
+  await goods.getByRole('link', { name: /W-001-WLF/ }).click()
+  await page.getByRole('link', { name: 'Catat pekerjaan' }).last().click()
+  await page.getByLabel('Semua dikerjakan oleh').selectOption('30 · Rina Contoh')
+  await page.getByRole('group', { name: 'Setrika' }).getByLabel('Pcs').fill('8')
+  await expectToFit(page, testInfo, 'finishing-record-work')
+  await page.getByRole('button', { name: 'Simpan' }).click()
+  await expect(page.getByText('8 dari 10')).toBeVisible()
+  await expect(page.getByText('10 dari 10')).toBeVisible()
+  await expectToFit(page, testInfo, 'finishing-model')
+
+  await page.getByRole('link', { name: 'Catat barang rusak' }).click()
+  await page.getByLabel('Warna dan ukuran').selectOption({ index: 1 })
+  await page.getByLabel('Penyebab').selectOption('Jahitan miring')
+  await expect(page.getByLabel('Kartu jahit')).toHaveValue(/.+/)
+  await expectToFit(page, testInfo, 'finishing-record-defects')
+  await page.getByRole('button', { name: 'Simpan' }).click()
+  await page.getByRole('tab', { name: 'Rusak' }).click()
+  await expect(page.getByText('Di penjahit')).toBeVisible()
+  await expectToFit(page, testInfo, 'finishing-model-defects')
+  await page.getByRole('button', { name: 'Sudah kembali' }).click()
+  await expect(page.getByText(/^Kembali|· Kembali/)).toBeVisible()
+
+  await page.goto('/finishing/defects')
+  await expect(page.getByText('Sudah kembali')).toBeVisible()
+  await expectToFit(page, testInfo, 'finishing-defects')
+  await page.goto('/finishing/work')
+  await expect(page.getByText('30 · Rina Contoh · 8 pcs')).toBeVisible()
+  await expectToFit(page, testInfo, 'finishing-work')
+  await page.goto('/finishing/workers')
+  await expect(page.getByText(/Rp\s9\.000/)).toBeVisible()
+  await expectToFit(page, testInfo, 'finishing-workers')
+  await page.goto('/payroll')
+  await expect(page.getByText('30 · Rina Contoh')).toBeVisible()
+  await expect(page.getByText(/9\.000/).first()).toBeVisible()
 })

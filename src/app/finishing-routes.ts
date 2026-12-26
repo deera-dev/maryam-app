@@ -1,10 +1,58 @@
 import { createRoute } from '@tanstack/react-router'
 import { readDraftSearch } from '@/shared/drafts/draft-search'
 import { readListSearch } from '@/shared/list/use-list-choices'
+import { readModelSearch } from '@/shared/product-models/model-search'
 import { lazyPage } from './lazy-page'
 import { shellRoute } from './shell-routes'
 
 export const finishingRoutes = [
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/finishing',
+    validateSearch: readListSearch,
+    component: lazyPage(() => import('@/features/finishing/models-page'), 'ModelsPage'),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/finishing/$modelId',
+    component: lazyPage(() => import('@/features/finishing/model-page'), 'ModelPage'),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/finishing/work',
+    validateSearch: readListSearch,
+    component: lazyPage(() => import('@/features/finishing/work-page'), 'WorkPage'),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/finishing/work/new',
+    validateSearch: readModelSearch,
+    component: lazyPage(
+      () => import('@/features/finishing/record-work-page'),
+      'RecordWorkPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/finishing/defects',
+    validateSearch: readListSearch,
+    component: lazyPage(() => import('@/features/finishing/defects-page'), 'DefectsPage'),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/finishing/defects/new',
+    validateSearch: readModelSearch,
+    component: lazyPage(
+      () => import('@/features/finishing/record-defects-page'),
+      'RecordDefectsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/finishing/workers',
+    validateSearch: readListSearch,
+    component: lazyPage(() => import('@/features/finishing/workers-page'), 'WorkersPage'),
+  }),
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/finishing/batches',
@@ -14,7 +62,7 @@ export const finishingRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
     path: '/finishing/batches/new',
-    validateSearch: readDraftSearch,
+    validateSearch: readModelSearch,
     component: lazyPage(
       () => import('@/features/finishing/hand-over-page'),
       'HandOverPage',

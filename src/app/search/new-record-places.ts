@@ -1,5 +1,6 @@
 import { advanceStaff } from '@/features/cash-advances/advance-roles'
 import { orderKeepers } from '@/features/distribution/orders/order-roles'
+import { finishingStaff } from '@/features/finishing/finishing-roles'
 import { adjustmentStaff } from '@/features/pay-adjustments/adjustment-roles'
 import { payrollReaders } from '@/features/payroll/payroll-roles'
 import { shiftingStaff } from '@/features/print-settings/printing-roles'
@@ -44,6 +45,13 @@ const places: Place[] = [
     name: messages.supplier.add,
     page: 'suppliers',
     roles: supplierRoles,
+  },
+  {
+    id: 'newFinishingDefect',
+    to: '/finishing/defects/new',
+    name: messages.finishingDefect.add,
+    page: 'finishingDefects',
+    roles: finishingStaff,
   },
   {
     id: 'newWorker',

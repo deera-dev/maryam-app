@@ -4,6 +4,49 @@ import { tableShown } from '../../../tests/table-shown'
 
 const lists: [string, string, Record<string, string>][] = [
   [
+    'Di finishing',
+    '/finishing',
+    {
+      'Datang terakhir': '24 Des 2026',
+      Datang: '20',
+      'Masih di sini': '20',
+      Diperbaiki: '0',
+      Rusak: '0',
+      'Masuk gudang': '0',
+    },
+  ],
+  [
+    'Hasil kerja',
+    '/finishing/work',
+    {
+      Pekerja: 'F1 · Ani',
+      'Tanggal dikerjakan': '24 Des 2026',
+      'Dicatat oleh': 'Rina',
+      Pcs: '5',
+      'Upah (Rp)': '2.500',
+    },
+  ],
+  [
+    'Barang rusak',
+    '/finishing/defects',
+    {
+      Penyebab: 'Jahitan lepas',
+      'Dicatat oleh': 'Rina',
+      'Tanggal ditemukan': '24 Des 2026',
+      'Kartu jahit': 'KJ-2612-0001 · Budi',
+      Pcs: '2',
+    },
+  ],
+  [
+    'Upah berjalan',
+    '/finishing/workers',
+    {
+      'Terakhir kerja': '24 Des 2026',
+      'Pcs dikerjakan': '5',
+      'Belum dibayar (Rp)': '2.500',
+    },
+  ],
+  [
     'Serah ke gudang',
     '/finishing/batches',
     {

@@ -30,7 +30,6 @@ export type InspectedLine = {
   reject_reason_id: string | null
   quantity: number
 }
-export type Reason = { id: string; name: string; is_sewing_fault: boolean }
 
 export async function getCardInspection(client: AppClient, cardId: string) {
   const { data, error } = await client.rpc('get_card_inspection', {
@@ -38,17 +37,6 @@ export async function getCardInspection(client: AppClient, cardId: string) {
   })
   if (error) throw error
   return data[0] as unknown as CardInspection
-}
-
-export async function listReasons(client: AppClient, brandId: string): Promise<Reason[]> {
-  const { data, error } = await client
-    .from('reject_reasons')
-    .select('id, name, is_sewing_fault')
-    .eq('brand_id', brandId)
-    .is('archived_at', null)
-    .order('name')
-  if (error) throw error
-  return data
 }
 
 export async function recordInspection(
