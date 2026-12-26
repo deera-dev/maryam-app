@@ -13,7 +13,7 @@ const cacheKeys: Partial<Record<ChoiceTable, string>> = {
   fabrics: 'fabrics',
 }
 
-function choicesQuery(client: AppClient, brandId: string, table: ChoiceTable) {
+export function choicesQuery(client: AppClient, brandId: string, table: ChoiceTable) {
   return queryOptions({
     queryKey: [cacheKeys[table] ?? 'names', 'choices', table, brandId],
     queryFn: async () => {

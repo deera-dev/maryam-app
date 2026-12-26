@@ -36,7 +36,7 @@ function MovementList() {
       queryKey={['stock', 'movements', brand.id]}
       loadPage={(page) => listStockMovements(client, brand.id, page)}
       empty={texts.empty}
-      table={movementTable}
+      table={movementTable(brand)}
     >
       {(movement) => <MovementRow movement={movement} />}
     </ListScreen>

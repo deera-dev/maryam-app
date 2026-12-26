@@ -2,7 +2,7 @@ begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
 \ir fixtures/finished_goods.psql
-select plan(93);
+select plan(97);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'delivery_note', 'SJ'), (tests.id('brand', 'a'), 'sales_order', 'PS');
@@ -84,6 +84,8 @@ as $$
     )
   )
 $$;
+create function tests.waiting() returns text[] language sql
+as $$ select array(select concat_ws(' ', kind, amount) from public.my_waiting_work(tests.id('brand', 'a'))) $$;
 create function tests.age_order(name text) returns void language sql security definer
 as $$
   update public.sales_orders set
@@ -202,6 +204,7 @@ select is(
     )
   ), 0::bigint, 'the order itself is left out while it is changed'
 );
+select is(tests.waiting(), '{"unsent_order 1"}', 'it waits to be sent');
 
 select lives_ok(
   $$ select tests.order_goods('one', jsonb_build_array(tests.piece('black', 4, 'color_set'), tests.piece('white', 2)), 600000) $$,
@@ -233,6 +236,7 @@ select throws_ok($$ select public.pack_sales_order(tests.id('order', 'one')) $$,
 select throws_ok($$ select tests.order_goods('one', tests.sets(1), 200000) $$, 'OR001', null, 'a packed order does not change');
 select lives_ok($$ select public.step_back_sales_order(tests.id('order', 'one')) $$, 'unless it is unpacked');
 select is(tests.found('one'), 'new partly_paid 6 600000 200000', 'and new again');
+select is(tests.waiting(), '{"unsent_order 1"}', 'still waiting');
 select throws_ok($$ select public.step_back_sales_order(tests.id('order', 'one')) $$, 'OR001', null, 'there is nothing before new');
 select public.pack_sales_order(tests.id('order', 'one'));
 
@@ -251,6 +255,7 @@ select results_eq(
      from public.get_sales_order(tests.id('order', 'one')) $$,
   $$ values (true, 'JNE', 'RESI1', true) $$, 'with a delivery note'
 );
+select is(tests.waiting(), '{}', 'nothing waits');
 select results_eq(
   $$ select source_type::text, quantity from public.list_stock_movements(tests.id('brand', 'a'), only_sources => '{sales_order}') $$,
   $$ values ('sales_order', -6) $$, 'the stock book tells why'
@@ -328,6 +333,10 @@ select is(tests.orders(payments => '{unpaid}', regions => '{medan}'), '{"Sari ne
 select is(tests.orders('w-001', sort => 'total'), '{"Sari new unpaid 4000000","Ibu Ani new paid 215000"}', 'by code and total');
 select is(
   tests.orders(sort => 'customer', after_id => tests.id('order', 'two')), '{"Sari new unpaid 4000000"}', 'page by page'
+);
+select results_eq(
+  $$ select kind::text, title, detail from public.search_everything(tests.id('brand', 'a'), 'medan') order by kind $$,
+  $$ values ('reseller', 'Sari', 'Medan'), ('sales_order', 'Sari', 'Medan') $$, 'the search finds both'
 );
 
 select tests.sign_in_as('cashier_a');

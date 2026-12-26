@@ -3,6 +3,7 @@ import { expect, it } from 'vitest'
 import { today } from '@/shared/format'
 import { watchDownloads } from '../../tests/downloaded-file'
 import { fakeMasters } from '../../tests/fake-masters'
+import { openOrders } from '../../tests/fake-orders'
 import { openProducts } from '../../tests/fake-products'
 import { openSewing } from '../../tests/fake-sewing'
 import { openApp } from '../../tests/fake-supabase'
@@ -44,7 +45,7 @@ const fabric = {
   last_price: 20_000,
 }
 
-const files: [string, () => ReturnType<typeof openMaster>, string[]][] = [
+const files: [string, () => Pick<ReturnType<typeof openMaster>, 'user'>, string[]][] = [
   [
     'pekerja',
     () =>
@@ -93,6 +94,22 @@ const files: [string, () => ReturnType<typeof openMaster>, string[]][] = [
     'ukuran',
     () => openMaster('sizes', '/settings/sizes'),
     ['Nama ukuran;Status', 'Nama contoh;Dipakai'],
+  ],
+  [
+    'pesanan',
+    () => openOrders('/orders'),
+    [
+      'Nomor pesanan;Tanggal pesanan;Jenis pesanan;Nama pembeli;Wilayah;Status;Pembayaran;Pcs;Total (Rp);Belum dibayar (Rp)',
+      'PS-2612-0001;2026-12-25;Reseller;Bu Dewi;Contoh Timur;Baru;Belum bayar;6;570000;570000',
+    ],
+  ],
+  [
+    'reseller',
+    () => openOrders('/resellers'),
+    [
+      'Nama reseller;Wilayah;Nomor HP;Status;Belum dibayar (Rp)',
+      "Bu Dewi;Contoh Timur;'0812000;Dipakai;250000",
+    ],
   ],
 ]
 

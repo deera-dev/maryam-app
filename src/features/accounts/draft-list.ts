@@ -62,6 +62,14 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
       params: { countId: countId ?? '' },
     }),
     delivery_note: (id) => ({ to: '/deliveries/new', search: { draft: id } }),
+    sales_order: (id, orderId) =>
+      orderId
+        ? { to: '/orders/$orderId/edit', params: { orderId } }
+        : { to: '/orders/new', search: { draft: id } },
+    reseller: (id, resellerId) =>
+      resellerId
+        ? { to: '/resellers/$resellerId', params: { resellerId } }
+        : { to: '/resellers/new', search: { draft: id } },
     receive_delivery: (_, deliveryId) => ({
       to: '/deliveries/$deliveryId/receive',
       params: { deliveryId: deliveryId ?? '' },

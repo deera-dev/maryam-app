@@ -39,6 +39,8 @@ export type FormName =
   | 'receive_delivery'
   | 'product_prices'
   | 'price_list'
+  | 'sales_order'
+  | 'reseller'
 export type DraftContent = Record<string, string>
 export type DraftTarget = {
   brandId: string

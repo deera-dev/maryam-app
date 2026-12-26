@@ -60,7 +60,7 @@ export function useListChoices<Sort extends string, FilterId extends string>({
   const navigate = useNavigate()
   const { q: search = '', status }: ListSearch = useSearch({ strict: false })
   const asked: Record<string, unknown> | undefined = status
-    ? { statuses: [status] }
+    ? { statuses: status.split(',') }
     : kept.filters
 
   const sort = sorts.find((option) => option === kept.sort) ?? sorts[0]

@@ -7247,6 +7247,8 @@ export type Database = {
         | 'supply'
         | 'supply_purchase'
         | 'supplier'
+        | 'sales_order'
+        | 'reseller'
         | 'delivery_note'
         | 'stock_count'
         | 'stock_opening'
@@ -7304,6 +7306,7 @@ export type Database = {
         | 'unpaid_wage'
         | 'password_request'
         | 'uncut_work_order'
+        | 'unsent_order'
       work_kind: 'sewing' | 'finishing' | 'samples'
       work_order_sort: 'uncut_first' | 'newest' | 'oldest' | 'code'
       work_order_status: 'uncut' | 'cut' | 'voided'
@@ -7519,6 +7522,8 @@ export const Constants = {
         'supply',
         'supply_purchase',
         'supplier',
+        'sales_order',
+        'reseller',
         'delivery_note',
         'stock_count',
         'stock_opening',
@@ -7579,6 +7584,7 @@ export const Constants = {
         'unpaid_wage',
         'password_request',
         'uncut_work_order',
+        'unsent_order',
       ],
       work_kind: ['sewing', 'finishing', 'samples'],
       work_order_sort: ['uncut_first', 'newest', 'oldest', 'code'],

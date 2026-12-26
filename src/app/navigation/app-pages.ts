@@ -11,13 +11,14 @@ import { fabricEditors, fabricReaders } from '@/shared/fabrics/fabric-names'
 import type { IconName } from '@/shared/icons/shapes'
 import { messages } from '@/shared/messages'
 import { cuttingRecorders } from '@/shared/product-models/model-roles'
-import { locationKeepers, stockReaders } from '@/shared/stock/stock-roles'
+import { stockReaders } from '@/shared/stock/stock-roles'
+import { distributionPages } from './distribution-pages'
 
 export type PageId = keyof typeof messages.page
 
 export type PageRoles = StaffRole[] | 'owner'
 
-type AppPage = {
+export type AppPage = {
   to: NonNullable<LinkProps['to']>
   name: string
   icon: IconName
@@ -163,18 +164,7 @@ export const appPages: Record<PageId, AppPage> = {
     icon: 'priceTag',
     roles: sewingReaders,
   },
-  deliveries: {
-    to: '/deliveries',
-    name: messages.delivery.title,
-    icon: 'receipt',
-    roles: stockReaders,
-  },
-  shipGoods: {
-    to: '/deliveries/new',
-    name: messages.delivery.send,
-    icon: 'box',
-    roles: locationKeepers,
-  },
+  ...distributionPages,
   staff: { to: '/staff', name: messages.staff.title, icon: 'people', roles: [] },
   passwordRequests: {
     to: '/staff/password-requests',

@@ -1,4 +1,5 @@
 import { advanceStaff } from '@/features/cash-advances/advance-roles'
+import { orderKeepers } from '@/features/distribution/orders/order-roles'
 import { adjustmentStaff } from '@/features/pay-adjustments/adjustment-roles'
 import { payrollReaders } from '@/features/payroll/payroll-roles'
 import { shiftingStaff } from '@/features/print-settings/printing-roles'
@@ -64,6 +65,13 @@ const places: Place[] = [
     name: messages.payAdjustment.add,
     page: 'payAdjustments',
     roles: adjustmentStaff,
+  },
+  {
+    id: 'newReseller',
+    to: '/resellers/new',
+    name: messages.reseller.add,
+    page: 'resellers',
+    roles: orderKeepers,
   },
   {
     id: 'newStockCount',

@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
 import { openDeliveries } from '../../tests/fake-deliveries'
 import { fakeMasters } from '../../tests/fake-masters'
+import { openOrders } from '../../tests/fake-orders'
 import { openPayroll } from '../../tests/fake-payroll'
 import { openSewing } from '../../tests/fake-sewing'
 import { openStock } from '../../tests/fake-stock'
@@ -103,6 +104,21 @@ const lists: [string, () => unknown, Record<string, string>][] = [
     'Surat jalan',
     () => openDeliveries('/deliveries'),
     { Tanggal: '25 Des 2026 14.20', 'Dicatat oleh': 'Rina', Pcs: '8' },
+  ],
+  [
+    'Pesanan',
+    () => openOrders('/orders'),
+    {
+      'Tanggal pesanan': '25 Des 2026',
+      Pcs: '6',
+      'Total (Rp)': '570.000',
+      'Belum dibayar (Rp)': '570.000',
+    },
+  ],
+  [
+    'Reseller',
+    () => openOrders('/resellers'),
+    { 'Nomor HP': '0812000', 'Belum dibayar (Rp)': '250.000' },
   ],
   [
     'Stok opname',

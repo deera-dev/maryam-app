@@ -22,6 +22,8 @@ const recordKeys = [
   'product_models',
   'products',
   'purchases',
+  'sales_orders',
+  'resellers',
   'stock',
   'history',
   'waiting-work',

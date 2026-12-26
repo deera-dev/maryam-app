@@ -78,14 +78,21 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
   [
     'distribution',
     {
-      shortcuts: ['Kirim barang', 'Surat jalan', 'Produk', 'Stok opname'],
+      shortcuts: [
+        'Pesanan baru',
+        'Pesanan',
+        'Kirim barang',
+        'Surat jalan',
+        'Produk',
+        'Stok opname',
+      ],
       menu: ['Produk', 'Kirim barang'],
     },
   ],
   [
     'finance',
     {
-      shortcuts: ['Bahan masuk', 'Pembelian alat', 'Supplier'],
+      shortcuts: ['Pesanan', 'Bahan masuk', 'Pembelian alat', 'Supplier'],
       menu: ['Produk', 'Bahan', 'Alat', 'Supplier', 'Jahit', 'Upah', 'Kirim barang'],
     },
   ],
@@ -103,6 +110,7 @@ it('gives an owner all ten parts and a home page without empty places', async ()
   expect(await namesIn('navigation', 'Tugas')).toEqual([
     'Produk',
     'Bayar upah',
+    'Pesanan',
     'Surat jalan',
     'Staf',
   ])
@@ -121,6 +129,8 @@ it('shows the shortcuts of every role someone has, once', async () => {
     'Surat jalan',
     'Produk',
     'Stok opname',
+    'Pesanan baru',
+    'Pesanan',
     'Kirim barang',
   ])
 })

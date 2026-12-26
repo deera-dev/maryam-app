@@ -1,6 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import { openDeliveries } from '../../../tests/fake-deliveries'
+import { openOrders } from '../../../tests/fake-orders'
 import { fakeStaffScreen } from '../../../tests/fake-staff'
 import { fakeSupabase, openApp } from '../../../tests/fake-supabase'
 
@@ -58,4 +59,14 @@ it('clears the search and what waits together when nothing matches', async () =>
   await user.click(clear)
   await waitFor(() => expect(user.history.location.search).toBe(''))
   expect(await screen.findByText('Belum ada surat jalan.')).toBeVisible()
+})
+
+it('shows both new and packed orders as waiting', async () => {
+  const { server, user } = openOrders('/', 'distribution')
+  server.state.waiting = [{ kind: 'unsent_order', amount: 2 }]
+  await user.click(await screen.findByRole('link', { name: '2 pesanan belum dikirim' }))
+  await screen.findByRole('list', { name: 'Pesanan' })
+  expect(server.lastBody('list_sales_orders')).toMatchObject({
+    only_statuses: ['new', 'packed'],
+  })
 })

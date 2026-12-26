@@ -1,10 +1,15 @@
+import { holdsRole, type StaffBrand } from '@/shared/current-staff'
 import type { RowPage } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
 import type { StockMovement } from './movement-queries'
+import { orderReaders } from './stock-roles'
 
 const texts = messages.stockMovement
 
-export function sourcePage({ source_type, source_id }: StockMovement): RowPage | null {
+export function sourcePage(
+  { source_type, source_id }: StockMovement,
+  brand: StaffBrand,
+): RowPage | null {
   if (source_type === 'opening_stock') {
     return { to: '/stock/openings/$openingId', params: { openingId: source_id } }
   }
@@ -13,6 +18,9 @@ export function sourcePage({ source_type, source_id }: StockMovement): RowPage |
   }
   if (source_type === 'delivery_note') {
     return { to: '/deliveries/$deliveryId', params: { deliveryId: source_id } }
+  }
+  if (source_type === 'sales_order' && holdsRole(brand, orderReaders)) {
+    return { to: '/orders/$orderId', params: { orderId: source_id } }
   }
   return null
 }
