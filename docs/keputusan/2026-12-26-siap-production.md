@@ -36,14 +36,14 @@ Yang belum bisa dicoba tanpa production: memasang ke Supabase prod itu sendiri, 
 
 Dev memasang migrasinya sendiri setelah merge. Production tidak pernah begitu.
 
-| | 1. Tombol di GitHub (disarankan) | 2. Dari komputer Denny |
+| | 1. Tombol di GitHub (dipilih) | 2. Dari komputer Denny |
 |---|---|---|
-| Jalannya | Denny menekan **Run workflow**. Cadangan dibuat dulu, daftar migrasi yang akan dipasang tampil, lalu berhenti sampai Denny menekan **Approve** | Denny menjalankan `scripts/production/install.sh show`, membaca daftarnya, lalu `install.sh install` |
+| Jalannya | Denny menekan **Run workflow**. Cadangan dibuat dulu, daftar migrasi yang akan dipasang tampil, lalu berhenti sampai Denny menekan **Approve** | Denny menjalankan skrip di komputernya, membaca daftarnya, lalu memasang |
 | Kunci | Satu kunci Supabase yang hanya berlaku untuk proyek production, di environment GitHub yang hanya terbuka setelah Denny menyetujui | Kunci yang sama, ditempel tiap kali dan tidak disimpan di mana pun |
 | Yang disiapkan | Sekali di GitHub, sekitar 10 menit. Sesudahnya bisa dari HP | Git, Node, dan pnpm di komputer Denny |
 | Kelemahannya | Ada kunci production di GitHub, di luar kunci cadangan yang hanya bisa membaca | Tidak bisa dari HP, dan cadangannya harus diingat sendiri |
 
-Saran: nomor 1, karena cadangan dan daftarnya tidak bisa terlewat. **Menunggu pilihan Denny.** Nomor 1 melonggarkan aturan di `CLAUDE.md` bahwa setelan production tidak dipasang di CI, jadi tombolnya baru dibuat setelah Denny memilihnya. Skrip untuk nomor 2 sudah ada, tapi belum pernah dijalankan ke Supabase prod.
+**Denny memilih nomor 1, 26 Desember 2026**, karena cadangan dan daftarnya tidak bisa terlewat. Aturan di `CLAUDE.md` bahwa setelan production tidak dipasang di CI dilonggarkan untuk satu tempat ini saja. Cara menyiapkannya di `docs/deploy.md`, **Tombol Production install**. Langkah memasangnya dicoba di setiap PR dengan database lokal (`scripts/production/try-install.sh`), tapi belum pernah ke Supabase prod.
 
 Tidak dipakai: menyambungkan branch `main` ke Supabase seperti dev, karena migrasinya jalan tanpa persetujuan. Juga tidak lewat konektor Claude, karena nomor versinya harus dibetulkan dengan tangan satu per satu.
 

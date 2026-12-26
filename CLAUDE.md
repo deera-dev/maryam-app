@@ -151,10 +151,11 @@ Sistem produksi, toko, dan keuangan gamis multi-brand. Brand pertama: Maryam. Sp
 
 ## Git dan rilis
 - Branch: `main` (production), `dev`, `feat/<name>`, `fix/<name>`, `docs/<name>`. Judul commit dan PR bahasa Inggris, isi PR bahasa Indonesia untuk Denny.
-- `dev` memakai Supabase `maryam-app-dev`, `main` memakai `maryam-app-prod`. Setelan production tidak pernah dipasang di `dev` atau CI. Merge `dev` ke `main` hanya oleh Denny.
+- `dev` memakai Supabase `maryam-app-dev`, `main` memakai `maryam-app-prod`. Setelan production tidak pernah dipasang di `dev` atau CI, kecuali kunci pemasang di environment GitHub `production` yang baru terbuka setelah Denny menekan Approve (keputusan Denny, 26 Des 2026). Merge `dev` ke `main` hanya oleh Denny.
 - Merge hanya kalau tipe, lint, tes, tes RLS, build lolos. Squash merge.
 - Rilis ke main di luar jam sibuk toko, catat di `CHANGELOG.md`.
 - Setiap PR memperbarui docs kalau alur atau tabel berubah.
 
 ## Butuh persetujuan Denny
-- Migrasi ke production, merge ke main, perubahan pengaturan akun, menyentuh data production.
+- Migrasi ke production hanya lewat tombol **Production install**. Kuncinya dimasukkan dan Approve-nya ditekan Denny sendiri, tidak pernah oleh Claude.
+- Merge ke main, perubahan pengaturan akun, menyentuh data production.

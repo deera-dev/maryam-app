@@ -72,11 +72,11 @@ Urut dari atas. Yang bertanda Denny hanya bisa atau hanya boleh dikerjakan Denny
 
 | No | Langkah | Siapa | Biaya | Cara ceknya |
 |---|---|---|---|---|
-| 1 | Pilih cara memasang migrasi dan pilihan lain di `docs/keputusan/2026-12-26-siap-production.md` | Denny | - | Pilihannya tertulis di berkas itu |
+| 1 | Siapkan tombol pemasangan di GitHub, ikuti **Tombol Production install** di bawah | Denny | Gratis | Environment `production` menampilkan namamu di **Required reviewers** |
 | 2 | Buat branch `main` dari `dev` di GitHub: **Code**, menu branch, **View all branches**, **New branch**. Branch bawaan repo tetap `dev`, karena cadangan malam jalan dari sana | Denny | Gratis | `main` muncul di daftar branch |
 | 3 | Kunci `main`: **Settings**, **Rules**, **Rulesets**, **New branch ruleset**, target `main`. Nyalakan **Restrict deletions**, **Block force pushes**, **Require a pull request before merging**, dan **Require status checks to pass** dengan `check`, `database`, `production` | Denny | Gratis selama repo publik | Push langsung ke `main` ditolak |
 | 4 | Isi pengaturan Supabase prod sesuai tabel **Pengaturan Supabase** di bawah. Jangan sambungkan GitHub di proyek ini | Denny | Gratis | Baca ulang tiap baris di dashboard |
-| 5 | Pasang migrasi dan Edge Function dengan cara yang dipilih di langkah 1 | Denny menyetujui | Gratis | Perintahnya selesai tanpa error |
+| 5 | Pasang migrasi dan Edge Function: **Actions**, **Production install**, **Run workflow**, branch `dev`. Baca daftarnya, lalu **Review deployments**, centang `production`, **Approve and deploy** | Denny | Gratis | Kedua langkahnya hijau, dan yang terakhir menulis "Installed." |
 | 6 | Isi awal brand: jalankan isi `supabase/production/first-data.sql` di SQL Editor Supabase prod. Hanya bisa sekali | Denny, atau Claude setelah iya Denny | Gratis | Dijalankan lagi, jawabannya "This database already has a company" |
 | 7 | Masih di SQL Editor: `select vault.create_secret('https://kahfzaigzhzohoruhvvy.supabase.co', 'project_url');` | Denny, atau Claude setelah iya Denny | Gratis | Baris "Alamat proyek di Vault" di langkah 11 |
 | 8 | Isi `RESEND_API_KEY` dan `SUMMARY_TO` di **Edge Functions**, **Secrets**. Pakai API key Resend baru, bukan milik dev. Untuk cetak tanpa pertanyaan izin, isi juga dua rahasia QZ Tray (`docs/runbook.md`). Kunci notifikasi HP dibuat sendiri, tidak ada yang diisi | Denny | Gratis sampai 3.000 email sebulan | `select private.request_daily_summary();`, lalu lihat jawabannya seperti di runbook |
@@ -100,6 +100,8 @@ Sampai di sini aplikasinya sudah hidup, tapi kosong. Tidak ada biaya, jadi boleh
 | 19 | Di production: isi toko, rekening dan laci kas, nama staf, tukang potong, dan harga | Denny dan om | - | Setiap toko punya laci kas, setiap staf bisa masuk |
 
 Percobaannya di dev, bukan di production, karena catatan di production tidak bisa dihapus.
+
+Setelah langkah 15, pasang yang terbaru dulu dengan **Rilis berikutnya** di bawah. Sebelum langkah 15, tombolnya hanya mau dipakai untuk pemasangan pertama, karena cadangan production belum ada.
 
 ### Bagian 3, hari dipakai
 
@@ -125,8 +127,31 @@ Pilih awal minggu yang tidak ramai, tepat setelah gajian Sabtu.
 ### Rilis berikutnya
 
 1. Semua yang akan dirilis sudah di `dev` dan sudah dicoba.
-2. Pasang migrasinya dulu ke production, dengan cadangan sebelumnya dan persetujuan Denny.
+2. Denny menekan **Production install**. Cadangan production dibuat dan dicoba pulihkan dulu, daftar yang akan dipasang tampil, lalu menunggu **Approve** Denny. Jangan bersamaan dengan **Nightly backup**.
 3. Baru Denny merge PR `dev` ke `main`. Cloudflare memasang aplikasinya sekitar satu menit kemudian, dan tidak menunggu database.
+
+### Tombol Production install
+
+Sekali saja. Hanya Denny yang memasukkan kuncinya dan menekan **Approve**, tidak pernah Claude.
+
+1. Di GitHub: **Settings**, **Environments**, **New environment**, namanya `production`.
+2. Centang **Required reviewers**, isi akun GitHub Denny. Matikan **Allow administrators to bypass configured protection rules**. Biarkan **Prevent self-review** mati, karena Denny juga yang menekan tombolnya.
+3. **Deployment branches and tags**: pilih **Selected branches and tags**, lalu tambahkan `dev`.
+4. Di Supabase: foto profil, **Account preferences**, **Access Tokens**, buat token baru yang dibatasi ke proyek `maryam-app-prod` saja. Izinnya:
+
+   | Izin | Tingkat |
+   |---|---|
+   | Database, Migrations, Edge Functions | Read and write |
+   | Project settings, Connection pooling, API keys | Read only |
+
+5. Kembali ke environment `production`, **Add environment secret**, namanya `PRODUCTION_ACCESS_TOKEN`, isinya token itu. Jangan disimpan di tempat lain.
+
+Yang dijaga tombolnya (`.github/workflows/production.yml`):
+- Hanya jalan dari `dev`, dan hanya kalau pemeriksaan `check`, `database`, dan `production` di versi itu hijau.
+- Berhenti kalau environment `production` belum punya penyetuju.
+- Yang dipasang harus sama persis dengan daftar yang disetujui. Kalau beda, tidak ada yang diubah.
+- Persetujuan yang datang lebih dari 3 jam setelah cadangannya ditolak. Tekan **Run workflow** lagi.
+- Kalau ada izin token yang kurang, langkahnya berhenti dan menyebut izinnya. Tambahkan, lalu ulangi.
 
 ## Pengaturan Supabase
 
