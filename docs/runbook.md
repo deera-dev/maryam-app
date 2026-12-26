@@ -48,6 +48,10 @@ Sekali per brand, dengan akun developer, dan di production hanya dengan persetuj
 3. Di Maryam buka `/settings/doubleco`, pilih filenya, tekan **Cek dulu**.
 4. Kalau semuanya cocok, buat cadangan, lalu tekan **Pindahkan sekarang**.
 5. Isi nomor rekening penjahit, lalu hapus file unduhannya.
+6. Unduh foto sampel WO dengan dua perintah di Terminal. Ganti `KODE_PROYEK` dengan kode proyek Doubleco, yaitu 20 huruf setelah `/project/` di alamat Supabase-nya. Urutannya jangan dibalik, supaya hanya mengunduh.
+   - `npx supabase@3.8.0 login`
+   - `npx supabase@3.8.0 storage cp -r ss:///work-order-photos ~/Downloads/foto-wo --remote=KODE_PROYEK --experimental -j 4`
+7. Di `/settings/doubleco`, bagian **Foto sampel WO lama**, pilih folder `foto-wo`, lalu tekan **Masukkan**. Yang gagal bisa diulang. Setelah semua masuk, hapus foldernya.
 
 ## Memulihkan data asli
 Hanya dengan persetujuan Denny, dan selalu ke proyek Supabase baru yang kosong, bukan menimpa yang lama.

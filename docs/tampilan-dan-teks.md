@@ -17,7 +17,7 @@ Target: staf baru bisa mencatat transaksi pertamanya tanpa diajari.
 Contoh dan hitungannya: `docs/keputusan/2026-12-26-kerja-cepat.md`.
 
 ## Navigasi
-- Menu punya sepuluh bagian: Produk, Bahan, Alat, Supplier, Potong, Jahit, Upah, Kirim barang, Staf, Pengaturan (keputusan Denny, 25 Des 2026, `docs/keputusan/2026-12-25-sepuluh-menu.md`). Setiap orang hanya melihat yang boleh dibukanya.
+- Menu punya sebelas bagian: Produk, Bahan, Alat, Supplier, Potong, Jahit, Upah, Kirim barang, Keuangan, Staf, Pengaturan (sepuluh yang pertama keputusan Denny, 25 Des 2026, `docs/keputusan/2026-12-25-sepuluh-menu.md`; Keuangan ditambahkan waktu bagiannya jadi). Setiap orang hanya melihat yang boleh dibukanya.
 - Setiap menu dan halaman utama punya satu kalimat soal fungsinya. Aksi seperti Terima bahan jadi tombol di dalam menunya, bukan menu sendiri.
 - Yang layarnya belum jadi tidak ditampilkan.
 - HP dan tablet tegak: beranda per peran berisi 2 sampai 6 pintasan besar. Bar bawah: Beranda, Cari, Menu, Akun. Cari menemukan semua data dan fitur, sampai ke halaman di dalam menu.

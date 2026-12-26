@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import type { ComponentProps, ReactNode } from 'react'
-import type { StaffRole } from '@/shared/current-staff'
+import type { PageRoles } from '@/shared/current-staff'
 import type { HistoryTables } from '@/shared/history/describe-history'
 import { RecordHistory } from '@/shared/history/record-history'
 import { LoadingPage } from '@/shared/loading'
@@ -22,12 +22,13 @@ type RecordPageProps = {
   recordId: string
   title: string
   listPage: PageLink
-  roles?: StaffRole[]
+  roles?: PageRoles
   historyTables: HistoryTables
   duplicateText: string
   load: () => Promise<{ name: string; archived_at: string | null } | null>
   archive: (archived: boolean) => Promise<unknown>
   canEdit?: boolean
+  canArchive?: boolean
   summary?: ReactNode
   leadingTabs?: RecordTabs
   extraTabs?: RecordTabs
@@ -43,7 +44,7 @@ export function RecordPage(props: RecordPageProps) {
 }
 
 function OpenRecord(props: RecordPageProps) {
-  const { table, recordId, title, listPage, canEdit = true } = props
+  const { table, recordId, title, listPage, canEdit = true, canArchive = true } = props
   const { leadingTabs = [], extraTabs = [] } = props
   const record = useQuery({ queryKey: [table, 'detail', recordId], queryFn: props.load })
   const back = <BackLink {...listPage}>{title}</BackLink>
@@ -60,11 +61,13 @@ function OpenRecord(props: RecordPageProps) {
   const content = (
     <div className="flex flex-col gap-6">
       {props.children}
-      <ArchiveButton
-        archived={archived_at !== null}
-        duplicateText={props.duplicateText}
-        change={props.archive}
-      />
+      {canArchive ? (
+        <ArchiveButton
+          archived={archived_at !== null}
+          duplicateText={props.duplicateText}
+          change={props.archive}
+        />
+      ) : null}
     </div>
   )
   const history = (

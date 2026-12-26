@@ -1,6 +1,6 @@
 import { Link, type LinkProps, useSearch } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
-import { type StaffRole, useCurrentStaff } from '@/shared/current-staff'
+import { type PageRoles, useCurrentStaff } from '@/shared/current-staff'
 import type { FormName } from '@/shared/drafts/draft-server'
 import { OtherDrafts } from '@/shared/drafts/other-drafts'
 import { ScreenMessage } from '@/shared/screen-message'
@@ -13,7 +13,7 @@ type NewRecordPageProps = {
   page: PageLink
   listPage: PageLink
   listTitle: string
-  roles?: StaffRole[]
+  roles?: PageRoles
   children: (draftId: string | undefined) => ReactNode
 }
 

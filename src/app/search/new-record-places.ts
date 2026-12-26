@@ -101,6 +101,27 @@ const places: Place[] = [
     roles: stockKeepers,
   },
   {
+    id: 'openingBalance',
+    to: '/finance/opening',
+    name: messages.openingBalance.add,
+    page: 'cash',
+    roles: 'money',
+  },
+  {
+    id: 'newCashTransfer',
+    to: '/finance/transfers/new',
+    name: messages.cashTransfer.add,
+    page: 'cashTransfers',
+    roles: 'money',
+  },
+  {
+    id: 'newCashCategory',
+    to: '/finance/categories/new',
+    name: messages.cashCategory.add,
+    page: 'cashCategories',
+    roles: 'money',
+  },
+  {
     id: 'newStaff',
     to: '/staff/new',
     name: messages.staff.create,
