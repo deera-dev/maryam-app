@@ -8,7 +8,7 @@ Jadi owner membuka satu kode dan langsung melihat HPP aslinya: tiap bagian dari 
 
 | Bagian | Sumber |
 |---|---|
-| Kain, alat, upah jahit, puring, bordir, finishing | Catatan kode itu sendiri, dibagi pcs-nya |
+| Kain, alat, upah potong, upah jahit, puring, bordir, finishing | Catatan kode itu sendiri, dibagi pcs-nya |
 | Gaji, listrik, sewa | Biaya tetap di Pengaturan, sama untuk semua kode |
 | Toko | Biaya tetap yang diisi untuk toko itu, ditambahkan jadi HPP masuk toko |
 

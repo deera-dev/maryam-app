@@ -2,19 +2,21 @@ import { formatDay, formatNumber, formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { PrintHeading } from '@/shared/print/print-heading'
 import type { PayLine } from './payroll-requests'
-import type { PayrollExtra } from './report-requests'
+import type { PayrollCut, PayrollExtra } from './report-requests'
 import { transferLabel } from './split-transfers'
 import type { LevelRow } from './week-recap'
 
 const texts = messages.payrollPrint
 const mostExtras = 7
-const taken = new Set(['deduction', 'defect'])
+const mostCuts = 9
+const taken = new Set(['deduction', 'defect', 'cutting_deduction'])
 
 type SlipPrintProps = {
   line: PayLine
   payday: string
   levels: LevelRow[]
   extras: PayrollExtra[]
+  cuts: PayrollCut[]
 }
 
 type Row = { id: string; label: string; amount: number }
@@ -25,24 +27,37 @@ function describeExtra({ kind, title }: PayrollExtra) {
 }
 
 function listExtras(extras: PayrollExtra[]): Row[] {
-  const rows = extras.map((extra) => ({
+  return extras.map((extra) => ({
     id: extra.id,
     label: describeExtra(extra),
     amount: taken.has(extra.kind) ? -extra.amount : extra.amount,
   }))
-  if (rows.length <= mostExtras) return rows
-  const rest = rows.slice(mostExtras - 1)
+}
+
+function shorten(rows: Row[], most: number): Row[] {
+  if (rows.length <= most) return rows
+  const rest = rows.slice(most - 1)
   return [
-    ...rows.slice(0, mostExtras - 1),
+    ...rows.slice(0, most - 1),
     {
-      id: 'rest',
+      id: `rest-${rest[0]?.id}`,
       label: texts.others.replace('{amount}', formatNumber(rest.length)),
       amount: rest.reduce((sum, { amount }) => sum + amount, 0),
     },
   ]
 }
 
-export function SlipPrint({ line, payday, levels, extras }: SlipPrintProps) {
+function describeCut({ code, spreads, rate, pieces, is_correction }: PayrollCut) {
+  return is_correction
+    ? `${messages.payroll.kinds.cutting_deduction}: ${code}`
+    : texts.cut
+        .replace('{code}', code)
+        .replace('{spreads}', String(spreads))
+        .replace('{pieces}', formatNumber(pieces))
+        .replace('{rate}', formatNumber(rate))
+}
+
+export function SlipPrint({ line, payday, levels, extras, cuts }: SlipPrintProps) {
   const rows: Row[] = [
     ...levels.map(({ level, pieces, wage }) => ({
       id: level,
@@ -63,7 +78,11 @@ export function SlipPrint({ line, payday, levels, extras }: SlipPrintProps) {
           },
         ]
       : []),
-    ...listExtras(extras),
+    ...shorten(
+      cuts.map((cut) => ({ id: cut.id, label: describeCut(cut), amount: cut.amount })),
+      mostCuts,
+    ),
+    ...shorten(listExtras(extras), mostExtras),
     ...(line.repayment > 0
       ? [{ id: 'repaid', label: messages.payroll.repayment, amount: -line.repayment }]
       : []),

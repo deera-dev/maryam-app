@@ -48,7 +48,7 @@ const storeCosts = z.array(
 
 type Optional =
   'unit_cost' | 'reject_loss' | 'fixed_cost' | 'production_cost' | 'cost_so_far'
-type Parsed = Record<Optional, number | null> & {
+type Parsed = Record<Optional | 'cutting_spreads' | 'cutting_rate', number | null> & {
   fixed_costs: z.infer<typeof fixedCosts>
   store_costs: z.infer<typeof storeCosts>
   finishing_tasks: z.infer<typeof doneTasks>

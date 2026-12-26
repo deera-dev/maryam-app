@@ -18,6 +18,7 @@ export function nameGaps(gaps: CostGap[]) {
 const parts = [
   { id: 'fabric', label: texts.fabric, total: (cost: ListedCost) => cost.fabric_cost },
   { id: 'supply', label: texts.supply, total: (cost: ListedCost) => cost.supply_cost },
+  { id: 'cutting', label: texts.cutting, total: (cost: ListedCost) => cost.cutting_cost },
   { id: 'sewing', label: texts.sewing, total: (cost: ListedCost) => cost.sewing_cost },
   { id: 'extra', label: texts.extra, total: (cost: ListedCost) => cost.extra_cost },
   {
@@ -44,6 +45,7 @@ export const costFile: ListFile<ListedCost> = {
         [texts.rejected, ({ rejected }) => rejected],
         [texts.fabric, ({ fabric_cost }) => fabric_cost],
         [texts.supply, ({ supply_cost }) => supply_cost],
+        [texts.cutting, ({ cutting_cost }) => cutting_cost],
         [texts.sewing, ({ sewing_cost }) => sewing_cost],
         [texts.extra, ({ extra_cost }) => extra_cost],
         [texts.finishing, ({ finishing_cost }) => finishing_cost],

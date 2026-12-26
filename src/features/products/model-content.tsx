@@ -1,7 +1,9 @@
+import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { holdsRole, managesBrand, useCurrentStaff } from '@/shared/current-staff'
-import { formatDay, formatNumber } from '@/shared/format'
+import { formatDay, formatNumber, formatRupiah } from '@/shared/format'
+import { joinFacts } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
 import { cuttingRecorders } from '@/shared/product-models/model-roles'
 import { ArchiveButton } from '@/shared/records/archive-button'
@@ -9,18 +11,38 @@ import { RecordStamps } from '@/shared/records/record-stamps'
 import { VoidRecord } from '@/shared/records/void-record'
 import { Button } from '@/shared/ui/button'
 import { ResultLines, UsageLines } from './model-lines'
-import { archiveProductModel, type ProductModel, voidCutting } from './model-requests'
+import {
+  archiveProductModel,
+  getCuttingWage,
+  type ProductModel,
+  voidCutting,
+} from './model-requests'
 import { OrderOfCut } from './order-of-cut'
 
 const texts = messages.productModel
 
+type CuttingWage = { spreads: number; rate: number | null }
+
+function describeWage({ spreads, rate }: CuttingWage) {
+  return joinFacts([
+    messages.cuttingWage.spreads.replace('{amount}', String(spreads)),
+    rate !== null &&
+      messages.productModelCost.eachIs.replace('{amount}', formatRupiah(rate)),
+  ])
+}
+
 export function ModelContent({ model }: { model: ProductModel }) {
   const client = useClient()
   const { brand } = useCurrentStaff()
+  const wage = useQuery({
+    queryKey: ['product_models', 'cutting-wage', model.id],
+    queryFn: () => getCuttingWage(client, model.id),
+  })
   const facts = [
     [messages.cutter.title, model.cutter_name],
     [messages.cutting.date, formatDay(model.cut_on)],
     [messages.cutting.mainFabric, model.main_fabric_name],
+    [messages.cuttingWage.fieldShort, wage.data && describeWage(wage.data)],
     [messages.purchase.noteShort, model.note],
   ].filter(([, value]) => value)
 

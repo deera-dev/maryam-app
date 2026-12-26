@@ -66,6 +66,13 @@ function keepMainColors({ fabrics, results }: CuttingOutput, mainFabricId: strin
   )
 }
 
+function wageOf({ spreads, own_rate }: CuttingOutput) {
+  return {
+    ...(spreads ? { spreads } : {}),
+    ...(spreads && own_rate ? { own_rate } : {}),
+  }
+}
+
 export async function recordCutting(
   client: AppClient,
   ids: { brand_id: string; product_model_id: string; work_order_id?: string },
@@ -86,6 +93,7 @@ export async function recordCutting(
     usages,
     results: keepMainColors(values, fabric_id ?? ''),
     note: values.note,
+    ...wageOf(values),
     ...draft,
   })
   if (error) throw error
@@ -98,6 +106,8 @@ const recordedRules = z.object({
   main_fabric_id: z.string(),
   cut_on: z.string(),
   note: z.string().nullable(),
+  spreads: z.number().nullable(),
+  own_rate: z.number().nullable(),
   is_voided: z.boolean(),
   is_uncolored: z.boolean(),
   usages: z.array(
@@ -142,6 +152,7 @@ export async function correctCutting(
         : values.results,
     note: values.note,
     reason: values.reason,
+    ...wageOf(values),
     ...draft,
   })
   if (error) throw error

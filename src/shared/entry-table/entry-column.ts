@@ -8,6 +8,7 @@ export type ChoiceColumn = ColumnTexts & {
   kind: 'choice'
   directory: (row: EntryRow) => Directory | undefined
   carriesDown?: boolean
+  detail?: (row: EntryRow) => string | undefined
 }
 export type NumberColumn = ColumnTexts & {
   kind: NumberKind

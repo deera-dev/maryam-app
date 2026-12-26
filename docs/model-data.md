@@ -94,7 +94,7 @@ Sisa per lot dihitung di view `private.fabric_stock` dan `private.supply_stock`.
 
 | Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
 |---|---|---|---|
-| `cutters` | `name`, `initials` (1 atau 2 huruf, unik per brand) | Semua staf brand itu | Admin dan owner |
+| `cutters` | `name`, `initials` (1 atau 2 huruf, unik per brand), `worker_id` (data pekerjanya untuk upah) | Semua staf brand itu | Admin dan owner |
 | `fiscal_periods` | `name` (tahun, misal `2027`), `starts_on`, `ends_on` (kosong selama berjalan) | Semua staf brand itu | Hanya fungsi |
 | `product_models` | `code`, `cutter_id`, `sequence_number`, `main_fabric_id`, `short_code`, `fiscal_period_id`, `cut_on`, `work_order_id`, `note`, arsip, status batal | Semua staf brand itu | `record_cutting`, `void_cutting`, arsip oleh admin dan owner |
 | `cutting_results` | `product_model_id`, `fabric_colorway_id`, `size_id`, `quantity` (pcs, 0 kalau sudah dibetulkan jadi tidak ada) | Semua staf brand itu | `record_cutting`, `correct_cutting`, `correct_sewing_card` |
@@ -160,7 +160,7 @@ Satu baris belanja (`line_number`) bisa berisi banyak barang: satu seri disimpan
 
 | Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
 |---|---|---|---|
-| `workers` | `code` (unik di antara yang tidak diarsip), `name`, `phone`, `note`, `does_sewing`, `does_finishing`, `makes_samples` | Jahit, keuangan, admin, owner | `save_worker`, `set_worker_archived`: jahit, admin, owner |
+| `workers` | `code` (unik di antara yang tidak diarsip), `name`, `phone`, `note`, `does_sewing`, `does_finishing`, `does_cutting`, `makes_samples` | Jahit, keuangan, admin, owner | `save_worker`, `set_worker_archived`: jahit, admin, owner |
 | `finishing_tasks` | `name` (unik di antara yang tidak diarsip), `sort_order` | Semua staf brand | `save_finishing_task`, `order_finishing_tasks`: admin, owner |
 | `finishing_rates` | `finishing_task_id`, `product_model_id` (kosong = umum), `amount` (kosong di model = ikut umum lagi), `effective_from` | Finishing, jahit, keuangan, admin, owner | `save_finishing_rates`, `cancel_finishing_rate`: admin, owner |
 | `finishing_work_logs` | `product_model_id`, `finishing_task_id`, `worker_id`, `quantity`, `rate`, `wage_payment_id` | Finishing, jahit, keuangan, admin, owner | `record_finishing_work`, `void_finishing_work`: finishing, admin, owner |
@@ -184,7 +184,10 @@ Aturannya di `docs/keputusan/2026-12-25-pekerja-borongan.md` dan `docs/keputusan
 | `inspections` | `sewing_card_id`, `round`, `inspected_on`, `note` | Jahit, keuangan, admin, owner | `record_inspection`, `void_inspection`: jahit, admin, owner |
 | `inspection_items` | `inspection_id`, `sewing_card_item_id`, `outcome` (`passed`, `repair`, `rejected`), `reject_reason_id`, `quantity` | Jahit, keuangan, admin, owner | `record_inspection` |
 | `deduction_proposals` | `inspection_id`, `worker_id`, `quantity`, `amount`, `decision` (`pending`, `deduct`, `waive`) | Jahit, keuangan, admin, owner | `record_inspection`, `decide_deduction`: owner |
-| `wage_payments` | `worker_id`, `pays_on` (Sabtu), `document_number`, `sewing_wage`, `additions`, `deductions`, `repayment`, `new_advances`, `transfer_amount` (dihitung database), `balance_after`, rekening saat itu, `paid_on`, `cash_account_id` | Jahit, keuangan, admin, owner | `close_payroll`, `void_wage_payment`: jahit, admin, owner. `pay_wages`, `undo_wage_paid`: juga keuangan |
+| `wage_payments` | `worker_id`, `pays_on` (Sabtu), `document_number`, `sewing_wage`, `finishing_wage`, `cutting_wage`, `additions`, `deductions`, `repayment`, `new_advances`, `transfer_amount` (dihitung database), `balance_after`, rekening saat itu, `paid_on`, `cash_account_id` | Jahit, keuangan, admin, owner | `close_payroll`, `void_wage_payment`: jahit, admin, owner. `pay_wages`, `undo_wage_paid`: juga keuangan |
+| `cutting_rates` | `spreads`, `amount`, `effective_from` | Cutting, jahit, keuangan, admin, owner | `save_cutting_rates`, `cancel_cutting_rates`: admin, owner |
+| `cutting_wages` | `product_model_id`, `spreads`, `rate` (kosong kalau tarifnya belum ada), `has_own_rate` | Sama | `record_cutting`, `correct_cutting`, `set_cutting_spreads` |
+| `cutting_wage_payments` | `wage_payment_id`, `product_model_id`, `spreads`, `rate`, `pieces`, `amount`, `is_correction` | Jahit, keuangan, admin, owner | `close_payroll`, `void_wage_payment` |
 | `cash_advance_movements` | `worker_id`, `kind` (`opening`, `advance`, `repayment`, `write_off`), `amount`, `occurred_on`, `cash_account_id` atau `wage_payment_id` | Jahit, keuangan, admin, owner | `record_cash_advance`, `void_cash_advance`: jahit, admin, owner (`opening` dan `write_off` hanya owner) |
 | `pay_adjustments` | `worker_id`, `direction` (`addition`, `deduction`), `amount`, `reason`, `wage_payment_id` | Jahit, keuangan, admin, owner | `record_pay_adjustment`, `void_pay_adjustment` |
 | `planned_repayments` | `worker_id`, `pays_on`, `amount` (potongan kasbon yang sudah dipilih sebelum minggunya dikunci), `exceeds_wage` (dikonfirmasi lebih dari upahnya) | Jahit, keuangan, admin, owner | `plan_repayment`: jahit, admin, owner |

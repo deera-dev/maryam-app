@@ -3,6 +3,7 @@ import { holdsRole, managesBrand, type StaffBrand } from '@/shared/current-staff
 import { formatRupiah } from '@/shared/format'
 import { joinFacts } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
+import { cutReaders, cuttingRecorders } from '@/shared/product-models/model-roles'
 import { formatPieces } from '@/shared/stock/stock-lines'
 import type { CostGap, ProductCosts } from './cost-requests'
 import { finishingReaders, sewingReaders } from './cost-roles'
@@ -35,6 +36,26 @@ function describeTasks({ finishing_tasks }: ProductCosts) {
     .join(' · ')
 }
 
+function cuttingSource(
+  { cutting_spreads, cutting_rate }: ProductCosts,
+  modelId: string,
+  brand: StaffBrand,
+): Source | false {
+  if (cutting_spreads === null) {
+    return holdsRole(brand, cuttingRecorders) && { to: '/cutting/spreads' }
+  }
+  if (cutting_rate === null) {
+    return managesBrand(brand) && { to: '/settings/cutting-rates' }
+  }
+  return (
+    holdsRole(brand, cutReaders) && {
+      to: '/products/$modelId',
+      params: { modelId },
+      search: { tab: 'cut' },
+    }
+  )
+}
+
 function recordedParts(cost: ProductCosts, modelId: string, brand: StaffBrand): Part[] {
   const params = { modelId }
   return [
@@ -45,6 +66,16 @@ function recordedParts(cost: ProductCosts, modelId: string, brand: StaffBrand): 
       total: cost.supply_cost,
       gap: 'supply',
       source: managesBrand(brand) && { to: '/supplies/use', search: { model: modelId } },
+    },
+    {
+      id: 'cutting',
+      name: texts.cutting,
+      total: cost.cutting_cost,
+      gap: 'cutting',
+      detail: cost.cutting_spreads
+        ? messages.cuttingWage.spreads.replace('{amount}', String(cost.cutting_spreads))
+        : '',
+      source: cuttingSource(cost, modelId, brand),
     },
     {
       id: 'sewing',

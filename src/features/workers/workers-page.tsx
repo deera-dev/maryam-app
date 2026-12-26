@@ -12,7 +12,7 @@ import { Button } from '@/shared/ui/button'
 import { workerFileRows } from './worker-file'
 import { listWorkers } from './worker-requests'
 import { workerEditors, workerReaders } from './worker-roles'
-import { workerTable } from './worker-table'
+import { describeKinds, workerTable } from './worker-table'
 
 const texts = messages.worker
 
@@ -63,12 +63,7 @@ export function WorkersPage() {
           >
             <RecordRow
               name={row.name}
-              detail={[
-                texts.codeIs.replace('{code}', row.code),
-                row.does_sewing && texts.kinds.sewing,
-                row.does_finishing && texts.kinds.finishing,
-                row.makes_samples && texts.kinds.samples,
-              ]
+              detail={[texts.codeIs.replace('{code}', row.code), describeKinds(row)]
                 .filter(Boolean)
                 .join(' · ')}
               archived={row.archived_at !== null}

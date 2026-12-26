@@ -65,6 +65,12 @@ export const settingsPlaces: SettingsPlace[] = [
     about: about.finishingTasks,
   },
   {
+    id: 'cuttingRates',
+    to: '/settings/cutting-rates',
+    name: messages.cuttingRate.title,
+    about: about.cuttingRates,
+  },
+  {
     id: 'finishingRates',
     to: '/settings/finishing-rates',
     name: messages.finishingRate.title,

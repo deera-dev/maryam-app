@@ -242,7 +242,7 @@ select results_eq(
 select lives_ok($$
   select public.correct_doubleco_advance(tests.movement('advance'), 70000, tests.today(), 'Example', null, 'Example')
 $$, 'an advance is corrected');
-select is(tests.advances(), 'Budi 0 0 0, Sari 70000 0 70000', 'only the new amount is owed');
+select is(tests.advances(), 'Budi 0 0 0, Rudi 0 0 0, Sari 70000 0 70000, Slamet 0 0 0, Wawan 0 0 0', 'only the new amount is owed');
 select is(
   (select sum((item ->> 'amount')::bigint) filter (where item ->> 'kind' = 'card')
     from jsonb_array_elements(public.list_doubleco_pay_items(tests.id('brand', 'a'), tests.payday())) as item),

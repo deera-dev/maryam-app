@@ -84,6 +84,7 @@ test('a store without a bank account says where to choose one', async ({
   await page.getByLabel('Rekening QRIS').selectOption('Rekening contoh')
   await expectToFit(page, testInfo, 'store-accounts')
   await page.getByRole('button', { name: 'Simpan' }).click()
+  await expect(page.getByText('Tersimpan')).toBeVisible()
   await page.reload()
   await page.getByRole('tab', { name: 'Pembayaran' }).click()
   await expect(page.getByLabel('Rekening QRIS')).not.toHaveValue('')

@@ -38,6 +38,12 @@ const places: Record<string, Place> = {
   product_model_costs: ofParent('product'),
   product_model_wages: ofParent('product'),
   cutting_results: ofParent('product'),
+  cutting_wages: ofParent('product'),
+  cutting_wage_payments: ofParent('product'),
+  cutting_rates: {
+    title: messages.cuttingRate.title,
+    page: { to: '/settings/cutting-rates' },
+  },
   fabric_usages: ofParent('product'),
   supply_usages: ofParent('product'),
   finishing_work_logs: ofParent('product'),

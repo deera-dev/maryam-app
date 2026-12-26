@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { mostSpreads } from '@/shared/cutting-rates'
 import { requiredChoice } from '@/shared/form-rules'
 import { today } from '@/shared/format'
 import { messages } from '@/shared/messages'
@@ -29,6 +30,12 @@ export function filledPieces(content: string) {
   )
 }
 
+export function countedPieces(content: string) {
+  return filledPieces(content).reduce((sum, { quantity }) => sum + (quantity || 0), 0)
+}
+
+const highestRate = 10_000_000
+
 export const cuttingRules = z.object({
   cutter_id: requiredChoice,
   cut_on: z.string().refine((day) => day !== '' && day <= today(), texts.checkDate),
@@ -52,6 +59,19 @@ export const cuttingRules = z.object({
     .transform(filledPieces)
     .refine((pieces) => pieces.length > 0, texts.checkResults)
     .refine((pieces) => pieces.every(({ quantity }) => quantity > 0), texts.checkPieces),
+  spreads: z
+    .string()
+    .trim()
+    .refine(
+      (typed) =>
+        typed === '' || (wholeNumber.test(typed) && +typed >= 1 && +typed <= mostSpreads),
+      messages.cuttingWage.checkSpreads,
+    )
+    .transform((typed) => (typed ? Number(typed) : null)),
+  own_rate: z
+    .string()
+    .refine((typed) => Number(typed) <= highestRate, messages.wageRate.checkAmount)
+    .transform((typed) => Number(typed) || null),
   note: z.string().trim().max(500, messages.check.tooLong),
   reason: z.string().trim().max(500, messages.check.tooLong),
 })

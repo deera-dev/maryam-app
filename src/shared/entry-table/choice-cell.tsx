@@ -17,6 +17,7 @@ export function ChoiceCell(props: ChoiceCellProps) {
   const [active, setActive] = useState(-1)
   const text = row[column.id] ?? ''
   const directory = column.directory(row)
+  const detail = column.detail?.(row)
   const found = isOpen ? (directory?.search(text) ?? []) : []
   const shown = found.length === 1 && found[0]?.label === text ? [] : found
 
@@ -76,7 +77,11 @@ export function ChoiceCell(props: ChoiceCellProps) {
         aria-autocomplete="list"
         aria-activedescendant={active >= 0 ? `${id}-${active}` : undefined}
         aria-invalid={problem !== undefined && !isOpen}
-        aria-describedby={problem && !isOpen ? `${id}-note` : undefined}
+        aria-describedby={
+          [detail && `${id}-detail`, problem && !isOpen && `${id}-note`]
+            .filter(Boolean)
+            .join(' ') || undefined
+        }
         data-column={column.id}
         autoComplete="off"
         autoCapitalize="none"
@@ -94,6 +99,14 @@ export function ChoiceCell(props: ChoiceCellProps) {
         onPaste={onPaste}
         onKeyDown={press}
       />
+      {detail ? (
+        <p
+          id={`${id}-detail`}
+          className="pb-2 text-muted-foreground leading-snug xl:px-3"
+        >
+          {detail}
+        </p>
+      ) : null}
       <ChoiceList
         id={id}
         label={column.label}

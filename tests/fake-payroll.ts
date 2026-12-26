@@ -1,6 +1,6 @@
 import type { StaffRole } from '@/shared/current-staff'
 import { fakeMasters } from './fake-masters'
-import { fakePayItems } from './fake-pay-items'
+import { fakeCutItems, fakePayItems, fakeSlipCuts } from './fake-pay-items'
 import { fakeReports } from './fake-reports'
 import { openApp } from './fake-supabase'
 
@@ -12,6 +12,8 @@ const amounts = {
   sewing_wage: 30_000,
   finishing_wage: 0,
   finishing_pieces: 0,
+  cutting_wage: 0,
+  cutting_pieces: 0,
   additions: 3000,
   deductions: 1000,
   waiting_deductions: 0,
@@ -35,6 +37,8 @@ export function openPayroll(path: string, role: StaffRole = 'sewing', isOwner = 
     movedTo: null as string | null,
     movementVoided: false,
     finishing: 0,
+    cuts: false,
+    unpriced: 0,
   }
   const line = () => ({
     ...amounts,
@@ -49,8 +53,10 @@ export function openPayroll(path: string, role: StaffRole = 'sewing', isOwner = 
     repayment: state.repayment,
     finishing_wage: state.finishing * 500,
     finishing_pieces: state.finishing,
+    ...(state.cuts ? { cutting_wage: 900_000, cutting_pieces: 200 } : {}),
     balance_after: state.owed - state.repayment,
-    transfer_amount: 37_000 + state.finishing * 500 - state.repayment,
+    transfer_amount:
+      37_000 + state.finishing * 500 + (state.cuts ? 900_000 : 0) - state.repayment,
     paid_on: state.status === 'paid' ? '2026-12-25' : null,
   })
   const slip = () => ({
@@ -83,8 +89,14 @@ export function openPayroll(path: string, role: StaffRole = 'sewing', isOwner = 
       const isFound = 'sari'.includes(String(search).toLowerCase())
       return [state.status !== 'voided' && isShown && isFound ? [line()] : []]
     },
-    'POST /rest/v1/rpc/list_pay_items': () => [fakePayItems(state.finishing)],
+    'POST /rest/v1/rpc/list_pay_items': () => [
+      [...fakePayItems(state.finishing), ...(state.cuts ? fakeCutItems : [])],
+    ],
     ...fakeReports(() => (state.status === 'open' ? null : 'slip')),
+    'POST /rest/v1/rpc/list_payroll_cuts': () => [state.cuts ? fakeSlipCuts : []],
+    'POST /rest/v1/rpc/count_unpriced_cuts': () => [
+      { without_spreads: state.unpriced, without_rate: 0 },
+    ],
     'POST /rest/v1/rpc/plan_repayment': ({ amount }: Body) =>
       become({ repayment: Number(amount) })(),
     'POST /rest/v1/rpc/move_cards_to_payday': ({ pays_on }: Body) =>

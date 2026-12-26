@@ -31,17 +31,22 @@ export function payLineTable(payday: string): ListTable<PayLine, PayrollSort> {
         id: 'pieces',
         label: texts.pieces,
         sort: 'pieces',
-        amount: ({ pieces }) => pieces,
+        amount: ({ pieces, cutting_pieces }) => pieces || cutting_pieces,
       },
       {
         id: 'wage',
         label: rupiah(texts.sewingWage),
-        amount: ({ sewing_wage }) => sewing_wage,
+        amount: ({ sewing_wage }) => sewing_wage || null,
       },
       {
         id: 'finishing-wage',
         label: rupiah(texts.finishingWage),
         amount: ({ finishing_wage }) => finishing_wage || null,
+      },
+      {
+        id: 'cutting-wage',
+        label: rupiah(texts.cuttingWage),
+        amount: ({ cutting_wage }) => cutting_wage || null,
       },
       {
         id: 'additions',

@@ -46,6 +46,8 @@ export type FormName =
   | 'receive_delivery'
   | 'finishing_task'
   | 'finishing_rates'
+  | 'cutting_rates'
+  | 'cutting_spreads'
   | 'finishing_model_rates'
   | 'finishing_work'
   | 'finishing_defects'

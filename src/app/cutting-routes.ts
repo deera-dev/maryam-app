@@ -34,4 +34,21 @@ export const cuttingRoutes = [
       'RecordCuttingPage',
     ),
   }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/cutting/spreads',
+    validateSearch: readDraftSearch,
+    component: lazyPage(
+      () => import('@/features/cutting-wages/spreads-page'),
+      'SpreadsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/settings/cutting-rates',
+    component: lazyPage(
+      () => import('@/features/cutting-wages/cutting-rates-page'),
+      'CuttingRatesPage',
+    ),
+  }),
 ] as const

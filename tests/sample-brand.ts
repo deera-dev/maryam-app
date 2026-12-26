@@ -105,7 +105,7 @@ export function addHandedInCard(subdomain: string) {
       from public.product_models as models
       join public.brands on brands.id = models.brand_id and brands.subdomain = '${subdomain}'
       join public.cutting_results as results on results.product_model_id = models.id
-      join public.workers on workers.brand_id = models.brand_id
+      join public.workers on workers.brand_id = models.brand_id and workers.does_sewing
       limit 1
     ), wages as (
       insert into public.product_model_wages (brand_id, product_model_id, level)

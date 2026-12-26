@@ -12,7 +12,7 @@ values (
 );
 insert into public.supply_lots (brand_id, purchase_id, supply_id, quantity, total_price)
 values (tests.id('brand', 'a'), tests.id('purchase', 'button'), tests.id('supply', 'button'), 200, 20000);
-select plan(46);
+select plan(47);
 
 create function tests.costs() returns text language sql
 as $$
@@ -60,7 +60,7 @@ grant execute on all functions in schema tests to authenticated;
 
 select tests.sign_in_as('owner');
 select is(
-  tests.costs(), 'provisional 14000 + so far 14000 complete {supply,finishing,fixed_cost}',
+  tests.costs(), 'provisional 14000 + so far 14000 complete {supply,cutting,finishing,fixed_cost}',
   'without costs per piece the cost of production stays open'
 );
 select is_empty($$ select id from public.get_fixed_costs(tests.id('brand', 'a')) $$, 'nothing is in use yet');
@@ -86,7 +86,7 @@ select lives_ok($$ select tests.save_costs(10, jsonb_build_array(
   tests.each('Porter', 300, 'a')
 )) $$, 'an owner saves them');
 select is(
-  tests.costs(), 'provisional 14000 + 4700 so far 18700 complete {supply,finishing}',
+  tests.costs(), 'provisional 14000 + 4700 so far 18700 complete {supply,cutting,finishing}',
   'what is known so far is what was recorded plus the fixed costs'
 );
 select is(tests.stores(), 'Store a', 'a store gives no cost while something is missing');
@@ -98,7 +98,7 @@ select results_eq(
 select results_eq(
   $$ select unit_cost, fixed_cost, cost_so_far, production_cost, gaps::text, store_costs -> 0 ->> 'unit_cost'
      from public.list_product_costs(tests.id('brand', 'a')) $$,
-  $$ values (14000::bigint, 4700::bigint, 18700::bigint, null::bigint, '{supply,finishing}', null) $$, 'the list says the same'
+  $$ values (14000::bigint, 4700::bigint, 18700::bigint, null::bigint, '{supply,cutting,finishing}', null) $$, 'the list says the same'
 );
 select is_empty(
   $$ select id from public.list_product_costs(tests.id('brand', 'a'), only_complete => true) $$, 'and finds what is incomplete'
@@ -111,7 +111,7 @@ select lives_ok(
   $$ select tests.save_costs(-1, jsonb_build_array(tests.each('Power', 9000))) $$, 'a change may start tomorrow'
 );
 select is(
-  tests.costs(), 'provisional 14000 + 4700 so far 18700 complete {supply,finishing}',
+  tests.costs(), 'provisional 14000 + 4700 so far 18700 complete {supply,cutting,finishing}',
   'and leaves what was cut before as it was'
 );
 select is(
@@ -127,7 +127,7 @@ select is(tests.sheets(search => 'porter'), array['10 current 4700 2300 Power, S
 
 select lives_ok($$ select tests.save_costs(10, jsonb_build_array(tests.each('Power', 2000))) $$, 'the same day again');
 select is(
-  tests.costs(), 'provisional 14000 + 2000 so far 16000 complete {supply,finishing}', 'replaces what was there'
+  tests.costs(), 'provisional 14000 + 2000 so far 16000 complete {supply,cutting,finishing}', 'replaces what was there'
 );
 select is(
   tests.sheets('{replaced}'), array['10 replaced 4700 2300 Power, Salaries, Rent, Porter'], 'and keeps it to look back at'
@@ -136,14 +136,14 @@ select is(
 select tests.finish_everything();
 select tests.sign_in_as('owner');
 select is(
-  tests.costs(), 'final 14500 + 2000 so far 16500 complete {supply}', 'a finished model keeps the amounts of its cutting day'
+  tests.costs(), 'final 14500 + 2000 so far 16500 complete {supply,cutting}', 'a finished model keeps the amounts of its cutting day'
 );
 select throws_ok(
   $$ select tests.save_costs(0, jsonb_build_array(tests.each('Power', 5000))) $$, 'PS003', null,
   'a finished model never changes without a word'
 );
 select is(
-  tests.costs(), 'final 14500 + 2000 so far 16500 complete {supply}', 'so nothing changed'
+  tests.costs(), 'final 14500 + 2000 so far 16500 complete {supply,cutting}', 'so nothing changed'
 );
 select lives_ok(
   $$ select tests.save_costs(-1, jsonb_build_array(tests.each('Power', 5000))) $$, 'what is cut later needs no such word'
@@ -151,7 +151,7 @@ select lives_ok(
 select lives_ok(
   $$ select tests.save_costs(0, jsonb_build_array(tests.each('Power', 5000)), is_confirmed => true) $$, 'the owner may say so'
 );
-select is(tests.costs(), 'final 14500 + 5000 so far 19500 complete {supply}', 'then it is counted again');
+select is(tests.costs(), 'final 14500 + 5000 so far 19500 complete {supply,cutting}', 'then it is counted again');
 select throws_ok(
   $$ select public.void_fixed_cost_sheet((select id from public.get_fixed_costs(tests.id('brand', 'a'))), ' ') $$,
   'PC003', null, 'taking costs back needs a reason'
@@ -160,13 +160,18 @@ select lives_ok(
   $$ select public.void_fixed_cost_sheet((select id from public.get_fixed_costs(tests.id('brand', 'a'))), 'Typed wrong') $$,
   'with one it works'
 );
-select is(tests.costs(), 'final 14500 + 2000 so far 16500 complete {supply}', 'and the earlier costs count again');
+select is(tests.costs(), 'final 14500 + 2000 so far 16500 complete {supply,cutting}', 'and the earlier costs count again');
 select lives_ok(
   $$ select public.record_supply_usages(tests.id('brand', 'a'), tests.id('model', 'one'), tests.today(), jsonb_build_array(
     jsonb_build_object('id', tests.id('usage', 'button'), 'supply_id', tests.id('supply', 'button'), 'quantity', 100)
   )) $$, 'the buttons of the model are recorded last'
 );
-select is(tests.costs(), 'final 15000 + 2000 so far 17000 complete 17000 {}', 'only then the cost of production is complete');
+select is(tests.costs(), 'final 15000 + 2000 so far 17000 complete {cutting}', 'the cutting is still missing');
+select public.save_cutting_rates(tests.id('brand', 'a'), tests.today(), '[{"spreads": 2, "amount": 400}]');
+select public.set_cutting_spreads(tests.id('brand', 'a'), jsonb_build_array(
+  jsonb_build_object('product_model_id', tests.id('model', 'one'), 'spreads', 2)
+));
+select is(tests.costs(), 'final 15400 + 2000 so far 17400 complete 17400 {}', 'only then the cost of production is complete');
 select isnt_empty(
   $$ select id from public.list_product_costs(tests.id('brand', 'a'), only_complete => true) $$, 'and the list finds it'
 );

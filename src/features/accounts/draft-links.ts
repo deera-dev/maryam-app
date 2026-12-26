@@ -81,6 +81,8 @@ export const draftLinks: Record<
     taskId
       ? { to: '/settings/finishing-tasks/$taskId', params: { taskId } }
       : { to: '/settings/finishing-tasks/new', search: { draft: id } },
+  cutting_rates: () => ({ to: '/settings/cutting-rates' }),
+  cutting_spreads: (id) => ({ to: '/cutting/spreads', search: { draft: id } }),
   finishing_rates: () => ({ to: '/settings/finishing-rates' }),
   finishing_model_rates: () => ({ to: '/settings/finishing-rates' }),
   finishing_work: (id) => ({ to: '/finishing/work/new', search: { draft: id } }),

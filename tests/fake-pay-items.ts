@@ -1,3 +1,30 @@
+const cuts = [
+  { code: 'W-003-WLF', spreads: 2, rate: 4000 },
+  { code: 'W-004-WLF', spreads: 3, rate: 5000 },
+]
+
+export const fakeCutItems = cuts.map(({ code, spreads, rate }) => ({
+  kind: 'cutting',
+  id: code,
+  day: '2026-12-24',
+  title: code,
+  detail: String(spreads),
+  quantity: 100,
+  unit_wage: rate,
+  amount: rate * 100,
+  fits: true,
+}))
+
+export const fakeSlipCuts = cuts.map((cut) => ({
+  ...cut,
+  id: cut.code,
+  wage_payment_id: 'slip',
+  cut_on: '2026-12-24',
+  pieces: 100,
+  amount: cut.rate * 100,
+  is_correction: false,
+}))
+
 export function fakePayItems(finishing: number) {
   return [
     {

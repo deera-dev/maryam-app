@@ -1,6 +1,7 @@
 import { settingsHistoryTables } from '@/features/brand-settings/settings-history'
 import { customerHistory } from '@/features/customers/customer-history'
 import { cutterHistoryTables } from '@/features/cutting/cutter-history'
+import { cuttingRateHistory } from '@/features/cutting-wages/rate-history'
 import { deliveryHistory } from '@/features/distribution/delivery-history'
 import { orderHistory } from '@/features/distribution/orders/order-history'
 import { resellerHistory } from '@/features/distribution/resellers/reseller-history'
@@ -37,6 +38,7 @@ export const allHistoryTables: HistoryTables = {
   ...settingsHistoryTables,
   ...customerHistory,
   ...cutterHistoryTables,
+  ...cuttingRateHistory,
   ...deliveryHistory,
   ...orderHistory,
   ...orderReturnHistory,

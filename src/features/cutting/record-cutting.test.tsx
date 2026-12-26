@@ -38,6 +38,12 @@ it('records a cut from the oldest lots, with its pieces per color and size', asy
   await user.type(black.getByLabelText('Jumbo'), '3')
   expect(results.getByText('10 pcs')).toBeVisible()
   expect(await screen.findByText('W-001-WOL')).toBeVisible()
+  const spreads = screen.getByLabelText('Jumlah gelaran (boleh menyusul)')
+  await user.type(spreads, '4')
+  expect(spreads).toHaveAccessibleDescription(/^Tarif 4x gelaran belum ada/)
+  await user.clear(spreads)
+  await user.type(spreads, '2')
+  expect(spreads).toHaveAccessibleDescription('Upah potong Rp 4.000 × 10 pcs = Rp 40.000')
   await user.click(screen.getByRole('button', { name: 'Simpan' }))
 
   await waitFor(() =>
@@ -46,6 +52,7 @@ it('records a cut from the oldest lots, with its pieces per color and size', asy
       cut_on: today(),
       main_fabric_id: 'wolfis',
       short_code: 'WOL',
+      spreads: 2,
       usages: [
         { colorway_id: 'wolfis-1', unit: 'yard', quantity: 14 },
         { colorway_id: 'puring-2', unit: 'yard', quantity: 3 },

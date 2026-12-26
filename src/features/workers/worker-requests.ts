@@ -28,7 +28,7 @@ export async function getWorker(client: AppClient, workerId: string) {
   const { data, error } = await client
     .from('workers')
     .select(
-      `id, code, name, phone, note, does_sewing, does_finishing, makes_samples, archived_at,
+      `id, code, name, phone, note, does_sewing, does_finishing, makes_samples, does_cutting, archived_at,
       worker_payment_accounts (kind, provider, account_number, account_holder)`,
     )
     .eq('id', workerId)
@@ -69,6 +69,7 @@ export async function saveWorker(
     does_sewing: kinds.includes('sewing'),
     does_finishing: kinds.includes('finishing'),
     makes_samples: kinds.includes('samples'),
+    does_cutting: kinds.includes('cutting'),
     ...accountOf(values),
   })
   if (error) throw error

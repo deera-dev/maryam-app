@@ -6,6 +6,7 @@ import { DraftForm } from '@/shared/drafts/draft-form'
 import { requiredText } from '@/shared/form-rules'
 import { messages } from '@/shared/messages'
 import { FormField } from '@/shared/ui/form-field'
+import { CutterAccount } from './cutter-account'
 import { getCutter, saveCutter, suggestInitials } from './cutter-requests'
 
 const texts = messages.cutter
@@ -60,7 +61,12 @@ export function CutterForm({ cutterId, draftId, onSaved }: CutterFormProps) {
       }
       onSaved={onSaved}
     >
-      {(form) => <CutterFields form={form} />}
+      {(form) => (
+        <>
+          <CutterFields form={form} />
+          {cutterId ? <CutterAccount cutterId={cutterId} /> : null}
+        </>
+      )}
     </DraftForm>
   )
 }

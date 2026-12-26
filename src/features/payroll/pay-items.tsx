@@ -5,10 +5,11 @@ import { RowSkeleton } from '@/shared/list/row-skeleton'
 import { messages } from '@/shared/messages'
 import { cardClasses, cardListClasses, rowClasses } from '@/shared/records/record-row'
 import { RetryMessage } from '@/shared/retry-message'
-import type { PayItem } from './payroll-requests'
+import type { PayItem, PayItemKind } from './payroll-requests'
 import { type PayItemsOf, usePayItems } from './use-pay-items'
 
 const texts = messages.payroll
+const takenKinds = new Set<PayItemKind>(['deduction', 'defect', 'cutting_deduction'])
 
 export function PayItems(props: PayItemsOf) {
   const items = usePayItems(props)
@@ -47,9 +48,11 @@ export function PayItems(props: PayItemsOf) {
   )
 }
 
-function describe({ detail, quantity, unit_wage, day, fits }: PayItem) {
+function describe({ kind, detail, quantity, unit_wage, day, fits }: PayItem) {
   return [
-    detail,
+    kind === 'cutting' && detail
+      ? messages.cuttingWage.spreads.replace('{amount}', detail)
+      : detail,
     quantity &&
       (unit_wage
         ? `${formatNumber(quantity)} × ${formatRupiah(unit_wage)}`
@@ -62,7 +65,7 @@ function describe({ detail, quantity, unit_wage, day, fits }: PayItem) {
 }
 
 function ItemText({ item }: { item: PayItem }) {
-  const isTaken = item.kind === 'deduction' || item.kind === 'defect'
+  const isTaken = takenKinds.has(item.kind)
   return (
     <>
       <span className="flex min-w-0 flex-1 flex-col gap-1">
