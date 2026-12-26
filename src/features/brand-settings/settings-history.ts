@@ -6,6 +6,7 @@ const brand = messages.brandSettings
 const summary = messages.dailySummary
 const partNames: Record<string, string> = summary.parts
 const idleTimes: Record<string, string> = brand.idleChoices
+const documentNames: Record<string, string> = texts.documentNames
 
 function nameParts(value: unknown) {
   const parts = Array.isArray(value) ? value : []
@@ -37,11 +38,18 @@ export const settingsHistoryTables: HistoryTables = {
       },
       daily_summary_parts: { label: summary.chosenParts, show: nameParts },
     },
+    quiet: ['logo_path', 'enabled_features'],
   },
   document_prefixes: {
     added: texts.prefixAdded,
     removed: texts.prefixRemoved,
-    columns: { prefix: { label: texts.prefix } },
+    columns: {
+      document_type: {
+        label: texts.prefixFor,
+        show: (value) => documentNames[String(value)] ?? String(value),
+      },
+      prefix: { label: texts.prefix },
+    },
   },
   locations: {
     added: messages.location.added,
@@ -74,6 +82,7 @@ export const settingsHistoryTables: HistoryTables = {
     removed: messages.storeAccounts.removed,
     columns: {
       transfer_account_id: { label: messages.storeAccounts.transfer },
+      location_id: { label: messages.storeAccounts.store },
       qris_account_id: { label: messages.storeAccounts.qris },
     },
   },

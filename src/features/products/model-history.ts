@@ -5,6 +5,7 @@ import { messages } from '@/shared/messages'
 const texts = messages.productModel
 const { bases } = messages.productModelCost
 const showMoney = (value: unknown) => formatRupiah(Number(value))
+const showDay = (value: unknown) => formatDay(String(value))
 
 export const modelHistoryTables: HistoryTables = {
   product_models: {
@@ -15,7 +16,7 @@ export const modelHistoryTables: HistoryTables = {
       cutter_id: { label: messages.cutter.title },
       cut_on: {
         label: messages.cutting.date,
-        show: (value) => formatDay(String(value)),
+        show: showDay,
       },
       main_fabric_id: { label: messages.cutting.mainFabric },
       note: { label: messages.purchase.noteShort },
@@ -24,6 +25,7 @@ export const modelHistoryTables: HistoryTables = {
         labelOnly: true,
       },
     },
+    quiet: ['fiscal_period_id', 'sequence_number', 'repeat_number', 'short_code'],
   },
   product_prices: {
     added: messages.product.prices,
@@ -61,6 +63,8 @@ export const modelHistoryTables: HistoryTables = {
         label: messages.purchase.quantity,
         show: (value) => formatNumber(Number(value)),
       },
+      used_on: { label: messages.supplyUsage.date, show: showDay, isOnlyChange: true },
+      note: { label: messages.purchase.noteShort, isOnlyChange: true },
     },
   },
   finishing_work_logs: {
@@ -76,6 +80,10 @@ export const modelHistoryTables: HistoryTables = {
         show: (value) =>
           messages.cutting.pieces.replace('{amount}', formatNumber(Number(value))),
       },
+      rate: { label: messages.sewingCard.wage, show: showMoney, isOnlyChange: true },
+      worked_on: { label: messages.finishingWork.day, show: showDay, isOnlyChange: true },
+      wage_payment_id: { label: messages.sewingCard.onSlip, isOnlyChange: true },
+      note: { label: messages.purchase.noteShort, isOnlyChange: true },
     },
   },
   product_model_costs: {

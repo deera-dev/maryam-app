@@ -23,6 +23,12 @@ export const settingsRoutes = [
   }),
   createRoute({
     getParentRoute: () => shellRoute,
+    path: '/settings/history',
+    validateSearch: readListSearch,
+    component: lazyPage(() => import('./history/history-page'), 'HistoryPage'),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
     path: '/settings/locations',
     validateSearch: readListSearch,
     component: lazyPage(

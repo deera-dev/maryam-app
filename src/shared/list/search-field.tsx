@@ -30,6 +30,10 @@ export function SearchField(props: SearchFieldProps) {
     return () => clearTimeout(timer)
   }, [typed, value, onChange])
 
+  function applyNow() {
+    if (typed.trim() !== value) onChange(typed.trim())
+  }
+
   return (
     <div className="relative">
       <Search
@@ -48,9 +52,10 @@ export function SearchField(props: SearchFieldProps) {
         className="h-15 w-full min-w-0 rounded-full bg-card pr-5 pl-14 font-semibold text-lg shadow-card outline-none focus-visible:ring-[3px] focus-visible:ring-primary"
         value={typed}
         onChange={(event) => setTyped(event.target.value)}
+        onBlur={applyNow}
         onKeyDown={({ key, nativeEvent }) => {
           if (key !== 'Enter' || nativeEvent.isComposing) return
-          if (typed.trim() !== value) onChange(typed.trim())
+          applyNow()
           onEnter?.()
         }}
       />

@@ -28,14 +28,14 @@ Isi lain:
 - Lokasi: gudang bahan, gudang barang jadi, toko.
 - Menu Akun: edit profil, ganti kata sandi, Teks besar, tema (Ikut HP, Terang, Gelap), putar ulang panduan, Laporkan masalah, keluar.
 - Cadangan data harian otomatis (lihat bagian 7.4).
-- Riwayat lengkap semua perubahan dengan pelaku, waktu, dan pemberi izin (PRD 4.17).
+- Riwayat lengkap semua perubahan dengan pelaku, waktu, dan pemberi izin (PRD 4.17). Daftar gabungannya di Pengaturan, Riwayat (`src/app/history/`), hanya owner. Aturannya di `docs/keputusan/2026-12-26-riwayat-gabungan.md`.
 
 Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, siapa, kapan, alasan, pemberi izin) dan tampil di tab Riwayat halaman detail (PRD 4.17).
 
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
 - **Staf:** cari nama, username. Filter peran, status (aktif, menunggu, arsip), toko. Urutkan nama, tanggal daftar.
 - **Lupa kata sandi:** cari nama, username. Filter status, bawaannya hanya yang menunggu. Urutkan terbaru, terlama.
-- **Riwayat semua data:** cari nama staf, nomor dokumen, kode model. Filter staf, jenis aksi, modul, tanggal, pemberi izin. Urutkan terbaru, terlama.
+- **Riwayat semua data:** cari nama staf, nomor dokumen, kode model. Filter siapa, jenis perubahan, bagian, tanggal, pemberi izin. Urutkan terbaru, terlama.
 
 Selesai kalau:
 - Staf baru tidak bisa membuka data apa pun sebelum disetujui (dites di database).

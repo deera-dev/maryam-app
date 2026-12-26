@@ -177,6 +177,8 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Permintaan kata sandi | `password_request` | Dari halaman "Lupa kata sandi". `waiting`, `approved`, `rejected`, `used`, `expired`: menunggu, disetujui, ditolak, sudah dipakai, tidak berlaku. Lewat Edge Function `forgot-password` |
 | Wajib ganti kata sandi | `must_change_password` | Kata sandi sementara dari owner belum diganti orangnya. Selama itu semua data tertutup |
 | Hak akses staf | `staff_access` | Gabungan peran, toko, dan izin khusus satu staf di satu brand |
+| Riwayat gabungan | `list_history`, `history_tables` | Semua perubahan di satu daftar untuk owner. Satu baris (`save`) adalah satu kali simpan |
+| Bagian (di riwayat) | `history_part` | Bagian aplikasi tempat data itu berada: produk, stok, upah, kasir, dan lainnya |
 | Kolom rahasia | `secret_columns` | Kolom yang nilainya disembunyikan di riwayat untuk yang tidak punya izinnya |
 | Nama pengguna | `username` | Dipakai untuk masuk. Akun tidak memakai email |
 | Daftar / masuk | `sign_up` / `sign_in` | |

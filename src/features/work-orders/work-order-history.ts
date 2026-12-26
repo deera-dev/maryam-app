@@ -21,6 +21,7 @@ export const workOrderHistory: HistoryTables = {
         labelOnly: true,
       },
     },
+    quiet: ['fiscal_period_id', 'sequence_number', 'repeat_number', 'short_code'],
   },
   work_order_sizes: {
     added: texts.sizeAdded,
