@@ -79,6 +79,7 @@ export const recordedCut = {
   cut_on: '2026-12-20',
   note: 'Catatan lama' as string | null,
   is_voided: false,
+  is_uncolored: false,
   usages: [
     { colorway_id: 'wolfis-1', lot_id: 'old', quantity: 10 },
     { colorway_id: 'wolfis-1', lot_id: 'new', quantity: 4.5 },

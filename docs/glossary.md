@@ -46,6 +46,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Kode model | `product_model.code` | Kode satu kali potong, misal W-002-VCS: inisial, nomor urut per tukang potong, singkatan bahan utama |
 | Bahan utama | `main_fabric` | Bahan dengan pemakaian terbanyak di satu potongan. Singkatannya masuk kode model |
 | Hasil potong | `cutting_result` | Jumlah pcs per warna dan ukuran dari satu potongan |
+| Potongan belum diisi kainnya | `unfilled_cut` | Potongan dari Doubleco yang jumlahnya dihitung dari kartu (`is_counted_by_cards`) dan pemakaian kainnya belum dicatat gudang |
 | Ukuran | `size` | Midi, midi jumbo, standar, jumbo (daftar per brand) |
 | Penjahit | `worker` dengan `does_sewing` | Orang yang menjahit potongan, biasanya di luar |
 | Serahkan / Terima | `hand_over` / `receive` | Dua tekan saat barang pindah tahap |

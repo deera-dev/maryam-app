@@ -25,7 +25,13 @@ export const modelHistoryTables: HistoryTables = {
         labelOnly: true,
       },
     },
-    quiet: ['fiscal_period_id', 'sequence_number', 'repeat_number', 'short_code'],
+    quiet: [
+      'fiscal_period_id',
+      'sequence_number',
+      'repeat_number',
+      'short_code',
+      'is_counted_by_cards',
+    ],
   },
   product_prices: {
     added: messages.product.prices,

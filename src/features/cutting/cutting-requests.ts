@@ -99,6 +99,7 @@ const recordedRules = z.object({
   cut_on: z.string(),
   note: z.string().nullable(),
   is_voided: z.boolean(),
+  is_uncolored: z.boolean(),
   usages: z.array(
     z.object({
       fabric_id: z.string(),
@@ -126,17 +127,19 @@ export async function getCutting(client: AppClient, modelId: string) {
 
 export async function correctCutting(
   client: AppClient,
-  modelId: string,
+  cut: RecordedCut,
   values: CuttingOutput,
   draft: DraftKey,
 ) {
   const { usages } = values.fabrics
   const { error } = await client.rpc('correct_cutting', {
-    product_model_id: modelId,
+    product_model_id: cut.id,
     cut_on: values.cut_on,
     usages,
     results:
-      usages.length > 0 ? keepMainColors(values, values.main_fabric_id) : values.results,
+      usages.length > 0 && !cut.is_uncolored
+        ? keepMainColors(values, values.main_fabric_id)
+        : values.results,
     note: values.note,
     reason: values.reason,
     ...draft,

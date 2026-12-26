@@ -64,6 +64,7 @@ export type FormName =
   | 'cash_transfer'
   | 'payable_payment'
   | 'opening_payables'
+  | 'cut_fabrics'
   | 'fabric_opening'
   | 'supply_opening'
   | 'fabric_opening_prices'

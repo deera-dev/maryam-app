@@ -85,6 +85,15 @@ export const materialRoutes = [
   }),
   createRoute({
     getParentRoute: () => shellRoute,
+    path: '/fabrics/cuts',
+    validateSearch: readDraftSearch,
+    component: lazyPage(
+      () => import('@/features/fabrics/cut-fabrics-page'),
+      'CutFabricsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
     path: '/fabrics/lots',
     validateSearch: readListSearch,
     component: lazyPage(

@@ -16,6 +16,7 @@ const kept = {
   voided_by_name: null as string | null,
   void_reason: null as string | null,
   can_void: true,
+  can_correct: true,
   own_void_until: '2026-12-25T07:35:00Z' as string | null,
   results: [
     {
@@ -42,6 +43,7 @@ const supplyUsage = (price: number | null) => ({
   note: 'Jahitan samping',
   created_by_name: 'Rina',
   can_void: true,
+  can_correct: true,
   own_void_until: null,
   sources: [
     {
@@ -125,6 +127,7 @@ export function fakeCut(price: number | null) {
         voided_by_name: 'Rina',
         void_reason: reason,
         can_void: false,
+        can_correct: false,
       }
       return [null, 204]
     },

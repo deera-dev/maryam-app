@@ -165,6 +165,7 @@ export const draftLinks: Record<
     params: { locationId: locationId ?? '' },
   }),
   price_list: (id) => ({ to: '/products/prices', search: { draft: id } }),
+  cut_fabrics: (id) => ({ to: '/fabrics/cuts', search: { draft: id } }),
   reject_reason: (id, reasonId) =>
     reasonId
       ? { to: '/settings/reject-reasons/$reasonId', params: { reasonId } }

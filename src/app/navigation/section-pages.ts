@@ -30,7 +30,7 @@ const finishing: PageGroup = {
 }
 const fabrics: PageGroup = {
   pages: ['fabrics', 'fabricLots', 'fabricOpenings'],
-  actions: ['receiveFabric'],
+  actions: ['receiveFabric', 'cutFabrics'],
 }
 const supplies: PageGroup = {
   pages: ['supplies', 'supplyPurchases', 'supplyUsages', 'supplyOpenings'],

@@ -3399,6 +3399,7 @@ export type Database = {
           cutter_id: string
           fiscal_period_id: string
           id: string
+          is_counted_by_cards: boolean
           main_fabric_id: string
           note: string | null
           photo_path: string | null
@@ -3421,6 +3422,7 @@ export type Database = {
           cutter_id: string
           fiscal_period_id: string
           id?: string
+          is_counted_by_cards?: boolean
           main_fabric_id: string
           note?: string | null
           photo_path?: string | null
@@ -3442,6 +3444,7 @@ export type Database = {
           cutter_id?: string
           fiscal_period_id?: string
           id?: string
+          is_counted_by_cards?: boolean
           main_fabric_id?: string
           note?: string | null
           photo_path?: string | null
@@ -7307,6 +7310,7 @@ export type Database = {
         Args: { product_model_id: string }
         Returns: {
           archived_at: string
+          can_correct: boolean
           can_void: boolean
           code: string
           created_at: string
@@ -9570,6 +9574,7 @@ export type Database = {
           used_on: string
         }[]
       }
+      list_unfilled_cuts: { Args: { brand_id: string }; Returns: Json }
       list_wage_rates: {
         Args: { brand_id: string; sewing_workshop_id?: string }
         Returns: {
@@ -9902,6 +9907,10 @@ export type Database = {
           to_account_id: string
         }
         Returns: string
+      }
+      record_cut_fabrics: {
+        Args: { brand_id: string; cuts: Json; draft_id?: string; editing_key?: string }
+        Returns: number
       }
       record_cutting: {
         Args: {
@@ -11309,6 +11318,7 @@ export type Database = {
         | 'unpaid_wage'
         | 'password_request'
         | 'uncut_work_order'
+        | 'unfilled_cut'
         | 'finishing_goods'
         | 'finishing_work'
         | 'unsent_order'
@@ -11746,6 +11756,7 @@ export const Constants = {
         'unpaid_wage',
         'password_request',
         'uncut_work_order',
+        'unfilled_cut',
         'finishing_goods',
         'finishing_work',
         'unsent_order',
