@@ -5,7 +5,7 @@ import { showCards } from '../../../tests/show-cards'
 
 beforeEach(showCards)
 
-const listed = (name = 'Kas') => screen.findByRole('list', { name })
+const listed = (name = 'Uang masuk keluar') => screen.findByRole('list', { name })
 
 it('shows what every account holds, and each row with the way to its note', async () => {
   openFinance('/finance')
@@ -64,7 +64,7 @@ it('opens the book of one account', async () => {
 
 it('says so when an account does not exist', async () => {
   openFinance('/finance/accounts/gone')
-  expect(await screen.findByRole('link', { name: 'Kas' })).toBeVisible()
+  expect(await screen.findByRole('link', { name: 'Uang masuk keluar' })).toBeVisible()
   expect(screen.queryByRole('list', { name: 'Buku akun ini' })).not.toBeInTheDocument()
 })
 

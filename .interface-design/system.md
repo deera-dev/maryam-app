@@ -96,10 +96,12 @@ Patokan Denny: aplikasi ini untuk memudahkan dan mempercepat pekerjaan. Tujuh at
 
 ## Navigasi
 - Kerangkanya `AppShell` di `src/app/navigation/`. Di bawah 1024 px: bar bawah Beranda, Cari, Menu, Akun. Mulai 1024 px: menu samping yang selalu tampil, dengan kotak Cari di atasnya.
-- Sepuluh bagian menu ada di `sections.ts`, dan halaman utamanya (alamat, nama, ikon, peran) di `app-pages.ts`. Setiap bagian dan halaman wajib punya satu kalimat penjelasan. Yang layarnya belum jadi tidak didaftarkan.
+- Sembilan bagian menu ada di `section-pages.ts`: `groups` untuk halaman yang satu pekerjaan, `links` untuk tautan langsung di bawah namanya. Halaman utamanya (alamat, nama, ikon, peran) ada di `app-pages.ts`. Setiap bagian dan halaman wajib punya satu kalimat penjelasan. Yang layarnya belum jadi tidak didaftarkan.
 - Pencarian utama ada di `src/app/search/`: satu panel per jenis hasil (`ResultGroup`), fitur selalu paling atas. Halaman dan data baru wajib bisa dicari, caranya di `docs/keputusan/2026-12-25-pencarian-utama.md`.
-- `NavRow`: baris menu dengan ikon, nama, dan kalimatnya.
-- `SectionBar`: kalimat halaman dan deretan tombol ke halaman lain di bagian yang sama. `ScreenHeader` menampilkannya sendiri di bawah judul, kecuali di halaman yang punya tombol kembali.
+- `NavRow`: baris menu dengan ikon, nama, dan kalimatnya. `isCompact` tanpa kalimat, untuk menu samping.
+- `SectionLinks`: tautan langsung di bawah nama bagian. Di halaman Menu berupa tombol pil 44 px, di menu samping (`isCompact`) berupa tulisan. Tidak tampil kalau isinya cuma mengulang bagiannya.
+- `SectionBar`: kalimat halaman dan deretan tombol ke halaman lain di `groups` yang sama. `ScreenHeader` menampilkannya sendiri di bawah judul, kecuali di halaman yang punya tombol kembali.
+- `PaySideSwitch`: pilihan Borongan atau Staf di Kasbon dan di Bonus dan denda, pasangannya di `pay-sides.ts`. Di sisi staf, tombol Kasbon dan Bonus dan denda membuka yang punya staf.
 - Pintasan di Beranda ada di `shortcuts.ts`. Urutan pertamanya tampil paling besar.
 
 ## Pilihan di perangkat

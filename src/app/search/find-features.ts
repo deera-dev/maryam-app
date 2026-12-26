@@ -13,8 +13,8 @@ function placeOf(fields: string[][], typed: string, fits: Fits) {
   return null
 }
 
-function measure({ name, words, about }: Feature, typed: string[], fits: Fits) {
-  const fields = [name, words, about].map(splitWords)
+function measureFields(texts: string[], typed: string[], fits: Fits) {
+  const fields = texts.map(splitWords)
   let distance = 0
   for (const word of typed) {
     const place = placeOf(fields, word, fits)
@@ -22,6 +22,14 @@ function measure({ name, words, about }: Feature, typed: string[], fits: Fits) {
     distance += place
   }
   return distance
+}
+
+function measure(feature: Feature, typed: string[], fits: Fits) {
+  const { name, oldNames = [], words, about } = feature
+  const distances = [name, ...oldNames]
+    .map((title) => measureFields([title, words, about], typed, fits))
+    .filter((distance) => distance !== null)
+  return distances.length > 0 ? Math.min(...distances) : null
 }
 
 function rank(features: Feature[], typed: string[], fits: Fits) {

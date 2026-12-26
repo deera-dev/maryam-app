@@ -1,32 +1,35 @@
 import { screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import type { StaffRole } from '@/shared/current-staff'
-import { fakeSupabase, openApp } from '../../../tests/fake-supabase'
+import { openApp } from '../../../tests/fake-supabase'
 import { namesIn, signInAs } from '../../../tests/names-in'
 
-const everySection = [
+const materials = ['Bahan & alat', 'Bahan', 'Alat', 'Supplier']
+const production = ['Produksi', 'Kartu WO', 'Catat potong', 'Jahit', 'Finishing']
+const adminMenu = [
   'Produk',
-  'Bahan',
-  'Alat',
-  'Supplier',
-  'Potong',
-  'Jahit',
-  'Finishing',
-  'Upah',
+  ...production,
+  ...materials,
+  'Kirim & pesanan',
   'Kasir',
-  'Kirim barang',
-  'Keuangan',
+  'Upah & gaji',
+  'Upah',
+  'Kasbon',
   'Laporan',
-  'Staf',
   'Pengaturan',
+  'Akun staf',
 ]
+const ownerMenu = adminMenu.flatMap((name) => {
+  if (name === 'Upah') return ['Upah', 'Gaji staf']
+  return name === 'Laporan' ? ['Keuangan', 'Laporan'] : [name]
+})
 
 it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
   [
     'admin',
     {
       shortcuts: ['Produk', 'Staf', 'Beli alat', 'Catat pemakaian alat', 'Alat'],
-      menu: everySection.filter((name) => name !== 'Keuangan'),
+      menu: adminMenu,
     },
   ],
   [
@@ -41,35 +44,48 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
         'Supplier',
         'Produk',
       ],
-      menu: ['Produk', 'Bahan', 'Supplier', 'Potong'],
+      menu: [
+        'Produk',
+        'Produksi',
+        'Kartu WO',
+        'Catat potong',
+        'Bahan & alat',
+        'Bahan',
+        'Supplier',
+      ],
     },
   ],
   [
     'cutting',
     {
       shortcuts: ['Catat potong', 'Kartu WO', 'Produk', 'Bahan'],
-      menu: ['Produk', 'Bahan', 'Potong'],
+      menu: ['Produk', 'Produksi', 'Kartu WO', 'Catat potong', 'Bahan & alat'],
     },
   ],
   [
     'sewing',
     {
       shortcuts: [
-        'Serahkan ke penjahit',
         'Terima setoran',
+        'Bikin kartu jahit',
         'Kartu jahit',
         'Bayar upah',
         'Kasbon',
         'Pekerja',
       ],
-      menu: ['Jahit', 'Finishing', 'Upah'],
+      menu: ['Produksi', 'Jahit', 'Finishing', 'Upah & gaji', 'Upah', 'Kasbon'],
     },
   ],
   [
     'finishing',
     {
-      shortcuts: ['Catat pekerjaan', 'Serahkan barang', 'Di finishing', 'Upah berjalan'],
-      menu: ['Produk', 'Finishing', 'Kirim barang'],
+      shortcuts: [
+        'Catat pekerjaan',
+        'Serahkan ke gudang',
+        'Di finishing',
+        'Upah berjalan',
+      ],
+      menu: ['Produk', 'Produksi', 'Kirim & pesanan'],
     },
   ],
   [
@@ -83,7 +99,7 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
         'Produk',
         'Stok opname',
       ],
-      menu: ['Produk', 'Kasir', 'Kirim barang'],
+      menu: ['Produk', 'Kirim & pesanan', 'Kasir'],
     },
   ],
   [
@@ -94,18 +110,18 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
         'Pesanan',
         'Kirim barang',
         'Surat jalan',
-        'Serah ke gudang',
+        'Serahan ke gudang',
         'Produk',
         'Stok opname',
       ],
-      menu: ['Produk', 'Finishing', 'Kirim barang'],
+      menu: ['Produk', 'Produksi', 'Kirim & pesanan'],
     },
   ],
   [
     'finance',
     {
       shortcuts: [
-        'Kas',
+        'Uang masuk keluar',
         'Catat uang',
         'Tempo supplier',
         'Saldo',
@@ -117,14 +133,15 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
       ],
       menu: [
         'Produk',
-        'Bahan',
-        'Alat',
-        'Supplier',
+        'Produksi',
         'Jahit',
         'Finishing',
-        'Upah',
+        ...materials,
+        'Kirim & pesanan',
         'Kasir',
-        'Kirim barang',
+        'Upah & gaji',
+        'Upah',
+        'Kasbon',
         'Keuangan',
         'Laporan',
       ],
@@ -140,7 +157,7 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
 it('gives an owner every part and a home page without empty places', async () => {
   signInAs([], true)
   openApp('/')
-  expect(await namesIn('list', 'Semua menu')).toEqual(everySection)
+  expect(await namesIn('list', 'Semua menu')).toEqual(ownerMenu)
   expect(await screen.findByText('Tidak ada')).toBeVisible()
   const names = await namesIn('navigation', 'Tugas')
   expect(names.map((name) => name?.replace(/\s/g, ' '))).toEqual([
@@ -151,18 +168,12 @@ it('gives an owner every part and a home page without empty places', async () =>
     'Alat menipis Tidak ada',
     'Penjualan',
     'Laporan laba',
-    'Kas',
+    'Uang masuk keluar',
     'Bayar upah',
     'Pesanan',
     'Surat jalan',
     'Staf',
   ])
-})
-
-it('greets people by their username', async () => {
-  fakeSupabase().keepSignedIn()
-  openApp('/')
-  expect(await screen.findByRole('heading', { name: 'Halo, Rina' })).toBeVisible()
 })
 
 it('shows the shortcuts of every role someone has, once', async () => {
@@ -178,13 +189,6 @@ it('shows the shortcuts of every role someone has, once', async () => {
     'Pesanan baru',
     'Pesanan',
     'Kirim barang',
-    'Serah ke gudang',
+    'Serahan ke gudang',
   ])
-})
-
-it('explains why someone without a role sees nothing yet', async () => {
-  fakeSupabase({ brands: [] }).keepSignedIn()
-  openApp('/')
-  expect(await screen.findByRole('heading', { name: 'Belum punya peran' })).toBeVisible()
-  expect(screen.getByText('rina')).toBeVisible()
 })

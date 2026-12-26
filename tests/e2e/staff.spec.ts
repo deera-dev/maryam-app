@@ -62,7 +62,7 @@ test('filters are remembered, and the back button closes the filter first', asyn
 }, testInfo) => {
   await signInAsStaff(page, 'admin')
   await page.goto('/menu')
-  await page.getByRole('main').getByRole('link', { name: 'Staf' }).last().click()
+  await page.getByRole('main').getByRole('link', { name: 'Akun staf' }).last().click()
   await expectHeading(page, 'Staf')
   await page.getByRole('button', { name: 'Filter' }).click()
   await page.getByRole('dialog').getByText('Admin', { exact: true }).click()

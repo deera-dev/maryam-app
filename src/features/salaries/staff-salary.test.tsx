@@ -127,5 +127,6 @@ it.each([
 ])('says so when nothing is at %s', async (path, title) => {
   openSalaries(path)
   expect(await screen.findByRole('heading', { name: title })).toBeVisible()
-  expect(screen.getByRole('link', { name: 'Gaji staf' })).toBeVisible()
+  const page = within(screen.getByRole('main'))
+  expect(page.getAllByRole('link', { name: 'Gaji staf' })).not.toHaveLength(0)
 })

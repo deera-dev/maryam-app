@@ -82,10 +82,10 @@ test('the old page keeps its place while the new one loads', async ({
   await page.goto('/staff')
   await expectHeading(page, 'Staf')
   await page.goto('/menu')
-  const staff = page.getByRole('main').getByRole('link', { name: /^Staf/ })
+  const staff = page.getByRole('main').getByRole('link', { name: 'Akun staf' })
   await expect(staff).toBeVisible()
   await page.waitForLoadState('networkidle')
-  await page.evaluate(() => window.scrollTo(0, 300))
+  await page.evaluate(() => window.scrollTo(0, 120))
   await delayData(page, pause(150))
   await recordFrames(page)
   await staff.evaluate((link: HTMLElement) => link.click())
@@ -95,7 +95,7 @@ test('the old page keeps its place while the new one loads', async ({
   const oldPlaces = seen
     .filter(({ title }) => title === 'Menu')
     .map(({ scroll }) => scroll)
-  expect([...new Set(oldPlaces)]).toEqual([300])
+  expect([...new Set(oldPlaces)]).toEqual([120])
 })
 
 test('the app opens in the chosen look before its files arrive', async ({ page }) => {

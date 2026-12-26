@@ -1,5 +1,7 @@
 # Menu jadi sepuluh bagian, 25 Desember 2026
 
+**Susunan dan beberapa namanya diganti oleh `2026-12-26-sembilan-menu.md`.** Aturan satu kalimat, akses, dan alamat lama tetap berlaku.
+
 **Keluhan Denny:** "saya aja agak bingung dengan banyaknya halaman yang ada di navbar, apalagi dengan judulnya yang kurang informatif". Waktu itu ada hampir 40 menu. Denny memilih susunan sepuluh bagian ("Pakai susunan ini").
 
 | Menu | Halaman di dalamnya | Tombol di dalamnya |

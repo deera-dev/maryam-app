@@ -106,7 +106,9 @@ test('finance sees where the work and the money are', async ({ page }, testInfo)
   await page.getByLabel('Untuk apa').selectOption('Listrik dan air')
   await page.getByLabel('Dibayar dari').selectOption('Rekening contoh')
   await page.getByRole('button', { name: 'Simpan' }).click()
-  await expect(page.getByRole('table', { name: 'Kas', exact: true })).toBeVisible()
+  await expect(
+    page.getByRole('table', { name: 'Uang masuk keluar', exact: true }),
+  ).toBeVisible()
 
   await page.goto('/reports/production')
   await expect(page.getByRole('row', { name: /^Di finishing/ })).toContainText('10')

@@ -23,7 +23,7 @@ it('records an expense, and remembers the account for the next one', async () =>
   await user.selectOptions(screen.getByLabelText('Dibayar dari'), 'Rekening contoh')
   await user.type(screen.getByLabelText(/^Catatan/), 'Token')
   await user.click(save())
-  expect(await screen.findByRole('list', { name: 'Kas' })).toBeVisible()
+  expect(await screen.findByRole('list', { name: 'Uang masuk keluar' })).toBeVisible()
   expect(server.lastBody('record_cash_entry')).toMatchObject({
     kind: 'money_out',
     amount: 750_000,
@@ -96,7 +96,7 @@ it('opens the accounts that have no opening balance yet, in one sheet', async ()
   await user.type(screen.getByLabelText('Rekening contoh'), '1000000')
   expect(screen.getByText('Rp 1.000.000')).toBeVisible()
   await user.click(save())
-  expect(await screen.findByRole('list', { name: 'Kas' })).toBeVisible()
+  expect(await screen.findByRole('list', { name: 'Uang masuk keluar' })).toBeVisible()
   expect(server.lastBody('record_opening_balances')).toMatchObject({
     balances: [{ cash_account_id: 'bank', amount: 1_000_000 }],
   })

@@ -49,9 +49,12 @@ export function useLoadAhead() {
 
   useEffect(() => {
     const sections = menuSections(brand)
-    const pages = sections.flatMap((section) => [...section.pages, ...section.actions])
+    const pages = sections.flatMap(({ groups }) =>
+      groups.flatMap((group) => [...group.pages, ...group.actions]),
+    )
     return loadAhead(router, queryClient, [
       ...sections.map(({ to }) => to),
+      ...sections.flatMap(({ links }) => links.map(({ to }) => to)),
       '/search',
       '/account',
       ...pages.map((page) => appPages[page].to),
