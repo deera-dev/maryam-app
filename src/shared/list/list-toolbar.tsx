@@ -32,7 +32,9 @@ export function ListToolbar<Sort extends string, FilterId extends string>({
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        <FilterSheet name={`${name}-filter`} {...filterProps} />
+        {filters.length > 0 ? (
+          <FilterSheet name={`${name}-filter`} {...filterProps} />
+        ) : null}
         <SortSheet
           name={`${name}-sort`}
           sorts={sorts}

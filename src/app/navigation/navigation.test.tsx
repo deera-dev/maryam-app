@@ -141,8 +141,14 @@ it('gives an owner every part and a home page without empty places', async () =>
   signInAs([], true)
   openApp('/')
   expect(await namesIn('list', 'Semua menu')).toEqual(everySection)
-  expect(await namesIn('navigation', 'Tugas')).toEqual([
+  expect(await screen.findByText('Tidak ada')).toBeVisible()
+  const names = await namesIn('navigation', 'Tugas')
+  expect(names.map((name) => name?.replace(/\s/g, ' '))).toEqual([
     'Produk',
+    'Penjualan hari ini Rp 0',
+    'Laba bulan ini Rp 0',
+    'Total kas Rp 0',
+    'Alat menipis Tidak ada',
     'Penjualan',
     'Laporan laba',
     'Kas',

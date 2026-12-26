@@ -15,8 +15,9 @@ const monthFormat = new Intl.DateTimeFormat('id-ID', {
 export function formatAmount(kind: AmountKind, amount: number) {
   if (kind === 'money') return formatRupiah(amount)
   if (kind === 'pieces') return formatPieces(amount)
+  if (kind === 'number') return formatNumber(amount)
   if (kind === 'percent') return `${formatNumber(amount)}%`
-  return texts.documents.replace('{amount}', formatNumber(amount))
+  return texts[kind].replace('{amount}', formatNumber(amount))
 }
 
 export function labelInTable({ label, kind }: ReportColumn) {
@@ -24,10 +25,14 @@ export function labelInTable({ label, kind }: ReportColumn) {
   return kind === 'percent' ? texts.percent.replace('{name}', label) : label
 }
 
-export function nameOfRow({ by }: ReportView, { name, day }: ReportRow) {
+export function nameOfRow(
+  { by, rowNames, unnamed = texts.unnamed }: ReportView,
+  { id, name, day }: ReportRow,
+) {
+  if (rowNames) return rowNames[id] ?? unnamed
   if (by === 'month' && day) return monthFormat.format(new Date(day))
-  if (by === 'document') return name ?? texts.unnamed
-  return name ?? (day ? formatDay(day) : texts.unnamed)
+  if (by === 'document') return name ?? unnamed
+  return name ?? (day ? formatDay(day) : unnamed)
 }
 
 export function factsOfRow({ detail }: ReportView, row: ReportRow) {

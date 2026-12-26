@@ -4,7 +4,8 @@ import type { IconName } from '@/shared/icons/shapes'
 import type { Amounts, ReportGrouping, ReportKind, ReportRow } from './report-requests'
 import type { ReportSearch } from './report-search'
 
-export type AmountKind = 'money' | 'pieces' | 'documents' | 'percent'
+export type AmountKind =
+  'money' | 'pieces' | 'documents' | 'models' | 'number' | 'percent'
 export type ReportLink = Pick<LinkProps, 'to' | 'params' | 'search'>
 
 export type ReportColumn = {
@@ -22,6 +23,10 @@ export type ReportView = {
   main: string
   columns: ReportColumn[]
   isDated?: boolean
+  isNow?: boolean
+  rowNames?: Record<string, string>
+  unnamed?: string
+  usualSort?: string
   detail?: (row: ReportRow) => string | null
   open: (row: ReportRow, search: ReportSearch) => ReportLink | null
 }
@@ -30,7 +35,7 @@ export type ReportTotal = {
   key: string
   label: string
   kind: AmountKind
-  open?: (search: ReportSearch) => ReportLink
+  open?: (search: ReportSearch, brand: StaffBrand) => ReportLink | null
 }
 
 export type Report = {

@@ -114,6 +114,9 @@ export function fakeSupabase(overrides: Partial<typeof defaults> = {}) {
     'GET /rest/v1/print_offsets': () => [[]],
     'POST /rest/v1/rpc/my_waiting_work': () => [state.waiting],
     'POST /rest/v1/rpc/count_unread_notifications': () => [state.unread],
+    'POST /rest/v1/rpc/get_key_numbers': () => [
+      [{ sales_today: 0, cash: 0, low_supplies: 0, profit_this_month: 0 }],
+    ],
   }
 
   vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => {

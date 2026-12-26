@@ -1,4 +1,5 @@
 import { X } from 'lucide-react'
+import { cn } from '@/shared/cn'
 import { describeDates } from '@/shared/list/date-range'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
@@ -13,34 +14,43 @@ const texts = messages.report
 type ReportControlsProps = {
   report: Report
   by: string
+  isNow: boolean
   search: ReportSearch & { period: string }
   onChange: (change: ReportChange) => void
 }
 
-export function ReportControls({ report, by, search, onChange }: ReportControlsProps) {
+export function ReportControls({
+  report,
+  by,
+  isNow,
+  search,
+  onChange,
+}: ReportControlsProps) {
   const { period, about, of } = search
   const isNamed = period in texts.periods
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid max-w-xl grid-cols-2 gap-3">
+      <div className={cn('grid max-w-xl gap-3', !isNow && 'grid-cols-2')}>
         <SelectField
           label={texts.countedBy}
           value={by}
           choices={report.views.map((view) => ({ value: view.by, label: view.label }))}
           onChange={({ target }) => onChange({ by: target.value, sort: undefined })}
         />
-        <SelectField
-          label={texts.period}
-          value={period}
-          choices={[
-            ...toOptions(texts.periods),
-            ...(isNamed
-              ? []
-              : [{ value: period, label: describeDates(daysOf(period) ?? []) ?? '' }]),
-          ]}
-          onChange={({ target }) => onChange({ period: target.value })}
-        />
+        {isNow ? null : (
+          <SelectField
+            label={texts.period}
+            value={period}
+            choices={[
+              ...toOptions(texts.periods),
+              ...(isNamed
+                ? []
+                : [{ value: period, label: describeDates(daysOf(period) ?? []) ?? '' }]),
+            ]}
+            onChange={({ target }) => onChange({ period: target.value })}
+          />
+        )}
       </div>
       {of ? (
         <Button

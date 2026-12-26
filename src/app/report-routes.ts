@@ -31,4 +31,49 @@ export const reportRoutes = [
       'StockReportPage',
     ),
   }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/reports/production',
+    validateSearch: readReportSearch,
+    component: lazyPage(
+      () => import('@/features/reports/production-report-page'),
+      'ProductionReportPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/reports/wages',
+    validateSearch: readReportSearch,
+    component: lazyPage(
+      () => import('@/features/reports/wages-report-page'),
+      'WagesReportPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/reports/cash',
+    validateSearch: readReportSearch,
+    component: lazyPage(
+      () => import('@/features/reports/cash-report-page'),
+      'CashReportPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/reports/materials',
+    validateSearch: readReportSearch,
+    component: lazyPage(
+      () => import('@/features/reports/materials-report-page'),
+      'MaterialsReportPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/reports/rejects',
+    validateSearch: readReportSearch,
+    component: lazyPage(
+      () => import('@/features/reports/rejects-report-page'),
+      'RejectsReportPage',
+    ),
+  }),
 ] as const

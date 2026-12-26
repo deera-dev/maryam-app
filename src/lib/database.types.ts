@@ -6537,6 +6537,15 @@ export type Database = {
           tasks: Json
         }[]
       }
+      get_key_numbers: {
+        Args: { brand_id: string }
+        Returns: {
+          cash: number
+          low_supplies: number
+          profit_this_month: number
+          sales_today: number
+        }[]
+      }
       get_last_fabric_purchase: {
         Args: { brand_id: string; fabric_id: string }
         Returns: {
@@ -9965,6 +9974,7 @@ export type Database = {
         | 'model'
         | 'document'
         | 'stage'
+        | 'position'
         | 'worker'
         | 'payday'
         | 'advance'
@@ -10346,6 +10356,7 @@ export const Constants = {
         'model',
         'document',
         'stage',
+        'position',
         'worker',
         'payday',
         'advance',
