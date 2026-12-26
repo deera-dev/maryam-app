@@ -11,17 +11,17 @@ export function HandInHere({ card }: { card: SewingCard }) {
   const [isOpen, setOpen] = useState(false)
   if (!isOpen) {
     return (
-      <>
-        <ChangeMaker card={card} />
+      <div className="flex flex-col gap-3">
         <Button onClick={() => setOpen(true)}>{texts.title}</Button>
-      </>
+        <ChangeMaker card={card} />
+      </div>
     )
   }
 
   return (
     <section aria-label={texts.title} className="panel flex w-full flex-col gap-5 p-4">
       <h2 className="title text-xl">{texts.title}</h2>
-      <HandInForm card={card} keptMaker={null} onSaved={() => setOpen(false)} />
+      <HandInForm card={card} keptMaker={null} />
     </section>
   )
 }

@@ -54,6 +54,12 @@ export function WorkField({ model, value, error, onChange }: WorkFieldProps) {
     )
   }
 
+  const doneBy = paid.map((task) => {
+    const own = lines.filter((line) => line.task === task.id)
+    return own.length === 1 ? own[0]?.worker : undefined
+  })
+  const everyoneIs = new Set(doneBy).size === 1 ? (doneBy[0] ?? '') : ''
+
   function giveAllTo(worker: string) {
     write(
       paid.map((task) => ({
@@ -73,7 +79,7 @@ export function WorkField({ model, value, error, onChange }: WorkFieldProps) {
         <SelectField
           label={texts.everything}
           choices={[{ value: '', label: messages.form.choose }, ...choices.slice(1)]}
-          value=""
+          value={everyoneIs}
           onChange={({ target }) => target.value && giveAllTo(target.value)}
         />
       ) : null}

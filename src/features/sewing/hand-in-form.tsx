@@ -20,7 +20,7 @@ const incomplete = { value: 'incomplete', label: texts.incomplete }
 type HandInFormProps = {
   card: SewingCard
   keptMaker: KeptMaker | null
-  onSaved: (maker: KeptMaker) => void
+  onSaved?: (maker: KeptMaker) => void
 }
 
 export function HandInForm({ card, keptMaker, onSaved }: HandInFormProps) {
@@ -46,7 +46,7 @@ export function HandInForm({ card, keptMaker, onSaved }: HandInFormProps) {
     onSuccess: () => {
       signal('saved')
       toast(texts.saved, { description: describeMaker(maker.code, maker.name) })
-      onSaved(maker)
+      onSaved?.(maker)
     },
     onError: () => signal('blocked'),
     onSettled: () => refreshRecords(queryClient),

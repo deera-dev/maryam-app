@@ -1,16 +1,19 @@
 import { Link } from '@tanstack/react-router'
+import { cn } from '@/shared/cn'
 import { isNumberColumn, joinFacts, type ListTable, type TableColumn } from './list-table'
 
 type TableNameProps<Row, Sort extends string> = {
   table: ListTable<Row, Sort>
   columns: TableColumn<Row, Sort>[]
   row: Row
+  isWide: boolean
 }
 
 export function TableName<Row, Sort extends string>({
   table,
   columns,
   row,
+  isWide,
 }: TableNameProps<Row, Sort>) {
   const page = table.page(row)
   const detail = table.detail?.(row)
@@ -29,7 +32,10 @@ export function TableName<Row, Sort extends string>({
   return (
     <th
       scope="row"
-      className="col-span-full min-w-0 text-left font-medium @4xl:border-b @4xl:py-3.5 @4xl:pr-3 @4xl:pl-5 @4xl:align-top @4xl:group-last:border-b-0"
+      className={cn(
+        'min-w-0 text-left font-medium @4xl:border-b @4xl:py-3.5 @4xl:pr-3 @4xl:pl-5 @4xl:align-top @4xl:group-last:border-b-0',
+        isWide && 'col-span-full',
+      )}
     >
       <div className="flex flex-col items-start gap-1 @4xl:flex-row @4xl:flex-wrap @4xl:items-center @4xl:gap-x-2">
         <span className="flex w-full items-start justify-between gap-3 @4xl:contents">
@@ -62,7 +68,7 @@ export function TableName<Row, Sort extends string>({
               {text}
             </span>
           ))}
-        {table.action?.(row)}
+        {table.action ? <div className="relative z-1">{table.action(row)}</div> : null}
       </div>
     </th>
   )
