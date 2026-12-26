@@ -80,3 +80,4 @@ jobs:
       - run: sudo ss -tanp '( sport >= :54320 and sport <= :54329 )'
       - run: pnpm db:start
       - run: pnpm test:production
+      - run: scripts/production/try-install.sh

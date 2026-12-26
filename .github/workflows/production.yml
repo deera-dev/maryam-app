@@ -1,0 +1,81 @@
+name: Production install
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: read
+  actions: read
+
+concurrency:
+  group: production
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: backup
+    concurrency:
+      group: backup
+    outputs:
+      pending: ${{ steps.plan.outputs.pending }}
+      planned_at: ${{ steps.plan.outputs.planned_at }}
+    env:
+      BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+      BACKUP_DATABASE_PASSWORD: ${{ secrets.BACKUP_DATABASE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts/production/require-approval.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: scripts/production/require-green.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - id: plan
+        run: scripts/production/plan.sh
+      - if: steps.plan.outputs.backed_up == 'true'
+        run: scripts/backup/create.sh "$RUNNER_TEMP/backup.tar.gpg"
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+      - if: steps.plan.outputs.backed_up == 'true'
+        run: scripts/backup/store.sh "$RUNNER_TEMP/backup.tar.gpg" "$RUNNER_TEMP/stored.tar.gpg"
+        env:
+          BACKUP_BUCKET: ${{ vars.BACKUP_BUCKET }}
+          AWS_DEFAULT_REGION: ${{ vars.BACKUP_STORAGE_REGION }}
+          AWS_ENDPOINT_URL: ${{ secrets.BACKUP_STORAGE_URL }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.BACKUP_STORAGE_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_STORAGE_KEY }}
+      - if: steps.plan.outputs.backed_up == 'true'
+        run: scripts/backup/check.sh "$RUNNER_TEMP/stored.tar.gpg"
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+
+  install:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+      - run: pnpm install --frozen-lockfile
+      - run: scripts/production/install.sh
+        env:
+          PENDING: ${{ needs.prepare.outputs.pending }}
+          PLANNED_AT: ${{ needs.prepare.outputs.planned_at }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.PRODUCTION_ACCESS_TOKEN }}
