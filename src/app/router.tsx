@@ -19,6 +19,7 @@ import { payrollRoutes } from './payroll-routes'
 import { printRoutes } from './print-routes'
 import { productRoutes } from './product-routes'
 import { printSalariesRoute, salaryRoutes } from './salary-routes'
+import { salesRoutes } from './sales-routes'
 import { settingsRoutes } from './settings-routes'
 import { printCardsRoute, sewingRoutes } from './sewing-routes'
 import { rootRoute, shellRoute, signedInRoute } from './shell-routes'
@@ -121,6 +122,7 @@ const routeTree = rootRoute.addChildren([
       ...stockCountRoutes,
       ...deliveryRoutes,
       ...orderRoutes,
+      ...salesRoutes,
       ...sewingRoutes,
       ...finishingRoutes,
       ...payrollRoutes,

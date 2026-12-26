@@ -69,6 +69,10 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Gosok | `ironing` | Setrika |
 | Seri | `color_set` | Satu kode model, semua warnanya, dalam satu ukuran. Contoh: A-101-VCS midi, 5 warna = 1 seri isi 5 pcs. Penjualan grosir biasanya per seri, kadang satuan |
 | Satuan | `single_piece` | Penjualan per pcs, bukan per seri |
+| Bisa dijual | `sellable` | Kode model yang stoknya ada di toko itu |
+| Cara bayar | `payment_method`: `cash`, `transfer`, `qris` | Satu penjualan satu cara bayar |
+| Harga biasa | `listed_price` | Harga ukuran itu di data produk saat dijual. Harga yang dipakai di `price` |
+| Rekening toko, tampil sebagai Pembayaran | `store_accounts` | Rekening untuk transfer dan QRIS satu toko |
 | Semi grosir | `semi_wholesale` | Kebanyakan jual per seri, kadang satuan |
 | Surat jalan | `delivery_note` | Dokumen kirim barang ke penjahit atau toko |
 | Barang di surat jalan | `delivery_note_item` | Jumlah dikirim dan jumlah yang datang untuk satu barang |
@@ -93,7 +97,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Buku mutasi | `ledger`, tabel berakhiran `_movements` | Tabel yang mencatat setiap kejadian sebagai satu baris |
 | Barang | `product_item` | Satu kode model dalam satu warna dan satu ukuran. Yang dihitung di stok |
 | Mutasi stok, tampil sebagai Keluar masuk stok | `stock_movement` | Satu baris barang masuk (plus) atau keluar (minus) di satu lokasi |
-| Asal mutasi stok | `stock_source`: `production`, `opening_stock`, `stock_count`, `delivery_note`, `sales_order` | Kejadian yang mengubah stok. Penjualan toko dan retur menyusul |
+| Asal mutasi stok | `stock_source`: `production`, `opening_stock`, `stock_count`, `delivery_note`, `sales_order`, `sale`, `sales_return` | Kejadian yang mengubah stok |
 | Produk | `product` | Satu kode model dilihat dari sisi jualnya: foto, harga, ukuran, dan stok. Datanya tetap di `product_models` |
 | Harga jual | `product_price` | Harga per pcs untuk satu ukuran dari satu kode model |
 | Belum masuk stok | `product_level`: `not_stocked` | Kode yang belum pernah ada di gudang barang jadi atau toko. Beda dari `used_up`, yang sudah habis |
@@ -112,7 +116,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Status pesanan | `sales_order_status`: `new`, `packed`, `sent`, `received`, `voided` | Baru, dikemas, dikirim, diterima, dibatalkan |
 | Status bayar | `order_payment_status`: `unpaid`, `partly_paid`, `paid` | Belum dibayar, dibayar sebagian, lunas |
 | Reseller | `reseller` | Pembeli tetap di satu wilayah yang menjual lagi |
-| Cara jual | `sale_unit`: `color_set`, `single_piece` | Per seri atau satuan |
+| Cara jual, tampil sebagai Jual per | `sale_unit`: `color_set`, `single_piece` | Per seri atau satuan |
 | Sudah dipesan | `promised` | Barang di pesanan lain yang belum dikirim |
 | Bagian menu | `section` | Satu dari sebelas menu, berisi beberapa halaman yang sejenis |
 | Pencarian utama, tampil sebagai Cari | `search_everything` | Satu kotak untuk mencari semua data dan fitur |

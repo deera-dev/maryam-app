@@ -35,7 +35,7 @@ test('an owner approves someone who signed up, who then starts working', async (
   await openStaff(page, newcomer)
   await rows(page).first().click()
   await expectHeading(page, newcomer)
-  await page.getByText('Kasir', { exact: true }).click()
+  await page.locator('label', { hasText: /^Kasir$/ }).click()
   await page.getByText('Toko 1', { exact: true }).click()
   await page.getByText('Ubah harga', { exact: true }).click()
   await expectToFit(page, testInfo, 'staff-approve')

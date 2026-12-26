@@ -57,6 +57,14 @@ export const settingsHistoryTables: HistoryTables = {
       location_id: { label: messages.cashAccount.store },
     },
   },
+  store_accounts: {
+    added: messages.storeAccounts.added,
+    removed: messages.storeAccounts.removed,
+    columns: {
+      transfer_account_id: { label: messages.storeAccounts.transfer },
+      qris_account_id: { label: messages.storeAccounts.qris },
+    },
+  },
   sizes: {
     added: messages.size.added,
     removed: messages.size.removed,

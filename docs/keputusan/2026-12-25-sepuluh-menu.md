@@ -12,6 +12,7 @@
 | Jahit | Serahkan ke penjahit, Kartu jahit, Terima setoran | |
 | Finishing (sejak 26 Des, `2026-12-26-finishing.md`) | Di finishing, Hasil kerja, Barang rusak, Upah berjalan, Serah ke gudang | Catat pekerjaan, Serahkan barang |
 | Upah | Bayar upah, Pekerja, Kasbon, Bonus dan denda, Potongan barang rusak | |
+| Kasir (26 Des 2026) | Penjualan | Jual |
 | Kirim barang | Surat jalan | Kirim barang |
 | Staf | Staf, Lupa kata sandi (owner) | |
 | Pengaturan | Semua daftar pengaturan, dan Pindahkan data Doubleco (developer) | |

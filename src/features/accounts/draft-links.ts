@@ -133,6 +133,11 @@ export const draftLinks: Record<
     to: '/products/$modelId/costs',
     params: { modelId: modelId ?? '' },
   }),
+  sale: (id) => ({ to: '/sales/new', search: { draft: id } }),
+  store_accounts: (_, locationId) => ({
+    to: '/settings/locations/$locationId',
+    params: { locationId: locationId ?? '' },
+  }),
   price_list: (id) => ({ to: '/products/prices', search: { draft: id } }),
   reject_reason: (id, reasonId) =>
     reasonId

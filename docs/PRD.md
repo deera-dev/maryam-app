@@ -388,21 +388,21 @@ Dipakai: kasir. Minggu 7.
 Penjualan Maryam adalah semi grosir: biasanya per **seri**, yaitu satu kode model dengan semua warnanya, tapi kadang pembeli mengambil satuan (keterangan Denny, 20 Des 2026). Kasir harus bisa menjual keduanya.
 
 Alur jual:
-1. Kasir langsung masuk ke layar kasir tokonya.
+1. Kasir menekan **Jual**, tombol paling besar di Berandanya, dan langsung ada di tokonya. Admin dan owner memilih tokonya dulu.
 2. Pilih mode **Kode** atau **Foto**. Aplikasi mengingat pilihan terakhir tiap kasir.
-   - Kode: ketik beberapa huruf kode model, lalu pilih warna dan ukuran.
+   - Kode: ketik beberapa huruf kode model, lalu tekan ukurannya. Harga dan stoknya tampil di tombol itu.
    - Foto: kotak foto model, lalu pilih warna dan ukuran. Model tanpa foto tampil sebagai kotak berisi kodenya, jadi tetap bisa dijual.
 3. Pilih **Seri** atau **Satuan**. **[Default]** Seri jadi pilihan pertama.
    - Seri: aplikasi memasukkan semua warna kode model itu sekaligus. Satu seri = satu pcs tiap warna dalam satu ukuran (keputusan Denny, 20 Des 2026). Contoh: A-101-VCS ukuran midi dengan warna merah, kuning, hijau, coklat, biru = 1 seri berisi 5 pcs. Isi seri dibaca dari data warna aktif kode model, bukan ditulis mati.
-   - Kalau satu warna stoknya habis, aplikasi memberi tahu "Seri tidak lengkap: Navy habis", dan kasir bisa menjual seri yang kurang atau memilih satuan.
+   - Kalau satu warna stoknya habis, aplikasi memberi tahu "Seri tidak lengkap: Navy habis", dan kasir bisa menjual seri yang kurang (tombolnya jadi "Masukkan tanpa Navy") atau memilih satuan.
    - Satuan: pilih warna dan ukuran satu per satu.
 4. Model paling laku hari itu tampil di atas.
 5. Keranjang: jumlah (seri atau pcs), warna, ukuran, harga dari data produk. Harganya sama persis seperti Deera (keputusan Denny, 25 Des 2026), jadi:
    - Setiap kode model punya **satu harga jual per ukuran**, per pcs. Tidak ada harga seri terpisah: jual satu seri memakai harga ukuran itu untuk setiap pcs.
-   - Kasir bisa mengubah harga barang atau memberi diskon saat jualan, seperti kasir Deera.
+   - Kasir bisa mengubah harga barang atau memberi diskon saat jualan, seperti kasir Deera. Diskonnya satu untuk seluruh belanja, dalam rupiah atau persen. Harga biasanya tetap tercatat.
    - Mengubah harga di data produk hanya untuk yang punya izin ubah harga.
    - Harga banyak kode diisi sekaligus di Produk, tombol **Isi harga jual**: satu baris satu kode, satu kolom per ukuran, diketik atau ditempel dari Excel. Kotak yang dikosongkan tidak mengubah harga yang sekarang.
-6. Bayar: tunai, transfer, atau QRIS. **[Default]** kalau tunai, isi uang diterima dan tampil kembaliannya.
+6. Bayar: tunai, transfer, atau QRIS. **[Default]** kalau tunai, isi uang diterima dan tampil kembaliannya. Dikosongkan artinya uang pas. Tunai masuk ke laci toko itu, transfer dan QRIS ke rekening yang dipilih di Pengaturan, Lokasi, tab Pembayaran.
 7. Simpan (RPC `record_sale`): menulis penjualan, mengurangi stok toko, menambah kas, dalam satu transaksi.
 8. Struk keluar otomatis lewat printer Bluetooth. Struk menampilkan seri sebagai satu baris dengan rincian warna di bawahnya.
 
@@ -546,8 +546,8 @@ Semua berjalan di database. Kolom uang dan modal hanya bisa dicari, difilter, at
 | 4.9 Stok | Mutasi stok | kode model, nomor dokumen | lokasi, jenis mutasi, tanggal | terbaru, terlama, kode model, pcs terbanyak |
 | 4.9 Stok | Stok awal | kode model | lokasi, status, tanggal | terbaru, terlama, kode model, pcs terbanyak |
 | 4.9 Stok | Stok opname | nomor opname, kode model | lokasi, status (berjalan, selesai, batal), ada selisih, tanggal | terbaru, jumlah selisih |
-| 4.10 Kasir | Riwayat penjualan | nomor nota, nama pembeli, kode model | toko, kasir, cara bayar (tunai, transfer, QRIS), seri atau satuan, status (lunas, batal), tanggal | terbaru, total |
-| 4.10 Kasir | Pilih barang di kasir | kode model, warna | ukuran, warna, mode Kode atau Foto | paling laku, kode |
+| 4.10 Kasir | Riwayat penjualan | nomor nota, nama pembeli, kode model | toko, kasir, cara bayar (tunai, transfer, QRIS), seri atau satuan, status (lunas, ada retur, batal), tanggal | terbaru, terlama, total |
+| 4.10 Kasir | Pilih barang di kasir | kode model, warna | ukuran, warna, mode Kode atau Foto | paling laku, terbaru, kode |
 | 4.10 Kasir | Retur | nomor retur, nomor nota, kode model | toko, kasir, status (selesai, batal), tanggal | terbaru, total |
 | 4.10 Kasir | Tutup kas | nama kasir, catatan | toko, kasir, ada selisih, tanggal | terbaru, selisih |
 | 4.11 Distribusi | Surat jalan | nomor surat jalan, kode model | dari lokasi, ke lokasi, status (dikirim, diterima, selisih), tanggal | terbaru, terlama, nomor, pcs terbanyak |

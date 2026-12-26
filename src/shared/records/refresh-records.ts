@@ -32,6 +32,7 @@ const recordKeys = [
   'sales_orders',
   'resellers',
   'stock',
+  'sales',
   'history',
   'waiting-work',
 ]

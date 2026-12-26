@@ -19,6 +19,7 @@ const sourcePages: Partial<Record<MoneySource, (recordId: string) => RowPage>> =
     to: '/finance/debts/payments/$paymentId',
     params: { paymentId },
   }),
+  sale: (saleId) => ({ to: '/sales/$saleId', params: { saleId } }),
   cash_entry: (entryId) => ({ to: '/finance/entries/$entryId', params: { entryId } }),
 }
 

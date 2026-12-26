@@ -100,3 +100,44 @@ export async function orderSizes(client: AppClient, brandId: string, sizeIds: st
   })
   if (error) throw error
 }
+
+export async function listBankAccounts(client: AppClient, brandId: string) {
+  const { data, error } = await client
+    .from('cash_accounts')
+    .select('id, name')
+    .eq('brand_id', brandId)
+    .eq('kind', 'bank_account')
+    .is('archived_at', null)
+    .order('name')
+  if (error) throw error
+  return data
+}
+
+export async function getStoreAccounts(client: AppClient, locationId: string) {
+  const { data, error } = await client
+    .from('store_accounts')
+    .select('transfer_account_id, qris_account_id')
+    .eq('location_id', locationId)
+    .maybeSingle()
+  if (error) throw error
+  return data
+}
+
+type StoreAccounts = { transfer_account_id: string; qris_account_id: string }
+
+export async function saveStoreAccounts(
+  client: AppClient,
+  locationId: string,
+  chosen: StoreAccounts,
+  draft: DraftKey,
+) {
+  const { error } = await client.rpc('save_store_accounts', {
+    location_id: locationId,
+    ...(chosen.transfer_account_id
+      ? { transfer_account_id: chosen.transfer_account_id }
+      : {}),
+    ...(chosen.qris_account_id ? { qris_account_id: chosen.qris_account_id } : {}),
+    ...draft,
+  })
+  if (error) throw error
+}

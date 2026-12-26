@@ -46,6 +46,8 @@ it('starts from the bar at the bottom, ready to type, with the daily pages', asy
   await user.click(within(bar).getByRole('link', { name: 'Cari' }))
   expect(await field()).toHaveFocus()
   expect(await namesIn('list', 'Sering dipakai')).toEqual([
+    'Jual',
+    'Penjualan',
     'Surat jalan',
     'Produk',
     'Stok opname',

@@ -1,4 +1,4 @@
-import { useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useParams } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { messages } from '@/shared/messages'
@@ -7,6 +7,7 @@ import { refreshRecords } from '@/shared/records/refresh-records'
 import { LocationForm } from './location-form'
 import { archiveLocation, getLocation } from './master-requests'
 import { settingsHistoryTables } from './settings-history'
+import { StoreAccountsForm } from './store-accounts-form'
 
 const texts = messages.location
 
@@ -14,6 +15,11 @@ export function LocationPage() {
   const client = useClient()
   const queryClient = useQueryClient()
   const { locationId = '' } = useParams({ strict: false })
+
+  const location = useQuery({
+    queryKey: ['locations', 'detail', locationId],
+    queryFn: () => getLocation(client, locationId),
+  })
 
   return (
     <RecordPage
@@ -26,6 +32,17 @@ export function LocationPage() {
       duplicateText={texts.duplicate}
       load={() => getLocation(client, locationId)}
       archive={(archived) => archiveLocation(client, locationId, archived)}
+      extraTabs={
+        location.data?.kind === 'store'
+          ? [
+              {
+                id: 'payments',
+                label: messages.storeAccounts.title,
+                content: <StoreAccountsForm key={locationId} locationId={locationId} />,
+              },
+            ]
+          : []
+      }
     >
       <LocationForm locationId={locationId} onSaved={() => refreshRecords(queryClient)} />
     </RecordPage>

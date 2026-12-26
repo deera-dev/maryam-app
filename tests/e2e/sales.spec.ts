@@ -1,0 +1,71 @@
+import { expect, test } from '@playwright/test'
+import { expectToFit } from './accounts-helpers'
+import { addBrand, addStore, signInAsAdmin, signInAsCashier } from './brand-helpers'
+
+test('a cashier sells sets and single pieces for cash, with change', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(90_000)
+  const subdomain = addBrand()
+  addStore(subdomain)
+  await signInAsCashier(page, subdomain)
+  const isPhone = testInfo.project.name.startsWith('phone')
+  const picker = page.getByRole('dialog', { name: 'W-001-WLF' })
+
+  await page.getByRole('link', { name: 'Jual' }).first().click()
+  await expect(page.getByRole('list', { name: 'Pilih barang' })).toContainText(
+    'W-001-WLF',
+  )
+  await expectToFit(page, testInfo, 'sale-catalog')
+  await page.getByRole('button', { name: /^Midi/ }).click()
+  await picker.getByRole('button', { name: 'Tambah Jumlah seri' }).click()
+  await expect(picker.getByRole('status')).toContainText('4 pcs')
+  await expectToFit(page, testInfo, 'sale-pick-set')
+  await picker.getByRole('button', { name: 'Masukkan' }).click()
+
+  await page.getByRole('button', { name: /^Jumbo/ }).click()
+  await picker.getByText('Satuan').click()
+  await picker.getByRole('button', { name: 'Tambah 2 · Putih' }).click()
+  await picker.getByLabel('Harga per pcs').fill('260000')
+  await expect(picker.getByText(/Harga biasa Rp.275.000/)).toBeVisible()
+  await expectToFit(page, testInfo, 'sale-pick-pieces')
+  await picker.getByRole('button', { name: 'Masukkan' }).click()
+  await expect(picker).toBeHidden()
+  await expectToFit(page, testInfo, 'sale-catalog-picked')
+
+  if (isPhone) await page.getByRole('button', { name: 'Keranjang' }).click()
+  await page.getByLabel('Diskon', { exact: true }).fill('10000')
+  await page.getByRole('button', { name: /^Rp.1.300.000$/ }).click()
+  await expect(page.getByText('Kembalian')).toBeVisible()
+  await expectToFit(page, testInfo, 'sale-cart')
+  await page.getByRole('button', { name: 'Bayar' }).click()
+
+  await expect(page.getByRole('heading', { name: /^ST-/ })).toBeVisible()
+  await expect(page.getByText(/^Rp.1.250.000$/).first()).toBeVisible()
+  await expect(page.getByText(/^Rp.50.000$/).first()).toBeVisible()
+  await expectToFit(page, testInfo, 'sale')
+
+  await page.goto('/sales')
+  await expect(page.getByText(/^Rp.1.250.000$/)).toBeVisible()
+  await expectToFit(page, testInfo, 'sales')
+  await page.goto('/stock/movements')
+  await expect(page.getByText('Terjual, Toko 1').first()).toBeVisible()
+})
+
+test('a store without a bank account says where to choose one', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(90_000)
+  const subdomain = addBrand()
+  addStore(subdomain)
+  await signInAsAdmin(page, subdomain)
+  await page.goto('/settings/locations')
+  await page.getByRole('link', { name: /Toko 1/ }).click()
+  await page.getByRole('tab', { name: 'Pembayaran' }).click()
+  await page.getByLabel('Rekening QRIS').selectOption('Rekening contoh')
+  await expectToFit(page, testInfo, 'store-accounts')
+  await page.getByRole('button', { name: 'Simpan' }).click()
+  await page.reload()
+  await page.getByRole('tab', { name: 'Pembayaran' }).click()
+  await expect(page.getByLabel('Rekening QRIS')).not.toHaveValue('')
+})
