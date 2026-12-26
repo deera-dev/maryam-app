@@ -65,7 +65,7 @@ export const profitReport: Report = {
       main: 'gross_profit',
       columns: [
         { key: 'quantity', label: amounts.sold, kind: 'pieces', isSummed: true },
-        { key: 'unit_cost', label: messages.productModelCost.perPiece, kind: 'money' },
+        { key: 'unit_cost', label: texts.recordedCost, kind: 'money' },
         ...goods,
         { key: 'margin', label: amounts.margin, kind: 'percent' },
       ],
@@ -120,6 +120,7 @@ export const profitReport: Report = {
     const notes = [
       uncosted ? texts.uncosted.replace('{amount}', formatPieces(uncosted)) : null,
       typeof expenses === 'number' ? texts.expensesHint : null,
+      texts.recordedCostHint,
       typeof expenses === 'number' && !seesSalaries(brand) ? texts.withoutSalaries : null,
     ]
     return notes.filter(Boolean).join(' ') || null

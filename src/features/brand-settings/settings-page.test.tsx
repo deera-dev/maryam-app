@@ -1,5 +1,6 @@
 import { screen, waitFor } from '@testing-library/react'
 import { expect, it } from 'vitest'
+import { fakeMasters } from '../../../tests/fake-masters'
 import { sampleStaff } from '../../../tests/fake-staff'
 import { fakeSupabase, openApp, sampleBrand } from '../../../tests/fake-supabase'
 
@@ -23,4 +24,11 @@ it.each([
       screen.queryAllByRole('link', { name: 'Pindahkan data Doubleco' }),
     ).toHaveLength(times),
   )
+})
+
+it('keeps the costs per piece to the owner', async () => {
+  fakeMasters('sizes', [])
+  openApp('/settings')
+  expect(await screen.findByRole('link', { name: 'Ukuran' })).toBeVisible()
+  expect(screen.queryByRole('link', { name: 'Biaya tetap' })).not.toBeInTheDocument()
 })

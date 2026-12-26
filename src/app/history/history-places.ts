@@ -21,6 +21,10 @@ const brandPlace: Place = {
   title: messages.brandSettings.title,
   page: { to: '/settings/brand' },
 }
+const fixedCostPlace: Place = {
+  title: messages.fixedCost.title,
+  page: { to: '/settings/fixed-costs' },
+}
 const openingPlace: Place = {
   kind: 'supply_opening',
   title: messages.purchase.sources.opening,
@@ -70,6 +74,8 @@ const places: Record<string, Place> = {
     key: 'parent_id',
     page: { to: '/settings/wage-rates' },
   },
+  fixed_cost_sheets: fixedCostPlace,
+  fixed_costs: { ...fixedCostPlace, key: 'parent_id' },
   reject_reasons: { kind: 'reject_reason' },
   finishing_tasks: { kind: 'finishing_task' },
   finishing_rates: ofParent('finishing_task'),

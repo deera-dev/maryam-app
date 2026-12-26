@@ -53,6 +53,7 @@ export type FormName =
   | 'receive_finishing'
   | 'product_prices'
   | 'product_costs'
+  | 'fixed_costs'
   | 'price_list'
   | 'sales_order'
   | 'order_return'

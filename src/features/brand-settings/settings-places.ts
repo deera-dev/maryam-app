@@ -71,6 +71,12 @@ export const settingsPlaces: SettingsPlace[] = [
     about: about.finishingRates,
   },
   {
+    id: 'fixedCosts',
+    to: '/settings/fixed-costs',
+    name: messages.fixedCost.title,
+    about: about.fixedCosts,
+  },
+  {
     id: 'fabricTypes',
     to: '/settings/names/$list',
     params: { list: 'fabric_types' },
@@ -104,6 +110,8 @@ export const settingsPlaces: SettingsPlace[] = [
     about: about.printing,
   },
 ]
+
+export const ownerPlaces = new Set<SettingsPlace['id']>(['fixedCosts'])
 
 export const doublecoPlace: SettingsPlace = {
   id: 'doubleco',

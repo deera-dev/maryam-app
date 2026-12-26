@@ -17,11 +17,15 @@ Komponen modal per pcs per kode model:
 | Upah jahit | Upah per pcs dari data penjahit dan kode model (4.6, 4.7) |
 | Puring dan bordir | Diisi per kode model di "Atur biaya model" (`product_model_costs`) |
 | Finishing | Total upah borongan finishing kode model itu (4.8) |
+| Biaya tetap | Gaji, listrik, dan sewa yang dibagi rata ke tiap pcs, dari Pengaturan (`fixed_costs`) |
+| Toko | Biaya tetap per toko, ditambahkan jadi HPP masuk toko |
 
 ```
 modal per pcs = (total bahan + total alat + total upah jahit + total puring/bordir + total finishing) / pcs lolos
 rugi reject per pcs = modal per pcs − (total modal / pcs hasil potong)
 ```
+
+**HPP produksi** = modal per pcs + biaya tetap per pcs. **HPP masuk toko** = HPP produksi + biaya tetap toko itu. Keduanya baru muncul kalau semua bagian sudah tercatat. Laporan laba memakai modal per pcs tanpa biaya tetap, supaya gaji dan sewa tidak dihitung dua kali. Rinciannya di `docs/keputusan/2026-12-26-hpp-asli-per-kode.md`.
 
 Contoh dari surat kesepakatan (angka contoh): kancing Rp 180.000 dan alat lain untuk 220 pcs W-001-WLF menjadi Rp 3.000 per pcs. Modal W-001-WLF Rp 168.000 per pcs dari bahan, alat, upah, dan finishing.
 
@@ -33,7 +37,8 @@ Pembagi modal adalah **jumlah pcs lolos**, dengan rincian rugi reject (keputusan
 
 Yang sudah jadi (26 Des 2026), penjelasannya di `docs/keputusan/2026-12-26-hpp-lengkap.md`:
 - Halaman **HPP** di menu Produk: semua kode dengan tiap komponen, bisa jadi tabel dan diunduh.
-- Tab **HPP** di halaman produk: rincian, upah finishing per pekerjaan, barang rusak dan alasannya, dan tautan ke kartu jahit dan finishing.
+- **Biaya tetap** di Pengaturan, untuk owner: gaji, listrik, sewa, dan biaya toko, berlaku mulai tanggal tertentu.
+- Tab **HPP** di halaman produk: rincian per pcs sampai masuk toko, yang belum dicatat dengan tombol mengisinya, upah finishing per pekerjaan, barang rusak dan alasannya, dan tautan ke kartu jahit dan finishing.
 - **Atur biaya model**: puring dan bordir, per pcs atau total sekali potong.
 
 Rugi reject per penjahit, penyebab, supplier kain, dan kode ada di menu Laporan. Untung penjualan sudah dihitung ulang sendiri waktu HPP jadi final, karena laporan laba selalu memakai HPP terbaru.
@@ -43,6 +48,6 @@ Tampilan: daftar kode model dengan rincian tiap komponen, dan setiap angka bisa 
 Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, siapa, kapan, alasan, pemberi izin) dan tampil di tab Riwayat halaman detail (PRD 4.17).
 
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
-- **Modal per pcs:** cari kode model. Filter status (sementara, final), tanggal potong, ada rugi reject. Urutkan kode, modal per pcs, rugi reject.
+- **Modal per pcs:** cari kode model. Filter status (sementara, final), kelengkapan, tanggal potong, ada rugi reject. Urutkan kode, modal per pcs, rugi reject.
 
 Selesai kalau HPP tiap kode model terhitung otomatis dan tes hitungan dengan angka contoh surat kesepakatan lolos.

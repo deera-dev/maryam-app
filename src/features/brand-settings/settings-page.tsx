@@ -1,16 +1,19 @@
 import { Link } from '@tanstack/react-router'
 import { ChevronRight } from 'lucide-react'
+import { useCurrentStaff } from '@/shared/current-staff'
 import { DescribedText } from '@/shared/described-text'
 import { messages } from '@/shared/messages'
 import { rowClasses } from '@/shared/records/record-row'
 import { RoleOnly } from '@/shared/records/role-only'
 import { ScreenHeader } from '@/shared/screen-header'
-import { doublecoPlace, settingsPlaces } from './settings-places'
+import { doublecoPlace, ownerPlaces, settingsPlaces } from './settings-places'
 import { useIsDeveloper } from './use-is-developer'
 
 export function SettingsPage() {
   const isDeveloper = useIsDeveloper()
-  const places = isDeveloper ? [...settingsPlaces, doublecoPlace] : settingsPlaces
+  const { brand } = useCurrentStaff()
+  const opened = settingsPlaces.filter(({ id }) => brand.is_owner || !ownerPlaces.has(id))
+  const places = isDeveloper ? [...opened, doublecoPlace] : opened
 
   return (
     <RoleOnly title={messages.settings.title}>

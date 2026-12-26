@@ -86,10 +86,9 @@ it('shows the supplies of a cut with their purchase, and voids one', async () =>
 it('adds up the cost of a cut for who may see it', async () => {
   const { user } = openProducts('/products/first', 'finance', 290_000)
   await openTab(user, 'HPP')
-  expect(screen.getByText('Rp 90.000')).toBeVisible()
   expect(screen.getByText('Sementara')).toBeVisible()
   expect(screen.getByText(/^Dibagi 10 pcs hasil potong/)).toBeVisible()
-  expect(screen.getByText('Setrika 20.000 · Lipat 10.000')).toBeVisible()
+  expect(screen.getByText(/Setrika Rp 20.000 · Lipat Rp 10.000$/)).toBeVisible()
   expect(screen.getByRole('link', { name: 'Buka Upah jahit' })).toHaveAttribute(
     'href',
     '/sewing/first',
@@ -102,9 +101,9 @@ it('says how much of the cost comes from ruined pieces', async () => {
   const reasons = [{ id: 'loose', name: 'Jahitan lepas', quantity: 2 }]
   const final = { status: 'final', passed: 8, rejected: 2, reject_reasons: reasons }
   server.state.answers['POST /rest/v1/rpc/get_product_costs'] = () => [
-    [{ ...sampleCosts, ...final, unit_cost: 112_500, reject_loss: 22_500 }],
+    [{ ...sampleCosts, ...final, cost_so_far: 117_200, reject_loss: 22_500 }],
   ]
-  expect(await screen.findByText('Rp 112.500')).toBeVisible()
+  expect(await screen.findByText('Rp 117.200')).toBeVisible()
   expect(screen.getByText('Dibagi 8 pcs yang lolos.')).toBeVisible()
   expect(screen.getByText(/Rp 22.500 per pcs dari barang rusak/)).toBeVisible()
   expect(await namesShown('Barang rusak')).toEqual(['Jahitan lepas2 pcs'])
@@ -114,8 +113,63 @@ it('says how much of the cost comes from ruined pieces', async () => {
 it('does not give a cost while a price is still missing', async () => {
   const { server } = openProducts('/products/first?tab=cost', 'admin', 290_000)
   server.state.answers['POST /rest/v1/rpc/get_product_costs'] = () => [
-    [{ ...sampleCosts, unit_cost: null, unpriced: 2 }],
+    [
+      {
+        ...sampleCosts,
+        unit_cost: null,
+        production_cost: null,
+        cost_so_far: null,
+        unpriced: 2,
+        gaps: ['price'],
+        store_costs: [],
+      },
+    ],
   ]
-  expect(await screen.findByText('Belum lengkap')).toBeVisible()
+  expect((await screen.findAllByText('Belum lengkap'))[0]).toBeVisible()
   expect(screen.getByText(/^2 bahan atau alat yang dipakai belum ada/)).toBeVisible()
+})
+
+it('shows where every part of the cost comes from, up to the store', async () => {
+  openProducts('/products/first?tab=cost', 'admin', 290_000)
+  const costs = await screen.findByLabelText('HPP per pcs')
+  const lines = [...costs.children].map(({ textContent }) =>
+    textContent?.replace(/\u00a0/g, ' '),
+  )
+  expect(lines).toEqual([
+    'KainRp 29.000Rp 290.000 dibagi 10 pcs',
+    'AlatRp 48.000Rp 480.000 dibagi 10 pcs',
+    'Upah jahitRp 10.000Rp 100.000 dibagi 10 pcs',
+    'FinishingRp 3.000Rp 30.000 dibagi 10 pcs · Setrika Rp 20.000 · Lipat Rp 10.000',
+    'ListrikRp 1.200Biaya tetap, sama untuk semua kode',
+    'GajiRp 3.500Biaya tetap, sama untuk semua kode',
+    'HPP produksiRp 94.700',
+    'Biaya Toko SatuRp 2.300Biaya tetap, sama untuk semua kode',
+    'HPP masuk Toko SatuRp 97.000',
+  ])
+})
+
+it('says what is missing, and opens the place to fill it in', async () => {
+  const { server } = openProducts('/products/first?tab=cost', 'admin', 290_000)
+  server.state.answers['POST /rest/v1/rpc/get_product_costs'] = () => [
+    [
+      {
+        ...sampleCosts,
+        fabric_cost: 0,
+        supply_cost: 0,
+        production_cost: null,
+        cost_so_far: 17_700,
+        gaps: ['fabric', 'supply', 'fixed_cost'],
+        store_costs: [],
+      },
+    ],
+  ]
+  expect(await screen.findByText('HPP sejauh ini')).toBeVisible()
+  expect(screen.getByText('Rp 17.700')).toBeVisible()
+  expect(screen.getByText('Belum dicatat: Kain, Alat, Biaya tetap.')).toBeVisible()
+  expect(screen.getAllByText('Belum dicatat')).toHaveLength(3)
+  expect(screen.getByRole('link', { name: 'Isi Alat' })).toHaveAttribute(
+    'href',
+    '/supplies/use?model=first',
+  )
+  expect(screen.queryByRole('link', { name: 'Isi Biaya tetap' })).not.toBeInTheDocument()
 })

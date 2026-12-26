@@ -10,8 +10,8 @@ import { rowClasses } from '@/shared/records/record-row'
 import { RoleOnly } from '@/shared/records/role-only'
 import { formatPieces } from '@/shared/stock/stock-lines'
 import { type ListedCost, listProductCosts } from './cost-requests'
-import { costFile, costTable, nameOfCost } from './cost-table'
-import { CostStatusBadge, showUnitCost } from './model-cost'
+import { costFile, costTable, nameGaps, nameOfCost } from './cost-table'
+import { CostStatusBadge } from './model-cost'
 
 const texts = messages.productModelCost
 const filters = [
@@ -19,6 +19,11 @@ const filters = [
     id: 'statuses' as const,
     label: messages.settings.statusLabel,
     options: toOptions(texts.statuses),
+  },
+  {
+    id: 'complete' as const,
+    label: texts.complete,
+    options: toOptions(texts.completeness),
   },
   { id: 'losses' as const, label: texts.rejected, options: toOptions(texts.withLoss) },
   { id: 'dates' as const, label: messages.cutting.date, options: [], isDates: true },
@@ -60,7 +65,7 @@ function CostList() {
 }
 
 function CostRow({ cost }: { cost: ListedCost }) {
-  const { status, pieces, rejected, reject_loss } = cost
+  const { status, pieces, rejected, reject_loss, gaps, cost_so_far } = cost
   return (
     <Link
       to="/products/$modelId"
@@ -80,13 +85,19 @@ function CostRow({ cost }: { cost: ListedCost }) {
             reject_loss !== null &&
               reject_loss > 0 &&
               `${texts.rejectLoss} ${formatRupiah(reject_loss)}`,
+            gaps.length > 0 &&
+              texts.notRecordedYet.replace('{names}', nameGaps(gaps)).replace(/\.$/, ''),
           ])}
         </span>
         <CostStatusBadge status={status} />
       </span>
       <span className="flex shrink-0 flex-col items-end leading-tight">
-        <span className="title text-xl">{showUnitCost(cost)}</span>
-        <span className="text-muted-foreground">{texts.unit}</span>
+        <span className="title text-xl">
+          {cost_so_far === null ? texts.incomplete : formatRupiah(cost_so_far)}
+        </span>
+        <span className="text-muted-foreground">
+          {gaps.length > 0 ? texts.incomplete : texts.unit}
+        </span>
       </span>
     </Link>
   )

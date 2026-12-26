@@ -96,6 +96,11 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Tanggal gajian | `pay_day` | Tanggal gaji dibayar tiap bulan. 31 berarti hari terakhir |
 | HPP | `cogs` / `unit_cost` | Biaya membuat satu pcs: bahan, alat, upah jahit, puring dan bordir, finishing. Di layar selalu ditulis HPP, bukan modal (keputusan Denny, 26 Des 2026) |
 | HPP sementara | `product_model_cost` | Biaya bahan dan alat satu kode model dibagi pcs hasil potong, sebelum upah dan finishing dihitung |
+| Biaya tetap | `fixed_cost`, `fixed_cost_sheet` | Biaya yang sama untuk semua model (gaji, listrik, sewa, toko), dibagi rata ke tiap pcs. Satu daftar berlaku mulai satu tanggal |
+| HPP sejauh ini | `cost_so_far` | HPP dari yang sudah tercatat, selama masih ada yang belum |
+| HPP produksi | `production_cost` | HPP lengkap sampai jadi barang, termasuk biaya tetap |
+| HPP masuk toko | `store_costs` | HPP produksi ditambah biaya tetap satu toko |
+| Belum dicatat | `cost_gap` | Bagian HPP yang belum ada catatannya |
 | Rugi reject | `reject_loss` | Bagian HPP yang berasal dari barang reject akhir |
 | Nomor dokumen / awalan | `document_number` / `document_prefix` | Misal SJ-2612-0001. Jenisnya `delivery_note`, `receipt`, `payment_slip`, `purchase`, `sales_order` |
 | Buku mutasi | `ledger`, tabel berakhiran `_movements` | Tabel yang mencatat setiap kejadian sebagai satu baris |
