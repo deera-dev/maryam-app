@@ -39,6 +39,7 @@ test('an admin records opening stock, reads it per set, then takes it back', asy
   const products = page.getByRole('list', { name: 'Produk' }).getByRole('listitem')
   await expect(products).toContainText(['8 pcs'])
   await products.getByRole('link').click()
+  await page.getByRole('tab', { name: 'Stok' }).click()
   await expect(page.getByText('Kurang', { exact: true })).toBeVisible()
   await expect(page.getByText('8 pcs · 3 seri lengkap')).toBeVisible()
   await expectToFit(page, testInfo, 'product-stock')

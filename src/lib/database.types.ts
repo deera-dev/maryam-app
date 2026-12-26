@@ -6629,6 +6629,14 @@ export type Database = {
         Returns: undefined
       }
       count_goods_in_transit: { Args: { product_model_id: string }; Returns: number }
+      count_production_stages: {
+        Args: { brand_id: string }
+        Returns: {
+          models: number
+          pieces: number
+          stage: Database['public']['Enums']['production_stage']
+        }[]
+      }
       count_unread_notifications: { Args: { brand_id: string }; Returns: number }
       decide_deduction: {
         Args: {
@@ -7178,6 +7186,15 @@ export type Database = {
           places: Json
           quantity: number
           set_count: number
+        }[]
+      }
+      get_production_journey: {
+        Args: { product_model_id: string }
+        Returns: {
+          moved_at: string
+          moved_by: string
+          pieces: number
+          stage: Database['public']['Enums']['production_stage']
         }[]
       }
       get_production_receipt: {
@@ -8691,6 +8708,32 @@ export type Database = {
           pieces: number
           status: Database['public']['Enums']['product_model_status']
           unit_cost: number
+        }[]
+      }
+      list_production_models: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_stages?: Database['public']['Enums']['production_stage'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['quantity_sort']
+        }
+        Returns: {
+          at_finishing: number
+          at_sewer: number
+          code: string
+          cut_on: string
+          id: string
+          in_repair: number
+          in_store: number
+          in_transit: number
+          in_warehouse: number
+          main_fabric_name: string
+          on_its_way: number
+          period_label: string
+          to_inspect: number
+          uncarded: number
         }[]
       }
       list_products: {
@@ -10903,6 +10946,16 @@ export type Database = {
       product_model_sort: 'newest' | 'oldest' | 'code' | 'pieces'
       product_model_status: 'in_use' | 'archived' | 'voided'
       product_sort: 'newest' | 'oldest' | 'code' | 'quantity'
+      production_stage:
+        | 'uncarded'
+        | 'at_sewer'
+        | 'to_inspect'
+        | 'in_repair'
+        | 'at_finishing'
+        | 'on_its_way'
+        | 'in_warehouse'
+        | 'in_transit'
+        | 'in_store'
       purchase_kind: 'fabric' | 'supply'
       purchase_payment: 'cash' | 'credit' | 'opening'
       purchase_sort: 'newest' | 'oldest' | 'quantity' | 'price'
@@ -11327,6 +11380,17 @@ export const Constants = {
       product_model_sort: ['newest', 'oldest', 'code', 'pieces'],
       product_model_status: ['in_use', 'archived', 'voided'],
       product_sort: ['newest', 'oldest', 'code', 'quantity'],
+      production_stage: [
+        'uncarded',
+        'at_sewer',
+        'to_inspect',
+        'in_repair',
+        'at_finishing',
+        'on_its_way',
+        'in_warehouse',
+        'in_transit',
+        'in_store',
+      ],
       purchase_kind: ['fabric', 'supply'],
       purchase_payment: ['cash', 'credit', 'opening'],
       purchase_sort: ['newest', 'oldest', 'quantity', 'price'],

@@ -15,6 +15,7 @@ import { sendGoods } from './delivery-requests'
 import { SendFields } from './send-fields'
 import { sendRules } from './send-rules'
 import type { SendSearch } from './send-search'
+import { useAskedGoods } from './use-asked-goods'
 import { useLikelyRoute } from './use-likely-route'
 
 const texts = messages.delivery
@@ -46,13 +47,14 @@ function SendForm({ draftId }: { draftId: string | undefined }) {
   const navigate = useNavigate()
   const { brand } = useCurrentStaff()
   const { findRoute, keepRoute } = useLikelyRoute()
+  const { asked, takeAsked } = useAskedGoods()
   const [deliveryId] = useState(() => crypto.randomUUID())
   const queryClient = useQueryClient()
   const { batch: batchId }: SendSearch = useSearch({ strict: false })
 
   async function startFrom(id: string) {
     const batch = await getReceivedBatch(client, id)
-    const route = await findRoute(batch?.location_id)
+    const route = await findRoute({ startsAt: batch?.location_id })
     if (!batch || route.from_location_id !== batch.location_id)
       return { route, goods: {} }
     const goods = await findGoodsLeft(client, queryClient, batch)
@@ -68,10 +70,12 @@ function SendForm({ draftId }: { draftId: string | undefined }) {
       rules={sendRules}
       labels={labels}
       load={async () => {
-        const { route, goods } = batchId
-          ? await startFrom(batchId)
-          : { route: await findRoute(), goods: {} }
-        return { ...route, pieces: JSON.stringify(goods), note: '' }
+        if (batchId) {
+          const { route, goods } = await startFrom(batchId)
+          return { ...route, pieces: JSON.stringify(goods), note: '' }
+        }
+        const route = await findRoute({ isWarehouse: asked.length > 0 })
+        return { ...route, pieces: await takeAsked(route), note: '' }
       }}
       save={async (values, draft) => {
         await sendGoods(

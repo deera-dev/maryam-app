@@ -12,12 +12,11 @@ import { FormError } from '@/shared/ui/form-error'
 import { CodeAmounts } from './code-amounts'
 import { groupByColor } from './group-by-color'
 import { PiecesGroup } from './pieces-group'
-import type { ModelItem } from './stock-queries'
+import { everythingLeft, type ItemsQuery, takeEverything } from './take-everything'
 import { countPieces, readTypedPieces } from './typed-pieces'
 
 const texts = messages.delivery
 
-type ItemsQuery = { queryKey: string[]; queryFn: () => Promise<ModelItem[]> }
 export type PickModels = {
   label: string
   picked: string[]
@@ -30,11 +29,13 @@ type GoodsByModelProps = {
   itemsQuery: (modelId: string) => ItemsQuery
   fillText: string
   fillAllText: string
+  asked?: string[]
   children: (pick: PickModels) => ReactNode
 }
 
 export function GoodsByModel(props: GoodsByModelProps) {
   const { value, onChange, itemsQuery, fillText, fillAllText, children } = props
+  const { asked = [] } = props
   const typed = readTypedPieces(value)
   const write = (next: typeof typed) => onChange(JSON.stringify(next))
   const queryClient = useQueryClient()
@@ -44,15 +45,10 @@ export function GoodsByModel(props: GoodsByModelProps) {
     write(rest)
   }
 
-  const fillAll = useMutation({
-    mutationFn: () =>
-      Promise.all(
-        Object.keys(typed).map(async (modelId) => {
-          const items = await queryClient.fetchQuery(itemsQuery(modelId))
-          return [modelId, everythingLeft(items)] as const
-        }),
-      ),
-    onSuccess: (filled) => write(Object.fromEntries(filled)),
+  const missing = asked.filter((id) => !typed[id])
+  const fill = useMutation({
+    mutationFn: (modelIds: string[]) => takeEverything(queryClient, modelIds, itemsQuery),
+    onSuccess: (filled) => write({ ...typed, ...filled }),
   })
 
   return (
@@ -76,13 +72,23 @@ export function GoodsByModel(props: GoodsByModelProps) {
         <Button
           variant="outline"
           className="self-start"
-          pending={fillAll.isPending}
-          onClick={() => fillAll.mutate()}
+          pending={fill.isPending}
+          onClick={() => fill.mutate(Object.keys(typed))}
         >
           {fillAllText}
         </Button>
       ) : null}
-      <FormError error={fillAll.error} />
+      {missing.length > 0 ? (
+        <Button
+          variant="outline"
+          className="self-start"
+          pending={fill.isPending}
+          onClick={() => fill.mutate(missing)}
+        >
+          {messages.production.addAsked.replace('{amount}', formatNumber(missing.length))}
+        </Button>
+      ) : null}
+      <FormError error={fill.error} />
       {children({
         label: Object.keys(typed).length > 0 ? texts.addModel : messages.cutting.code,
         picked: Object.keys(typed),
@@ -94,14 +100,6 @@ export function GoodsByModel(props: GoodsByModelProps) {
 
 function addAmounts(typed: Record<string, string>) {
   return Object.values(typed).reduce((sum, amount) => sum + (countPieces(amount) || 0), 0)
-}
-
-function everythingLeft(items: { id: string; quantity: number }[]) {
-  return Object.fromEntries(
-    items
-      .filter(({ quantity }) => quantity > 0)
-      .map(({ id, quantity }) => [id, String(quantity)]),
-  )
 }
 
 type ModelGoodsProps = {
@@ -148,6 +146,9 @@ function ModelGoods(props: ModelGoodsProps) {
         <RetryMessage error={items.error} onRetry={() => items.refetch()} />
       ) : null}
       {items.isPending ? <Loading /> : null}
+      {items.data && kept.length === 0 ? (
+        <p className="text-muted-foreground">{messages.production.noneHere}</p>
+      ) : null}
       {groupByColor(kept).map(({ id, name, sizes }) => (
         <PiecesGroup
           key={id}

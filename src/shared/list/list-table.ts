@@ -31,6 +31,7 @@ export type ListTable<Row, Sort extends string = string> = {
   badge?: (row: Row) => ReactNode
   page: (row: Row) => RowPage | null
   action?: (row: Row) => ReactNode
+  lead?: ((row: Row) => ReactNode) | undefined
   columns: TableColumn<Row, Sort>[]
 }
 

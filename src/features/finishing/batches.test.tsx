@@ -42,6 +42,39 @@ it('hands over what finishing still has', async () => {
   )
 })
 
+it('starts with everything of the codes that were picked, and keeps it editable', async () => {
+  const { server, user } = openFinishing('/finishing/batches/new?models=first')
+  await user.click(await screen.findByRole('button', { name: /^W-002-WLF/ }))
+  const white = within(await screen.findByRole('group', { name: '2 · Putih' }))
+  expect(white.getByLabelText('Midi')).toHaveValue('8')
+  expect(screen.getByText('20 pcs')).toBeVisible()
+  await user.clear(white.getByLabelText('Midi'))
+  await user.type(white.getByLabelText('Midi'), '6')
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  await waitFor(() =>
+    expect(server.lastBody('hand_over_finished_goods')).toMatchObject({
+      location_id: 'warehouse',
+      pieces: [
+        { product_item_id: 'black-midi', quantity: 12 },
+        { product_item_id: 'white-midi', quantity: 6 },
+      ],
+    }),
+  )
+})
+
+it('puts a picked code back after it was taken out', async () => {
+  const { user } = openFinishing('/finishing/batches/new?models=first')
+  const open = async () =>
+    user.click(await screen.findByRole('button', { name: /^W-002-WLF/ }))
+  await open()
+  await user.click(await screen.findByRole('button', { name: 'Keluarkan W-002-WLF' }))
+  expect(screen.queryByRole('group', { name: '2 · Putih' })).not.toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Tambahkan 1 kode yang dipilih' }))
+  await open()
+  const white = within(await screen.findByRole('group', { name: '2 · Putih' }))
+  expect(white.getByLabelText('Midi')).toHaveValue('8')
+})
+
 it('lets the warehouse count what it receives', async () => {
   const { server, user } = openFinishing('/finishing/batches', 'distribution')
   expect(await namesShown('Serahan ke gudang')).toEqual([

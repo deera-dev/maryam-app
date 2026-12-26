@@ -33,7 +33,7 @@ it('shows where the pieces are now, without asking for a period', async () => {
     ],
   })
   const rows = await rowsOf('Laporan produksi')
-  expect(await rows.findByRole('link', { name: /^Belum diserahkan/ })).toHaveTextContent(
+  expect(await rows.findByRole('link', { name: /^Belum ada kartu/ })).toHaveTextContent(
     '2 kode',
   )
   expect(asked()).toMatchObject({ counted_by: 'stage', sort: 'step' })

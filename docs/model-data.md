@@ -110,9 +110,11 @@ Aturannya di `docs/keputusan/2026-12-25-potong-dan-kode-model.md`.
 | Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
 |---|---|---|---|
 | `product_models.photo_path` | Folder fotonya di penyimpanan `product-photos`: brand, model, lalu foto. Isinya `large.jpg` dan `small.jpg` | Semua staf brand itu | `set_product_photo`: distribusi, admin, owner |
-| `product_prices` | `product_model_id`, `size_id`, `price` per pcs (kosong artinya belum diisi) | Semua staf brand itu | `save_product_prices` (satu kode), `save_price_list` (banyak kode): yang punya izin ubah harga |
+| `product_prices` | `product_model_id`, `size_id`, `price` per pcs (kosong artinya belum diisi) | Potong, gudang bahan, distribusi, kasir, keuangan. Jahit dan finishing tidak | `save_product_prices` (satu kode), `save_price_list` (banyak kode): yang punya izin ubah harga |
 
 Daftarnya lewat `list_products`, yang hanya mengirim stok ke peran yang boleh melihat stok. Aturannya di `docs/keputusan/2026-12-25-produk.md`.
+
+Posisi barang tiap kode dibaca lewat `list_production_models` (daftar), `count_production_stages` (jumlah per tahap), dan `get_production_journey` (satu kode). Ketiganya dan Laporan produksi memakai `private.pieces_in_stages`. Tanpa harga atau HPP. Aturannya di `docs/keputusan/2026-12-26-tahap-produksi.md`.
 
 ## Stok barang jadi
 

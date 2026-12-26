@@ -9,7 +9,9 @@ function named(rows: { id: string; name: string }[]) {
 }
 
 export function productFileRows(products: ProductRow[]): FileRows {
-  const sizes = named(products.flatMap((product) => product.sizes))
+  const sizes = named(
+    products.flatMap((product) => product.sizes.filter(({ price }) => price !== null)),
+  )
   const places = named(products.flatMap((product) => product.places))
   return fileRows(
     [

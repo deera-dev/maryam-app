@@ -8,22 +8,21 @@ import { useCurrentStaff } from '@/shared/current-staff'
 import { DraftForm } from '@/shared/drafts/draft-form'
 import { requiredChoice } from '@/shared/form-rules'
 import { messages } from '@/shared/messages'
+import { askedModels } from '@/shared/product-models/model-search'
 import { NewRecordPage } from '@/shared/records/new-record-page'
 import { inUse } from '@/shared/records/use-choices'
-import { useLastChoice } from '@/shared/records/use-last-choice'
 import { GoodsByModel } from '@/shared/stock/goods-by-model'
 import { formatPieces } from '@/shared/stock/stock-lines'
+import { takeEverything } from '@/shared/stock/take-everything'
 import { addPieces, filledPieces } from '@/shared/stock/typed-pieces'
-import {
-  stockLocationsQuery,
-  useStockLocations,
-} from '@/shared/stock/use-stock-locations'
+import { useStockLocations } from '@/shared/stock/use-stock-locations'
 import { SelectField } from '@/shared/ui/select-field'
 import { TextAreaField } from '@/shared/ui/text-area-field'
 import { handOverGoods } from './batch-requests'
 import { FinishingModelPicker } from './finishing-model-picker'
 import { finishingStaff } from './finishing-roles'
 import { listGoodsLeft } from './model-requests'
+import { useLikelyWarehouse } from './use-likely-warehouse'
 
 const texts = messages.finishingBatch
 
@@ -60,24 +59,6 @@ export function HandOverPage() {
   )
 }
 
-function useLikelyWarehouse() {
-  const client = useClient()
-  const queryClient = useQueryClient()
-  const { brand } = useCurrentStaff()
-  const { likelyChoice, keepChoice } = useLastChoice('finishing-warehouse')
-
-  return {
-    keepWarehouse: keepChoice,
-    async findWarehouse() {
-      const locations = await queryClient
-        .ensureQueryData(stockLocationsQuery(client, brand.id))
-        .catch(() => [])
-      const warehouses = locations.filter(({ kind }) => kind !== 'store')
-      return likelyChoice(inUse(locations)) || likelyChoice(inUse(warehouses))
-    },
-  }
-}
-
 function HandOverForm({ draftId }: { draftId: string | undefined }) {
   const client = useClient()
   const navigate = useNavigate()
@@ -85,7 +66,12 @@ function HandOverForm({ draftId }: { draftId: string | undefined }) {
   const locations = useStockLocations()
   const { findWarehouse, keepWarehouse } = useLikelyWarehouse()
   const [batchId] = useState(() => crypto.randomUUID())
-  const { model }: { model?: string } = useSearch({ strict: false })
+  const queryClient = useQueryClient()
+  const asked = askedModels(useSearch({ strict: false }))
+  const goodsLeft = (modelId: string) => ({
+    queryKey: ['finishing', 'left', modelId],
+    queryFn: () => listGoodsLeft(client, modelId),
+  })
 
   return (
     <DraftForm
@@ -99,7 +85,7 @@ function HandOverForm({ draftId }: { draftId: string | undefined }) {
       }}
       load={async () => ({
         location_id: await findWarehouse(),
-        pieces: JSON.stringify(model ? { [model]: {} } : {}),
+        pieces: JSON.stringify(await takeEverything(queryClient, asked, goodsLeft)),
         note: '',
       })}
       save={async (values, draft) => {
@@ -147,10 +133,8 @@ function HandOverForm({ draftId }: { draftId: string | undefined }) {
               <GoodsByModel
                 value={field.value}
                 onChange={field.onChange}
-                itemsQuery={(modelId) => ({
-                  queryKey: ['finishing', 'left', modelId],
-                  queryFn: () => listGoodsLeft(client, modelId),
-                })}
+                itemsQuery={goodsLeft}
+                asked={asked}
                 fillText={texts.fillModel}
                 fillAllText={texts.fillEverything}
               >

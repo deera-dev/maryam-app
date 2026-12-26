@@ -53,7 +53,7 @@ Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, si
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
 - **Tukang potong:** cari nama, inisial. Filter aktif atau arsip. Urutkan nama, terbaru.
 - **Kartu WO:** cari kode, kode pola, kain, tukang potong. Filter status, tukang potong, bahan utama, ukuran, perubahan, tanggal. Urutkan belum dipotong dulu, terbaru, terlama, kode.
-- **Model:** tampil di menu **Produk** (`docs/fitur/stok.md`), karena satu kode untuk satu kali potong dan daftarnya sama. Rincian potongan ada di tab Potongan halaman produk, HPP-nya di tab HPP. Filter status jahit (belum diserahkan, di penjahit, selesai) menyusul.
+- **Model:** tampil di menu **Produk** (`docs/fitur/stok.md`), karena satu kode untuk satu kali potong dan daftarnya sama. Rincian potongan ada di tab Potongan halaman produk, HPP-nya di tab HPP. Tahap tiap kode, dari belum ada kartu sampai di toko, ada di **Semua kode** (`docs/keputusan/2026-12-26-tahap-produksi.md`).
 
 Rinciannya di `docs/keputusan/2026-12-25-potong-dan-kode-model.md`.
 

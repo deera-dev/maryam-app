@@ -85,7 +85,7 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
         'Di finishing',
         'Upah berjalan',
       ],
-      menu: ['Produk', 'Produksi', 'Kirim & pesanan'],
+      menu: ['Produk', 'Produksi', 'Finishing', 'Kirim & pesanan'],
     },
   ],
   [
@@ -114,7 +114,7 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
         'Produk',
         'Stok opname',
       ],
-      menu: ['Produk', 'Produksi', 'Kirim & pesanan'],
+      menu: ['Produk', 'Produksi', 'Finishing', 'Kirim & pesanan'],
     },
   ],
   [

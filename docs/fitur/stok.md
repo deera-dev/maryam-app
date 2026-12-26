@@ -22,6 +22,7 @@ Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, si
 
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
 - **Produk:** semua kode model sebagai kotak foto dengan ukuran, harga, dan stok tiap lokasi. Cari kode model, warna. Filter stok (masih ada, habis, belum masuk), lokasi, ukuran, warna, belum ada foto atau harga, tanggal potong, tukang potong, bahan utama, status. Urutkan terbaru, terlama, kode, stok terbanyak. Stok opname, stok awal, dan mutasi dibuka dari halaman ini. Rinciannya di `docs/keputusan/2026-12-25-produk.md`.
+- **Semua kode:** cari kode, warna. Filter tahap. Urutkan terbaru, terlama, kode, pcs terbanyak.
 - **Mutasi stok:** cari kode model, nomor dokumen. Filter lokasi, jenis mutasi, tanggal. Urutkan terbaru.
 - **Stok opname:** cari nomor opname, kode model. Filter lokasi, status (berjalan, selesai, batal), ada selisih, tanggal. Urutkan terbaru, jumlah selisih.
 

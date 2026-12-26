@@ -1,10 +1,10 @@
-import { readDraftSearch } from '@/shared/drafts/draft-search'
+import { readModelSearch } from '@/shared/product-models/model-search'
 
-export type SendSearch = { draft?: string; batch?: string }
+export type SendSearch = ReturnType<typeof readModelSearch> & { batch?: string }
 
 export function readSendSearch(search: Record<string, unknown>): SendSearch {
   return {
-    ...readDraftSearch(search),
+    ...readModelSearch(search),
     ...(typeof search.batch === 'string' ? { batch: search.batch } : {}),
   }
 }

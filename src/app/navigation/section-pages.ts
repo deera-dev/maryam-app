@@ -13,7 +13,10 @@ type Section = {
   links?: Partial<Record<LinkId, PageId[]>>
 }
 
-const cutting: PageGroup = { pages: ['workOrders'], actions: ['recordCutting'] }
+const cutting: PageGroup = {
+  pages: ['production', 'workOrders'],
+  actions: ['recordCutting'],
+}
 const sewing: PageGroup = { pages: ['handToTailor', 'sewingCards', 'receiveSewing'] }
 const finishing: PageGroup = {
   pages: [
@@ -59,7 +62,7 @@ export const sections: Record<SectionId, Section> = {
     icon: 'scissors',
     groups: [cutting, sewing, finishing],
     links: {
-      workOrders: cutting.pages,
+      workOrders: ['workOrders'],
       recordCutting: ['recordCutting'],
       sewing: everyPage(sewing),
       finishing: everyPage(finishing),
