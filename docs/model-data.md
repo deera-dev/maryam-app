@@ -25,7 +25,7 @@ Draf awal. Kolom detail ditentukan saat modulnya dibangun, lalu file ini diperba
 | Produksi | `cutting_results` (sudah dibuat), `sewing_dispatches`, `sewing_submissions`, `finishing_batches`, `finishing_work_logs` (product_model_id, finishing_task_id, worker_id, quantity, rate saat itu) | `sewing_dispatches` punya surat jalan. `sewing_submissions` dan `finishing_batches` mencatat reject dan alasan |
 | Stok | `product_items`, `stock_movements`, `stock_openings`, `stock_counts`, `stock_count_items` (sudah dibuat) | Lihat bagian Stok barang jadi. Selisih opname jadi baris mutasi saat opname selesai |
 | Toko | `sales`, `sale_items` (simpan jenis jualnya: `color_set` atau `single_piece`, dan harga per pcs yang dipakai), `sales_returns`, `delivery_notes` dan `delivery_note_items` (sudah dibuat), `regional_orders`, **[Saran]** `sales_return_items` (sale_item_id, quantity) dan `regional_order_items` (barang, quantity, price, jenis harga) | `sale_items` per barang (model + warna + ukuran), dengan tanda seri dan nomor grup seri. Isi seri dari `product_items`, harganya dari `product_prices` |
-| Uang | `cash_accounts`, `cash_movements`, `cash_transfers`, `cash_closings`, `payables`, `payable_payments` | `cash_accounts`: laci toko atau rekening. `cash_movements`: akun, kategori, sumber. Pindah dana = dua baris (keluar dan masuk) dalam satu transaksi |
+| Uang | `cash_accounts`, `cash_movements`, `cash_categories`, `cash_entries` (uang lain, pindah dana, saldo awal), `payables`, `payable_payments`, `payable_payment_items` (sudah dibuat), `cash_closings` | `cash_accounts`: laci toko atau rekening. `cash_movements`: akun, kategori, sumber. Pindah dana = dua baris (keluar dan masuk) dalam satu transaksi |
 | Orang | `wage_payments` (satu baris per orang per periode upah), `cash_advance_movements`, `salary_payments`, `salary_components`, **[Saran]** `pay_adjustments` (orang, jenis, direction `addition` atau `deduction`, amount bigint, reason, periode, status `pending`, `paid`, atau `voided`, bukti bayar upah atau gaji yang membayarnya), `pay_adjustment_types` | `cash_advance_movements` untuk penjahit dan staf |
 | Modal | `product_model_costs`, view `product_model_cogs` | `product_model_costs`: puring dan bordir per kode model. Finishing dihitung dari `finishing_work_logs` |
 | Jejak (sudah dibuat) | `audit_log`, `document_prefixes`, `document_numbers` | `audit_log`: company_id, brand_id (kosong untuk data tingkat perusahaan), table_name, record_id, parent_id (data induknya, misal staf pemilik peran), document_number, action (`create`, `update`, `archive`, `restore`, `void`, `permission`, `delete`), before_data dan after_data jsonb (hanya kolom berubah), staff_id, occurred_at, device, app_version, reason, permission_id, permission_granted_by. Diisi trigger di setiap tabel usaha, hanya insert. `document_prefixes`: awalan per jenis dokumen per brand. `document_numbers`: nomor terakhir per brand, awalan, dan bulan. Rinciannya di `docs/keputusan/2026-12-25-riwayat-dan-nomor-dokumen.md` |
@@ -63,10 +63,14 @@ Lokasi dan ukuran ditulis lewat `save_location`, `set_location_archived`, `save_
 |---|---|---|---|
 | `suppliers` | `name`, `phone`, `address` | Semua staf brand itu | Gudang bahan, keuangan, admin, owner |
 | `cash_accounts` | `name`, `kind` (`cash_drawer`, `bank_account`), `location_id` untuk laci toko | Semua staf brand itu | Admin dan owner |
-| `cash_movements` | `cash_account_id`, `amount` (masuk plus, keluar minus), `occurred_on`, `document_number`, asal, `reversed_movement_id` | Owner dan keuangan | Hanya fungsi pencatat |
+| `cash_movements` | `cash_account_id`, `cash_category_id` (diisi trigger dari asalnya), `amount` (masuk plus, keluar minus), `occurred_on`, `document_number`, asal, `reversed_movement_id` | Owner dan keuangan | Hanya fungsi pencatat |
+| `cash_categories` | `name`, `kind` (`money_in`, `money_out`, `internal`), `is_business_expense` (mengurangi untung), `source_key` (kunci kategori yang terisi sendiri), `is_automatic` | Owner dan keuangan | Owner dan keuangan, kecuali `source_key` |
+| `cash_entries` | Yang dicatat sendiri: `kind` (`money_in`, `money_out`, `transfer`, `opening_balance`), `cash_account_id`, `to_account_id` dan `fee` untuk pindah dana, `cash_category_id`, `amount`, `occurred_on`, `note`, status batal | Owner dan keuangan | Hanya fungsi pencatat |
 | `payables` | `supplier_id`, `amount`, `incurred_on`, `due_date`, `document_number`, asal, status batal | Owner dan keuangan | Hanya fungsi pencatat |
+| `payable_payments` | Satu pembayaran ke satu supplier: `supplier_id`, `cash_account_id`, `amount`, `paid_on`, `note`, status batal | Owner dan keuangan | Hanya fungsi pencatat |
+| `payable_payment_items` | `payable_payment_id`, `payable_id`, `amount`: pembayaran itu dibagi ke nota yang mana | Owner dan keuangan | Hanya fungsi pencatat |
 
-Aturannya di `docs/keputusan/2026-12-25-supplier-dan-akun-kas.md`.
+Aturannya di `docs/keputusan/2026-12-25-supplier-dan-akun-kas.md` dan `docs/keputusan/2026-12-26-kategori-uang.md`.
 
 ## Bahan dan pembelian
 

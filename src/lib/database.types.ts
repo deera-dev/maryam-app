@@ -352,11 +352,168 @@ export type Database = {
           },
         ]
       }
+      cash_categories: {
+        Row: {
+          archived_at: string | null
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          is_automatic: boolean
+          is_business_expense: boolean
+          kind: Database['public']['Enums']['cash_category_kind']
+          name: string
+          source_key: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_automatic?: never
+          is_business_expense?: boolean
+          kind: Database['public']['Enums']['cash_category_kind']
+          name: string
+          source_key?: string | null
+        }
+        Update: {
+          archived_at?: string | null
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_automatic?: never
+          is_business_expense?: boolean
+          kind?: Database['public']['Enums']['cash_category_kind']
+          name?: string
+          source_key?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'cash_categories_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cash_categories_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      cash_entries: {
+        Row: {
+          amount: number
+          brand_id: string
+          cash_account_id: string
+          cash_category_id: string | null
+          created_at: string
+          created_by: string | null
+          document_number: string
+          fee: number
+          id: string
+          kind: Database['public']['Enums']['cash_entry_kind']
+          note: string | null
+          occurred_on: string
+          to_account_id: string | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          brand_id: string
+          cash_account_id: string
+          cash_category_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          document_number: string
+          fee?: number
+          id?: string
+          kind: Database['public']['Enums']['cash_entry_kind']
+          note?: string | null
+          occurred_on: string
+          to_account_id?: string | null
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          amount?: number
+          brand_id?: string
+          cash_account_id?: string
+          cash_category_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          document_number?: string
+          fee?: number
+          id?: string
+          kind?: Database['public']['Enums']['cash_entry_kind']
+          note?: string | null
+          occurred_on?: string
+          to_account_id?: string | null
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'cash_entries_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cash_entries_cash_account_id_brand_id_fkey'
+            columns: ['cash_account_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'cash_accounts'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'cash_entries_cash_category_id_brand_id_fkey'
+            columns: ['cash_category_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'cash_categories'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'cash_entries_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cash_entries_to_account_id_brand_id_fkey'
+            columns: ['to_account_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'cash_accounts'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'cash_entries_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       cash_movements: {
         Row: {
           amount: number
           brand_id: string
           cash_account_id: string
+          cash_category_id: string
           created_at: string
           created_by: string | null
           document_number: string
@@ -371,6 +528,7 @@ export type Database = {
           amount: number
           brand_id: string
           cash_account_id: string
+          cash_category_id: string
           created_at?: string
           created_by?: string | null
           document_number: string
@@ -384,6 +542,7 @@ export type Database = {
           amount?: number
           brand_id?: string
           cash_account_id?: string
+          cash_category_id?: string
           created_at?: string
           created_by?: string | null
           document_number?: string
@@ -406,6 +565,13 @@ export type Database = {
             columns: ['cash_account_id', 'brand_id']
             isOneToOne: false
             referencedRelation: 'cash_accounts'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'cash_movements_cash_category_id_brand_id_fkey'
+            columns: ['cash_category_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'cash_categories'
             referencedColumns: ['id', 'brand_id']
           },
           {
@@ -1728,6 +1894,151 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'workers'
             referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      payable_payment_items: {
+        Row: {
+          amount: number
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          payable_id: string
+          payable_payment_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          payable_id: string
+          payable_payment_id: string
+        }
+        Update: {
+          amount?: number
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          payable_id?: string
+          payable_payment_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'payable_payment_items_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'payable_payment_items_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'payable_payment_items_payable_id_brand_id_fkey'
+            columns: ['payable_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'payables'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'payable_payment_items_payable_payment_id_brand_id_fkey'
+            columns: ['payable_payment_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'payable_payments'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      payable_payments: {
+        Row: {
+          amount: number
+          brand_id: string
+          cash_account_id: string
+          created_at: string
+          created_by: string | null
+          document_number: string
+          id: string
+          note: string | null
+          paid_on: string
+          supplier_id: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          brand_id: string
+          cash_account_id: string
+          created_at?: string
+          created_by?: string | null
+          document_number: string
+          id?: string
+          note?: string | null
+          paid_on: string
+          supplier_id: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          amount?: number
+          brand_id?: string
+          cash_account_id?: string
+          created_at?: string
+          created_by?: string | null
+          document_number?: string
+          id?: string
+          note?: string | null
+          paid_on?: string
+          supplier_id?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'payable_payments_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'payable_payments_cash_account_id_brand_id_fkey'
+            columns: ['cash_account_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'cash_accounts'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'payable_payments_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'payable_payments_supplier_id_brand_id_fkey'
+            columns: ['supplier_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'suppliers'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'payable_payments_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
           },
         ]
       }
@@ -6279,6 +6590,8 @@ export type Database = {
       cash_advance_kind: 'opening' | 'advance' | 'repayment' | 'write_off'
       cash_advance_sort: 'newest' | 'largest' | 'name'
       cash_advance_status: 'running' | 'settled'
+      cash_category_kind: 'money_in' | 'money_out' | 'internal'
+      cash_entry_kind: 'money_in' | 'money_out' | 'transfer' | 'opening_balance'
       deduction_decision: 'pending' | 'deduct' | 'waive'
       delivery_status: 'sent' | 'difference' | 'received' | 'voided'
       difference_settlement: 'back_at_sender' | 'accepted'
@@ -6290,13 +6603,20 @@ export type Database = {
         | 'sewing_card'
         | 'stock_count'
         | 'cash_advance'
+        | 'cash_entry'
+        | 'payable_payment'
       fabric_sort: 'code' | 'name' | 'stock' | 'last_purchase'
       fabric_unit: 'yard' | 'panel'
       inspection_outcome: 'passed' | 'repair' | 'rejected'
       location_kind: 'fabric_warehouse' | 'finished_goods_warehouse' | 'store'
       location_sort: 'name' | 'newest' | 'oldest'
       master_status: 'in_use' | 'archived'
-      money_source: 'purchase' | 'cash_advance' | 'wage_payment'
+      money_source:
+        | 'purchase'
+        | 'cash_advance'
+        | 'wage_payment'
+        | 'cash_entry'
+        | 'payable_payment'
       name_list: 'fabric_types' | 'colors' | 'supply_types'
       name_sort: 'name' | 'newest'
       password_request_sort: 'newest' | 'oldest'
@@ -6526,6 +6846,8 @@ export const Constants = {
       cash_advance_kind: ['opening', 'advance', 'repayment', 'write_off'],
       cash_advance_sort: ['newest', 'largest', 'name'],
       cash_advance_status: ['running', 'settled'],
+      cash_category_kind: ['money_in', 'money_out', 'internal'],
+      cash_entry_kind: ['money_in', 'money_out', 'transfer', 'opening_balance'],
       deduction_decision: ['pending', 'deduct', 'waive'],
       delivery_status: ['sent', 'difference', 'received', 'voided'],
       difference_settlement: ['back_at_sender', 'accepted'],
@@ -6537,6 +6859,8 @@ export const Constants = {
         'sewing_card',
         'stock_count',
         'cash_advance',
+        'cash_entry',
+        'payable_payment',
       ],
       fabric_sort: ['code', 'name', 'stock', 'last_purchase'],
       fabric_unit: ['yard', 'panel'],
@@ -6544,7 +6868,13 @@ export const Constants = {
       location_kind: ['fabric_warehouse', 'finished_goods_warehouse', 'store'],
       location_sort: ['name', 'newest', 'oldest'],
       master_status: ['in_use', 'archived'],
-      money_source: ['purchase', 'cash_advance', 'wage_payment'],
+      money_source: [
+        'purchase',
+        'cash_advance',
+        'wage_payment',
+        'cash_entry',
+        'payable_payment',
+      ],
       name_list: ['fabric_types', 'colors', 'supply_types'],
       name_sort: ['name', 'newest'],
       password_request_sort: ['newest', 'oldest'],
