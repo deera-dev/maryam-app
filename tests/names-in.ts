@@ -18,3 +18,9 @@ export function signInAs(roles: StaffRole[], isOwner = false) {
     brands: [sampleBrand({ is_owner: isOwner, roles })],
   }).keepSignedIn()
 }
+
+export async function homeTasks() {
+  const [main] = await namesIn('navigation', 'Tugas utama')
+  const others = screen.queryByRole('navigation', { name: 'Tugas' })
+  return [main, ...(others ? await namesIn('navigation', 'Tugas') : [])]
+}

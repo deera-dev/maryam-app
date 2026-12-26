@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
+import { Hint } from '@/shared/hints/hint'
 import { ListFrame } from '@/shared/list/list-frame'
 import { toOptions } from '@/shared/list/to-options'
 import { useListChoices } from '@/shared/list/use-list-choices'
@@ -74,13 +75,16 @@ function ProductionList() {
         loadPage={(page) => listProductionModels(client, brand.id, page)}
         empty={texts.empty}
         top={
-          <StageChips
-            chosen={chosen}
-            onChange={(next) => {
-              setPicked([])
-              choices.changeFilter('statuses', next)
-            }}
-          />
+          <>
+            {hasTicks ? <Hint name="production" /> : null}
+            <StageChips
+              chosen={chosen}
+              onChange={(next) => {
+                setPicked([])
+                choices.changeFilter('statuses', next)
+              }}
+            />
+          </>
         }
         above={(rows) =>
           chosen.length === 1 ? (

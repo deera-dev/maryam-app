@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
+import { cn } from '@/shared/cn'
 import { Icon } from '@/shared/icons/icon'
 import { messages } from '@/shared/messages'
 import { appPages, type PageId } from './app-pages'
@@ -26,7 +27,26 @@ export function MainShortcut({ page }: { page: PageId }) {
   )
 }
 
-export function ShortcutTile({ page }: { page: PageId }) {
+export function ShortcutTiles({ pages, title }: { pages: PageId[]; title?: string }) {
+  if (pages.length === 0) return null
+  return (
+    <nav aria-label={title ?? messages.home.tasks} className="flex flex-col gap-3 pt-4">
+      {title ? <h2 className="title text-2xl">{title}</h2> : null}
+      <div
+        className={cn(
+          'slide-in-from-bottom-4 grid animate-in grid-cols-2 gap-3 duration-500 ease-spring motion-reduce:animate-none sm:grid-cols-3 lg:gap-4',
+          pages.length === 4 && 'sm:grid-cols-4',
+        )}
+      >
+        {pages.map((page) => (
+          <ShortcutTile key={page} page={page} />
+        ))}
+      </div>
+    </nav>
+  )
+}
+
+function ShortcutTile({ page }: { page: PageId }) {
   const { to, icon, name } = appPages[page]
   return (
     <Link

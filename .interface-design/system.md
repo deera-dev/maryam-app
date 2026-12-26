@@ -7,7 +7,7 @@ Staf gudang, penjahit, dan kasir yang jarang memakai aplikasi, memegang HP satu 
 
 ## Bentuk
 - **Kain satin membuka setiap layar.** `ScreenHeader` menggambar kain berwarna brand selebar layar dengan sudut bawah membulat 40 px. `holdsSearch` memanjangkan kainnya sampai ke belakang kotak cari.
-- **Beranda:** pintasan pertama perannya jadi `MainShortcut`, kartu `main` besar di atas kain. Sisanya `ShortcutTile`, dua kolom di HP, semuanya kain satin. Lipatannya berbeda-beda supaya tidak rata.
+- **Beranda:** pintasan pertama perannya jadi `MainShortcut`, kartu `main` besar di atas kain, lalu `WaitingWork`. Owner tidak punya tugas utama: `WaitingDecisions`, `StageOverview`, `KeyNumbers`, pintasan, lalu `WaitingTeam`. Pintasannya `ShortcutTile`, dua kolom di HP, semuanya kain satin. Lipatannya berbeda-beda supaya tidak rata.
 - **Isi ada di panel.** Kelas `panel`: latar `card`, sudut 28 px, bayangan `shadow-card`. Daftar data memakai satu kartu per baris (`cardListClasses`, `cardClasses`). Menu pengaturan memakai satu panel dengan garis tipis. Jangan menaruh panel di dalam panel.
 - **Bayangan:** `shadow-card` untuk panel, `shadow-raised` untuk yang melayang: menu bawah, tombol tambah, dan bar Simpan.
 - **Sudut:** panel `rounded-card` (28 px), isian `rounded-control` (22 px), tombol, tab, dan label status `rounded-full`.
@@ -79,6 +79,7 @@ Patokan Denny: aplikasi ini untuk memudahkan dan mempercepat pekerjaan. Tujuh at
 - `PickerField`: di laptop kotak carinya langsung siap diketik, Enter memilih kalau yang cocok tinggal satu, dan panah pindah baris. `picked` membuat lembarnya tetap terbuka untuk memilih beberapa sekaligus.
 
 ## Komponen dasar
+- `Hint`: satu kalimat petunjuk di layar yang caranya belum terbiasa, hilang setelah **Oke** dan diingat di alat itu. Teksnya di `messages.hints.texts`, paling banyak satu per layar. Akun, **Tampilkan petunjuk lagi**, memunculkan semuanya.
 - `ScreenHeader`: judul semua layar. `isRecord` untuk halaman detail.
 - `EmptyList`: layar kosong, dengan ikon isinya. `TotalPanel`: jumlah uang yang paling penting di layar itu.
 - `SwitchField`: 2 atau 3 pilihan pendek. Lebih dari itu pakai `SelectField`.

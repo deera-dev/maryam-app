@@ -1,33 +1,58 @@
+import { StageOverview } from '@/features/production/stage-overview'
 import { useCurrentStaff } from '@/shared/current-staff'
+import { Hint } from '@/shared/hints/hint'
 import { messages } from '@/shared/messages'
 import { ScreenHeader } from '@/shared/screen-header'
 import { useStayHome } from '../use-stay-home'
 import { KeyNumbers } from './key-numbers'
-import { MainShortcut, ShortcutTile } from './shortcut-tile'
+import { MainShortcut, ShortcutTiles } from './shortcut-tile'
 import { homeShortcuts } from './shortcuts'
-import { WaitingWork } from './waiting-work'
+import { WaitingDecisions, WaitingTeam, WaitingWork } from './waiting-work'
+
+const texts = messages.home
 
 export function HomePage() {
   useStayHome()
   const { brand, username } = useCurrentStaff()
-  const [main, ...others] = homeShortcuts(brand)
   const name = username.charAt(0).toUpperCase() + username.slice(1)
+  const title = texts.greeting.replace('{name}', name)
+  return brand.is_owner ? <OwnerHome title={title} /> : <StaffHome title={title} />
+}
+
+function StaffHome({ title }: { title: string }) {
+  const { brand } = useCurrentStaff()
+  const [main, ...others] = homeShortcuts(brand)
 
   return (
     <div className="flex flex-col gap-3.5 pb-6">
-      <nav aria-label={messages.home.tasks} className="contents">
-        <ScreenHeader title={messages.home.greeting.replace('{name}', name)}>
-          <p className="font-semibold text-lg">{messages.home.question}</p>
-          {main ? <MainShortcut page={main} /> : null}
-        </ScreenHeader>
-        <KeyNumbers />
-        <div className="slide-in-from-bottom-4 grid animate-in grid-cols-2 gap-3 duration-500 ease-spring motion-reduce:animate-none sm:grid-cols-3 lg:gap-4">
-          {others.map((page) => (
-            <ShortcutTile key={page} page={page} />
-          ))}
-        </div>
-      </nav>
+      <ScreenHeader title={title}>
+        <p className="font-semibold text-lg">{texts.question}</p>
+        {main ? (
+          <nav aria-label={texts.mainTask} className="contents">
+            <MainShortcut page={main} />
+          </nav>
+        ) : null}
+      </ScreenHeader>
       <WaitingWork />
+      <ShortcutTiles pages={others} />
+    </div>
+  )
+}
+
+function OwnerHome({ title }: { title: string }) {
+  const { brand } = useCurrentStaff()
+
+  return (
+    <div className="flex flex-col gap-3.5 pb-6">
+      <ScreenHeader title={title}>
+        <p className="font-semibold text-lg">{texts.ownerQuestion}</p>
+      </ScreenHeader>
+      <Hint name="ownerHome" />
+      <WaitingDecisions />
+      <StageOverview />
+      <KeyNumbers />
+      <ShortcutTiles title={texts.often} pages={homeShortcuts(brand)} />
+      <WaitingTeam />
     </div>
   )
 }

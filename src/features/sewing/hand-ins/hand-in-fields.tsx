@@ -2,6 +2,7 @@ import { type FocusEvent, type RefObject, useImperativeHandle, useRef } from 're
 import { Controller } from 'react-hook-form'
 import { toast } from 'sonner'
 import { today } from '@/shared/format'
+import { Hint } from '@/shared/hints/hint'
 import { focusOnLaptop } from '@/shared/laptop'
 import { messages } from '@/shared/messages'
 import { FormField } from '@/shared/ui/form-field'
@@ -54,6 +55,7 @@ export function HandInFields(props: HandInFieldsProps) {
 
   return (
     <div className="flex max-w-xl flex-col gap-6">
+      <Hint name="handIns" />
       <fieldset className="min-w-0" onFocus={goOnToNumber}>
         <Controller
           control={form.control}
