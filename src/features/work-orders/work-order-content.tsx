@@ -3,6 +3,7 @@ import { useClient } from '@/lib/supabase'
 import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
 import { formatDay } from '@/shared/format'
 import { messages } from '@/shared/messages'
+import { PrintLabel } from '@/shared/print/label/print-label'
 import { cutReaders, cuttingRecorders } from '@/shared/product-models/model-roles'
 import { ProductPhoto } from '@/shared/product-models/product-photo'
 import { RecordStamps } from '@/shared/records/record-stamps'
@@ -39,11 +40,14 @@ export function WorkOrderContent({ order }: { order: WorkOrder }) {
           </Button>
         ) : null}
         {order.status === 'voided' ? null : (
-          <Button asChild variant="outline">
-            <Link to="/print/work-orders/$orderId" params={params}>
-              {texts.print}
-            </Link>
-          </Button>
+          <>
+            <Button asChild variant="outline">
+              <Link to="/print/work-orders/$orderId" params={params}>
+                {texts.print}
+              </Link>
+            </Button>
+            <PrintLabel code={order.code} sizes={order.sizes.map(({ name }) => name)} />
+          </>
         )}
       </div>
       <OrderFacts order={order} />

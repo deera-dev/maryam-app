@@ -25,7 +25,7 @@ Draf awal. Kolom detail ditentukan saat modulnya dibangun, lalu file ini diperba
 | Produksi | `cutting_results` (sudah dibuat), `sewing_dispatches`, `sewing_submissions`, `finishing_batches`, `finishing_work_logs` (product_model_id, finishing_task_id, worker_id, quantity, rate saat itu) | `sewing_dispatches` punya surat jalan. `sewing_submissions` dan `finishing_batches` mencatat reject dan alasan |
 | Stok | `product_items`, `stock_movements`, `stock_openings`, `stock_counts`, `stock_count_items` (sudah dibuat) | Lihat bagian Stok barang jadi. Selisih opname jadi baris mutasi saat opname selesai |
 | Toko | `sales`, `sale_items` (simpan jenis jualnya: `color_set` atau `single_piece`, dan harga per pcs yang dipakai), `sales_returns`, `delivery_notes` dan `delivery_note_items` (sudah dibuat), `resellers`, `sales_orders`, `sales_order_items`, `sales_order_payments` (sudah dibuat), **[Saran]** `sales_return_items` (sale_item_id, quantity) | `sale_items` per barang (model + warna + ukuran), dengan tanda seri dan nomor grup seri. Isi seri dari `product_items`, harganya dari `product_prices` |
-| Uang | `cash_accounts`, `cash_movements`, `cash_transfers`, `cash_closings`, `payables`, `payable_payments` | `cash_accounts`: laci toko atau rekening. `cash_movements`: akun, kategori, sumber. Pindah dana = dua baris (keluar dan masuk) dalam satu transaksi |
+| Uang | `cash_accounts`, `cash_movements`, `cash_categories`, `cash_entries` (uang lain, pindah dana, saldo awal), `payables`, `payable_payments`, `payable_payment_items` (sudah dibuat), `cash_closings` | `cash_accounts`: laci toko atau rekening. `cash_movements`: akun, kategori, sumber. Pindah dana = dua baris (keluar dan masuk) dalam satu transaksi |
 | Orang | `wage_payments` (satu baris per orang per periode upah), `cash_advance_movements`, `salary_payments`, `salary_components`, **[Saran]** `pay_adjustments` (orang, jenis, direction `addition` atau `deduction`, amount bigint, reason, periode, status `pending`, `paid`, atau `voided`, bukti bayar upah atau gaji yang membayarnya), `pay_adjustment_types` | `cash_advance_movements` untuk penjahit dan staf |
 | Modal | `product_model_costs`, view `product_model_cogs` | `product_model_costs`: puring dan bordir per kode model. Finishing dihitung dari `finishing_work_logs` |
 | Jejak (sudah dibuat) | `audit_log`, `document_prefixes`, `document_numbers` | `audit_log`: company_id, brand_id (kosong untuk data tingkat perusahaan), table_name, record_id, parent_id (data induknya, misal staf pemilik peran), document_number, action (`create`, `update`, `archive`, `restore`, `void`, `permission`, `delete`), before_data dan after_data jsonb (hanya kolom berubah), staff_id, occurred_at, device, app_version, reason, permission_id, permission_granted_by. Diisi trigger di setiap tabel usaha, hanya insert. `document_prefixes`: awalan per jenis dokumen per brand. `document_numbers`: nomor terakhir per brand, awalan, dan bulan. Rinciannya di `docs/keputusan/2026-12-25-riwayat-dan-nomor-dokumen.md` |
@@ -63,10 +63,14 @@ Lokasi dan ukuran ditulis lewat `save_location`, `set_location_archived`, `save_
 |---|---|---|---|
 | `suppliers` | `name`, `phone`, `address` | Semua staf brand itu | Gudang bahan, keuangan, admin, owner |
 | `cash_accounts` | `name`, `kind` (`cash_drawer`, `bank_account`), `location_id` untuk laci toko | Semua staf brand itu | Admin dan owner |
-| `cash_movements` | `cash_account_id`, `amount` (masuk plus, keluar minus), `occurred_on`, `document_number`, asal, `reversed_movement_id` | Owner dan keuangan | Hanya fungsi pencatat |
+| `cash_movements` | `cash_account_id`, `cash_category_id` (diisi trigger dari asalnya), `amount` (masuk plus, keluar minus), `occurred_on`, `document_number`, asal, `reversed_movement_id` | Owner dan keuangan | Hanya fungsi pencatat |
+| `cash_categories` | `name`, `kind` (`money_in`, `money_out`, `internal`), `is_business_expense` (mengurangi untung), `source_key` (kunci kategori yang terisi sendiri), `is_automatic` | Owner dan keuangan | Owner dan keuangan, kecuali `source_key` |
+| `cash_entries` | Yang dicatat sendiri: `kind` (`money_in`, `money_out`, `transfer`, `opening_balance`), `cash_account_id`, `to_account_id` dan `fee` untuk pindah dana, `cash_category_id`, `amount`, `occurred_on`, `note`, status batal | Owner dan keuangan | Hanya fungsi pencatat |
 | `payables` | `supplier_id`, `amount`, `incurred_on`, `due_date`, `document_number`, asal, status batal | Owner dan keuangan | Hanya fungsi pencatat |
+| `payable_payments` | Satu pembayaran ke satu supplier: `supplier_id`, `cash_account_id`, `amount`, `paid_on`, `note`, status batal | Owner dan keuangan | Hanya fungsi pencatat |
+| `payable_payment_items` | `payable_payment_id`, `payable_id`, `amount`: pembayaran itu dibagi ke nota yang mana | Owner dan keuangan | Hanya fungsi pencatat |
 
-Aturannya di `docs/keputusan/2026-12-25-supplier-dan-akun-kas.md`.
+Aturannya di `docs/keputusan/2026-12-25-supplier-dan-akun-kas.md` dan `docs/keputusan/2026-12-26-kategori-uang.md`.
 
 ## Bahan dan pembelian
 
@@ -91,7 +95,7 @@ Sisa per lot dihitung di view `private.fabric_stock` dan `private.supply_stock`.
 | `cutters` | `name`, `initials` (1 atau 2 huruf, unik per brand) | Semua staf brand itu | Admin dan owner |
 | `fiscal_periods` | `name` (tahun, misal `2027`), `starts_on`, `ends_on` (kosong selama berjalan) | Semua staf brand itu | Hanya fungsi |
 | `product_models` | `code`, `cutter_id`, `sequence_number`, `main_fabric_id`, `short_code`, `fiscal_period_id`, `cut_on`, `work_order_id`, `note`, arsip, status batal | Semua staf brand itu | `record_cutting`, `void_cutting`, arsip oleh admin dan owner |
-| `cutting_results` | `product_model_id`, `fabric_colorway_id`, `size_id`, `quantity` (pcs) | Semua staf brand itu | `record_cutting` |
+| `cutting_results` | `product_model_id`, `fabric_colorway_id`, `size_id`, `quantity` (pcs, 0 kalau sudah dibetulkan jadi tidak ada) | Semua staf brand itu | `record_cutting`, `correct_cutting`, `correct_sewing_card` |
 | `work_orders` | `code`, `cutter_id`, `sequence_number`, `main_fabric_id`, `short_code`, `fiscal_period_id`, `ordered_on`, `pattern_code`, `change_note`, `note`, `photo_path`, status batal | Cutting, gudang bahan, jahit, admin, owner | `save_work_order`, `void_work_order` |
 | `work_order_sizes`, `work_order_combinations` | `work_order_id`, lalu `size_id` atau `fabric_id` | Sama dengan `work_orders` | `save_work_order` |
 | `fabric_usages` | `product_model_id`, `fabric_lot_id`, `quantity` | Gudang bahan, tukang potong, keuangan, admin, owner | `record_cutting` |
@@ -148,6 +152,7 @@ Aturannya di `docs/keputusan/2026-12-25-pekerja-borongan.md` dan `docs/keputusan
 | Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
 |---|---|---|---|
 | `product_model_wages` | `product_model_id` (satu per kode model), `level`, `own_wage` (upah khusus, kosong kalau ikut tingkat) | Jahit, keuangan, admin, owner | `issue_sewing_cards` (tingkat, sekali), `save_model_wage`: admin, owner |
+| `print_offsets` | `paper` (kertasnya), `top_mm`, `left_mm` (geser cetakan, minus berarti naik atau ke kiri) | Jahit, potong, gudang bahan, keuangan, admin, owner | `save_print_offset`: jahit, admin, owner |
 | `sewing_cards` | `number`, `product_model_id`, `size_id`, `taken_on`, `worker_id` atau `sewing_workshop_id`, `wage_rate` (upah saat itu), `handed_in_on`, `is_incomplete`, `completed_on`, `print_count`, `pays_on` (Sabtu pilihan, kosong kalau ikut minggunya sendiri) | Jahit, keuangan, admin, owner | `issue_sewing_cards`, `hand_in_sewing_card`, `complete_sewing_card`, `undo_sewing_card_hand_in`, `set_sewing_card_maker`, `move_cards_to_payday`, `void_sewing_card`: jahit, admin, owner |
 | `sewing_card_items` | `sewing_card_id`, `cutting_result_id`, `quantity` | Jahit, keuangan, admin, owner | `issue_sewing_cards` |
 | `reject_reasons` | `name`, `is_sewing_fault` | Semua staf brand itu | `save_reject_reason`, `set_reject_reason_archived`: admin, owner |
@@ -194,6 +199,8 @@ Jumlah kartu tidak disimpan, tapi dijumlah dari isinya. Isinya menunjuk hasil po
 | `pay_wages` | wage_payments (jahit dan finishing), pay_adjustments yang menunggu (ditandai `paid`), cash_advance_movements (potongan), cash_movements (keluar), nomor nota |
 | `record_cutting` (sudah dibuat) | product_models dengan kodenya, fabric_usages per lot, cutting_results |
 | `void_cutting` (sudah dibuat) | product_models ditandai batal, kain dan alatnya kembali ke sisa. Ditolak kalau sudah ada kartu jahitnya |
+| `correct_cutting` (sudah dibuat) | fabric_usages, cutting_results, dan product_items yang berubah saja, dengan alasan. Ditolak kalau kartu jahitnya memegang lebih banyak |
+| `correct_sewing_card` (sudah dibuat) | sewing_card_items, dan cutting_results sebanyak selisihnya |
 | `save_work_order` (sudah dibuat) | work_orders dengan kode yang dipesan, ukuran, dan kain kombinasinya |
 | `void_work_order` (sudah dibuat) | work_orders ditandai batal, nomornya bebas lagi. Ditolak kalau sudah dipotong |
 | `issue_sewing_cards` (sudah dibuat) | sewing_cards satu per ikat dengan nomornya, sewing_card_items per warna, tingkat upah model |

@@ -13,4 +13,4 @@ Langkah keenam pindahan Doubleco (`2026-12-25-pindahan-doubleco.md`). Ukuran ker
 - **[Default]** Nota upah hanya untuk minggu yang sudah dikunci. Rekap bisa dicetak sebelum dan sesudah dikunci.
 - **[Default]** Kalau tambahan dan potongannya lebih dari tujuh, sisanya digabung jadi satu baris di nota. Rinciannya tetap ada di aplikasi.
 - **Daftar transfer** diunduh sebagai CSV dari halaman Bayar upah, dengan nomor rekening sebagai teks supaya angka nol di depannya tidak hilang.
-- Pengaturan geser cetakan (kalibrasi printer) dan cetak langsung tanpa dialog belum dipindahkan.
+- Geser cetakan dan cetak langsung tanpa dialog ada di `2026-12-26-cetak-langsung.md`.

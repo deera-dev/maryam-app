@@ -20,8 +20,11 @@ type ColorwayFieldProps = {
 }
 
 export function ColorwayField(props: ColorwayFieldProps) {
-  const { name, remaining, fabricUnit, canCopy, used, preview, onChange } = props
+  const { name, fabricUnit, canCopy, used, preview, onChange } = props
   const lots = preview?.lots ?? []
+  const remaining = preview
+    ? lots.reduce((sum, lot) => sum + lot.remaining, 0)
+    : props.remaining
 
   if (used.lots) {
     return (

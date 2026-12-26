@@ -16,13 +16,14 @@ type ResultsFieldProps = {
   fabrics: string
   mainFabricId: string
   sizeIds: string[] | undefined
+  colorwayIds: string[] | undefined
   value: string
   error: string | undefined
   onChange: (value: string) => void
 }
 
 export function ResultsField(props: ResultsFieldProps) {
-  const { fabrics, mainFabricId, sizeIds, value, error, onChange } = props
+  const { fabrics, mainFabricId, sizeIds, colorwayIds, value, error, onChange } = props
   const client = useClient()
   const sizes = useSizes()
   const [showsAll, setShowsAll] = useState(sizeIds === undefined)
@@ -34,6 +35,7 @@ export function ResultsField(props: ResultsFieldProps) {
     ({ fabric_id }) => fabric_id === mainFabricId,
   )
   const colors = (stock.data ?? []).filter(({ colorway_id }) => {
+    if (colorwayIds) return colorwayIds.includes(colorway_id)
     const used = main?.colorways[colorway_id]
     return used && isUsed(used)
   })

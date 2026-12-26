@@ -79,6 +79,12 @@ export const settingsPlaces: SettingsPlace[] = [
     name: messages.supplyType.title,
     about: about.supplyTypes,
   },
+  {
+    id: 'printing',
+    to: '/settings/printing',
+    name: messages.printing.title,
+    about: about.printing,
+  },
 ]
 
 export const doublecoPlace: SettingsPlace = {

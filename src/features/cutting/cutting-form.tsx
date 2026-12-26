@@ -16,7 +16,7 @@ import type { UsedFabric } from './used-fabrics'
 
 const texts = messages.cutting
 
-const labels = {
+export const cuttingLabels = {
   cutter_id: messages.cutter.title,
   cut_on: texts.date,
   fabrics: texts.fabric,
@@ -24,6 +24,7 @@ const labels = {
   short_code: texts.shortCode,
   results: texts.results,
   note: messages.purchase.noteShort,
+  reason: messages.void.reason,
 }
 
 function startCut(order: WorkOrder | undefined, cutterId: string): CuttingInput {
@@ -41,6 +42,7 @@ function startCut(order: WorkOrder | undefined, cutterId: string): CuttingInput 
     short_code: '',
     results: '{}',
     note: '',
+    reason: '',
   }
 }
 
@@ -63,7 +65,7 @@ export function CuttingForm({ draftId, order }: CuttingFormProps) {
       }}
       draftId={draftId}
       rules={cuttingRules}
-      labels={labels}
+      labels={cuttingLabels}
       duplicate={{
         field: order ? 'cut_on' : 'cutter_id',
         message: texts.alreadySaved,
@@ -92,7 +94,12 @@ export function CuttingForm({ draftId, order }: CuttingFormProps) {
         })
       }}
     >
-      {(form) => <CuttingFields form={form} order={order} />}
+      {(form) => (
+        <CuttingFields
+          form={form}
+          known={order && { sizeIds: order.sizes.map(({ id }) => id) }}
+        />
+      )}
     </DraftForm>
   )
 }

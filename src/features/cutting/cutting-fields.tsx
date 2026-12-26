@@ -5,7 +5,6 @@ import { ChoiceField } from '@/shared/records/choice-field'
 import { useChoices } from '@/shared/records/use-choices'
 import { FormField } from '@/shared/ui/form-field'
 import { TextAreaField } from '@/shared/ui/text-area-field'
-import type { WorkOrder } from '@/shared/work-orders/work-order-queries'
 import { FabricsField } from './fabrics-field'
 import { ModelCodeFields } from './model-code-fields'
 import { ResultsField } from './results-field'
@@ -13,18 +12,25 @@ import { type CuttingForm, useCuttingPreview } from './use-cutting-preview'
 
 const texts = messages.cutting
 
-type CuttingFieldsProps = { form: CuttingForm; order: WorkOrder | undefined }
+export type KnownCut = {
+  modelId?: string
+  sizeIds?: string[]
+  colorwayIds?: string[]
+}
 
-export function CuttingFields({ form, order }: CuttingFieldsProps) {
+type CuttingFieldsProps = { form: CuttingForm; known?: KnownCut | undefined }
+
+export function CuttingFields({ form, known }: CuttingFieldsProps) {
   const { register, control, watch, formState } = form
   const { errors } = formState
   const cutters = useChoices('cutters')
   const hasCutters = cutters.data?.some(({ archived_at }) => archived_at === null)
-  const preview = useCuttingPreview(form)
+  const preview = useCuttingPreview(form, known?.modelId)
+  const mainFabricId = known?.colorwayIds ? watch('main_fabric_id') : preview.fabric_id
 
   return (
     <>
-      {order ? null : (
+      {known ? null : (
         <ChoiceField
           table="cutters"
           label={messages.cutter.title}
@@ -40,19 +46,21 @@ export function CuttingFields({ form, order }: CuttingFieldsProps) {
         error={errors.cut_on?.message}
         {...register('cut_on')}
       />
-      <Controller
-        control={control}
-        name="fabrics"
-        render={({ field, fieldState }) => (
-          <FabricsField
-            value={field.value}
-            error={fieldState.error?.message}
-            preview={preview}
-            onChange={field.onChange}
-          />
-        )}
-      />
-      {preview.fabric_id ? (
+      {known?.colorwayIds ? null : (
+        <Controller
+          control={control}
+          name="fabrics"
+          render={({ field, fieldState }) => (
+            <FabricsField
+              value={field.value}
+              error={fieldState.error?.message}
+              preview={preview}
+              onChange={field.onChange}
+            />
+          )}
+        />
+      )}
+      {mainFabricId ? (
         <>
           <Controller
             control={control}
@@ -60,15 +68,16 @@ export function CuttingFields({ form, order }: CuttingFieldsProps) {
             render={({ field, fieldState }) => (
               <ResultsField
                 fabrics={watch('fabrics')}
-                mainFabricId={preview.fabric_id ?? ''}
-                sizeIds={order?.sizes.map(({ id }) => id)}
+                mainFabricId={mainFabricId}
+                sizeIds={known?.sizeIds}
+                colorwayIds={known?.colorwayIds}
                 value={field.value}
                 error={fieldState.error?.message}
                 onChange={field.onChange}
               />
             )}
           />
-          {order ? null : <ModelCodeFields form={form} preview={preview} />}
+          {known ? null : <ModelCodeFields form={form} preview={preview} />}
         </>
       ) : null}
       <TextAreaField

@@ -24,4 +24,4 @@ Langkah kedua dan ketiga pindahan Doubleco (`2026-12-25-pindahan-doubleco.md`).
 ## Pustaka baru
 - `qrcode` untuk menggambar QR, `jsqr` untuk membacanya di browser yang belum bisa. Keduanya dipakai Doubleco.
 
-Cutting belum bisa mengoreksi hasil potong yang sudah dicatat, hanya membatalkannya. Kalau jumlah ikatnya ternyata beda dari hasil potong, itu perlu dibicarakan bersama modul potong.
+Kalau jumlah ikatnya ternyata beda dari hasil potong, jumlahnya dibetulkan di kartunya. Lihat `2026-12-26-koreksi-hasil-potong.md`.

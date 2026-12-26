@@ -6,6 +6,14 @@ import { signedInRoute } from './shell-routes'
 export const printRoutes = [
   createRoute({
     getParentRoute: () => signedInRoute,
+    path: '/print/shift',
+    component: lazyPage(
+      () => import('@/features/print-settings/shift-page'),
+      'ShiftPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => signedInRoute,
     path: '/print/payroll/$payday/recap',
     component: lazyPage(() => import('@/features/payroll/recap-page'), 'RecapPage'),
   }),

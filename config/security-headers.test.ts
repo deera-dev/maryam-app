@@ -1,17 +1,22 @@
 import { expect, it } from 'vitest'
 import { securityHeaders } from './security-headers'
 
-it('lets the app talk to its own database and nothing else', () => {
+const printerBridge =
+  'wss://localhost:8181 wss://localhost:8282 wss://localhost:8383 wss://localhost:8484'
+
+it('lets the app talk to its own database and the printers of this computer only', () => {
   const policy = securityHeaders('https://example.supabase.co/')[
     'Content-Security-Policy'
   ]
-  expect(policy).toContain("connect-src 'self' https://example.supabase.co;")
+  expect(policy).toContain(
+    `connect-src 'self' https://example.supabase.co ${printerBridge};`,
+  )
   expect(policy).toContain("default-src 'self';")
 })
 
 it('keeps the policy valid without a database', () => {
   const policy = securityHeaders(undefined)['Content-Security-Policy']
-  expect(policy).toContain("connect-src 'self';")
+  expect(policy).toContain(`connect-src 'self' ${printerBridge};`)
 })
 
 it('refuses to be shown inside another site', () => {

@@ -5,6 +5,8 @@ import { useCurrentStaff } from '@/shared/current-staff'
 import { formatNumber } from '@/shared/format'
 import { LoadingPage } from '@/shared/loading'
 import { messages } from '@/shared/messages'
+import { cardPaper } from '@/shared/print/paper'
+import { PrintPage } from '@/shared/print/print-page'
 import { refreshRecords } from '@/shared/records/refresh-records'
 import { BackLink, RoleOnly } from '@/shared/records/role-only'
 import { RetryPage } from '@/shared/retry-message'
@@ -76,30 +78,24 @@ function PrintCards() {
     )
   }
   return (
-    <>
-      <style>{'@page { size: 60mm 100mm; margin: 0; }'}</style>
-      <div className="print:hidden">
-        <ScreenMessage title={texts.title} body={texts.paper} back={back}>
-          <Button
-            onClick={() => {
-              record.mutate(cards.data.map(({ id }) => id))
-              window.print()
-            }}
-          >
-            {texts.print.replace('{amount}', formatNumber(cards.data.length))}
+    <PrintPage
+      title={texts.title}
+      hint={texts.paper}
+      printLabel={texts.print.replace('{amount}', formatNumber(cards.data.length))}
+      paper={cardPaper}
+      back={back}
+      onPrint={() => record.mutate(cards.data.map(({ id }) => id))}
+      next={
+        choice.new ? (
+          <Button asChild variant="outline">
+            <Link to="/sewing">{texts.nextModel}</Link>
           </Button>
-          {choice.new ? (
-            <Button asChild variant="outline">
-              <Link to="/sewing">{texts.nextModel}</Link>
-            </Button>
-          ) : null}
-        </ScreenMessage>
-      </div>
-      <div className="flex flex-wrap gap-6 pb-10 print:block print:pb-0">
-        {cards.data.map(({ qr, ...one }) => (
-          <CardSheet key={one.id} card={one} brandName={brand.name} qr={qr} />
-        ))}
-      </div>
-    </>
+        ) : null
+      }
+    >
+      {cards.data.map(({ qr, ...one }) => (
+        <CardSheet key={one.id} card={one} brandName={brand.name} qr={qr} />
+      ))}
+    </PrintPage>
   )
 }

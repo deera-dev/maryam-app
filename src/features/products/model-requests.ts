@@ -55,6 +55,16 @@ export async function getProductModel(
   )
 }
 
+export async function getOrderOfCut(client: AppClient, modelId: string) {
+  const { data, error } = await client
+    .from('product_models')
+    .select('work_orders(id)')
+    .eq('id', modelId)
+    .maybeSingle()
+  if (error) throw error
+  return data?.work_orders?.id ?? null
+}
+
 export async function voidCutting(client: AppClient, modelId: string, reason: string) {
   const { error } = await client.rpc('void_cutting', {
     product_model_id: modelId,

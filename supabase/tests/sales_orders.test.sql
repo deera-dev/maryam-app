@@ -2,7 +2,7 @@ begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
 \ir fixtures/finished_goods.psql
-select plan(92);
+select plan(93);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'delivery_note', 'SJ'), (tests.id('brand', 'a'), 'sales_order', 'PS');
@@ -277,6 +277,13 @@ select throws_ok($$ select tests.order_goods('x', tests.sets(1), 200000) $$, '42
 select lives_ok($$ select tests.pay('rest', 'one', 400000) $$, 'but records the rest of the money');
 select is(tests.found('one'), 'received paid 6 600000 600000', 'the order is paid');
 select is(tests.cash(), 600000::bigint, 'in cash');
+select results_eq(
+  $$ select distinct categories.name, categories.kind::text from public.cash_movements as movements
+     join public.cash_categories as categories on categories.id = movements.cash_category_id
+     where movements.source_type = 'sales_order' $$,
+  $$ values ('Penjualan pesanan', 'money_in') $$,
+  'under its own category'
+);
 select throws_ok($$ select tests.pay('more', 'one', 1) $$, 'OR006', null, 'and nothing is left to pay');
 select throws_ok($$ select public.void_order_payment(tests.id('payment', 'rest'), ' ') $$, 'PC003', null, 'taking money out needs a reason');
 select lives_ok($$ select public.void_order_payment(tests.id('payment', 'rest'), 'Bounced') $$, 'a payment can be undone');

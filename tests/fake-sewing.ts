@@ -179,6 +179,7 @@ export function openSewing(
       Object.assign(shown, { status: 'at_sewer', handed_in_on: null })
       return [null, 204]
     },
+    'POST /rest/v1/rpc/correct_sewing_card': () => [null, 204],
     'POST /rest/v1/rpc/void_sewing_card': ({ reason }: { reason: string }) => {
       Object.assign(shown, {
         status: 'voided',

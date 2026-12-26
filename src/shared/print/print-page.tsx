@@ -2,6 +2,10 @@ import type { ReactNode } from 'react'
 import { ScreenMessage } from '@/shared/screen-message'
 import { Button } from '@/shared/ui/button'
 import type { Paper } from './paper'
+import { PrintArea } from './print-area'
+import { shiftOf, usePrintShifts } from './print-shifts'
+import { PrinterNote } from './printer-note'
+import { usePrinting } from './use-printing'
 
 type PrintPageProps = {
   title: string
@@ -10,31 +14,38 @@ type PrintPageProps = {
   paper: Paper
   back: ReactNode
   controls?: ReactNode
+  next?: ReactNode
   onPrint?: () => void
   children: ReactNode
 }
 
 export function PrintPage(props: PrintPageProps) {
-  const { title, hint, printLabel, paper, back, controls, onPrint, children } = props
+  const { title, hint, printLabel, paper, back, controls, next, onPrint, children } =
+    props
+  const shifts = usePrintShifts()
+  const shift = shiftOf(shifts.data, paper)
+  const { area, print, printer, isPending } = usePrinting(paper, title, shift)
   return (
     <>
-      <style>{`@page { size: ${paper.width}mm ${paper.height}mm; margin: 0; }`}</style>
       <div className="print:hidden">
-        <ScreenMessage title={title} body={hint} back={back}>
+        <ScreenMessage title={title} body={printer ? undefined : hint} back={back}>
           {controls}
           <Button
+            pending={isPending || shifts.isLoading}
             onClick={() => {
               onPrint?.()
-              window.print()
+              print()
             }}
           >
             {printLabel}
           </Button>
+          {next}
+          <PrinterNote printer={printer} />
         </ScreenMessage>
       </div>
-      <div className="flex max-w-full flex-wrap gap-6 overflow-x-auto pb-10 print:block print:overflow-visible print:pb-0">
+      <PrintArea area={area} paper={paper} shift={shift}>
         {children}
-      </div>
+      </PrintArea>
     </>
   )
 }

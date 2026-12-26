@@ -1147,53 +1147,59 @@ end
 $$;
 
 create or replace view private.record_names as
-  select id, coalesce(full_name, username) as name from public.staff
+  select staff.id, coalesce(staff.full_name, staff.username) as name from public.staff
   union all
-  select id, name from public.brands
+  select brands.id, brands.name from public.brands
   union all
-  select id, name from public.locations
+  select locations.id, locations.name from public.locations
   union all
-  select id, name from public.sizes
+  select sizes.id, sizes.name from public.sizes
   union all
-  select id, name from public.suppliers
+  select suppliers.id, suppliers.name from public.suppliers
   union all
-  select id, name from public.cash_accounts
+  select cash_accounts.id, cash_accounts.name from public.cash_accounts
   union all
-  select id, name from public.fabric_types
+  select fabric_types.id, fabric_types.name from public.fabric_types
   union all
-  select id, name from public.colors
+  select colors.id, colors.name from public.colors
   union all
-  select id, name from public.supply_types
+  select supply_types.id, supply_types.name from public.supply_types
   union all
-  select id, concat_ws(' ', vendor_code, name) from public.fabrics
+  select fabrics.id, concat_ws(' ', fabrics.vendor_code, fabrics.name) from public.fabrics
   union all
   select colorways.id, concat_ws(' ', colorways.code, colors.name)
   from public.fabric_colorways as colorways
   join public.colors on colors.id = colorways.color_id
   union all
-  select id, name from public.supplies
+  select supplies.id, supplies.name from public.supplies
   union all
-  select id, name from public.cutters
+  select cutters.id, cutters.name from public.cutters
   union all
-  select id, name from public.fiscal_periods
+  select fiscal_periods.id, fiscal_periods.name from public.fiscal_periods
   union all
-  select id, code from public.product_models
+  select product_models.id, product_models.code from public.product_models
   union all
-  select id, code from public.fabric_lots
+  select fabric_lots.id, fabric_lots.code from public.fabric_lots
   union all
-  select id, name from public.workers
+  select workers.id, workers.name from public.workers
   union all
-  select id, name from public.sewing_workshops
+  select sewing_workshops.id, sewing_workshops.name from public.sewing_workshops
   union all
   select items.id, concat_ws(' ', models.code, items.color_name, items.size_name)
   from private.product_item_names as items
   join public.product_models as models on models.id = items.product_model_id
   union all
-  select id, name from public.reject_reasons
+  select reject_reasons.id, reject_reasons.name from public.reject_reasons
   union all
-  select id, code from public.work_orders
+  select work_orders.id, work_orders.code from public.work_orders
   union all
-  select id, name from public.resellers;
+  select cash_categories.id, cash_categories.name from public.cash_categories
+  union all
+  select payables.id, payables.document_number from public.payables
+  union all
+  select resellers.id, resellers.name from public.resellers;
+
+select private.add_cash_source('sales_order', 'Penjualan pesanan', 'money_in');
 
 create function private.keep_ordered_location() returns trigger
 language plpgsql security definer set search_path = ''
