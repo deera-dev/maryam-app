@@ -103,7 +103,7 @@ it('asks for the money first, then for a discount and the buyer', async () => {
   const { user } = openSales('/sales/new')
   await addSet(user)
   const received = await screen.findByLabelText('Uang diterima')
-  for (const later of ['Diskon', /^Nama pembeli/]) {
+  for (const later of ['Diskon', /^Nama .*pembeli/]) {
     const place = received.compareDocumentPosition(screen.getByLabelText(later))
     expect(place).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   }

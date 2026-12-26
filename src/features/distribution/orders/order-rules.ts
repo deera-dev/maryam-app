@@ -12,6 +12,7 @@ export const orderRules = z
   .object({
     kind: z.string().pipe(z.enum(['regional', 'online'])),
     reseller_id: z.string(),
+    customer_id: z.string(),
     customer_name: z.string().trim().max(100, messages.check.tooLong),
     phone: optionalPhone,
     address: z.string().trim().max(500, messages.check.tooLong),
@@ -52,6 +53,7 @@ export type OrderOutput = z.output<typeof orderRules>
 export const orderLabels: Record<keyof OrderInput, string> = {
   kind: texts.kind,
   reseller_id: messages.reseller.one,
+  customer_id: messages.customer.one,
   customer_name: texts.customer,
   phone: texts.phone,
   address: texts.address,
@@ -69,8 +71,25 @@ export function buyerOf(order: OrderOutput) {
   return order.kind === 'regional'
     ? { reseller_id: order.reseller_id }
     : {
+        ...(order.customer_id ? { customer_id: order.customer_id } : {}),
         customer_name: order.customer_name,
         phone: order.phone,
         address: order.address,
       }
 }
+
+export type Buyer = {
+  id: string
+  name: string
+  phone: string | null
+  address: string | null
+}
+
+export const nobody: Buyer = { id: '', name: '', phone: null, address: null }
+
+export const fillBuyer = ({ id, name, phone, address }: Buyer) => ({
+  customer_id: id,
+  customer_name: name,
+  phone: phone ?? '',
+  address: address ?? '',
+})

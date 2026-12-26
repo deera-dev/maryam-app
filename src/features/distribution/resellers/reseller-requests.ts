@@ -29,16 +29,10 @@ export async function listResellers(
   return data
 }
 
-export async function listRegions(client: AppClient, brandId: string) {
-  const { data, error } = await client.rpc('list_reseller_regions', { brand_id: brandId })
-  if (error) throw error
-  return data
-}
-
 export async function getReseller(client: AppClient, resellerId: string) {
   const { data, error } = await client
     .from('resellers')
-    .select('id, name, region, phone, address, archived_at')
+    .select('id, name, region, phone, address, customer_id, archived_at')
     .eq('id', resellerId)
     .maybeSingle()
   if (error) throw error

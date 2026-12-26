@@ -6,6 +6,7 @@ import type { OrderInput } from './order-rules'
 export const emptyOrder = (): OrderInput => ({
   kind: 'regional',
   reseller_id: '',
+  customer_id: '',
   customer_name: '',
   phone: '',
   address: '',
@@ -32,7 +33,7 @@ function toTyped({ sets, singles }: OrderedModel) {
   }
 }
 
-export function toOrderInput(order: Order): OrderInput {
+export function toOrderInput(order: Order, customerId: string | null): OrderInput {
   const goods: TypedGoods = Object.fromEntries(
     order.models.map((model) => [model.id, toTyped(model)]),
   )
@@ -41,6 +42,7 @@ export function toOrderInput(order: Order): OrderInput {
     ...emptyOrder(),
     kind: order.kind,
     reseller_id: order.reseller_id ?? '',
+    customer_id: isOnline ? (customerId ?? '') : '',
     customer_name: isOnline ? order.customer_name : '',
     phone: isOnline ? (order.phone ?? '') : '',
     address: isOnline ? (order.address ?? '') : '',

@@ -54,6 +54,7 @@ export type FormName =
   | 'price_list'
   | 'sales_order'
   | 'reseller'
+  | 'customer'
   | 'cash_category'
   | 'cash_entry'
   | 'cash_transfer'

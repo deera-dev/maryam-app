@@ -11,6 +11,7 @@
 - Riwayat hanya mencatat baris yang benar berubah, dengan alasannya.
 - Jumlah pcs tidak bisa kurang dari yang sudah dipegang kartu jahit, dan tanggalnya tidak bisa setelah kartu pertamanya diserahkan.
 - Warna atau ukuran yang barangnya sudah pernah masuk stok tidak bisa dihapus.
+- Potongan bisa dibatalkan setelah penjualan, stok awal, dan serah terima finishing-nya dibatalkan dan stoknya kosong di semua tempat. Surat jalan yang sudah diterima tidak bisa dibatalkan, jadi tidak ikut menahan.
 - **[Default]** Izinnya sama dengan membatalkan: milik sendiri dalam 15 menit, setelah itu perlu izin membatalkan transaksi.
 - Potongan pindahan dari Doubleco yang kainnya tidak tercatat hanya dibetulkan jumlah pcs-nya.
 

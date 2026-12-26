@@ -1,7 +1,7 @@
+import { useRegions } from '@/shared/customers/use-regions'
 import { toOptions } from '@/shared/list/to-options'
 import type { ListFilter } from '@/shared/list/use-list-choices'
 import { messages } from '@/shared/messages'
-import { useRegions } from '../resellers/use-regions'
 import type { OrderFilter } from './order-requests'
 
 const texts = messages.order

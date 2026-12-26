@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import { today } from '@/shared/format'
 import { watchDownloads } from '../../tests/downloaded-file'
+import { openCustomers } from '../../tests/fake-customers'
 import { openFinance } from '../../tests/fake-finance'
 import { fakeMasters } from '../../tests/fake-masters'
 import { openOrders } from '../../tests/fake-orders'
@@ -110,6 +111,15 @@ const files: [string, () => Pick<ReturnType<typeof openMaster>, 'user'>, string[
     [
       'Nama reseller;Wilayah;Nomor HP;Status;Belum dibayar (Rp)',
       "Bu Dewi;Contoh Timur;'0812000;Dipakai;250000",
+    ],
+  ],
+  [
+    'pembeli',
+    () => openCustomers('/customers'),
+    [
+      'Nama pembeli;Nomor HP;Alamat;Belanja lewat;Wilayah;Status;Berapa kali belanja;Terakhir belanja;Total belanja (Rp);Belum dibayar (Rp)',
+      "Bu Ani;'0812 0000 1111;Jalan Contoh 7;Online, Toko;;Dipakai;3;2026-12-25;750000;120000",
+      "Bu Dewi;'0812000;Jalan Contoh 7;Reseller;Contoh Timur;Dipakai;3;2026-12-25;750000;120000",
     ],
   ],
 ]
