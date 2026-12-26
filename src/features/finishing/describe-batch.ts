@@ -1,5 +1,6 @@
 import type { HistoryTables } from '@/shared/history/describe-history'
 import { messages } from '@/shared/messages'
+import type { ReceivedModel } from '@/shared/stock/received-goods'
 import { formatPieces, type StockLine } from '@/shared/stock/stock-lines'
 import type { BatchItem } from './batch-requests'
 
@@ -28,6 +29,17 @@ export function colorLines(items: BatchItem[]): StockLine[] {
       })),
     }
   })
+}
+
+export function sentModels(items: BatchItem[]): ReceivedModel[] {
+  return groupByModel(items).map(({ id, code, items: own }) => ({
+    id,
+    code,
+    colors: colorLines(own).map(({ name, sizes }) => ({
+      name,
+      sizes: sizes.map(({ id, name, quantity }) => ({ id, name, sent: quantity })),
+    })),
+  }))
 }
 
 export function countSent(items: BatchItem[]) {

@@ -22,7 +22,7 @@ const item = (id: string, color_name: string, size_name: string, remaining: numb
 export function openFinishing(
   path: string,
   role: StaffRole = 'finishing',
-  changes: { status?: 'sent' | 'received' | 'voided' } = {},
+  changes: { status?: 'sent' | 'received' | 'voided'; otherCode?: string } = {},
 ) {
   const opened = openStock(path, role)
   const items = [
@@ -104,8 +104,8 @@ export function openFinishing(
     own_void_until: null,
     items: items.map(({ id, color_name, size_id, size_name }, index) => ({
       id,
-      model_id: 'first',
-      model_code: 'W-002-WLF',
+      model_id: index > 0 && changes.otherCode ? 'second' : 'first',
+      model_code: (index > 0 && changes.otherCode) || 'W-002-WLF',
       color_name,
       size_id,
       size_name,

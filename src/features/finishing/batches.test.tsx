@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { cleanup, screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, expect, it } from 'vitest'
 import { openFinishing } from '../../../tests/fake-finishing'
 import { namesShown } from '../../../tests/fake-masters'
@@ -45,24 +45,26 @@ it('hands over what finishing still has', async () => {
 it('lets the warehouse count what it receives', async () => {
   const { server, user } = openFinishing('/finishing/batches', 'distribution')
   expect(await namesShown('Serahan ke gudang')).toEqual([
-    'W-002-WLFSF-2612-0001 · 8 pcs · Gudang barang jadi · 25 Des 2026 14.20 · RinaBelum diterima',
+    'W-002-WLFSF-2612-0001 · 8 pcs · Gudang barang jadi · 25 Des 2026 14.20 · RinaBelum diterimaTerima',
   ])
   expect(
     screen.queryByRole('link', { name: 'Serahkan ke gudang' }),
   ).not.toBeInTheDocument()
-  await user.click(screen.getByRole('link', { name: /SF-2612-0001/ }))
-  await user.click(await screen.findByRole('link', { name: 'Terima dari finishing' }))
-  await screen.findByRole('group', { name: '2 · Putih' })
-  await user.click(screen.getByRole('button', { name: 'Simpan' }))
-  expect(await screen.findByText(/Isi jumlah semua barangnya/)).toBeVisible()
-  await user.click(screen.getByRole('button', { name: 'Semua sesuai' }))
-  const white = within(screen.getByRole('group', { name: '2 · Putih' }))
+  await user.click(screen.getByRole('link', { name: 'Terima SF-2612-0001' }))
+  const white = within(await screen.findByRole('group', { name: '2 · Putih' }))
+  expect(white.getByLabelText('Midi')).toHaveValue('3')
+  expect(screen.getByRole('button', { name: 'Semua sesuai' })).toBeVisible()
   await user.clear(white.getByLabelText('Midi'))
+  await user.click(screen.getByRole('button', { name: 'Terima, 1 beda' }))
+  expect(await screen.findByText(/Isi jumlah semua barangnya/)).toBeVisible()
   await user.type(white.getByLabelText('Midi'), '4')
   expect(await screen.findByText(/Tidak bisa lebih dari yang diserahkan/)).toBeVisible()
   await user.clear(white.getByLabelText('Midi'))
   await user.type(white.getByLabelText('Midi'), '2')
-  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  expect(screen.getByRole('button', { name: /^W-002-WLF.*7$/ })).toHaveTextContent(
+    'Diserahkan 8 · 1 beda',
+  )
+  await user.click(screen.getByRole('button', { name: 'Terima, 1 beda' }))
   await waitFor(() =>
     expect(server.lastBody('receive_finishing_batch')).toMatchObject({
       finishing_batch_id: 'batch',
@@ -78,6 +80,47 @@ it('lets the warehouse count what it receives', async () => {
   expect(returned.getByText('W-002-WLF, 2 · Putih, Midi')).toBeVisible()
   expect(returned.getByText('1 pcs')).toBeVisible()
   expect(screen.getByText(/^Diterima Tuti/)).toBeVisible()
+})
+
+it('takes a batch that matches in one press, codes kept closed', async () => {
+  const { server, state, user } = openFinishing(
+    '/finishing/batches/batch/receive',
+    'distribution',
+    { otherCode: 'M-003-WLF' },
+  )
+  const first = await screen.findByRole('button', { name: /^W-002-WLF/ })
+  expect(first).toHaveAttribute('aria-expanded', 'false')
+  expect(screen.queryByRole('group', { name: '1 · Hitam' })).not.toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: /^M-003-WLF/ }))
+  expect(screen.getByRole('group', { name: '2 · Putih' })).toBeVisible()
+  await user.click(screen.getByRole('button', { name: 'Semua sesuai' }))
+  await waitFor(() => expect(state.status).toBe('received'))
+  expect(server.lastBody('receive_finishing_batch')).toMatchObject({
+    received: [
+      { product_item_id: 'black-midi', quantity: 5 },
+      { product_item_id: 'white-midi', quantity: 3 },
+    ],
+  })
+  expect(await screen.findByRole('link', { name: 'Kirim ke toko' })).toHaveAttribute(
+    'href',
+    '/deliveries/new?batch=batch',
+  )
+})
+
+it('offers to ship only to those who may ship from there', async () => {
+  openFinishing('/finishing/batches/batch', 'finishing', { status: 'received' })
+  expect(await screen.findByText(/^Diterima Tuti/)).toBeVisible()
+  expect(screen.queryByRole('link', { name: 'Kirim ke toko' })).not.toBeInTheDocument()
+})
+
+it('receives from the table too, and only where someone receives', async () => {
+  localStorage.setItem('maryam-list-view:rina', 'table')
+  openFinishing('/finishing/batches', 'distribution')
+  expect(await screen.findByRole('link', { name: 'Terima SF-2612-0001' })).toBeVisible()
+  cleanup()
+  openFinishing('/finishing/batches', 'finishing')
+  await screen.findByRole('table', { name: 'Serahan ke gudang' })
+  expect(screen.queryByRole('link', { name: /^Terima SF/ })).not.toBeInTheDocument()
 })
 
 it('takes back goods that were handed over by mistake', async () => {

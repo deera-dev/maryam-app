@@ -57,7 +57,10 @@ export const draftLinks: Record<
     to: '/stock/counts/$countId/finish',
     params: { countId: countId ?? '' },
   }),
-  delivery_note: (id) => ({ to: '/deliveries/new', search: { draft: id } }),
+  delivery_note: (id, batchId) => ({
+    to: '/deliveries/new',
+    search: batchId ? { batch: batchId } : { draft: id },
+  }),
   sales_order: (id, orderId) =>
     orderId
       ? { to: '/orders/$orderId/edit', params: { orderId } }

@@ -28,6 +28,7 @@ export type DuplicateField<Values> = {
 export type DraftFormProps<Values extends DraftContent, Output> = {
   target: DraftTarget
   draftId?: string | undefined
+  isNew?: boolean
   rules: z.ZodType<Output, Values>
   labels: Record<keyof Values & string, string>
   load: () => Promise<Values>

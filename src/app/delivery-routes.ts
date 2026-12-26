@@ -1,5 +1,5 @@
 import { createRoute } from '@tanstack/react-router'
-import { readDraftSearch } from '@/shared/drafts/draft-search'
+import { readSendSearch } from '@/features/distribution/send-search'
 import { readListSearch } from '@/shared/list/use-list-choices'
 import { lazyPage } from './lazy-page'
 import { shellRoute, signedInRoute } from './shell-routes'
@@ -16,8 +16,16 @@ export const deliveryRoutes = [
   }),
   createRoute({
     getParentRoute: () => shellRoute,
+    path: '/deliveries/waiting',
+    component: lazyPage(
+      () => import('@/features/distribution/waiting-delivery-page'),
+      'WaitingDeliveryPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
     path: '/deliveries/new',
-    validateSearch: readDraftSearch,
+    validateSearch: readSendSearch,
     component: lazyPage(
       () => import('@/features/distribution/send-goods-page'),
       'SendGoodsPage',

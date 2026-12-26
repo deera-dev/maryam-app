@@ -63,25 +63,24 @@ it('takes a model out of a delivery again', async () => {
 it('receives goods, with a reason for what is missing', async () => {
   const { server, user } = openDeliveries('/deliveries', 'cashier')
   expect(await namesShown('Surat jalan')).toEqual([
-    'Gudang barang jadi ke Toko 1SJ-2612-0001 · 8 pcs · 25 Des 2026 14.20 · RinaDikirim',
+    'Gudang barang jadi ke Toko 1SJ-2612-0001 · 8 pcs · 25 Des 2026 14.20 · RinaDikirimTerima',
   ])
-  await user.click(screen.getByRole('link', { name: /SJ-2612-0001/ }))
-  await user.click(await screen.findByRole('link', { name: 'Terima kiriman' }))
+  await user.click(screen.getByRole('link', { name: 'Terima SJ-2612-0001' }))
 
   const white = within(await screen.findByRole('group', { name: '2 · Putih' }))
-  await user.click(screen.getByRole('button', { name: 'Simpan' }))
-  expect(await screen.findByText(/Isi jumlah semua barangnya/)).toBeVisible()
-  await user.click(screen.getByRole('button', { name: 'Semua sesuai surat jalan' }))
+  expect(screen.getByRole('button', { name: 'Semua sesuai' })).toBeVisible()
   expect(screen.queryByText('Selisih')).not.toBeInTheDocument()
   await user.clear(white.getByLabelText('Midi'))
+  await user.click(screen.getByRole('button', { name: 'Terima, 1 beda' }))
+  expect(await screen.findByText(/Isi jumlah semua barangnya/)).toBeVisible()
   await user.type(white.getByLabelText('Midi'), '1')
   expect(screen.getByText('Dikirim 3, diterima 1')).toBeVisible()
-  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  await user.click(screen.getByRole('button', { name: 'Terima, 1 beda' }))
   expect(await screen.findByText('Pilih alasan untuk setiap selisih.')).toBeVisible()
   await user.selectOptions(screen.getByLabelText('Alasan'), 'Lainnya')
   expect(await screen.findByText('Tulis alasannya kalau memilih Lainnya.')).toBeVisible()
   await user.type(screen.getByLabelText('Tulis alasannya'), 'Basah')
-  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  await user.click(screen.getByRole('button', { name: 'Terima, 1 beda' }))
   await waitFor(() =>
     expect(server.lastBody('receive_goods')).toMatchObject({
       delivery_note_id: 'delivery',

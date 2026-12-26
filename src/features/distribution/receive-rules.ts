@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { messages } from '@/shared/messages'
-import { filledPieces } from '@/shared/stock/typed-pieces'
+import { readReceived } from '@/shared/stock/received-amounts'
 import { readReasons } from '@/shared/stock/typed-reasons'
 
 type SentItem = { id: string; sent: number }
@@ -9,12 +9,6 @@ type ReceivedLine = {
   quantity: number
   reason: string | null
   note: string | null
-}
-
-export const receivedGroup = 'items'
-
-export function readReceived(content: string) {
-  return new Map(filledPieces(content).map(({ size, quantity }) => [size, quantity]))
 }
 
 export function receiveRules(items: SentItem[]) {

@@ -1,6 +1,7 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import { beforeEach, expect, it } from 'vitest'
 import { openDeliveries } from '../../../tests/fake-deliveries'
+import { openFinishing } from '../../../tests/fake-finishing'
 import { openOrders } from '../../../tests/fake-orders'
 import { fakeStaffScreen } from '../../../tests/fake-staff'
 import { fakeSupabase, openApp } from '../../../tests/fake-supabase'
@@ -41,8 +42,8 @@ it('offers another try when waiting work cannot load', async () => {
 
 it('shows only what waits, until the filter is cleared', async () => {
   const { server, user } = openDeliveries('/', 'cashier')
-  server.state.waiting = [{ kind: 'incoming_delivery', amount: 1 }]
-  await user.click(await screen.findByRole('link', { name: '1 kiriman belum diterima' }))
+  server.state.waiting = [{ kind: 'incoming_delivery', amount: 2 }]
+  await user.click(await screen.findByRole('link', { name: '2 kiriman belum diterima' }))
   await screen.findByRole('list', { name: 'Surat jalan' })
   expect(server.lastBody('list_delivery_notes')).toMatchObject({
     only_statuses: ['sent'],
@@ -52,6 +53,38 @@ it('shows only what waits, until the filter is cleared', async () => {
     expect(server.lastBody('list_delivery_notes')).toMatchObject({ only_statuses: [] }),
   )
   expect(user.history.location.search).toBe('')
+})
+
+it('opens the only delivery that waits, and goes back home', async () => {
+  const { server, user } = openDeliveries('/', 'cashier')
+  server.state.waiting = [{ kind: 'incoming_delivery', amount: 1 }]
+  await user.click(await screen.findByRole('link', { name: '1 kiriman belum diterima' }))
+  expect(await screen.findByRole('button', { name: 'Semua sesuai' })).toBeVisible()
+  expect(server.lastBody('list_delivery_notes')).toMatchObject({
+    only_statuses: ['sent'],
+    only_to_ids: ['store'],
+  })
+  act(() => user.history.back())
+  expect(await screen.findByRole('heading', { name: 'Halo, Rina' })).toBeVisible()
+})
+
+it('opens the only batch that waits', async () => {
+  const { server, user } = openFinishing('/', 'distribution')
+  server.state.waiting = [{ kind: 'finishing_goods', amount: 1 }]
+  await user.click(
+    await screen.findByRole('link', { name: '1 serahan ke gudang belum diterima' }),
+  )
+  expect(await screen.findByRole('button', { name: 'Semua sesuai' })).toBeVisible()
+  expect(server.lastBody('list_finishing_batches')).toMatchObject({
+    only_location_ids: ['warehouse'],
+  })
+})
+
+it('falls back to the list when it is not the only one, or not for this person', async () => {
+  const { server, user } = openDeliveries('/deliveries/waiting', 'finance')
+  await screen.findByRole('list', { name: 'Surat jalan' })
+  expect(user.history.location.href).toBe('/deliveries?status=sent')
+  expect(server.lastBody('list_delivery_notes')).toMatchObject({ only_to_ids: [] })
 })
 
 it('clears the search and what waits together when nothing matches', async () => {

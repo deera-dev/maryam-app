@@ -18,7 +18,7 @@ Alur:
 2. Catat hasil kerja: pilih kode model, pekerjaan, pekerja, dan jumlah pcs. Satu pekerja boleh mengerjakan beberapa pekerjaan, dan satu pekerjaan di satu kode model boleh dibagi ke beberapa pekerja. **[Default]** dicatat oleh staf finishing atau ketua finishing, bukan oleh tiap pekerja.
 3. **[Default]** Aplikasi menolak jumlah pcs per pekerjaan yang melebihi jumlah yang diterima finishing untuk kode model itu.
 4. Catat lolos dan reject beserta alasannya. Yang bisa diperbaiki dikembalikan ke penjahit sesuai 4.6.
-5. **Serahkan** ke gudang barang jadi. Gudang menekan **Terima**, dan barang lolos masuk stok.
+5. **Serahkan** ke gudang barang jadi. Gudang menekan **Terima**, dan barang lolos masuk stok. Jumlahnya sudah terisi sesuai serahan, jadi gudang hanya mengubah yang beda, lalu bisa langsung menekan **Kirim ke toko**: `docs/keputusan/2026-12-26-terima-lalu-kirim.md`.
 
 Upah finishing:
 

@@ -6,7 +6,7 @@ Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan
 
 Dipakai: gudang dan admin order. Minggu 6.
 
-- Kirim ke toko dengan pola serah terima: gudang menekan **Kirim** dan surat jalan dibuat, toko menekan **Terima**. Stok tercatat per lokasi. **[Default]** selama barang di jalan, stok tercatat di status "Dikirim" dan belum masuk toko.
+- Kirim ke toko dengan pola serah terima: gudang menekan **Kirim** dan surat jalan dibuat, toko menekan **Terima**. Jumlahnya sudah terisi sesuai surat jalan, jadi toko hanya mengubah yang beda. Stok tercatat per lokasi. **[Default]** selama barang di jalan, stok tercatat di status "Dikirim" dan belum masuk toko.
 - Kirim bisa ke arah mana saja antar gudang barang jadi dan toko, jadi toko bisa mengembalikan barang ke gudang. Kiriman bisa dibatalkan selama belum diterima.
 - Surat jalan dicetak dari halaman cetak. Simpan sebagai PDF lewat jendela cetak HP atau komputer.
 - Pesanan wilayah (reseller) dan online, dengan status Baru, Dikemas, Dikirim, Diterima. Pesanan bisa per seri atau satuan, sama seperti kasir.
@@ -27,6 +27,6 @@ Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di datab
 
 Periode: kode model tampil dengan label periode kecil (misal "27") di dokumen cetak. Kalau kode punya stok di dua periode, staf memilih periodenya dengan satu tekan (PRD 4.4).
 
-Rinciannya di `docs/keputusan/2026-12-25-kirim-dan-terima.md`, `docs/keputusan/2026-12-26-pesanan.md`, `docs/keputusan/2026-12-26-daftar-pembeli.md`, dan `docs/keputusan/2026-12-26-retur-pesanan-dan-batas-utang.md`.
+Rinciannya di `docs/keputusan/2026-12-25-kirim-dan-terima.md`, `docs/keputusan/2026-12-26-pesanan.md`, `docs/keputusan/2026-12-26-daftar-pembeli.md`, `docs/keputusan/2026-12-26-terima-lalu-kirim.md`, dan `docs/keputusan/2026-12-26-retur-pesanan-dan-batas-utang.md`.
 
 Selesai kalau stok gudang dan toko ikut berubah dengan benar dan surat jalan PDF keluar.

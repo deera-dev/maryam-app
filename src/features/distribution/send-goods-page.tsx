@@ -1,5 +1,7 @@
-import { useNavigate } from '@tanstack/react-router'
+import { useQueryClient } from '@tanstack/react-query'
+import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useState } from 'react'
+import { toast } from 'sonner'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { DraftForm } from '@/shared/drafts/draft-form'
@@ -8,9 +10,11 @@ import { NewRecordPage } from '@/shared/records/new-record-page'
 import { formatPieces } from '@/shared/stock/stock-lines'
 import { locationKeepers } from '@/shared/stock/stock-roles'
 import { addPieces } from '@/shared/stock/typed-pieces'
+import { findGoodsLeft, getReceivedBatch } from './batch-goods'
 import { sendGoods } from './delivery-requests'
 import { SendFields } from './send-fields'
 import { sendRules } from './send-rules'
+import type { SendSearch } from './send-search'
 import { useLikelyRoute } from './use-likely-route'
 
 const texts = messages.delivery
@@ -43,18 +47,32 @@ function SendForm({ draftId }: { draftId: string | undefined }) {
   const { brand } = useCurrentStaff()
   const { findRoute, keepRoute } = useLikelyRoute()
   const [deliveryId] = useState(() => crypto.randomUUID())
+  const queryClient = useQueryClient()
+  const { batch: batchId }: SendSearch = useSearch({ strict: false })
+
+  async function startFrom(id: string) {
+    const batch = await getReceivedBatch(client, id)
+    const route = await findRoute(batch?.location_id)
+    if (!batch || route.from_location_id !== batch.location_id)
+      return { route, goods: {} }
+    const goods = await findGoodsLeft(client, queryClient, batch)
+    if (Object.keys(goods).length === 0) toast(texts.nothingLeft)
+    return { route, goods }
+  }
 
   return (
     <DraftForm
-      target={{ brandId: brand.id, formName: 'delivery_note', recordId: null }}
+      target={{ brandId: brand.id, formName: 'delivery_note', recordId: batchId ?? null }}
       draftId={draftId}
+      isNew
       rules={sendRules}
       labels={labels}
-      load={async () => ({
-        ...(await findRoute()),
-        pieces: '{}',
-        note: '',
-      })}
+      load={async () => {
+        const { route, goods } = batchId
+          ? await startFrom(batchId)
+          : { route: await findRoute(), goods: {} }
+        return { ...route, pieces: JSON.stringify(goods), note: '' }
+      }}
       save={async (values, draft) => {
         await sendGoods(
           client,

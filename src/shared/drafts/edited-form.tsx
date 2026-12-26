@@ -32,13 +32,13 @@ export function EditedForm<Values extends DraftContent, Output>(
   props: EditedFormProps<Values, Output>,
 ) {
   const { target, server, editingKey, latest, draft, rules, labels, describe } = props
-  const { load, save, onReopen, children } = props
+  const { load, save, onReopen, children, isNew = target.recordId === null } = props
   const afterSave = useAfterSave({
-    isNew: target.recordId === null,
+    isNew,
     onSaved: props.onSaved,
   })
   const { keeper, status } = useDraftKeeper(server, draft, latest)
-  const [start] = useState(() => continueDraft(latest, draft, target.recordId === null))
+  const [start] = useState(() => continueDraft(latest, draft, isNew))
   const [known, setKnown] = useState(latest)
   const [conflicts, setConflicts] = useState(start.conflicts)
   const form = useForm<Values, unknown, Output>({
@@ -67,7 +67,7 @@ export function EditedForm<Values extends DraftContent, Output>(
   }, [status, keeper, onReopen])
 
   async function mergeLatest() {
-    if (!target.recordId) return { clean: true }
+    if (isNew) return { clean: true }
     const newest = await load()
     const merged = mergeChanges(known, form.getValues(), newest)
     setKnown(newest)

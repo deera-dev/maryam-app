@@ -11,6 +11,8 @@ import { messages } from '@/shared/messages'
 import { RecordRow, rowClasses } from '@/shared/records/record-row'
 import { RoleOnly } from '@/shared/records/role-only'
 import { inUse } from '@/shared/records/use-choices'
+import { ReceiveLink, ReceiveRow } from '@/shared/stock/receive-row'
+import { useReceivingPlaces } from '@/shared/stock/receiving-places'
 import { formatPieces } from '@/shared/stock/stock-lines'
 import { useStockLocations } from '@/shared/stock/use-stock-locations'
 import { Button } from '@/shared/ui/button'
@@ -69,6 +71,15 @@ function BatchList() {
   const client = useClient()
   const { brand } = useCurrentStaff()
   const locations = inUse(useStockLocations().data)
+  const places = useReceivingPlaces()
+
+  const receive = ({ id, status, location_name, document_number }: BatchRow) =>
+    status === 'sent' && places.includes(location_name) ? (
+      <ReceiveLink
+        name={document_number}
+        page={{ to: '/finishing/batches/$batchId/receive', params: { batchId: id } }}
+      />
+    ) : null
 
   return (
     <ListScreen
@@ -90,7 +101,7 @@ function BatchList() {
       queryKey={['finishing', 'batches', brand.id]}
       loadPage={(page) => listBatches(client, brand.id, page)}
       empty={texts.empty}
-      table={batchTable}
+      table={{ ...batchTable, action: receive }}
       action={
         holdsRole(brand, finishingStaff) ? (
           <Button asChild className="sm:self-start">
@@ -103,23 +114,25 @@ function BatchList() {
       }
     >
       {(row) => (
-        <Link
-          to="/finishing/batches/$batchId"
-          params={{ batchId: row.id }}
-          className={rowClasses}
-        >
-          <RecordRow
-            name={row.model_codes}
-            detail={joinFacts([
-              row.document_number,
-              formatPieces(row.quantity),
-              row.location_name,
-              formatDayAndTime(row.created_at),
-              row.created_by_name,
-            ])}
-            badge={<BatchStatus status={row.status} />}
-          />
-        </Link>
+        <ReceiveRow action={receive(row)}>
+          <Link
+            to="/finishing/batches/$batchId"
+            params={{ batchId: row.id }}
+            className={rowClasses}
+          >
+            <RecordRow
+              name={row.model_codes}
+              detail={joinFacts([
+                row.document_number,
+                formatPieces(row.quantity),
+                row.location_name,
+                formatDayAndTime(row.created_at),
+                row.created_by_name,
+              ])}
+              badge={<BatchStatus status={row.status} />}
+            />
+          </Link>
+        </ReceiveRow>
       )}
     </ListScreen>
   )

@@ -21,6 +21,7 @@ import {
 } from './describe-batch'
 import { batchReaders } from './finishing-roles'
 import { BatchesLink, OpenedBatch } from './opened-batch'
+import { ShipBatch } from './ship-batch'
 
 const texts = messages.finishingBatch
 
@@ -74,6 +75,7 @@ function BatchContent({ batch }: { batch: Batch }) {
           </Link>
         </Button>
       ) : null}
+      <ShipBatch batch={batch} />
       <ReturnedPieces batch={batch} />
       {groupByModel(batch.items).map(({ id, code, items }) => (
         <StockLines key={id} label={code} lines={colorLines(items)} />

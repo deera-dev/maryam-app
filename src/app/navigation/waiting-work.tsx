@@ -33,7 +33,14 @@ const waitingPages: Record<WaitingKind, { page: PageId; status?: string }> = {
   over_limit_order: { page: 'orders', status: 'new,packed' },
 }
 
-function linkTo(kind: WaitingKind): Pick<LinkProps, 'to' | 'search'> {
+const onlyOnePages: Partial<Record<WaitingKind, LinkProps['to']>> = {
+  incoming_delivery: '/deliveries/waiting',
+  finishing_goods: '/finishing/batches/waiting',
+}
+
+function linkTo(kind: WaitingKind, amount: number): Pick<LinkProps, 'to' | 'search'> {
+  const onlyOne = onlyOnePages[kind]
+  if (onlyOne && amount === 1) return { to: onlyOne }
   const { page, status } = waitingPages[kind]
   return {
     to: appPages[page].to,
@@ -75,7 +82,7 @@ export function WaitingWork() {
           {waiting.data.map(({ kind, amount }) => (
             <li key={kind} className={cardClasses}>
               <Link
-                {...linkTo(kind)}
+                {...linkTo(kind, amount)}
                 className={cn(
                   rowClasses,
                   'min-h-17 justify-between font-semibold text-lg',

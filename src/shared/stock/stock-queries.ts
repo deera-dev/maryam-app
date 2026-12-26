@@ -48,3 +48,10 @@ export async function listModelItems(
   if (error) throw error
   return data
 }
+
+export function modelItemsQuery(client: AppClient, modelId: string, locationId: string) {
+  return {
+    queryKey: ['stock', 'items', modelId, locationId],
+    queryFn: () => listModelItems(client, modelId, locationId),
+  }
+}
