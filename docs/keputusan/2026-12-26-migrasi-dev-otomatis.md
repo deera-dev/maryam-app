@@ -2,7 +2,9 @@
 
 **Kata Denny:** "kartu supabase gak bisa kamu aja yang izinin langsung?", lalu "Siapin" untuk usulan menyambungkan repo ke Supabase dev.
 
-**Status:** belum disambungkan. Selama tulisan ini masih "belum disambungkan", migrasi dev dipasang dengan cara lama.
+**Status:** disambungkan Denny 26 Desember 2026, pukul 09:59. Tidak ada lagi migrasi yang dipasang dengan tangan.
+
+**Masa peralihan:** beberapa migrasi telanjur dipasang dengan tangan sebelum PR-nya masuk. Pemasangan otomatis berhenti dengan pesan "Remote migration versions not found in local migrations directory" sampai semua PR itu masuk ke `dev`. Sesudah itu semua migrasi yang menunggu terpasang sendiri pada merge berikutnya.
 
 **Yang dipakai:** GitHub Integration milik Supabase, hanya di proyek `maryam-app-dev`, dengan branch `dev`. Jalan di paket gratis. Setiap ada yang masuk ke `dev`, Supabase memasang migrasi baru, lalu Edge Function yang berubah. Cara kerja dan cara menyambungkannya di `docs/deploy.md`.
 

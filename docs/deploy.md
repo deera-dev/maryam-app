@@ -40,12 +40,12 @@ Subdomain dan sertifikatnya dibuat Cloudflare sendiri saat deploy pertama.
 
 ## Database dev
 
-Berlaku setelah disambungkan, statusnya di `docs/keputusan/2026-12-26-migrasi-dev-otomatis.md`. Hanya untuk `maryam-app-dev`. Production tidak pernah disambungkan dengan cara ini.
+Alasan dan statusnya di `docs/keputusan/2026-12-26-migrasi-dev-otomatis.md`. Hanya untuk `maryam-app-dev`. Production tidak pernah disambungkan dengan cara ini.
 
 Urutannya: PR hijau, merge ke `dev`, lalu Supabase memasang migrasi baru dan Edge Function yang berubah.
 
 - **Jangan memasang dengan tangan.** Tidak ada lagi migrasi, perubahan skema, atau Edge Function yang dipasang langsung ke dev, dan tabel riwayat migrasi tidak diubah. Versi di riwayat yang tidak punya berkas di `dev` menghentikan semua pemasangan berikutnya.
-- **Setelah merge, pastikan terpasang.** Baca daftar migrasi dev dan cari versinya, baru coba layarnya.
+- **Setelah merge, pastikan terpasang.** Lihat cek `Supabase Preview` di commit `dev`, biasanya selesai dalam satu menit, atau baca daftar migrasi dev dan cari versinya. Baru coba layarnya.
 - **Kalau gagal,** berkas itu tidak terpasang sama sekali dan yang sesudahnya ikut menunggu. Berkas yang gagal belum pernah jalan di dev, jadi boleh diperbaiki lewat PR baru. Berkas yang sudah jalan tetap tidak diedit.
 - **Tambah dulu, hapus belakangan.** Cloudflare selesai sekitar satu menit setelah merge dan tidak menunggu database. Layar baru boleh satu PR dengan migrasinya. Kalau mengubah fungsi atau kolom yang sudah dipakai layar, database harus tetap menerima aplikasi lama: masukkan PR databasenya dulu, lalu PR layarnya, dan hapus yang lama paling akhir.
 - **Satu berkas satu transaksi.** Tidak bisa memakai `create index concurrently`. Nilai enum baru ditaruh di berkas sendiri sebelum berkas yang memakainya.
@@ -54,7 +54,7 @@ Urutannya: PR hijau, merge ke `dev`, lalu Supabase memasang migrasi baru dan Edg
 
 ### Menyambungkan
 
-Sekali saja, oleh Denny, di proyek `maryam-app-dev`.
+Sekali saja, oleh Denny, di proyek `maryam-app-dev`. Sudah dilakukan 26 Desember 2026.
 
 1. **Project Settings**, **Integrations**, bagian **GitHub Integration**, tekan **Authorize GitHub**, lalu **Authorize Supabase**. Kalau GitHub menanyakan repo, pilih hanya `maryam-app`.
 2. Pilih repo `deera-dev/maryam-app`.
