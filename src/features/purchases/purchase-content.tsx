@@ -1,11 +1,13 @@
 import { Link } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
+import { seesMoney, useCurrentStaff } from '@/shared/current-staff'
 import { formatDay, formatNumber, formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { RecordStamps } from '@/shared/records/record-stamps'
 import { VoidRecord } from '@/shared/records/void-record'
 import { Button } from '@/shared/ui/button'
 import { TotalPanel } from '@/shared/ui/total-panel'
+import { PurchaseDebt } from './purchase-debt'
 import { type Purchase, voidPurchase } from './purchase-requests'
 
 const texts = messages.purchase
@@ -30,6 +32,7 @@ function describePayment(purchase: Purchase) {
 
 export function PurchaseContent({ purchase }: { purchase: Purchase }) {
   const client = useClient()
+  const { brand } = useCurrentStaff()
   const facts = [
     [texts.supplier, purchase.supplier_name],
     [texts.date, formatDay(purchase.purchased_on)],
@@ -51,6 +54,9 @@ export function PurchaseContent({ purchase }: { purchase: Purchase }) {
           </div>
         ))}
       </dl>
+      {purchase.payment === 'credit' && !purchase.voided_at && seesMoney(brand) ? (
+        <PurchaseDebt purchaseId={purchase.id} />
+      ) : null}
       <ul aria-label={texts.items} className="panel px-4">
         {purchase.lines.map((line) => (
           <li key={line.id} className="flex flex-col gap-1 border-b py-3 last:border-b-0">

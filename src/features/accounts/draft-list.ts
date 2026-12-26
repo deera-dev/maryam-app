@@ -139,6 +139,7 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
     cash_entry: (id) => ({ to: '/finance/entries/new', search: { draft: id } }),
     cash_transfer: (id) => ({ to: '/finance/transfers/new', search: { draft: id } }),
     opening_balances: (id) => ({ to: '/finance/opening', search: { draft: id } }),
+    payable_payment: (id) => ({ to: '/finance/debts/pay', search: { draft: id } }),
     cash_category: (id, categoryId) =>
       categoryId
         ? { to: '/finance/categories/$categoryId', params: { categoryId } }

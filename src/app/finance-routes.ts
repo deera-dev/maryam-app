@@ -1,4 +1,5 @@
 import { createRoute } from '@tanstack/react-router'
+import { readPaymentSearch } from '@/features/finance/debts/payment-search'
 import { readPeriodSearch } from '@/features/finance/period'
 import { readDraftSearch } from '@/shared/drafts/draft-search'
 import { readListSearch } from '@/shared/list/use-list-choices'
@@ -63,6 +64,29 @@ export const financeRoutes = [
     path: '/finance/balances',
     validateSearch: readPeriodSearch,
     component: lazyPage(() => import('@/features/finance/balances-page'), 'BalancesPage'),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/finance/debts',
+    validateSearch: readListSearch,
+    component: lazyPage(() => import('@/features/finance/debts/debts-page'), 'DebtsPage'),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/finance/debts/pay',
+    validateSearch: readPaymentSearch,
+    component: lazyPage(
+      () => import('@/features/finance/debts/new-payment-page'),
+      'NewPaymentPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/finance/debts/payments/$paymentId',
+    component: lazyPage(
+      () => import('@/features/finance/debts/payment-page'),
+      'PaymentPage',
+    ),
   }),
   createRoute({
     getParentRoute: () => shellRoute,

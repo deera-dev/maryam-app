@@ -36,7 +36,7 @@ const sections: Record<SectionId, Section> = {
   },
   money: {
     icon: 'wallet',
-    pages: ['cash', 'cashBalances', 'cashTransfers', 'cashCategories'],
+    pages: ['cash', 'debts', 'cashBalances', 'cashTransfers', 'cashCategories'],
     actions: ['recordCash'],
   },
   staff: {
