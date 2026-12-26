@@ -1,12 +1,19 @@
 import { expect, it } from 'vitest'
-import { sampleSale } from '../../../tests/sample-sales'
-import { writeSaleReceipt } from './receipt-text'
+import { sampleReturn, sampleSale } from '../../../tests/sample-sales'
+import type { WriteReceipt } from './receipt-parts'
+import { writeReturnReceipt, writeSaleReceipt } from './receipt-text'
+import type { SalesReturn } from './return-requests'
 import type { Sale } from './sale-requests'
 
 const shop = { name: 'Maryam Premium', whatsapp: '0812', footer: 'Terima kasih' }
+const textsOf = (receipt: WriteReceipt, columns: number) =>
+  receipt(shop, columns).map(({ text }) => text)
 const write = (sale: object, columns: number) =>
-  writeSaleReceipt({ ...sampleSale(), ...sale } as unknown as Sale, shop, columns).map(
-    ({ text }) => text,
+  textsOf(writeSaleReceipt({ ...sampleSale(), ...sale } as unknown as Sale), columns)
+const writeReturn = (returned: object, columns: number) =>
+  textsOf(
+    writeReturnReceipt({ ...sampleReturn(), ...returned } as unknown as SalesReturn),
+    columns,
   )
 
 it('writes a set on one line with its colors under it, on 58 mm paper', () => {
@@ -57,4 +64,41 @@ it('fits 80 mm paper, and leaves out what a sale does not have', () => {
   expect(lines).toContain('DIBATALKAN')
   expect(lines.join('\n')).not.toMatch(/Diskon|Kembalian|Pembeli/)
   expect(lines.every((line) => line.length <= 48)).toBe(true)
+})
+
+it('writes what came back, from which sale, and the money given back', () => {
+  expect(writeReturn({}, 32)).toEqual([
+    'Maryam Premium',
+    'Toko 1',
+    'Blok A',
+    'WA 0812',
+    '--------------------------------',
+    'RETUR',
+    'RT-2612-0001',
+    '26 Des 2026 11.20',
+    'Dari struk: ST-2612-0001',
+    'Kasir: Rina',
+    'Pembeli: Ani',
+    '--------------------------------',
+    'W-003-WLF Midi',
+    ' Merah 1',
+    '1 pcs x 250.000          250.000',
+    '--------------------------------',
+    'Sebelum diskon           250.000',
+    'Diskon                   -16.667',
+    'Uang kembali          Rp 233.333',
+    'Lewat                      Tunai',
+    '--------------------------------',
+    'Terima kasih',
+  ])
+})
+
+it('leaves out the discount of a sale at full price, and marks a voided return', () => {
+  const lines = writeReturn(
+    { total: 250_000, refund_method: 'transfer', voided_at: '2026-12-26T05:20:00Z' },
+    48,
+  )
+  expect(lines).toContain(`Lewat${'Transfer'.padStart(43)}`)
+  expect(lines).toContain('DIBATALKAN')
+  expect(lines.join('\n')).not.toContain('iskon')
 })

@@ -56,7 +56,7 @@ it('greets a phone that was just turned on', () => {
   })
   expect(message).toMatchObject({
     title: 'Notifikasi sudah menyala',
-    tag: 'hello',
+    tag: 'd1',
     path: '/notifications',
   })
 })

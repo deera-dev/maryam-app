@@ -13,6 +13,7 @@ import { recordReturn } from './return-requests'
 import { returnRules } from './return-rules'
 import type { Sale } from './sale-requests'
 import { saleStaff } from './sale-roles'
+import { usePrintAfterReturn } from './use-print-after-sale'
 
 const texts = messages.salesReturn
 
@@ -41,6 +42,7 @@ export function NewReturnPage() {
 function ReturnForm({ sale }: { sale: Sale }) {
   const client = useClient()
   const navigate = useNavigate()
+  const printAfterReturn = usePrintAfterReturn()
   const { brand } = useCurrentStaff()
   const [returnId] = useState(() => crypto.randomUUID())
 
@@ -65,9 +67,14 @@ function ReturnForm({ sale }: { sale: Sale }) {
           draft,
         )
       }
-      onSaved={() =>
-        navigate({ to: '/sales/returns/$returnId', params: { returnId }, replace: true })
-      }
+      onSaved={() => {
+        void printAfterReturn(returnId)
+        return navigate({
+          to: '/sales/returns/$returnId',
+          params: { returnId },
+          replace: true,
+        })
+      }}
       total={({ watch }) => <RefundTotal saleId={sale.id} items={watch('items')} />}
     >
       {(form) => <ReturnFields sale={sale} form={form} />}
