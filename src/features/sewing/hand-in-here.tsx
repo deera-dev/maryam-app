@@ -11,10 +11,10 @@ export function HandInHere({ card }: { card: SewingCard }) {
   const [isOpen, setOpen] = useState(false)
   if (!isOpen) {
     return (
-      <>
-        <ChangeMaker card={card} />
+      <div className="flex flex-col gap-3">
         <Button onClick={() => setOpen(true)}>{texts.title}</Button>
-      </>
+        <ChangeMaker card={card} />
+      </div>
     )
   }
 
