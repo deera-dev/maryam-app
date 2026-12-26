@@ -14,6 +14,7 @@
 | Upah | Bayar upah, Pekerja, Kasbon, Bonus dan denda, Potongan barang rusak | |
 | Kasir (26 Des 2026) | Penjualan, Retur, Riwayat tutup kas | Jual, Tutup kas |
 | Kirim barang | Surat jalan | Kirim barang |
+| Laporan (26 Des 2026, `2026-12-26-laporan.md`) | Penjualan, Laba (yang punya izin), Stok | |
 | Staf | Staf, Lupa kata sandi (owner) | |
 | Pengaturan | Semua daftar pengaturan, dan Pindahkan data Doubleco (developer) | |
 

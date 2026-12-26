@@ -27,7 +27,7 @@ UptimeRobot: cek alamat dari luar
 | Rapi kode | Biome |
 | Backend | Supabase: Postgres, Auth, RLS, Storage, RPC, Edge Functions |
 | PDF | @react-pdf/renderer di browser |
-| Excel | exceljs di browser |
+| Excel | write-excel-file di browser (`docs/keputusan/2026-12-26-laporan.md`) |
 | Struk | Web Bluetooth ke printer ESC/POS BLE, Chrome Android |
 | Notifikasi | PWA + Web Push lewat Edge Function `send-notifications`, kunci VAPID di Vault database |
 | Tes | Vitest, Playwright, tes SQL (RLS dan fungsi) |

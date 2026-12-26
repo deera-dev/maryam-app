@@ -182,6 +182,10 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Ambil alih | `take_over` | Melanjutkan draf yang sedang diisi orang lain |
 | Mulai baru | `discard` | Membuang draf dan mulai dari formulir kosong |
 | Catatan error | `error_log` | Error aplikasi yang digabung per pesan dan layar, tanpa data pribadi |
+| Laporan | `report` | `get_report`. Jenisnya `report_kind`: `sales`, `profit`, `stock`, `production`, `wages`, `cash`, `materials`, `rejects` |
+| Dihitung per | `counted_by` | `report_grouping`, misal `day`, `month`, `place`, `model`, `document` |
+| Laba kotor / laba bersih | `gross_profit` / `net_profit` | Artinya di `docs/keputusan/2026-12-26-laporan.md` |
+| HPP belum lengkap | `uncosted` | Pcs terjual yang modal bahannya belum tercatat |
 | Laporan masalah | `problem_report` | Laporan staf kalau aplikasi bermasalah. Sumbernya aplikasi, WhatsApp, atau PJ harian |
 | Baru / Dikerjakan / Selesai | `new` / `in_progress` / `done` | Status laporan masalah |
 
