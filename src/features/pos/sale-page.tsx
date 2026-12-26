@@ -5,6 +5,7 @@ import { CustomerLink } from '@/shared/customers/customer-link'
 import { formatRupiah } from '@/shared/format'
 import { RecordHistory } from '@/shared/history/record-history'
 import { messages } from '@/shared/messages'
+import { ReceiptPreview } from '@/shared/print/receipt/receipt-preview'
 import { Facts } from '@/shared/records/facts'
 import { RecordStamps } from '@/shared/records/record-stamps'
 import { RoleOnly } from '@/shared/records/role-only'
@@ -14,7 +15,7 @@ import { Button } from '@/shared/ui/button'
 import { Tabs } from '@/shared/ui/tabs'
 import { TotalPanel } from '@/shared/ui/total-panel'
 import { OpenedSale, SalesLink } from './opened-sale'
-import { PrintReceipt } from './print-receipt'
+import { OtherWayToPrint, PrintReceipt } from './print-receipt'
 import { writeSaleReceipt } from './receipt-text'
 import { saleHistory } from './sale-history'
 import { type Sale, voidSale } from './sale-requests'
@@ -68,6 +69,9 @@ function SaleContent({ sale }: { sale: Sale }) {
   const client = useClient()
   const { brand } = useCurrentStaff()
   const change = sale.change ?? 0
+  const isVoided = sale.status === 'voided'
+  const write = writeSaleReceipt(sale)
+  const receiptPage = { to: '/print/sales/$saleId', params: { saleId: sale.id } } as const
   return (
     <div className="flex max-w-xl flex-col items-stretch gap-6">
       {change > 0 && sale.status === 'paid' ? (
@@ -79,12 +83,16 @@ function SaleContent({ sale }: { sale: Sale }) {
             <Link to="/sales/new">{texts.sellAgain}</Link>
           </Button>
         ) : null}
-        {sale.status === 'voided' ? null : (
-          <PrintReceipt
-            write={writeSaleReceipt(sale)}
-            page={{ to: '/print/sales/$saleId', params: { saleId: sale.id } }}
-          />
-        )}
+        {isVoided ? null : <PrintReceipt write={write} page={receiptPage} />}
+      </div>
+      {isVoided ? null : (
+        <ReceiptPreview
+          label={messages.receipt.of.replace('{number}', sale.document_number)}
+          write={write}
+        />
+      )}
+      <div className="flex flex-wrap gap-2 empty:hidden">
+        {isVoided ? null : <OtherWayToPrint page={receiptPage} />}
         {sale.can_return ? (
           <Button asChild variant="outline">
             <Link to="/sales/$saleId/return" params={{ saleId: sale.id }}>

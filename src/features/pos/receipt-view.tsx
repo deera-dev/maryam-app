@@ -8,7 +8,9 @@ import { messages } from '@/shared/messages'
 import { hasBluetooth } from '@/shared/print/bluetooth'
 import { PrintArea } from '@/shared/print/print-area'
 import { noShift } from '@/shared/print/print-shifts'
+import { receiptBrandQuery } from '@/shared/print/receipt/receipt-brand'
 import { type ReceiptLine, receiptColumns } from '@/shared/print/receipt/receipt-lines'
+import type { WriteReceipt } from '@/shared/print/receipt/receipt-parts'
 import {
   keepReceiptWidth,
   readReceiptWidth,
@@ -21,8 +23,6 @@ import { RetryPage } from '@/shared/retry-message'
 import { ScreenMessage } from '@/shared/screen-message'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
-import { receiptBrandQuery } from './receipt-brand'
-import type { WriteReceipt } from './receipt-parts'
 
 const texts = messages.receipt
 

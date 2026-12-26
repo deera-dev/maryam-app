@@ -47,6 +47,8 @@ it('prints by itself after paying, once the printer is connected', async () => {
   await waitFor(() => expect(screen.getByText('Struk dikirim ke printer')).toBeVisible())
   expect(printed()).toContain('ST-2612-0001')
   expect(printed()).toContain('Total                 Rp 700.000')
+  const preview = screen.getByRole('article', { name: 'Struk ST-2612-0001' })
+  expect(preview).toHaveTextContent('Total Rp 700.000')
   expect(request).toHaveBeenCalledTimes(1)
 })
 
@@ -91,10 +93,14 @@ it('lets a cashier connect a printer, choose the paper and print a test', async 
   const { user } = openSales('/settings/printing')
   const section = within(await screen.findByRole('region', { name: 'Printer struk' }))
   expect(screen.queryByRole('region', { name: 'Cetak langsung' })).toBeNull()
+  const sample = () => section.getByRole('article', { name: 'Contoh struk' })
+  await waitFor(() => expect(sample().style.width).toBe('58mm'))
   await user.click(section.getByLabelText('80 mm'))
+  expect(sample().style.width).toBe('80mm')
   await user.click(section.getByRole('button', { name: /^(Sambungkan|Ganti) printer$/ }))
-  await user.click(await section.findByRole('button', { name: 'Cetak struk uji' }))
+  await user.click(await section.findByRole('button', { name: 'Cetak contoh struk' }))
   await waitFor(() => expect(printed()).toContain(`${'-'.repeat(48)}\n`))
+  expect(printed()).toContain('CONTOH')
   expect(section.getByRole('status')).toHaveTextContent('Printer struk siap')
 })
 
@@ -102,6 +108,7 @@ it('says when this browser has no Bluetooth', async () => {
   openSales('/settings/printing')
   const section = within(await screen.findByRole('region', { name: 'Printer struk' }))
   expect(section.getByText(/Browser ini tidak bisa Bluetooth/)).toBeVisible()
+  expect(await section.findByRole('article', { name: 'Contoh struk' })).toBeVisible()
 })
 
 it('prints the receipt of a return by itself, and again from its page', async () => {
@@ -113,10 +120,11 @@ it('prints the receipt of a return by itself, and again from its page', async ()
   await screen.findByRole('heading', { name: 'RT-2612-0001' })
   await waitFor(() => expect(printed()).toContain('Uang kembali          Rp 233.333'))
   expect(printed()).toContain('Dari struk: ST-2612-0001')
+  expect(screen.getByRole('article', { name: 'Struk RT-2612-0001' })).toBeVisible()
   received.length = 0
   await user.click(screen.getByRole('button', { name: 'Cetak struk' }))
   await waitFor(() => expect(printed()).toContain('RT-2612-0001'))
-  await user.click(screen.getByRole('link', { name: 'Lihat struk' }))
+  await user.click(screen.getByRole('link', { name: 'Cara cetak lain' }))
   expect(await screen.findByRole('article', { name: 'Struk RT-2612-0001' })).toBeVisible()
   expect(screen.getByRole('link', { name: 'RT-2612-0001' })).toHaveAttribute(
     'href',

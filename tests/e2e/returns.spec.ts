@@ -31,7 +31,7 @@ test('a buyer brings one piece back, and the drawer is closed after that', async
   await page.getByRole('button', { name: 'Simpan' }).click()
   await expect(page.getByRole('heading', { name: /^RT-/ })).toBeVisible()
   await expectToFit(page, testInfo, 'return')
-  await page.getByRole('link', { name: 'Lihat struk' }).click()
+  await page.getByRole('link', { name: /^(Cara cetak lain|Cetak struk)$/ }).click()
   const receipt = page.getByRole('article', { name: /^Struk RT-/ })
   await expect(receipt).toContainText('Rp 250.000')
   await expectToFit(page, testInfo, 'return-receipt')

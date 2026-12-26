@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
+import type { WriteReceipt } from '@/shared/print/receipt/receipt-parts'
 import { sampleReturn, sampleSale } from '../../../tests/sample-sales'
-import type { WriteReceipt } from './receipt-parts'
 import { writeReturnReceipt, writeSaleReceipt } from './receipt-text'
 import type { SalesReturn } from './return-requests'
 import type { Sale } from './sale-requests'
