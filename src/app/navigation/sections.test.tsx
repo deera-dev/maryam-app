@@ -52,6 +52,7 @@ it('does not repeat the big button of the list in the bar above it', async () =>
   expect(screen.getByRole('link', { name: 'Catat uang' })).toBeVisible()
   const bar = within(screen.getByRole('navigation', { name: 'Isi menu Keuangan' }))
   await user.click(bar.getByRole('link', { name: 'Kategori uang' }))
+  await screen.findByRole('heading', { name: 'Kategori uang' })
   expect(await namesIn('navigation', 'Isi menu Keuangan')).toContain('Catat uang')
 })
 

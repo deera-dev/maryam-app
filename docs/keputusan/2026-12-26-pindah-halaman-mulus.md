@@ -6,11 +6,13 @@ Denny: "perpindahan pagenya kadang ga smooth ya? ada blank putihnya dulu".
 
 1. Halaman lama dibuang begitu halaman baru dibuka, padahal datanya belum datang. Judul dan isinya kosong sampai datanya sampai, dan bentuk abu-abunya baru muncul setelah 300 milidetik.
 2. Setiap daftar muncul dari transparan, jadi daftar yang datanya sudah ada pun kosong sebentar.
-3. Waktu aplikasi buka ulang, layarnya polos sampai semua berkasnya datang. Ini kerasa kalau versinya sering ganti.
+3. Kalimat dan tombol di judul halaman lama sudah berganti ke halaman tujuan sebelum halamannya pindah, jadi isinya bergeser.
+4. Waktu aplikasi buka ulang, layarnya polos sampai semua berkasnya datang. Ini kerasa kalau versinya sering ganti.
 
 ## Yang dipasang [Default]
 
 - **Halaman lama tetap tampil** sampai yang baru siap digambar, di tempat gulirannya yang tadi. Paling lama setengah detik untuk halaman yang judulnya belum diketahui, dan seperempat detik kalau tinggal sebagian isinya. Lewat dari itu bentuk halamannya langsung tampil tanpa jeda. Garis tipis di atas muncul setelah 300 milidetik.
+- **Judul halaman lama** tidak berubah sampai halamannya berganti. Menu yang ditekan tetap langsung menyala.
 - **Daftar dan kotak tugas** tetap naik sedikit, tapi tidak lagi dari transparan.
 - **Berkas halaman menu dimuat duluan** satu per satu setelah layar pertama selesai, hanya untuk menu yang boleh dibuka orang itu. Berhenti sebentar kalau halaman yang terbuka sedang mengambil data. Tidak jalan kalau HP-nya diatur hemat data atau jaringannya 2G. Karena sudah dimuat, versi baru juga lebih jarang membuat aplikasi buka ulang di tengah jalan.
 - **Waktu aplikasi dibuka**, bentuk halamannya sudah ada di `index.html`, dan `public/start-look.js` memasang pilihan terang, gelap, dan teks besar sebelum gambar pertama.

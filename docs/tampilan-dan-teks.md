@@ -177,7 +177,7 @@ Setiap tampilan loading harus terlihat bersih.
 - Pola per situasi (keputusan Denny, 24 Des 2026: pilihan 3):
   - **Daftar dan halaman:** skeleton, yaitu kotak abu tipis dengan bentuk dan ukuran yang sama seperti isinya.
   - **Tombol:** putaran kecil di dalam tombol. Lebar tombol tetap, dan labelnya tetap terbaca atau diganti putaran di tempat yang sama.
-  - **Pindah halaman:** garis tipis berwarna aksen di atas layar.
+  - **Pindah halaman:** halaman lama tetap tampil sampai yang baru siap, dengan garis tipis berwarna aksen di atas layar. Lewat setengah detik, bentuk halaman barunya yang tampil. Alasan dan hasil ukurnya: `docs/keputusan/2026-12-26-pindah-halaman-mulus.md`.
   - Satu komponen untuk tiap pola, dipakai ulang di semua layar.
 
 ## Library
