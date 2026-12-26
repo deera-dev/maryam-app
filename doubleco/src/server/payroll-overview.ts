@@ -12,6 +12,7 @@ import {
   type PayItem,
   readAddition,
 } from './pay-items'
+import { fixedAdditions } from './payroll-wages'
 
 const readLines = (brand_id: string, pays_on: string) =>
   read(supabase.rpc('list_payroll', { brand_id, pays_on, sort: 'code' }))
@@ -20,7 +21,9 @@ export type PayrollLine = Awaited<ReturnType<typeof readLines>>[number]
 export async function listLines(payOn: string) {
   const lines = await readLines(await brandId(), payOn)
   const slips = lines.filter((line) => line.wage_payment_id !== null)
-  return { isLocked: slips.length > 0, lines: slips.length > 0 ? slips : lines }
+  const isOver = payOn < saturdayOf(today())
+  const isLocked = slips.length > 0 && (isOver || slips.length === lines.length)
+  return { isLocked, lines: isLocked ? slips : lines }
 }
 
 async function listSlips(payOn: string) {
@@ -58,20 +61,7 @@ function showLine(
   slip: { paid_at: string | null } | undefined,
   isSampleMaker: boolean,
 ) {
-  const finishing = {
-    id: line.line_id,
-    kind: 'other',
-    amount: line.finishing_wage,
-    notes: `Upah finishing ${line.finishing_pieces} pcs`,
-    isFixed: true,
-  }
-  const cutting = {
-    id: `${line.line_id}-cutting`,
-    kind: 'other',
-    amount: line.cutting_wage,
-    notes: `Upah potong ${line.cutting_pieces} pcs`,
-    isFixed: true,
-  }
+  const fixed = fixedAdditions(line)
   return {
     id: line.line_id,
     tailorId: line.worker_id,
@@ -87,19 +77,19 @@ function showLine(
     grossWage: line.sewing_wage,
     advanceRepayment: line.repayment,
     deductionTotal: line.deductions,
-    additionTotal: line.additions + line.finishing_wage + line.cutting_wage,
+    additionTotal: line.additions + sum(fixed.map(({ amount }) => amount)),
     newAdvanceTotal: line.new_advances,
     transferAmount: line.transfer_amount,
     advanceBalance: slip ? line.balance_after : line.balance_after + line.repayment,
     status: line.status === 'paid' ? 'paid' : 'draft',
+    isLocked: line.wage_payment_id !== null,
     paidAt: slip?.paid_at ?? null,
     pieces: line.pieces,
     cards: showCards(items),
     isSampleMaker,
     samples: countSamples(items),
     additions: [
-      ...(line.finishing_wage > 0 ? [finishing] : []),
-      ...(line.cutting_wage > 0 ? [cutting] : []),
+      ...fixed,
       ...items
         .filter((item) => item.kind === 'addition' && !isSample(item))
         .map(readAddition),

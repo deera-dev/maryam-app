@@ -2,7 +2,7 @@
 
 **Kata Denny:** Doubleco "mau tetap dipakai karena penggunanya sudah nyaman". Lalu "Mulai uji cobanya" untuk usul langkah pertama: salinan tampilan Doubleco yang memakai database dev Maryam, supaya penggunanya bisa mencoba.
 
-Ini baru uji coba. Doubleco yang dipakai sehari-hari, repo, dan databasenya tidak disentuh. Pindah sungguhan ke data Maryam diputuskan terpisah.
+Ini baru uji coba. Doubleco yang dipakai sehari-hari, repo, dan databasenya tidak disentuh. Pindah sungguhan ke data Maryam dan aturan memakai dua aplikasi sekaligus ada di `2026-12-27-dua-pintu-satu-data.md`.
 
 ## Bentuknya
 

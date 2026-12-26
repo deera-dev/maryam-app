@@ -29,6 +29,8 @@ const businessMessages: Record<string, string> = {
   PAYROLL_NOT_LOCKED: 'Gajian minggu ini belum dikunci.',
   PAYROLL_HAS_PAID_LINES:
     'Sudah ada yang ditandai dibayar, gajian tidak bisa dibuka lagi.',
+  JUST_RECORDED_BY_SOMEONE_ELSE:
+    'Orang lain barusan menyimpan catatan yang sama. Cek dulu biar tidak dobel. Kalau memang ada dua, coba lagi 5 menit lagi.',
   PAYROLL_LINE_ALREADY_PAID: 'Sudah ditandai dibayar.',
   PAYROLL_LINE_NOT_FOUND: 'Baris gajian tidak ditemukan.',
   PAYROLL_ADDITION_NOT_FOUND: 'Tambahan gaji tidak ditemukan.',
@@ -55,7 +57,8 @@ const businessMessages: Record<string, string> = {
   PHOTO_STORAGE_FAILED: 'Penyimpanan foto sedang bermasalah. Coba lagi sebentar.',
   NOT_CUT_YET:
     'Hasil potong ukuran/warna ini belum diisi. Isi hasil potong di halaman WO dulu.',
-  QUANTITY_EXCEEDS_CUT: 'Jumlah melebihi sisa hasil potong yang belum dibagi.',
+  QUANTITY_EXCEEDS_CUT:
+    'Jumlah melebihi sisa hasil potong. Kalau memang ada susulan, betulkan dulu jumlah potongnya di Maryam.',
   CARDS_REQUIRED: 'Tambahkan minimal satu kartu.',
   WORK_ORDER_CANCELLED: 'WO ini sudah dibatalkan.',
   WAGE_RATE_MISSING: 'Tarif upah untuk kategori ini belum diisi di Master Data.',

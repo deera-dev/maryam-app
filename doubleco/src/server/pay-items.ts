@@ -5,16 +5,7 @@ import { read } from './database'
 
 const itemSchema = z.object({
   line_id: z.string(),
-  kind: z.enum([
-    'cutting',
-    'card',
-    'finishing',
-    'addition',
-    'deduction',
-    'defect',
-    'cutting_deduction',
-    'advance',
-  ]),
+  kind: z.string(),
   id: z.string(),
   day: z.string(),
   title: z.string().nullable(),

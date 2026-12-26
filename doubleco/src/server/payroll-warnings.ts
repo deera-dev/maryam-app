@@ -13,6 +13,7 @@ export const negativeTransfer = (line: PayrollLine, transfer: number) => ({
 
 export function closingWarnings(lines: PayrollLine[]) {
   return lines.flatMap((line) => {
+    if (line.wage_payment_id) return []
     if (line.transfer_amount < 0) return [negativeTransfer(line, line.transfer_amount)]
     if (line.has_account || line.transfer_amount === 0) return []
     return [{ code: 'MISSING_PAYMENT_ACCOUNT', ...nameOf(line) }]

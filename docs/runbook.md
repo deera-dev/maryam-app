@@ -44,7 +44,7 @@ Setiap malam cadangan sudah dipulihkan otomatis ke database kosong yang langsung
 
 ## Memindahkan data lama Doubleco
 Sekali per brand, dengan akun developer, dan di production hanya dengan persetujuan Denny. Aturannya di `docs/keputusan/2026-12-25-data-lama-doubleco.md`.
-1. Kunci dulu gajian minggu itu di Doubleco, lalu berhenti mencatat di sana.
+1. Kunci dulu gajian minggu itu di Doubleco, lalu jangan mencatat apa pun sampai salinannya masuk. Setelah itu pengguna Doubleco lanjut di layar yang sama dengan alamat baru (`docs/deploy.md`, **Layar Doubleco di production**).
 2. Unduh salinannya dari SQL Editor Supabase Doubleco. Perintahnya hanya membaca.
 3. Di Maryam buka `/settings/doubleco`, pilih filenya, tekan **Cek dulu**.
 4. Kalau semuanya cocok, buat cadangan, lalu tekan **Pindahkan sekarang**.

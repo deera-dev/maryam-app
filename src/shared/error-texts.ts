@@ -38,6 +38,7 @@ export const errorTexts: Record<string, string> = {
   PP001: messages.debt.checkDebts,
   PP002: messages.error.debtChanged,
   PP003: messages.error.debtPaid,
+  TW001: messages.error.justRecordedByOther,
   CT001: messages.error.initialsKept,
   CT002: messages.cutting.checkDate,
   CT003: messages.error.notEnoughFabric,

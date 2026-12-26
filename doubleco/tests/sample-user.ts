@@ -5,8 +5,7 @@ import { addBrand, addMaterials } from '../../tests/sample-brand'
 import { queryClient } from '../src/shared/lib/query-client'
 import { supabase } from '../src/shared/lib/supabase'
 
-export async function signInWith(subdomain: string, roles: StaffRole[]) {
-  const username = await signUp()
+export function giveRoles(username: string, subdomain: string, roles: StaffRole[]) {
   runSql(`
     with person as (
       update public.staff set status = 'active' where username = '${username}'
@@ -18,6 +17,11 @@ export async function signInWith(subdomain: string, roles: StaffRole[]) {
     join public.brands on brands.subdomain = '${subdomain}'
     cross join unnest(array['${roles.join("','")}']) as wanted (role)
   `)
+}
+
+export async function signInWith(subdomain: string, roles: StaffRole[]) {
+  const username = await signUp()
+  giveRoles(username, subdomain, roles)
   const { body } = await callFunction('sign-in', { username, password })
   const { error } = await supabase.auth.setSession(body)
   if (error) throw error

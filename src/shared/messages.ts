@@ -4266,6 +4266,8 @@ export const messages = {
     initialsKept: 'Inisial ini sudah dipakai di kode model, jadi tidak bisa diganti.',
     notEnoughFabric: 'Sisa kainnya tidak cukup. Cek lagi jumlah tiap warna.',
     missingPieces: 'Isi hasil potong untuk setiap warna bahan utama.',
+    justRecordedByOther:
+      'Orang lain barusan menyimpan catatan yang sama. Cek dulu biar tidak dobel. Kalau memang ada dua, coba lagi 5 menit lagi.',
     cutFabricRecorded: 'Kain potongan ini sudah diisi. Buka halamannya lagi.',
     cutPiecesDiffer: 'Jumlah pcs tiap warna harus sama dengan hasil potongnya.',
     cuttingAlreadyVoided: 'Potongan ini sudah dibatalkan.',
