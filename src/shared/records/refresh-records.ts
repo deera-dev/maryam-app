@@ -33,6 +33,7 @@ const recordKeys = [
   'resellers',
   'stock',
   'sales',
+  'problem_reports',
   'history',
   'waiting-work',
 ]

@@ -150,8 +150,8 @@ select is(
   'old rows that are moved in ring no bell'
 );
 
-insert into public.problem_reports (id, brand_id, description, created_by) values
-  (tests.id('report', 'one'), tests.id('brand', 'a'), 'Tombol tidak jalan', tests.id('staff', 'cashier_a'));
+insert into public.problem_reports (id, brand_id, description, created_by, reporter_id) values
+  (tests.id('report', 'one'), tests.id('brand', 'a'), 'Tombol tidak jalan', tests.id('staff', 'cashier_a'), tests.id('staff', 'cashier_a'));
 select tests.sign_in_as('admin_a');
 update public.problem_reports set status = 'in_progress' where id = tests.id('report', 'one');
 select tests.sign_in_as('cashier_a');

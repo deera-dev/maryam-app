@@ -6,7 +6,7 @@ Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan
 
 - **Daftar "Menunggu"** di beranda semua peran: pekerjaan yang menunggu orang itu, misal "3 potongan belum disetor", "2 staf baru minta akses". Sekali tekan langsung ke layarnya. Aturan apa yang dianggap menunggu dihitung di database.
 - **Laporan masalah**: tombol "Laporkan masalah" di menu Akun mencatat laporan beserta layar, brand, versi aplikasi, dan error terakhir. Laporan dari grup WhatsApp dan dari PJ harian dicatat ke daftar yang sama oleh PJ atau Denny, dengan tanda sumbernya. Status Baru, Dikerjakan, Selesai, memakai warna status yang sama dengan seluruh aplikasi. Pelapor dapat notifikasi saat laporannya selesai. Laporan bulanan ke om diambil dari daftar ini.
-  Sudah dibuat: tombolnya di menu Akun dan tabelnya. Yang tercatat adalah layar terakhir sebelum membuka Akun. Notifikasi ke pelapor saat statusnya selesai juga sudah ada di database. Daftar laporan, layar untuk menandainya selesai, dan catatan dari WhatsApp belum dibuat.
+  Sudah dibuat: tombolnya di menu Akun, daftarnya di Pengaturan > Laporan masalah, catatan dari WhatsApp dan PJ harian, statusnya, dan notifikasi ke pelapor (`docs/keputusan/2026-12-26-laporan-masalah.md`). Yang tercatat adalah layar terakhir sebelum membuka Akun.
 - **Impor data awal** dari template Excel (lihat 10.2).
 - **Panduan pertama kali** per peran, 3 sampai 5 langkah, teks dari `messages.ts`, bisa diputar ulang dari menu Akun.
 - **Pemantau error buatan sendiri** (lihat 7.5).
@@ -19,7 +19,7 @@ Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, si
 
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
 - **Menunggu:** cari judul pekerjaan. Filter jenis pekerjaan. Urutkan paling lama menunggu.
-- **Laporan masalah:** cari isi laporan, nama pelapor. Filter sumber (aplikasi, WhatsApp, PJ harian), status (Baru, Dikerjakan, Selesai), tanggal. Urutkan terbaru.
+- **Laporan masalah:** cari isi laporan, nama pelapor. Filter sumber (aplikasi, WhatsApp, PJ harian), status (Baru, Dikerjakan, Selesai), tanggal. Urutkan terbaru atau terlama.
 - **Draf:** cari nama formulir, isi singkat, nama staf. Filter jenis formulir, milik saya atau semua, yang terakhir mengisi. Urutkan terakhir diubah.
 - **Notifikasi:** cari nama, catatan, atau kalimatnya. Filter sudah dibaca atau belum, dan jenisnya. Urutkan terbaru atau terlama.
 

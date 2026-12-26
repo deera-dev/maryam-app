@@ -19,6 +19,13 @@ type Place = Pick<Feature, 'to' | 'name' | 'roles'> & { id: PlaceId; page: PageI
 
 const places: Place[] = [
   {
+    id: 'newProblemReport',
+    to: '/problem-reports/new',
+    name: messages.problemReport.add,
+    page: 'problemReports',
+    roles: [],
+  },
+  {
     id: 'newWorkOrder',
     to: '/cutting/orders/new',
     name: messages.workOrder.add,

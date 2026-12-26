@@ -55,5 +55,4 @@ Aplikasi sekarang punya service worker, `public/notification-worker.js`, hanya u
 
 ## Yang belum ada
 
-- Layar untuk menandai laporan masalah selesai. Notifikasinya sudah siap dan berbunyi begitu statusnya jadi `done` di database.
 - Belum dicoba di HP asli. Tes otomatis memakai layanan notifikasi tiruan dan service worker asli di Chromium.

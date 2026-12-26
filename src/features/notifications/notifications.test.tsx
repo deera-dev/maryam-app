@@ -76,8 +76,8 @@ it('goes back to the list when the phone opened the notice', async () => {
   expect(await findList()).toBeVisible()
 })
 
-it.each(['plain', 'gone'])('shows the list for %s, which has no page', async (id) => {
-  const { user } = openNotices(`/notifications/${id}`)
+it('shows the list when a notice is gone', async () => {
+  const { user } = openNotices('/notifications/gone')
   expect(await findList()).toBeVisible()
   expect(user.history.location.pathname).toBe('/notifications')
 })
@@ -98,7 +98,7 @@ it('offers another try when a notice cannot be opened', async () => {
   await waitFor(() => expect(user.history.location.pathname).toBe('/daily-summary'))
 })
 
-const pages: [NotificationKind, string | undefined][] = [
+const pages: [NotificationKind, string][] = [
   ['daily_summary', '/daily-summary'],
   ['pay_adjustment_recorded', '/pay-adjustments'],
   ['pay_adjustment_voided', '/pay-adjustments'],
@@ -107,13 +107,13 @@ const pages: [NotificationKind, string | undefined][] = [
   ['wage_payment_undone', '/payroll/slips/$slipId'],
   ['wage_payment_voided', '/payroll/slips/$slipId'],
   ['salary_payment_voided', '/salaries/slips/$slipId'],
-  ['problem_report_done', undefined],
+  ['problem_report_done', '/problem-reports/$reportId'],
 ]
 
 it.each(pages)('leads %s to its page', (kind, to) => {
   const target = { kind, source_id: 'a', person_name: 'Rina', summary_day: '2026-12-26' }
-  expect(pageOf(target)?.to).toBe(to)
-  expect(pageOf({ ...target, source_id: null, person_name: null })?.to).toBe(to)
+  expect(pageOf(target).to).toBe(to)
+  expect(pageOf({ ...target, source_id: null, person_name: null }).to).toBe(to)
 })
 
 it('writes a deduction as one', () => {

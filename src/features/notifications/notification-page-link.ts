@@ -8,9 +8,9 @@ export function pageOf({
   source_id,
   person_name,
   summary_day,
-}: NotificationTarget): PageLink | null {
+}: NotificationTarget): PageLink {
   const q = person_name ?? ''
-  const slipId = source_id ?? ''
+  const sourceId = source_id ?? ''
   switch (kind) {
     case 'daily_summary':
       return { to: '/daily-summary', search: { day: summary_day ?? '' } }
@@ -24,10 +24,10 @@ export function pageOf({
       return { to: '/salary-adjustments', search: { q, status: 'voided' } }
     case 'wage_payment_undone':
     case 'wage_payment_voided':
-      return { to: '/payroll/slips/$slipId', params: { slipId } }
+      return { to: '/payroll/slips/$slipId', params: { slipId: sourceId } }
     case 'salary_payment_voided':
-      return { to: '/salaries/slips/$slipId', params: { slipId } }
+      return { to: '/salaries/slips/$slipId', params: { slipId: sourceId } }
     case 'problem_report_done':
-      return null
+      return { to: '/problem-reports/$reportId', params: { reportId: sourceId } }
   }
 }

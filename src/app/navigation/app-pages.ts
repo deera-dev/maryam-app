@@ -118,6 +118,12 @@ export const appPages: Record<PageId, AppPage> = {
     icon: 'lock',
     roles: 'owner',
   },
+  problemReports: {
+    to: '/problem-reports',
+    name: messages.problemReport.title,
+    icon: 'clipboard',
+    roles: [],
+  },
   settings: {
     to: '/settings',
     name: messages.settings.title,

@@ -4,6 +4,7 @@ import type { AppClient } from '@/lib/supabase'
 export type FormName =
   | 'brand_settings'
   | 'daily_summary'
+  | 'problem_report'
   | 'location'
   | 'size'
   | 'profile'
