@@ -13,6 +13,7 @@ export const slipHistoryTables: HistoryTables = {
     voided: texts.unlocked,
     columns: {
       sewing_wage: { label: texts.sewingWage, show: showMoney },
+      finishing_wage: { label: texts.finishingWage, show: showMoney },
       additions: { label: texts.additions, show: showMoney },
       deductions: { label: texts.deductions, show: showMoney },
       new_advances: { label: texts.newAdvances, show: showMoney },

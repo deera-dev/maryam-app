@@ -6,6 +6,7 @@ const texts = messages.payroll
 
 type Amounts = {
   sewing_wage: number
+  finishing_wage: number
   additions: number
   deductions: number
   new_advances: number
@@ -16,6 +17,7 @@ type Amounts = {
 
 export function PayBreakdown({ amounts }: { amounts: Amounts }) {
   const parts: [string, number][] = [
+    [texts.finishingWage, amounts.finishing_wage],
     [texts.additions, amounts.additions],
     [texts.deductions, -amounts.deductions],
     [texts.newAdvances, amounts.new_advances],
@@ -23,7 +25,9 @@ export function PayBreakdown({ amounts }: { amounts: Amounts }) {
   ]
   return (
     <dl className="panel flex flex-col gap-2 p-4">
-      <Part label={texts.sewingWage} amount={amounts.sewing_wage} />
+      {amounts.sewing_wage > 0 || amounts.finishing_wage === 0 ? (
+        <Part label={texts.sewingWage} amount={amounts.sewing_wage} />
+      ) : null}
       {parts
         .filter(([, amount]) => amount !== 0)
         .map(([label, amount]) => (

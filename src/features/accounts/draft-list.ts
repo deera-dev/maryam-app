@@ -74,6 +74,17 @@ const forms: Record<FormName, (id: string, recordId: string | null) => DraftRow[
       to: '/deliveries/$deliveryId/receive',
       params: { deliveryId: deliveryId ?? '' },
     }),
+    finishing_task: (id, taskId) =>
+      taskId
+        ? { to: '/settings/finishing-tasks/$taskId', params: { taskId } }
+        : { to: '/settings/finishing-tasks/new', search: { draft: id } },
+    finishing_rates: () => ({ to: '/settings/finishing-rates' }),
+    finishing_model_rates: () => ({ to: '/settings/finishing-rates' }),
+    finishing_batch: (id) => ({ to: '/finishing/batches/new', search: { draft: id } }),
+    receive_finishing: (_, batchId) => ({
+      to: '/finishing/batches/$batchId/receive',
+      params: { batchId: batchId ?? '' },
+    }),
     cutting: (id) => ({ to: '/cutting', search: { draft: id } }),
     work_order: (id, orderId) =>
       orderId

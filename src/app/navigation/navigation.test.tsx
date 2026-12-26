@@ -11,6 +11,7 @@ const everySection = [
   'Supplier',
   'Potong',
   'Jahit',
+  'Finishing',
   'Upah',
   'Kirim barang',
   'Keuangan',
@@ -65,8 +66,8 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
   [
     'finishing',
     {
-      shortcuts: ['Produk', 'Surat jalan'],
-      menu: ['Produk', 'Kirim barang'],
+      shortcuts: ['Serahkan barang', 'Serah ke gudang', 'Produk'],
+      menu: ['Produk', 'Finishing', 'Kirim barang'],
     },
   ],
   [
@@ -84,10 +85,11 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
         'Pesanan',
         'Kirim barang',
         'Surat jalan',
+        'Serah ke gudang',
         'Produk',
         'Stok opname',
       ],
-      menu: ['Produk', 'Kirim barang'],
+      menu: ['Produk', 'Finishing', 'Kirim barang'],
     },
   ],
   [
@@ -109,6 +111,7 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
         'Alat',
         'Supplier',
         'Jahit',
+        'Finishing',
         'Upah',
         'Kirim barang',
         'Keuangan',
@@ -122,7 +125,7 @@ it.each<[StaffRole, { shortcuts: string[]; menu: string[] }]>([
   expect(await namesIn('list', 'Semua menu')).toEqual(menu)
 })
 
-it('gives an owner all eleven parts and a home page without empty places', async () => {
+it('gives an owner every part and a home page without empty places', async () => {
   signInAs([], true)
   openApp('/')
   expect(await namesIn('list', 'Semua menu')).toEqual(everySection)
@@ -152,6 +155,7 @@ it('shows the shortcuts of every role someone has, once', async () => {
     'Pesanan baru',
     'Pesanan',
     'Kirim barang',
+    'Serah ke gudang',
   ])
 })
 

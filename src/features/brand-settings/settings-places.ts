@@ -59,6 +59,18 @@ export const settingsPlaces: SettingsPlace[] = [
     about: about.rejectReasons,
   },
   {
+    id: 'finishingTasks',
+    to: '/settings/finishing-tasks',
+    name: messages.finishingTask.title,
+    about: about.finishingTasks,
+  },
+  {
+    id: 'finishingRates',
+    to: '/settings/finishing-rates',
+    name: messages.finishingRate.title,
+    about: about.finishingRates,
+  },
+  {
     id: 'fabricTypes',
     to: '/settings/names/$list',
     params: { list: 'fabric_types' },

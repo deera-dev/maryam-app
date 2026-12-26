@@ -861,8 +861,9 @@ export type Database = {
           decided_at: string | null
           decided_by: string | null
           decision: Database['public']['Enums']['deduction_decision']
+          finishing_defect_id: string | null
           id: string
-          inspection_id: string
+          inspection_id: string | null
           note: string | null
           quantity: number
           void_reason: string | null
@@ -880,8 +881,9 @@ export type Database = {
           decided_at?: string | null
           decided_by?: string | null
           decision?: Database['public']['Enums']['deduction_decision']
+          finishing_defect_id?: string | null
           id?: string
-          inspection_id: string
+          inspection_id?: string | null
           note?: string | null
           quantity: number
           void_reason?: string | null
@@ -898,8 +900,9 @@ export type Database = {
           decided_at?: string | null
           decided_by?: string | null
           decision?: Database['public']['Enums']['deduction_decision']
+          finishing_defect_id?: string | null
           id?: string
-          inspection_id?: string
+          inspection_id?: string | null
           note?: string | null
           quantity?: number
           void_reason?: string | null
@@ -929,6 +932,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'deduction_proposals_finishing_defect_id_brand_id_fkey'
+            columns: ['finishing_defect_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'finishing_defects'
+            referencedColumns: ['id', 'brand_id']
           },
           {
             foreignKeyName: 'deduction_proposals_inspection_id_brand_id_fkey'
@@ -1510,6 +1520,460 @@ export type Database = {
             columns: ['supplier_id', 'brand_id']
             isOneToOne: false
             referencedRelation: 'suppliers'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      finishing_batch_items: {
+        Row: {
+          brand_id: string
+          finishing_batch_id: string
+          id: string
+          product_item_id: string
+          quantity: number
+          received_quantity: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          finishing_batch_id: string
+          id?: string
+          product_item_id: string
+          quantity: number
+          received_quantity?: number | null
+        }
+        Update: {
+          brand_id?: string
+          finishing_batch_id?: string
+          id?: string
+          product_item_id?: string
+          quantity?: number
+          received_quantity?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'finishing_batch_items_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'finishing_batch_items_finishing_batch_id_brand_id_fkey'
+            columns: ['finishing_batch_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'finishing_batches'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'finishing_batch_items_product_item_id_brand_id_fkey'
+            columns: ['product_item_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_items'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      finishing_batches: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          document_number: string
+          id: string
+          location_id: string
+          note: string | null
+          received_at: string | null
+          received_by: string | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          document_number: string
+          id?: string
+          location_id: string
+          note?: string | null
+          received_at?: string | null
+          received_by?: string | null
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          document_number?: string
+          id?: string
+          location_id?: string
+          note?: string | null
+          received_at?: string | null
+          received_by?: string | null
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'finishing_batches_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'finishing_batches_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'finishing_batches_location_id_brand_id_fkey'
+            columns: ['location_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'locations'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'finishing_batches_received_by_fkey'
+            columns: ['received_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'finishing_batches_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      finishing_defects: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          found_on: string
+          id: string
+          note: string | null
+          outcome: Database['public']['Enums']['inspection_outcome']
+          product_item_id: string
+          quantity: number
+          reject_reason_id: string
+          returned_by: string | null
+          returned_on: string | null
+          sewing_card_id: string | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          found_on: string
+          id?: string
+          note?: string | null
+          outcome: Database['public']['Enums']['inspection_outcome']
+          product_item_id: string
+          quantity: number
+          reject_reason_id: string
+          returned_by?: string | null
+          returned_on?: string | null
+          sewing_card_id?: string | null
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          found_on?: string
+          id?: string
+          note?: string | null
+          outcome?: Database['public']['Enums']['inspection_outcome']
+          product_item_id?: string
+          quantity?: number
+          reject_reason_id?: string
+          returned_by?: string | null
+          returned_on?: string | null
+          sewing_card_id?: string | null
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'finishing_defects_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'finishing_defects_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'finishing_defects_product_item_id_brand_id_fkey'
+            columns: ['product_item_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_items'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'finishing_defects_reject_reason_id_brand_id_fkey'
+            columns: ['reject_reason_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'reject_reasons'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'finishing_defects_returned_by_fkey'
+            columns: ['returned_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'finishing_defects_sewing_card_id_brand_id_fkey'
+            columns: ['sewing_card_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'sewing_cards'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'finishing_defects_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      finishing_rates: {
+        Row: {
+          amount: number | null
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          effective_from: string
+          finishing_task_id: string
+          id: string
+          product_model_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount?: number | null
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          effective_from: string
+          finishing_task_id: string
+          id?: string
+          product_model_id?: string | null
+        }
+        Update: {
+          amount?: number | null
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          effective_from?: string
+          finishing_task_id?: string
+          id?: string
+          product_model_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'finishing_rates_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'finishing_rates_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'finishing_rates_finishing_task_id_brand_id_fkey'
+            columns: ['finishing_task_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'finishing_tasks'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'finishing_rates_product_model_id_brand_id_fkey'
+            columns: ['product_model_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_models'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      finishing_tasks: {
+        Row: {
+          archived_at: string | null
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          sort_order: number
+        }
+        Update: {
+          archived_at?: string | null
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'finishing_tasks_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'finishing_tasks_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      finishing_work_logs: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          finishing_task_id: string
+          id: string
+          note: string | null
+          product_model_id: string
+          quantity: number
+          rate: number
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+          wage_payment_id: string | null
+          worked_on: string
+          worker_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          finishing_task_id: string
+          id?: string
+          note?: string | null
+          product_model_id: string
+          quantity: number
+          rate: number
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+          wage_payment_id?: string | null
+          worked_on: string
+          worker_id: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          finishing_task_id?: string
+          id?: string
+          note?: string | null
+          product_model_id?: string
+          quantity?: number
+          rate?: number
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+          wage_payment_id?: string | null
+          worked_on?: string
+          worker_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'finishing_work_logs_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'finishing_work_logs_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'finishing_work_logs_finishing_task_id_brand_id_fkey'
+            columns: ['finishing_task_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'finishing_tasks'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'finishing_work_logs_product_model_id_brand_id_fkey'
+            columns: ['product_model_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_models'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'finishing_work_logs_voided_by_fkey'
+            columns: ['voided_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'finishing_work_logs_wage_payment_id_brand_id_fkey'
+            columns: ['wage_payment_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'wage_payments'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'finishing_work_logs_worker_id_brand_id_fkey'
+            columns: ['worker_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'workers'
             referencedColumns: ['id', 'brand_id']
           },
         ]
@@ -2366,6 +2830,65 @@ export type Database = {
             columns: ['size_id', 'brand_id']
             isOneToOne: false
             referencedRelation: 'sizes'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      product_model_costs: {
+        Row: {
+          basis: Database['public']['Enums']['cost_basis']
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          embroidery_cost: number
+          id: string
+          lining_cost: number
+          note: string | null
+          product_model_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          basis: Database['public']['Enums']['cost_basis']
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          embroidery_cost?: number
+          id?: string
+          lining_cost?: number
+          note?: string | null
+          product_model_id: string
+        }
+        Update: {
+          basis?: Database['public']['Enums']['cost_basis']
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          embroidery_cost?: number
+          id?: string
+          lining_cost?: number
+          note?: string | null
+          product_model_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'product_model_costs_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'product_model_costs_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'product_model_costs_product_model_id_brand_id_fkey'
+            columns: ['product_model_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_models'
             referencedColumns: ['id', 'brand_id']
           },
         ]
@@ -4647,6 +5170,7 @@ export type Database = {
           created_by: string | null
           deductions: number
           document_number: string
+          finishing_wage: number
           id: string
           new_advances: number
           paid_at: string | null
@@ -4675,6 +5199,7 @@ export type Database = {
           created_by?: string | null
           deductions: number
           document_number: string
+          finishing_wage?: number
           id?: string
           new_advances: number
           paid_at?: string | null
@@ -4702,6 +5227,7 @@ export type Database = {
           created_by?: string | null
           deductions?: number
           document_number?: string
+          finishing_wage?: number
           id?: string
           new_advances?: number
           paid_at?: string | null
@@ -5240,6 +5766,7 @@ export type Database = {
         Returns: string
       }
       can_edit_prices: { Args: { brand_id: string }; Returns: boolean }
+      cancel_finishing_rate: { Args: { finishing_rate_id: string }; Returns: undefined }
       cancel_wage_rates: {
         Args: { brand_id: string; effective_from: string; sewing_workshop_id?: string }
         Returns: undefined
@@ -5443,6 +5970,48 @@ export type Database = {
           remaining: number
         }[]
       }
+      get_finishing_batch: {
+        Args: { finishing_batch_id: string }
+        Returns: {
+          brand_id: string
+          can_receive: boolean
+          can_void: boolean
+          created_at: string
+          created_by_name: string
+          document_number: string
+          id: string
+          items: Json
+          location_name: string
+          note: string
+          own_void_until: string
+          received_at: string
+          received_by_name: string
+          status: Database['public']['Enums']['finishing_batch_status']
+          void_reason: string
+          voided_at: string
+          voided_by_name: string
+        }[]
+      }
+      get_finishing_model: {
+        Args: { product_model_id: string }
+        Returns: {
+          arrived: number
+          brand_id: string
+          code: string
+          cut: number
+          cut_on: string
+          id: string
+          in_repair: number
+          items: Json
+          on_its_way: number
+          period_name: string
+          photo_path: string
+          received: number
+          rejected: number
+          remaining: number
+          tasks: Json
+        }[]
+      }
       get_last_fabric_purchase: {
         Args: { brand_id: string; fabric_id: string }
         Returns: {
@@ -5539,6 +6108,28 @@ export type Database = {
           photo_path: string
           prices: Json
           voided_at: string
+        }[]
+      }
+      get_product_costs: {
+        Args: { product_model_id: string }
+        Returns: {
+          code: string
+          embroidery_cost: number
+          fabric_cost: number
+          finishing_cost: number
+          finishing_tasks: Json
+          lining_cost: number
+          passed: number
+          pieces: number
+          reject_loss: number
+          reject_reasons: Json
+          rejected: number
+          sewing_cost: number
+          status: Database['public']['Enums']['cost_status']
+          supply_cost: number
+          total_cost: number
+          typed: Json
+          unit_cost: number
         }[]
       }
       get_product_model: {
@@ -5817,6 +6408,7 @@ export type Database = {
           created_by_name: string
           deductions: number
           document_number: string
+          finishing_wage: number
           id: string
           new_advances: number
           paid_by_name: string
@@ -5868,6 +6460,18 @@ export type Database = {
           sewing_card_id: string
           sewing_workshop_id: string
           worker_id: string
+        }
+        Returns: undefined
+      }
+      hand_over_finished_goods: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          finishing_batch_id: string
+          location_id: string
+          note?: string
+          pieces: Json
         }
         Returns: undefined
       }
@@ -6196,6 +6800,192 @@ export type Database = {
           vendor_code: string
         }[]
       }
+      list_finishing_batches: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_location_ids?: string[]
+          only_model_id?: string
+          only_statuses?: Database['public']['Enums']['finishing_batch_status'][]
+          page_size?: number
+          search?: string
+          sent_from?: string
+          sent_until?: string
+          sort?: Database['public']['Enums']['quantity_sort']
+        }
+        Returns: {
+          created_at: string
+          created_by_name: string
+          document_number: string
+          id: string
+          location_name: string
+          model_codes: string
+          quantity: number
+          received_quantity: number
+          status: Database['public']['Enums']['finishing_batch_status']
+        }[]
+      }
+      list_finishing_cards: {
+        Args: { product_model_id: string }
+        Returns: {
+          maker_code: string
+          maker_name: string
+          number: string
+          product_item_id: string
+          quantity: number
+          sewing_card_id: string
+        }[]
+      }
+      list_finishing_defects: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          found_from?: string
+          found_until?: string
+          only_model_id?: string
+          only_reason_ids?: string[]
+          only_statuses?: Database['public']['Enums']['finishing_defect_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['quantity_sort']
+        }
+        Returns: {
+          card_number: string
+          color_name: string
+          found_on: string
+          id: string
+          is_sewing_fault: boolean
+          maker_name: string
+          model_code: string
+          note: string
+          product_model_id: string
+          quantity: number
+          reason_name: string
+          recorded_by_name: string
+          returned_on: string
+          size_name: string
+          status: Database['public']['Enums']['finishing_defect_status']
+          void_reason: string
+        }[]
+      }
+      list_finishing_models: {
+        Args: {
+          after_id?: string
+          arrived_from?: string
+          arrived_until?: string
+          brand_id: string
+          only_stages?: Database['public']['Enums']['finishing_stage'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['quantity_sort']
+        }
+        Returns: {
+          arrived: number
+          code: string
+          id: string
+          in_repair: number
+          last_arrived_on: string
+          main_fabric_name: string
+          on_its_way: number
+          period_label: string
+          photo_path: string
+          received: number
+          rejected: number
+          remaining: number
+          stage: Database['public']['Enums']['finishing_stage']
+          tasks: Json
+        }[]
+      }
+      list_finishing_rates: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_model_id?: string
+          only_scopes?: Database['public']['Enums']['finishing_rate_scope'][]
+          only_task_ids?: string[]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['amount_sort']
+        }
+        Returns: {
+          amount: number
+          effective_from: string
+          finishing_task_id: string
+          id: string
+          is_upcoming: boolean
+          model_code: string
+          product_model_id: string
+          task_name: string
+        }[]
+      }
+      list_finishing_tasks: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_statuses?: Database['public']['Enums']['master_status'][]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['size_sort']
+        }
+        Returns: {
+          amount: number
+          archived_at: string
+          id: string
+          name: string
+        }[]
+      }
+      list_finishing_work: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_model_id?: string
+          only_statuses?: Database['public']['Enums']['finishing_work_status'][]
+          only_task_ids?: string[]
+          only_worker_ids?: string[]
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['quantity_sort']
+          worked_from?: string
+          worked_until?: string
+        }
+        Returns: {
+          amount: number
+          id: string
+          model_code: string
+          note: string
+          product_model_id: string
+          quantity: number
+          rate: number
+          recorded_by_name: string
+          slip_number: string
+          status: Database['public']['Enums']['finishing_work_status']
+          task_name: string
+          void_reason: string
+          worked_on: string
+          worker_code: string
+          worker_id: string
+          worker_name: string
+        }[]
+      }
+      list_finishing_workers: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          only_unpaid?: boolean
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['amount_sort']
+        }
+        Returns: {
+          can_work: boolean
+          code: string
+          id: string
+          last_worked_on: string
+          name: string
+          unpaid_pieces: number
+          unpaid_wage: number
+        }[]
+      }
       list_locations: {
         Args: {
           after_id?: string
@@ -6409,6 +7199,8 @@ export type Database = {
           card_count: number
           deductions: number
           document_number: string
+          finishing_pieces: number
+          finishing_wage: number
           has_account: boolean
           line_id: string
           new_advances: number
@@ -6444,6 +7236,38 @@ export type Database = {
           kind: Database['public']['Enums']['pay_item_kind']
           title: string
           wage_payment_id: string
+        }[]
+      }
+      list_product_costs: {
+        Args: {
+          after_id?: string
+          brand_id: string
+          cut_from?: string
+          cut_until?: string
+          only_statuses?: Database['public']['Enums']['cost_status'][]
+          only_with_loss?: boolean
+          page_size?: number
+          search?: string
+          sort?: Database['public']['Enums']['cost_sort']
+        }
+        Returns: {
+          code: string
+          cut_on: string
+          extra_cost: number
+          fabric_cost: number
+          finishing_cost: number
+          id: string
+          passed: number
+          period_label: string
+          photo_path: string
+          pieces: number
+          reject_loss: number
+          rejected: number
+          sewing_cost: number
+          status: Database['public']['Enums']['cost_status']
+          supply_cost: number
+          total_cost: number
+          unit_cost: number
         }[]
       }
       list_product_models: {
@@ -7176,6 +8000,10 @@ export type Database = {
           updated_at: string
         }[]
       }
+      order_finishing_tasks: {
+        Args: { brand_id: string; finishing_task_ids: string[] }
+        Returns: undefined
+      }
       order_sizes: { Args: { brand_id: string; size_ids: string[] }; Returns: undefined }
       pack_sales_order: { Args: { sales_order_id: string }; Returns: undefined }
       pay_salaries: {
@@ -7264,6 +8092,15 @@ export type Database = {
           supplier_id: string
         }
         Returns: string
+      }
+      receive_finishing_batch: {
+        Args: {
+          draft_id?: string
+          editing_key?: string
+          finishing_batch_id: string
+          received: Json
+        }
+        Returns: undefined
       }
       receive_goods: {
         Args: {
@@ -7363,6 +8200,28 @@ export type Database = {
           unit_price: number
         }
         Returns: string
+      }
+      record_finishing_defects: {
+        Args: {
+          draft_id?: string
+          editing_key?: string
+          found_on: string
+          lines: Json
+          note?: string
+          product_model_id: string
+        }
+        Returns: undefined
+      }
+      record_finishing_work: {
+        Args: {
+          draft_id?: string
+          editing_key?: string
+          lines: Json
+          note?: string
+          product_model_id: string
+          worked_on: string
+        }
+        Returns: undefined
       }
       record_inspection: {
         Args: { inspected_on: string; items: Json; note?: string; sewing_card_id: string }
@@ -7535,6 +8394,10 @@ export type Database = {
         Returns: string
       }
       reset_staff_password: { Args: { staff_id: string }; Returns: string }
+      return_finishing_repair: {
+        Args: { finishing_defect_id: string }
+        Returns: undefined
+      }
       save_brand_settings: {
         Args: {
           address: string
@@ -7615,6 +8478,27 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_finishing_rates: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          effective_from: string
+          product_model_id?: string
+          rates: Json
+        }
+        Returns: undefined
+      }
+      save_finishing_task: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          finishing_task_id: string
+          name: string
+        }
+        Returns: undefined
+      }
       save_location: {
         Args: {
           address: string
@@ -7658,6 +8542,18 @@ export type Database = {
           left_mm: number
           paper: Database['public']['Enums']['printed_paper']
           top_mm: number
+        }
+        Returns: undefined
+      }
+      save_product_costs: {
+        Args: {
+          basis: Database['public']['Enums']['cost_basis']
+          draft_id?: string
+          editing_key?: string
+          embroidery_cost: number
+          lining_cost: number
+          note?: string
+          product_model_id: string
         }
         Returns: undefined
       }
@@ -7892,6 +8788,10 @@ export type Database = {
         Args: { archived: boolean; fabric_id: string }
         Returns: undefined
       }
+      set_finishing_task_archived: {
+        Args: { archived: boolean; finishing_task_id: string }
+        Returns: undefined
+      }
       set_location_archived: {
         Args: { archived: boolean; location_id: string }
         Returns: undefined
@@ -8021,6 +8921,18 @@ export type Database = {
         Args: { delivery_note_id: string; reason: string }
         Returns: undefined
       }
+      void_finishing_batch: {
+        Args: { finishing_batch_id: string; reason: string }
+        Returns: undefined
+      }
+      void_finishing_defect: {
+        Args: { finishing_defect_id: string; reason: string }
+        Returns: undefined
+      }
+      void_finishing_work: {
+        Args: { finishing_work_log_id: string; reason: string }
+        Returns: undefined
+      }
       void_inspection: {
         Args: { inspection_id: string; reason: string }
         Returns: undefined
@@ -8097,6 +9009,9 @@ export type Database = {
       cash_category_kind: 'money_in' | 'money_out' | 'internal'
       cash_category_sort: 'name' | 'newest'
       cash_entry_kind: 'money_in' | 'money_out' | 'transfer' | 'opening_balance'
+      cost_basis: 'per_piece' | 'total'
+      cost_sort: 'newest' | 'code' | 'unit_cost' | 'reject_loss'
+      cost_status: 'provisional' | 'final'
       deduction_decision: 'pending' | 'deduct' | 'waive'
       delivery_status: 'sent' | 'difference' | 'received' | 'voided'
       difference_settlement: 'back_at_sender' | 'accepted'
@@ -8110,9 +9025,15 @@ export type Database = {
         | 'cash_advance'
         | 'cash_entry'
         | 'payable_payment'
+        | 'finishing_batch'
         | 'sales_order'
       fabric_sort: 'code' | 'name' | 'stock' | 'last_purchase'
       fabric_unit: 'yard' | 'panel'
+      finishing_batch_status: 'sent' | 'received' | 'voided'
+      finishing_defect_status: 'in_repair' | 'returned' | 'rejected' | 'voided'
+      finishing_rate_scope: 'base' | 'model'
+      finishing_stage: 'at_finishing' | 'on_its_way' | 'finished'
+      finishing_work_status: 'unpaid' | 'on_slip' | 'paid' | 'voided'
       inspection_outcome: 'passed' | 'repair' | 'rejected'
       location_kind: 'fabric_warehouse' | 'finished_goods_warehouse' | 'store'
       location_sort: 'name' | 'newest' | 'oldest'
@@ -8133,7 +9054,13 @@ export type Database = {
       password_request_status: 'waiting' | 'approved' | 'rejected' | 'used' | 'expired'
       pay_adjustment_status: 'waiting' | 'used' | 'voided'
       pay_direction: 'addition' | 'deduction'
-      pay_item_kind: 'card' | 'addition' | 'deduction' | 'defect' | 'advance'
+      pay_item_kind:
+        | 'card'
+        | 'finishing'
+        | 'addition'
+        | 'deduction'
+        | 'defect'
+        | 'advance'
       pay_line_status: 'open' | 'unpaid' | 'paid' | 'voided'
       payable_sort: 'due' | 'remaining' | 'newest'
       payable_status: 'due_soon' | 'late' | 'not_due' | 'paid' | 'voided'
@@ -8182,6 +9109,7 @@ export type Database = {
         | 'sales_order'
         | 'reseller'
         | 'delivery_note'
+        | 'finishing_batch'
         | 'stock_count'
         | 'stock_opening'
         | 'staff'
@@ -8191,6 +9119,7 @@ export type Database = {
         | 'size'
         | 'cash_account'
         | 'reject_reason'
+        | 'finishing_task'
         | 'fabric_type'
         | 'color'
         | 'supply_type'
@@ -8240,6 +9169,8 @@ export type Database = {
         | 'unpaid_wage'
         | 'password_request'
         | 'uncut_work_order'
+        | 'finishing_goods'
+        | 'finishing_work'
         | 'unsent_order'
         | 'unpaid_salary'
       work_kind: 'sewing' | 'finishing' | 'samples'
@@ -8386,6 +9317,9 @@ export const Constants = {
       cash_category_kind: ['money_in', 'money_out', 'internal'],
       cash_category_sort: ['name', 'newest'],
       cash_entry_kind: ['money_in', 'money_out', 'transfer', 'opening_balance'],
+      cost_basis: ['per_piece', 'total'],
+      cost_sort: ['newest', 'code', 'unit_cost', 'reject_loss'],
+      cost_status: ['provisional', 'final'],
       deduction_decision: ['pending', 'deduct', 'waive'],
       delivery_status: ['sent', 'difference', 'received', 'voided'],
       difference_settlement: ['back_at_sender', 'accepted'],
@@ -8399,10 +9333,16 @@ export const Constants = {
         'cash_advance',
         'cash_entry',
         'payable_payment',
+        'finishing_batch',
         'sales_order',
       ],
       fabric_sort: ['code', 'name', 'stock', 'last_purchase'],
       fabric_unit: ['yard', 'panel'],
+      finishing_batch_status: ['sent', 'received', 'voided'],
+      finishing_defect_status: ['in_repair', 'returned', 'rejected', 'voided'],
+      finishing_rate_scope: ['base', 'model'],
+      finishing_stage: ['at_finishing', 'on_its_way', 'finished'],
+      finishing_work_status: ['unpaid', 'on_slip', 'paid', 'voided'],
       inspection_outcome: ['passed', 'repair', 'rejected'],
       location_kind: ['fabric_warehouse', 'finished_goods_warehouse', 'store'],
       location_sort: ['name', 'newest', 'oldest'],
@@ -8424,7 +9364,7 @@ export const Constants = {
       password_request_status: ['waiting', 'approved', 'rejected', 'used', 'expired'],
       pay_adjustment_status: ['waiting', 'used', 'voided'],
       pay_direction: ['addition', 'deduction'],
-      pay_item_kind: ['card', 'addition', 'deduction', 'defect', 'advance'],
+      pay_item_kind: ['card', 'finishing', 'addition', 'deduction', 'defect', 'advance'],
       pay_line_status: ['open', 'unpaid', 'paid', 'voided'],
       payable_sort: ['due', 'remaining', 'newest'],
       payable_status: ['due_soon', 'late', 'not_due', 'paid', 'voided'],
@@ -8468,6 +9408,7 @@ export const Constants = {
         'sales_order',
         'reseller',
         'delivery_note',
+        'finishing_batch',
         'stock_count',
         'stock_opening',
         'staff',
@@ -8477,6 +9418,7 @@ export const Constants = {
         'size',
         'cash_account',
         'reject_reason',
+        'finishing_task',
         'fabric_type',
         'color',
         'supply_type',
@@ -8529,6 +9471,8 @@ export const Constants = {
         'unpaid_wage',
         'password_request',
         'uncut_work_order',
+        'finishing_goods',
+        'finishing_work',
         'unsent_order',
         'unpaid_salary',
       ],

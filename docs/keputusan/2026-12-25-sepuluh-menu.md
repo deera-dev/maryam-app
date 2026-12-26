@@ -10,6 +10,7 @@
 | Supplier | Supplier | |
 | Potong | Catat potong | |
 | Jahit | Serahkan ke penjahit, Kartu jahit, Terima setoran | |
+| Finishing (sejak 26 Des, `2026-12-26-finishing.md`) | Serah ke gudang | Serahkan barang |
 | Upah | Bayar upah, Pekerja, Kasbon, Bonus dan denda, Potongan barang rusak | |
 | Kirim barang | Surat jalan | Kirim barang |
 | Staf | Staf, Lupa kata sandi (owner) | |

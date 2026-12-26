@@ -61,6 +61,10 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Lolos | `passed` | Barang yang lulus cek finishing |
 | Finishing | `finishing` | Pekerjaan setelah jahit: buang benang, gosok, label, lipat, seri, pasang kancing, packing |
 | Pekerjaan finishing | `finishing_task` | Satu jenis kerja finishing dengan harga borongan per pcs |
+| Upah finishing | `finishing_rate` / `finishing_wage` | Upah per pcs untuk satu pekerjaan, umum atau khusus satu model / total upahnya di satu nota |
+| Hasil kerja finishing | `finishing_work_log` | Satu pekerja, satu pekerjaan, satu kode model, dan jumlah pcs-nya |
+| Rusak di finishing | `finishing_defect` | Barang yang diperbaiki penjahit (`repair`) atau rusak permanen (`rejected`), ditemukan setelah lolos pemeriksaan jahit |
+| Serahan finishing | `finishing_batch` | Barang selesai yang diserahkan finishing, menunggu diterima gudang |
 | Borongan | `piece_rate` | Dibayar per pcs yang dikerjakan, bukan gaji tetap |
 | Gosok | `ironing` | Setrika |
 | Seri | `color_set` | Satu kode model, semua warnanya, dalam satu ukuran. Contoh: A-101-VCS midi, 5 warna = 1 seri isi 5 pcs. Penjualan grosir biasanya per seri, kadang satuan |

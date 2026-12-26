@@ -30,7 +30,7 @@ sisa kasbon      = Σ kasbon − Σ potongan − Σ pelunasan
 
 Contoh (angka contoh dari surat kesepakatan): setor 80 pcs, upah Rp 2.400.000, potong kasbon Rp 200.000, dibayar Rp 2.200.000. Kasbon Rp 800.000 menjadi sisa Rp 600.000.
 
-Upah finishing memakai alur yang sama (layar, nota, potong kasbon, kas keluar), dengan rumus dari 4.8. Satu nota upah bisa memuat upah jahit dan upah finishing kalau orangnya sama.
+Upah finishing memakai alur yang sama (layar, nota, potong kasbon, kas keluar), dengan rumus dari 4.8. Upahnya masuk ke gajian Sabtu dari hari dikerjakannya. Satu nota upah bisa memuat upah jahit dan upah finishing kalau orangnya sama.
 
 Tambahan dan potongan manual (bonus, persenan, lembur, THR, uang makan, denda, ganti barang rusak): alasan wajib, ikut otomatis saat bayar, baris sendiri di slip atau nota, batal dengan alasan, tercatat di riwayat. Dicatat langsung oleh yang membayar, tanpa persetujuan, dan owner selalu dapat notifikasi bel serta ringkasan harian. Rinciannya di PRD 4.7.
 

@@ -25,6 +25,11 @@ const sections: Record<SectionId, Section> = {
   suppliers: { icon: 'shop', pages: ['suppliers'] },
   cutting: { icon: 'scissors', pages: ['workOrders'], actions: ['recordCutting'] },
   sewing: { icon: 'needle', pages: ['handToTailor', 'sewingCards', 'receiveSewing'] },
+  finishing: {
+    icon: 'iron',
+    pages: ['finishingBatches'],
+    actions: ['handOverGoods'],
+  },
   wages: {
     icon: 'coins',
     pages: ['payWages', 'workers', 'cashAdvances', 'payAdjustments', 'deductions'],

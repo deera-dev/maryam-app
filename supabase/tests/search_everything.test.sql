@@ -41,6 +41,9 @@ insert into public.cash_accounts (id, brand_id, name, kind) values (tests.id('ca
 insert into public.reject_reasons (id, brand_id, name, is_sewing_fault) values (tests.id('reason', 'a'), tests.id('brand', 'a'), 'Sample stain', false);
 insert into public.delivery_notes (id, brand_id, from_location_id, to_location_id, document_number) values
   (tests.id('delivery', 'a'), tests.id('brand', 'a'), tests.id('location', 'warehouse'), tests.id('location', 'second'), 'SJ-SAMPLE');
+insert into public.finishing_batches (id, brand_id, location_id, document_number) values
+  (tests.id('batch', 'a'), tests.id('brand', 'a'), tests.id('location', 'warehouse'), 'SF-SAMPLE');
+insert into public.finishing_tasks (id, brand_id, name, sort_order) values (tests.id('task', 'a'), tests.id('brand', 'a'), 'Sample ironing', 1);
 insert into public.stock_counts (id, brand_id, location_id, document_number) values
   (tests.id('count', 'a'), tests.id('brand', 'a'), tests.id('location', 'warehouse'), 'SO-SAMPLE');
 insert into public.stock_openings (id, brand_id, location_id, product_model_id) values
@@ -90,17 +93,17 @@ select is(tests.kinds(), '{product,work_order,fabric,fabric_purchase}', 'cutting
 select tests.sign_in_as('fabric_warehouse');
 select is(tests.kinds(), '{product,work_order,fabric,fabric_purchase,supplier,color}', 'the fabric warehouse also finds suppliers and colors');
 select tests.sign_in_as('cashier_a');
-select is(tests.kinds(), '{product,delivery_note,stock_count,stock_opening}', 'a cashier finds products and stock papers');
+select is(tests.kinds(), '{product,delivery_note,finishing_batch,stock_count,stock_opening}', 'a cashier finds products and stock papers');
 select tests.sign_in_as('sender');
 select is(
-  tests.kinds(), '{product,sales_order,reseller,delivery_note,stock_count,stock_opening}', 'distribution also finds orders and resellers'
+  tests.kinds(), '{product,sales_order,reseller,delivery_note,finishing_batch,stock_count,stock_opening}', 'distribution also finds orders and resellers'
 );
 select tests.sign_in_as('finishing');
-select is(tests.kinds(), '{product,delivery_note,stock_count,stock_opening}', 'and finishing');
+select is(tests.kinds(), '{product,delivery_note,finishing_batch,stock_count,stock_opening}', 'and finishing');
 select tests.sign_in_as('finance_a_b');
 select is(
   tests.kinds(),
-  '{product,model_to_sew,sewing_card,worker,cash_advance,wage_payment,fabric,fabric_purchase,supply,supply_purchase,supplier,sales_order,reseller,delivery_note,stock_count,stock_opening,staff_salary,salary_payment}',
+  '{product,model_to_sew,sewing_card,worker,cash_advance,wage_payment,fabric,fabric_purchase,supply,supply_purchase,supplier,sales_order,reseller,delivery_note,finishing_batch,stock_count,stock_opening,staff_salary,salary_payment}',
   'finance allowed to see salaries finds everything but the settings and the staff'
 );
 select tests.sign_in_as('admin_a');

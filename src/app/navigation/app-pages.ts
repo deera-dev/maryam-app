@@ -1,19 +1,14 @@
 import type { LinkProps } from '@tanstack/react-router'
-import { advanceReaders } from '@/features/cash-advances/advance-roles'
-import { adjustmentStaff } from '@/features/pay-adjustments/adjustment-roles'
-import { payrollReaders } from '@/features/payroll/payroll-roles'
 import { productReaders } from '@/features/products/product-roles'
-import { sewingReaders, sewingStaff } from '@/features/sewing/sewing-roles'
 import { supplierRoles } from '@/features/suppliers/supplier-roles'
-import { workerReaders } from '@/features/workers/worker-roles'
 import { isOpenTo, type PageRoles, type StaffBrand } from '@/shared/current-staff'
 import { fabricEditors, fabricReaders } from '@/shared/fabrics/fabric-names'
 import type { IconName } from '@/shared/icons/shapes'
 import { messages } from '@/shared/messages'
-import { cuttingRecorders } from '@/shared/product-models/model-roles'
 import { stockReaders } from '@/shared/stock/stock-roles'
 import { distributionPages } from './distribution-pages'
 import { financePages } from './finance-pages'
+import { productionPages } from './production-pages'
 import { salaryPages } from './salary-pages'
 
 export type PageId = keyof typeof messages.page
@@ -104,66 +99,7 @@ export const appPages: Record<PageId, AppPage> = {
     icon: 'shop',
     roles: supplierRoles,
   },
-  workOrders: {
-    to: '/cutting/orders',
-    name: messages.workOrder.title,
-    icon: 'clipboard',
-    roles: cuttingRecorders,
-  },
-  recordCutting: {
-    to: '/cutting',
-    name: messages.cutting.title,
-    icon: 'scissors',
-    roles: cuttingRecorders,
-  },
-  handToTailor: {
-    to: '/sewing',
-    name: messages.sewing.title,
-    icon: 'needle',
-    roles: sewingReaders,
-  },
-  receiveSewing: {
-    to: '/sewing/scan',
-    name: messages.scan.title,
-    icon: 'gown',
-    roles: sewingStaff,
-  },
-  sewingCards: {
-    to: '/sewing-cards',
-    name: messages.sewingCard.title,
-    icon: 'clipboard',
-    roles: sewingReaders,
-  },
-  payWages: {
-    to: '/payroll',
-    name: messages.payroll.title,
-    icon: 'coins',
-    roles: payrollReaders,
-  },
-  workers: {
-    to: '/workers',
-    name: messages.worker.title,
-    icon: 'people',
-    roles: workerReaders,
-  },
-  cashAdvances: {
-    to: '/cash-advances',
-    name: messages.cashAdvance.title,
-    icon: 'wallet',
-    roles: advanceReaders,
-  },
-  payAdjustments: {
-    to: '/pay-adjustments',
-    name: messages.payAdjustment.title,
-    icon: 'receipt',
-    roles: adjustmentStaff,
-  },
-  deductions: {
-    to: '/deductions',
-    name: messages.deduction.title,
-    icon: 'priceTag',
-    roles: sewingReaders,
-  },
+  ...productionPages,
   ...distributionPages,
   ...financePages,
   staff: { to: '/staff', name: messages.staff.title, icon: 'people', roles: [] },

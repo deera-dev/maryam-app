@@ -76,6 +76,10 @@ export const recordPlaces: Record<SearchKind, RecordPlace> = {
     icon: 'box',
     link: (deliveryId) => ({ to: '/deliveries/$deliveryId', params: { deliveryId } }),
   },
+  finishing_batch: {
+    icon: 'crate',
+    link: (batchId) => ({ to: '/finishing/batches/$batchId', params: { batchId } }),
+  },
   stock_count: {
     icon: 'clipboard',
     link: (countId) => ({ to: '/stock/counts/$countId', params: { countId } }),
@@ -122,6 +126,13 @@ export const recordPlaces: Record<SearchKind, RecordPlace> = {
     link: (reasonId) => ({
       to: '/settings/reject-reasons/$reasonId',
       params: { reasonId },
+    }),
+  },
+  finishing_task: {
+    icon: 'iron',
+    link: (taskId) => ({
+      to: '/settings/finishing-tasks/$taskId',
+      params: { taskId },
     }),
   },
   fabric_type: { icon: 'label', link: nameLink('fabric_types') },

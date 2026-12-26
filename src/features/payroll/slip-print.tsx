@@ -51,6 +51,18 @@ export function SlipPrint({ line, payday, levels, extras }: SlipPrintProps) {
         .replace('{amount}', formatNumber(pieces)),
       amount: wage,
     })),
+    ...(line.finishing_wage > 0
+      ? [
+          {
+            id: 'finishing',
+            label: texts.finished.replace(
+              '{amount}',
+              formatNumber(line.finishing_pieces),
+            ),
+            amount: line.finishing_wage,
+          },
+        ]
+      : []),
     ...listExtras(extras),
     ...(line.repayment > 0
       ? [{ id: 'repaid', label: messages.payroll.repayment, amount: -line.repayment }]
