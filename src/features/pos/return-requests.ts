@@ -72,6 +72,8 @@ export async function listReturns(
   return data
 }
 
+export const returnKey = (returnId: string) => ['sales', 'sales_returns', returnId]
+
 export async function getReturn(
   client: AppClient,
   returnId: string,

@@ -1,12 +1,12 @@
-import { useMutation } from '@tanstack/react-query'
-import { useClient } from '@/lib/supabase'
 import { InstallApp } from '@/shared/install/install-app'
 import { useInstallWay } from '@/shared/install/install-way'
 import { messages } from '@/shared/messages'
-import { type PhoneState, tryPhone } from '@/shared/push/push-phone'
+import type { PhoneState } from '@/shared/push/push-phone'
+import { readPushPlace } from '@/shared/push/push-place'
 import { usePhoneState, usePhoneSwitch } from '@/shared/push/use-push-phone'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
+import { TryPhone } from './try-phone'
 
 const texts = messages.notification.phone
 const linkClasses = 'font-bold text-primary underline underline-offset-4 min-h-11'
@@ -30,8 +30,7 @@ export function PhonePanel() {
         </Button>
       ) : null}
       {state === 'on' ? (
-        <div className="flex flex-wrap items-center gap-x-6">
-          <TryPhone />
+        <TryPhone>
           <Button
             variant="link"
             size="inline"
@@ -40,7 +39,7 @@ export function PhonePanel() {
           >
             {texts.turnOff}
           </Button>
-        </div>
+        </TryPhone>
       ) : null}
       <FormError error={phone.error} />
     </section>
@@ -49,38 +48,15 @@ export function PhonePanel() {
 
 function PhoneText({ state }: { state: PhoneState }) {
   const isOnIphone = useInstallWay() === 'iphone'
-  if (state !== 'unsupported' || !isOnIphone) return <p>{texts[state]}</p>
+  if (state !== 'unsupported' || !isOnIphone) {
+    return <p>{texts[state].replace('{place}', texts.places[readPushPlace()])}</p>
+  }
   return (
     <>
       <p>{texts.install}</p>
       <InstallApp className={`self-start ${linkClasses}`}>
         {messages.install.title}
       </InstallApp>
-    </>
-  )
-}
-
-function TryPhone() {
-  const client = useClient()
-  const trying = useMutation({ mutationFn: () => tryPhone(client) })
-  if (trying.isSuccess) {
-    return (
-      <p role="status" className="w-full text-muted-foreground">
-        {texts.tried}
-      </p>
-    )
-  }
-  return (
-    <>
-      <Button
-        variant="link"
-        size="inline"
-        pending={trying.isPending}
-        onClick={() => trying.mutate()}
-      >
-        {texts.try}
-      </Button>
-      <FormError error={trying.error} />
     </>
   )
 }

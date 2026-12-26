@@ -41,7 +41,7 @@
 - Printernya disambungkan sekali tiap aplikasinya dibuka, karena Chrome meminta satu tekan untuk Bluetooth. Tombolnya tampil di layar Jual, dan hilang setelah tersambung. Setelah itu struk keluar sendiri, juga kalau printernya sempat mati lalu menyala lagi.
 - Kalau struknya gagal keluar, penjualannya tetap tersimpan, dan ada tombol **Lihat struk** untuk mencetak ulang.
 - iPhone dan laptop tanpa Bluetooth mencetak lewat dialog cetak.
-- Belum ada struk untuk retur.
+- Struk retur ikut keluar sendiri setelah retur disimpan, dan bisa dicetak lagi dari halaman returnya. Isinya nomor retur, nomor struk asalnya, barang yang kembali, potongan diskonnya, uang kembali, dan lewat apa. Alasan retur tidak dicetak **[Default]**, karena itu catatan toko.
 
 **Siapa:**
 - Kasir menjual untuk toko yang dipasang di Staf. Admin dan owner untuk semua toko. Keuangan hanya melihat.
