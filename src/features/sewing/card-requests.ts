@@ -73,12 +73,18 @@ export async function getCard(client: AppClient, cardId: string) {
   return (data[0] ?? null) as unknown as SewingCard | null
 }
 
-export type PrintChoice = { model?: string; card?: string; new?: boolean }
+export type PrintChoice = {
+  model?: string
+  card?: string
+  batch?: string
+  new?: boolean
+}
 
 export async function listCardsToPrint(client: AppClient, choice: PrintChoice) {
   const { data, error } = await client.rpc('list_sewing_cards_to_print', {
     ...(choice.model ? { only_product_model_id: choice.model } : {}),
     ...(choice.card ? { only_sewing_card_id: choice.card } : {}),
+    ...(choice.batch ? { only_card_batch_id: choice.batch } : {}),
     only_unprinted: choice.new ?? false,
   })
   if (error) throw error

@@ -119,6 +119,7 @@ export const errorTexts: Record<string, string> = {
   KJ013: messages.error.cardInspected,
   KJ014: messages.error.cardOnSlip,
   KJ015: messages.sewingCard.checkCount,
+  KJ016: messages.manyCards.tooMany,
   WP001: messages.error.onSlip,
   WP002: messages.error.dayToCome,
   WP003: messages.error.overOwed,

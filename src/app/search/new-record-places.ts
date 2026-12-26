@@ -5,6 +5,7 @@ import { finishingStaff } from '@/features/finishing/finishing-roles'
 import { adjustmentStaff } from '@/features/pay-adjustments/adjustment-roles'
 import { payrollReaders } from '@/features/payroll/payroll-roles'
 import { shiftingStaff } from '@/features/print-settings/printing-roles'
+import { sewingStaff } from '@/features/sewing/sewing-roles'
 import { supplierRoles } from '@/features/suppliers/supplier-roles'
 import { workerEditors } from '@/features/workers/worker-roles'
 import { fabricEditors } from '@/shared/fabrics/fabric-names'
@@ -59,6 +60,13 @@ const places: Place[] = [
     name: messages.finishingDefect.add,
     page: 'finishingDefects',
     roles: finishingStaff,
+  },
+  {
+    id: 'newSewingCards',
+    to: '/sewing/cards/new',
+    name: messages.manyCards.title,
+    page: 'handToTailor',
+    roles: sewingStaff,
   },
   {
     id: 'newWorker',

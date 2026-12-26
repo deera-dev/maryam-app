@@ -47,7 +47,7 @@ as $$
   )
 $$;
 create function tests.waiting() returns text[] language sql
-as $$ select array(select concat_ws(' ', kind, amount) from public.my_waiting_work(tests.id('brand', 'a'))) $$;
+as $$ select array(select concat_ws(' ', kind, amount) from public.my_waiting_work(tests.id('brand', 'a')) where kind::text like '%deliver%') $$;
 create function tests.black(location text) returns integer language sql
 as $$
   select quantity from public.list_model_items(tests.id('model', 'first'), tests.id('location', location))

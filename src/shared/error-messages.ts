@@ -1,7 +1,7 @@
 import { errorTexts } from './error-texts'
 import { messages } from './messages'
 
-const documentNumber = /^[A-Z]{2,5}-\d{4}-\d{4,}$/
+const recordCode = /^[A-Z]{1,5}-\d{2,}[\w-]*$/
 const connectionErrors = ['AuthRetryableFetchError', 'FunctionsFetchError']
 
 function readField(error: unknown, field: 'code' | 'name' | 'message' | 'details') {
@@ -28,7 +28,10 @@ function explain(error: unknown): string {
 
 export function describeError(error: unknown): string {
   const refused = readField(error, 'details')
-  return documentNumber.test(refused) ? `${refused}: ${explain(error)}` : explain(error)
+  if (!recordCode.test(refused)) return explain(error)
+  return messages.error.refusedItem
+    .replace('{item}', refused)
+    .replace('{problem}', () => explain(error))
 }
 
 export function isExpectedError(error: unknown) {

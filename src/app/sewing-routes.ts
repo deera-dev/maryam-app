@@ -5,6 +5,15 @@ import { readListSearch } from '@/shared/list/use-list-choices'
 import { lazyPage } from './lazy-page'
 import { shellRoute, signedInRoute } from './shell-routes'
 
+function readManyCardsSearch(
+  search: Record<string, unknown>,
+): ReturnType<typeof readDraftSearch> & { models?: string } {
+  return {
+    ...readDraftSearch(search),
+    ...(typeof search.models === 'string' ? { models: search.models } : {}),
+  }
+}
+
 export const sewingRoutes = [
   createRoute({
     getParentRoute: () => shellRoute,
@@ -20,6 +29,15 @@ export const sewingRoutes = [
     path: '/sewing/scan',
     validateSearch: readDraftSearch,
     component: lazyPage(() => import('@/features/sewing/scan-page'), 'ScanPage'),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/sewing/cards/new',
+    validateSearch: readManyCardsSearch,
+    component: lazyPage(
+      () => import('@/features/sewing/many-cards/many-cards-page'),
+      'ManyCardsPage',
+    ),
   }),
   createRoute({
     getParentRoute: () => shellRoute,
@@ -135,11 +153,13 @@ export const sewingRoutes = [
 function readPrintSearch({
   model,
   card,
+  batch,
   new: isNew,
 }: Record<string, unknown>): PrintChoice {
   return {
     ...(model ? { model: String(model) } : {}),
     ...(card ? { card: String(card) } : {}),
+    ...(batch ? { batch: String(batch) } : {}),
     ...(isNew ? { new: true } : {}),
   }
 }

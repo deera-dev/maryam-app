@@ -126,7 +126,7 @@ select is_empty($$ select * from public.my_waiting_work(tests.id('brand', 'a')) 
 
 select tests.sign_in_as('admin_a');
 select results_eq(
-  $$ select kind::text, amount from public.my_waiting_work(tests.id('brand', 'a')) $$, $$ values ('stock_count', 1) $$,
+  $$ select amount from public.my_waiting_work(tests.id('brand', 'a')) where kind = 'stock_count' $$, $$ values (1) $$,
   'the admin sees a count waiting'
 );
 select throws_ok($$ select public.finish_stock_count(tests.id('count', 'one'), '[]') $$, 'SC003', null, 'every difference needs a reason');
@@ -162,7 +162,9 @@ select results_eq(
 select is(
   (select count(*)::integer from public.stock_count_items where reason is not null), 2, 'lines without a difference take no reason'
 );
-select is_empty($$ select * from public.my_waiting_work(tests.id('brand', 'a')) $$, 'nothing waits any more');
+select is_empty(
+  $$ select * from public.my_waiting_work(tests.id('brand', 'a')) where kind = 'stock_count' $$, 'no count waits any more'
+);
 select throws_ok(
   $$ select tests.save_count('one', jsonb_build_array(tests.counted('black', 1))) $$, 'SC001', null, 'a finished count is closed'
 );

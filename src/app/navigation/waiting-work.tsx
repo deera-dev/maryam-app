@@ -13,7 +13,9 @@ import { appPages, type PageId } from './app-pages'
 
 type WaitingKind = Database['public']['Enums']['waiting_kind']
 
-const waitingPages: Record<WaitingKind, { page: PageId; status?: string }> = {
+type WaitingPage = { page: PageId; status?: string } | Pick<LinkProps, 'to'>
+
+const waitingPages: Record<WaitingKind, WaitingPage> = {
   staff_approval: { page: 'staff', status: 'pending' },
   password_request: { page: 'passwordRequests' },
   deduction: { page: 'deductions' },
@@ -28,6 +30,7 @@ const waitingPages: Record<WaitingKind, { page: PageId; status?: string }> = {
   delivery_difference: { page: 'deliveries', status: 'difference' },
   finishing_goods: { page: 'finishingBatches', status: 'sent' },
   finishing_work: { page: 'finishing', status: 'at_finishing' },
+  uncarded_cut: { to: '/sewing/cards/new' },
   uncut_work_order: { page: 'workOrders', status: 'uncut' },
   unsent_order: { page: 'orders', status: 'new,packed' },
   over_limit_order: { page: 'orders', status: 'new,packed' },
@@ -41,7 +44,9 @@ const onlyOnePages: Partial<Record<WaitingKind, LinkProps['to']>> = {
 function linkTo(kind: WaitingKind, amount: number): Pick<LinkProps, 'to' | 'search'> {
   const onlyOne = onlyOnePages[kind]
   if (onlyOne && amount === 1) return { to: onlyOne }
-  const { page, status } = waitingPages[kind]
+  const waiting = waitingPages[kind]
+  if (!('page' in waiting)) return waiting
+  const { page, status } = waiting
   return {
     to: appPages[page].to,
     ...(status ? { search: { status } as LinkProps['search'] } : {}),

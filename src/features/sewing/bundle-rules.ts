@@ -11,6 +11,8 @@ const typedBundles = z.object({
   typed: z.record(z.string(), z.string()),
 })
 
+type SizeLeft = Pick<CutSize, 'id' | 'name' | 'remaining'> &
+  Partial<Pick<CutSize, 'colors'>>
 export type TypedBundles = z.infer<typeof typedBundles>
 export type Bundle = {
   size_id: string
@@ -18,6 +20,7 @@ export type Bundle = {
   quantity: number
 }
 
+export const mostCardsOfModel = 200
 export const noBundles = JSON.stringify({ oneColor: false, perCard: '', typed: {} })
 
 export function readBundles(content: string): TypedBundles {
@@ -36,10 +39,10 @@ export function countBundles(typed: string) {
     .filter((quantity) => quantity > 0)
 }
 
-export function bundleRows({ sizes }: { sizes: CutSize[] }, oneColor: boolean) {
+export function bundleRows({ sizes }: { sizes: SizeLeft[] }, oneColor: boolean) {
   return sizes.flatMap((size) =>
     oneColor
-      ? size.colors.map((color) => ({
+      ? (size.colors ?? []).map((color) => ({
           key: `${size.id}:${color.id}`,
           label: `${size.name} · ${color.name}`,
           remaining: color.remaining,
@@ -49,7 +52,7 @@ export function bundleRows({ sizes }: { sizes: CutSize[] }, oneColor: boolean) {
 }
 
 export function splitEvenly(
-  model: { sizes: CutSize[] },
+  model: { sizes: SizeLeft[] },
   { oneColor, perCard }: Pick<TypedBundles, 'oneColor' | 'perCard'>,
 ) {
   const [each = 0] = countBundles(perCard)
@@ -83,7 +86,7 @@ export const issueRules = z.object({
     .string()
     .transform(toBundles)
     .refine((bundles) => bundles.length > 0, texts.checkBundles)
-    .refine((bundles) => bundles.length <= 200, texts.tooMany),
+    .refine((bundles) => bundles.length <= mostCardsOfModel, texts.tooMany),
 })
 
 export type IssueInput = z.input<typeof issueRules>

@@ -4648,6 +4648,7 @@ export type Database = {
       sewing_cards: {
         Row: {
           brand_id: string
+          card_batch_id: string | null
           completed_on: string | null
           created_at: string
           created_by: string | null
@@ -4675,6 +4676,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           brand_id: string
+          card_batch_id?: string | null
           completed_on?: string | null
           created_at?: string
           created_by?: string | null
@@ -4701,6 +4703,7 @@ export type Database = {
         }
         Update: {
           brand_id?: string
+          card_batch_id?: string | null
           completed_on?: string | null
           created_at?: string
           created_by?: string | null
@@ -7579,6 +7582,16 @@ export type Database = {
         }
         Returns: undefined
       }
+      issue_cards_for_models: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          models: Json
+          taken_on: string
+        }
+        Returns: string
+      }
       issue_sewing_cards: {
         Args: {
           cards: Json
@@ -8289,6 +8302,17 @@ export type Database = {
           quantity: number
           size_id: string
           size_name: string
+        }[]
+      }
+      list_models_to_card: {
+        Args: { brand_id: string }
+        Returns: {
+          code: string
+          cut_on: string
+          id: string
+          is_waiting: boolean
+          sizes: Json
+          wage_level: Database['public']['Enums']['wage_level']
         }[]
       }
       list_models_to_sew: {
@@ -9003,6 +9027,7 @@ export type Database = {
       }
       list_sewing_cards_to_print: {
         Args: {
+          only_card_batch_id?: string
           only_product_model_id?: string
           only_sewing_card_id?: string
           only_unprinted?: boolean
@@ -11026,6 +11051,7 @@ export type Database = {
         | 'due_payable'
         | 'problem_report'
         | 'over_limit_order'
+        | 'uncarded_cut'
       work_kind: 'sewing' | 'finishing' | 'samples'
       work_order_sort: 'uncut_first' | 'newest' | 'oldest' | 'code'
       work_order_status: 'uncut' | 'cut' | 'voided'
@@ -11449,6 +11475,7 @@ export const Constants = {
         'due_payable',
         'problem_report',
         'over_limit_order',
+        'uncarded_cut',
       ],
       work_kind: ['sewing', 'finishing', 'samples'],
       work_order_sort: ['uncut_first', 'newest', 'oldest', 'code'],
