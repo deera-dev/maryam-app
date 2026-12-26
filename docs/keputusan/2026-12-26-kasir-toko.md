@@ -29,6 +29,7 @@
 - Selisih wajib diberi catatan. Selisihnya langsung jadi baris kas dengan kategori Selisih kas laci, jadi besoknya laci mulai dari uang yang benar-benar ada.
 - Setoran ke bank dicatat sebagai pindah dana di Keuangan sebelum tutup kas, bukan sebagai selisih.
 - Kalau ada penjualan yang masuk saat kasir menghitung, simpanannya ditolak dan angka barunya ditampilkan.
+- Laci yang dipakai kemarin tapi belum ditutup tampil di Menunggu kasirnya. Selisihnya tampil di Menunggu owner.
 - Selisih menunggu owner menandainya **Sudah dicek**. Hanya owner yang bisa.
 - Hanya tutup kas terakhir di satu laci yang bisa dibatalkan, supaya urutan saldonya tetap benar.
 - Sehari boleh ditutup lebih dari sekali, misal ganti shift **[Default]**.

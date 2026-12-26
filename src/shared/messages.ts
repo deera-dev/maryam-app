@@ -65,6 +65,9 @@ export const messages = {
         title: 'Slip gaji',
         words: 'slip gaji staf karyawan pegawai bulanan',
       },
+      sale: { title: 'Penjualan', words: 'penjualan jual struk nota belanja pembeli' },
+      sales_return: { title: 'Retur', words: 'retur tukar kembali balikin barang' },
+      cash_closing: { title: 'Tutup kas', words: 'tutup kas laci selisih kasir harian' },
       fabric: { title: 'Bahan', words: 'bahan kain' },
       fabric_purchase: {
         title: 'Pembelian bahan',
@@ -222,6 +225,8 @@ export const messages = {
       deduction: '{amount} usulan potongan upah',
       unpaid_wage: '{amount} pekerja belum dibayar',
       unpaid_salary: '{amount} staf belum digaji',
+      unclosed_drawer: '{amount} laci belum ditutup',
+      cash_difference: '{amount} selisih laci belum dicek',
       stock_count: '{amount} opname belum diselesaikan',
       incoming_delivery: '{amount} kiriman belum diterima',
       delivery_difference: '{amount} surat jalan ada selisihnya',

@@ -50,6 +50,18 @@ export const recordPlaces: Record<SearchKind, RecordPlace> = {
     icon: 'receipt',
     link: (slipId) => ({ to: '/salaries/slips/$slipId', params: { slipId } }),
   },
+  sale: {
+    icon: 'receipt',
+    link: (saleId) => ({ to: '/sales/$saleId', params: { saleId } }),
+  },
+  sales_return: {
+    icon: 'box',
+    link: (returnId) => ({ to: '/sales/returns/$returnId', params: { returnId } }),
+  },
+  cash_closing: {
+    icon: 'wallet',
+    link: (closingId) => ({ to: '/cash-closings/$closingId', params: { closingId } }),
+  },
   fabric: {
     icon: 'foldedFabric',
     link: (fabricId) => ({ to: '/fabrics/$fabricId', params: { fabricId } }),
