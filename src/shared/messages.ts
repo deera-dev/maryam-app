@@ -1632,6 +1632,7 @@ export const messages = {
       opening_stock: 'Stok awal',
       stock_count: 'Stok opname',
       delivery_note: 'Surat jalan',
+      sales_order: 'Pesanan',
     },
     reversal: '{source} dibatalkan',
     sorts: {
