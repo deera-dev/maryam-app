@@ -23,7 +23,7 @@ export async function listCutters(
 export async function getCutter(client: AppClient, cutterId: string) {
   const { data, error } = await client
     .from('cutters')
-    .select('id, name, initials, archived_at')
+    .select('id, name, initials, worker_id, archived_at')
     .eq('id', cutterId)
     .maybeSingle()
   if (error) throw error

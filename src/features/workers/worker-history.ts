@@ -11,6 +11,7 @@ export const workerHistoryTables: HistoryTables = {
       code: { label: texts.code },
       name: { label: texts.name },
       does_sewing: { label: texts.kinds.sewing },
+      does_cutting: { label: texts.kinds.cutting },
       does_finishing: { label: texts.kinds.finishing },
       makes_samples: { label: texts.kinds.samples },
       phone: { label: texts.phone },

@@ -15,6 +15,7 @@ export const slipHistoryTables: HistoryTables = {
       pays_on: { label: texts.week, show: showDay },
       sewing_wage: { label: texts.sewingWage, show: showMoney },
       finishing_wage: { label: texts.finishingWage, show: showMoney },
+      cutting_wage: { label: texts.cuttingWage, show: showMoney },
       additions: { label: texts.additions, show: showMoney },
       deductions: { label: texts.deductions, show: showMoney },
       new_advances: { label: texts.newAdvances, show: showMoney },

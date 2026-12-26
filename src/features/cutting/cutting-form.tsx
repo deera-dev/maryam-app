@@ -23,6 +23,8 @@ export const cuttingLabels = {
   main_fabric_id: texts.mainFabric,
   short_code: texts.shortCode,
   results: texts.results,
+  spreads: messages.cuttingWage.fieldShort,
+  own_rate: messages.cuttingWage.ownRateShort,
   note: messages.purchase.noteShort,
   reason: messages.void.reason,
 }
@@ -41,6 +43,8 @@ function startCut(order: WorkOrder | undefined, cutterId: string): CuttingInput 
     main_fabric_id: order?.main_fabric_id ?? '',
     short_code: '',
     results: '{}',
+    spreads: '',
+    own_rate: '',
     note: '',
     reason: '',
   }

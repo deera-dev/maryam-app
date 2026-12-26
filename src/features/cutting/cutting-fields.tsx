@@ -8,6 +8,7 @@ import { TextAreaField } from '@/shared/ui/text-area-field'
 import { FabricsField } from './fabrics-field'
 import { ModelCodeFields } from './model-code-fields'
 import { ResultsField } from './results-field'
+import { SpreadsField } from './spreads-field'
 import { type CuttingForm, useCuttingPreview } from './use-cutting-preview'
 
 const texts = messages.cutting
@@ -81,6 +82,7 @@ export function CuttingFields({ form, known }: CuttingFieldsProps) {
           {known ? null : <ModelCodeFields form={form} preview={preview} />}
         </>
       ) : null}
+      <SpreadsField form={form} />
       <TextAreaField
         label={messages.purchase.note}
         error={errors.note?.message}

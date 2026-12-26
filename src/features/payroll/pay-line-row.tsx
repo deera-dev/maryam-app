@@ -10,10 +10,12 @@ const texts = messages.payroll
 
 function describe(line: PayLine) {
   return [
-    (line.pieces > 0 || line.finishing_pieces === 0) &&
+    (line.pieces > 0 || (line.finishing_pieces === 0 && line.cutting_pieces === 0)) &&
       messages.cutting.pieces.replace('{amount}', formatNumber(line.pieces)),
     line.finishing_pieces > 0 &&
       texts.finishingPieces.replace('{amount}', formatNumber(line.finishing_pieces)),
+    line.cutting_pieces > 0 &&
+      texts.cuttingPieces.replace('{amount}', formatNumber(line.cutting_pieces)),
     line.repayment > 0 && texts.repaid.replace('{amount}', formatRupiah(line.repayment)),
     line.new_advances > 0 &&
       texts.advanced.replace('{amount}', formatRupiah(line.new_advances)),

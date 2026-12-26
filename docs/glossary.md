@@ -37,6 +37,9 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Pemakaian alat | `supply_usage` | Alat yang dipakai untuk satu kode model |
 | Batas minimum | `supply.minimum_quantity` | Diisi per alat, boleh kosong |
 | Tukang potong | `cutter` | Orang yang memotong kain, bukan akun staf |
+| Gelaran | `spreads` | Berapa kali kain digelar untuk satu potongan, menentukan tarif potong |
+| Tarif potong | `cutting_rate` | Upah per pcs untuk satu jumlah gelaran, berlaku mulai satu tanggal |
+| Upah potong | `cutting_wage` | Tarif potong × semua hasil potong satu kode |
 | Inisial | `cutter.initials` | 1 atau 2 huruf di depan kode model, unik per brand |
 | Kartu WO | `work_order` | Perintah potong yang dicetak sebelum kainnya dipotong. Kodenya sama dengan kode model hasilnya |
 | Kode pola | `work_order.pattern_code` | Pola baju yang dipakai tukang potong, teks bebas |

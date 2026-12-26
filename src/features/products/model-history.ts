@@ -1,6 +1,7 @@
 import { formatDay, formatNumber, formatRupiah } from '@/shared/format'
 import type { HistoryTables } from '@/shared/history/describe-history'
 import { messages } from '@/shared/messages'
+import { cuttingWageHistory } from './cutting-wage-history'
 
 const texts = messages.productModel
 const { bases } = messages.productModelCost
@@ -105,6 +106,7 @@ export const modelHistoryTables: HistoryTables = {
       note: { label: messages.purchase.noteShort },
     },
   },
+  ...cuttingWageHistory,
   fabric_usages: {
     added: texts.fabricUsed,
     removed: texts.fabricUsed,

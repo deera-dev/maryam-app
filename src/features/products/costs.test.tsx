@@ -41,6 +41,7 @@ it('compares every part of the cost in a table', async () => {
     'Tanggal potong',
     'Kain',
     'Alat',
+    'Upah potong',
     'Upah jahit',
     'Puring dan bordir',
     'Finishing',
@@ -53,7 +54,8 @@ it('compares every part of the cost in a table', async () => {
     '1 Des 2026',
     '36.250',
     '60.000',
-    '12.500',
+    '5.000',
+    '7.500',
     '6.250',
     '3.750',
     '4.700',
@@ -83,8 +85,8 @@ it('downloads the costs', async () => {
   await user.click(await screen.findByRole('button', { name: 'Unduh' }))
   await expect.poll(() => downloads.files.length).toBe(1)
   expect(await downloads.lines()).toEqual([
-    'Kode model;Periode;Tanggal potong;Status;Hasil potong;Masuk gudang;Barang rusak;Kain;Alat;Upah jahit;Puring dan bordir;Finishing;Total;Biaya tetap;HPP sejauh ini;HPP produksi;HPP masuk toko;Belum dicatat;Rugi reject',
-    'W-002-WLF;;2026-12-01;Final;10;8;2;290000;480000;100000;50000;30000;950000;4700;123450;123450;Toko Satu 125750, Toko Dua 124450;;23750',
+    'Kode model;Periode;Tanggal potong;Status;Hasil potong;Masuk gudang;Barang rusak;Kain;Alat;Upah potong;Upah jahit;Puring dan bordir;Finishing;Total;Biaya tetap;HPP sejauh ini;HPP produksi;HPP masuk toko;Belum dicatat;Rugi reject',
+    'W-002-WLF;;2026-12-01;Final;10;8;2;290000;480000;40000;60000;50000;30000;950000;4700;123450;123450;Toko Satu 125750, Toko Dua 124450;;23750',
   ])
 })
 

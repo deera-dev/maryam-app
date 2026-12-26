@@ -38,7 +38,7 @@ function Slips() {
   )
 
   if (!week.data) return <WeekPrintState week={week} />
-  const { lines, days, extras } = week.data
+  const { lines, days, extras, cuts } = week.data
   const slips = lines.filter(
     ({ wage_payment_id: id }) => id !== null && (!slip || id === slip),
   )
@@ -67,6 +67,7 @@ function Slips() {
                 line={line}
                 payday={payday}
                 levels={levelRows(days, line).filter(({ pieces }) => pieces > 0)}
+                cuts={cuts.filter(({ wage_payment_id: id }) => id === line.id)}
                 extras={extras.filter(({ wage_payment_id: id }) => id === line.id)}
               />
             ))}

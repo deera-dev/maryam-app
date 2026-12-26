@@ -9,6 +9,7 @@ export async function loadWorker(
   const worker = workerId ? await getWorker(client, workerId) : null
   const [account] = worker?.worker_payment_accounts ?? []
   const kinds = [
+    worker?.does_cutting && 'cutting',
     (worker?.does_sewing ?? true) && 'sewing',
     worker?.does_finishing && 'finishing',
     worker?.makes_samples && 'samples',

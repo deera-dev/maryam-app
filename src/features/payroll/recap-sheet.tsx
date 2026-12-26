@@ -35,7 +35,7 @@ export function RecapSheet({ payday, rows, offset, totals }: RecapSheetProps) {
           <col className="w-[12mm]" />
           <col className="w-[22mm]" />
           {moneyColumns.map((column) => (
-            <col key={column} className="w-[18mm]" />
+            <col key={column} className="w-[16mm]" />
           ))}
         </colgroup>
         <thead>

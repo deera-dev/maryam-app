@@ -914,6 +914,7 @@ export type Database = {
           id: string
           initials: string
           name: string
+          worker_id: string
         }
         ComputedFields: never
         Insert: {
@@ -924,6 +925,7 @@ export type Database = {
           id?: string
           initials: string
           name: string
+          worker_id: string
         }
         Update: {
           archived_at?: string | null
@@ -933,6 +935,7 @@ export type Database = {
           id?: string
           initials?: string
           name?: string
+          worker_id?: string
         }
         Relationships: [
           {
@@ -944,6 +947,59 @@ export type Database = {
           },
           {
             foreignKeyName: 'cutters_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cutters_worker_id_brand_id_fkey'
+            columns: ['worker_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'workers'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      cutting_rates: {
+        Row: {
+          amount: number
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          effective_from: string
+          id: string
+          spreads: number
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          effective_from: string
+          id?: string
+          spreads: number
+        }
+        Update: {
+          amount?: number
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          effective_from?: string
+          id?: string
+          spreads?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'cutting_rates_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cutting_rates_created_by_fkey'
             columns: ['created_by']
             isOneToOne: false
             referencedRelation: 'staff'
@@ -1017,6 +1073,134 @@ export type Database = {
             columns: ['size_id', 'brand_id']
             isOneToOne: false
             referencedRelation: 'sizes'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      cutting_wage_payments: {
+        Row: {
+          amount: number
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          is_correction: boolean
+          pieces: number
+          product_model_id: string
+          rate: number
+          spreads: number
+          wage_payment_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_correction: boolean
+          pieces: number
+          product_model_id: string
+          rate: number
+          spreads: number
+          wage_payment_id: string
+        }
+        Update: {
+          amount?: number
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_correction?: boolean
+          pieces?: number
+          product_model_id?: string
+          rate?: number
+          spreads?: number
+          wage_payment_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'cutting_wage_payments_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cutting_wage_payments_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cutting_wage_payments_product_model_id_brand_id_fkey'
+            columns: ['product_model_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_models'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'cutting_wage_payments_wage_payment_id_brand_id_fkey'
+            columns: ['wage_payment_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'wage_payments'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      cutting_wages: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          has_own_rate: boolean
+          id: string
+          product_model_id: string
+          rate: number | null
+          spreads: number
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          has_own_rate?: boolean
+          id?: string
+          product_model_id: string
+          rate?: number | null
+          spreads: number
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          has_own_rate?: boolean
+          id?: string
+          product_model_id?: string
+          rate?: number | null
+          spreads?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'cutting_wages_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cutting_wages_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'cutting_wages_product_model_id_brand_id_fkey'
+            columns: ['product_model_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_models'
             referencedColumns: ['id', 'brand_id']
           },
         ]
@@ -6040,6 +6224,7 @@ export type Database = {
           cash_account_id: string | null
           created_at: string
           created_by: string | null
+          cutting_wage: number
           deductions: number
           document_number: string
           finishing_wage: number
@@ -6069,6 +6254,7 @@ export type Database = {
           cash_account_id?: string | null
           created_at?: string
           created_by?: string | null
+          cutting_wage?: number
           deductions: number
           document_number: string
           finishing_wage?: number
@@ -6097,6 +6283,7 @@ export type Database = {
           cash_account_id?: string | null
           created_at?: string
           created_by?: string | null
+          cutting_wage?: number
           deductions?: number
           document_number?: string
           finishing_wage?: number
@@ -6561,6 +6748,7 @@ export type Database = {
           code: string
           created_at: string
           created_by: string | null
+          does_cutting: boolean
           does_finishing: boolean
           does_sewing: boolean
           id: string
@@ -6576,6 +6764,7 @@ export type Database = {
           code: string
           created_at?: string
           created_by?: string | null
+          does_cutting?: boolean
           does_finishing?: boolean
           does_sewing?: boolean
           id?: string
@@ -6590,6 +6779,7 @@ export type Database = {
           code?: string
           created_at?: string
           created_by?: string | null
+          does_cutting?: boolean
           does_finishing?: boolean
           does_sewing?: boolean
           id?: string
@@ -6693,6 +6883,10 @@ export type Database = {
         Returns: string
       }
       can_edit_prices: { Args: { brand_id: string }; Returns: boolean }
+      cancel_cutting_rates: {
+        Args: { brand_id: string; effective_from: string }
+        Returns: undefined
+      }
       cancel_finishing_rate: { Args: { finishing_rate_id: string }; Returns: undefined }
       cancel_wage_rates: {
         Args: { brand_id: string; effective_from: string; sewing_workshop_id?: string }
@@ -6733,9 +6927,11 @@ export type Database = {
           draft_id?: string
           editing_key?: string
           note?: string
+          own_rate?: number
           product_model_id: string
           reason: string
           results: Json
+          spreads?: number
           usages: Json
         }
         Returns: undefined
@@ -6774,6 +6970,13 @@ export type Database = {
           stage: Database['public']['Enums']['production_stage']
         }[]
       }
+      count_unpriced_cuts: {
+        Args: { brand_id: string; pays_on: string }
+        Returns: {
+          without_rate: number
+          without_spreads: number
+        }[]
+      }
       count_unread_notifications: { Args: { brand_id: string }; Returns: number }
       decide_deduction: {
         Args: {
@@ -6809,6 +7012,13 @@ export type Database = {
           phone: string
           phone_ending: string
           regions: string[]
+        }[]
+      }
+      find_cutting_rates: {
+        Args: { brand_id: string; day: string }
+        Returns: {
+          amount: number
+          spreads: number
         }[]
       }
       find_similar_workers: {
@@ -7282,6 +7492,9 @@ export type Database = {
         Returns: {
           code: string
           cost_so_far: number
+          cutting_cost: number
+          cutting_rate: number
+          cutting_spreads: number
           embroidery_cost: number
           fabric_cost: number
           finishing_cost: number
@@ -7694,6 +7907,7 @@ export type Database = {
           cash_account_name: string
           created_at: string
           created_by_name: string
+          cutting_wage: number
           deductions: number
           document_number: string
           finishing_wage: number
@@ -8034,6 +8248,16 @@ export type Database = {
           unpaid: number
         }[]
       }
+      list_cuts_without_spreads: {
+        Args: { brand_id: string }
+        Returns: {
+          code: string
+          cut_on: string
+          cutter_name: string
+          id: string
+          pieces: number
+        }[]
+      }
       list_cutters: {
         Args: {
           after_id?: string
@@ -8048,6 +8272,14 @@ export type Database = {
           id: string
           initials: string
           name: string
+        }[]
+      }
+      list_cutting_rates: {
+        Args: { brand_id: string }
+        Returns: {
+          effective_from: string
+          rates: Json
+          status: Database['public']['Enums']['wage_rate_status']
         }[]
       }
       list_deductions: {
@@ -8768,6 +9000,8 @@ export type Database = {
           additions: number
           balance_after: number
           card_count: number
+          cutting_pieces: number
+          cutting_wage: number
           deductions: number
           document_number: string
           finishing_pieces: number
@@ -8786,6 +9020,20 @@ export type Database = {
           worker_code: string
           worker_id: string
           worker_name: string
+        }[]
+      }
+      list_payroll_cuts: {
+        Args: { brand_id: string; pays_on: string }
+        Returns: {
+          amount: number
+          code: string
+          cut_on: string
+          id: string
+          is_correction: boolean
+          pieces: number
+          rate: number
+          spreads: number
+          wage_payment_id: string
         }[]
       }
       list_payroll_days: {
@@ -8852,6 +9100,7 @@ export type Database = {
           code: string
           cost_so_far: number
           cut_on: string
+          cutting_cost: number
           extra_cost: number
           fabric_cost: number
           finishing_cost: number
@@ -9644,6 +9893,7 @@ export type Database = {
         Returns: {
           archived_at: string
           code: string
+          does_cutting: boolean
           does_finishing: boolean
           does_sewing: boolean
           id: string
@@ -9921,9 +10171,11 @@ export type Database = {
           editing_key?: string
           main_fabric_id: string
           note?: string
+          own_rate?: number
           product_model_id: string
           results: Json
           short_code: string
+          spreads?: number
           usages: Json
           work_order_id?: string
         }
@@ -10347,6 +10599,16 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_cutting_rates: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          effective_from: string
+          rates: Json
+        }
+        Returns: undefined
+      }
       save_daily_summary: {
         Args: {
           brand_id: string
@@ -10700,6 +10962,7 @@ export type Database = {
           account_number?: string
           brand_id: string
           code: string
+          does_cutting?: boolean
           does_finishing: boolean
           does_sewing: boolean
           draft_id?: string
@@ -10766,6 +11029,10 @@ export type Database = {
       }
       set_cutter_archived: {
         Args: { archived: boolean; cutter_id: string }
+        Returns: undefined
+      }
+      set_cutting_spreads: {
+        Args: { brand_id: string; cuts: Json; draft_id?: string; editing_key?: string }
         Returns: undefined
       }
       set_doubleco_photo: {
@@ -11038,7 +11305,14 @@ export type Database = {
       cash_closing_status: 'even' | 'unchecked' | 'checked' | 'voided'
       cash_entry_kind: 'money_in' | 'money_out' | 'transfer' | 'opening_balance'
       cost_basis: 'per_piece' | 'total'
-      cost_gap: 'price' | 'fabric' | 'supply' | 'sewing' | 'finishing' | 'fixed_cost'
+      cost_gap:
+        | 'price'
+        | 'fabric'
+        | 'supply'
+        | 'cutting'
+        | 'sewing'
+        | 'finishing'
+        | 'fixed_cost'
       cost_sort: 'newest' | 'code' | 'unit_cost' | 'reject_loss'
       cost_status: 'provisional' | 'final'
       customer_channel: 'reseller' | 'online' | 'store'
@@ -11148,11 +11422,13 @@ export type Database = {
       pay_adjustment_status: 'waiting' | 'used' | 'voided'
       pay_direction: 'addition' | 'deduction'
       pay_item_kind:
+        | 'cutting'
         | 'card'
         | 'finishing'
         | 'addition'
         | 'deduction'
         | 'defect'
+        | 'cutting_deduction'
         | 'advance'
       pay_line_status: 'open' | 'unpaid' | 'paid' | 'voided'
       payable_sort: 'due' | 'remaining' | 'newest'
@@ -11329,7 +11605,7 @@ export type Database = {
         | 'problem_report'
         | 'over_limit_order'
         | 'uncarded_cut'
-      work_kind: 'sewing' | 'finishing' | 'samples'
+      work_kind: 'cutting' | 'sewing' | 'finishing' | 'samples'
       work_order_sort: 'uncut_first' | 'newest' | 'oldest' | 'code'
       work_order_status: 'uncut' | 'cut' | 'voided'
       worker_resemblance: 'name' | 'account_number'
@@ -11476,7 +11752,15 @@ export const Constants = {
       cash_closing_status: ['even', 'unchecked', 'checked', 'voided'],
       cash_entry_kind: ['money_in', 'money_out', 'transfer', 'opening_balance'],
       cost_basis: ['per_piece', 'total'],
-      cost_gap: ['price', 'fabric', 'supply', 'sewing', 'finishing', 'fixed_cost'],
+      cost_gap: [
+        'price',
+        'fabric',
+        'supply',
+        'cutting',
+        'sewing',
+        'finishing',
+        'fixed_cost',
+      ],
       cost_sort: ['newest', 'code', 'unit_cost', 'reject_loss'],
       cost_status: ['provisional', 'final'],
       customer_channel: ['reseller', 'online', 'store'],
@@ -11590,7 +11874,16 @@ export const Constants = {
       password_request_status: ['waiting', 'approved', 'rejected', 'used', 'expired'],
       pay_adjustment_status: ['waiting', 'used', 'voided'],
       pay_direction: ['addition', 'deduction'],
-      pay_item_kind: ['card', 'finishing', 'addition', 'deduction', 'defect', 'advance'],
+      pay_item_kind: [
+        'cutting',
+        'card',
+        'finishing',
+        'addition',
+        'deduction',
+        'defect',
+        'cutting_deduction',
+        'advance',
+      ],
       pay_line_status: ['open', 'unpaid', 'paid', 'voided'],
       payable_sort: ['due', 'remaining', 'newest'],
       payable_status: ['due_soon', 'late', 'not_due', 'paid', 'voided'],
@@ -11768,7 +12061,7 @@ export const Constants = {
         'over_limit_order',
         'uncarded_cut',
       ],
-      work_kind: ['sewing', 'finishing', 'samples'],
+      work_kind: ['cutting', 'sewing', 'finishing', 'samples'],
       work_order_sort: ['uncut_first', 'newest', 'oldest', 'code'],
       work_order_status: ['uncut', 'cut', 'voided'],
       worker_resemblance: ['name', 'account_number'],

@@ -10,6 +10,7 @@ const { amounts } = texts
 const wages: ReportColumn[] = [
   { key: 'sewing', label: amounts.sewingWage, kind: 'money', isSummed: true },
   { key: 'finishing', label: amounts.finishingWage, kind: 'money', isSummed: true },
+  { key: 'cutting', label: amounts.cuttingWage, kind: 'money', isSummed: true },
   { key: 'additions', label: amounts.additions, kind: 'money', isSummed: true },
   { key: 'deductions', label: amounts.deductions, kind: 'money', isSummed: true },
   { key: 'wage', label: amounts.wage, kind: 'money', isSummed: true },

@@ -65,6 +65,13 @@ function showLine(
     notes: `Upah finishing ${line.finishing_pieces} pcs`,
     isFixed: true,
   }
+  const cutting = {
+    id: `${line.line_id}-cutting`,
+    kind: 'other',
+    amount: line.cutting_wage,
+    notes: `Upah potong ${line.cutting_pieces} pcs`,
+    isFixed: true,
+  }
   return {
     id: line.line_id,
     tailorId: line.worker_id,
@@ -80,7 +87,7 @@ function showLine(
     grossWage: line.sewing_wage,
     advanceRepayment: line.repayment,
     deductionTotal: line.deductions,
-    additionTotal: line.additions + line.finishing_wage,
+    additionTotal: line.additions + line.finishing_wage + line.cutting_wage,
     newAdvanceTotal: line.new_advances,
     transferAmount: line.transfer_amount,
     advanceBalance: slip ? line.balance_after : line.balance_after + line.repayment,
@@ -92,12 +99,13 @@ function showLine(
     samples: countSamples(items),
     additions: [
       ...(line.finishing_wage > 0 ? [finishing] : []),
+      ...(line.cutting_wage > 0 ? [cutting] : []),
       ...items
         .filter((item) => item.kind === 'addition' && !isSample(item))
         .map(readAddition),
     ],
     deductions: items
-      .filter((item) => item.kind === 'defect' || item.kind === 'deduction')
+      .filter((item) => ['defect', 'deduction', 'cutting_deduction'].includes(item.kind))
       .map((item) => ({
         id: item.id,
         quantity: item.quantity ?? 0,

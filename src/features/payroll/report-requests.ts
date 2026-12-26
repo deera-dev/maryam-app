@@ -8,6 +8,8 @@ export type PayrollDay = Omit<
 > & { wage_payment_id: string | null }
 export type PayrollExtra = Functions['list_payroll_extras']['Returns'][number]
 
+export type PayrollCut = Functions['list_payroll_cuts']['Returns'][number]
+
 export type BookWeek = {
   pays_on: string
   wage: number
@@ -47,6 +49,31 @@ export async function listPayrollExtras(
     brand_id: brandId,
     pays_on: payday,
   })
+  if (error) throw error
+  return data
+}
+
+export async function listPayrollCuts(
+  client: AppClient,
+  brandId: string,
+  payday: string,
+): Promise<PayrollCut[]> {
+  const { data, error } = await client.rpc('list_payroll_cuts', {
+    brand_id: brandId,
+    pays_on: payday,
+  })
+  if (error) throw error
+  return data
+}
+
+export async function countUnpricedCuts(
+  client: AppClient,
+  brandId: string,
+  payday: string,
+) {
+  const { data, error } = await client
+    .rpc('count_unpriced_cuts', { brand_id: brandId, pays_on: payday })
+    .single()
   if (error) throw error
   return data
 }

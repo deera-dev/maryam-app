@@ -19,6 +19,7 @@ const recordKeys = [
   'workers',
   'sewing_workshops',
   'wage_rates',
+  'cutting_rates',
   'sewing_cards',
   'finishing',
   'finishing_tasks',

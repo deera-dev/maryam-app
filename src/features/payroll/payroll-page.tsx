@@ -12,6 +12,7 @@ import { readPayday } from './payday'
 import { listPayroll, type PayStatus } from './payroll-requests'
 import { payrollReaders } from './payroll-roles'
 import { PayrollSummary } from './payroll-summary'
+import { UnpricedCuts } from './unpriced-cuts'
 import { WeekBar } from './week-bar'
 
 const texts = messages.payroll
@@ -54,6 +55,7 @@ export function PayrollPage() {
           <>
             <WeekBar payday={payday} />
             <MovedCards payday={payday} />
+            <UnpricedCuts payday={payday} />
             <PayrollSummary key={payday} payday={payday} />
           </>
         }

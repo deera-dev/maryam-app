@@ -21,6 +21,7 @@ function toRows(slips: PayLine[]) {
       slip.pieces,
       slip.sewing_wage,
       slip.finishing_wage,
+      slip.cutting_wage,
       slip.additions,
       slip.new_advances,
       slip.deductions,

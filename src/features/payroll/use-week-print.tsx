@@ -4,7 +4,7 @@ import { useCurrentStaff } from '@/shared/current-staff'
 import { LoadingPage } from '@/shared/loading'
 import { RetryPage } from '@/shared/retry-message'
 import { listPayroll } from './payroll-requests'
-import { listPayrollDays, listPayrollExtras } from './report-requests'
+import { listPayrollCuts, listPayrollDays, listPayrollExtras } from './report-requests'
 
 export function useWeekPrint(payday: string) {
   const client = useClient()
@@ -12,12 +12,13 @@ export function useWeekPrint(payday: string) {
   return useQuery({
     queryKey: ['payroll', 'print', brand.id, payday],
     queryFn: async () => {
-      const [lines, days, extras] = await Promise.all([
+      const [lines, days, extras, cuts] = await Promise.all([
         listPayroll(client, brand.id, payday),
         listPayrollDays(client, brand.id, payday),
         listPayrollExtras(client, brand.id, payday),
+        listPayrollCuts(client, brand.id, payday),
       ])
-      return { lines, days, extras }
+      return { lines, days, extras, cuts }
     },
     refetchOnWindowFocus: false,
   })

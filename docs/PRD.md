@@ -215,7 +215,7 @@ Alur catat potong:
 2. Untuk setiap bahan yang terpakai, isi jumlahnya per warna. Bahan per yard boleh dalam cm, m, atau yard. Bahan per panel diisi jumlah panel.
 3. Aplikasi memilihkan lot paling lama yang masih ada sisanya. Staf tinggal tekan Simpan, atau ganti lot kalau kain yang dipotong berbeda.
 4. Kalau satu potongan memakai kain dari dua lot, yard-nya dibagi ke keduanya. **[Default]** aplikasi membagi otomatis saat lot pertama tidak cukup, staf bisa mengubah.
-5. Isi hasil potong per warna dan ukuran (midi, midi jumbo, standar, jumbo; daftar ukuran dibaca dari pengaturan brand).
+5. Isi hasil potong per warna dan ukuran (midi, midi jumbo, standar, jumbo; daftar ukuran dibaca dari pengaturan brand). Jumlah gelarannya menentukan upah tukang potong, dan boleh menyusul (`docs/keputusan/2026-12-27-upah-potong.md`).
 6. Simpan. Sisa bahan berkurang, HPP bahan potongan itu terhitung.
 7. Kalau ternyata salah catat, potongannya dibetulkan dengan alasan, juga saat kartu jahitnya sudah ada. Sisa bahan, HPP, dan stok ikut benar.
 
@@ -242,11 +242,12 @@ Komponen modal per pcs per kode model:
 | Upah jahit | Upah per pcs dari data penjahit dan kode model (4.6, 4.7) |
 | Puring dan bordir | Diisi per kode model di "Atur biaya model" (`product_model_costs`) |
 | Finishing | Total upah borongan finishing kode model itu (4.8) |
+| Upah potong | Tarif per pcs menurut jumlah gelaran × hasil potong (4.7, `cutting_wages`) |
 | Biaya tetap | Gaji, listrik, dan sewa yang dibagi rata ke tiap pcs, dari Pengaturan (`fixed_costs`) |
 | Toko | Biaya tetap per toko, ditambahkan jadi HPP masuk toko |
 
 ```
-modal per pcs = (total bahan + total alat + total upah jahit + total puring/bordir + total finishing) / pcs lolos
+modal per pcs = (total bahan + total alat + total upah potong + total upah jahit + total puring/bordir + total finishing) / pcs lolos
 rugi reject per pcs = modal per pcs − (total modal / pcs hasil potong)
 ```
 
@@ -327,6 +328,8 @@ sisa kasbon      = Σ kasbon − Σ potongan − Σ pelunasan
 Contoh (angka contoh dari surat kesepakatan): setor 80 pcs, upah Rp 2.400.000, potong kasbon Rp 200.000, dibayar Rp 2.200.000. Kasbon Rp 800.000 menjadi sisa Rp 600.000.
 
 Upah finishing memakai alur yang sama (layar, nota, potong kasbon, kas keluar), dengan rumus dari 4.8. Upahnya masuk ke gajian Sabtu dari hari dikerjakannya. Satu nota upah bisa memuat upah jahit dan upah finishing kalau orangnya sama.
+
+Upah tukang potong juga masuk gajian Sabtu: tarif per pcs menurut jumlah gelaran × semua hasil potongnya, satu baris nota per potongan (keputusan Denny, 26 Des 2026). Rinciannya di `docs/keputusan/2026-12-27-upah-potong.md`.
 
 Selesai kalau upah dan nota tiap penjahit dan pekerja finishing benar dan tes hitungan upah dan kasbon lolos.
 

@@ -138,7 +138,8 @@ it('shows where every part of the cost comes from, up to the store', async () =>
   expect(lines).toEqual([
     'KainRp 29.000Rp 290.000 dibagi 10 pcs',
     'AlatRp 48.000Rp 480.000 dibagi 10 pcs',
-    'Upah jahitRp 10.000Rp 100.000 dibagi 10 pcs',
+    'Upah potongRp 4.000Rp 40.000 dibagi 10 pcs · 2x gelaran',
+    'Upah jahitRp 6.000Rp 60.000 dibagi 10 pcs',
     'FinishingRp 3.000Rp 30.000 dibagi 10 pcs · Setrika Rp 20.000 · Lipat Rp 10.000',
     'ListrikRp 1.200Biaya tetap, sama untuk semua kode',
     'GajiRp 3.500Biaya tetap, sama untuk semua kode',

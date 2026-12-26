@@ -33,7 +33,7 @@ Alur catat potong:
 2. Untuk setiap bahan yang terpakai, isi jumlahnya per warna. Bahan per yard boleh dalam cm, m, atau yard. Bahan per panel diisi jumlah panel.
 3. Aplikasi memilihkan lot paling lama yang masih ada sisanya. Staf tinggal tekan Simpan, atau ganti lot kalau kain yang dipotong berbeda.
 4. Kalau satu potongan memakai kain dari dua lot, yard-nya dibagi ke keduanya. **[Default]** aplikasi membagi otomatis saat lot pertama tidak cukup, staf bisa mengubah.
-5. Isi hasil potong per warna dan ukuran (midi, midi jumbo, standar, jumbo; daftar ukuran dibaca dari pengaturan brand).
+5. Isi hasil potong per warna dan ukuran (midi, midi jumbo, standar, jumbo; daftar ukuran dibaca dari pengaturan brand). Jumlah gelarannya menentukan upah tukang potong, dan boleh menyusul (`docs/keputusan/2026-12-27-upah-potong.md`).
 6. Simpan. Sisa bahan berkurang, HPP bahan potongan itu terhitung.
 
 Salah catat: **Betulkan potongan** di tab Potongan mengganti tanggal, kain, dan hasilnya dengan alasan, juga saat kartu jahitnya sudah ada. Sisa kain, HPP, dan stok ikut benar. Tukang potong, kode, dan bahan utama tetap; kalau itu yang salah, potongannya dibatalkan. Rinciannya di `docs/keputusan/2026-12-26-koreksi-hasil-potong.md`.

@@ -6,8 +6,14 @@ import type { WorkerRow } from './worker-requests'
 
 const texts = messages.worker
 
-export function describeKinds({ does_sewing, does_finishing, makes_samples }: WorkerRow) {
+export function describeKinds({
+  does_cutting,
+  does_sewing,
+  does_finishing,
+  makes_samples,
+}: WorkerRow) {
   return joinFacts([
+    does_cutting && texts.kinds.cutting,
     does_sewing && texts.kinds.sewing,
     does_finishing && texts.kinds.finishing,
     makes_samples && texts.kinds.samples,

@@ -48,6 +48,8 @@ export function toCuttingInput(cut: RecordedCut): CuttingInput {
         ]),
       ),
     ),
+    spreads: String(cut.spreads ?? ''),
+    own_rate: String(cut.own_rate ?? ''),
     note: cut.note ?? '',
     reason: '',
   }

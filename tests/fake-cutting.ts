@@ -66,6 +66,12 @@ export function fakeCuttingAnswers(rows: ReturnType<typeof fakeFabric>[]) {
       ],
     ],
     'POST /rest/v1/rpc/preview_cutting': fakePreview,
+    'POST /rest/v1/rpc/find_cutting_rates': () => [
+      [
+        { spreads: 2, amount: 4000 },
+        { spreads: 3, amount: 5000 },
+      ],
+    ],
     'POST /rest/v1/rpc/record_cutting': () => ['W-001-WOL'],
     'POST /rest/v1/rpc/get_product_model': () => [[]],
   }
@@ -78,6 +84,8 @@ export const recordedCut = {
   main_fabric_id: 'wolfis',
   cut_on: '2026-12-20',
   note: 'Catatan lama' as string | null,
+  spreads: 2 as number | null,
+  own_rate: null as number | null,
   is_voided: false,
   is_uncolored: false,
   usages: [
