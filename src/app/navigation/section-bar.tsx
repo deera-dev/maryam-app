@@ -1,10 +1,11 @@
-import { Link, useLocation } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import { type StaffBrand, useCurrentStaff } from '@/shared/current-staff'
 import { messages } from '@/shared/messages'
 import { appPages, type PageId } from './app-pages'
 import { PaySideSwitch } from './pay-side-switch'
 import { bothSides, hideOtherSide } from './pay-sides'
 import { placeAt } from './sections'
+import { useShownPath } from './shown-path'
 
 const tabClasses =
   'flex min-h-11 items-center rounded-t-lg border-transparent border-b-[3px] font-semibold text-on-satin outline-none hover:border-on-satin/30 focus-visible:ring-[3px] focus-visible:ring-on-satin/70 aria-[current=page]:border-main aria-[current=page]:font-bold'
@@ -32,7 +33,7 @@ export function sectionActions(brand: StaffBrand, path: string) {
 
 export function SectionBar() {
   const { brand } = useCurrentStaff()
-  const { pathname } = useLocation()
+  const pathname = useShownPath()
   const place = placeAt(brand, pathname)
   if (!place || appPages[place.page].to !== pathname) return null
   const { section, group } = place

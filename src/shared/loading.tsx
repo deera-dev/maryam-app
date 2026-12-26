@@ -7,8 +7,9 @@ export function Loading() {
   return (
     <div
       role="status"
+      data-loading="part"
       aria-label={messages.app.loading}
-      className="fade-in animate-in fill-mode-both flex flex-col gap-4 delay-300"
+      className="fade-in animate-in fill-mode-both flex flex-col gap-4 delay-300 group-data-late/page:animate-none"
     >
       {placeholders.map((name) => (
         <div key={name} className="flex flex-col gap-2">
@@ -22,7 +23,7 @@ export function Loading() {
 
 export function LoadingPage() {
   return (
-    <section>
+    <section data-loading="page">
       <div aria-hidden>
         <ScreenHeader title={'\u00a0'} />
       </div>

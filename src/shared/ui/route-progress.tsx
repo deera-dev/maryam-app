@@ -1,9 +1,7 @@
 import { useRouterState } from '@tanstack/react-router'
 import { messages } from '@/shared/messages'
 
-export function RouteProgress() {
-  const moving = useRouterState({ select: ({ status }) => status === 'pending' })
-  if (!moving) return null
+export function ProgressLine() {
   return (
     <div
       role="progressbar"
@@ -13,4 +11,9 @@ export function RouteProgress() {
       <div className="h-full w-1/2 animate-route-progress bg-on-satin motion-reduce:w-full motion-reduce:animate-none" />
     </div>
   )
+}
+
+export function RouteProgress() {
+  const moving = useRouterState({ select: ({ status }) => status === 'pending' })
+  return moving ? <ProgressLine /> : null
 }

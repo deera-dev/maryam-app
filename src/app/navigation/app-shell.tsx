@@ -1,4 +1,4 @@
-import { Link, Outlet, useLocation } from '@tanstack/react-router'
+import { Link, useLocation } from '@tanstack/react-router'
 import { BellLink } from '@/features/notifications/bell-link'
 import { cn } from '@/shared/cn'
 import { useCurrentStaff } from '@/shared/current-staff'
@@ -6,10 +6,13 @@ import { messages } from '@/shared/messages'
 import { ActionsBesideProvider } from '@/shared/page-actions'
 import { HeaderNoteProvider } from '@/shared/screen-header'
 import { useSearchShortcut } from '../search/use-search-keys'
+import { useLoadAhead } from './load-ahead'
 import { account, home, menu, NavIcon, search } from './nav-items'
 import { SectionBar, sectionActions } from './section-bar'
 import { placeAt } from './sections'
+import { useShownPath } from './shown-path'
 import { SideMenu } from './side-menu'
+import { SteadyPage } from './steady-page'
 import { useSideMenu } from './use-side-menu'
 
 const openClasses =
@@ -22,7 +25,9 @@ export function AppShell() {
   const { pathname } = useLocation()
   const place = placeAt(brand, pathname)
   const { isFolded, fold } = useSideMenu()
+  const shownPath = useShownPath()
   useSearchShortcut()
+  useLoadAhead()
 
   return (
     <div className={cn('lg:grid lg:gap-10', isFolded ? foldedClasses : openClasses)}>
@@ -36,9 +41,9 @@ export function AppShell() {
           isFolded ? 'lg:max-w-[96rem]' : 'lg:max-w-5xl',
         )}
       >
-        <ActionsBesideProvider value={sectionActions(brand, pathname)}>
+        <ActionsBesideProvider value={sectionActions(brand, shownPath)}>
           <HeaderNoteProvider value={<SectionBar />}>
-            <Outlet />
+            <SteadyPage />
           </HeaderNoteProvider>
         </ActionsBesideProvider>
       </div>

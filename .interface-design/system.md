@@ -97,6 +97,7 @@ Patokan Denny: aplikasi ini untuk memudahkan dan mempercepat pekerjaan. Tujuh at
 - `ChoiceChips`: pilih beberapa dari sedikit pilihan, turun baris kalau tidak muat. `Tabs`: 2 sampai 4 tab pendek, tulisan bergaris bawah, sama dengan `SectionBar`.
 - `RecordHistory`: isi tab Riwayat di setiap halaman detail.
 - `LoadingPage` untuk halaman, `Loading` untuk bagian halaman, `RouteProgress` untuk pindah halaman. Semuanya baru terlihat setelah 300 milidetik.
+- `SteadyPage`: membungkus isi halaman dan menahan halaman lama selama yang baru masih menampilkan `LoadingPage`, `Loading`, atau `RowSkeleton`. Jangan memakai `fade-in` untuk isi halaman, karena layarnya jadi kosong sebentar.
 
 ## Navigasi
 - Kerangkanya `AppShell` di `src/app/navigation/`. Di bawah 1024 px: bar bawah Beranda, Cari, Menu, Akun. Mulai 1024 px: `SideMenu`, menu samping yang selalu tampil, dengan kotak Cari di atasnya. Satu tekan mengecilkannya jadi ikon (`useSideMenu`, diingat per orang di laptop itu). Waktu kecil, nama dan tautan langsungnya muncul di `FoldedLabel` saat ditunjuk atau kena fokus, dan isi halaman melebar sampai 96 rem.
