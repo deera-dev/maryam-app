@@ -19,7 +19,15 @@ Denny: "perpindahan pagenya kadang ga smooth ya? ada blank putihnya dulu".
 
 Chromium di salinan lokal, lebar HP 390 px (prosesor diperlambat 3 kali) dan laptop 1366 px. "Kosong" berarti judul atau isinya tidak terlihat.
 
-BEFORE_AFTER
+| Perangkat dan jaringan | Pindah halaman yang sempat kosong | Kosong paling lama |
+|---|---|---|
+| HP, wifi | 12 dari 27, jadi 0 dari 26 | 0,22 detik, jadi 0 |
+| HP, 4G | 12 dari 27, jadi 0 dari 26 | 0,42 detik, jadi 0 |
+| HP, internet lambat (jeda 0,5 detik) | 12 dari 27, jadi 0 dari 26 | 1,14 detik, jadi 0 (yang lama tampil bentuk halamannya) |
+| Laptop, wifi | 16 dari 19, jadi 0 dari 19 | 0,23 detik, jadi 0 |
+| Laptop, 4G | 16 dari 19, jadi 0 dari 19 | 0,55 detik, jadi 0 |
+
+Waktu sampai halaman baru siap tidak bertambah. Buka ulang aplikasi di jaringan sedang: layar polos sekitar 0,7 detik, sekarang bentuk halamannya langsung tampil.
 
 Belum dicoba di HP asli.
 
