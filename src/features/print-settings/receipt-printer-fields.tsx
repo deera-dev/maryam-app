@@ -9,15 +9,16 @@ import { ReceiptPreview } from '@/shared/print/receipt/receipt-preview'
 import {
   keepReceiptWidth,
   readReceiptWidth,
-  useReceiptPrinterReady,
 } from '@/shared/print/receipt/receipt-printer'
 import { ReceiptWidthField } from '@/shared/print/receipt/receipt-width-field'
 import { writeSampleReceipt } from '@/shared/print/receipt/sample-receipt'
 import { useReceiptPrinting } from '@/shared/print/receipt/use-receipt-printing'
+import { useThermalPrinterReady } from '@/shared/print/thermal-printer'
 import { Button } from '@/shared/ui/button'
 import { FormError } from '@/shared/ui/form-error'
-import { BluetoothReceiptField } from './bluetooth-receipt-field'
 import { ComputerReceiptField } from './computer-receipt-field'
+import { ReceiptLanguageField } from './receipt-language-field'
+import { ThermalPrinterField } from './thermal-printer-field'
 
 const texts = messages.receipt
 
@@ -27,7 +28,7 @@ export function ReceiptPrinterFields() {
   const { data: shop } = useQuery(receiptBrandQuery(client, brand))
   const [width, setWidth] = useState(readReceiptWidth)
   const [printer, setPrinter] = useState(() => directPrinter('receipt') ?? '')
-  const isConnected = useReceiptPrinterReady()
+  const isConnected = useThermalPrinterReady()
   const printing = useReceiptPrinting()
 
   return (
@@ -52,7 +53,7 @@ export function ReceiptPrinterFields() {
           onChange={(next) => setPrinter(keepPrinter('receipt', next).receipt ?? '')}
         />
       ) : null}
-      {printer ? null : <BluetoothReceiptField />}
+      {printer ? null : <ThermalPrinterField />}
       {printer || isConnected ? (
         <>
           <Button
@@ -64,8 +65,9 @@ export function ReceiptPrinterFields() {
           >
             {texts.printTest}
           </Button>
-          <p className="text-muted-foreground">{texts.testRule}</p>
           <FormError error={printing.error} />
+          <ReceiptLanguageField />
+          <p className="text-muted-foreground">{texts.testRule}</p>
         </>
       ) : null}
       <div className="flex w-full flex-col gap-3">

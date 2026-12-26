@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { messages } from '@/shared/messages'
+import { needsOtherPaper } from '@/shared/print/loaded-paper'
 import { receiptBrandQuery } from '@/shared/print/receipt/receipt-brand'
 import type { WriteReceipt } from '@/shared/print/receipt/receipt-parts'
 import { canPrintReceipts } from '@/shared/print/receipt/receipt-printer'
@@ -32,6 +33,9 @@ export function PrintReceipt({ write, page }: PrintReceiptProps) {
         {texts.print}
       </Button>
       <FormError error={printing.error} />
+      {needsOtherPaper('receipt') ? (
+        <p className="basis-full">{texts.paperFirst}</p>
+      ) : null}
     </>
   )
 }

@@ -415,7 +415,7 @@ Tutup kas harian:
 - Kasir mengetik jumlah uangnya dulu. Baru setelah itu tampil seharusnya berapa dan dari mana asalnya: penjualan tunai, uang kembali retur, dan lainnya. Owner menandai selisih yang sudah dicek.
 
 Struk:
-- Di HP Android lewat Web Bluetooth ke printer ESC/POS, dan printernya wajib mendukung Bluetooth BLE. Di laptop lewat QZ Tray, printernya cukup dipilih sekali.
+- Di HP Android lewat Bluetooth klasik (Web Serial, Chrome 138 ke atas), dan printernya cukup dipilih sekali. Printer yang hanya punya BLE tetap bisa, tapi dipilih lagi tiap aplikasi dibuka. Perintah ESC/POS dan TSPL dua-duanya didukung. Di laptop lewat QZ Tray, printernya cukup dipilih sekali.
 - Lebar 58 atau 80 mm mengikuti printer yang dibeli **[Menunggu om]**. Dua-duanya sudah bisa, dipilih per HP di Pengaturan, Printer.
 - Wajib dites di HP Android dan printer asli sebelum hari dipakai.
 
@@ -669,7 +669,7 @@ Detail di `docs/arsitektur.md`.
 | Kunci rahasia dan layanan luar | Supabase Edge Functions |
 | PDF | @react-pdf/renderer di browser |
 | Excel | write-excel-file di browser (`docs/keputusan/2026-12-26-laporan.md`) |
-| Struk | Web Bluetooth ke printer ESC/POS BLE di Chrome Android, QZ Tray di laptop |
+| Struk | Web Serial (Bluetooth klasik) atau Web Bluetooth di Chrome Android, QZ Tray di laptop |
 | Notifikasi | PWA + Web Push, dikirim Edge Function terjadwal |
 | Tes | Vitest, Playwright, tes SQL untuk RLS dan fungsi database |
 | Pemantau error | Buatan sendiri (tabel `error_logs`), UptimeRobot |

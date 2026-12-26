@@ -1,4 +1,5 @@
-import { labelSize, toDots } from './label-job'
+import { blankCanvas } from '../blank-canvas'
+import { labelSize } from './label-job'
 
 export type LabelText = { code: string; sizes: string[] }
 export type MeasureText = (text: string, size: number) => number
@@ -46,11 +47,7 @@ export function fitSizes(sizes: string[], measure: MeasureText) {
 }
 
 export function drawLabel({ code, sizes }: LabelText) {
-  const canvas = document.createElement('canvas')
-  canvas.width = labelSize.width
-  canvas.height = labelSize.height
-  const context = canvas.getContext('2d', { willReadFrequently: true })
-  if (!context) throw new Error('This browser cannot draw a label')
+  const { canvas, context, read } = blankCanvas(labelSize.width, labelSize.height)
   const setFont = (size: number) => {
     context.font = `bold ${size}px Arial, Helvetica, Roboto, sans-serif`
   }
@@ -67,9 +64,6 @@ export function drawLabel({ code, sizes }: LabelText) {
     })
   }
 
-  context.fillStyle = '#ffffff'
-  context.fillRect(0, 0, labelSize.width, labelSize.height)
-  context.fillStyle = '#000000'
   context.textAlign = 'center'
   context.textBaseline = 'middle'
 
@@ -84,6 +78,6 @@ export function drawLabel({ code, sizes }: LabelText) {
   write(fitCode(code, codeHeight, measure), margin + codeHeight / 2)
   return {
     picture: canvas.toDataURL('image/png'),
-    dots: toDots(context.getImageData(0, 0, labelSize.width, labelSize.height).data),
+    dots: read(),
   }
 }

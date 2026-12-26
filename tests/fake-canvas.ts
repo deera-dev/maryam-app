@@ -2,6 +2,8 @@ import { vi } from 'vitest'
 
 export function fakeCanvas() {
   const drawing = {
+    save: vi.fn(),
+    restore: vi.fn(),
     fill: vi.fn(),
     scale: vi.fn(),
     fillRect: vi.fn(),

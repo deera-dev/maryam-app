@@ -104,4 +104,11 @@ test('a cashier picks the receipt printer of the laptop once', async ({
   await expect(page.getByText('Struk dikirim ke printer')).toBeVisible()
   const receipt = Buffer.from(jobs[0]?.data[0]?.data ?? '', 'base64')
   expect(receipt.toString('latin1')).toMatch(/CONTOH[\s\S]*Total +Rp 400\.000/)
+
+  await page.getByText('Cara 2', { exact: true }).click()
+  await page.getByRole('button', { name: 'Cetak contoh struk' }).click()
+  await expect.poll(() => jobs.length).toBe(2)
+  const drawn = Buffer.from(jobs[1]?.data[0]?.data ?? '', 'base64')
+  expect(drawn.toString('latin1')).toMatch(/^SIZE 78 mm,\d+ mm[\s\S]*PRINT 1,1\r\n$/)
+  expect(drawn.length).toBeGreaterThan(5_000)
 })

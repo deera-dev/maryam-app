@@ -9,7 +9,7 @@
 - Lembarannya dijadikan PDF seukuran kertas (`src/shared/print/sheet-pdf.ts`). Lembar mendatar diputar ke kertas tegak. THP dibuat hitam putih 180 dpi, sesuai printer dot matrix. Ukuran dan caranya sama dengan Doubleco, yang sudah dipakai di printer aslinya.
 - **Struk kasir** memakai jalan yang sama. Printernya dipilih di bagian Printer struk, hanya tampil di komputer, dan perintahnya ESC/POS.
 - **Geser cetakan** (`/print/shift`, dari halaman Printer) disimpan per brand dan per kertas di `print_offsets` (kartu jahit, kartu WO, THP), jadi berlaku untuk semua orang. Paling jauh 20 mm, setengah milimeter per ketukan.
-- **Label 40 × 30 mm** berisi kode model dan ukurannya, dari halaman kartu WO dan halaman model di Jahit. Lewat kabel kalau printernya sudah dipilih, selain itu lewat Bluetooth (Chrome atau Edge di Android dan komputer, tidak bisa di iPhone). Perintah printernya TSPL.
+- **Label 40 × 30 mm** berisi kode model dan ukurannya, dari halaman kartu WO dan halaman model di Jahit. Lewat kabel kalau printernya sudah dipilih, selain itu lewat printer Bluetooth yang sama dengan struk (Chrome atau Edge di Android dan komputer, tidak bisa di iPhone). Perintah printernya TSPL.
 
 ## Pilihan awal [Default]
 
