@@ -29,6 +29,9 @@ function openDocument({ record_kind, record_id }: ReportRow): ReportLink | null 
   if (record_kind === 'sales_order') {
     return { to: '/orders/$orderId', params: { orderId: record_id } }
   }
+  if (record_kind === 'order_return') {
+    return { to: '/orders/returns/$returnId', params: { returnId: record_id } }
+  }
   if (record_kind === 'sales_return') {
     return { to: '/sales/returns/$returnId', params: { returnId: record_id } }
   }

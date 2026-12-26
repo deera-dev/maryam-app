@@ -2,6 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import { openCustomers } from '../../../tests/fake-customers'
 import { namesShown } from '../../../tests/fake-masters'
+import { tableShown } from '../../../tests/table-shown'
 
 it('lists everyone who bought, wherever they did', async () => {
   const { server, user } = openCustomers('/customers', 'finance')
@@ -20,6 +21,28 @@ it('lists everyone who bought, wherever they did', async () => {
       only_unpaid: true,
     }),
   )
+})
+
+it('compares buyers in a table', async () => {
+  const { user } = openCustomers('/customers')
+  await user.click(await screen.findByRole('button', { name: 'Tabel' }))
+  const { headings, rows } = await tableShown('Pembeli')
+  expect(headings).toEqual([
+    'Pembeli',
+    'Nomor HP',
+    'Terakhir belanja',
+    'Berapa kali belanja',
+    'Total belanja (Rp)',
+    'Belum dibayar (Rp)',
+  ])
+  expect(rows[0]?.cells).toEqual([
+    '0812 0000 1111',
+    '25 Des 2026',
+    '3',
+    '750.000',
+    '120.000',
+  ])
+  await user.click(await screen.findByRole('button', { name: 'Daftar' }))
 })
 
 it('keeps the list away from cashiers', async () => {

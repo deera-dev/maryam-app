@@ -1,5 +1,5 @@
 create type public.customer_channel as enum ('reseller', 'online', 'store');
-create type public.customer_purchase_kind as enum ('order', 'sale', 'return');
+create type public.customer_purchase_kind as enum ('order', 'sale', 'order_return', 'sale_return');
 create type public.customer_sort as enum ('last_bought', 'name', 'total', 'unpaid', 'newest');
 create type public.customer_purchase_sort as enum ('newest', 'oldest', 'total');
 
@@ -102,8 +102,11 @@ create view private.customer_purchases as
     orders.ordered_on as happened_on,
     orders.created_at,
     totals.quantity as pieces,
-    totals.total_price as amount,
-    case when orders.sent_at is null then 0 else totals.total_price - orders.shipping_fee end as bought,
+    totals.total_price + totals.returned_price as amount,
+    case
+      when orders.sent_at is null then 0
+      else totals.total_price + totals.returned_price - orders.shipping_fee
+    end as bought,
     totals.total_price - totals.paid as unpaid,
     private.sales_order_status(orders) as order_status,
     orders.voided_at
@@ -120,7 +123,7 @@ create view private.customer_purchases as
   join public.customers as entries on entries.id = sales.customer_id
   union all
   select
-    returned.id, returned.brand_id, coalesce(entries.merged_into_id, entries.id), 'return', 'store',
+    returned.id, returned.brand_id, coalesce(entries.merged_into_id, entries.id), 'sale_return', 'store',
     returned.document_number, returned.location_id,
     (returned.created_at at time zone 'Asia/Jakarta')::date, returned.created_at,
     (
@@ -130,7 +133,21 @@ create view private.customer_purchases as
     -returned.total, -returned.total, 0, null, returned.voided_at
   from public.sales_returns as returned
   join public.sales on sales.id = returned.sale_id
-  join public.customers as entries on entries.id = sales.customer_id;
+  join public.customers as entries on entries.id = sales.customer_id
+  union all
+  select
+    returned.id, returned.brand_id, coalesce(entries.merged_into_id, entries.id), 'order_return',
+    (case orders.kind when 'regional' then 'reseller' else 'online' end)::public.customer_channel,
+    returned.document_number, returned.location_id,
+    (returned.created_at at time zone 'Asia/Jakarta')::date, returned.created_at,
+    (
+      select -sum(lines.quantity)::integer from public.order_return_items as lines
+      where lines.order_return_id = returned.id
+    ),
+    -returned.total, -returned.total, 0, null, returned.voided_at
+  from public.order_returns as returned
+  join public.sales_orders as orders on orders.id = returned.sales_order_id
+  join public.customers as entries on entries.id = orders.customer_id;
 
 create function private.customer_with_phone(brand_id uuid, phone text) returns uuid
 language sql stable set search_path = ''
@@ -348,10 +365,10 @@ begin
   with bought as (
     select
       purchases.customer_id,
-      count(*) filter (where purchases.kind <> 'return')::integer as purchases,
+      count(*) filter (where purchases.kind in ('order', 'sale'))::integer as purchases,
       sum(purchases.bought)::bigint as total,
       sum(purchases.unpaid)::bigint as unpaid,
-      max(purchases.happened_on) filter (where purchases.kind <> 'return') as last_bought_on,
+      max(purchases.happened_on) filter (where purchases.kind in ('order', 'sale')) as last_bought_on,
       array_agg(distinct purchases.channel) as channels
     from private.customer_purchases as purchases
     where purchases.brand_id = list_customers.brand_id and purchases.voided_at is null
@@ -551,12 +568,12 @@ begin
   from private.customer_people as people
   cross join lateral (
     select
-      (count(*) filter (where purchases.kind <> 'return'))::integer as purchases,
+      (count(*) filter (where purchases.kind in ('order', 'sale')))::integer as purchases,
       coalesce(sum(purchases.bought), 0)::bigint as total,
       coalesce(sum(purchases.unpaid), 0)::bigint as unpaid,
-      coalesce(-sum(purchases.amount) filter (where purchases.kind = 'return'), 0)::bigint as returned,
-      min(purchases.happened_on) filter (where purchases.kind <> 'return') as first_bought_on,
-      max(purchases.happened_on) filter (where purchases.kind <> 'return') as last_bought_on
+      coalesce(-sum(purchases.amount) filter (where purchases.kind in ('order_return', 'sale_return')), 0)::bigint as returned,
+      min(purchases.happened_on) filter (where purchases.kind in ('order', 'sale')) as first_bought_on,
+      max(purchases.happened_on) filter (where purchases.kind in ('order', 'sale')) as last_bought_on
     from private.customer_purchases as purchases
     where purchases.customer_id = people.id and purchases.voided_at is null
   ) as bought
@@ -639,6 +656,11 @@ begin
                 select from public.sales_return_items as back
                 join public.sale_items as lines on lines.id = back.sale_item_id
                 where back.sales_return_id = purchases.id and lines.product_item_id = items.id
+              )
+              or exists (
+                select from public.order_return_items as back
+                join public.sales_order_items as lines on lines.id = back.sales_order_item_id
+                where back.order_return_id = purchases.id and lines.product_item_id = items.id
               )
             )
         )

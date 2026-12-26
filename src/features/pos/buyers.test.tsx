@@ -14,7 +14,7 @@ async function addSet(user: UserEvent) {
   await user.click(sheet.getByRole('button', { name: 'Masukkan' }))
 }
 
-const buyer = () => screen.findByLabelText('Nama atau nomor HP pembeli, boleh kosong')
+const buyer = () => screen.findByLabelText('Nama atau nomor HP pembeli')
 
 it('picks a known buyer without showing the whole number', async () => {
   const { server, user } = openSales('/sales/new')

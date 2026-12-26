@@ -48,7 +48,7 @@ export function OnlineBuyerFields({ form }: { form: OrderFormState }) {
       )}
       <FormField
         label={texts.phone}
-        hint={isPicked ? messages.customer.kept : messages.customer.phoneHint}
+        hint={isPicked ? undefined : messages.customer.phoneHint}
         type="tel"
         autoComplete="off"
         error={errors.phone?.message}

@@ -4,7 +4,13 @@ import { messages } from '@/shared/messages'
 const texts = messages.sale
 
 type GoodsListProps = {
-  goods: { id: number; name: string; worth: number; amount: string; facts: string[] }[]
+  goods: {
+    id: string | number
+    name: string
+    worth: number
+    amount: string
+    facts: string[]
+  }[]
 }
 
 export function GoodsList({ goods }: GoodsListProps) {

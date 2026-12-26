@@ -3,10 +3,11 @@ begin;
 \ir fixtures/fabric_stock.psql
 \ir fixtures/finished_goods.psql
 \ir fixtures/store_sales.psql
-select plan(74);
+select plan(76);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
-  (tests.id('brand', 'a'), 'delivery_note', 'SJ'), (tests.id('brand', 'a'), 'sales_order', 'PS');
+  (tests.id('brand', 'a'), 'delivery_note', 'SJ'), (tests.id('brand', 'a'), 'sales_order', 'PS'),
+  (tests.id('brand', 'a'), 'order_return', 'RP');
 
 create function tests.order_for(
   name text, customer text default null, phone text default null, address text default null, picked uuid default null,
@@ -175,11 +176,11 @@ select results_eq(
 );
 select results_eq(
   $$ select kind::text, sum(amount)::bigint, count(*) from public.list_customer_purchases(tests.person('Ani')) group by 1 order by 1 $$,
-  $$ values ('order', 310000::bigint, 3::bigint), ('return', -100000::bigint, 1::bigint), ('sale', 200000::bigint, 2::bigint) $$,
+  $$ values ('order', 310000::bigint, 3::bigint), ('sale', 200000::bigint, 2::bigint), ('sale_return', -100000::bigint, 1::bigint) $$,
   'each with its document'
 );
 select is(
-  (select count(*) from public.list_customer_purchases(tests.person('Ani'), 'w-001', '{return}')), 1::bigint, 'found by code and kind'
+  (select count(*) from public.list_customer_purchases(tests.person('Ani'), 'w-001', '{sale_return}')), 1::bigint, 'found by code and kind'
 );
 select is(
   (select count(*) from public.list_customer_purchases(tests.person('Ani'), only_unpaid => true)), 3::bigint, 'or by what is not paid'
@@ -236,6 +237,24 @@ select is(
 select results_eq(
   $$ select distinct source_table from public.list_record_history('customers', tests.person('Dewi Sari')) $$,
   $$ values ('customers') $$, 'every change is in the history'
+);
+select tests.order_for('returned', 'Gina', '0812 6666 0001', shipping_fee => 5000);
+select public.send_sales_order(tests.id('order', 'returned'));
+select public.record_order_return(
+  order_return_id => tests.id('return', 'gina'), sales_order_id => tests.id('order', 'returned'),
+  location_id => tests.id('location', 'a'), reason => 'Too small',
+  items => (
+    select jsonb_agg(jsonb_build_object('sales_order_item_id', id, 'quantity', quantity))
+    from public.sales_order_items where sales_order_id = tests.id('order', 'returned')
+  )
+);
+select results_eq(
+  $$ select total, unpaid, returned from public.get_customer(tests.person('Gina')) $$,
+  $$ values (0::bigint, 5000::bigint, 100000::bigint) $$, 'goods of an order that came back count off too'
+);
+select results_eq(
+  $$ select kind::text, amount, pieces from public.list_customer_purchases(tests.person('Gina'), 'w-001', sort => 'total') $$,
+  $$ values ('order', 105000::bigint, 1), ('order_return', -100000::bigint, -1) $$, 'next to the order as it was'
 );
 
 select tests.sign_in_as('finance_a_b');

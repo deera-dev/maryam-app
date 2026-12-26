@@ -65,6 +65,8 @@ insert into public.sales_orders (id, brand_id, kind, document_number, reseller_i
   (tests.id('sales_order', 'a'), tests.id('brand', 'a'), 'regional', 'PS-SAMPLE', tests.id('reseller', 'a'), 'Sample reseller', tests.id('location', 'warehouse'), tests.today());
 insert into public.sales (id, brand_id, location_id, document_number, payment_method, cash_account_id, subtotal) values
   (tests.id('sale', 'a'), tests.id('brand', 'a'), tests.id('location', 'a'), 'ST-SAMPLE', 'cash', tests.id('cash', 'a'), 1000);
+insert into public.order_returns (id, brand_id, sales_order_id, location_id, document_number, total, reason) values
+  (tests.id('order_return', 'a'), tests.id('brand', 'a'), tests.id('sales_order', 'a'), tests.id('location', 'warehouse'), 'RP-SAMPLE', 1, 'Sample');
 insert into public.sales_returns (id, brand_id, sale_id, location_id, document_number, refund_method, cash_account_id, total) values
   (tests.id('return', 'a'), tests.id('brand', 'a'), tests.id('sale', 'a'), tests.id('location', 'a'), 'RT-SAMPLE', 'cash', tests.id('cash', 'a'), 1000);
 insert into public.cash_closings (id, brand_id, location_id, cash_account_id, document_number, recorded_amount, counted_amount) values
@@ -112,14 +114,14 @@ select tests.sign_in_as('cashier_a');
 select is(tests.kinds(), '{product,delivery_note,finishing_batch,stock_count,stock_opening}', 'a cashier finds products and stock papers');
 select tests.sign_in_as('sender');
 select is(
-  tests.kinds(), '{product,sales_order,reseller,delivery_note,finishing_batch,stock_count,stock_opening,customer}', 'distribution also finds orders and resellers'
+  tests.kinds(), '{product,sales_order,reseller,delivery_note,finishing_batch,stock_count,stock_opening,order_return,customer}', 'distribution also finds orders and resellers'
 );
 select tests.sign_in_as('finishing');
 select is(tests.kinds(), '{product,delivery_note,finishing_batch,stock_count,stock_opening}', 'and finishing');
 select tests.sign_in_as('finance_a_b');
 select is(
   tests.kinds(),
-  '{product,model_to_sew,sewing_card,worker,cash_advance,wage_payment,fabric,fabric_purchase,supply,supply_purchase,supplier,sales_order,reseller,delivery_note,finishing_batch,stock_count,stock_opening,staff_salary,salary_payment,sale,sales_return,cash_closing,cash_entry,payable_payment,cash_category,customer}',
+  '{product,model_to_sew,sewing_card,worker,cash_advance,wage_payment,fabric,fabric_purchase,supply,supply_purchase,supplier,sales_order,reseller,delivery_note,finishing_batch,stock_count,stock_opening,staff_salary,salary_payment,sale,sales_return,cash_closing,cash_entry,payable_payment,cash_category,order_return,customer}',
   'finance allowed to see salaries finds everything but the settings and the staff'
 );
 select tests.sign_in_as('admin_a');

@@ -4,16 +4,17 @@ import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
 import { formatNumber, formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { Facts } from '@/shared/records/facts'
+import { OpenedDocument } from '@/shared/records/opened-document'
 import { RecordStamps } from '@/shared/records/record-stamps'
 import { BackLink, RoleOnly } from '@/shared/records/role-only'
 import { VoidRecord } from '@/shared/records/void-record'
+import { GoodsList } from '@/shared/sale-goods/goods-list'
 import { formatPieces } from '@/shared/stock/stock-lines'
 import { Button } from '@/shared/ui/button'
 import { StatusBadge } from '@/shared/ui/status-badge'
 import { TotalPanel } from '@/shared/ui/total-panel'
-import { GoodsList } from './goods-list'
-import { OpenedDocument } from './opened-document'
 import { getReturn, type SalesReturn, voidReturn } from './return-requests'
+import { saleHistory } from './sale-history'
 import { saleReaders, saleStaff } from './sale-roles'
 
 const texts = messages.salesReturn
@@ -25,6 +26,8 @@ export function ReturnPage() {
     <RoleOnly title={texts.title} roles={saleReaders}>
       <OpenedDocument
         table="sales_returns"
+        group="sales"
+        tables={saleHistory}
         recordId={returnId}
         load={() => getReturn(client, returnId)}
         back={<BackLink to="/sales/returns">{texts.title}</BackLink>}

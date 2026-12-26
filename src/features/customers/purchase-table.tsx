@@ -27,6 +27,9 @@ export function purchasePage(
   seesSales: boolean,
 ): RowPage | null {
   if (kind === 'order') return { to: '/orders/$orderId', params: { orderId: id } }
+  if (kind === 'order_return') {
+    return { to: '/orders/returns/$returnId', params: { returnId: id } }
+  }
   if (!seesSales) return null
   return kind === 'sale'
     ? { to: '/sales/$saleId', params: { saleId: id } }

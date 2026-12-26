@@ -11,6 +11,7 @@ Dipakai: gudang dan admin order. Minggu 6.
 - Surat jalan dicetak dari halaman cetak. Simpan sebagai PDF lewat jendela cetak HP atau komputer.
 - Pesanan wilayah (reseller) dan online, dengan status Baru, Dikemas, Dikirim, Diterima. Pesanan bisa per seri atau satuan, sama seperti kasir.
 - **[Default]** Pembayaran pesanan dicatat sebagai kas masuk saat dibayar, boleh beberapa kali. Stok berkurang saat pesanan dikirim.
+- **[Default]** Pesanan yang sudah dikirim bisa diretur sebagian dengan alasan: stok kembali, tagihan turun, dan lebih bayar dikembalikan atau disimpan. Reseller bisa diberi batas utang; pesanan yang melewatinya baru bisa dikirim setelah diizinkan owner atau admin.
 - **[Default]** Kalau toko menerima jumlah berbeda dengan surat jalan, selisih dicatat dengan alasan dan muncul di Menunggu admin. Admin memilih barangnya ternyata masih di pengirim (stok pengirim dibetulkan) atau memang tidak ada.
 
 Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, siapa, kapan, alasan, pemberi izin) dan tampil di tab Riwayat halaman detail (PRD 4.17).
@@ -18,10 +19,11 @@ Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, si
 Daftar (cari, filter, urutkan; aturan Denny 24 Des 2026, semua berjalan di database):
 - **Surat jalan:** cari nomor surat jalan, kode model. Filter dari lokasi, ke lokasi, status (dikirim, diterima, selisih), tanggal. Urutkan terbaru.
 - **Pesanan:** cari nomor pesanan, nama pemesan, kode model. Filter jenis (wilayah, online), status (Baru, Dikemas, Dikirim, Diterima, batal), sudah dibayar atau belum, tanggal. Urutkan terbaru, terlama, total, nama.
+- **Retur pesanan:** cari nomor retur, nomor pesanan, nama pemesan, kode model. Filter jenis, lokasi, status, tanggal. Urutkan terbaru, terlama, total.
 - **Reseller:** cari nama, wilayah, nomor HP. Filter wilayah, status, belum lunas. Urutkan nama, terbaru, belum dibayar terbanyak.
 
 Periode: kode model tampil dengan label periode kecil (misal "27") di dokumen cetak. Kalau kode punya stok di dua periode, staf memilih periodenya dengan satu tekan (PRD 4.4).
 
-Rinciannya di `docs/keputusan/2026-12-25-kirim-dan-terima.md` dan `docs/keputusan/2026-12-26-pesanan.md`.
+Rinciannya di `docs/keputusan/2026-12-25-kirim-dan-terima.md` `docs/keputusan/2026-12-26-pesanan.md`, dan `docs/keputusan/2026-12-26-retur-pesanan-dan-batas-utang.md`.
 
 Selesai kalau stok gudang dan toko ikut berubah dengan benar dan surat jalan PDF keluar.

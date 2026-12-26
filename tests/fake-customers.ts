@@ -26,7 +26,7 @@ const purchase = (id: string, kind: string, amount: number) => ({
     { order: 'PS-2612-0001', sale: 'ST-2612-0001' }[kind] ?? 'RT-2612-0001',
   location_name: 'Toko 1',
   happened_on: '2026-12-25',
-  pieces: kind === 'return' ? -1 : 2,
+  pieces: kind === 'sale_return' ? -1 : 2,
   amount,
   unpaid: kind === 'order' ? 120_000 : 0,
   order_status: kind === 'order' ? 'sent' : null,
@@ -70,7 +70,7 @@ export function openCustomers(path: string, role: StaffRole = 'admin') {
       [
         purchase('order', 'order', 520_000),
         purchase('sale', 'sale', 330_000),
-        purchase('return', 'return', -100_000),
+        purchase('return', 'sale_return', -100_000),
       ],
     ],
     'POST /rest/v1/rpc/save_customer': () => [null, 204],

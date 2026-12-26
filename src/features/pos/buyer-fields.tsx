@@ -37,6 +37,7 @@ export function BuyerFields({ form }: BuyerFieldsProps) {
     <>
       <FormField
         label={phone === '' ? texts.customer : texts.customerShort}
+        hint={phone === '' ? messages.order.optional : undefined}
         autoComplete="off"
         maxLength={100}
         error={errors.customer_name?.message}

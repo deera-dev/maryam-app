@@ -1,7 +1,7 @@
 import { formatNumber, formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
+import { GoodsList } from '@/shared/sale-goods/goods-list'
 import { formatPieces } from '@/shared/stock/stock-lines'
-import { GoodsList } from './goods-list'
 import type { SaleLine } from './sale-requests'
 
 const texts = messages.sale
