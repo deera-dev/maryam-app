@@ -691,6 +691,8 @@ export const messages = {
     developer: 'Developer',
     noRole: 'Belum ada peran di sini',
     signedUp: 'Daftar {date}',
+    signedUpOn: 'Tanggal daftar',
+    username: 'Nama pengguna',
     notFound: 'Staf ini tidak ada',
     access: 'Akses',
     roles: 'Peran',

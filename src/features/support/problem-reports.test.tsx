@@ -1,8 +1,11 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { fakeDrafts } from '../../../tests/fake-drafts'
 import { fakeSupabase, openApp, sampleBrand } from '../../../tests/fake-supabase'
+import { showCards } from '../../../tests/show-cards'
 import type { ProblemReport } from './report-requests'
+
+beforeEach(showCards)
 
 const sent: ProblemReport = {
   id: 'sent',

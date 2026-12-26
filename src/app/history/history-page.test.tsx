@@ -1,6 +1,9 @@
 import { screen, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { openHistory, savedEntry, savedOnce } from '../../../tests/fake-history'
+import { showCards } from '../../../tests/show-cards'
+
+beforeEach(showCards)
 
 const list = () => screen.findByRole('list', { name: 'Riwayat' })
 

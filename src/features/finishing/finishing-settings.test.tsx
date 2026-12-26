@@ -1,8 +1,11 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { today } from '@/shared/format'
 import { openFinishing } from '../../../tests/fake-finishing'
 import { namesShown } from '../../../tests/fake-masters'
+import { showCards } from '../../../tests/show-cards'
+
+beforeEach(showCards)
 
 it('lists the jobs with their wage and adds one', async () => {
   const { server, user } = openFinishing('/settings/finishing-tasks', 'admin')

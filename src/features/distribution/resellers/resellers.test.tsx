@@ -1,7 +1,10 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { namesShown } from '../../../../tests/fake-masters'
 import { openOrders } from '../../../../tests/fake-orders'
+import { showCards } from '../../../../tests/show-cards'
+
+beforeEach(showCards)
 
 it('finds resellers by region and by what they still owe', async () => {
   const { server, user } = openOrders('/resellers', 'finance')

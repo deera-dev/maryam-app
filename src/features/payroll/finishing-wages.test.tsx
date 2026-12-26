@@ -1,7 +1,10 @@
 import { screen } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { namesShown } from '../../../tests/fake-masters'
 import { openPayroll } from '../../../tests/fake-payroll'
+import { showCards } from '../../../tests/show-cards'
+
+beforeEach(showCards)
 
 it('adds finishing work to the week of a worker', async () => {
   const { state, user } = openPayroll('/')

@@ -121,9 +121,9 @@ it('shows an owner who the developer is, without a way to change it', async () =
   })
   fakeStaffScreen([developer], [], true)
   const user = openApp('/staff')
-  const row = await screen.findByRole('link', { name: /Developer/ })
+  const row = await screen.findByRole('row', { name: /Developer/ })
   expect(row).not.toHaveTextContent('Owner')
-  await user.click(row)
+  await user.click(within(row).getByRole('link'))
   expect(
     await screen.findByText('Akses developer tidak bisa diubah dari aplikasi.'),
   ).toBeVisible()

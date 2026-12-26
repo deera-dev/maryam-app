@@ -1,10 +1,13 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import type { StaffRole } from '@/shared/current-staff'
 import { choiceAnswers } from '../../../tests/fake-choices'
 import { fakeMasters, namesShown } from '../../../tests/fake-masters'
 import { openApp } from '../../../tests/fake-supabase'
+import { showCards } from '../../../tests/show-cards'
 import { tableShown } from '../../../tests/table-shown'
+
+beforeEach(showCards)
 
 const thread = () => ({
   id: 'white',
@@ -65,7 +68,7 @@ it('lists supplies with a warning when they run low', async () => {
 })
 
 it('compares supplies and their purchases in a table', async () => {
-  localStorage.setItem('maryam-list-view:rina', 'table')
+  localStorage.clear()
   const { user } = open('/supplies')
   const supplies = await tableShown('Alat')
   expect(supplies.rows[0]?.name).toContain('Menipis')

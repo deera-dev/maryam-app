@@ -1,8 +1,11 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { afterEach, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { today } from '@/shared/format'
 import { namesShown } from '../../../tests/fake-masters'
 import { openWorkOrders } from '../../../tests/fake-work-orders'
+import { showCards } from '../../../tests/show-cards'
+
+beforeEach(showCards)
 
 afterEach(() => vi.restoreAllMocks())
 

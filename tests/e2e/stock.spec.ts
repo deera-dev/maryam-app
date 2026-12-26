@@ -28,7 +28,7 @@ test('an admin records opening stock, reads it per set, then takes it back', asy
   await expect(page.getByText('8 pcs')).toBeVisible()
   await expectToFit(page, testInfo, 'opening-stock-new')
   await page.getByRole('button', { name: 'Simpan' }).click()
-  const openings = page.getByRole('list', { name: 'Stok awal' })
+  const openings = page.getByRole('table', { name: 'Stok awal' })
   await openings.getByRole('link', { name: /W-001-WLF/ }).click()
   await expect(page.getByRole('heading', { name: 'W-001-WLF' })).toBeVisible()
   await expectToFit(page, testInfo, 'opening-stock')
@@ -50,7 +50,7 @@ test('an admin records opening stock, reads it per set, then takes it back', asy
   await sheet.getByRole('button', { name: 'Batalkan stok awal' }).click()
   await expect(page.getByText(/Alasan: Salah lokasi/)).toBeVisible()
   await page.goto('/stock/movements')
-  await expect(page.getByText(/Stok awal dibatalkan/)).toBeVisible()
+  await expect(page.getByRole('row', { name: /Stok awal dibatalkan/ })).toBeVisible()
   await expectToFit(page, testInfo, 'stock-movements')
 })
 
@@ -83,8 +83,8 @@ test('an admin pastes what a store has, old codes included', async ({
   await expectToFit(page, testInfo, 'opening-stock-old-code')
   await page.getByRole('button', { name: 'Simpan' }).click()
 
-  const openings = page.getByRole('list', { name: 'Stok awal' })
-  await expect(openings.getByRole('listitem')).toHaveCount(2)
+  const openings = page.getByRole('table', { name: 'Stok awal' })
+  await expect(openings.locator('tbody tr')).toHaveCount(2)
   await openings.getByRole('link', { name: /W-124-WLF/ }).click()
   await expect(page.getByText('Jumbo 2')).toBeVisible()
 })

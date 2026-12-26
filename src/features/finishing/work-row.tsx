@@ -70,6 +70,12 @@ export const workTable: ListTable<FinishingWork, WorkSort> = {
       text: ({ recorded_by_name }) => recorded_by_name,
     },
     {
+      id: 'slip',
+      label: messages.settings.documentNames.payment_slip,
+      text: ({ slip_number }) => slip_number,
+    },
+    { id: 'note', label: messages.purchase.noteShort, text: ({ note }) => note },
+    {
       id: 'void-reason',
       label: messages.payAdjustment.voidReason,
       text: ({ void_reason }) => void_reason,

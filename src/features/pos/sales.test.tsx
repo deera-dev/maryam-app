@@ -1,8 +1,11 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { namesShown } from '../../../tests/fake-masters'
 import { openSales } from '../../../tests/fake-sales'
+import { showCards } from '../../../tests/show-cards'
 import { tableShown } from '../../../tests/table-shown'
+
+beforeEach(showCards)
 
 it('lists sales, and filters them by day, way of paying and state', async () => {
   const { server, user } = openSales('/sales', {

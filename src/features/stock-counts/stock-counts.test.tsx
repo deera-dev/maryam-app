@@ -1,7 +1,10 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { namesShown } from '../../../tests/fake-masters'
 import { openCounts } from '../../../tests/fake-stock-counts'
+import { showCards } from '../../../tests/show-cards'
+
+beforeEach(showCards)
 
 it('lists counts, and a cashier starts one in their own store', async () => {
   const { server, user } = openCounts('/stock/counts', 'cashier')

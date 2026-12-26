@@ -1,8 +1,11 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { today } from '@/shared/format'
 import { fakeMasters, namesShown } from '../../../tests/fake-masters'
 import { openApp } from '../../../tests/fake-supabase'
+import { showCards } from '../../../tests/show-cards'
+
+beforeEach(showCards)
 
 const supply = (id: string, name: string, unit: string) => ({
   id,

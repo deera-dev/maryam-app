@@ -1,9 +1,12 @@
 import { screen, waitFor } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { watchDownloads } from '../../../tests/downloaded-file'
 import { openCosts } from '../../../tests/fake-costs'
 import { namesShown } from '../../../tests/fake-masters'
+import { showCards } from '../../../tests/show-cards'
 import { tableShown } from '../../../tests/table-shown'
+
+beforeEach(showCards)
 
 it('lists the cost of every model', async () => {
   const { server, user } = openCosts('/products/costs')
@@ -28,7 +31,7 @@ it('lists the cost of every model', async () => {
 })
 
 it('compares every part of the cost in a table', async () => {
-  localStorage.setItem('maryam-list-view:rina', 'table')
+  localStorage.clear()
   openCosts('/products/costs')
   const { headings, rows } = await tableShown('HPP')
   expect(headings).toEqual([

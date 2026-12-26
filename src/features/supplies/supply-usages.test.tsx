@@ -1,9 +1,12 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { choiceAnswers } from '../../../tests/fake-choices'
 import { fakeMasters, namesShown } from '../../../tests/fake-masters'
 import { openApp } from '../../../tests/fake-supabase'
+import { showCards } from '../../../tests/show-cards'
 import { tableShown } from '../../../tests/table-shown'
+
+beforeEach(showCards)
 
 it('keeps what is left, bought and used one tap apart', async () => {
   const server = fakeMasters('supplies', [])

@@ -1,7 +1,10 @@
 import { screen, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { modelId, openReport, placeId, reportRow } from '../../../tests/fake-report'
+import { showCards } from '../../../tests/show-cards'
 import { tableShown } from '../../../tests/table-shown'
+
+beforeEach(showCards)
 
 const stockRows = async () =>
   within(
@@ -31,7 +34,7 @@ const profit = {
 }
 
 it('shows what is left after costs and expenses, down to one model', async () => {
-  localStorage.setItem('maryam-list-view:rina', 'table')
+  localStorage.clear()
   const { user } = openReport('/reports/profit', profit)
   const { headings, rows: months } = await tableShown('Laporan laba')
   expect(headings.at(-1)).toBe('Laba bersih (Rp)')

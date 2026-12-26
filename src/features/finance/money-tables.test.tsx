@@ -38,7 +38,6 @@ const lists: [string, () => unknown, Record<string, string>][] = [
 ]
 
 it.each(lists)('compares money in a table: %s', async (name, open, shown) => {
-  localStorage.setItem('maryam-list-view:rina', 'table')
   open()
   const { headings, rows } = await tableShown(name)
   const cells = rows[0]?.cells ?? []

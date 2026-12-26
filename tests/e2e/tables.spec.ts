@@ -83,11 +83,6 @@ test('lists turn into tables that fit every screen', async ({
   allow(subdomain, 'view_cost')
 
   await page.goto('/fabrics')
-  await expect(
-    page.getByRole('list', { name: 'Bahan' }).getByRole('listitem'),
-  ).toHaveCount(4)
-  await expectToFit(page, testInfo, 'fabrics-cards')
-  await page.getByRole('button', { name: 'Tabel' }).click()
   const fabrics = page.getByRole('table', { name: 'Bahan' })
   await expect(fabrics.getByRole('row')).toHaveCount(5)
   await expect(
@@ -153,8 +148,6 @@ test('the other lists fit as a table too', async ({ page }, testInfo) => {
   addPassedPieces(subdomain)
   await signInAsAdmin(page, subdomain)
   allow(subdomain, 'view_cost')
-  await page.goto('/workers')
-  await page.getByRole('button', { name: 'Tabel' }).click()
   for (const [path, name, picture] of otherLists) {
     await page.goto(path)
     await expect(page.getByRole('table', { name })).toBeVisible()

@@ -1,6 +1,9 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { openSalaries } from '../../../tests/fake-salaries'
+import { showCards } from '../../../tests/show-cards'
+
+beforeEach(showCards)
 
 it('records an advance for a staff member', async () => {
   const { server, user } = openSalaries('/staff-advances')

@@ -1,8 +1,11 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { openSalaries, salaryMonth } from '../../../tests/fake-salaries'
+import { showCards } from '../../../tests/show-cards'
 import { tableShown } from '../../../tests/table-shown'
 import { formatMonth, monthInPath, moveMonth, readMonth } from './salary-month'
+
+beforeEach(showCards)
 
 const month = formatMonth(salaryMonth)
 
@@ -58,7 +61,7 @@ it('shows what everyone receives this month and moves between months', async () 
 })
 
 it('compares the parts of every salary in a table', async () => {
-  localStorage.setItem('maryam-list-view:rina', 'table')
+  localStorage.clear()
   openSalaries('/salaries')
   const { rows } = await tableShown('Gaji staf')
   expect(rows[1]?.cells).toEqual([

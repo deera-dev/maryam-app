@@ -1,9 +1,12 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { openDeliveries } from '../../../tests/fake-deliveries'
 import { openOrders } from '../../../tests/fake-orders'
 import { fakeStaffScreen } from '../../../tests/fake-staff'
 import { fakeSupabase, openApp } from '../../../tests/fake-supabase'
+import { showCards } from '../../../tests/show-cards'
+
+beforeEach(showCards)
 
 it('leads from waiting work to its screen', async () => {
   fakeStaffScreen([]).state.waiting = [{ kind: 'staff_approval', amount: 2 }]

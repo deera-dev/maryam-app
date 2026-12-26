@@ -1,9 +1,12 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { namesShown } from '../../../tests/fake-masters'
 import { openSales } from '../../../tests/fake-sales'
 import { sampleSale } from '../../../tests/sample-sales'
+import { showCards } from '../../../tests/show-cards'
 import { tableShown } from '../../../tests/table-shown'
+
+beforeEach(showCards)
 
 it('takes goods back from the page of their sale, and shows the money first', async () => {
   const { server, user } = openSales('/sales/sale')

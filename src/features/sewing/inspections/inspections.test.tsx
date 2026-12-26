@@ -1,9 +1,12 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { fakeMasters } from '../../../../tests/fake-masters'
 import { openSewing } from '../../../../tests/fake-sewing'
 import { openApp } from '../../../../tests/fake-supabase'
+import { showCards } from '../../../../tests/show-cards'
 import { tableShown } from '../../../../tests/table-shown'
+
+beforeEach(showCards)
 
 function openHandedIn() {
   const opened = openSewing('/')

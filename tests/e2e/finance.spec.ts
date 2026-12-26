@@ -30,7 +30,7 @@ async function recordElectricity(page: Page) {
 }
 
 const cashRows = (page: Page) =>
-  page.getByRole('list', { name: 'Kas', exact: true }).getByRole('listitem')
+  page.getByRole('table', { name: 'Kas', exact: true }).locator('tbody tr')
 
 test('finance opens the accounts and records money by hand', async ({
   page,
@@ -52,7 +52,7 @@ test('finance opens the accounts and records money by hand', async ({
   await recordElectricity(page)
   await expectToFit(page, testInfo, 'cash-entry-new')
   await save(page)
-  await expect(page.getByText('- Rp 750.000')).toBeVisible()
+  await expect(cashRows(page).first()).toContainText('-750.000')
 
   await page.goto('/finance/transfers/new')
   await page.getByLabel('Dari akun').selectOption('Rekening contoh')
@@ -62,15 +62,12 @@ test('finance opens the accounts and records money by hand', async ({
   await expect(page.getByText(/Rekening contoh jadi Rp 122.243.500/)).toBeVisible()
   await expectToFit(page, testInfo, 'cash-transfer-new')
   await save(page)
-  await expect(page.getByRole('list', { name: 'Pindah dana' })).toBeVisible()
+  await expect(page.getByRole('table', { name: 'Pindah dana' })).toBeVisible()
   await expectToFit(page, testInfo, 'cash-transfers')
 
   await page.goto('/finance')
   await expect(cashRows(page)).toHaveCount(6)
   await expectToFit(page, testInfo, 'cash')
-  await page.getByRole('button', { name: 'Tabel' }).click()
-  await expect(page.getByRole('table', { name: 'Kas' })).toBeVisible()
-  await expectToFit(page, testInfo, 'cash-table')
 
   await page.getByRole('link', { name: /^Rekening contoh/ }).click()
   await expect(page.getByText('Rp 122.243.500').first()).toBeVisible()
@@ -94,6 +91,7 @@ test('finance reads the balances and voids an entry', async ({ page }, testInfo)
   await expect(cashRows(page)).toHaveCount(1)
 
   await cashRows(page).getByRole('link').click()
+  await expectHeading(page, 'KU-')
   await expect(page.getByText('Token listrik bulan ini')).toBeVisible()
   await expectToFit(page, testInfo, 'cash-entry')
   await page.getByRole('button', { name: 'Batalkan' }).click()

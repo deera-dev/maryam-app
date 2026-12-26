@@ -1,11 +1,14 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import type { StaffBrand } from '@/shared/current-staff'
 import { namesShown } from '../../../tests/fake-masters'
 import { openSales } from '../../../tests/fake-sales'
 import { closingAnswers } from '../../../tests/sample-closings'
+import { showCards } from '../../../tests/show-cards'
 import { tableShown } from '../../../tests/table-shown'
 import type { CashClosing } from './closing-requests'
+
+beforeEach(showCards)
 
 function openClosings(
   path: string,

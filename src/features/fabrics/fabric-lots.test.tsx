@@ -1,8 +1,11 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { openFabrics } from '../../../tests/fake-fabrics'
 import { namesShown } from '../../../tests/fake-masters'
+import { showCards } from '../../../tests/show-cards'
 import { tableShown } from '../../../tests/table-shown'
+
+beforeEach(showCards)
 
 it('lists what came in, and narrows it by date', async () => {
   const { server, user } = openFabrics('/fabrics/lots')

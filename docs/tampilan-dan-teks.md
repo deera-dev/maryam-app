@@ -46,7 +46,7 @@ Contoh dan hitungannya: `docs/keputusan/2026-12-26-kerja-cepat.md`.
 Tidak boleh ada tampilan yang harus digeser ke samping, terutama di HP, karena tidak semua orang sadar ada isi yang tersembunyi di samping.
 
 - **Halaman:** lebar isi tidak pernah melebihi layar, mulai dari HP 360 px.
-- **Tabel di HP:** daftar tampil sebagai kartu bertumpuk, satu kartu per baris, dan bisa diganti ke tabel lewat tombol Tabel (lihat Tampilan tabel). Tabel di HP tidak pernah digeser: nama dan keterangannya satu baris penuh, lalu angkanya di bawahnya dalam 2 sampai 3 kolom yang sejajar dengan judul kolom di atas.
+- **Tabel di HP:** daftar terbuka sebagai tabel, dan bisa diganti ke kartu bertumpuk lewat tombol Daftar (lihat Tampilan tabel). Tabel di HP tidak pernah digeser: nama dan keterangannya satu baris penuh, lalu angkanya di bawahnya dalam 2 sampai 3 kolom yang sejajar dengan judul kolom di atas.
 - **Laporan lebar:** di HP tampil sebagai kartu atau ringkasan per baris. **[Default]** Di laptop, kalau kolomnya terlalu banyak, staf memilih kolom yang tampil lewat tombol Kolom. Isi lengkap tetap bisa diunduh lewat Excel atau PDF.
 - **Label filter, tombol ukuran, dan warna:** turun ke baris berikutnya kalau tidak muat, tidak membentuk satu baris yang digeser.
 - **Tab:** paling banyak 3 sampai 4 tab pendek yang muat di layar. Kalau lebih, pakai pilihan dari daftar.
@@ -201,7 +201,7 @@ Setiap daftar punya cari, filter, dan urutkan, dengan pola yang sama di semua la
 
 ### Tampilan tabel (permintaan Denny, 25 Des 2026)
 
-Daftar yang punya angka untuk dibandingkan punya tombol Tabel di sebelah Urutkan. Tombolnya bertulisan tampilan yang akan dibuka: Tabel, lalu Daftar untuk kembali.
+Daftar yang punya tabel terbuka sebagai tabel, di HP dan di laptop (Denny, 26 Des 2026). Tombol di sebelah Urutkan bertulisan tampilan yang akan dibuka: Daftar untuk kartu, lalu Tabel untuk kembali.
 
 - Cari, filter, urutan, dan muat bertahap sama persis di kedua tampilan.
 - Pilihannya diingat per staf di perangkat itu, dan berlaku untuk semua daftar yang punya tabel.

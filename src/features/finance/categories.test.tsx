@@ -1,6 +1,9 @@
 import { screen, waitFor } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { openFinance } from '../../../tests/fake-finance'
+import { showCards } from '../../../tests/show-cards'
+
+beforeEach(showCards)
 
 it('lists the categories and tells which fill themselves in', async () => {
   const { user } = openFinance('/finance/categories')

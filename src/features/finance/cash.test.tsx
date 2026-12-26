@@ -1,6 +1,9 @@
 import { screen, waitFor, within } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { beforeEach, expect, it } from 'vitest'
 import { openFinance } from '../../../tests/fake-finance'
+import { showCards } from '../../../tests/show-cards'
+
+beforeEach(showCards)
 
 const listed = (name = 'Kas') => screen.findByRole('list', { name })
 

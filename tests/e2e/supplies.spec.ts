@@ -12,7 +12,7 @@ test('an admin adds a supply and buys it', async ({ page }, testInfo) => {
   await page.getByLabel('Batas minimum').fill('200')
   await expectToFit(page, testInfo, 'supply-new')
   await page.getByRole('button', { name: 'Simpan' }).click()
-  const supplies = page.getByRole('list', { name: 'Alat' }).getByRole('listitem')
+  const supplies = page.getByRole('table', { name: 'Alat' }).locator('tbody tr')
   await expect(supplies).toContainText(['Habis'])
   await expectToFit(page, testInfo, 'supply-list')
 
@@ -39,8 +39,8 @@ test('an admin adds a supply and buys it', async ({ page }, testInfo) => {
   await expectToFit(page, testInfo, 'supply-purchase')
 
   await page.goto('/supplies/purchases')
-  const purchases = page.getByRole('list', { name: 'Pembelian alat' })
-  await expect(purchases.getByRole('listitem')).toHaveCount(2)
+  const purchases = page.getByRole('table', { name: 'Pembelian alat' })
+  await expect(purchases.locator('tbody tr')).toHaveCount(2)
   await expectToFit(page, testInfo, 'supply-purchases')
   await page.goto('/supplies')
   await supplies.getByRole('link', { name: /Benang putih/ }).click()

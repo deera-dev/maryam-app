@@ -41,9 +41,12 @@ test('an admin counts a store and stock follows the count', async ({
   await expectToFit(page, testInfo, 'stock-count')
 
   await page.goto('/stock/counts')
-  await expect(page.getByRole('list', { name: 'Stok opname' })).toContainText('Toko 1')
+  await expect(page.getByRole('table', { name: 'Stok opname' })).toContainText('Toko 1')
   await expectToFit(page, testInfo, 'stock-counts')
   await page.goto('/stock/movements')
-  await page.getByRole('link', { name: /Stok opname, Toko 1/ }).click()
+  await page
+    .getByRole('row', { name: /Stok opname.*Toko 1/ })
+    .getByRole('link')
+    .click()
   await expect(page.getByRole('heading', { name: 'Toko 1' })).toBeVisible()
 })

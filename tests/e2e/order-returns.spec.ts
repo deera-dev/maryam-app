@@ -91,10 +91,13 @@ test('a reseller stays within a limit, and part of an order comes back', async (
   await expectToFit(page, testInfo, 'order-credit')
 
   await page.goto('/orders/returns')
-  const returns = page.getByRole('list', { name: 'Retur pesanan' })
+  const returns = page.getByRole('table', { name: 'Retur pesanan' })
   await expect(returns.getByRole('link')).toHaveCount(2)
   await expectToFit(page, testInfo, 'order-returns')
-  await returns.getByRole('link', { name: /Jahitannya lepas/ }).click()
+  await returns
+    .getByRole('row', { name: /Jahitannya lepas/ })
+    .getByRole('link')
+    .click()
   await expect(page.getByText('Rp 100.000 dari')).toBeVisible()
   await expectToFit(page, testInfo, 'order-return')
   await page.getByRole('button', { name: 'Batalkan retur' }).click()
