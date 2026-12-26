@@ -31,7 +31,13 @@ function PurchaseList() {
       title={texts.title}
       searchLabel={texts.search}
       sorts={messages.purchase.sorts}
-      filters={[filters.dates, filters.payments, filters.suppliers, filters.statuses]}
+      filters={[
+        filters.dates,
+        filters.payments,
+        filters.prices,
+        filters.suppliers,
+        filters.statuses,
+      ]}
       queryKey={['purchases', 'supplies', brand.id]}
       loadPage={(page) => listSupplyPurchases(client, brand.id, page)}
       empty={texts.empty}

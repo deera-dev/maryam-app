@@ -90,6 +90,12 @@ export const recordPlaces: Record<SearchKind, RecordPlace> = {
     link: (supplyId) => ({ to: '/supplies/$supplyId', params: { supplyId } }),
   },
   supply_purchase: { icon: 'receipt', link: purchaseLink },
+  fabric_opening: { icon: 'warehouse', link: purchaseLink },
+  supply_opening: { icon: 'warehouse', link: purchaseLink },
+  opening_payable: {
+    icon: 'receipt',
+    link: (debtId) => ({ to: '/finance/debts/$debtId', params: { debtId } }),
+  },
   supplier: {
     icon: 'shop',
     link: (supplierId) => ({ to: '/suppliers/$supplierId', params: { supplierId } }),

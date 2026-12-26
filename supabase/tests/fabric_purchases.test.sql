@@ -255,7 +255,7 @@ select results_eq(
 select tests.sign_in_as('owner');
 select results_eq(
   $$ select * from public.get_fabric_capital(tests.id('brand', 'a')) $$,
-  $$ values (200000::bigint, 0::bigint, 200000::bigint) $$, 'the owner sees the capital, without voided purchases'
+  $$ values (200000::bigint, 0::bigint, 200000::bigint, 0) $$, 'the owner sees the capital, without voided purchases'
 );
 select results_eq(
   $$ select name, last_price, unused_capital from public.list_fabrics(tests.id('brand', 'a')) $$,

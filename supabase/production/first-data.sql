@@ -47,7 +47,9 @@ cross join (values
   ('finishing_batch', 'SF'),
   ('sales_return', 'RT'),
   ('cash_closing', 'TK'),
-  ('order_return', 'RP')
+  ('order_return', 'RP'),
+  ('opening_material', 'SA'),
+  ('opening_payable', 'UL')
 ) as document (type, prefix);
 
 insert into public.reject_reasons (brand_id, name, is_sewing_fault)

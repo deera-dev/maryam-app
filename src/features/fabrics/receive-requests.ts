@@ -2,13 +2,17 @@ import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
 import type { DraftKey } from '@/shared/drafts/draft-form'
 import type { ListPage } from '@/shared/list/use-listed-rows'
+import type { OptionalFacts } from '@/shared/purchases/purchase-columns'
 import { paymentOf } from '@/shared/purchases/purchase-rules'
+import type { NewFabric } from './new-fabrics'
 import type { ReceiptLine } from './receipt-rows'
 import type { ReceiveOutput } from './receive-rules'
 
 type Enums = Database['public']['Enums']
 export type QuantityUnit = Enums['quantity_unit']
-type LotFilter = 'dates' | 'suppliers' | 'payments' | 'stock' | 'statuses'
+type LotFilter = 'dates' | 'suppliers' | 'payments' | 'prices' | 'stock' | 'statuses'
+type ListedRow = Database['public']['Functions']['list_fabric_lots']['Returns'][number]
+export type FabricLot = Omit<ListedRow, keyof OptionalFacts> & OptionalFacts
 
 export async function getLastPurchase(
   client: AppClient,
@@ -21,7 +25,7 @@ export async function getLastPurchase(
   if (error) throw error
   return data as {
     supplier_id: string
-    payment: Enums['purchase_payment']
+    payment: 'cash' | 'credit'
     cash_account_id: string | null
     unit_price: number | null
   } | null
@@ -48,6 +52,42 @@ export async function suggestShortCodes(
   return data as (string | null)[]
 }
 
+type OpeningValues = {
+  counted_on: string
+  note: string
+  lines: ReceiptLine[]
+  new_fabrics: NewFabric[]
+}
+
+export async function recordOpeningFabrics(
+  client: AppClient,
+  ids: { brand_id: string; purchase_id: string },
+  { new_fabrics, ...values }: OpeningValues,
+  draft: DraftKey,
+) {
+  const { error } = await client.rpc('record_opening_fabrics', {
+    ...ids,
+    ...values,
+    new_fabrics: new_fabrics.map(({ supplier_id, ...fabric }) => ({
+      ...fabric,
+      supplier_id: supplier_id || null,
+    })),
+    ...draft,
+  })
+  if (error) throw error
+}
+
+export async function listOpenedColors(client: AppClient, brandId: string) {
+  const { data, error } = await client
+    .from('fabric_lots')
+    .select('fabric_colorway_id, purchases!inner(payment, voided_at)')
+    .eq('brand_id', brandId)
+    .eq('purchases.payment', 'opening')
+    .is('purchases.voided_at', null)
+  if (error) throw error
+  return new Set(data.map(({ fabric_colorway_id }) => fabric_colorway_id))
+}
+
 export async function receiveFabrics(
   client: AppClient,
   ids: { brand_id: string; purchase_id: string },
@@ -69,7 +109,7 @@ export async function listFabricLots(
   brandId: string,
   { chosen, after_id, ...page }: ListPage<Enums['purchase_sort'], LotFilter>,
   fabric: { only_fabric_id?: string } = {},
-) {
+): Promise<FabricLot[]> {
   const [purchased_from, purchased_until] = chosen.dates
   const { data, error } = await client.rpc('list_fabric_lots', {
     ...page,
@@ -82,9 +122,8 @@ export async function listFabricLots(
     only_payments: chosen.payments as Enums['purchase_payment'][],
     only_stock: chosen.stock as Enums['stock_level'][],
     only_statuses: chosen.statuses as Enums['purchase_status'][],
+    only_unpriced: chosen.prices.length > 0,
   })
   if (error) throw error
   return data
 }
-
-export type FabricLot = Awaited<ReturnType<typeof listFabricLots>>[number]

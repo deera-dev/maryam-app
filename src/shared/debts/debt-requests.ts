@@ -33,7 +33,7 @@ export async function listDebts(
   return data
 }
 
-const paymentRules = z.array(
+export const debtPaymentRules = z.array(
   z.object({
     id: z.string(),
     document_number: z.string(),
@@ -42,11 +42,13 @@ const paymentRules = z.array(
   }),
 )
 
+export type DebtPayment = z.infer<typeof debtPaymentRules>[number]
+
 export async function getPurchaseDebt(client: AppClient, purchaseId: string) {
   const { data, error } = await client.rpc('get_purchase_debt', {
     purchase_id: purchaseId,
   })
   if (error) throw error
   const [debt] = data
-  return debt ? { ...debt, payments: paymentRules.parse(debt.payments) } : null
+  return debt ? { ...debt, payments: debtPaymentRules.parse(debt.payments) } : null
 }

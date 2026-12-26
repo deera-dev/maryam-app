@@ -62,7 +62,7 @@ function FabricCapital({ fabricId }: { fabricId: string }) {
 
   if (!capital.data) return null
   const parts = Object.entries(texts.capitalParts) as [
-    keyof typeof capital.data,
+    keyof typeof texts.capitalParts,
     string,
   ][]
   return (
@@ -78,6 +78,11 @@ function FabricCapital({ fabricId }: { fabricId: string }) {
           </div>
         ))}
       </dl>
+      {capital.data.unpriced > 0 ? (
+        <p className="text-muted-foreground">
+          {texts.capitalUnpriced.replace('{amount}', String(capital.data.unpriced))}
+        </p>
+      ) : null}
     </section>
   )
 }

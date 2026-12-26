@@ -11,17 +11,19 @@ import {
   readNewFabrics,
 } from './new-fabrics'
 import type { Receipt } from './receipt-rows'
-import type { ReceiveForm } from './receive-fields'
+import type { ReceiptForm } from './receipt-table'
 import { suggestShortCodes } from './receive-requests'
 
 const texts = messages.receiveFabric
 
 type MissingFabricsProps = {
-  form: ReceiveForm
+  form: ReceiptForm
   receipt: Receipt
+  asksSupplier?: boolean
 }
 
-export function MissingFabrics({ form, receipt }: MissingFabricsProps) {
+export function MissingFabrics(props: MissingFabricsProps) {
+  const { form, receipt, asksSupplier = false } = props
   const client = useClient()
   const { brand } = useCurrentStaff()
   const { getValues, setValue, formState } = form
@@ -75,9 +77,10 @@ export function MissingFabrics({ form, receipt }: MissingFabricsProps) {
             key={key}
             title={texts.newFabric.replace('{name}', fabric.name)}
             fabric={fabric}
+            asksSupplier={asksSupplier}
             problems={showsProblems ? (addedProblems[fabric.id] ?? {}) : {}}
             onChange={(changes) =>
-              write(changeRecord(read(), key, changes, ['fabric_type_id']))
+              write(changeRecord(read(), key, changes, ['fabric_type_id', 'supplier_id']))
             }
             onRemove={() => write(removeRecord(read(), key))}
           />

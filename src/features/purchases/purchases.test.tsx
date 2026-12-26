@@ -39,6 +39,7 @@ function open(
     unit: purchase.kind === 'supply' ? 'roll' : 'yard',
     quantity: 20,
     unit_price: purchase.total_price === null ? null : 20_000,
+    is_unpriced: false,
   }
   Object.assign(server.state.answers, {
     'POST /rest/v1/rpc/get_purchase': () => [

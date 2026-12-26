@@ -1,6 +1,7 @@
 import { plainText } from './directory'
-import type { EntryColumn } from './entry-column'
+import { type EntryColumn, isNumberColumn } from './entry-column'
 import { type EntryRow, isBlankRow } from './entry-rows'
+import { isMonthFirst, tidyDate } from './typed-dates'
 import { tidyNumber } from './typed-numbers'
 
 const cellPattern = /(\t|\r?\n)(?:"((?:[^"]|"")*)"(?=\t|\r?\n|$)|([^\t\r\n]*))/g
@@ -26,6 +27,11 @@ function readHeadings(line: string[], columns: EntryColumn[]) {
   return matches > 0 && (matches > 1 || matches === filled) ? found : null
 }
 
+function tidyCell(column: EntryColumn, cell: string, isUnsure: boolean) {
+  if (isNumberColumn(column)) return tidyNumber(column.kind, cell)
+  return column.kind === 'date' && !isUnsure ? tidyDate(cell) : cell
+}
+
 export function readPastedRows(
   text: string,
   columns: EntryColumn[],
@@ -36,13 +42,16 @@ export function readPastedRows(
   const order = headings ?? columns.slice(firstColumn)
   const lines = headings ? others : [first, ...others]
   const rows: EntryRow[] = []
+  const unsure = order.map((_, index) =>
+    lines.some((line) => isMonthFirst(line[index] ?? '')),
+  )
 
   for (const line of lines) {
     const row: EntryRow = {}
     order.forEach((column, index) => {
       const cell = line[index]
       if (!column || cell === undefined) return
-      row[column.id] = column.kind === 'choice' ? cell : tidyNumber(column.kind, cell)
+      row[column.id] = tidyCell(column, cell, unsure[index] ?? false)
     })
     if (isBlankRow(row)) continue
     for (const column of columns) {

@@ -10,6 +10,11 @@ function nameLink(list: NameList, id: string, nameId: string | null): DraftLink 
     : { to: '/settings/names/$list/new', params: { list }, search: { draft: id } }
 }
 
+const pricesLink = (purchaseId: string | null): DraftLink => ({
+  to: '/purchases/$purchaseId/prices',
+  params: { purchaseId: purchaseId ?? '' },
+})
+
 export const draftLinks: Record<
   FormName,
   (id: string, recordId: string | null) => DraftLink
@@ -161,6 +166,11 @@ export const draftLinks: Record<
   cash_entry: (id) => ({ to: '/finance/entries/new', search: { draft: id } }),
   cash_transfer: (id) => ({ to: '/finance/transfers/new', search: { draft: id } }),
   opening_balances: (id) => ({ to: '/finance/opening', search: { draft: id } }),
+  opening_payables: (id) => ({ to: '/finance/debts/opening', search: { draft: id } }),
+  fabric_opening: (id) => ({ to: '/fabrics/openings/new', search: { draft: id } }),
+  supply_opening: (id) => ({ to: '/supplies/openings/new', search: { draft: id } }),
+  fabric_opening_prices: (_, purchaseId) => pricesLink(purchaseId),
+  supply_opening_prices: (_, purchaseId) => pricesLink(purchaseId),
   payable_payment: (id) => ({ to: '/finance/debts/pay', search: { draft: id } }),
   cash_category: (id, categoryId) =>
     categoryId

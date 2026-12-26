@@ -83,6 +83,11 @@ insert into public.cash_entries (brand_id, kind, document_number, cash_account_i
   (tests.id('brand', 'a'), 'money_out', 'KU-SAMPLE', tests.id('cash', 'a'), tests.id('category', 'a'), 1, tests.today());
 insert into public.payable_payments (brand_id, supplier_id, cash_account_id, document_number, amount, paid_on) values
   (tests.id('brand', 'a'), tests.id('supplier', 'sample'), tests.id('cash', 'a'), 'BT-SAMPLE', 1, tests.today());
+insert into public.purchases (id, brand_id, kind, document_number, purchased_on, payment) values
+  (tests.id('opening', 'fabric'), tests.id('brand', 'a'), 'fabric', 'SA-SAMPLE', tests.today(), 'opening'),
+  (tests.id('opening', 'supply'), tests.id('brand', 'a'), 'supply', 'SA-SAMPLE-2', tests.today(), 'opening');
+insert into public.payables (brand_id, supplier_id, amount, incurred_on, due_date, document_number) values
+  (tests.id('brand', 'a'), tests.id('supplier', 'sample'), 1, tests.today(), tests.today(), 'UL-SAMPLE');
 
 create function tests.search(
   search text, words jsonb default '{}', kind public.search_kind default null, page_size integer default 5, brand text default 'a'
@@ -107,9 +112,9 @@ grant execute on all functions in schema tests to authenticated;
 select tests.sign_in_as('sewing');
 select is(tests.kinds(), '{work_order,model_to_sew,sewing_card,worker,cash_advance,wage_payment}', 'sewing staff find sewing and wages');
 select tests.sign_in_as('no_role');
-select is(tests.kinds(), '{product,work_order,fabric,fabric_purchase}', 'cutting staff find products and fabric');
+select is(tests.kinds(), '{product,work_order,fabric,fabric_purchase,fabric_opening}', 'cutting staff find products and fabric');
 select tests.sign_in_as('fabric_warehouse');
-select is(tests.kinds(), '{product,work_order,fabric,fabric_purchase,supplier,color}', 'the fabric warehouse also finds suppliers and colors');
+select is(tests.kinds(), '{product,work_order,fabric,fabric_purchase,supplier,color,fabric_opening}', 'the fabric warehouse also finds suppliers and colors');
 select tests.sign_in_as('cashier_a');
 select is(tests.kinds(), '{product,delivery_note,finishing_batch,stock_count,stock_opening}', 'a cashier finds products and stock papers');
 select tests.sign_in_as('sender');
@@ -121,14 +126,14 @@ select is(tests.kinds(), '{product,delivery_note,finishing_batch,stock_count,sto
 select tests.sign_in_as('finance_a_b');
 select is(
   tests.kinds(),
-  '{product,model_to_sew,sewing_card,worker,cash_advance,wage_payment,fabric,fabric_purchase,supply,supply_purchase,supplier,sales_order,reseller,delivery_note,finishing_batch,stock_count,stock_opening,staff_salary,salary_payment,sale,sales_return,cash_closing,cash_entry,payable_payment,cash_category,order_return,customer}',
+  '{product,model_to_sew,sewing_card,worker,cash_advance,wage_payment,fabric,fabric_purchase,supply,supply_purchase,supplier,sales_order,reseller,delivery_note,finishing_batch,stock_count,stock_opening,staff_salary,salary_payment,sale,sales_return,cash_closing,cash_entry,payable_payment,cash_category,order_return,customer,fabric_opening,supply_opening,opening_payable}',
   'finance allowed to see salaries finds everything but the settings and the staff'
 );
 select tests.sign_in_as('admin_a');
 select is(
   tests.kinds(),
   array(select kind::text from unnest(enum_range(null::public.search_kind)) as kind where kind not in (
-    'staff_salary', 'salary_payment', 'cash_entry', 'payable_payment', 'cash_category'
+    'staff_salary', 'salary_payment', 'cash_entry', 'payable_payment', 'cash_category', 'opening_payable'
   )),
   'an admin finds every kind but the salaries and the money'
 );

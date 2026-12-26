@@ -10,6 +10,7 @@ const newFabricRules = z.object({
   fabric_type_id: z.string(),
   short_code: z.string(),
   unit: z.enum(['yard', 'panel']),
+  supplier_id: z.string().default(''),
 })
 const newFabricsRules = z.record(z.string(), newFabricRules)
 const newColorsRules = z.array(z.string())
@@ -32,6 +33,7 @@ export function createNewFabric(name: string, latest: NewFabric | undefined): Ne
     fabric_type_id: latest?.fabric_type_id ?? '',
     short_code: '',
     unit: 'yard',
+    supplier_id: latest?.supplier_id ?? '',
   }
 }
 

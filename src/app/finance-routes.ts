@@ -111,4 +111,21 @@ export const financeRoutes = [
     path: '/finance/categories/$categoryId',
     component: lazyPage(() => import('@/features/finance/category-page'), 'CategoryPage'),
   }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/finance/debts/opening',
+    validateSearch: readDraftSearch,
+    component: lazyPage(
+      () => import('@/features/finance/debts/old-debts-page'),
+      'OldDebtsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/finance/debts/$debtId',
+    component: lazyPage(
+      () => import('@/features/finance/debts/old-debt-page'),
+      'OldDebtPage',
+    ),
+  }),
 ] as const

@@ -4,16 +4,13 @@ import { formatQuantity } from '@/shared/fabrics/fabric-names'
 import { formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { useSettled } from '@/shared/use-settled'
-import type { FabricDirectory } from './fabric-directory'
-import type { ReceiveForm } from './receive-fields'
+import type { ReceiptLine } from './receipt-rows'
 import { previewReceipt } from './receive-requests'
-import { readTypedReceipt } from './receive-rules'
 
-type PurchaseTotalProps = { form: ReceiveForm; fabrics: FabricDirectory }
+type PurchaseTotalProps = { lines: ReceiptLine[] }
 
-export function PurchaseTotal({ form, fabrics }: PurchaseTotalProps) {
+export function PurchaseTotal({ lines }: PurchaseTotalProps) {
   const client = useClient()
-  const { lines } = readTypedReceipt(form.watch(), fabrics)
   const settled = useSettled(JSON.stringify(lines))
   const total = useQuery({
     queryKey: ['purchase-total', settled],

@@ -17,6 +17,7 @@ export const sampleCosts: ProductCosts = {
   total_cost: 900_000,
   unit_cost: 90_000,
   reject_loss: null,
+  unpriced: 0,
   finishing_tasks: [
     { id: 'iron', name: 'Setrika', quantity: 10, amount: 20_000 },
     { id: 'fold', name: 'Lipat', quantity: 10, amount: 10_000 },
@@ -43,6 +44,7 @@ const listed = {
   total_cost: 950_000,
   unit_cost: 118_750,
   reject_loss: 23_750,
+  unpriced: 0,
 }
 
 type Changes = { costs?: Partial<ProductCosts>; sees?: boolean }

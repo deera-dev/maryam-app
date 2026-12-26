@@ -8,26 +8,44 @@ const texts = messages.purchase
 type Enums = Database['public']['Enums']
 export type PurchaseSort = Enums['purchase_sort']
 
+export type OptionalFacts = {
+  supplier_name: string | null
+  price_per_unit: number | null
+  total_price: number | null
+  voided_at: string | null
+}
+
 export type PurchaseFacts = {
-  supplier_name: string
+  supplier_name: string | null
   purchased_on: string
   payment: Enums['purchase_payment']
   price_per_unit: number | null
   total_price: number | null
+  is_unpriced: boolean
+}
+
+export function describeSource({
+  payment,
+  is_unpriced,
+}: Pick<PurchaseFacts, 'payment' | 'is_unpriced'>) {
+  return joinFacts([
+    payment !== 'cash' && texts.sources[payment],
+    is_unpriced && messages.openingMaterial.unpriced,
+  ])
 }
 
 export const purchaseColumns = {
   supplier: {
     id: 'supplier',
     label: texts.supplier,
-    text: ({ supplier_name }) => supplier_name,
+    text: ({ supplier_name }) => supplier_name ?? '-',
   },
   date: {
     id: 'date',
     label: texts.date,
     sort: 'newest',
-    text: ({ purchased_on, payment }) =>
-      joinFacts([formatDay(purchased_on), payment === 'credit' && texts.payments.credit]),
+    text: (purchase) =>
+      joinFacts([formatDay(purchase.purchased_on), describeSource(purchase)]),
   },
   pricePerUnit: {
     id: 'price-per-unit',

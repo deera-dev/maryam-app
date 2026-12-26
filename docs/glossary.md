@@ -103,6 +103,9 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Belum masuk stok | `product_level`: `not_stocked` | Kode yang belum pernah ada di gudang barang jadi atau toko. Beda dari `used_up`, yang sudah habis |
 | Yang belum diisi | `product_gap`: `photo`, `price` | Produk tanpa foto, atau yang salah satu ukurannya belum berharga |
 | Stok awal | `stock_opening` | Barang yang sudah ada sebelum aplikasi dipakai |
+| Stok awal bahan, stok awal alat | `opening_material`: `fabric_opening`, `supply_opening` | Kain dan alat yang sudah ada sebelum aplikasi dipakai. Disimpan sebagai `purchases` dengan `payment` = `opening` |
+| Harga belum diisi | `unpriced` | Lot stok awal yang harganya belum diketahui. HPP yang memakainya belum lengkap |
+| Utang lama | `opening_payable` | Nota supplier yang belum lunas sebelum aplikasi dipakai |
 | Kode lama | `past_model` | Kode model yang potongannya tidak pernah dicatat di aplikasi |
 | Seri lengkap | `set_count` | Jumlah seri yang semua warnanya ada di satu lokasi |
 | Stok opname | `stock_count` | Hitung fisik stok, selisih dicatat dengan alasan |

@@ -1,12 +1,12 @@
 import { MissingPanel } from '@/shared/entry-table/missing-panel'
 import { changeRecord, keepRecords, removeRecord } from '@/shared/entry-table/new-records'
 import { messages } from '@/shared/messages'
-import type { BuyForm } from './buy-fields'
 import type { Bought } from './buy-rows'
 import { createNewSupply, type NewSupplies, readNewSupplies } from './new-supplies'
 import { NewSupplyCard } from './new-supply-card'
+import type { BoughtForm } from './supply-rows'
 
-type MissingSuppliesProps = { form: BuyForm; bought: Bought }
+type MissingSuppliesProps = { form: BoughtForm; bought: Bought }
 
 export function MissingSupplies({ form, bought }: MissingSuppliesProps) {
   const { getValues, setValue, formState } = form
