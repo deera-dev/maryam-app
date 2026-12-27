@@ -113,7 +113,6 @@ export function CostSheetFields({ form, known }: CostSheetFieldsProps) {
                     fabrics,
                     withoutCloth.map(({ label, fabric_name }) => ({
                       model: label,
-                      part: messages.productModelCost.fabric,
                       name: fabric_name,
                     })),
                   )

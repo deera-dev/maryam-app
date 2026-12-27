@@ -11,7 +11,7 @@ export type CostSheetInput = z.input<typeof costSheetFields>
 
 export function readCostSheet({ rows, fabrics }: CostSheetInput, known: ClothContext) {
   const cloth = readClothRows(fabrics, known)
-  const amounts = readCosts(rows, known.models, cloth.lines)
+  const amounts = readCosts(rows, known.models)
   return { cloth, amounts, costs: addLines(amounts.costs, cloth.lines) }
 }
 

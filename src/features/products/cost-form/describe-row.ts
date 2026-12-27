@@ -8,7 +8,7 @@ import { formatNumber, formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { formatPieces } from '@/shared/stock/stock-lines'
 import type { CostItem } from '../cost-requests'
-import { type CostRow, readQuantity, sharedParts } from './typed-costs'
+import { type CostRow, canShare, isPlain, readQuantity } from './typed-costs'
 
 const texts = messages.costForm
 
@@ -21,7 +21,7 @@ export function describeSum(row: CostRow) {
   if (isCounted && row.standard && quantity.trim() === '') return texts.uncounted
   if (many === 0 && row.standard) return texts.unused
   if (!(many > 0) || each === 0 || pieces === 0) return null
-  if (!isCounted && (!sharedParts.includes(part) || pieces === 1)) return null
+  if (!isCounted && (!canShare(row) || pieces === 1)) return null
   const steps = [
     isCounted ? `${quantity} × ${formatRupiah(each)}` : formatRupiah(each),
     pieces > 1 ? `÷ ${formatNumber(pieces)}` : '',
@@ -38,6 +38,10 @@ export function describeCloth(row: CostRow) {
   const used = readQuantity(quantity)
   const pieces = Number(row.pieces || 1)
   if (!(used > 0)) return []
+  if (isPlain(row)) {
+    const sum = describeSum({ ...row, part: 'other' })
+    return sum ? [sum, texts.plain] : [texts.plain]
+  }
   const inYards = describeInYards(used, unit)
   if (Number(price) === 0 || pieces === 0) return inYards ? [inYards] : []
   const yards = toYards(used, unit)

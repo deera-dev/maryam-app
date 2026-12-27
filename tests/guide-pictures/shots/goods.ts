@@ -32,6 +32,8 @@ export const productShots: Shots = {
     path: '/products/$id/costs',
     about: ['model', 'W-003-WLF'],
     before: [
+      tap('Tambah kain atau puring'),
+      (page) => page.getByLabel(/^Nama, Kain dan puring/).fill('Puring'),
       type('Dipakai, Puring', '350'),
       choose('Diukur dalam, Puring', 'Cm'),
       type('Untuk berapa baju, Puring', '4'),
@@ -44,7 +46,7 @@ export const productShots: Shots = {
     who: 'dewi',
     path: '/products/costs/fill',
     before: [tap(/yang belum lengkap$/)],
-    marks: { 3: /^Kain, baris 1/, 6: 'Simpan' },
+    marks: { 3: /^Upah potong, baris 1/, 6: 'Simpan' },
   },
   goodsMinimums: {
     who: 'sari',

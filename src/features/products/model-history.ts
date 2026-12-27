@@ -5,8 +5,13 @@ import { cuttingWageHistory } from './cutting-wage-history'
 
 const texts = messages.productModel
 const costTexts = messages.costForm
-const showPart = (value: unknown) =>
-  costTexts.parts[value as keyof typeof costTexts.parts].title
+const partNames: Record<string, string> = {
+  ...costTexts.oldParts,
+  ...Object.fromEntries(
+    Object.entries(costTexts.parts).map(([part, { title }]) => [part, title]),
+  ),
+}
+const showPart = (value: unknown) => partNames[String(value)] ?? String(value)
 const showMoney = (value: unknown) => formatRupiah(Number(value))
 const showYes = (value: unknown) =>
   value ? messages.productModelCost.unused : messages.productModelCost.used

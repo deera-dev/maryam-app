@@ -33,8 +33,8 @@ export const costTopics = {
     steps: [
       'Buka **Produk**, lalu **HPP**. Tekan kodenya, lalu **Isi HPP**.',
       'Lihat bagian **Dari catatan**. Itu terisi sendiri, tidak perlu diketik lagi.',
-      'Puring dan kain diketik seperti di buku potongan: terpakai berapa, untuk berapa baju, dan harga per yard.',
-      'Ketik juga yang lain kalau belum ada: alat dan aksesoris, upah, bordir.',
+      'Tekan **Tambah kain atau puring**. Ketik seperti di buku potongan: terpakai berapa, untuk berapa baju, dan harga per yard.',
+      'Ketik juga yang lain kalau belum ada: alat, aksesoris, bordir, dan upah.',
       'Totalnya langsung kelihatan di bawah. Tekan **Simpan**.',
       'Kode lain sama isinya? Tekan **Salin ke kode lain**.',
     ],
@@ -67,8 +67,8 @@ export const costTopics = {
     steps: [
       'Buka **Produk**, lalu **HPP**. Tekan **Isi HPP banyak kode**.',
       'Tekan tombol tambah kode yang belum lengkap, atau ketik kodenya. Bisa ditempel dari Excel.',
-      'Isi kain, upah, dan lainnya per baju. Yang tertulis **Ada** dilewati saja. Tidak pakai alat? Pilih **Tidak pakai**. Tidak pakai finishing? Isi 0.',
-      'Kain dan puring ada di buku potongan? Isi di tabel **Kain dan puring**: terpakai berapa, untuk berapa baju.',
+      'Isi upah dan lainnya per baju. Yang tertulis **Ada** dilewati saja. Tidak pakai alat? Pilih **Tidak pakai**. Tidak pakai finishing? Isi 0.',
+      'Kain dan puring diisi di tabel **Kain dan puring**: terpakai berapa, untuk berapa baju. Persis seperti buku potongan.',
       'Cuma tahu totalnya? Isi **HPP per pcs** saja.',
       'Tekan **Simpan**.',
     ],

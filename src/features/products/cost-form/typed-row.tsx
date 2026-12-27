@@ -6,7 +6,7 @@ import { MoneyField } from '@/shared/ui/money-field'
 import type { CostItem } from '../cost-requests'
 import { describeCounted, describeSum } from './describe-row'
 import { NameField } from './name-field'
-import { type CostRow, type RowField, sharedParts } from './typed-costs'
+import { type CostRow, canShare, type RowField } from './typed-costs'
 
 const texts = messages.costForm
 
@@ -67,8 +67,8 @@ export function TypedRow(props: TypedRowProps) {
       <div className="grid grid-cols-2 gap-2">
         {isCounted ? (
           <FormField
-            label={texts.eachPiece}
-            aria-label={label(texts.eachPiece)}
+            label={texts.amount}
+            aria-label={label(texts.amount)}
             inputMode="decimal"
             autoComplete="off"
             placeholder="0"
@@ -86,7 +86,7 @@ export function TypedRow(props: TypedRowProps) {
           error={problems.price}
           onChange={(price) => onChange({ price })}
         />
-        {sharedParts.includes(part) ? (
+        {canShare(row) ? (
           <FormField
             label={texts.forPieces}
             aria-label={label(texts.forPieces)}
@@ -110,5 +110,5 @@ export function TypedRow(props: TypedRowProps) {
 
 function priceLabel({ part }: CostRow) {
   if (part === 'supply') return texts.priceEach
-  return sharedParts.includes(part) ? texts.cost : texts.costEach
+  return part === 'other' ? texts.cost : texts.costEach
 }

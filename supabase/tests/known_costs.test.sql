@@ -62,25 +62,25 @@ select results_eq(
 select is(tests.found('old') ->> 'is_missing', 'true', 'as one that is not complete');
 select lives_ok(
   $$ select tests.sheet(jsonb_build_array(
-    tests.typed('old', '{"known_cost": 50000}'), tests.typed('one', '{"typed": {"lining": 1500}, "without_finishing": true}')
+    tests.typed('old', '{"known_cost": 50000}'), tests.typed('one', '{"typed": {"cutting": 1500}, "without_finishing": true}')
   )) $$, 'many codes are filled at once'
 );
 select is(tests.costs('old'), 'final each 50000 so far 50000 complete {fixed_cost}', 'the old code has a cost now');
 select results_eq(
-  $$ select (tests.found('one') ->> 'known_cost')::bigint, (tests.found('one') -> 'typed' ->> 'lining')::bigint, (tests.found('one') ->> 'without_finishing')::boolean $$,
+  $$ select (tests.found('one') ->> 'known_cost')::bigint, (tests.found('one') -> 'typed' ->> 'cutting')::bigint, (tests.found('one') ->> 'without_finishing')::boolean $$,
   $$ values (65000::bigint, 1500::bigint, true) $$, 'empty cells change nothing'
 );
 select lives_ok(
   $$ select public.save_product_costs(
-    tests.id('model', 'one'), '[{"part": "lining", "unit_price": 30000, "for_pieces": 20}]'
+    tests.id('model', 'one'), '[{"part": "cutting", "unit_price": 30000, "for_pieces": 20}]'
   ) $$, 'the form of one code can empty it again'
 );
 select is((tests.found('one') -> 'known_cost')::text, 'null', 'so the cost is worked out again');
 select throws_ok(
-  $$ select tests.sheet(jsonb_build_array(tests.typed('one', '{"typed": {"lining": 1000}}'))) $$, 'MC001', null,
+  $$ select tests.sheet(jsonb_build_array(tests.typed('one', '{"typed": {"cutting": 1000}}'))) $$, 'MC001', null,
   'what was typed in detail is not replaced from the table'
 );
-select is(tests.found('one') -> 'detailed', '["lining"]', 'and the table knows which part that is');
+select is(tests.found('one') -> 'detailed', '["cutting"]', 'and the table knows which part that is');
 select is(tests.found('one') -> 'recorded', '["fabric", "sewing"]', 'and which parts are recorded already');
 select lives_ok(
   $$ select tests.sheet(jsonb_build_array(tests.typed('old', '{"typed": {"fabric": 30000, "cutting": 4000, "sewing": 9000, "finishing": 2000}}'))) $$,

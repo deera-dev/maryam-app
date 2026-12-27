@@ -22,13 +22,11 @@ const isFilled = (row: EntryRow) =>
 
 function readLine(row: EntryRow, context: ClothContext, report: ReportProblem) {
   const read = readCloth(row, context)
-  const { model, part, name, unit, isPanel, quantity, forPieces, price } = read
+  const { model, name, isRecorded, unit, isPanel, quantity, forPieces, price } = read
   const typed = row.model ?? ''
   if (!typed.trim()) report('model', messages.check.choose, true)
   else if (!model) report('model', describeUnknownCode(context.models.choices, typed))
-  if (!row.part?.trim()) report('part', messages.check.choose, true)
-  else if (!part) report('part', messages.entryTable.unknown)
-  else if (model?.recorded.includes(part)) report('part', sheetTexts.clothRecorded)
+  if (isRecorded) report('name', sheetTexts.clothRecorded)
   if (name.length > 60) report('name', messages.check.tooLong)
   if (!(quantity > 0)) report('quantity', texts.checkQuantity)
   if (!unit) {
@@ -39,9 +37,9 @@ function readLine(row: EntryRow, context: ClothContext, report: ReportProblem) {
   }
   if (price < 1) report('price', texts.checkPrice, true)
   if (price > highestPrice) report('price', messages.purchase.checkPrice)
-  if (!model || !part || !unit) return undefined
+  if (!model || !unit) return undefined
   const item: TypedItem = {
-    part,
+    part: 'fabric',
     name,
     quantity,
     unit,
@@ -89,10 +87,7 @@ export function addLines(
 export function findWithoutCloth(rows: EntryRow[], models: CostedModels) {
   const listed = new Set(rows.map(({ model = '' }) => models.find(model)?.id))
   return models.choices.filter(
-    ({ id, recorded, detailed, typed }) =>
-      !listed.has(id) &&
-      !recorded.includes('fabric') &&
-      !detailed.includes('fabric') &&
-      !typed.fabric,
+    ({ id, recorded, typed }) =>
+      !listed.has(id) && !recorded.includes('fabric') && !typed.fabric,
   )
 }

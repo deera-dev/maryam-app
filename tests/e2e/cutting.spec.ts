@@ -93,6 +93,8 @@ test('an admin records a cut and its supplies, sees the cost, then voids it', as
   await expect(page.getByText('Rp 76.000', { exact: true })).toBeVisible()
   await expectToFit(page, testInfo, 'product-cost')
   await page.getByRole('link', { name: 'Isi HPP' }).click()
+  await page.getByRole('button', { name: 'Tambah kain atau puring' }).click()
+  await page.getByLabel(/^Nama, Kain dan puring/).fill('Puring')
   await page.getByLabel('Dipakai, Puring').fill('1')
   await page.getByLabel('Harga per yard, Puring').fill('2000')
   await expectToFit(page, testInfo, 'product-set-costs')

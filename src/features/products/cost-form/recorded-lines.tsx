@@ -16,8 +16,8 @@ const times = (many: string, each: number, total: number) =>
 
 export function recordedLines(cost: ProductCosts, part: CostPart): Line[] {
   const { records, pieces, cutting_rate, cutting_spreads, finishing_tasks } = cost
-  if (part === 'fabric' || part === 'lining') {
-    return records[part].map(({ name, unit, quantity, unit_price, total }) => {
+  if (part === 'fabric') {
+    return records.fabric.map(({ name, unit, quantity, unit_price, total }) => {
       const used = `${formatNumber(quantity)} ${messages.fabric.units[unit].toLowerCase()}`
       return {
         id: `${name}-${unit_price}`,

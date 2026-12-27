@@ -2,15 +2,13 @@ import { z } from 'zod'
 import type { Database } from '@/lib/database.types'
 
 type Enums = Database['public']['Enums']
-export type CostPart = Enums['cost_part']
+export type CostPart = Exclude<Enums['cost_part'], 'lining' | 'embroidery'>
 
 const costParts = [
   'fabric',
   'supply',
   'cutting',
   'sewing',
-  'lining',
-  'embroidery',
   'finishing',
   'other',
 ] as const satisfies CostPart[]
@@ -70,11 +68,11 @@ const cutFabrics = z.array(
     ...used,
     unit: z.enum(['yard', 'panel']),
     unit_price: z.number().nullable(),
+    is_lining: z.boolean(),
   }),
 )
 const records = z.object({
   fabric: cutFabrics,
-  lining: cutFabrics,
   supply: z.array(z.object({ ...used, unit: z.enum(supplyUnits) })),
   sewing: z.array(z.object({ rate: z.number(), quantity: z.number() })),
 })

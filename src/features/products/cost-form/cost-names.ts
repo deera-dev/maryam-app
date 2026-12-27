@@ -7,10 +7,11 @@ import { type CostRow, isCloth, nameKey } from './typed-costs'
 
 const costNames = z.array(
   z.object({
-    part: z.enum(['fabric', 'lining', 'supply', 'other']),
+    part: z.enum(['fabric', 'supply', 'other']),
     name: z.string(),
     price: z.number().nullable(),
     unit: z.enum(['yard', 'panel']).nullable(),
+    is_lining: z.boolean(),
   }),
 )
 export type CostName = z.infer<typeof costNames>[number]
@@ -30,11 +31,10 @@ export function useCostNames() {
   return names.data ?? unknownYet
 }
 
-const cloth: CostPart[] = ['lining', 'fabric']
-
 export function namesFor(part: CostPart, names: CostName[]) {
-  const parts = part === 'lining' ? cloth : [part]
-  return parts.flatMap((wanted) => names.filter((known) => known.part === wanted))
+  return names
+    .filter((known) => known.part === part)
+    .sort((one, other) => Number(other.is_lining) - Number(one.is_lining))
 }
 
 export function fillKnownPrice(row: CostRow, names: CostName[]): CostRow {

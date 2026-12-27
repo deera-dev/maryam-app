@@ -45,9 +45,9 @@ export const sampleCosts: ProductCosts = {
         quantity: 14.5,
         unit_price: 20_000,
         total: 290_000,
+        is_lining: false,
       },
     ],
-    lining: [],
     supply: [{ name: 'Kancing', unit: 'piece', quantity: 60, total: 480_000 }],
     sewing: [{ rate: 6_000, quantity: 10 }],
   },
@@ -89,7 +89,13 @@ type Changes = {
   costs?: Partial<ProductCosts>
   row?: Partial<typeof listed>
   sees?: boolean
-  names?: { part: string; name: string; price: number | null; unit?: string | null }[]
+  names?: {
+    part: string
+    name: string
+    price: number | null
+    unit?: string | null
+    is_lining?: boolean
+  }[]
 }
 
 export function openCosts(
@@ -105,7 +111,7 @@ export function openCosts(
     'POST /rest/v1/rpc/list_product_costs': () => [[{ ...listed, ...row }]],
     'POST /rest/v1/rpc/preview_product_costs': () => [{ ...sampleCosts, ...costs }],
     'POST /rest/v1/rpc/list_cost_names': () => [
-      names.map((name) => ({ unit: null, ...name })),
+      names.map((name) => ({ unit: null, is_lining: false, ...name })),
     ],
     'POST /rest/v1/rpc/save_product_costs': () => [null, 204],
   })

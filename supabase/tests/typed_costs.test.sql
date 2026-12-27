@@ -121,12 +121,12 @@ select tests.keep('old', tests.item('fabric', 30000, 'Wolfis', 45, 30), tests.it
 select is(tests.parts('old'), '45000 0 0 9000 0 0 = 54000 each 54000', 'until it is typed for one piece');
 select is(tests.gaps('old'), '{supply,cutting,finishing,fixed_cost}', 'and says what is still missing');
 
-select tests.keep('one', tests.item('cutting', 700), tests.item('lining', 900), tests.item('supply', 200, 'Zip', 2), tests.item('other', 5000, 'Photo'));
+select tests.keep('one', tests.item('cutting', 700), tests.item('fabric', 900, 'Puring'), tests.item('supply', 200, 'Zip', 2), tests.item('other', 5000, 'Photo'));
 select is(
   public.copy_product_costs(tests.id('model', 'one'), array[tests.id('model', 'old'), tests.id('model', 'one')]), 1,
   'typed costs are copied to other codes, never to the code itself'
 );
-select is(tests.parts('old'), '45000 400 700 9000 0 0 = 56000 each 56000', 'what a code already had stays, and its own extra costs are not copied');
+select is(tests.parts('old'), '45900 400 700 9000 0 0 = 56000 each 56000', 'what a code already had stays, and its own extra costs are not copied');
 select is(
   public.copy_product_costs(tests.id('model', 'one'), array[tests.id('model', 'old')]), 0, 'copying again fills nothing'
 );

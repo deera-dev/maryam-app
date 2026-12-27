@@ -79,10 +79,12 @@ begin
 
   return (
     select coalesce(jsonb_agg(
-      jsonb_build_object('part', known.part, 'name', known.name, 'price', known.price, 'unit', known.unit) order by lower(known.name)
+      jsonb_build_object('part', known.part, 'name', known.name, 'price', known.price, 'unit', known.unit, 'is_lining', known.is_lining)
+      order by lower(known.name)
     ), '[]')
     from (
-      select distinct on (named.part, lower(named.name)) named.part, named.name, named.price, named.unit
+      select distinct on (named.part, lower(named.name))
+        named.part, named.name, named.price, named.unit, named.is_lining
       from (
         select
           'supply'::public.cost_part as part, trim(left(supplies.name, 60)) as name, 1 as place, now() as priced_at,
@@ -94,20 +96,20 @@ begin
             order by purchases.purchased_on desc, lots.created_at desc
             limit 1
           ) as price,
-          null::public.fabric_unit as unit
+          null::public.fabric_unit as unit,
+          false as is_lining
         from public.supplies
         where supplies.brand_id = list_cost_names.brand_id and supplies.archived_at is null
         union all
         select
-          case when private.is_lining(fabrics.id) then 'lining' else 'fabric' end::public.cost_part,
-          trim(left(fabrics.name, 60)), 1, fabrics.created_at, private.last_fabric_price(fabrics.id), fabrics.unit
+          'fabric', trim(left(fabrics.name, 60)), 1, fabrics.created_at, private.last_fabric_price(fabrics.id),
+          fabrics.unit, private.is_lining(fabrics.id)
         from public.fabrics
         where fabrics.brand_id = list_cost_names.brand_id and fabrics.archived_at is null
         union all
-        select items.part, items.name, 2, items.created_at, items.unit_price, null
+        select items.part, items.name, 2, items.created_at, items.unit_price, null, items.part = 'fabric'
         from public.product_model_cost_items as items
-        where items.brand_id = list_cost_names.brand_id and items.part in ('fabric', 'lining', 'supply', 'other')
-          and items.name is not null and items.quantity > 0
+        where items.brand_id = list_cost_names.brand_id and items.part in ('fabric', 'supply', 'other') and items.quantity > 0
       ) as named
       order by named.part, lower(named.name), named.price is null, named.place, named.priced_at desc
     ) as known

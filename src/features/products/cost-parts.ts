@@ -64,14 +64,14 @@ export function recordedParts(
   return [
     {
       id: 'fabric',
-      name: texts.fabric,
+      name: messages.costForm.parts.fabric.title,
       total: cost.fabric_cost,
       gap: 'fabric',
       source: fabricSource(cost, modelId, brand),
     },
     {
       id: 'supply',
-      name: texts.supply,
+      name: messages.costForm.parts.supply.title,
       total: cost.supply_cost,
       gap: 'supply',
       source: managesBrand(brand) && { to: '/supplies/use', search: { model: modelId } },
@@ -93,14 +93,6 @@ export function recordedParts(
       gap: 'sewing',
       source: holdsRole(brand, sewingReaders) && { to: '/sewing/$modelId', params },
     },
-    {
-      id: 'lining',
-      name: texts.lining,
-      total: cost.lining_cost,
-      source:
-        cost.records.lining.length > 0 && holdsRole(brand, cutReaders) && cutTab(modelId),
-    },
-    { id: 'embroidery', name: texts.embroidery, total: cost.embroidery_cost },
     {
       id: 'finishing',
       name: texts.finishing,

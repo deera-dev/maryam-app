@@ -29,7 +29,7 @@ it('fills the costs of many codes at once', async () => {
         ...costed,
         id: 'third',
         code: 'W-003-WLF',
-        detailed: ['lining'],
+        detailed: ['cutting'],
         is_missing: false,
       },
     ],
@@ -39,11 +39,11 @@ it('fills the costs of many codes at once', async () => {
   await user.click((await amounts()).getByLabelText('Kode model, baris 1'))
   await user.paste(
     [
-      'Kode\tHPP\tKain\tUpah jahit\tFinishing\tPuring\tAlat',
-      'W-001-WLF\t65.000\t\t\t\t\t',
-      'W-003-WLF\t\t\t9.000\t\t2.000\t',
-      'W-002-WLF\t\t30.000\t9.000\t0\t1.500\ttidak',
-      'W-001-WLF\t\t\t\t\t\ttidak',
+      'Kode\tHPP\tUpah jahit\tFinishing\tUpah potong\tAlat',
+      'W-001-WLF\t65.000\t\t\t\t',
+      'W-003-WLF\t\t9.000\t\t2.000\t',
+      'W-002-WLF\t\t9.000\t0\t1.500\ttidak',
+      'W-001-WLF\t\t\t\t\ttidak',
     ].join('\n'),
   )
   expect(screen.getByText(/^Bagian ini diisi rinci/)).toBeVisible()
@@ -59,7 +59,7 @@ it('fills the costs of many codes at once', async () => {
         { product_model_id: 'first', known_cost: 65_000 },
         {
           product_model_id: 'second',
-          typed: { fabric: 30_000, sewing: 9_000, finishing: 0, lining: 1_500 },
+          typed: { cutting: 1_500, sewing: 9_000, finishing: 0 },
           without_supplies: true,
           without_finishing: true,
         },
@@ -87,7 +87,9 @@ it('lists the codes that are not complete yet', async () => {
 
 it('takes fabric and lining of many codes from the cutting book', async () => {
   const { server, user } = openCosts('/products/costs', {
-    names: [{ part: 'lining', name: 'Asahi', price: 15_000, unit: 'yard' }],
+    names: [
+      { part: 'fabric', name: 'Asahi', price: 15_000, unit: 'yard', is_lining: true },
+    ],
   })
   server.state.answers['POST /rest/v1/rpc/get_cost_sheet'] = () => [
     [
@@ -102,10 +104,10 @@ it('takes fabric and lining of many codes from the cutting book', async () => {
   await user.click(cloth.getByLabelText('Kode model, baris 1'))
   await user.paste(
     [
-      'Kode\tJenis\tNama kain\tTerpakai\tSatuan\tUntuk berapa baju\tHarga',
-      'W-001-WLF\tFuring\tAsahi\t350\tcm\t4\t',
-      'W-002-WLF\tKain\t\t14,5\t\t10\t20.000',
-      'W-001-WLF\tKain\t\t1\t\t\t20.000',
+      'Kode\tNama kain\tTerpakai\tSatuan\tUntuk berapa baju\tHarga',
+      'W-001-WLF\tAsahi\t350\tcm\t4\t',
+      'W-002-WLF\t\t14,5\t\t10\t20.000',
+      'W-001-WLF\t\t1\t\t\t20.000',
     ].join('\n'),
   )
   expect(cloth.getByLabelText('Satuan, baris 1')).toHaveAccessibleDescription(
@@ -124,7 +126,7 @@ it('takes fabric and lining of many codes from the cutting book', async () => {
           typed: { cutting: 3_000 },
           lines: [
             {
-              part: 'lining',
+              part: 'fabric',
               name: 'Asahi',
               quantity: 350,
               unit: 'centimeter',

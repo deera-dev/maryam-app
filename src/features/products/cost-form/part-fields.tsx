@@ -20,7 +20,7 @@ import {
 import { TypedRow } from './typed-row'
 
 const texts = messages.costForm
-const named: CostPart[] = ['fabric', 'lining', 'supply', 'other']
+const named: CostPart[] = ['fabric', 'supply', 'other']
 
 export type RowsValue = {
   rows: CostRow[]
@@ -44,7 +44,6 @@ export function PartFields(props: PartFieldsProps) {
   const { title, hint } = texts.parts[part]
   const hasRecords = recordedLines(cost, part).length > 0
   const known = namesFor(part, names).map(({ name }) => name)
-  const isTaken = hasRecords && (part === 'fabric' || part === 'lining')
   const mine = rows.flatMap((row, place) => (row.part === part ? [{ row, place }] : []))
   const change = (place: number, changes: Partial<CostRow>) =>
     write(
@@ -80,17 +79,13 @@ export function PartFields(props: PartFieldsProps) {
                 )}
                 pieces={cost.pieces}
                 onChange={(changes) => change(place, changes)}
-                onRemove={
-                  part === 'fabric' && mine.length === 1
-                    ? undefined
-                    : () => write(rows.filter((_, at) => at !== place))
-                }
+                onRemove={() => write(rows.filter((_, at) => at !== place))}
               />
             )
           })}
         </ul>
       ) : null}
-      {named.includes(part) && !isUnused && !isTaken ? (
+      {named.includes(part) && !isUnused ? (
         <Button
           variant="outline"
           size="sm"

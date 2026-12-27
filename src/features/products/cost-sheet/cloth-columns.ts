@@ -10,25 +10,19 @@ import { nameKey, readQuantity } from '../cost-form/typed-costs'
 import type { CostedModels } from './cost-rows'
 
 const texts = messages.costSheet
-const parts = messages.productModelCost
 const lengthTexts = messages.fabricLength
-
-export const partDirectory = createDirectory([
-  { id: 'lining' as const, label: parts.lining, names: ['Furing', 'Vuring', 'Lining'] },
-  { id: 'fabric' as const, label: parts.fabric, names: ['Bahan', 'Kain utama'] },
-])
 
 export type ClothContext = { models: CostedModels; names: CostName[] }
 
 export function readCloth(row: EntryRow, { models, names }: ClothContext) {
   const model = models.find(row.model ?? '')
-  const part = partDirectory.find(row.part ?? '')?.id
-  const typedName = (row.name ?? '').trim()
-  const name =
-    typedName || (part === 'fabric' ? (model?.fabric_name ?? '') : parts.lining)
-  const known = part
-    ? namesFor(part, names).find((one) => nameKey('', one.name) === nameKey('', name))
-    : undefined
+  const main = model?.fabric_name ?? ''
+  const name = (row.name ?? '').trim() || main
+  const isNamed = (other: string) => nameKey('', other) === nameKey('', name)
+  const known = namesFor('fabric', names).find((one) => isNamed(one.name))
+  const isRecorded = isNamed(main)
+    ? model?.recorded.includes('fabric')
+    : (known?.is_lining ?? true) && model?.recorded.includes('lining')
   const isPanel = known?.unit === 'panel'
   const typedUnit = (row.unit ?? '').trim()
   const unit: LengthUnit | undefined = typedUnit
@@ -40,8 +34,8 @@ export function readCloth(row: EntryRow, { models, names }: ClothContext) {
       : 'yard'
   return {
     model,
-    part,
     name,
+    isRecorded,
     isPanel,
     unit,
     quantity: readQuantity(row.quantity),
@@ -60,14 +54,9 @@ function describeEach(row: EntryRow, context: ClothContext) {
 
 export function clothColumns(context: ClothContext): EntryColumn[] {
   const { models, names } = context
-  const known = (part: 'fabric' | 'lining') =>
-    createDirectory(
-      [...new Set(namesFor(part, names).map(({ name }) => name))].map((name) => ({
-        id: name,
-        label: name,
-      })),
-    )
-  const directories = { fabric: known('fabric'), lining: known('lining') }
+  const fabrics = createDirectory(
+    namesFor('fabric', names).map(({ name }) => ({ id: name, label: name })),
+  )
   return [
     {
       id: 'model',
@@ -78,19 +67,17 @@ export function clothColumns(context: ClothContext): EntryColumn[] {
       carriesDown: true,
     },
     {
-      id: 'part',
-      label: texts.part,
-      headings: ['Kain atau puring', 'Jenis'],
-      kind: 'choice',
-      directory: () => partDirectory,
-      isShort: true,
-    },
-    {
       id: 'name',
       label: texts.clothName,
-      headings: ['Nama bahan', 'Nama puring', 'Bahan'],
+      headings: ['Kain', 'Puring', 'Nama bahan', 'Nama puring', 'Bahan'],
       kind: 'choice',
-      directory: (row) => directories[partDirectory.find(row.part ?? '')?.id ?? 'lining'],
+      directory: () => fabrics,
+      detail(row) {
+        const main = models.find(row.model ?? '')?.fabric_name
+        return main && !row.name?.trim()
+          ? texts.mainFabric.replace('{name}', main)
+          : undefined
+      },
     },
     {
       id: 'quantity',

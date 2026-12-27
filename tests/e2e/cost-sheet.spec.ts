@@ -14,7 +14,6 @@ test('the owner types a cost that is already known', async ({ page }, testInfo) 
   await expect(page.getByLabel('Kode model, baris 1').first()).toHaveValue('W-001-WLF')
   const cloth = page.getByRole('table', { name: 'Kain dan puring' })
   await cloth.getByLabel('Kode model, baris 1').fill('W-001-WLF')
-  await cloth.getByLabel('Bagian, baris 1').fill('Puring')
   await cloth.getByLabel('Nama kain, baris 1').fill('Asahi')
   await cloth.getByLabel('Dipakai, baris 1').fill('350')
   await cloth.getByLabel('Satuan, baris 1').fill('cm')
@@ -62,6 +61,8 @@ test('the owner types the parts of a cost and sees the total at once', async ({
   await page.getByRole('link', { name: 'Isi HPP' }).click()
   await page.getByLabel('Upah per baju, Upah potong').fill('1500')
   await page.getByLabel('Upah per baju, Upah jahit').fill('20000')
+  await page.getByRole('button', { name: 'Tambah kain atau puring' }).click()
+  await page.getByLabel(/^Nama, Kain dan puring/).fill('Puring')
   await page.getByLabel('Dipakai, Puring').fill('350')
   await page.getByLabel('Diukur dalam, Puring').selectOption('Cm')
   await page.getByLabel('Untuk berapa baju, Puring').fill('4')
@@ -70,9 +71,12 @@ test('the owner types the parts of a cost and sees the total at once', async ({
   await expect(
     page.getByText('3,8276 yard × Rp 15.000 ÷ 4 = Rp 14.354 per baju'),
   ).toBeVisible()
-  await page.getByLabel('Biaya, Bordir').fill('100000')
+  await page.getByRole('button', { name: 'Tambah alat atau aksesoris' }).click()
+  await page.getByLabel(/^Nama, Alat dan aksesoris/).fill('Bordir')
+  await page.getByLabel('Jumlah, Bordir').fill('1')
+  await page.getByLabel('Harga satuan, Bordir').fill('100000')
   await page.getByLabel('Untuk berapa baju, Bordir').fill('50')
-  await expect(page.getByText('Rp 100.000 ÷ 50 = Rp 2.000 per baju')).toBeVisible()
+  await expect(page.getByText('1 × Rp 100.000 ÷ 50 = Rp 2.000 per baju')).toBeVisible()
   await expect(page.getByRole('region', { name: 'Rincian HPP' })).toContainText(
     'Rp 38.554',
   )

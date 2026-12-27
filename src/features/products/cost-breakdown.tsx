@@ -50,7 +50,9 @@ function Line({ line }: { line: CostLine }) {
       </dt>
       {gap ? (
         <dd className="flex flex-wrap gap-x-3">
-          <span className="text-muted-foreground">{texts.notRecorded}</span>
+          <span className={amount ? 'font-bold' : 'text-muted-foreground'}>
+            {amount ? formatRupiah(amount) : texts.notRecorded}
+          </span>
           {source ? (
             <Link
               {...source}

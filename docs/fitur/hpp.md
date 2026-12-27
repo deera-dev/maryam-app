@@ -15,15 +15,16 @@ Komponen modal per pcs per kode model:
 | Bahan | Cutting dan harga lot asal (4.4) |
 | Alat | Pemakaian alat per kode model (4.3) |
 | Upah jahit | Upah per pcs dari data penjahit dan kode model (4.6, 4.7) |
-| Puring | Dari kain jenis puring yang tercatat di potongan. Kalau belum ada, diketik di "Isi HPP": terpakai berapa (cm, m, atau yard), untuk berapa baju, dan harga per yard |
-| Bordir dan biaya lain | Diketik per kode model di "Isi HPP" (`product_model_cost_items`) |
+| Puring | Termasuk kain. Dari potongan, atau diketik di "Isi HPP": terpakai berapa (cm, m, atau yard), untuk berapa baju, dan harga per yard |
+| Bordir | Termasuk alat dan aksesoris, diketik di "Isi HPP" |
+| Biaya lain | Diketik per kode model di "Isi HPP" (`product_model_cost_items`) |
 | Finishing | Total upah borongan finishing kode model itu (4.8) |
 | Upah potong | Tarif per pcs menurut jumlah gelaran × hasil potong (4.7, `cutting_wages`) |
 | Biaya tetap | Gaji, listrik, dan sewa yang dibagi rata ke tiap pcs, dari Pengaturan (`fixed_costs`) |
 | Toko | Biaya tetap per toko, ditambahkan jadi HPP masuk toko |
 
 ```
-modal per pcs = (total bahan + total alat + total upah potong + total upah jahit + total puring/bordir + total finishing) / pcs lolos
+modal per pcs = (total bahan + total alat + total upah potong + total upah jahit + total finishing + total biaya lain) / pcs lolos
 rugi reject per pcs = modal per pcs − (total modal / pcs hasil potong)
 ```
 

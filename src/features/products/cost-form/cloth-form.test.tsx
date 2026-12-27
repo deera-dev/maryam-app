@@ -1,10 +1,12 @@
-import { cleanup, screen, waitFor, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
+import { writeRows } from '@/shared/entry-table/entry-rows'
 import { describeInYards, toYards } from '@/shared/fabrics/fabric-length'
 import { openCosts } from '../../../../tests/fake-costs'
+import { readTypedCosts } from './typed-costs'
 
 const names = [
-  { part: 'lining', name: 'Asahi', price: 15_000, unit: 'yard' },
+  { part: 'fabric', name: 'Asahi', price: 15_000, unit: 'yard', is_lining: true },
   { part: 'fabric', name: 'Brokat', price: 90_000, unit: 'panel' },
 ]
 const part = async (name: string) => within(await screen.findByRole('region', { name }))
@@ -18,25 +20,26 @@ it('counts every length in yards', () => {
   expect(describeInYards(2, 'panel')).toBeNull()
 })
 
-it('takes lining as the cutting book writes it', async () => {
+it('adds lining as one more fabric, as the cutting book writes it', async () => {
   const { server, user } = openCosts('/products/first/costs', { names })
-  const lining = await part('Puring')
-  await user.type(lining.getByLabelText('Dipakai, Puring'), '350')
-  await user.selectOptions(lining.getByLabelText('Diukur dalam, Puring'), 'Cm')
-  await user.type(lining.getByLabelText('Untuk berapa baju, Puring'), '4')
-  expect(lining.getByText('350 cm ÷ 91,44 = 3,8276 yard')).toBeVisible()
-  await user.type(lining.getByLabelText('Nama, Puring'), 'asahi')
-  expect(lining.getByLabelText('Harga per yard, asahi')).toHaveValue('Rp 15.000')
-  expect(lining.getByText('Dari harga beli terakhir. Boleh diganti.')).toBeVisible()
+  const fabric = await part('Kain dan puring')
+  await user.click(fabric.getByRole('button', { name: 'Tambah kain atau puring' }))
+  await user.type(fabric.getByLabelText(/^Nama/), 'asahi')
+  await user.type(fabric.getByLabelText('Dipakai, asahi'), '350')
+  await user.selectOptions(fabric.getByLabelText('Diukur dalam, asahi'), 'Cm')
+  await user.type(fabric.getByLabelText('Untuk berapa baju, asahi'), '4')
+  expect(fabric.getByText('350 cm ÷ 91,44 = 3,8276 yard')).toBeVisible()
+  expect(fabric.getByLabelText('Harga per yard, asahi')).toHaveValue('Rp 15.000')
+  expect(fabric.getByText('Dari harga beli terakhir. Boleh diganti.')).toBeVisible()
   expect(
-    lining.getByText(/^3,8276 yard × Rp\s15.000 ÷ 4 = Rp\s14.354 per baju$/),
+    fabric.getByText(/^3,8276 yard × Rp\s15.000 ÷ 4 = Rp\s14.354 per baju$/),
   ).toBeVisible()
   await user.click(save())
   await waitFor(() =>
     expect(server.lastBody('save_product_costs')).toMatchObject({
       items: [
         {
-          part: 'lining',
+          part: 'fabric',
           name: 'asahi',
           quantity: 350,
           unit: 'centimeter',
@@ -48,53 +51,32 @@ it('takes lining as the cutting book writes it', async () => {
   )
 })
 
-it('keeps fabric that is sold per panel per panel, and lining without a name', async () => {
+it('keeps fabric that is sold per panel per panel, and asks for a name', async () => {
   const { server, user } = openCosts('/products/first/costs', { names })
-  const lining = await part('Puring')
-  await user.type(lining.getByLabelText('Dipakai, Puring'), '2')
-  await user.type(lining.getByLabelText('Harga per yard, Puring'), '12000')
-  await user.click(lining.getByRole('button', { name: 'Tambah puring' }))
-  await user.type(lining.getByLabelText('Nama, Puring 2'), 'Brokat')
-  expect(lining.queryByLabelText('Diukur dalam, Brokat')).not.toBeInTheDocument()
-  await user.type(lining.getByLabelText('Dipakai (panel), Brokat'), '1')
-  expect(lining.getByText(/^1 panel × Rp\s90.000 = Rp\s90.000 per baju$/)).toBeVisible()
+  const fabric = await part('Kain dan puring')
+  await user.click(fabric.getByRole('button', { name: 'Tambah kain atau puring' }))
+  await user.type(fabric.getByLabelText(/^Dipakai/), '1')
+  await user.click(save())
+  expect(await fabric.findByText('Isi namanya.')).toBeVisible()
+  await user.type(fabric.getByLabelText(/^Nama/), 'Brokat')
+  expect(fabric.queryByLabelText('Diukur dalam, Brokat')).not.toBeInTheDocument()
+  expect(fabric.getByLabelText('Dipakai (panel), Brokat')).toHaveValue('1')
+  expect(fabric.getByText(/^1 panel × Rp\s90.000 = Rp\s90.000 per baju$/)).toBeVisible()
   await user.click(save())
   await waitFor(() =>
     expect(server.lastBody('save_product_costs')).toMatchObject({
-      items: [
-        { part: 'lining', name: 'Puring', quantity: 2, unit: 'yard' },
-        { part: 'lining', name: 'Brokat', quantity: 1, unit: 'panel' },
-      ],
+      items: [{ part: 'fabric', name: 'Brokat', quantity: 1, unit: 'panel' }],
     }),
   )
 })
 
-it('shows lining that was cut, and keeps a plain cost as it was typed', async () => {
-  const lining = {
-    name: 'Asahi',
-    unit: 'yard' as const,
-    quantity: 5,
-    unit_price: 15_000,
-    total: 75_000,
-  }
-  openCosts('/products/first/costs', {
-    costs: {
-      lining_cost: 75_000,
-      records: { fabric: [], lining: [lining], supply: [], sewing: [] },
-    },
-  })
-  expect(await screen.findByRole('region', { name: 'Puring' })).toHaveTextContent(
-    /5 yard × Rp\s15.000 = Rp\s75.000 ÷ 10 pcs/,
-  )
-  expect(screen.queryByRole('button', { name: 'Tambah puring' })).not.toBeInTheDocument()
-  cleanup()
-
-  openCosts('/products/first/costs', {
+it('keeps a lining cost of before as it is, until it is typed anew', async () => {
+  const { server, user } = openCosts('/products/first/costs', {
     costs: {
       items: [
         {
-          part: 'lining',
-          name: null,
+          part: 'fabric',
+          name: 'Puring',
           quantity: 1,
           unit: null,
           unit_price: 60_000,
@@ -108,7 +90,27 @@ it('shows lining that was cut, and keeps a plain cost as it was typed', async ()
       ],
     },
   })
-  const plain = await part('Puring')
-  expect(plain.getByLabelText('Biaya, Puring')).toHaveValue('Rp 60.000')
-  expect(plain.getByLabelText('Untuk berapa baju, Puring')).toHaveValue('5')
+  const fabric = await part('Kain dan puring')
+  expect(fabric.getByText(/^Rp\s60.000 ÷ 5 = Rp\s12.000 per baju$/)).toBeVisible()
+  expect(fabric.getByText(/^Dulu diketik sebagai biaya/)).toBeVisible()
+  await user.type(screen.getByLabelText(/^Catatan/), 'Cek')
+  await user.click(save())
+  await waitFor(() =>
+    expect(server.lastBody('save_product_costs')).toMatchObject({
+      items: [{ name: 'Puring', quantity: 1, unit_price: 60_000, for_pieces: 5 }],
+    }),
+  )
+  expect(server.lastBody('save_product_costs')).not.toHaveProperty('items.0.unit')
+})
+
+it('moves parts of an older draft to their new place', () => {
+  const draft = writeRows([
+    { part: 'lining', name: '', quantity: '', price: '100', pieces: '' },
+    { part: 'embroidery', name: '', quantity: '', price: '5000', pieces: '2' },
+    { part: 'embroidery', name: '', quantity: '', price: '', pieces: '' },
+  ])
+  expect(readTypedCosts(draft).items).toEqual([
+    { part: 'fabric', name: 'Puring', quantity: 1, unit_price: 100, for_pieces: 1 },
+    { part: 'supply', name: 'Bordir', quantity: 1, unit_price: 5_000, for_pieces: 2 },
+  ])
 })

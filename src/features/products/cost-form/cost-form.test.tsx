@@ -11,7 +11,7 @@ const unrecorded = {
   cutting_rate: null,
   cutting_spreads: null,
   finishing_tasks: [],
-  records: { fabric: [], lining: [], supply: [], sewing: [] },
+  records: { fabric: [], supply: [], sewing: [] },
   gaps: ['fabric' as const],
 }
 const item = {
@@ -32,12 +32,14 @@ const part = (name: string) => screen.findByRole('region', { name })
 it('does not take costs from who may not see them', async () => {
   openCosts('/products/first/costs', { sees: false })
   expect(await screen.findByRole('heading', { name: 'Isi HPP' })).toBeVisible()
-  expect(screen.queryByRole('region', { name: 'Kain' })).not.toBeInTheDocument()
+  expect(
+    screen.queryByRole('region', { name: 'Kain dan puring' }),
+  ).not.toBeInTheDocument()
 })
 
 it('shows how every recorded part is counted', async () => {
   openCosts('/products/first/costs')
-  expect(await part('Kain')).toHaveTextContent(
+  expect(await part('Kain dan puring')).toHaveTextContent(
     /Rp\s29.000.*14,5 yard × Rp\s20.000 = Rp\s290.000 ÷ 10 pcs/,
   )
   expect(await part('Alat dan aksesoris')).toHaveTextContent(/60 pcs = Rp\s480.000/)
@@ -50,8 +52,8 @@ it('shows how every recorded part is counted', async () => {
 
 it('counts what is typed, and saves it', async () => {
   const { server, user } = openCosts('/products/first/costs', { costs: unrecorded })
-  const fabric = within(await part('Kain'))
-  expect(fabric.getByLabelText('Nama, Wolfis')).toHaveValue('Wolfis')
+  const fabric = within(await part('Kain dan puring'))
+  expect(fabric.getByText('Bahan utama')).toBeVisible()
   expect(fabric.getByLabelText('Untuk berapa baju, Wolfis')).toHaveValue('10')
   await user.type(fabric.getByLabelText('Dipakai, Wolfis'), '14,5')
   await user.type(fabric.getByLabelText('Harga per yard, Wolfis'), '20000')
@@ -59,9 +61,13 @@ it('counts what is typed, and saves it', async () => {
     fabric.getByText(/^14,5 yard × Rp\s20.000 ÷ 10 = Rp\s29.000 per baju$/),
   ).toBeVisible()
   await user.type(screen.getByLabelText('Upah per baju, Upah jahit'), '35000')
-  await user.type(screen.getByLabelText('Biaya, Bordir'), '100000')
-  await user.type(screen.getByLabelText('Untuk berapa baju, Bordir'), '10')
-  expect(screen.getByText(/^Rp\s100.000 ÷ 10 = Rp\s10.000 per baju$/)).toBeVisible()
+  await user.click(screen.getByRole('button', { name: 'Tambah alat atau aksesoris' }))
+  const supplies = within(await part('Alat dan aksesoris'))
+  await user.type(supplies.getByLabelText(/^Nama/), 'Bordir')
+  await user.type(supplies.getByLabelText('Jumlah, Bordir'), '1')
+  await user.type(supplies.getByLabelText('Harga satuan, Bordir'), '100000')
+  await user.type(supplies.getByLabelText('Untuk berapa baju, Bordir'), '10')
+  expect(screen.getByText(/^1 × Rp\s100.000 ÷ 10 = Rp\s10.000 per baju$/)).toBeVisible()
   await user.click(screen.getByLabelText('Tidak pakai finishing'))
   expect(screen.queryByLabelText('Upah per baju, Finishing')).not.toBeInTheDocument()
 
@@ -75,7 +81,7 @@ it('counts what is typed, and saves it', async () => {
       for_pieces: 10,
     },
     { part: 'sewing', name: null, quantity: 1, unit_price: 35_000, for_pieces: 1 },
-    { part: 'embroidery', name: null, quantity: 1, unit_price: 100_000, for_pieces: 10 },
+    { part: 'supply', name: 'Bordir', quantity: 1, unit_price: 100_000, for_pieces: 10 },
   ]
   await waitFor(() =>
     expect(server.lastBody('preview_product_costs')).toEqual({
@@ -110,12 +116,12 @@ it('adds accessories with the price that is known', async () => {
   await user.click(screen.getByRole('button', { name: 'Simpan' }))
   expect(await supplies.findByText('Isi jumlahnya, misal 6 atau 0,25.')).toBeVisible()
   expect(screen.getByText(/^1 baris belum benar/)).toBeVisible()
-  await user.type(supplies.getByLabelText(/^Jumlah per baju/), '6')
+  await user.type(supplies.getByLabelText(/^Jumlah/), '6')
   expect(supplies.getByText(/^6 × Rp\s500 = Rp\s3.000 per baju$/)).toBeVisible()
 
   await user.click(screen.getByRole('button', { name: 'Tambah alat atau aksesoris' }))
   await user.type(supplies.getByLabelText('Nama, Alat dan aksesoris 2'), 'KANCING')
-  await user.type(supplies.getByLabelText('Jumlah per baju, KANCING'), '1')
+  await user.type(supplies.getByLabelText('Jumlah, KANCING'), '1')
   await user.click(screen.getByRole('button', { name: 'Simpan' }))
   expect(await supplies.findByText('Nama ini sudah ada di atas.')).toBeVisible()
   await user.click(supplies.getByRole('button', { name: 'Hapus KANCING' }))
@@ -141,8 +147,8 @@ it('changes a standard price for one code only', async () => {
   expect(supplies.getByText(/^1 × Rp\s1.800 = Rp\s1.800 per baju$/)).toBeVisible()
   expect(supplies.getByText(/^Isi jumlahnya untuk model ini/)).toBeVisible()
   await user.click(supplies.getByRole('button', { name: 'Ubah Plastik' }))
-  await user.clear(supplies.getByLabelText('Jumlah per baju, Plastik'))
-  await user.type(supplies.getByLabelText('Jumlah per baju, Kancing'), '0')
+  await user.clear(supplies.getByLabelText('Jumlah, Plastik'))
+  await user.type(supplies.getByLabelText('Jumlah, Kancing'), '0')
   expect(supplies.getByText('Tidak dipakai di kode ini')).toBeVisible()
   await user.click(screen.getByRole('button', { name: 'Simpan' }))
   await waitFor(() =>
@@ -153,48 +159,4 @@ it('changes a standard price for one code only', async () => {
       ],
     }),
   )
-})
-
-it('says when a record took the place of what was typed', async () => {
-  openCosts('/products/first/costs', {
-    costs: {
-      items: [
-        {
-          ...item,
-          is_standard: false,
-          standard_quantity: null,
-          standard_price: null,
-          counted_pieces: 0,
-          total: 0,
-        },
-        {
-          ...item,
-          part: 'sewing',
-          name: null,
-          unit_price: 5_000,
-          is_standard: false,
-          standard_quantity: null,
-          standard_price: null,
-          counted_pieces: 4,
-          total: 20_000,
-        },
-      ],
-      typed: {
-        note: 'Dada',
-        known_cost: 65_000,
-        counts_known: false,
-        without_supplies: false,
-        without_finishing: false,
-      },
-    },
-  })
-  expect(await part('Alat dan aksesoris')).toHaveTextContent(
-    'Tidak dihitung lagi, karena sudah ada catatannya.',
-  )
-  expect(await part('Upah jahit')).toHaveTextContent(
-    'Dihitung untuk 4 pcs yang belum ada catatannya.',
-  )
-  expect(screen.getByLabelText(/^HPP per baju/)).toHaveValue('Rp 65.000')
-  expect(screen.getByText(/^Tidak dipakai, karena semua bagian/)).toBeVisible()
-  expect(screen.getByLabelText(/^Catatan/)).toHaveValue('Dada')
 })

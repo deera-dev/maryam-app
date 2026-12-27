@@ -39,12 +39,9 @@ export type CostedModels = ReturnType<typeof buildCostedModels>
 export function costColumns(models: CostedModels): EntryColumn[] {
   const headings = {
     known_cost: ['HPP', 'Modal'],
-    fabric: ['Bahan'],
     cutting: ['Potong'],
     sewing: ['Jahit'],
     finishing: [],
-    lining: ['Furing', 'Lining'],
-    embroidery: [],
   }
   return [
     {
@@ -83,9 +80,7 @@ export function costColumns(models: CostedModels): EntryColumn[] {
 const isFilled = (row: EntryRow) =>
   [...amounts, 'without_supplies'].some((id) => row[id]?.trim())
 
-type Lines = Map<string, TypedItem[]>
-
-export function readCosts(content: string, models: CostedModels, lines: Lines) {
+export function readCosts(content: string, models: CostedModels) {
   const problems: RowProblems = {}
   const costs = new Map<string, EnteredCost>()
   let skipped = 0
@@ -109,9 +104,7 @@ export function readCosts(content: string, models: CostedModels, lines: Lines) {
       if (!(amount >= 0 && amount <= highest)) report(id, messages.purchase.checkPrice)
       else if (id === 'known_cost') cost.known_cost = amount
       else if (model.recorded.includes(id)) report(id, texts.isRecorded)
-      else if (lines.get(model.id)?.some(({ part }) => part === id)) {
-        report(id, texts.isInCloth)
-      } else if (model.detailed.includes(id)) report(id, texts.isDetailed)
+      else if (model.detailed.includes(id)) report(id, texts.isDetailed)
       else {
         cost.typed = { ...cost.typed, [id]: amount }
         if (id === 'finishing') cost.without_finishing = amount === 0

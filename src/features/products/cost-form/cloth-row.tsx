@@ -5,12 +5,15 @@ import { MoneyField } from '@/shared/ui/money-field'
 import { SelectField } from '@/shared/ui/select-field'
 import { describeCloth, describeCounted } from './describe-row'
 import { NameField } from './name-field'
+import { type CostRow, isPlain } from './typed-costs'
 import type { TypedRowProps } from './typed-row'
 
 const texts = messages.costForm
 
 export function ClothRow(props: TypedRowProps) {
-  const { row, title, names = [], problems, counted, pieces, onChange, onRemove } = props
+  const { row, title, names = [], problems, counted, pieces, onRemove } = props
+  const onChange = (changes: Partial<CostRow>) =>
+    props.onChange(isPlain(row) && !changes.name ? { unit: 'yard', ...changes } : changes)
   const isPanel = row.unit === 'panel'
   const pricePer = messages.receiveFabric.prices[isPanel ? 'panel' : 'yard']
   const used = isPanel ? `${texts.used} (panel)` : texts.used
@@ -19,14 +22,23 @@ export function ClothRow(props: TypedRowProps) {
 
   return (
     <li className="flex flex-col gap-2 border-b pb-4 last:border-b-0 last:pb-0">
-      <NameField
-        title={title}
-        value={row.name ?? ''}
-        names={names}
-        error={problems.name}
-        onChange={(name) => onChange({ name })}
-        onRemove={onRemove}
-      />
+      {row.main ? (
+        <p className="break-words px-1 font-bold">
+          {title}
+          <span className="block font-normal text-muted-foreground">
+            {messages.cutting.mainFabric}
+          </span>
+        </p>
+      ) : (
+        <NameField
+          title={title}
+          value={row.name ?? ''}
+          names={names}
+          error={problems.name}
+          onChange={(name) => onChange({ name })}
+          onRemove={onRemove}
+        />
+      )}
       <div className="grid grid-cols-2 gap-2">
         <FormField
           label={used}
@@ -45,7 +57,7 @@ export function ClothRow(props: TypedRowProps) {
             label={messages.receiveFabric.unit}
             aria-label={label(messages.receiveFabric.unit)}
             choices={lengthChoices}
-            value={row.unit}
+            value={row.unit || 'yard'}
             onChange={({ target }) => onChange({ unit: target.value as LengthUnit })}
           />
         )}

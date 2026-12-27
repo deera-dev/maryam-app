@@ -5,7 +5,6 @@ create or replace view private.typed_cost_parts as
     sum(round(private.to_yards(items.quantity, items.unit) * items.unit_price / items.for_pieces))::bigint as amount,
     count(*) > 1 or bool_or(
       items.quantity <> 1 or items.for_pieces <> 1 or items.unit in ('meter', 'centimeter')
-      or (items.part = 'lining' and items.name is not null)
     ) as is_detailed
   from public.product_model_cost_items as items
   where items.part not in ('supply', 'other')
@@ -17,11 +16,11 @@ as $$
   select array_remove(array[
     case when exists (
       select from private.cut_fabrics as used
-      where used.product_model_id = outcomes.product_model_id and used.part = 'fabric'
+      where used.product_model_id = outcomes.product_model_id and not used.is_lining
     ) then 'fabric' end,
     case when exists (
       select from private.cut_fabrics as used
-      where used.product_model_id = outcomes.product_model_id and used.part = 'lining'
+      where used.product_model_id = outcomes.product_model_id and used.is_lining
     ) then 'lining' end,
     case when exists (
       select from public.cutting_wages as wages
@@ -43,12 +42,6 @@ language plpgsql set search_path = ''
 as $$
 #variable_conflict use_column
 begin
-  delete from public.product_model_cost_items as kept
-  where kept.product_model_id = model.id and kept.part = 'lining' and kept.name is null
-    and exists (
-      select from jsonb_to_recordset(keep_fabric_lines.lines) as line (part public.cost_part) where line.part = 'lining'
-    );
-
   insert into public.product_model_cost_items as kept (
     brand_id, product_model_id, part, name, quantity, unit, unit_price, for_pieces, sort_order
   )
@@ -59,7 +52,7 @@ begin
   cross join lateral jsonb_to_record(entry.typed) as line (
     part public.cost_part, name text, quantity numeric, unit public.quantity_unit, unit_price bigint, for_pieces integer
   )
-  where line.part in ('fabric', 'lining')
+  where line.part = 'fabric'
   on conflict (product_model_id, part, lower(name)) do update set
     name = excluded.name,
     quantity = excluded.quantity,
@@ -145,9 +138,11 @@ declare
   source public.product_models;
   target public.product_models;
   target_id uuid;
+  main_name text;
   filled integer := 0;
 begin
   select * into source from public.product_models as models where models.id = copy_product_costs.from_id;
+  select trim(left(fabrics.name, 60)) into main_name from public.fabrics where fabrics.id = source.main_fabric_id;
   perform private.require_brand(source.brand_id, '{}');
   perform private.require_permission(source.brand_id, 'view_cost');
 
@@ -166,8 +161,10 @@ begin
     from public.product_model_cost_items as items
     where items.product_model_id = source.id
       and items.part <> 'other'
-      and (items.part <> 'fabric' or target.main_fabric_id = source.main_fabric_id)
-      and items.part <> all (private.recorded_cost_parts(target.id))
+      and case when items.part = 'fabric' then
+        not private.is_fabric_recorded(target.id, items.name)
+        and (lower(items.name) <> lower(main_name) or target.main_fabric_id = source.main_fabric_id)
+      else items.part <> all (private.recorded_cost_parts(target.id)) end
       and not exists (
         select from public.product_model_costs as kept
         where kept.product_model_id = target.id and (
@@ -176,8 +173,11 @@ begin
       )
       and not exists (
         select from public.product_model_cost_items as own
-        where own.product_model_id = target.id and own.part = items.part
-          and (items.part <> 'supply' or lower(own.name) = lower(items.name))
+        where own.product_model_id = target.id and own.part = items.part and case items.part
+          when 'supply' then lower(own.name) = lower(items.name)
+          when 'fabric' then (lower(own.name) = lower(main_name)) = (lower(items.name) = lower(main_name))
+          else true
+        end
       );
     if found then
       filled := filled + 1;
