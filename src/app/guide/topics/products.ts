@@ -167,6 +167,10 @@ export const productTopics = {
         'Tekan **Daftarkan**, lalu isi tanggal potongnya. Kalau lupa, isi kira-kira. Hanya admin dan owner yang bisa.',
       ],
       [
+        'Nomor atau bahan kode lamanya salah?',
+        'Buka kodenya, tekan **Betulkan kode lama**.',
+      ],
+      [
         'Terlanjur salah?',
         'Buka catatannya, tekan **Batalkan stok awal**, lalu catat lagi.',
       ],
