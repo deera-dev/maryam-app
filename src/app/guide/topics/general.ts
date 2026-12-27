@@ -107,11 +107,13 @@ export const generalTopics = {
       ],
       [
         'Cuma angka atau suppliernya yang salah?',
-        'Tidak perlu dibatalkan. Tekan **Betulkan pembelian**, **Betulkan stok awal**, atau **Betulkan utang lama**.',
+        'Tekan **Betulkan pembelian** atau **Betulkan stok awal**.',
       ],
       ['Stok dan uangnya bagaimana?', 'Kembali sendiri seperti sebelum dicatat.'],
-      ['Catatannya terhapus?', 'Tidak. Tetap ada dengan tanda **Dibatalkan**.'],
-      ['Siapa yang membatalkan kelihatan?', 'Ya. Nama, jam, dan alasannya tercatat.'],
+      [
+        'Catatannya terhapus?',
+        'Tidak. Tetap ada dengan tanda **Dibatalkan**, nama, jam, dan alasannya.',
+      ],
     ],
   },
   reportProblem: {
