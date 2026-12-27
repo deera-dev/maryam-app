@@ -17,6 +17,7 @@ type EmptyColumn =
   | 'voided_by_name'
   | 'void_reason'
   | 'own_void_until'
+  | 'own_undo_until'
 export type Settlement = Enums['difference_settlement']
 
 const modelRules = z.array(
@@ -120,6 +121,14 @@ export async function settleDifference(
     delivery_note_id: deliveryId,
     product_item_id: itemId,
     settlement,
+  })
+  if (error) throw error
+}
+
+export async function undoReceipt(client: AppClient, deliveryId: string, reason: string) {
+  const { error } = await client.rpc('undo_goods_receipt', {
+    delivery_note_id: deliveryId,
+    reason,
   })
   if (error) throw error
 }

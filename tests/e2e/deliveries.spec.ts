@@ -68,4 +68,13 @@ test('goods go from the warehouse to a store, one of them missing', async ({
   await page.getByRole('tab', { name: 'Stok' }).click()
   await expect(page.getByText('Gudang jadi', { exact: true })).toBeVisible()
   await expect(page.getByText('Toko 1', { exact: true })).toBeVisible()
+
+  await page.goto('/deliveries')
+  await page.getByRole('link', { name: /Gudang jadi ke Toko 1/ }).click()
+  await page.getByRole('button', { name: 'Batalkan penerimaan' }).click()
+  const undoing = page.getByRole('dialog', { name: 'Batalkan penerimaan' })
+  await undoing.getByLabel('Alasan').fill('Salah hitung')
+  await expectToFit(page, testInfo, 'receipt-undo')
+  await undoing.getByRole('button', { name: 'Batalkan penerimaan' }).click()
+  await expect(page.getByRole('link', { name: 'Terima kiriman' })).toBeVisible()
 })

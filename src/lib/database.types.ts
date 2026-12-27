@@ -3506,6 +3506,7 @@ export type Database = {
           created_by: string | null
           fabric_colorway_id: string | null
           id: string
+          is_dropped: boolean
           product_model_id: string
           size_id: string
         }
@@ -3517,6 +3518,7 @@ export type Database = {
           created_by?: string | null
           fabric_colorway_id?: string | null
           id?: string
+          is_dropped?: boolean
           product_model_id: string
           size_id: string
         }
@@ -3527,6 +3529,7 @@ export type Database = {
           created_by?: string | null
           fabric_colorway_id?: string | null
           id?: string
+          is_dropped?: boolean
           product_model_id?: string
           size_id?: string
         }
@@ -7277,6 +7280,19 @@ export type Database = {
         }
         Returns: undefined
       }
+      correct_past_model: {
+        Args: {
+          cut_on: string
+          cutter_id: string
+          draft_id?: string
+          editing_key?: string
+          main_fabric_id: string
+          note?: string
+          product_model_id: string
+          sequence_number: number
+        }
+        Returns: undefined
+      }
       correct_purchase: {
         Args: {
           draft_id?: string
@@ -7550,6 +7566,7 @@ export type Database = {
         Returns: {
           can_receive: boolean
           can_settle: boolean
+          can_undo_receipt: boolean
           can_void: boolean
           created_at: string
           created_by_name: string
@@ -7558,6 +7575,7 @@ export type Database = {
           id: string
           models: Json
           note: string
+          own_undo_until: string
           own_void_until: string
           quantity: number
           received_at: string
@@ -11609,6 +11627,10 @@ export type Database = {
         Returns: string[]
       }
       try_push_device: { Args: { endpoint: string }; Returns: undefined }
+      undo_goods_receipt: {
+        Args: { delivery_note_id: string; reason: string }
+        Returns: undefined
+      }
       undo_sewing_card_hand_in: {
         Args: { reason: string; sewing_card_id: string }
         Returns: undefined

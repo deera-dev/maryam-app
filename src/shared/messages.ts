@@ -3429,6 +3429,10 @@ export const messages = {
       },
     },
     unsettled: 'Menunggu admin',
+    undo: 'Batalkan penerimaan',
+    undoBody:
+      'Barangnya keluar lagi dari stok tujuan dan kirimannya kembali menunggu diterima. Setelah itu hitung dan terima ulang.',
+    notReceived: 'Kiriman ini belum diterima. Muat ulang halamannya.',
     void: 'Batalkan kiriman',
     voidBody: 'Barangnya kembali ke stok lokasi asal.',
     print: 'Cetak surat jalan',
@@ -4013,6 +4017,10 @@ export const messages = {
   },
   pastModel: {
     title: 'Kode lama',
+    correct: 'Betulkan kode lama',
+    correctBody:
+      'Stok, harga, dan HPP yang sudah diisi tetap. Yang berubah hanya kodenya dan keterangannya.',
+    hasCut: 'Kode ini punya hasil potong. Betulkan lewat Betulkan potongan.',
     noCutter: 'Belum ada tukang potong berinisial {initials}.',
     noFabric: 'Belum ada bahan dengan singkatan {shortCode}.',
     body: 'Untuk barang yang dipotong sebelum aplikasi ini dipakai.',

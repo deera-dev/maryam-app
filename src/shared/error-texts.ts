@@ -41,6 +41,8 @@ export const errorTexts: Record<string, string> = {
   FP002: messages.yearClosing.noCodes,
   FP003: messages.yearClosing.hasCodes,
   MC001: messages.costSheet.isTotal,
+  DN005: messages.delivery.notReceived,
+  CT013: messages.pastModel.hasCut,
   PP001: messages.debt.checkDebts,
   PP002: messages.error.debtChanged,
   PP003: messages.error.debtPaid,
