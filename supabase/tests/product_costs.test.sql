@@ -6,14 +6,14 @@ select plan(22);
 
 create function tests.costs() returns text language sql
 as $$
-  select concat_ws(' ', status, fabric_cost, sewing_cost, lining_cost, embroidery_cost, finishing_cost, '=', total_cost, 'each', unit_cost, 'lost', reject_loss)
+  select concat_ws(' ', status, fabric_cost, sewing_cost, supply_cost, finishing_cost, '=', total_cost, 'each', unit_cost, 'lost', reject_loss)
   from public.get_product_costs(tests.id('model', 'one'))
 $$;
 create function tests.extra(for_pieces integer, lining bigint, embroidery bigint) returns void language sql
 as $$
   select public.save_product_costs(tests.id('model', 'one'), jsonb_build_array(
-    jsonb_build_object('part', 'lining', 'unit_price', lining, 'for_pieces', for_pieces),
-    jsonb_build_object('part', 'embroidery', 'unit_price', embroidery, 'for_pieces', for_pieces)
+    jsonb_build_object('part', 'fabric', 'name', 'Puring', 'unit_price', lining, 'for_pieces', for_pieces),
+    jsonb_build_object('part', 'supply', 'name', 'Bordir', 'unit_price', embroidery, 'for_pieces', for_pieces)
   ), ' By hand ')
 $$;
 create function tests.example(pieces integer, rejected integer, total bigint) returns table (unit_cost bigint, reject_loss bigint)
@@ -26,8 +26,8 @@ begin
     when tests.item('black') then pieces / 2 else pieces / 2 - rejected end;
   update public.finishing_defects set quantity = rejected / 2;
   delete from public.product_model_cost_items;
-  insert into public.product_model_cost_items (brand_id, product_model_id, part, unit_price, for_pieces)
-  select costs.brand_id, costs.product_model_id, 'lining', total - costs.total_cost, costs.pieces
+  insert into public.product_model_cost_items (brand_id, product_model_id, part, name, unit_price, for_pieces)
+  select costs.brand_id, costs.product_model_id, 'other', 'Rest', total - costs.total_cost, costs.pieces
   from private.product_model_costs as costs where costs.product_model_id = tests.id('model', 'one');
   return query select costs.unit_cost, costs.reject_loss from private.product_model_costs as costs
   where costs.product_model_id = tests.id('model', 'one');
@@ -41,15 +41,15 @@ grant execute on all functions in schema tests to authenticated;
 
 select tests.sign_in_as('owner');
 select is(
-  tests.costs(), 'provisional 240000 40000 0 0 0 = 280000 each 14000 lost', 'sewing wages of every card join the fabric'
+  tests.costs(), 'provisional 240000 40000 0 0 = 280000 each 14000 lost', 'sewing wages of every card join the fabric'
 );
 select tests.extra(1, 1000, 500);
 select is(
-  tests.costs(), 'provisional 240000 40000 20000 10000 0 = 310000 each 15500 lost', 'lining and embroidery follow the cut pieces'
+  tests.costs(), 'provisional 260000 40000 10000 0 = 310000 each 15500 lost', 'lining and embroidery follow the cut pieces'
 );
 select tests.extra(20, 30000, 0);
 select is(
-  tests.costs(), 'provisional 240000 40000 30000 0 0 = 310000 each 15500 lost', 'or are one sum for the model'
+  tests.costs(), 'provisional 270000 40000 0 0 = 310000 each 15500 lost', 'or are one sum for the model'
 );
 select results_eq(
   $$ select items -> 0 ->> 'unit_price', items -> 0 ->> 'for_pieces', typed ->> 'note'
@@ -68,7 +68,7 @@ select tests.sign_in_as('keeper');
 select tests.receive('one', 10, 8);
 select tests.sign_in_as('owner');
 select is(
-  tests.costs(), 'provisional 240000 40000 30000 0 9500 = 319500 each 15975 lost', 'one piece is still to be inspected'
+  tests.costs(), 'provisional 270000 40000 0 9500 = 319500 each 15975 lost', 'one piece is still to be inspected'
 );
 select tests.sign_in_as('sewing');
 select tests.inspect(2, 0, 1, 0);
@@ -76,7 +76,7 @@ select tests.sign_in_as('finisher');
 select tests.found('rejected', 'white', 1, 'crooked', 2);
 select tests.sign_in_as('owner');
 select is(
-  tests.costs(), 'final 240000 40000 30000 0 9500 = 319500 each 17750 lost 1775', 'the cost is final once every piece passed or failed'
+  tests.costs(), 'final 270000 40000 0 9500 = 319500 each 17750 lost 1775', 'the cost is final once every piece passed or failed'
 );
 select results_eq(
   $$ select passed, rejected, reject_reasons -> 0 ->> 'name', finishing_tasks -> 0 ->> 'amount'
@@ -85,7 +85,7 @@ select results_eq(
 );
 select results_eq(
   $$ select code, status::text, unit_cost, reject_loss, extra_cost from public.list_product_costs(tests.id('brand', 'a'), only_with_loss => true) $$,
-  $$ values ('W-001-WLF', 'final', 17750::bigint, 1775::bigint, 30000::bigint) $$, 'the list shows the same'
+  $$ values ('W-001-WLF', 'final', 17750::bigint, 1775::bigint, 0::bigint) $$, 'the list shows the same'
 );
 select is_empty(
   $$ select id from public.list_product_costs(tests.id('brand', 'a'), only_statuses => '{provisional}') $$, 'and filters on it'

@@ -12,7 +12,7 @@ import type { WorkOrder } from '@/shared/work-orders/work-order-queries'
 import { CuttingFields } from './cutting-fields'
 import { recordCutting } from './cutting-requests'
 import { type CuttingInput, cuttingRules } from './cutting-rules'
-import type { UsedFabric } from './used-fabrics'
+import { startFabric } from './used-fabrics'
 
 const texts = messages.cutting
 
@@ -33,13 +33,10 @@ function startCut(order: WorkOrder | undefined, cutterId: string): CuttingInput 
   const fabricIds = order
     ? [order.main_fabric_id, ...order.combinations.map(({ id }) => id)]
     : []
-  const fabrics = fabricIds.map(
-    (fabric_id): UsedFabric => ({ fabric_id, unit: 'yard', colorways: {} }),
-  )
   return {
     cutter_id: cutterId,
     cut_on: today(),
-    fabrics: JSON.stringify(fabrics),
+    fabrics: JSON.stringify(fabricIds.map(startFabric)),
     main_fabric_id: order?.main_fabric_id ?? '',
     short_code: '',
     results: '{}',

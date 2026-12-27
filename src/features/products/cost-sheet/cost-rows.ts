@@ -11,6 +11,7 @@ import {
 import { formatNumber } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { describeUnknownCode, modelChoice } from '@/shared/product-models/model-choices'
+import type { TypedItem } from '../cost-requests'
 import { type CostedModel, type SheetPart, sheetParts } from './cost-sheet-requests'
 
 const texts = messages.costSheet
@@ -25,6 +26,7 @@ export type EnteredCost = {
   product_model_id: string
   known_cost?: number
   typed?: Partial<Record<SheetPart, number>>
+  lines?: TypedItem[]
   without_supplies?: true
   without_finishing?: boolean
 }
@@ -37,12 +39,9 @@ export type CostedModels = ReturnType<typeof buildCostedModels>
 export function costColumns(models: CostedModels): EntryColumn[] {
   const headings = {
     known_cost: ['HPP', 'Modal'],
-    fabric: ['Bahan'],
     cutting: ['Potong'],
     sewing: ['Jahit'],
     finishing: [],
-    lining: ['Furing', 'Lining'],
-    embroidery: [],
   }
   return [
     {

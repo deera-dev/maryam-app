@@ -1,8 +1,10 @@
 import type { EntryColumn } from '@/shared/entry-table/entry-column'
 import type { EntryRow } from '@/shared/entry-table/entry-rows'
+import { unitDirectory } from '@/shared/fabrics/unit-directory'
 import { formatNumber } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { isMainFabric } from './cut-fabric-rows'
+import { describeRow, isShared } from './cut-fabric-use'
 import type { CutFabricContext } from './unfilled-models'
 
 const texts = messages.cutFabric
@@ -42,7 +44,8 @@ export function cutFabricColumns(context: CutFabricContext): EntryColumn[] {
       kind: 'quantity',
       unit(row) {
         const fabric = fabricOf(row)
-        return fabric && messages.fabric.units[fabric.unit].toLowerCase()
+        if (!fabric || row.unit?.trim()) return undefined
+        return messages.fabric.units[fabric.unit].toLowerCase()
       },
       hint(row) {
         const colorway = fabricOf(row)?.colors.find(row.color ?? '')
@@ -52,18 +55,40 @@ export function cutFabricColumns(context: CutFabricContext): EntryColumn[] {
       },
     },
     {
+      id: 'unit',
+      label: messages.fabricLength.unit,
+      headings: ['Ukuran', 'Diukur dalam'],
+      kind: 'choice',
+      directory: () => unitDirectory,
+      isShort: true,
+      isHalf: true,
+      detail(row) {
+        const fabric = fabricOf(row)
+        return fabric && describeRow(row, fabric.unit, cutOf(row)?.pieces ?? 0)
+      },
+    },
+    {
+      id: 'for_pieces',
+      label: messages.fabricLength.forPieces,
+      headings: ['Untuk', 'Untuk baju', 'Untuk pcs'],
+      kind: 'pieces',
+      hint: () => texts.forAll,
+      isHalf: true,
+    },
+    {
       id: 'pieces',
       label: texts.pieces,
       headings: ['Pcs', 'Hasil potong', 'Potong'],
       kind: 'pieces',
       hint(row) {
         const cut = cutOf(row)
-        if (!cut || !isMainFabric(context, row)) return undefined
+        if (!cut || !(isShared(row) || isMainFabric(context, row))) return undefined
         return texts.ofTotal.replace('{amount}', formatNumber(cut.pieces))
       },
       isClosed: (row) =>
-        cutOf(row)?.was_inspected === true ||
-        (fabricOf(row) !== undefined && !isMainFabric(context, row)),
+        !isShared(row) &&
+        (cutOf(row)?.was_inspected === true ||
+          (fabricOf(row) !== undefined && !isMainFabric(context, row))),
     },
   ]
 }

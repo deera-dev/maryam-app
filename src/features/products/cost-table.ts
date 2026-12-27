@@ -20,7 +20,7 @@ const parts = [
   { id: 'supply', label: texts.supply, total: (cost: ListedCost) => cost.supply_cost },
   { id: 'cutting', label: texts.cutting, total: (cost: ListedCost) => cost.cutting_cost },
   { id: 'sewing', label: texts.sewing, total: (cost: ListedCost) => cost.sewing_cost },
-  { id: 'extra', label: texts.extra, total: (cost: ListedCost) => cost.extra_cost },
+  { id: 'extra', label: texts.other, total: (cost: ListedCost) => cost.extra_cost },
   {
     id: 'finishing',
     label: texts.finishing,
@@ -47,7 +47,7 @@ export const costFile: ListFile<ListedCost> = {
         [texts.supply, ({ supply_cost }) => supply_cost],
         [texts.cutting, ({ cutting_cost }) => cutting_cost],
         [texts.sewing, ({ sewing_cost }) => sewing_cost],
-        [texts.extra, ({ extra_cost }) => extra_cost],
+        [texts.other, ({ extra_cost }) => extra_cost],
         [texts.finishing, ({ finishing_cost }) => finishing_cost],
         [texts.total, ({ total_cost }) => total_cost],
         [texts.fixedCosts, ({ fixed_cost }) => fixed_cost],

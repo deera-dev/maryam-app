@@ -84,6 +84,10 @@ export const materialTopics = {
         'Warnanya tidak ada?',
         'Catat dulu kainnya di **Terima bahan** atau **Stok awal**.',
       ],
+      [
+        'Di buku tertulis 350 cm untuk 4 baju?',
+        'Isi **Terpakai** 350, **Satuan** cm, dan **Untuk berapa baju** 4. Totalnya dihitung sendiri ke yard untuk semua hasil potong.',
+      ],
       ['Belum tahu semuanya?', 'Isi yang tahu saja. Sisanya tetap menunggu.'],
     ],
   },

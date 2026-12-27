@@ -6,10 +6,17 @@ import { Button } from '@/shared/ui/button'
 import { eachPiece } from '../cost-lines'
 import type { Source } from '../cost-parts'
 import type { CostPart, ProductCosts } from '../cost-requests'
-import { type CostName, fillKnownPrice } from './cost-names'
+import { ClothRow } from './cloth-row'
+import { type CostName, fillKnownPrice, namesFor } from './cost-names'
 import { PartSection } from './part-section'
 import { RecordedLines, recordedLines } from './recorded-lines'
-import { blankRow, type CostRow, nameKey, type readTypedCosts } from './typed-costs'
+import {
+  blankRow,
+  type CostRow,
+  isCloth,
+  nameKey,
+  type readTypedCosts,
+} from './typed-costs'
 import { TypedRow } from './typed-row'
 
 const texts = messages.costForm
@@ -36,7 +43,7 @@ export function PartFields(props: PartFieldsProps) {
   const { rows, problems, write } = value
   const { title, hint } = texts.parts[part]
   const hasRecords = recordedLines(cost, part).length > 0
-  const unit = messages.fabric.units[cost.main_fabric.unit].toLowerCase()
+  const known = namesFor(part, names).map(({ name }) => name)
   const mine = rows.flatMap((row, place) => (row.part === part ? [{ row, place }] : []))
   const change = (place: number, changes: Partial<CostRow>) =>
     write(
@@ -58,33 +65,27 @@ export function PartFields(props: PartFieldsProps) {
       {hasRecords ? null : children}
       {mine.length > 0 && !isUnused ? (
         <ul aria-label={title} className="flex flex-col gap-4">
-          {mine.map(({ row, place }, index) => (
-            <TypedRow
-              key={`${place}-${row.standard ? row.name : ''}`}
-              row={row}
-              title={row.name?.trim() || (index > 0 ? `${title} ${index + 1}` : title)}
-              unit={unit}
-              names={
-                named.includes(part)
-                  ? names.flatMap(({ part: of, name }) => (of === part ? [name] : []))
-                  : undefined
-              }
-              problems={problems[place] ?? {}}
-              counted={cost.items.find(
-                (item) => nameKey(item.part, item.name) === nameKey(part, row.name),
-              )}
-              pieces={cost.pieces}
-              onChange={(changes) => change(place, changes)}
-              onRemove={
-                part === 'fabric' && mine.length === 1
-                  ? undefined
-                  : () => write(rows.filter((_, at) => at !== place))
-              }
-            />
-          ))}
+          {mine.map(({ row, place }, index) => {
+            const Row = isCloth(row) ? ClothRow : TypedRow
+            return (
+              <Row
+                key={`${place}-${row.standard ? row.name : ''}`}
+                row={row}
+                title={row.name?.trim() || (index > 0 ? `${title} ${index + 1}` : title)}
+                names={named.includes(part) ? known : undefined}
+                problems={problems[place] ?? {}}
+                counted={cost.items.find(
+                  (item) => nameKey(item.part, item.name) === nameKey(part, row.name),
+                )}
+                pieces={cost.pieces}
+                onChange={(changes) => change(place, changes)}
+                onRemove={() => write(rows.filter((_, at) => at !== place))}
+              />
+            )
+          })}
         </ul>
       ) : null}
-      {named.includes(part) && !isUnused && !(part === 'fabric' && hasRecords) ? (
+      {named.includes(part) && !isUnused ? (
         <Button
           variant="outline"
           size="sm"

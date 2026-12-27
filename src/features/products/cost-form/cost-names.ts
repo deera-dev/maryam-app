@@ -2,16 +2,20 @@ import { useQuery } from '@tanstack/react-query'
 import { z } from 'zod'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
-import { type CostRow, nameKey } from './typed-costs'
+import type { CostPart } from '../cost-requests'
+import { type CostRow, isCloth, nameKey } from './typed-costs'
 
 const costNames = z.array(
   z.object({
-    part: z.enum(['supply', 'other']),
+    part: z.enum(['fabric', 'supply', 'other']),
     name: z.string(),
     price: z.number().nullable(),
+    unit: z.enum(['yard', 'panel']).nullable(),
+    is_lining: z.boolean(),
   }),
 )
 export type CostName = z.infer<typeof costNames>[number]
+const unknownYet: CostName[] = []
 
 export function useCostNames() {
   const client = useClient()
@@ -24,13 +28,28 @@ export function useCostNames() {
       return costNames.parse(data)
     },
   })
-  return names.data ?? []
+  return names.data ?? unknownYet
+}
+
+export function namesFor(part: CostPart, names: CostName[]) {
+  return names
+    .filter((known) => known.part === part)
+    .sort((one, other) => Number(other.is_lining) - Number(one.is_lining))
 }
 
 export function fillKnownPrice(row: CostRow, names: CostName[]): CostRow {
-  if (row.price) return row
-  const known = names.find(
-    ({ part, name }) => nameKey(part, name) === nameKey(row.part, row.name),
+  const known = namesFor(row.part, names).find(
+    ({ name }) => nameKey('', name) === nameKey('', row.name),
   )
-  return known?.price ? { ...row, price: String(known.price) } : row
+  if (!isCloth(row)) {
+    return row.price || !known?.price ? row : { ...row, price: String(known.price) }
+  }
+  const price = String(known?.price ?? '')
+  return {
+    ...row,
+    known: price,
+    ...(!row.price || row.price === row.known ? { price } : {}),
+    ...(known?.unit === 'panel' ? { unit: 'panel' } : {}),
+    ...(known?.unit !== 'panel' && row.unit === 'panel' ? { unit: 'yard' } : {}),
+  }
 }

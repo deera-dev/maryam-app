@@ -1,24 +1,34 @@
 import { z } from 'zod'
 import { messages } from '@/shared/messages'
-import { type CostedModels, readCosts } from './cost-rows'
+import type { ClothContext } from './cloth-columns'
+import { addLines, readClothRows } from './cloth-rows'
+import { readCosts } from './cost-rows'
 
 const texts = messages.entryTable
-const costSheetFields = z.object({ rows: z.string().min(1, texts.empty) })
+const costSheetFields = z.object({ rows: z.string(), fabrics: z.string() })
 
 export type CostSheetInput = z.input<typeof costSheetFields>
 
-export function costSheetRules(models: CostedModels) {
-  return costSheetFields.transform(({ rows }, context) => {
-    const { problems, costs } = readCosts(rows, models)
-    const wrongRows = Object.keys(problems).length
-    if (wrongRows > 0 || costs.length === 0) {
-      context.addIssue({
-        code: 'custom',
-        path: ['rows'],
-        message: wrongRows
-          ? texts.check.replace('{amount}', String(wrongRows))
-          : texts.empty,
-      })
+export function readCostSheet({ rows, fabrics }: CostSheetInput, known: ClothContext) {
+  const cloth = readClothRows(fabrics, known)
+  const amounts = readCosts(rows, known.models)
+  return { cloth, amounts, costs: addLines(amounts.costs, cloth.lines) }
+}
+
+export function costSheetRules(known: ClothContext) {
+  return costSheetFields.transform((typed, context) => {
+    const { cloth, amounts, costs } = readCostSheet(typed, known)
+    const report = (field: keyof CostSheetInput, message: string) =>
+      context.addIssue({ code: 'custom', path: [field], message })
+    const wrong = [
+      ['rows', Object.keys(amounts.problems).length],
+      ['fabrics', Object.keys(cloth.problems).length],
+    ] as const
+    for (const [field, count] of wrong) {
+      if (count > 0) report(field, texts.check.replace('{amount}', String(count)))
+    }
+    if (costs.length === 0 && wrong.every(([, count]) => count === 0)) {
+      report('rows', texts.empty)
     }
     return { costs }
   })

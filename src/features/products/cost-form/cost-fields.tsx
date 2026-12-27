@@ -21,8 +21,6 @@ const partsInOrder: CostPart[] = [
   'cutting',
   'sewing',
   'finishing',
-  'lining',
-  'embroidery',
   'other',
 ]
 

@@ -23,7 +23,7 @@ const texts = messages.costForm
 const noFilters = { statuses: [], complete: [], losses: [], dates: [] }
 
 const nameItem = ({ part, name }: CostItem) =>
-  part === 'supply' && name ? name : texts.parts[part].title
+  (part === 'supply' || part === 'fabric') && name ? name : texts.parts[part].title
 
 export function CopyCosts({ modelId, cost }: { modelId: string; cost: ProductCosts }) {
   const copied = cost.items.filter(

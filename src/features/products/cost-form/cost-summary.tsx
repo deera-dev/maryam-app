@@ -45,8 +45,8 @@ export function CostSummary({ modelId, cost }: CostSummaryProps) {
             )}
           >
             <dt className="min-w-0 break-words">{name}</dt>
-            <dd className={cn(gap ? 'text-muted-foreground' : 'font-bold')}>
-              {gap || amount === null ? texts.empty : formatRupiah(amount)}
+            <dd className={cn(gap && !amount ? 'text-muted-foreground' : 'font-bold')}>
+              {(gap && !amount) || amount === null ? texts.empty : formatRupiah(amount)}
             </dd>
           </div>
         ))}

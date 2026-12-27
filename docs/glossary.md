@@ -100,7 +100,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Bonus dan denda staf | `salary_adjustment` | Sama dengan bonus dan denda pekerja, tapi ikut gaji bulanan |
 | Kasbon staf | `staff_cash_advance` | Kasbon yang dipotong dari gaji, di buku mutasi yang sama dengan pekerja |
 | Tanggal gajian | `pay_day` | Tanggal gaji dibayar tiap bulan. 31 berarti hari terakhir |
-| HPP | `cogs` / `unit_cost` | Biaya membuat satu pcs: bahan, alat, upah jahit, puring dan bordir, finishing. Di layar selalu ditulis HPP, bukan modal (keputusan Denny, 26 Des 2026) |
+| HPP | `cogs` / `unit_cost` | Biaya membuat satu pcs: bahan (termasuk puring), alat dan aksesoris (termasuk bordir), upah, dan finishing. Di layar selalu ditulis HPP, bukan modal (keputusan Denny, 26 Des 2026) |
 | HPP sementara | `product_model_cost` | Biaya bahan dan alat satu kode model dibagi pcs hasil potong, sebelum upah dan finishing dihitung |
 | Biaya tetap | `fixed_cost`, `fixed_cost_sheet` | Biaya yang sama untuk semua model (gaji, listrik, sewa, toko), dibagi rata ke tiap pcs. Satu daftar berlaku mulai satu tanggal |
 | HPP sejauh ini | `cost_so_far` | HPP dari yang sudah tercatat, selama masih ada yang belum |

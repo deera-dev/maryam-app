@@ -4,7 +4,9 @@ import { requiredChoice } from '@/shared/form-rules'
 import { today } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import type { RecordedCut } from './cutting-requests'
-import { hasWholePanels, isCounted, readUsedFabrics, toUsages } from './used-fabrics'
+import { countCut, isShared, isShareKnown } from './fabric-share'
+import { hasWholePanels, isCounted, toUsages } from './fabric-usages'
+import { readUsedFabrics, readWhole } from './used-fabrics'
 
 const texts = messages.cutting
 const typedPieces = z.record(z.string(), z.record(z.string(), z.string()))
@@ -36,7 +38,7 @@ export function countedPieces(content: string) {
 
 const highestRate = 10_000_000
 
-export const cuttingRules = z.object({
+const cutFields = z.object({
   cutter_id: requiredChoice,
   cut_on: z.string().refine((day) => day !== '' && day <= today(), texts.checkDate),
   fabrics: z
@@ -47,7 +49,16 @@ export const cuttingRules = z.object({
     })
     .refine(({ usages }) => usages.length > 0, texts.checkFabrics)
     .refine(({ usages }) => isCounted(usages), messages.purchase.checkQuantity)
-    .refine(({ usages }) => hasWholePanels(usages), messages.receiveFabric.wholePanels),
+    .refine(
+      ({ fabrics }) =>
+        hasWholePanels(toUsages(fabrics.filter((fabric) => !isShared(fabric)))),
+      messages.receiveFabric.wholePanels,
+    )
+    .refine(
+      ({ fabrics }) =>
+        fabrics.filter(isShared).every(({ for_pieces }) => readWhole(for_pieces) > 0),
+      messages.fabricLength.checkForPieces,
+    ),
   main_fabric_id: z.string(),
   short_code: z
     .string()
@@ -78,15 +89,37 @@ export const cuttingRules = z.object({
   reason: z.string().trim().max(500, messages.check.tooLong),
 })
 
-const correctedRules = cuttingRules.extend({
-  reason: cuttingRules.shape.reason.min(1, messages.void.checkReason),
+const correctedFields = cutFields.extend({
+  reason: cutFields.shape.reason.min(1, messages.void.checkReason),
 })
-const piecesOnlyRules = correctedRules.extend({
+const piecesOnlyRules = correctedFields.extend({
   fabrics: z.string().transform(() => ({ fabrics: [], usages: [] })),
 })
 
-export function rulesFor({ usages }: RecordedCut) {
-  return usages.length > 0 ? correctedRules : piecesOnlyRules
+function countFabrics(isUncolored: boolean) {
+  return (typed: z.output<typeof cutFields>, context: z.RefinementCtx) => {
+    const { fabrics } = typed.fabrics
+    const { main_fabric_id, results } = typed
+    const cut = countCut({ fabrics, mainFabricId: main_fabric_id, results, isUncolored })
+    const usages = toUsages(fabrics, { cut })
+    const report = (message: string) =>
+      context.addIssue({ code: 'custom', path: ['fabrics'], message })
+    if (!isShareKnown(fabrics, cut)) report(messages.fabricLength.missingPieces)
+    else if (!hasWholePanels(usages)) report(messages.receiveFabric.wholePanels)
+    return {
+      ...typed,
+      main_fabric_id: cut.mainFabricId,
+      fabrics: { fabrics, usages },
+    }
+  }
+}
+
+export const cuttingRules = cutFields.transform(countFabrics(false))
+
+export function rulesFor({ usages, is_uncolored }: RecordedCut) {
+  return usages.length > 0
+    ? correctedFields.transform(countFabrics(is_uncolored))
+    : piecesOnlyRules
 }
 
 export type CuttingInput = z.input<typeof cuttingRules>

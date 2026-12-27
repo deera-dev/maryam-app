@@ -138,8 +138,8 @@ it('shows where every part of the cost comes from, up to the store', async () =>
     textContent?.replace(/\u00a0/g, ' '),
   )
   expect(lines).toEqual([
-    'KainRp 29.000Rp 290.000 dibagi 10 pcs',
-    'AlatRp 48.000Rp 480.000 dibagi 10 pcs',
+    'Kain dan puringRp 29.000Rp 290.000 dibagi 10 pcs',
+    'Alat dan aksesorisRp 48.000Rp 480.000 dibagi 10 pcs',
     'Upah potongRp 4.000Rp 40.000 dibagi 10 pcs · 2x gelaran',
     'Upah jahitRp 6.000Rp 60.000 dibagi 10 pcs',
     'FinishingRp 3.000Rp 30.000 dibagi 10 pcs · Setrika Rp 20.000 · Lipat Rp 10.000',
@@ -170,7 +170,7 @@ it('says what is missing, and opens the place to fill it in', async () => {
   expect(screen.getByText('Rp 17.700')).toBeVisible()
   expect(screen.getByText('Belum dicatat: Kain, Alat, Biaya tetap.')).toBeVisible()
   expect(screen.getAllByText('Belum dicatat')).toHaveLength(3)
-  expect(screen.getByRole('link', { name: 'Isi Alat' })).toHaveAttribute(
+  expect(screen.getByRole('link', { name: 'Isi Alat dan aksesoris' })).toHaveAttribute(
     'href',
     '/supplies/use?model=first',
   )

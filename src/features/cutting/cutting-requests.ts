@@ -2,7 +2,7 @@ import { z } from 'zod'
 import type { AppClient } from '@/lib/supabase'
 import type { DraftKey } from '@/shared/drafts/draft-form'
 import type { CuttingOutput } from './cutting-rules'
-import type { FabricUsage } from './used-fabrics'
+import type { FabricUsage } from './fabric-usages'
 
 const previewRules = z.object({
   fabric_id: z.string().nullable(),

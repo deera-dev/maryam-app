@@ -33,9 +33,9 @@ export const costTopics = {
     steps: [
       'Buka **Produk**, lalu **HPP**. Tekan kodenya, lalu **Isi HPP**.',
       'Lihat bagian **Dari catatan**. Itu terisi sendiri, tidak perlu diketik lagi.',
-      'Ketik yang belum ada: alat dan aksesoris, upah, puring, bordir.',
-      'Lihat **Rincian HPP**. Totalnya langsung berubah.',
-      'Tekan **Simpan**.',
+      'Tekan **Tambah kain atau puring**. Ketik seperti di buku potongan: terpakai berapa, untuk berapa baju, dan harga per yard.',
+      'Ketik juga yang lain kalau belum ada: alat, aksesoris, bordir, dan upah.',
+      'Totalnya langsung kelihatan di bawah. Tekan **Simpan**.',
       'Kode lain sama isinya? Tekan **Salin ke kode lain**.',
     ],
     questions: [
@@ -44,8 +44,8 @@ export const costTopics = {
         'Tidak. Yang tercatat selalu menang. Ketikan cuma mengisi yang belum ada.',
       ],
       [
-        'Untuk apa **Untuk berapa baju**?',
-        'Kalau yang kamu tahu harga totalnya. Misal bordir Rp 100.000 untuk 50 baju: isi 100.000 dan 50.',
+        'Di buku tertulis cm atau meter?',
+        'Pilih di **Diukur dalam**. Dihitung sendiri ke yard. 1 yard itu 91,44 cm.',
       ],
       [
         'Harganya naik?',
@@ -66,10 +66,10 @@ export const costTopics = {
     places: ['costSheet'],
     steps: [
       'Buka **Produk**, lalu **HPP**. Tekan **Isi HPP banyak kode**.',
-      'Tekan tombol tambah kode yang belum lengkap, atau ketik kodenya.',
-      'Isi kain, upah, dan lainnya per baju. Bisa ditempel dari Excel. Yang tertulis **Ada** dilewati saja.',
+      'Tekan tombol tambah kode yang belum lengkap, atau ketik kodenya. Bisa ditempel dari Excel.',
+      'Isi upah dan lainnya per baju. Yang tertulis **Ada** dilewati saja. Tidak pakai alat? Pilih **Tidak pakai**. Tidak pakai finishing? Isi 0.',
+      'Kain dan puring diisi di tabel **Kain dan puring**: terpakai berapa, untuk berapa baju. Persis seperti buku potongan.',
       'Cuma tahu totalnya? Isi **HPP per pcs** saja.',
-      'Tidak pakai alat? Pilih **Tidak pakai**. Tidak pakai finishing? Isi 0.',
       'Tekan **Simpan**.',
     ],
     questions: [

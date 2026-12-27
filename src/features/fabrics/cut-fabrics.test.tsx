@@ -130,3 +130,31 @@ it('says when nothing waits', async () => {
   openCuts([])
   expect(await screen.findByText(/^Semua potongan sudah diisi kainnya/)).toBeVisible()
 })
+
+it('takes what the cutting book says, for the garments it says', async () => {
+  const { server, user } = openCuts()
+  await user.type(await screen.findByLabelText('Terpakai, baris 1'), '350')
+  await user.type(screen.getByLabelText('Satuan, baris 1'), 'cm{Enter}')
+  expect(screen.getByLabelText('Satuan, baris 1')).toHaveAccessibleDescription(
+    '= 3,83 yard',
+  )
+  await user.type(screen.getByLabelText('Untuk berapa baju, baris 1'), '4')
+  expect(screen.getByLabelText('Satuan, baris 1')).toHaveAccessibleDescription(
+    '= 15,31 yard untuk 16 baju',
+  )
+  await user.type(screen.getByLabelText('Satuan, baris 1'), '{Backspace}{Backspace}m')
+  await user.click(save())
+  expect(await screen.findByText(/^Sisanya 18 yard/)).toBeVisible()
+  await user.type(screen.getByLabelText('Satuan, baris 1'), '{Backspace}senti')
+  await user.click(save())
+  await waitFor(() =>
+    expect(server.lastBody('record_cut_fabrics')).toMatchObject({
+      cuts: [
+        {
+          usages: [{ colorway_id: 'w1', unit: 'centimeter', quantity: 1400 }],
+          pieces: [{ colorway_id: 'w1', quantity: 16 }],
+        },
+      ],
+    }),
+  )
+})

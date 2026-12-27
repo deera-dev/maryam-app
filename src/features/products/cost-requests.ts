@@ -36,7 +36,7 @@ export async function getProductCosts(
 export type TypedItem = Pick<
   CostItem,
   'part' | 'name' | 'quantity' | 'unit_price' | 'for_pieces'
->
+> & { unit?: CostItem['unit'] }
 export type TypedCosts = {
   items: TypedItem[]
   known_cost: number | null

@@ -9,16 +9,9 @@ import { FabricsField } from './fabrics-field'
 import { ModelCodeFields } from './model-code-fields'
 import { ResultsField } from './results-field'
 import { SpreadsField } from './spreads-field'
-import { type CuttingForm, useCuttingPreview } from './use-cutting-preview'
+import { type CuttingForm, type KnownCut, useCuttingPreview } from './use-cutting-preview'
 
 const texts = messages.cutting
-
-export type KnownCut = {
-  modelId?: string
-  sizeIds?: string[]
-  colorwayIds?: string[]
-  hasFabric?: boolean
-}
 
 type CuttingFieldsProps = { form: CuttingForm; known?: KnownCut | undefined }
 
@@ -27,7 +20,7 @@ export function CuttingFields({ form, known }: CuttingFieldsProps) {
   const { errors } = formState
   const cutters = useChoices('cutters')
   const hasCutters = cutters.data?.some(({ archived_at }) => archived_at === null)
-  const preview = useCuttingPreview(form, known?.modelId)
+  const { preview, cut } = useCuttingPreview(form, known)
   const mainFabricId = known?.colorwayIds ? watch('main_fabric_id') : preview.fabric_id
 
   return (
@@ -57,6 +50,7 @@ export function CuttingFields({ form, known }: CuttingFieldsProps) {
               value={field.value}
               error={fieldState.error?.message}
               preview={preview}
+              cut={cut}
               onChange={field.onChange}
             />
           )}

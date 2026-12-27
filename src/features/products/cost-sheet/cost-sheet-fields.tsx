@@ -1,34 +1,60 @@
 import { ListPlus } from 'lucide-react'
 import { useMemo } from 'react'
 import { Controller, type UseFormReturn } from 'react-hook-form'
-import { isBlankRow, readRows, writeRows } from '@/shared/entry-table/entry-rows'
+import {
+  type EntryRow,
+  isBlankRow,
+  mostRows,
+  readRows,
+  writeRows,
+} from '@/shared/entry-table/entry-rows'
 import { EntryTable } from '@/shared/entry-table/entry-table'
 import type { EntryValue } from '@/shared/entry-table/use-line-actions'
 import { messages } from '@/shared/messages'
 import { Button } from '@/shared/ui/button'
-import { type CostedModels, costColumns, findMissing, readCosts } from './cost-rows'
-import type { CostSheetInput, CostSheetOutput } from './cost-sheet-rules'
+import { type ClothContext, clothColumns } from './cloth-columns'
+import { findWithoutCloth } from './cloth-rows'
+import { costColumns, findMissing } from './cost-rows'
+import {
+  type CostSheetInput,
+  type CostSheetOutput,
+  readCostSheet,
+} from './cost-sheet-rules'
 
 const texts = messages.costSheet
 
 type CostSheetFieldsProps = {
   form: UseFormReturn<CostSheetInput, unknown, CostSheetOutput>
-  models: CostedModels
+  known: ClothContext
 }
 
-export function CostSheetFields({ form, models }: CostSheetFieldsProps) {
-  const content = form.watch('rows')
-  const { problems, skipped } = readCosts(content, models)
-  const columns = useMemo(() => costColumns(models), [models])
-  const value = useMemo<EntryValue>(
+function useTable(form: CostSheetFieldsProps['form'], field: keyof CostSheetInput) {
+  return useMemo<EntryValue>(
     () => ({
-      read: () => form.getValues('rows'),
+      read: () => form.getValues(field),
       write: (rows) =>
-        form.setValue('rows', rows, { shouldValidate: form.formState.isSubmitted }),
+        form.setValue(field, rows, { shouldValidate: form.formState.isSubmitted }),
     }),
-    [form],
+    [form, field],
   )
-  const missing = findMissing(readRows(content), models)
+}
+
+function addRows(value: EntryValue, added: EntryRow[]) {
+  const typed = readRows(value.read()).filter((row) => !isBlankRow(row))
+  value.write(writeRows([...typed, ...added].slice(0, mostRows)))
+}
+
+export function CostSheetFields({ form, known }: CostSheetFieldsProps) {
+  const { models } = known
+  const typed = { rows: form.watch('rows'), fabrics: form.watch('fabrics') }
+  const { amounts, cloth } = readCostSheet(typed, known)
+  const columns = useMemo(() => costColumns(models), [models])
+  const ofCloth = useMemo(() => clothColumns(known), [known])
+  const rows = useTable(form, 'rows')
+  const fabrics = useTable(form, 'fabrics')
+  const missing = findMissing(readRows(typed.rows), models)
+  const withoutCloth = findWithoutCloth(readRows(typed.fabrics), models)
+  const { skipped } = amounts
 
   return (
     <>
@@ -41,33 +67,73 @@ export function CostSheetFields({ form, models }: CostSheetFieldsProps) {
             label={texts.table}
             columns={columns}
             content={field.value}
-            value={value}
-            problems={problems}
+            value={rows}
+            problems={amounts.problems}
             showsMissing={form.formState.isSubmitted}
             error={fieldState.error?.message}
             note={skipped > 0 ? texts.skipped.replace('{amount}', String(skipped)) : null}
             focusRef={field.ref}
             tools={
-              missing.length > 0 ? (
-                <Button
-                  variant="outline"
-                  onClick={() =>
-                    value.write(
-                      writeRows([
-                        ...readRows(value.read()).filter((row) => !isBlankRow(row)),
-                        ...missing.map(({ label }) => ({ model: label })),
-                      ]),
-                    )
-                  }
-                >
-                  <ListPlus aria-hidden className="size-5" />
-                  {texts.addMissing.replace('{amount}', String(missing.length))}
-                </Button>
-              ) : null
+              <AddCodes
+                text={texts.addMissing}
+                amount={missing.length}
+                onAdd={() =>
+                  addRows(
+                    rows,
+                    missing.map(({ label }) => ({ model: label })),
+                  )
+                }
+              />
+            }
+          />
+        )}
+      />
+      <h2 className="title border-t pt-5 text-2xl">{texts.cloth}</h2>
+      <p className="max-w-xl text-muted-foreground">{texts.clothHint}</p>
+      <Controller
+        control={form.control}
+        name="fabrics"
+        render={({ field, fieldState }) => (
+          <EntryTable
+            label={texts.cloth}
+            columns={ofCloth}
+            content={field.value}
+            value={fabrics}
+            problems={cloth.problems}
+            showsMissing={form.formState.isSubmitted}
+            error={fieldState.error?.message}
+            note={null}
+            focusRef={field.ref}
+            tools={
+              <AddCodes
+                text={texts.addWithoutCloth}
+                amount={withoutCloth.length}
+                onAdd={() =>
+                  addRows(
+                    fabrics,
+                    withoutCloth.map(({ label, fabric_name }) => ({
+                      model: label,
+                      name: fabric_name,
+                    })),
+                  )
+                }
+              />
             }
           />
         )}
       />
     </>
+  )
+}
+
+type AddCodesProps = { text: string; amount: number; onAdd: () => void }
+
+function AddCodes({ text, amount, onAdd }: AddCodesProps) {
+  if (amount === 0) return null
+  return (
+    <Button variant="outline" size="sm" onClick={onAdd}>
+      <ListPlus aria-hidden className="size-5" />
+      {text.replace('{amount}', String(amount))}
+    </Button>
   )
 }
