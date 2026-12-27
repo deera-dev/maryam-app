@@ -13,6 +13,8 @@ export function cutFabricColumns(context: CutFabricContext): EntryColumn[] {
   const { models, fabrics } = context
   const fabricOf = ({ fabric = '' }: EntryRow) => fabrics.find(fabric)
   const cutOf = ({ model = '' }: EntryRow) => models.find(model)
+  const isInspected = (row: EntryRow) =>
+    !isShared(row) && cutOf(row)?.was_inspected === true
 
   return [
     {
@@ -86,9 +88,10 @@ export function cutFabricColumns(context: CutFabricContext): EntryColumn[] {
         return texts.ofTotal.replace('{amount}', formatNumber(cut.pieces))
       },
       isClosed: (row) =>
-        !isShared(row) &&
-        (cutOf(row)?.was_inspected === true ||
-          (fabricOf(row) !== undefined && !isMainFabric(context, row))),
+        isInspected(row) ||
+        (!isShared(row) && fabricOf(row) !== undefined && !isMainFabric(context, row)),
+      detail: (row) =>
+        isInspected(row) && isMainFabric(context, row) ? texts.inspected : undefined,
     },
   ]
 }

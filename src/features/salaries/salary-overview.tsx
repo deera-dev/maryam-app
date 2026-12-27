@@ -64,11 +64,17 @@ export function SalaryOverview({ staffId, month, person }: SalaryOverviewProps) 
         </>
       ) : null}
       {line?.salary_payment_id ? (
-        <Button asChild>
-          <Link to="/salaries/slips/$slipId" params={{ slipId: line.salary_payment_id }}>
-            {texts.openSlip}
-          </Link>
-        </Button>
+        <>
+          <SalaryBreakdown lines={[]} line={{ repayment: 0, amount: line.amount }} />
+          <Button asChild>
+            <Link
+              to="/salaries/slips/$slipId"
+              params={{ slipId: line.salary_payment_id }}
+            >
+              {texts.openSlip}
+            </Link>
+          </Button>
+        </>
       ) : null}
       {status === 'unset' ? <p>{texts.unsetBody}</p> : null}
       {person.next_change ? (

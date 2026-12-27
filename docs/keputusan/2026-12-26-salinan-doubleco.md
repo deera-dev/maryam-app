@@ -41,7 +41,7 @@ Memakai akun Maryam, nama pengguna dan kata sandi yang sama. Kode aktivasi Doubl
 - Satu tabel untuk semua kode yang menunggu. Kain utama, kain kombinasi dari WO, dan warna yang masih ada stoknya sudah terisi, tinggal ketik yard. Yang dikosongkan tidak ikut disimpan.
 - Stok kain berkurang dari lot paling lama, sama seperti Catat potong. HPP ikut terhitung.
 - Kalau warnanya cuma satu, semua pcs dan kartu jahitnya ikut warna itu. Kalau lebih, gudang mengisi pcs tiap warna, jumlahnya harus sama dengan hasil potong. Ukuran dan kartu dibagi sebanding, karena satu ampar berisi semua ukuran **[Default]**.
-- Kalau ada kartu yang sudah diperiksa dan warnanya lebih dari satu, kainnya tetap tercatat tapi pcs-nya tetap "Belum dicatat" **[Default]**.
+- Kalau ada kartu yang sudah diperiksa dan warnanya lebih dari satu, kainnya tetap tercatat tapi pcs-nya tetap "Belum dicatat" **[Default]**. Layarnya menulis alasannya di kotak yang tertutup, dan mengingatkan gudang mengisi kain sebelum kartunya diperiksa.
 - Kartu tambahan dari Doubleco setelah kainnya diisi ikut warna yang sudah ada.
 - Yang mengisi bisa membetulkan sendiri dalam 15 menit lewat Betulkan potongan. Setelah itu butuh izin Batalkan transaksi.
 - Kode lama yang dipindahkan dari Doubleco tidak ikut menunggu, karena kainnya sudah habis sebelum stok awal dihitung.

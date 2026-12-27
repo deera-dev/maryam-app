@@ -40,7 +40,7 @@ it('does not take costs from who may not see them', async () => {
 it('shows how every recorded part is counted', async () => {
   openCosts('/products/first/costs')
   expect(await part('Kain dan puring')).toHaveTextContent(
-    /Rp\s29.000.*14,5 yard × Rp\s20.000 = Rp\s290.000 ÷ 10 pcs/,
+    /Wolfis · Hitam.*Rp\s29.000.*14,5 yard × Rp\s20.000 = Rp\s290.000 ÷ 10 pcs/,
   )
   expect(await part('Alat dan aksesoris')).toHaveTextContent(/60 pcs = Rp\s480.000/)
   expect(await part('Upah potong')).toHaveTextContent(/10 pcs × Rp\s4.000 = Rp\s40.000/)

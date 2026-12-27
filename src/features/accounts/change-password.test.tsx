@@ -22,7 +22,9 @@ it('changes the password after checking the current one', async () => {
   const server = fakeSupabase()
   server.keepSignedIn()
   const user = openApp('/account')
-  await fill(user, await openSheet(user))
+  const sheet = await openSheet(user)
+  expect(sheet.getByText(/^Perangkat lain .* keluar paling lama 1 jam/)).toBeVisible()
+  await fill(user, sheet)
 
   expect(await screen.findByText('Kata sandi diganti')).toBeVisible()
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())

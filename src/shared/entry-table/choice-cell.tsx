@@ -1,6 +1,6 @@
 import { type KeyboardEvent, useId, useRef, useState } from 'react'
 import { messages } from '@/shared/messages'
-import { CellFrame, cellInputClasses } from './cell-frame'
+import { CellDetail, CellFrame, cellInputClasses } from './cell-frame'
 import { ChoiceList } from './choice-list'
 import type { Choice } from './directory'
 import type { ChoiceColumn } from './entry-column'
@@ -118,14 +118,7 @@ export function ChoiceCell(props: ChoiceCellProps) {
         onPaste={onPaste}
         onKeyDown={press}
       />
-      {detail ? (
-        <p
-          id={`${id}-detail`}
-          className="pb-2 text-muted-foreground leading-snug xl:px-3"
-        >
-          {detail}
-        </p>
-      ) : null}
+      <CellDetail id={`${id}-detail`} text={detail} />
     </CellFrame>
   )
 }

@@ -17,6 +17,7 @@ export type NumberColumn = ColumnTexts & {
   hint?: (row: EntryRow) => string | undefined
   unit?: (row: EntryRow) => string | undefined
   isClosed?: (row: EntryRow) => boolean
+  detail?: (row: EntryRow) => string | undefined
   isLong?: boolean
   needsRoom?: boolean
   isHalf?: boolean

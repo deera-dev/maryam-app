@@ -79,6 +79,14 @@ it('explains one salary and pays it from there', async () => {
   expect(server.sent('/rest/v1/rpc/pay_salaries')).toHaveLength(1)
 })
 
+it('keeps showing how much was paid', async () => {
+  const { state, user } = openSalaries('/')
+  state.rina = 'paid'
+  user.history.push(`/salaries/staff/rina?month=${inPath}`)
+  expect(await screen.findByRole('link', { name: 'Buka slip' })).toBeVisible()
+  expect(screen.getByRole('definition')).toHaveTextContent(/^Rp.3\.500\.000$/)
+})
+
 it('shows a paid slip and voids it with a reason', async () => {
   const { server, state, user } = openSalaries('/')
   state.rina = 'paid'

@@ -72,7 +72,7 @@ export const materialTopics = {
     steps: [
       'Tekan **potongan belum diisi kainnya** di **Menunggu**.',
       'Isi kain yang terpakai di tiap kode.',
-      'Warnanya lebih dari satu? Isi juga hasil potong tiap warna.',
+      'Warnanya lebih dari satu? Isi juga hasil potong tiap warna, sebelum kartunya diperiksa.',
       'Tekan **Simpan**. Banyak kode bisa sekali simpan.',
     ],
     questions: [

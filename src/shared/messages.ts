@@ -507,7 +507,7 @@ export const messages = {
     otherName: 'Pakai nama pengguna lain',
     approvedTitle: 'Buat kata sandi baru',
     approvedBody:
-      'Permintaanmu sudah disetujui. Perangkat lain yang memakai akun ini akan keluar.',
+      'Permintaanmu sudah disetujui. Perangkat lain yang memakai akun ini keluar paling lama 1 jam setelah kata sandinya diganti.',
     next: 'Kata sandi baru',
     save: 'Simpan',
     saved: 'Kata sandi diganti',
@@ -537,7 +537,7 @@ export const messages = {
   },
   ownPassword: {
     title: 'Ganti kata sandi',
-    body: 'Perangkat lain yang memakai akun ini akan keluar.',
+    body: 'Perangkat lain yang memakai akun ini keluar paling lama 1 jam setelah kata sandinya diganti.',
     current: 'Kata sandi sekarang',
     next: 'Kata sandi baru',
     save: 'Simpan',
@@ -768,7 +768,7 @@ export const messages = {
     ownerCreates: 'Hanya owner yang bisa membuatkan akun.',
     setPassword: 'Ganti kata sandi',
     setPasswordBody:
-      '{name} keluar dari semua perangkat, lalu masuk lagi dengan kata sandi baru ini.',
+      '{name} keluar dari semua perangkat paling lama 1 jam lagi, lalu masuk lagi dengan kata sandi baru ini.',
     newPassword: 'Kata sandi baru',
     passwordSet: 'Kata sandi diganti',
     closedHint: 'Akun ini ditutup. Buka lagi dulu untuk mengubah aksesnya.',
@@ -1850,6 +1850,11 @@ export const messages = {
   cutFabric: {
     title: 'Isi kain potongan',
     hint: 'Isi kain yang terpakai saja. Boleh ketik seperti di buku potongan: 350 cm untuk 4 baju, nanti dihitung ke yard buat semua hasil potong. Kalau jumlahnya sudah untuk semua, kosongkan Untuk berapa baju. Kalau warnanya lebih dari satu, isi juga hasil potong tiap warna.',
+    beforeInspection:
+      'Isi kainnya sebelum kartunya diperiksa, supaya warnanya ikut tercatat sampai toko.',
+    inspected: 'Kartunya sudah diperiksa.',
+    inspectedHint:
+      'Hasil potong yang tertutup tidak bisa diisi lagi, karena kartunya sudah diperiksa. Kalau warnanya lebih dari satu, warnanya tertulis Belum dicatat di finishing, gudang, dan toko. Kainnya tetap diisi.',
     table: 'Kain per kode',
     quantity: 'Terpakai',
     pieces: 'Hasil potong',
@@ -3950,6 +3955,7 @@ export const messages = {
     usualPrice: 'Harga biasa {price}',
     checkPrice: 'Isi harganya dulu.',
     checkPieces: 'Isi jumlahnya dulu.',
+    eachPiece: '{price} per pcs',
     checkLines: 'Pilih barangnya dulu.',
     add: 'Masukkan',
     addWithout: 'Masukkan tanpa {colors}',

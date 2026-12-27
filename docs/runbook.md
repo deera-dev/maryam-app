@@ -114,7 +114,7 @@ Kalau printernya dipakai dari komputer lain, sertifikat yang sama didaftarkan di
 Pastikan dulu yang meminta memang orangnya, lewat telepon atau bertemu langsung.
 - **Masih ingat, cuma mau ganti:** buka Akun, "Ganti kata sandi".
 - **Staf dan owner:** orangnya menekan "Lupa kata sandi?" di layar masuk, lalu menyebutkan kodenya. Owner atau developer membuka permintaannya di Beranda, bagian Menunggu, mengetik kode itu, lalu **Setujui**. Permintaan dari owner hanya bisa disetujui developer.
-- **Tidak bisa lewat halaman itu:** developer mengganti kata sandinya dari aplikasi, di Staf, pilih orangnya, **Ganti kata sandi**. Semua perangkat orang itu langsung keluar, dan riwayat mencatat siapa yang menggantinya. Owner dan admin tidak bisa.
+- **Tidak bisa lewat halaman itu:** developer mengganti kata sandinya dari aplikasi, di Staf, pilih orangnya, **Ganti kata sandi**. Semua perangkat orang itu keluar paling lama 1 jam kemudian, dan riwayat mencatat siapa yang menggantinya. Owner dan admin tidak bisa.
 - **Developer:** tidak bisa dari aplikasi.
   1. Di SQL Editor Supabase, isi nama pengguna dan kata sandi barunya:
      ```sql

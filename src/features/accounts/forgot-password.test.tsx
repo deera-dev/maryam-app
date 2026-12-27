@@ -32,6 +32,7 @@ it('gives a code, waits, then lets the person choose a new password', async () =
     await screen.findByRole('heading', { name: 'Buat kata sandi baru' }),
   ).toBeVisible()
   expect(screen.getByRole('main')).not.toHaveTextContent(/developer/i)
+  expect(screen.getByRole('main')).toHaveTextContent(/keluar paling lama 1 jam/)
   await user.type(screen.getByLabelText('Kata sandi baru'), secret)
   await user.click(await press('Simpan'))
 
