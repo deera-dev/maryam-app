@@ -44,7 +44,7 @@ test('an admin records opening stock, reads it per set, then takes it back', asy
   await expect(page.getByText('8 pcs · 3 seri lengkap')).toBeVisible()
   await expectToFit(page, testInfo, 'product-stock')
   await page.getByRole('link', { name: 'Atur batas minimum' }).click()
-  await page.getByLabel('Midi').fill('10')
+  await page.getByRole('textbox', { name: 'Midi' }).fill('10')
   await expectToFit(page, testInfo, 'product-minimums')
   await page.getByRole('button', { name: 'Simpan' }).click()
   await page.getByRole('tab', { name: 'Stok' }).click()
