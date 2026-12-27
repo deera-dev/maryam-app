@@ -72,7 +72,7 @@ export const materialTopics = {
     steps: [
       'Tekan **potongan belum diisi kainnya** di **Menunggu**.',
       'Isi kain yang terpakai di tiap kode.',
-      'Warnanya lebih dari satu? Isi juga hasil potong tiap warna.',
+      'Warnanya lebih dari satu? Isi juga hasil potong tiap warna, sebelum kartunya diperiksa.',
       'Tekan **Simpan**. Banyak kode bisa sekali simpan.',
     ],
     questions: [
@@ -89,10 +89,6 @@ export const materialTopics = {
         'Isi **Terpakai** 350, **Satuan** cm, dan **Untuk berapa baju** 4. Totalnya dihitung sendiri ke yard untuk semua hasil potong.',
       ],
       ['Belum tahu semuanya?', 'Isi yang tahu saja. Sisanya tetap menunggu.'],
-      [
-        'Kotak **Hasil potong** tertutup?',
-        'Kartunya sudah diperiksa, jadi warnanya tidak bisa dibagi lagi. Isi kainnya saja. Lain kali isi sebelum kartunya diperiksa.',
-      ],
     ],
   },
   fabricOpenings: {
