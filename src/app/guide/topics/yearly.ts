@@ -1,6 +1,21 @@
 import type { Topic } from '../topic'
 
 export const yearlyTopics = {
+  yearClosing: {
+    title: 'Tutup buku akhir tahun',
+    places: ['yearClosing'],
+    steps: [
+      'Buka **Pengaturan**, lalu **Tutup buku**.',
+      'Baca dulu apa saja yang berubah.',
+      'Tekan **Tutup buku**. Potongan berikutnya mulai lagi dari 001.',
+    ],
+    questions: [
+      ['Kode lama hilang?', 'Tidak. Stok, harga, dan laporannya tetap.'],
+      ['Ada dua kode W-001-WLF, yang mana?', 'Lihat tahunnya, misal W-001-WLF (26).'],
+      ['Terlanjur ditutup?', 'Tekan **Buka lagi**. Bisa selama belum ada kode baru.'],
+      ['Siapa yang bisa?', 'Cuma owner.'],
+    ],
+  },
   payKinds: {
     title: 'Atur jenis bonus dan potongan',
     places: ['additionKinds', 'deductionKinds'],
