@@ -21,6 +21,7 @@ export type FormName =
   | 'supply_purchase'
   | 'cutter'
   | 'worker'
+  | 'worker_sheet'
   | 'sewing_workshop'
   | 'wage_rates'
   | 'workshop_rates'

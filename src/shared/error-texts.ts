@@ -156,6 +156,7 @@ export const errorTexts: Record<string, string> = {
   WP010: messages.error.nothingToPay,
   WP011: messages.error.alreadyPaid,
   WP012: messages.error.notPaidYet,
+  WP013: messages.workerSheet.hasOldAdvance,
   SL001: messages.error.notSalaryMonth,
   SL002: messages.error.overSalary,
   SL003: messages.salary.overDeducted,

@@ -84,6 +84,17 @@ export const payShots: Shots = {
     before: [type('Kode', '40'), type('Nama pekerja', 'Lilis')],
     marks: { 2: 'Kode', 3: 'Nama pekerja', 4: 'Simpan' },
   },
+  manyWorkers: {
+    who: 'ratna',
+    path: '/workers/fill',
+    before: [
+      type('Kode, baris 1', '40'),
+      type('Nama pekerja, baris 1', 'Lilis'),
+      type('Nama bank atau dompet, baris 1', 'DANA'),
+    ],
+    from: 'Tempel dari Excel',
+    marks: { 2: /^Kode, baris 1/, 4: 'Simpan' },
+  },
   cashAdvances: {
     who: 'sari',
     path: '/cash-advances/new',

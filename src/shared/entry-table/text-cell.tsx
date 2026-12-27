@@ -17,6 +17,7 @@ export function TextCell(props: CellProps<TextColumn>) {
       {...props.position}
       label={column.label}
       isWide={props.position.isFirst}
+      width={column.isLong ? 'xl:min-w-42' : 'xl:min-w-26'}
       problem={problem}
       noteId={id}
     >

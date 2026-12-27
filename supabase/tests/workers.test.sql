@@ -1,6 +1,6 @@
 begin;
 \ir fixtures/two_brands.psql
-select plan(29);
+select plan(38);
 
 insert into public.staff_brand_roles (company_id, staff_id, brand_id, role) values
   (tests.id('company', 'main'), tests.id('staff', 'no_role'), tests.id('brand', 'a'), 'sewing'),
@@ -27,6 +27,8 @@ as $$
     from public.find_similar_workers(tests.id('brand', 'a'), tests.id('worker', worker), name, number)
   )
 $$;
+create function tests.save_sheet(workers jsonb) returns void language sql
+as $$ select public.save_worker_sheet(tests.id('brand', 'a'), workers) $$;
 grant execute on all functions in schema tests to authenticated;
 
 select tests.sign_in_as('no_role');
@@ -90,6 +92,47 @@ select tests.sign_in_as('finance_a_b');
 select is((select count(*) from public.worker_payment_accounts), 2::bigint, 'finance sees the accounts');
 select tests.sign_in_as('cashier_b');
 select is(tests.workers(), '{}', 'staff of another brand see nothing');
+
+select tests.sign_in_as('no_role');
+select lives_ok(
+  $$ select tests.save_sheet(jsonb_build_array(
+    jsonb_build_object('worker_id', tests.id('worker', 'mira'), 'code', ' 77b ', 'name', ' Mira ', 'work_kind', 'finishing',
+      'account_kind', 'e_wallet', 'provider', 'DANA', 'account_number', '0812 0000', 'account_holder', 'Mira'),
+    jsonb_build_object('worker_id', tests.id('worker', 'joko'), 'code', '78', 'name', 'Joko', 'work_kind', 'sewing')
+  )) $$, 'sewing staff add many workers at once'
+);
+select results_eq(
+  $$ select code, name, does_sewing, does_finishing from public.workers where code in ('77B', '78') order by code $$,
+  $$ values ('77B', 'Mira', false, true), ('78', 'Joko', true, false) $$, 'each with the kind of work'
+);
+select lives_ok(
+  $$ select tests.save_sheet(jsonb_build_array(jsonb_build_object(
+    'worker_id', tests.id('worker', 'joko'), 'account_kind', 'bank', 'provider', 'Bank Contoh', 'account_number', '555666', 'account_holder', 'Joko'
+  ))) $$, 'someone known only gets an account'
+);
+select results_eq(
+  $$ select row ->> 'code', row ->> 'account_number', (row ->> 'has_old_advance')::boolean
+     from jsonb_array_elements(public.get_worker_sheet(tests.id('brand', 'a'))) as row where row ->> 'code' in ('77B', '78') $$,
+  $$ values ('77B', '08120000', false), ('78', '555666', false) $$, 'and the sheet shows it'
+);
+select throws_ok(
+  $$ select tests.save_sheet(jsonb_build_array(jsonb_build_object('worker_id', tests.id('worker', 'joko'), 'old_advance', 50000))) $$,
+  '42501', null, 'only an owner records old advances'
+);
+select tests.sign_in_as('owner');
+select tests.save_sheet(jsonb_build_array(jsonb_build_object('worker_id', tests.id('worker', 'joko'), 'old_advance', 50000)));
+select is(
+  (select advance from public.list_workers(tests.id('brand', 'a')) where code = '78'), 50000::bigint, 'an old advance counts as owed'
+);
+select throws_ok(
+  $$ select tests.save_sheet(jsonb_build_array(jsonb_build_object('worker_id', tests.id('worker', 'joko'), 'old_advance', 1000))) $$,
+  'WP013', null, 'and is recorded once'
+);
+select throws_ok($$ select tests.save_sheet('[]') $$, '23514', null, 'an empty sheet is refused');
+select tests.sign_in_as('cashier_b');
+select throws_ok(
+  $$ select public.get_worker_sheet(tests.id('brand', 'a')) $$, '42501', null, 'nobody of another brand opens it'
+);
 
 select * from finish();
 rollback;

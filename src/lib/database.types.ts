@@ -8332,6 +8332,7 @@ export type Database = {
           voided_by_name: string
         }[]
       }
+      get_worker_sheet: { Args: { brand_id: string }; Returns: Json }
       hand_in_sewing_card: {
         Args: {
           handed_in_on: string
@@ -11445,6 +11446,10 @@ export type Database = {
           provider?: string
           worker_id: string
         }
+        Returns: undefined
+      }
+      save_worker_sheet: {
+        Args: { brand_id: string; draft_id?: string; editing_key?: string; workers: Json }
         Returns: undefined
       }
       search_everything: {

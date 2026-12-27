@@ -51,6 +51,13 @@ export function WorkersPage() {
           name: 'pekerja',
           toRows: (rows) => workerFileRows(client, brand.id, rows),
         }}
+        tools={
+          holdsRole(brand, workerEditors) ? (
+            <Button asChild variant="outline" size="sm">
+              <Link to="/workers/fill">{messages.workerSheet.title}</Link>
+            </Button>
+          ) : null
+        }
         action={
           holdsRole(brand, workerEditors) ? (
             <Button asChild className="sm:self-start">

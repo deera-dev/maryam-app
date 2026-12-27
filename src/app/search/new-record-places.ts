@@ -76,6 +76,13 @@ const places: Place[] = [
     roles: workerEditors,
   },
   {
+    id: 'workerSheet',
+    to: '/workers/fill',
+    name: messages.workerSheet.title,
+    page: 'workers',
+    roles: workerEditors,
+  },
+  {
     id: 'newCashAdvance',
     to: '/cash-advances/new',
     name: messages.cashAdvance.add,

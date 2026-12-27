@@ -113,6 +113,7 @@ export const draftLinks: Record<
     workerId
       ? { to: '/workers/$workerId', params: { workerId } }
       : { to: '/workers/new', search: { draft: id } },
+  worker_sheet: (id) => ({ to: '/workers/fill', search: { draft: id } }),
   sewing_workshop: (id, workshopId) =>
     workshopId
       ? { to: '/settings/workshops/$workshopId', params: { workshopId } }

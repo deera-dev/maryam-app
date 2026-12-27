@@ -83,6 +83,15 @@ export const sewingRoutes = [
   }),
   createRoute({
     getParentRoute: () => shellRoute,
+    path: '/workers/fill',
+    validateSearch: readDraftSearch,
+    component: lazyPage(
+      () => import('@/features/workers/worker-sheet/worker-sheet-page'),
+      'WorkerSheetPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
     path: '/workers/$workerId',
     component: lazyPage(() => import('@/features/workers/worker-page'), 'WorkerPage'),
   }),
