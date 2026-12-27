@@ -9,15 +9,14 @@ import { Button } from '@/shared/ui/button'
 import { Tabs } from '@/shared/ui/tabs'
 import { findGuides, findQuestions, questionsOf } from './find-guides'
 import { GuideGroup } from './guide-group'
+import { guideGroups, sectionGroups } from './guide-groups'
 import type { GuideSearch } from './guide-search'
-import { dailyGuides, openGuides } from './guides'
+import { openGuides } from './guides'
 import { QuestionList } from './question-list'
 import { RoleField } from './role-field'
-import type { SectionId } from './sections'
 import { useGuideReader } from './use-guide-reader'
 
 const texts = messages.guide
-const sections = Object.entries(texts.sections) as [SectionId, string][]
 
 export function GuidePage() {
   const navigate = useNavigate()
@@ -79,9 +78,6 @@ function FoundGuides({ text }: { text: string }) {
 
 function AllGuides() {
   const { brand, role } = useGuideReader()
-  const open = openGuides(brand)
-  const inSection = (section: SectionId) =>
-    open.filter((guide) => guide.section === section)
 
   return (
     <>
@@ -101,14 +97,8 @@ function AllGuides() {
             label: texts.howTo,
             content: (
               <div className="flex flex-col gap-5">
-                <GuideGroup title={texts.daily} guides={dailyGuides(brand)} role={role} />
-                {sections.map(([section, title]) => (
-                  <GuideGroup
-                    key={section}
-                    title={title}
-                    guides={inSection(section)}
-                    role={role}
-                  />
+                {guideGroups(brand).map(({ id, title, guides }) => (
+                  <GuideGroup key={id} title={title} guides={guides} role={role} />
                 ))}
               </div>
             ),
@@ -118,11 +108,11 @@ function AllGuides() {
             label: texts.questions,
             content: (
               <div className="flex flex-col gap-5">
-                {sections.map(([section, title]) => (
+                {sectionGroups(brand).map(({ id, title, guides }) => (
                   <QuestionList
-                    key={section}
+                    key={id}
                     title={title}
-                    questions={questionsOf(inSection(section))}
+                    questions={questionsOf(guides)}
                     role={role}
                   />
                 ))}

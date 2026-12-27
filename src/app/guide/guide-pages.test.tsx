@@ -90,11 +90,37 @@ it('lets the owner read and print the guide of another role', async () => {
   ).not.toHaveLength(0)
 })
 
+it('prints a table of contents first, with the page of every task', async () => {
+  openAs('/print/guide', cashier)
+  const first = await screen.findByRole('article', {
+    name: /^Panduan Kasir, Halaman 1 dari/,
+  })
+  const contents = within(first)
+  expect(contents.getByRole('heading', { name: 'Daftar isi' })).toBeVisible()
+  expect(
+    contents.getAllByRole('list').map((list) => list.getAttribute('aria-label')),
+  ).toEqual([
+    'Tiap hari',
+    'Kasir',
+    'Kirim dan pesanan',
+    'Produk dan stok',
+    'Pengaturan',
+    'Untuk semua orang',
+  ])
+  const sell = within(contents.getByRole('list', { name: 'Kasir' })).getByRole('link', {
+    name: /^Jual barang di kasir/,
+  })
+  expect(sell).toHaveTextContent(/2$/)
+  expect(sell).toHaveAttribute('href', '/print/guide#guide-sell')
+  const second = within(screen.getByRole('article', { name: /, Halaman 2 dari/ }))
+  expect(second.getByRole('heading', { name: 'Jual barang di kasir' })).toBeVisible()
+})
+
 it('prints one task alone', async () => {
   const user = openAs('/guide/sell', cashier)
   await user.click(await screen.findByRole('link', { name: 'Cetak' }))
   expect(
-    await screen.findByRole('article', { name: 'Panduan Lembar 1 dari 1' }),
+    await screen.findByRole('article', { name: 'Panduan, Halaman 1 dari 1' }),
   ).toBeVisible()
   await user.click(screen.getByRole('link', { name: 'Jual barang di kasir' }))
   expect(await screen.findByRole('list', { name: 'Langkahnya' })).toBeVisible()

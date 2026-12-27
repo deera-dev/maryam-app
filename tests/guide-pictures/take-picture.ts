@@ -1,35 +1,9 @@
 import { writeFileSync } from 'node:fs'
 import { expect, type Page } from '@playwright/test'
-import { readLocalSupabase } from '../local-supabase'
-import { runSql } from '../run-sql'
-import { find, type Person, type Shot } from './shot'
+import { find, type Shot } from './shot'
+import { idOf, signIn } from './sign-in'
 
-const password = 'a-long-enough-password'
 const quality = 0.82
-
-function idOf(kind: string, name: string) {
-  return runSql(`select id from guide.ids where kind = '${kind}' and name = '${name}'`)
-}
-
-async function signIn(page: Page, who: Person, isFirstTime = false) {
-  const { API_URL, PUBLISHABLE_KEY } = readLocalSupabase()
-  const answer = await page.request.post(`${API_URL}/auth/v1/token?grant_type=password`, {
-    headers: { apikey: PUBLISHABLE_KEY },
-    data: { email: `${idOf('user', who)}@staff.invalid`, password },
-  })
-  await page.addInitScript(
-    ([session, hints, read]) => {
-      Object.defineProperty(Notification, 'permission', { get: () => 'default' })
-      localStorage.setItem('sb-127-auth-token', session ?? '')
-      localStorage.setItem(hints ?? '', read ?? '')
-    },
-    [
-      await answer.text(),
-      `maryam-hints-read:${who}`,
-      isFirstTime ? '' : 'firstGuide,production,handIns,sale',
-    ],
-  )
-}
 
 function showDatesInOrder() {
   for (const field of document.querySelectorAll<HTMLInputElement>('input[type="date"]')) {
