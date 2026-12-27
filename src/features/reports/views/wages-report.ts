@@ -24,6 +24,14 @@ const advances: ReportColumn[] = [
   { key: 'closing', label: amounts.advanceLeft, kind: 'money', isSummed: true },
 ]
 
+const extras: ReportColumn[] = [
+  { key: 'times', label: amounts.times, kind: 'number', isSummed: true },
+  { key: 'wage_extras', label: amounts.wageExtras, kind: 'money', isSummed: true },
+  { key: 'salary_extras', label: amounts.salaryExtras, kind: 'money', isSummed: true },
+  { key: 'extras', label: amounts.extras, kind: 'money', isSummed: true },
+]
+const { directions } = messages.payAdjustment
+
 const toReport = (search: ReportSearch): ReportLink => ({ to: '/reports/wages', search })
 
 export const wagesReport: Report = {
@@ -85,8 +93,22 @@ export const wagesReport: Report = {
           ? { to: '/cash-advances/$workerId', params: { workerId: record_id } }
           : null,
     },
+    {
+      by: 'kind',
+      label: texts.countings.kind,
+      nameLabel: texts.names.kind,
+      main: 'extras',
+      columns: extras,
+      unnamed: messages.payAdjustment.noKind,
+      detail: ({ tag }) =>
+        tag === 'deduction' ? directions.deduction : directions.addition,
+      open: () => null,
+    },
   ],
   totals: [
+    { key: 'extras', label: amounts.extras, kind: 'money' },
+    { key: 'wage_extras', label: amounts.wageExtras, kind: 'money' },
+    { key: 'salary_extras', label: amounts.salaryExtras, kind: 'money' },
     { key: 'wage', label: amounts.wage, kind: 'money' },
     { key: 'transferred', label: amounts.transferred, kind: 'money' },
     { key: 'unpaid', label: amounts.unpaid, kind: 'money' },

@@ -27,6 +27,8 @@ it.each([
   ['Jenis bahan', 'fabric_types'],
   ['Warna', 'colors'],
   ['Jenis alat', 'supply_types'],
+  ['Jenis tambahan', 'addition_kinds'],
+  ['Jenis potongan', 'deduction_kinds'],
 ])('opens %s from the settings', async (title, list) => {
   const { lastBody, user } = open('/settings')
   await user.click(await screen.findByRole('link', { name: title }))
@@ -68,7 +70,7 @@ it('renames and archives a color', async () => {
   )
 })
 
-it.each(['colors', 'fabric_types', 'supply_types'])(
+it.each(['colors', 'fabric_types', 'supply_types', 'addition_kinds', 'deduction_kinds'])(
   'shows right away that a name in %s is archived',
   async (list) => {
     let archivedAt: string | null = null

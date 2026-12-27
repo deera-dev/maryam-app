@@ -1,9 +1,9 @@
 import { Link } from '@tanstack/react-router'
 import { Plus } from 'lucide-react'
 import { useClient } from '@/lib/supabase'
+import { useAdjustmentFilters } from '@/shared/adjustments/adjustment-filters'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { ListScreen } from '@/shared/list/list-screen'
-import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
 import { RoleOnly } from '@/shared/records/role-only'
 import { Button } from '@/shared/ui/button'
@@ -14,23 +14,10 @@ import { adjustmentTable } from './adjustment-table'
 
 const texts = messages.payAdjustment
 
-const filters = [
-  { id: 'dates' as const, label: texts.day, options: [], isDates: true },
-  {
-    id: 'directions' as const,
-    label: texts.direction,
-    options: toOptions(texts.directions),
-  },
-  {
-    id: 'statuses' as const,
-    label: messages.settings.statusLabel,
-    options: toOptions(texts.statuses),
-  },
-]
-
 export function AdjustmentsPage() {
   const client = useClient()
   const { brand } = useCurrentStaff()
+  const filters = useAdjustmentFilters(texts, false)
 
   return (
     <RoleOnly title={texts.title} roles={adjustmentStaff}>

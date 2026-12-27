@@ -92,11 +92,13 @@ it('records a fine with its reason', async () => {
   await user.click(screen.getByRole('button', { name: 'Simpan' }))
   expect(await screen.findByText(/Tulis alasannya/)).toBeVisible()
   await user.type(screen.getByLabelText('Alasan'), 'Ganti barang')
+  await user.selectOptions(screen.getByLabelText('Jenis potongan'), 'Ganti barang rusak')
   await user.click(screen.getByRole('button', { name: 'Simpan' }))
   expect(await screen.findByRole('list', { name: 'Bonus dan denda staf' })).toBeVisible()
   expect(server.lastBody('record_salary_adjustment')).toMatchObject({
     staff_id: 'rina',
     direction: 'deduction',
+    kind_id: 'damage',
     amount: 15_000,
     reason: 'Ganti barang',
   })
@@ -128,7 +130,8 @@ it('narrows bonuses and fines by day', async () => {
   await screen.findByRole('list', { name: 'Bonus dan denda staf' })
   await user.click(screen.getByRole('button', { name: 'Filter' }))
   const sheet = within(await screen.findByRole('dialog', { name: 'Filter' }))
-  await user.click(sheet.getByRole('checkbox', { name: 'Denda' }))
+  const directions = within(sheet.getByRole('group', { name: 'Bonus atau denda' }))
+  await user.click(directions.getByRole('checkbox', { name: 'Denda' }))
   await user.type(sheet.getByLabelText('Dari tanggal'), '2026-12-01')
   await user.type(sheet.getByLabelText('Sampai tanggal'), '2026-12-25')
   await user.click(sheet.getByRole('button', { name: 'Tampilkan' }))

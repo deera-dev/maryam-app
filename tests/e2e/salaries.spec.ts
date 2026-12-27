@@ -49,6 +49,7 @@ test('a salary goes from its parts to a printed slip', async ({ page }, testInfo
   await expectToFit(page, testInfo, 'staff-salary')
 
   await page.getByRole('link', { name: 'Catat bonus atau denda staf' }).click()
+  await page.getByLabel('Jenis tambahan').selectOption('Lembur')
   await page.getByLabel('Jumlah').fill('100000')
   await page.getByLabel('Alasan').fill('Lembur contoh')
   await expectToFit(page, testInfo, 'salary-adjustment-new')

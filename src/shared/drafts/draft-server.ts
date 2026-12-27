@@ -13,6 +13,8 @@ export type FormName =
   | 'fabric_type'
   | 'color'
   | 'supply_type'
+  | 'addition_kind'
+  | 'deduction_kind'
   | 'fabric'
   | 'fabric_purchase'
   | 'supply'

@@ -61,7 +61,9 @@ export function AdjustmentRow({ adjustment }: { adjustment: Adjustment }) {
           {direction === 'addition' ? '+' : '-'} {formatRupiah(amount)}
         </span>
       </div>
-      <span className="break-words">{adjustment.reason}</span>
+      <span className="break-words">
+        {joinFacts([adjustment.kind_name, adjustment.reason])}
+      </span>
       <span className="break-words text-muted-foreground">
         {joinFacts([formatDay(adjustment.occurred_on), adjustment.recorded_by_name])}
       </span>
@@ -84,6 +86,11 @@ export const adjustmentTable: ListTable<Adjustment, AdjustmentSort> = {
   page: () => null,
   action: (adjustment) => <AdjustmentActions adjustment={adjustment} />,
   columns: [
+    {
+      id: 'kind',
+      label: shared.kind,
+      text: ({ kind_name }) => kind_name,
+    },
     {
       id: 'reason',
       label: shared.reason,

@@ -96,7 +96,7 @@ export const payTopics = {
     roles: ['sewing', 'finance'],
     steps: [
       'Buka **Bonus dan denda**, tekan **Catat bonus atau denda**.',
-      'Pilih pekerjanya, lalu **Tambahan** atau **Potongan**.',
+      'Pilih pekerjanya, **Tambahan** atau **Potongan**, lalu jenisnya.',
       'Isi jumlah dan **Alasan**.',
       'Tekan **Simpan**. Masuk ke upah Sabtu berikutnya.',
     ],
@@ -106,6 +106,10 @@ export const payTopics = {
         'Buka catatannya, tekan **Batalkan**. Bisa selama belum masuk nota.',
       ],
       ['THR dicatat di mana?', 'Di sini juga, sebagai **Tambahan**.'],
+      [
+        'Jenisnya tidak ada di pilihan?',
+        'Minta admin atau owner menambahnya di **Pengaturan**, **Jenis tambahan** atau **Jenis potongan**.',
+      ],
     ],
   },
   deductions: {
@@ -155,7 +159,7 @@ export const payTopics = {
     steps: [
       'Kasbon: buka **Kasbon staf**, tekan **Catat kasbon staf**.',
       'Bonus atau denda: buka **Bonus dan denda staf**, tekan **Catat bonus atau denda staf**.',
-      'Pilih orangnya, isi jumlahnya, lalu tekan **Simpan**.',
+      'Pilih orangnya dan jenisnya, isi jumlahnya, lalu tekan **Simpan**.',
     ],
     questions: [
       [

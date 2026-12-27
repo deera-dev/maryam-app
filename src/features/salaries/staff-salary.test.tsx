@@ -66,9 +66,7 @@ it('explains one salary and pays it from there', async () => {
     ],
   })
   user.history.push(`/salaries/staff/rina?month=${inPath}`)
-  expect(
-    await screen.findByText('Denda: Barang (menunggu gaji berikutnya)'),
-  ).toBeVisible()
+  expect(await screen.findByText('Barang (menunggu gaji berikutnya)')).toBeVisible()
   expect(
     screen.getByText(`Gajinya berubah mulai ${formatMonth(moveMonth(salaryMonth, 1))}.`),
   ).toBeVisible()
@@ -88,7 +86,7 @@ it('shows a paid slip and voids it with a reason', async () => {
   await user.click(await screen.findByRole('tab', { name: 'Slip gaji' }))
   await user.click(await screen.findByRole('link', { name: /NT-2612-0001/ }))
   expect(await screen.findByText('Dibayar 24 Des 2026 dari Kas contoh.')).toBeVisible()
-  expect(screen.getByText('Bonus: Lembur')).toBeVisible()
+  expect(screen.getByText('Lembur')).toBeVisible()
   await user.click(screen.getByRole('button', { name: 'Batalkan pembayaran' }))
   const sheet = within(await screen.findByRole('dialog'))
   await user.type(sheet.getByLabelText('Alasan'), 'Salah orang')

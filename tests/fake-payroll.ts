@@ -1,4 +1,5 @@
 import type { StaffRole } from '@/shared/current-staff'
+import { choiceAnswers } from './fake-choices'
 import { fakeMasters } from './fake-masters'
 import { fakeCutItems, fakePayItems, fakeSlipCuts } from './fake-pay-items'
 import { fakeReports } from './fake-reports'
@@ -80,6 +81,8 @@ export function openPayroll(path: string, role: StaffRole = 'sewing', isOwner = 
     'GET /rest/v1/workers': (_: unknown, query: URLSearchParams) => [
       query.get('id') ? { code: '29', name: 'Sari' } : [sari],
     ],
+    'GET /rest/v1/addition_kinds': choiceAnswers['GET /rest/v1/addition_kinds'],
+    'GET /rest/v1/deduction_kinds': choiceAnswers['GET /rest/v1/deduction_kinds'],
     'GET /rest/v1/cash_accounts': () => [
       [{ id: 'cash', name: 'Kas contoh', archived_at: null }],
     ],
@@ -171,6 +174,7 @@ export function openPayroll(path: string, role: StaffRole = 'sewing', isOwner = 
           worker_name: 'Sari',
           direction: 'addition',
           amount: 3000,
+          kind_name: 'Lembur',
           reason: 'Bonus rapi',
           occurred_on: '2026-12-24',
           status: state.adjustment,
@@ -179,6 +183,12 @@ export function openPayroll(path: string, role: StaffRole = 'sewing', isOwner = 
           recorded_by_name: 'Rina',
           void_reason: state.adjustment === 'voided' ? 'Salah orang' : null,
         },
+      ],
+    ],
+    'POST /rest/v1/rpc/list_adjustment_people': () => [
+      [
+        { id: 'sari', name: 'Sari', is_recorder: false },
+        { id: 'rina', name: 'Rina', is_recorder: true },
       ],
     ],
     'POST /rest/v1/rpc/record_pay_adjustment': () => [null, 204],

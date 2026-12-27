@@ -27,6 +27,12 @@ export const productShots: Shots = {
     from: 'HPP',
     marks: {},
   },
+  goodsMinimums: {
+    who: 'sari',
+    path: '/products/$id/minimums',
+    about: ['model', 'W-001-WLF'],
+    marks: { 2: 'Midi', 3: 'Simpan' },
+  },
   stockCounts: {
     who: 'rina',
     path: '/stock/counts/new',

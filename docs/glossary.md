@@ -21,6 +21,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Yard | `yard` | Satuan panjang kain. 1 yard = 91,44 cm |
 | Panel | `panel` | Satuan untuk bahan yang dihitung dan dibeli per panel, bukan per yard |
 | Tambahan / potongan manual, tampil sebagai Bonus dan denda | `pay_adjustment` (`addition` / `deduction`) | Uang di luar gaji atau upah tetap yang dicatat tangan dengan alasan, misal bonus, persenan, THR, denda |
+| Jenis tambahan, jenis potongan | `addition_kind`, `deduction_kind` | Pilihan jenis untuk bonus dan denda, misal THR, lembur, ganti barang rusak. Sama untuk upah dan gaji |
 | Persenan | `commission` | Bagian persen dari hasil, misal dari penjualan, dicatat sebagai tambahan manual dalam rupiah |
 | Riwayat | `history`, tabel `audit_log` | Catatan lengkap setiap perubahan data: sebelum, sesudah, siapa, kapan, alasan, pemberi izin |
 | Periode | `fiscal_period` | Satu putaran nomor kode model, dari tutup buku ke tutup buku berikutnya (setahun). Misal Periode 2027 |

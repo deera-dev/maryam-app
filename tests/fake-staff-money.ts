@@ -1,3 +1,5 @@
+import { choiceAnswers } from './fake-choices'
+
 const day = '2026-12-24'
 const voidedAt = '2026-12-25T07:20:00Z'
 
@@ -54,6 +56,11 @@ export function staffMoneyAnswers(state: State) {
       state.isAdvanceVoided = true
       return [null, 204]
     },
+    'GET /rest/v1/addition_kinds': choiceAnswers['GET /rest/v1/addition_kinds'],
+    'GET /rest/v1/deduction_kinds': choiceAnswers['GET /rest/v1/deduction_kinds'],
+    'POST /rest/v1/rpc/list_adjustment_people': () => [
+      [{ id: 'rina', name: 'Rina Contoh', is_recorder: false }],
+    ],
     'POST /rest/v1/rpc/list_salary_adjustments': () => [
       [
         {
@@ -62,7 +69,8 @@ export function staffMoneyAnswers(state: State) {
           staff_name: 'Rina Contoh',
           direction: 'addition',
           amount: 100_000,
-          reason: 'Lembur',
+          kind_name: 'Lembur',
+          reason: 'Toko ramai',
           occurred_on: day,
           status: state.adjustment,
           salary_payment_id: state.adjustment === 'used' ? 'slip' : null,

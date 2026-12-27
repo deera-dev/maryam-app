@@ -12,6 +12,8 @@ const recordKeys = [
   'colors',
   'fabric_types',
   'supply_types',
+  'addition_kinds',
+  'deduction_kinds',
   'fabrics',
   'supplies',
   'cutters',

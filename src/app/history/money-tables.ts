@@ -55,6 +55,8 @@ export const moneyTables: HistoryTables = {
     voided: messages.salaryAdjustment.removed,
     columns: {
       direction: { label: adjustment.direction, show: showFrom(adjustment.directions) },
+      addition_kind_id: { label: adjustment.kind },
+      deduction_kind_id: { label: adjustment.kind },
       amount: { label: adjustment.amount, show: showMoney },
       reason: { label: adjustment.reason },
       occurred_on: { label: adjustment.day, show: showDay },

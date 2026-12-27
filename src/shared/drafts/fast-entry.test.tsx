@@ -7,7 +7,9 @@ beforeEach(showCards)
 
 it('walks through a form with Enter and saves with Ctrl and Enter', async () => {
   const { server, user } = openPayroll('/pay-adjustments/new?worker=sari')
-  await user.type(await screen.findByLabelText('Jumlah'), '2500{Enter}')
+  await screen.findByRole('option', { name: 'Lembur' })
+  await user.selectOptions(screen.getByLabelText('Jenis tambahan'), 'Lembur')
+  await user.type(screen.getByLabelText('Jumlah'), '2500{Enter}')
   expect(screen.getByLabelText('Alasan')).toHaveFocus()
   await user.keyboard('Lembur{Enter}')
   expect(screen.getByLabelText('Tanggal')).toHaveFocus()

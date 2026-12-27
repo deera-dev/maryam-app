@@ -1,19 +1,14 @@
-import type { LinkProps } from '@tanstack/react-router'
 import type { FormName } from '@/shared/drafts/draft-server'
 import type { NameList } from '@/shared/records/name-lists'
+import { type DraftLink, moneyDraftLinks } from './money-draft-links'
 
-export type DraftLink = Pick<LinkProps, 'to' | 'params' | 'search'>
+export type { DraftLink }
 
 function nameLink(list: NameList, id: string, nameId: string | null): DraftLink {
   return nameId
     ? { to: '/settings/names/$list/$nameId', params: { list, nameId } }
     : { to: '/settings/names/$list/new', params: { list }, search: { draft: id } }
 }
-
-const pricesLink = (purchaseId: string | null): DraftLink => ({
-  to: '/purchases/$purchaseId/prices',
-  params: { purchaseId: purchaseId ?? '' },
-})
 
 export const draftLinks: Record<
   FormName,
@@ -38,6 +33,8 @@ export const draftLinks: Record<
   fabric_type: (id, nameId) => nameLink('fabric_types', id, nameId),
   color: (id, nameId) => nameLink('colors', id, nameId),
   supply_type: (id, nameId) => nameLink('supply_types', id, nameId),
+  addition_kind: (id, nameId) => nameLink('addition_kinds', id, nameId),
+  deduction_kind: (id, nameId) => nameLink('deduction_kinds', id, nameId),
   fabric: (id, fabricId) =>
     fabricId
       ? { to: '/fabrics/$fabricId', params: { fabricId } }
@@ -180,21 +177,5 @@ export const draftLinks: Record<
     cashAccountId
       ? { to: '/settings/cash-accounts/$cashAccountId', params: { cashAccountId } }
       : { to: '/settings/cash-accounts/new', search: { draft: id } },
-  cash_entry: (id) => ({ to: '/finance/entries/new', search: { draft: id } }),
-  cash_transfer: (id) => ({ to: '/finance/transfers/new', search: { draft: id } }),
-  opening_balances: (id) => ({ to: '/finance/opening', search: { draft: id } }),
-  opening_payables: (id) => ({ to: '/finance/debts/opening', search: { draft: id } }),
-  fabric_opening: (id) => ({ to: '/fabrics/openings/new', search: { draft: id } }),
-  supply_opening: (id) => ({ to: '/supplies/openings/new', search: { draft: id } }),
-  fabric_opening_prices: (_, purchaseId) => pricesLink(purchaseId),
-  supply_opening_prices: (_, purchaseId) => pricesLink(purchaseId),
-  purchase_correction: (_, purchaseId) => ({
-    to: '/purchases/$purchaseId/correct',
-    params: { purchaseId: purchaseId ?? '' },
-  }),
-  payable_payment: (id) => ({ to: '/finance/debts/pay', search: { draft: id } }),
-  cash_category: (id, categoryId) =>
-    categoryId
-      ? { to: '/finance/categories/$categoryId', params: { categoryId } }
-      : { to: '/finance/categories/new', search: { draft: id } },
+  ...moneyDraftLinks,
 }

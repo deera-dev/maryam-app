@@ -23,8 +23,18 @@ export const nameLists: Record<
   fabric_types: { formName: 'fabric_type', roles: [], texts: messages.fabricType },
   colors: { formName: 'color', roles: ['fabric_warehouse'], texts: messages.color },
   supply_types: { formName: 'supply_type', roles: [], texts: messages.supplyType },
+  addition_kinds: {
+    formName: 'addition_kind',
+    roles: [],
+    texts: messages.additionKind,
+  },
+  deduction_kinds: {
+    formName: 'deduction_kind',
+    roles: [],
+    texts: messages.deductionKind,
+  },
 }
 
 export function readNameList(value: string | undefined): NameList {
-  return value === 'fabric_types' || value === 'supply_types' ? value : 'colors'
+  return value && value in nameLists ? (value as NameList) : 'colors'
 }

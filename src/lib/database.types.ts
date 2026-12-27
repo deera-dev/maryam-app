@@ -4,6 +4,49 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      addition_kinds: {
+        Row: {
+          archived_at: string | null
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+        }
+        Update: {
+          archived_at?: string | null
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'addition_kinds_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'addition_kinds_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       audit_log: {
         Row: {
           action: Database['public']['Enums']['audit_action']
@@ -1205,6 +1248,49 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'product_models'
             referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      deduction_kinds: {
+        Row: {
+          archived_at: string | null
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+        }
+        Update: {
+          archived_at?: string | null
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'deduction_kinds_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'deduction_kinds_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
           },
         ]
       }
@@ -2926,10 +3012,12 @@ export type Database = {
       }
       pay_adjustments: {
         Row: {
+          addition_kind_id: string | null
           amount: number
           brand_id: string
           created_at: string
           created_by: string | null
+          deduction_kind_id: string | null
           direction: Database['public']['Enums']['pay_direction']
           id: string
           occurred_on: string
@@ -2942,10 +3030,12 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          addition_kind_id?: string | null
           amount: number
           brand_id: string
           created_at?: string
           created_by?: string | null
+          deduction_kind_id?: string | null
           direction: Database['public']['Enums']['pay_direction']
           id?: string
           occurred_on: string
@@ -2957,10 +3047,12 @@ export type Database = {
           worker_id: string
         }
         Update: {
+          addition_kind_id?: string | null
           amount?: number
           brand_id?: string
           created_at?: string
           created_by?: string | null
+          deduction_kind_id?: string | null
           direction?: Database['public']['Enums']['pay_direction']
           id?: string
           occurred_on?: string
@@ -2972,6 +3064,13 @@ export type Database = {
           worker_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: 'pay_adjustments_addition_kind_id_brand_id_fkey'
+            columns: ['addition_kind_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'addition_kinds'
+            referencedColumns: ['id', 'brand_id']
+          },
           {
             foreignKeyName: 'pay_adjustments_brand_id_fkey'
             columns: ['brand_id']
@@ -2985,6 +3084,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'pay_adjustments_deduction_kind_id_brand_id_fkey'
+            columns: ['deduction_kind_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'deduction_kinds'
+            referencedColumns: ['id', 'brand_id']
           },
           {
             foreignKeyName: 'pay_adjustments_voided_by_fkey'
@@ -4028,10 +4134,12 @@ export type Database = {
       }
       salary_adjustments: {
         Row: {
+          addition_kind_id: string | null
           amount: number
           brand_id: string
           created_at: string
           created_by: string | null
+          deduction_kind_id: string | null
           direction: Database['public']['Enums']['pay_direction']
           id: string
           occurred_on: string
@@ -4044,10 +4152,12 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          addition_kind_id?: string | null
           amount: number
           brand_id: string
           created_at?: string
           created_by?: string | null
+          deduction_kind_id?: string | null
           direction: Database['public']['Enums']['pay_direction']
           id?: string
           occurred_on: string
@@ -4059,10 +4169,12 @@ export type Database = {
           voided_by?: string | null
         }
         Update: {
+          addition_kind_id?: string | null
           amount?: number
           brand_id?: string
           created_at?: string
           created_by?: string | null
+          deduction_kind_id?: string | null
           direction?: Database['public']['Enums']['pay_direction']
           id?: string
           occurred_on?: string
@@ -4074,6 +4186,13 @@ export type Database = {
           voided_by?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: 'salary_adjustments_addition_kind_id_brand_id_fkey'
+            columns: ['addition_kind_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'addition_kinds'
+            referencedColumns: ['id', 'brand_id']
+          },
           {
             foreignKeyName: 'salary_adjustments_brand_id_fkey'
             columns: ['brand_id']
@@ -4087,6 +4206,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'staff'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'salary_adjustments_deduction_kind_id_brand_id_fkey'
+            columns: ['deduction_kind_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'deduction_kinds'
+            referencedColumns: ['id', 'brand_id']
           },
           {
             foreignKeyName: 'salary_adjustments_salary_payment_id_brand_id_fkey'
@@ -8229,6 +8355,14 @@ export type Database = {
         Args: { content?: Json; draft_id: string; editing_key: string }
         Returns: string
       }
+      list_adjustment_people: {
+        Args: { brand_id: string; of_staff: boolean }
+        Returns: {
+          id: string
+          is_recorder: boolean
+          name: string
+        }[]
+      }
       list_cards_to_inspect: {
         Args: {
           after_id?: string
@@ -9154,6 +9288,9 @@ export type Database = {
           occurred_from?: string
           occurred_until?: string
           only_directions?: Database['public']['Enums']['pay_direction'][]
+          only_kind_ids?: string[]
+          only_person_ids?: string[]
+          only_recorder_ids?: string[]
           only_statuses?: Database['public']['Enums']['pay_adjustment_status'][]
           page_size?: number
           search?: string
@@ -9163,6 +9300,7 @@ export type Database = {
           amount: number
           direction: Database['public']['Enums']['pay_direction']
           id: string
+          kind_name: string
           occurred_on: string
           reason: string
           recorded_by_name: string
@@ -9541,6 +9679,9 @@ export type Database = {
           occurred_from?: string
           occurred_until?: string
           only_directions?: Database['public']['Enums']['pay_direction'][]
+          only_kind_ids?: string[]
+          only_person_ids?: string[]
+          only_recorder_ids?: string[]
           only_statuses?: Database['public']['Enums']['pay_adjustment_status'][]
           page_size?: number
           search?: string
@@ -9550,6 +9691,7 @@ export type Database = {
           amount: number
           direction: Database['public']['Enums']['pay_direction']
           id: string
+          kind_name: string
           occurred_on: string
           reason: string
           recorded_by_name: string
@@ -10637,6 +10779,7 @@ export type Database = {
           direction: Database['public']['Enums']['pay_direction']
           draft_id?: string
           editing_key?: string
+          kind_id?: string
           occurred_on: string
           reason: string
           worker_id: string
@@ -10674,6 +10817,7 @@ export type Database = {
           direction: Database['public']['Enums']['pay_direction']
           draft_id?: string
           editing_key?: string
+          kind_id?: string
           occurred_on: string
           reason: string
           staff_id: string
@@ -11673,7 +11817,12 @@ export type Database = {
         | 'sales_return'
         | 'cash_closing'
         | 'order_refund'
-      name_list: 'fabric_types' | 'colors' | 'supply_types'
+      name_list:
+        | 'fabric_types'
+        | 'colors'
+        | 'supply_types'
+        | 'addition_kinds'
+        | 'deduction_kinds'
       name_sort: 'name' | 'newest'
       notification_kind:
         | 'daily_summary'
@@ -11751,6 +11900,7 @@ export type Database = {
         | 'supply'
         | 'reason'
         | 'supplier'
+        | 'kind'
       report_kind:
         | 'sales'
         | 'profit'
@@ -12131,7 +12281,13 @@ export const Constants = {
         'cash_closing',
         'order_refund',
       ],
-      name_list: ['fabric_types', 'colors', 'supply_types'],
+      name_list: [
+        'fabric_types',
+        'colors',
+        'supply_types',
+        'addition_kinds',
+        'deduction_kinds',
+      ],
       name_sort: ['name', 'newest'],
       notification_kind: [
         'daily_summary',
@@ -12212,6 +12368,7 @@ export const Constants = {
         'supply',
         'reason',
         'supplier',
+        'kind',
       ],
       report_kind: [
         'sales',
