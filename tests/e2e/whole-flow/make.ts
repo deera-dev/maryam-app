@@ -128,7 +128,7 @@ async function finish(page: Page) {
   await page.getByRole('link', { name: 'Catat pekerjaan' }).last().click()
   await page.getByLabel('Pekerja', { exact: true }).selectOption('30 · Rina Contoh')
   await save(page)
-  await expect(page.getByText('39 dari 39')).toBeVisible()
+  await expect(page.getByText('39 dari 39', { exact: true })).toBeVisible()
   await page.goto('/finishing/batches/new')
   await page.getByLabel('Tempat tujuan').selectOption('Gudang jadi')
   await page.getByRole('button', { name: 'Kode model' }).click()
