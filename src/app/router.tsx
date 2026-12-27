@@ -9,6 +9,7 @@ import { cuttingRoutes } from './cutting-routes'
 import { deliveryRoutes, printDeliveryRoute } from './delivery-routes'
 import { financeRoutes } from './finance-routes'
 import { finishingRoutes } from './finishing-routes'
+import { guideRoutes, printGuideRoute } from './guide-routes'
 import { lazyPage } from './lazy-page'
 import { materialRoutes } from './material-routes'
 import { HomePage } from './navigation/home-page'
@@ -137,12 +138,14 @@ const routeTree = rootRoute.addChildren([
       ...settingsRoutes,
       ...notificationRoutes,
       ...supportRoutes,
+      ...guideRoutes,
     ]),
     printDeliveryRoute,
     printOrderRoute,
     printWorkOrderRoute,
     printCardsRoute,
     printSalariesRoute,
+    printGuideRoute,
     ...printRoutes,
   ]),
   createRoute({

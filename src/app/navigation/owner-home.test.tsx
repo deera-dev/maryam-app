@@ -31,6 +31,7 @@ it('puts the decisions of the owner above the work of others', async () => {
   expect(await waitingIn('Menunggu tim')).toEqual(['4 kode belum punya kartu'])
   const headings = screen.getAllByRole('heading', { level: 2 })
   expect(headings.map(({ textContent }) => textContent)).toEqual([
+    'Baru pertama kali? Mulai dari sini.',
     'Menunggu kamu',
     'Barang lagi di mana',
     'Angka penting',
@@ -48,7 +49,8 @@ it('says so when no decision waits, and leaves out the empty list of the team', 
 
 it('shows a hint until it is read, and again after asking in the account', async () => {
   const user = openOwnerHome([])
-  const hint = () => screen.queryByRole('complementary', { name: 'Petunjuk' })
+  const hint = () =>
+    screen.queryByRole('complementary', { name: 'Baru pertama kali? Mulai dari sini.' })
   await user.click(await screen.findByRole('button', { name: 'Oke' }))
   expect(hint()).toBeNull()
   await user.click(screen.getAllByRole('link', { name: 'Akun' })[0] as HTMLElement)

@@ -79,7 +79,7 @@ Patokan Denny: aplikasi ini untuk memudahkan dan mempercepat pekerjaan. Tujuh at
 - `PickerField`: di laptop kotak carinya langsung siap diketik, Enter memilih kalau yang cocok tinggal satu, dan panah pindah baris. `picked` membuat lembarnya tetap terbuka untuk memilih beberapa sekaligus.
 
 ## Komponen dasar
-- `Hint`: satu kalimat petunjuk di layar yang caranya belum terbiasa, hilang setelah **Oke** dan diingat di alat itu. Teksnya di `messages.hints.texts`, paling banyak satu per layar. Akun, **Tampilkan petunjuk lagi**, memunculkan semuanya.
+- `Hint`: satu kalimat petunjuk di layar yang caranya belum terbiasa, hilang setelah **Oke** dan diingat di alat itu. Teksnya di `messages.hints.texts`, paling banyak satu per layar. Akun, **Tampilkan petunjuk lagi**, memunculkan semuanya. Di Beranda `FirstGuide`: 3 sampai 5 tugas harian peran itu dalam bingkai putus-putus yang sama.
 - `ScreenHeader`: judul semua layar. `isRecord` untuk halaman detail.
 - `EmptyList`: layar kosong, dengan ikon isinya. `TotalPanel`: jumlah uang yang paling penting di layar itu.
 - `SwitchField`: 2 atau 3 pilihan pendek. Lebih dari itu pakai `SelectField`.
