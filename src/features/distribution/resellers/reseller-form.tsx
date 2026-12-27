@@ -6,6 +6,7 @@ import { useRegions } from '@/shared/customers/use-regions'
 import { DraftForm } from '@/shared/drafts/draft-form'
 import { optionalPhone, requiredText } from '@/shared/form-rules'
 import { messages } from '@/shared/messages'
+import { useKeepAdded } from '@/shared/records/added-record'
 import { FormField } from '@/shared/ui/form-field'
 import { TextAreaField } from '@/shared/ui/text-area-field'
 import { getReseller, saveReseller } from './reseller-requests'
@@ -28,6 +29,7 @@ type ResellerFormProps = {
 export function ResellerForm({ resellerId, draftId, onSaved }: ResellerFormProps) {
   const client = useClient()
   const { brand } = useCurrentStaff()
+  const keepAdded = useKeepAdded()
   const regions = useRegions()
   const regionList = useId()
 
@@ -61,17 +63,11 @@ export function ResellerForm({ resellerId, draftId, onSaved }: ResellerFormProps
         { field: 'name', message: texts.duplicate },
       ]}
       load={load}
-      save={(values, draft) =>
-        saveReseller(
-          client,
-          {
-            brand_id: brand.id,
-            reseller_id: resellerId ?? crypto.randomUUID(),
-            ...values,
-          },
-          draft,
-        )
-      }
+      save={async (values, draft) => {
+        const reseller_id = resellerId ?? crypto.randomUUID()
+        await saveReseller(client, { brand_id: brand.id, reseller_id, ...values }, draft)
+        keepAdded('reseller', reseller_id)
+      }}
       onSaved={onSaved}
     >
       {({ register, formState: { errors } }) => (

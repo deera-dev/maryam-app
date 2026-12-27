@@ -172,3 +172,14 @@ it('recognises a number, and lets go of a wrong buyer', async () => {
   expect(await screen.findByLabelText('Nama pembeli')).toHaveValue('')
   expect(screen.getByLabelText('Nomor HP')).toHaveValue('')
 })
+
+it('chooses the reseller that was added on the way', async () => {
+  const { server, user } = openOrders('/orders/new', 'distribution')
+  await user.click(await screen.findByRole('link', { name: 'Tambah reseller' }))
+  await user.type(await screen.findByLabelText('Nama reseller'), 'Bu Dewi')
+  await user.type(screen.getByLabelText('Wilayah'), 'Contoh Timur')
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  expect(await screen.findByText('Bu Dewi · Contoh Timur')).toBeVisible()
+  expect(user.history.location.pathname).toBe('/orders/new')
+  expect(server.sent('/rest/v1/resellers').length).toBeGreaterThan(0)
+})

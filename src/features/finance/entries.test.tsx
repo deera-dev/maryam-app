@@ -127,3 +127,32 @@ it('shows one entry, and voids it with a reason', async () => {
   await user.click(screen.getByRole('tab', { name: 'Riwayat' }))
   expect(await screen.findByText(/oleh Rina/)).toBeVisible()
 })
+
+it('chooses the category that was added on the way', async () => {
+  const { server, user } = openFinance('/finance/entries/new')
+  const categories = server.state.answers['GET /rest/v1/cash_categories']
+  const known = [
+    { id: 'power', name: 'Listrik dan air', kind: 'money_out', archived_at: null },
+  ]
+  server.state.answers['GET /rest/v1/cash_categories'] = (sent, query) =>
+    query.has('id') && categories ? categories(sent, query) : [known]
+  server.state.answers['POST /rest/v1/rpc/save_cash_category'] = () => {
+    const { cash_category_id } = server.lastBody('save_cash_category') as {
+      cash_category_id: string
+    }
+    known.push({
+      id: cash_category_id,
+      name: 'Parkir',
+      kind: 'money_out',
+      archived_at: null,
+    })
+    return [null, 204]
+  }
+  await user.type(await screen.findByLabelText('Jumlah'), '5000')
+  await user.click(screen.getByRole('link', { name: 'Tambah kategori' }))
+  await user.type(await screen.findByLabelText('Nama kategori'), 'Parkir')
+  await user.click(save())
+  await screen.findByRole('option', { name: 'Parkir' })
+  expect(screen.getByLabelText('Untuk apa')).toHaveDisplayValue('Parkir')
+  expect(screen.getByLabelText('Jumlah')).toHaveDisplayValue('Rp 5.000')
+})

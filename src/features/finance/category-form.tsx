@@ -5,6 +5,7 @@ import { DraftForm } from '@/shared/drafts/draft-form'
 import { requiredText } from '@/shared/form-rules'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
+import { useKeepAdded } from '@/shared/records/added-record'
 import { FormField } from '@/shared/ui/form-field'
 import { SwitchField } from '@/shared/ui/switch-field'
 import { type getCategory, saveCategory } from './category-requests'
@@ -34,6 +35,7 @@ type CategoryFormProps = {
 export function CategoryForm({ category, draftId, onSaved }: CategoryFormProps) {
   const client = useClient()
   const { brand } = useCurrentStaff()
+  const keepAdded = useKeepAdded()
   const isAutomatic = category?.is_automatic ?? false
 
   return (
@@ -56,14 +58,16 @@ export function CategoryForm({ category, draftId, onSaved }: CategoryFormProps) 
         kind: category?.kind ?? 'money_out',
         expense: !category || category.is_business_expense ? 'yes' : 'no',
       })}
-      save={(values, draft) =>
-        saveCategory(
+      save={async (values, draft) => {
+        const cash_category_id = category?.id ?? crypto.randomUUID()
+        await saveCategory(
           client,
-          { brand_id: brand.id, cash_category_id: category?.id ?? crypto.randomUUID() },
+          { brand_id: brand.id, cash_category_id },
           values,
           draft,
         )
-      }
+        keepAdded(values.kind, cash_category_id)
+      }}
       onSaved={onSaved}
     >
       {({ register, watch, formState: { errors } }) => (
