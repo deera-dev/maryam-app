@@ -81,6 +81,20 @@ export const productTopics = {
       ],
     ],
   },
+  goodsMinimums: {
+    title: 'Dapat peringatan stok menipis',
+    places: [],
+    steps: [
+      'Buka **Produk**, tekan kodenya, lalu **Stok**.',
+      'Tekan **Atur batas minimum**, isi angka per ukuran.',
+      'Tekan **Simpan**. Kalau sisanya tinggal segitu, kodenya ditandai **Menipis**.',
+    ],
+    questions: [
+      ['Harus semua kode?', 'Tidak. Yang dikosongkan tidak akan diingatkan.'],
+      ['Yang dihitung stok mana?', 'Semua gudang dan toko dijumlah.'],
+      ['Lihat yang menipis di mana?', 'Di **Menunggu**, atau **Filter** di **Produk**.'],
+    ],
+  },
   stockCounts: {
     title: 'Hitung stok (opname)',
     places: ['stockCounts', 'newStockCount'],
