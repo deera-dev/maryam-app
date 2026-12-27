@@ -3,6 +3,7 @@ import { Controller, type UseFormReturn } from 'react-hook-form'
 import { today } from '@/shared/format'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
+import { useAddedRecord } from '@/shared/records/added-record'
 import { inUse } from '@/shared/records/use-choices'
 import { Button } from '@/shared/ui/button'
 import { FormField } from '@/shared/ui/form-field'
@@ -77,6 +78,9 @@ export function EntryFields({ form }: { form: EntryForm }) {
 function CategoryField({ form }: { form: EntryForm }) {
   const kind = form.watch('kind')
   const categories = useCategories()
+  useAddedRecord(kind, (id) =>
+    form.setValue('cash_category_id', id, { shouldDirty: true }),
+  )
   return (
     <div className="flex flex-col gap-2">
       <Controller

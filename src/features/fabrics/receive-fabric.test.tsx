@@ -171,7 +171,8 @@ it('adds a new supplier on the way, and keeps what was typed', async () => {
   const suppliers = [{ id: 'cotton', name: 'Toko Kain', archived_at: null }]
   server.state.answers['GET /rest/v1/suppliers'] = () => [suppliers]
   server.state.answers['POST /rest/v1/rpc/save_supplier'] = () => {
-    suppliers.push({ id: 'new', name: 'Toko Contoh', archived_at: null })
+    const { supplier_id } = server.lastBody('save_supplier') as { supplier_id: string }
+    suppliers.push({ id: supplier_id, name: 'Toko Contoh', archived_at: null })
     return [null, 204]
   }
   await pickWolfis(user)
@@ -183,6 +184,5 @@ it('adds a new supplier on the way, and keeps what was typed', async () => {
   expect(await screen.findByLabelText('Jumlah, baris 1')).toHaveValue('20')
   expect(user.history.location.pathname).toBe('/fabrics/receive')
   await screen.findByRole('option', { name: 'Toko Contoh' })
-  await user.selectOptions(screen.getByLabelText('Supplier'), 'Toko Contoh')
-  expect(screen.getByLabelText('Supplier')).toHaveValue('new')
+  expect(screen.getByLabelText('Supplier')).toHaveDisplayValue('Toko Contoh')
 })

@@ -6,6 +6,7 @@ import { useCurrentStaff } from '@/shared/current-staff'
 import { joinFacts } from '@/shared/list/list-table'
 import { PickerField } from '@/shared/list/picker-field'
 import { messages } from '@/shared/messages'
+import { useAddedRecord } from '@/shared/records/added-record'
 import { Button } from '@/shared/ui/button'
 import { getReseller, listResellers } from './reseller-requests'
 
@@ -20,6 +21,7 @@ type ResellerPickerProps = {
 export function ResellerPicker({ resellerId, error, onPick }: ResellerPickerProps) {
   const client = useClient()
   const { brand } = useCurrentStaff()
+  useAddedRecord('reseller', onPick)
   const chosen = useQuery({
     queryKey: ['resellers', 'chosen', resellerId],
     queryFn: () => getReseller(client, resellerId),
