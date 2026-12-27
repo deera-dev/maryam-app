@@ -27,6 +27,7 @@ export function ModelCost({ modelId, cost }: ModelCostProps) {
   const { brand } = useCurrentStaff()
   const { status, pieces, passed, typed, gaps, unpriced, cost_so_far } = cost
   const isFinal = status === 'final'
+  const isKnown = typeof typed?.known_cost === 'number'
 
   return (
     <div className="flex max-w-xl flex-col items-start gap-5">
@@ -36,12 +37,14 @@ export function ModelCost({ modelId, cost }: ModelCostProps) {
       />
       <div className="flex flex-col items-start gap-2">
         <CostStatusBadge status={status} />
-        <p>
-          {isFinal
-            ? texts.dividedByPassed.replace('{amount}', formatPieces(passed))
-            : texts.dividedByCut.replace('{amount}', formatPieces(pieces))}
-        </p>
-        {unpriced > 0 ? (
+        {isKnown || pieces === 0 ? null : (
+          <p>
+            {isFinal
+              ? texts.dividedByPassed.replace('{amount}', formatPieces(passed))
+              : texts.dividedByCut.replace('{amount}', formatPieces(pieces))}
+          </p>
+        )}
+        {unpriced > 0 && !isKnown ? (
           <p className="font-semibold">
             {texts.incompleteHint.replace('{amount}', String(unpriced))}
           </p>

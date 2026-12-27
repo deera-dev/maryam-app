@@ -1,16 +1,13 @@
-import type { LinkProps } from '@tanstack/react-router'
-import { holdsRole, managesBrand, type StaffBrand } from '@/shared/current-staff'
+import type { StaffBrand } from '@/shared/current-staff'
 import { formatRupiah } from '@/shared/format'
 import { joinFacts } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
-import { cutReaders, cuttingRecorders } from '@/shared/product-models/model-roles'
 import { formatPieces } from '@/shared/stock/stock-lines'
+import { recordedParts, type Source } from './cost-parts'
 import type { CostGap, ProductCosts } from './cost-requests'
-import { finishingReaders, sewingReaders } from './cost-roles'
 
 const texts = messages.productModelCost
 
-type Source = Pick<LinkProps, 'to' | 'params' | 'search'>
 export type CostLine = {
   id: string
   name: string
@@ -19,82 +16,6 @@ export type CostLine = {
   detail?: string | undefined
   source?: Source | undefined
   isTotal?: boolean
-}
-
-type Part = {
-  id: string
-  name: string
-  total: number
-  gap?: CostGap
-  detail?: string
-  source?: Source | false
-}
-
-function describeTasks({ finishing_tasks }: ProductCosts) {
-  return finishing_tasks
-    .map(({ name, amount }) => `${name} ${formatRupiah(amount)}`)
-    .join(' · ')
-}
-
-function cuttingSource(
-  { cutting_spreads, cutting_rate }: ProductCosts,
-  modelId: string,
-  brand: StaffBrand,
-): Source | false {
-  if (cutting_spreads === null) {
-    return holdsRole(brand, cuttingRecorders) && { to: '/cutting/spreads' }
-  }
-  if (cutting_rate === null) {
-    return managesBrand(brand) && { to: '/settings/cutting-rates' }
-  }
-  return (
-    holdsRole(brand, cutReaders) && {
-      to: '/products/$modelId',
-      params: { modelId },
-      search: { tab: 'cut' },
-    }
-  )
-}
-
-function recordedParts(cost: ProductCosts, modelId: string, brand: StaffBrand): Part[] {
-  const params = { modelId }
-  return [
-    { id: 'fabric', name: texts.fabric, total: cost.fabric_cost, gap: 'fabric' },
-    {
-      id: 'supply',
-      name: texts.supply,
-      total: cost.supply_cost,
-      gap: 'supply',
-      source: managesBrand(brand) && { to: '/supplies/use', search: { model: modelId } },
-    },
-    {
-      id: 'cutting',
-      name: texts.cutting,
-      total: cost.cutting_cost,
-      gap: 'cutting',
-      detail: cost.cutting_spreads
-        ? messages.cuttingWage.spreads.replace('{amount}', String(cost.cutting_spreads))
-        : '',
-      source: cuttingSource(cost, modelId, brand),
-    },
-    {
-      id: 'sewing',
-      name: texts.sewing,
-      total: cost.sewing_cost,
-      gap: 'sewing',
-      source: holdsRole(brand, sewingReaders) && { to: '/sewing/$modelId', params },
-    },
-    { id: 'lining', name: texts.lining, total: cost.lining_cost },
-    { id: 'embroidery', name: texts.embroidery, total: cost.embroidery_cost },
-    {
-      id: 'finishing',
-      name: texts.finishing,
-      total: cost.finishing_cost,
-      gap: 'finishing',
-      detail: describeTasks(cost),
-      source: holdsRole(brand, finishingReaders) && { to: '/finishing/$modelId', params },
-    },
-  ]
 }
 
 export function costDivisor({
@@ -109,22 +30,43 @@ export function eachPiece(total: number, divisor: number) {
   return divisor > 0 ? Math.round(total / divisor) : null
 }
 
-function productionLines(cost: ProductCosts, modelId: string, brand: StaffBrand) {
+function partLines(cost: ProductCosts, modelId: string, brand: StaffBrand): CostLine[] {
   const divisor = costDivisor(cost)
-  const lines: CostLine[] = recordedParts(cost, modelId, brand)
+  const unused = new Set([
+    ...(cost.typed?.without_supplies && cost.supply_cost === 0 ? ['supply'] : []),
+    ...(cost.typed?.without_finishing && cost.finishing_cost === 0 ? ['finishing'] : []),
+  ])
+  return recordedParts(cost, modelId, brand)
     .filter(({ gap, total }) => gap !== undefined || total > 0)
     .map(({ total, detail, source, gap, ...part }) => ({
       ...part,
       amount: eachPiece(total, divisor),
       gap: gap && cost.gaps.includes(gap) ? gap : undefined,
-      detail: joinFacts([
-        texts.divided
-          .replace('{total}', formatRupiah(total))
-          .replace('{pieces}', formatPieces(divisor)),
-        detail,
-      ]),
+      detail: unused.has(part.id)
+        ? texts.unused
+        : joinFacts([
+            texts.divided
+              .replace('{total}', formatRupiah(total))
+              .replace('{pieces}', formatPieces(divisor)),
+            detail,
+          ]),
       source: source || undefined,
     }))
+}
+
+function productionLines(cost: ProductCosts, modelId: string, brand: StaffBrand) {
+  const known = cost.typed?.known_cost ?? null
+  const lines: CostLine[] =
+    known === null
+      ? partLines(cost, modelId, brand)
+      : [
+          {
+            id: 'known',
+            name: texts.knownShort,
+            amount: known,
+            detail: texts.knownDetail,
+          },
+        ]
   if (cost.gaps.includes('fixed_cost')) {
     return lines.concat({
       id: 'fixed_cost',

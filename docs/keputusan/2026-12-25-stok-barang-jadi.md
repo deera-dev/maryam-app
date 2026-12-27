@@ -54,4 +54,4 @@ Belum ada, karena finishing belum dibuat. Pintunya sudah siap: `private.receive_
 ## Belum termasuk
 
 - Batas minimum dan stok menipis. Satu kode hanya dipotong sekali, jadi stoknya memang pasti habis. Perlu ditanyakan dulu apakah batas minimum per kode masih berguna.
-- Modal per pcs untuk kode lama.
+- Modal per pcs untuk kode lama (sudah dibuat, `2026-12-27-hpp-diisi-langsung.md`).

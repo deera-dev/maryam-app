@@ -138,6 +138,13 @@ const places: Place[] = [
     page: 'products',
     roles: 'owner',
   },
+  {
+    id: 'costSheet',
+    to: '/products/costs/fill',
+    name: messages.costSheet.title,
+    page: 'products',
+    roles: 'set_cost',
+  },
   ...openingPlaces,
   {
     id: 'newCashTransfer',

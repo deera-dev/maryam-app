@@ -40,7 +40,7 @@ Yang sudah jadi (26 Des 2026), penjelasannya di `docs/keputusan/2026-12-26-hpp-l
 - Halaman **HPP** di menu Produk: semua kode dengan tiap komponen, bisa jadi tabel dan diunduh.
 - **Biaya tetap** di Pengaturan, untuk owner: gaji, listrik, sewa, dan biaya toko, berlaku mulai tanggal tertentu.
 - Tab **HPP** di halaman produk: rincian per pcs sampai masuk toko, yang belum dicatat dengan tombol mengisinya, upah finishing per pekerjaan, barang rusak dan alasannya, dan tautan ke kartu jahit dan finishing.
-- **Atur biaya model**: puring dan bordir, per pcs atau total sekali potong.
+- **Atur biaya model**: puring dan bordir, per pcs atau total sekali potong, HPP yang sudah diketahui, serta tanda tidak pakai alat atau finishing. Banyak kode sekaligus lewat **Isi HPP banyak kode** (`docs/keputusan/2026-12-27-hpp-diisi-langsung.md`).
 
 Rugi reject per penjahit, penyebab, supplier kain, dan kode ada di menu Laporan. Untung penjualan sudah dihitung ulang sendiri waktu HPP jadi final, karena laporan laba selalu memakai HPP terbaru.
 

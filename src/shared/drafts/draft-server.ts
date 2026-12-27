@@ -60,6 +60,7 @@ export type FormName =
   | 'product_costs'
   | 'fixed_costs'
   | 'price_list'
+  | 'cost_sheet'
   | 'sales_order'
   | 'order_return'
   | 'reseller'

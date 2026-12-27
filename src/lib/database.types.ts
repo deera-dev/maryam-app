@@ -3643,9 +3643,12 @@ export type Database = {
           created_by: string | null
           embroidery_cost: number
           id: string
+          known_cost: number | null
           lining_cost: number
           note: string | null
           product_model_id: string
+          without_finishing: boolean
+          without_supplies: boolean
         }
         ComputedFields: never
         Insert: {
@@ -3655,9 +3658,12 @@ export type Database = {
           created_by?: string | null
           embroidery_cost?: number
           id?: string
+          known_cost?: number | null
           lining_cost?: number
           note?: string | null
           product_model_id: string
+          without_finishing?: boolean
+          without_supplies?: boolean
         }
         Update: {
           basis?: Database['public']['Enums']['cost_basis']
@@ -3666,9 +3672,12 @@ export type Database = {
           created_by?: string | null
           embroidery_cost?: number
           id?: string
+          known_cost?: number | null
           lining_cost?: number
           note?: string | null
           product_model_id?: string
+          without_finishing?: boolean
+          without_supplies?: boolean
         }
         Relationships: [
           {
@@ -7505,6 +7514,7 @@ export type Database = {
           voided_by_name: string
         }[]
       }
+      get_cost_sheet: { Args: { brand_id: string }; Returns: Json }
       get_customer: {
         Args: { customer_id: string }
         Returns: {
@@ -10985,6 +10995,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_cost_sheet: {
+        Args: { brand_id: string; costs: Json; draft_id?: string; editing_key?: string }
+        Returns: undefined
+      }
       save_counted_model: {
         Args: {
           draft_id?: string
@@ -11188,9 +11202,12 @@ export type Database = {
           draft_id?: string
           editing_key?: string
           embroidery_cost: number
+          known_cost?: number
           lining_cost: number
           note?: string
           product_model_id: string
+          without_finishing?: boolean
+          without_supplies?: boolean
         }
         Returns: undefined
       }
