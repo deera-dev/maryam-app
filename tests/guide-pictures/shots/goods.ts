@@ -37,14 +37,14 @@ export const productShots: Shots = {
       type('Untuk berapa baju, Puring', '4'),
       type('Harga per yard, Puring', '15000'),
     ],
-    from: 'Dipakai, Puring',
-    marks: { 3: 'Dipakai, Puring', 6: 'Simpan' },
+    from: 'Nama, Puring',
+    marks: { 3: 'Dipakai, Puring', 5: 'Simpan' },
   },
   fillCosts: {
     who: 'dewi',
     path: '/products/costs/fill',
     before: [tap(/yang belum lengkap$/)],
-    marks: { 3: /^Kain, baris 1/, 7: 'Simpan' },
+    marks: { 3: /^Kain, baris 1/, 6: 'Simpan' },
   },
   goodsMinimums: {
     who: 'sari',

@@ -35,8 +35,7 @@ export const costTopics = {
       'Lihat bagian **Dari catatan**. Itu terisi sendiri, tidak perlu diketik lagi.',
       'Puring dan kain diketik seperti di buku potongan: terpakai berapa, untuk berapa baju, dan harga per yard.',
       'Ketik juga yang lain kalau belum ada: alat dan aksesoris, upah, bordir.',
-      'Lihat **Rincian HPP**. Totalnya langsung berubah.',
-      'Tekan **Simpan**.',
+      'Totalnya langsung kelihatan di bawah. Tekan **Simpan**.',
       'Kode lain sama isinya? Tekan **Salin ke kode lain**.',
     ],
     questions: [
@@ -46,11 +45,7 @@ export const costTopics = {
       ],
       [
         'Di buku tertulis cm atau meter?',
-        'Pilih satuannya di **Diukur dalam**. Dihitung sendiri ke yard: 91,44 cm itu 1 yard. Misal 350 cm untuk 4 baju, harga Rp 15.000 per yard, jadi Rp 14.354 per baju.',
-      ],
-      [
-        'Untuk apa **Untuk berapa baju** di bordir?',
-        'Kalau yang kamu tahu harga totalnya. Misal bordir Rp 100.000 untuk 50 baju: isi 100.000 dan 50.',
+        'Pilih di **Diukur dalam**. Dihitung sendiri ke yard. 1 yard itu 91,44 cm.',
       ],
       [
         'Harganya naik?',
@@ -67,11 +62,10 @@ export const costTopics = {
     places: ['costSheet'],
     steps: [
       'Buka **Produk**, lalu **HPP**. Tekan **Isi HPP banyak kode**.',
-      'Tekan tombol tambah kode yang belum lengkap, atau ketik kodenya.',
-      'Isi kain, upah, dan lainnya per pcs. Bisa ditempel dari Excel.',
+      'Tekan tombol tambah kode yang belum lengkap, atau ketik kodenya. Bisa ditempel dari Excel.',
+      'Isi kain, upah, dan lainnya per pcs. Tidak pakai alat? Pilih **Tidak pakai**.',
       'Kain dan puring ada di buku potongan? Isi di tabel **Kain dan puring**: terpakai berapa, untuk berapa baju.',
       'Cuma tahu totalnya? Isi **HPP per pcs** saja.',
-      'Tidak pakai alat atau finishing? Pilih **Tidak pakai**.',
       'Tekan **Simpan**.',
     ],
     questions: [

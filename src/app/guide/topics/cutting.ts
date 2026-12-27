@@ -62,11 +62,11 @@ export const cuttingTopics = {
     questions: [
       [
         'Di buku tertulis 350 cm untuk 4 baju?',
-        'Pilih **Cm**, isi **Untuk berapa baju** dengan 4, lalu 350 di warnanya. Setelah hasil potong diisi, totalnya dihitung sendiri ke yard.',
+        'Pilih **Cm**, isi **Untuk berapa baju** 4, dan 350 di warnanya. Totalnya dihitung sendiri.',
       ],
       [
         'Kain sisa sedikit, tidak cukup?',
-        'Aplikasi mengambil dari kiriman paling lama dulu, lalu kiriman berikutnya. Kalau tetap kurang, muncul tulisan sisanya.',
+        'Kiriman paling lama dipakai dulu, lalu berikutnya. Kalau tetap kurang, muncul sisanya.',
       ],
       [
         'Muncul "Kain ini sudah habis"?',
