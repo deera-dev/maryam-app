@@ -15,7 +15,7 @@ const unfilledRules = z.object({
       main_fabric_id: z.string(),
       combination_ids: z.array(z.string()),
       pieces: z.number(),
-      was_inspected: z.boolean(),
+      is_handed_over: z.boolean(),
     }),
   ),
   stock: z.array(z.object({ colorway_id: z.string(), remaining: z.number() })),

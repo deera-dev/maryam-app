@@ -1,7 +1,7 @@
 begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
-select plan(31);
+select plan(34);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'sewing_card', 'KJ');
@@ -76,7 +76,7 @@ as $$
 $$;
 create function tests.unfilled() returns text language sql
 as $$
-  select string_agg(concat_ws(' ', cut ->> 'code', cut ->> 'pieces', cut ->> 'was_inspected',
+  select string_agg(concat_ws(' ', cut ->> 'code', cut ->> 'pieces', cut ->> 'is_handed_over',
     jsonb_array_length(cut -> 'combination_ids')), ', ')
   from jsonb_array_elements(public.list_unfilled_cuts(tests.id('brand', 'a')) -> 'cuts') as cut
 $$;
@@ -94,6 +94,16 @@ as $$
   select tests.id('brand', 'a'), checked.id, items.id, 'passed', inspect.passed
   from checked join public.sewing_card_items as items on items.sewing_card_id = tests.card(place)
   returning inspection_id
+$$;
+create function tests.hand_over(order_name text, pieces integer) returns void language sql security definer
+as $$
+  insert into public.locations (id, brand_id, name, kind)
+  values (tests.id('location', 'goods'), tests.id('brand', 'a'), 'Goods', 'finished_goods_warehouse') on conflict do nothing;
+  insert into public.finishing_batches (id, brand_id, location_id, document_number)
+  values (tests.id('batch', order_name), tests.id('brand', 'a'), tests.id('location', 'goods'), order_name);
+  insert into public.finishing_batch_items (brand_id, finishing_batch_id, product_item_id, quantity)
+  select tests.id('brand', 'a'), tests.id('batch', order_name), items.id, hand_over.pieces
+  from public.product_items as items where items.product_model_id = tests.model_of(order_name);
 $$;
 create function tests.fabric_cost(order_name text) returns bigint language sql security definer
 as $$
@@ -173,8 +183,14 @@ select is(
 );
 
 select tests.inspect(6, 6);
+select throws_ok(
+  $$ select tests.fill('three', jsonb_build_array(tests.uses('black', 2), tests.uses('white', 1))) $$, 'CT010', null,
+  'inspected pieces still take their colors'
+);
+select tests.hand_over('three', 6);
+select is(tests.unfilled(), 'W-003-WLF 6 true 0', 'the list tells which goods were handed over');
 select tests.fill('three', jsonb_build_array(tests.uses('black', 2), tests.uses('white', 1)));
-select is(tests.results('three'), 'Belum dicatat Size a 6', 'inspected pieces of two colors stay without a color');
+select is(tests.results('three'), 'Belum dicatat Size a 6', 'goods that were handed over stay without a color');
 select is(tests.unfilled(), null, 'the fabric is recorded all the same');
 select is(tests.waiting(), 0, 'nothing waits any more');
 select is(
@@ -196,6 +212,13 @@ select is(tests.results('one'), 'Black Size a 20', 'later cards of one color tak
 select tests.bundles('two', '{Large}', '{6}');
 select is(
   tests.results('two'), 'Black Large 7, Black Size a 5, White Large 4, White Size a 2', 'later cards share the colors of the cut'
+);
+
+select tests.sign_in_as('cashier_a');
+select is(
+  (select string_agg(color ->> 'name', ', ') from public.list_fabrics(tests.id('brand', 'a')) as listed
+    cross join jsonb_array_elements(listed.colors) as color where color ->> 'name' ilike '%Belum dicatat%'), null,
+  'the fabric list leaves out the color nobody bought'
 );
 
 select tests.sign_in_as('admin_b');

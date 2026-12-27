@@ -57,6 +57,13 @@ function open(path: string, role: StaffRole = 'fabric_warehouse') {
           ...priced(null),
           archived_at: 'x',
         },
+        {
+          colorway_id: 'w3',
+          code: null,
+          color_name: 'Belum dicatat',
+          remaining: 0,
+          ...priced(null),
+        },
       ].map((row) => ({ archived_at: null, ...row })),
     ],
     'POST /rest/v1/rpc/get_fabric_capital': () => [[]],

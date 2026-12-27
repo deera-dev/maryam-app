@@ -77,8 +77,11 @@ function readRow(
   }
 }
 
-function readPieces(rows: FilledRow[], { pieces: total, was_inspected }: UnfilledChoice) {
-  if (was_inspected && rows.length > 1) return []
+function readPieces(
+  rows: FilledRow[],
+  { pieces: total, is_handed_over }: UnfilledChoice,
+) {
+  if (is_handed_over && rows.length > 1) return []
   const pieces = rows.map(({ colorway_id, typedPieces }) => ({
     colorway_id,
     quantity: rows.length === 1 && !typedPieces ? total : Number(typedPieces),
