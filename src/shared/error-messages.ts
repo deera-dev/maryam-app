@@ -21,9 +21,7 @@ export function isConnectionError(error: unknown) {
 }
 
 export function isSavedAlready(error: unknown) {
-  return (
-    readErrorCode(error) === '23505' && /_pkey"/.test(readField(error, 'message'))
-  )
+  return readErrorCode(error) === '23505' && /_pkey"/.test(readField(error, 'message'))
 }
 
 function explain(error: unknown): string {

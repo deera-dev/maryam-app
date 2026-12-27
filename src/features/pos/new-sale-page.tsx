@@ -1,5 +1,5 @@
 import { useNavigate, useRouter } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { DraftForm } from '@/shared/drafts/draft-form'
@@ -65,13 +65,12 @@ function SaleForm({ draftId, stores }: SaleFormProps) {
   const printAfterSale = usePrintAfterSale()
   const recordSale = useRecordSale()
   const { brand } = useCurrentStaff()
-  const [saleId, setSaleId] = useState(() => crypto.randomUUID())
+  const saleId = useRef('')
   const [lastSale, setLastSale] = useState<PaidSale>()
 
   async function startNext() {
     toast.dismiss(pickedToast)
-    void printAfterSale(saleId)
-    setSaleId(crypto.randomUUID())
+    void printAfterSale(saleId.current)
     if (cart.isOpen) await goBack(router)
     if (draftId) await navigate({ to: '/sales/new', replace: true })
   }
@@ -83,21 +82,27 @@ function SaleForm({ draftId, stores }: SaleFormProps) {
       rules={saleRules}
       labels={labels}
       isWide
-      load={async () => ({
-        location_id: lastSale?.storeId ?? stores.likelyStore,
-        lines: '[]',
-        customer_id: '',
-        customer_name: '',
-        customer_phone: '',
-        discount_kind: 'amount',
-        discount: '',
-        payment_method: 'cash',
-        cash_received: '',
-      })}
+      load={async () => {
+        saleId.current = crypto.randomUUID()
+        return {
+          location_id: lastSale?.storeId ?? stores.likelyStore,
+          lines: '[]',
+          customer_id: '',
+          customer_name: '',
+          customer_phone: '',
+          discount_kind: 'amount',
+          discount: '',
+          payment_method: 'cash',
+          cash_received: '',
+        }
+      }}
       save={async (values, draft) => {
-        await recordSale({ sale_id: saleId, brand_id: brand.id, ...values }, draft)
+        await recordSale(
+          { sale_id: saleId.current, brand_id: brand.id, ...values },
+          draft,
+        )
         stores.keepStore(values.location_id)
-        setLastSale({ id: saleId, ...addUpPaid(values) })
+        setLastSale({ id: saleId.current, ...addUpPaid(values) })
       }}
       onSaved={startNext}
       bar={(form, pending) => <SellingBar form={form} pending={pending} />}

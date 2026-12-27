@@ -17,7 +17,12 @@ function readAmount(typed: string, mayBeZero: boolean) {
     .slice(0, longest)
 }
 
-export function MoneyField({ value, onChange, mayBeZero = false, ...props }: MoneyFieldProps) {
+export function MoneyField({
+  value,
+  onChange,
+  mayBeZero = false,
+  ...props
+}: MoneyFieldProps) {
   return (
     <FormField
       {...props}

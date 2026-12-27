@@ -10,7 +10,10 @@ export function cardFileRows(cards: CardRow[]): FileRows {
   return fileRows(
     [
       [messages.scan.number, ({ number }) => number],
-      [messages.settings.statusLabel, (card) => describeCard(card.status, card.is_inspected)],
+      [
+        messages.settings.statusLabel,
+        (card) => describeCard(card.status, card.is_inspected),
+      ],
       [texts.takenOn, ({ taken_on }) => taken_on],
       [texts.makerCode, ({ maker_code }) => maker_code],
       [texts.maker, ({ maker_name }) => maker_name],
