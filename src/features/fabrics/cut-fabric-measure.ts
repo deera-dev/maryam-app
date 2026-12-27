@@ -25,7 +25,7 @@ export function measure(row: FilledRow, others: FilledRow[]) {
   const isOnly = others.filter((other) => other.fabric.id === fabric.id).length === 1
   const pieces = Number(typedPieces || (isOnly ? cut.pieces : 0))
   const isKnown = Number.isInteger(pieces) && pieces > 0
-  if (forPieces && !isKnown && (fabric.id !== cut.main_fabric_id || cut.was_inspected)) {
+  if (forPieces && !isKnown && (fabric.id !== cut.main_fabric_id || cut.is_handed_over)) {
     report('pieces', lengthTexts.usedInRow, !typedPieces)
   }
   const share = forPieces && isKnown ? { forPieces, pieces } : undefined

@@ -29,7 +29,8 @@ export function FabricStock({ fabricId, unit }: FabricStockProps) {
     )
   }
   const shown = stock.data.filter(
-    ({ archived_at, remaining }) => archived_at === null || remaining > 0,
+    ({ archived_at, color_name, remaining }) =>
+      remaining > 0 || (archived_at === null && color_name !== texts.unknownColor),
   )
   return (
     <div className="flex max-w-xl flex-col gap-6">

@@ -101,6 +101,7 @@ it('keeps a lining cost of before as it is, until it is typed anew', async () =>
     }),
   )
   expect(server.lastBody('save_product_costs')).not.toHaveProperty('items.0.unit')
+  await waitFor(() => expect(screen.queryByLabelText(/^Catatan/)).not.toBeInTheDocument())
 })
 
 it('moves parts of an older draft to their new place', () => {

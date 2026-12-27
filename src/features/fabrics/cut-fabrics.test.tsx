@@ -12,7 +12,7 @@ const cut = (changes: Record<string, unknown> = {}) => ({
   main_fabric_id: 'wolfis',
   combination_ids: [],
   pieces: 16,
-  was_inspected: false,
+  is_handed_over: false,
   ...changes,
 })
 
@@ -34,6 +34,12 @@ function openCuts(cuts = [cut(), cut({ id: 'second', code: 'W-002-WLF', pieces: 
 }
 
 const save = () => screen.getByRole('button', { name: 'Simpan' })
+
+function focusSettled() {
+  return new Promise((resolve) => {
+    setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+  })
+}
 
 it('lists every waiting cut with the colors in stock, and saves the filled ones', async () => {
   const { server, user } = openCuts()
@@ -105,13 +111,13 @@ it('marks more fabric than there is, over all codes together', async () => {
   expect(screen.getByText(/^Sisanya 18 yard/)).toBeVisible()
 })
 
-it('does not ask for pieces once they were inspected', async () => {
-  const { server, user } = openCuts([cut({ was_inspected: true })])
+it('does not ask for pieces once they were handed over', async () => {
+  const { server, user } = openCuts([cut({ is_handed_over: true })])
   await user.type(await screen.findByLabelText('Terpakai, baris 1'), '10')
   await user.type(screen.getByLabelText('Terpakai, baris 2'), '5')
   const pieces = screen.getByLabelText('Hasil potong, baris 1')
   expect(pieces).toBeDisabled()
-  expect(pieces).toHaveAccessibleDescription('Kartunya sudah diperiksa.')
+  expect(pieces).toHaveAccessibleDescription('Barangnya sudah diserahkan.')
   expect(screen.getByText(/^Hasil potong yang tertutup tidak bisa diisi/)).toBeVisible()
   await user.click(save())
   await waitFor(() =>
@@ -121,11 +127,13 @@ it('does not ask for pieces once they were inspected', async () => {
   )
 })
 
-it('reminds the warehouse to fill in the fabric before the cards are inspected', async () => {
+it('reminds the warehouse to fill in the fabric before the goods are handed over', async () => {
   openCuts()
-  expect(await screen.findByText(/^Isi kainnya sebelum kartunya diperiksa/)).toBeVisible()
+  expect(
+    await screen.findByText(/^Isi kainnya sebelum barangnya diserahkan/),
+  ).toBeVisible()
   expect(screen.getByLabelText('Hasil potong, baris 1')).toBeEnabled()
-  expect(screen.queryByText(/sudah diperiksa/)).not.toBeInTheDocument()
+  expect(screen.queryByText(/sudah diserahkan/)).not.toBeInTheDocument()
 })
 
 it('brings a removed code back, and says when nothing waits', async () => {
@@ -155,6 +163,8 @@ it('takes what the cutting book says, for the garments it says', async () => {
   await user.type(screen.getByLabelText('Satuan, baris 1'), '{Backspace}{Backspace}m')
   await user.click(save())
   expect(await screen.findByText(/^Sisanya 18 yard/)).toBeVisible()
+  await waitFor(() => expect(screen.getByLabelText('Terpakai, baris 1')).toHaveFocus())
+  await focusSettled()
   await user.type(screen.getByLabelText('Satuan, baris 1'), '{Backspace}senti')
   await user.click(save())
   await waitFor(() =>

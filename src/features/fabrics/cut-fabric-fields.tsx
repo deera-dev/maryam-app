@@ -56,7 +56,9 @@ export function CutFabricFields({ form, context }: CutFabricFieldsProps) {
     }),
     [value, context],
   )
-  const hasInspected = context.models.choices.some(({ was_inspected }) => was_inspected)
+  const hasHandedOver = context.models.choices.some(
+    ({ is_handed_over }) => is_handed_over,
+  )
   const unlisted = findUnlisted(readRows(content), context)
   const notes = [
     ...forgotten.map(({ code, fabric }) =>
@@ -68,8 +70,8 @@ export function CutFabricFields({ form, context }: CutFabricFieldsProps) {
   return (
     <>
       <p className="max-w-xl text-muted-foreground">{texts.hint}</p>
-      <p className="max-w-xl font-semibold">{texts.beforeInspection}</p>
-      {hasInspected ? <p className="max-w-xl">{texts.inspectedHint}</p> : null}
+      <p className="max-w-xl font-semibold">{texts.beforeHandover}</p>
+      {hasHandedOver ? <p className="max-w-xl">{texts.handedOverHint}</p> : null}
       <Controller
         control={form.control}
         name="rows"
