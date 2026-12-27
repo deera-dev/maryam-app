@@ -56,7 +56,9 @@ export const cuttingRules = z.object({
     .regex(/^$|^[A-Z]{3}$/, messages.fabric.checkShortCode),
   results: z
     .string()
-    .transform(filledPieces)
+    .transform((content) =>
+      filledPieces(content).filter(({ quantity }) => quantity !== 0),
+    )
     .refine((pieces) => pieces.length > 0, texts.checkResults)
     .refine((pieces) => pieces.every(({ quantity }) => quantity > 0), texts.checkPieces),
   spreads: z

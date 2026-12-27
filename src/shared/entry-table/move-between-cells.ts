@@ -17,11 +17,13 @@ export function moveBetweenCells(event: KeyboardEvent<HTMLInputElement>) {
 }
 
 export function focusNextEmpty(line: HTMLTableRowElement | null | undefined) {
-  requestAnimationFrame(() =>
-    [...(line?.querySelectorAll('input') ?? [])]
-      .find(({ value, disabled }) => !value && !disabled)
-      ?.focus(),
-  )
+  const { activeElement: before } = document
+  requestAnimationFrame(() => {
+    const { activeElement: now } = document
+    if (now !== before && now instanceof HTMLInputElement) return
+    const cells = [...(line?.querySelectorAll('input') ?? [])]
+    cells.find(({ value, disabled }) => !value && !disabled)?.focus()
+  })
 }
 
 export function focusFirstProblem(table: HTMLElement | null) {

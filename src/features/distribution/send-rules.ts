@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { requiredChoice } from '@/shared/form-rules'
 import { messages } from '@/shared/messages'
-import { filledPieces } from '@/shared/stock/typed-pieces'
+import { enteredPieces } from '@/shared/stock/typed-pieces'
 
 export const sendRules = z
   .object({
@@ -10,7 +10,7 @@ export const sendRules = z
     pieces: z
       .string()
       .transform((content) =>
-        filledPieces(content).map(({ size, quantity }) => ({
+        enteredPieces(content).map(({ size, quantity }) => ({
           product_item_id: size,
           quantity,
         })),
