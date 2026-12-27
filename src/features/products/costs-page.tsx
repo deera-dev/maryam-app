@@ -61,7 +61,9 @@ function CostList() {
               <Link to="/products/costs/fill">{messages.costSheet.title}</Link>
             </Button>
             <Button asChild variant="outline" size="sm">
-              <Link to="/settings/standard-costs">{messages.standardCost.title}</Link>
+              <Link to="/settings/standard-costs" state={{ comesBack: true }}>
+                {messages.standardCost.title}
+              </Link>
             </Button>
           </>
         ) : null

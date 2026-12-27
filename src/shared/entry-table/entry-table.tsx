@@ -47,6 +47,14 @@ export function EntryTable(props: EntryTableProps) {
         />
         {props.tools}
       </div>
+      {error ? (
+        <p
+          role="alert"
+          className="panel sticky top-[calc(0.75rem+env(safe-area-inset-top))] z-20 px-5 py-3 text-destructive"
+        >
+          {error}
+        </p>
+      ) : null}
       <div className="panel">
         <table
           ref={(element) => {
@@ -90,11 +98,6 @@ export function EntryTable(props: EntryTableProps) {
           </tbody>
         </table>
       </div>
-      {error ? (
-        <p role="alert" className="text-destructive">
-          {error}
-        </p>
-      ) : null}
       {note ? <p className="text-muted-foreground">{note}</p> : null}
     </div>
   )

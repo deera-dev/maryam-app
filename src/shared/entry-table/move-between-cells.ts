@@ -27,7 +27,9 @@ export function focusNextEmpty(line: HTMLTableRowElement | null | undefined) {
 }
 
 export function focusFirstProblem(table: HTMLElement | null) {
-  requestAnimationFrame(() =>
-    table?.querySelector<HTMLInputElement>('input[aria-invalid=true]')?.focus(),
-  )
+  requestAnimationFrame(() => {
+    const wrong = table?.querySelector<HTMLInputElement>('input[aria-invalid=true]')
+    wrong?.focus({ preventScroll: true })
+    wrong?.closest('td')?.scrollIntoView?.({ block: 'center' })
+  })
 }

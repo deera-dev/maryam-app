@@ -79,7 +79,7 @@ export function readBought(
     if (!key) report('supply', messages.check.choose, true)
     else if (!supply) {
       missing.set(key, { key, label: typed.trim() })
-      report('supply', messages.entryTable.unknown)
+      report('supply', messages.entryTable.unlisted)
     } else if (!known) usedKeys.add(key)
 
     if (key && !amount.trim() && !typedPrice) {

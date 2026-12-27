@@ -12,7 +12,7 @@ const texts = messages.printing
 
 export function usePrinting(paper: Paper, name: string, shift: Shift) {
   const client = useClient()
-  const area = useRef<HTMLDivElement>(null)
+  const area = useRef<HTMLElement>(null)
   const printer = directPrinter(paper.use)
   const sending = useMutation({
     mutationFn: async (chosen: string) => {

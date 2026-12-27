@@ -1,9 +1,10 @@
 import type { ReactNode, Ref } from 'react'
+import { messages } from '@/shared/messages'
 import type { Paper } from './paper'
 import type { Shift } from './print-shifts'
 
 type PrintAreaProps = {
-  area: Ref<HTMLDivElement>
+  area: Ref<HTMLElement>
   paper: Paper
   shift: Shift
   children: ReactNode
@@ -19,12 +20,15 @@ export function PrintArea({ area, paper, shift, children }: PrintAreaProps) {
           ? `@media print { [data-print-sheet] > * { translate: ${shift.left}mm ${shift.top}mm; } }`
           : ''}
       </style>
-      <div
+      <section
         ref={area}
-        className="flex max-w-full flex-wrap gap-6 overflow-x-auto pb-10 print:block print:overflow-visible print:pb-0"
+        aria-label={messages.printing.sheets}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: arrow keys scroll wide paper only when it has focus
+        tabIndex={0}
+        className="flex max-w-full flex-wrap gap-6 overflow-x-auto pb-10 print:block print:overflow-visible print:outline-none print:pb-0"
       >
         {children}
-      </div>
+      </section>
     </>
   )
 }

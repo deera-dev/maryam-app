@@ -19,7 +19,7 @@ export function MissingPanel({ hint, items, onRegister, children }: MissingPanel
   return (
     <section
       aria-label={texts.missing}
-      className="panel in-[form:has([role=combobox]:focus)]:hidden flex min-w-0 flex-col gap-3 px-5 py-5"
+      className="panel in-[form:has([data-typing]:focus)]:hidden flex min-w-0 flex-col gap-3 px-5 py-5"
     >
       <h2 className="title text-2xl">{texts.missing}</h2>
       <p className="max-w-xl text-muted-foreground">{hint}</p>

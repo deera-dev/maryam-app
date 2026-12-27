@@ -84,7 +84,7 @@ export function readOldDebts(
     if (!key) report('supplier', messages.check.choose, true)
     else if (!supplier) {
       missing.set(key, { key, label: typed.trim() })
-      report('supplier', messages.entryTable.unknown)
+      report('supplier', messages.entryTable.unlisted)
     } else if (!known && newSupplier) added.set(key, newSupplier)
 
     const document_number = number.trim()
