@@ -96,13 +96,13 @@ export const payShots: Shots = {
     marks: { 2: /^Kode, baris 1/, 4: 'Simpan' },
   },
   cashAdvances: {
-    who: 'sari',
+    who: 'ratna',
     path: '/cash-advances/new',
     before: [pick('Pekerja', /Yati/), type('Jumlah', '200000')],
     marks: { 2: 'Pekerja', 3: 'Ikut upah Sabtu', 4: 'Simpan' },
   },
   payAdjustments: {
-    who: 'sari',
+    who: 'ratna',
     path: '/pay-adjustments/new',
     before: [
       pick('Pekerja', /Yati/),

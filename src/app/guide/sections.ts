@@ -15,13 +15,14 @@ import { reportTopics } from './topics/reports'
 import { settingsTopics } from './topics/settings'
 import { sewingTopics } from './topics/sewing'
 import { storeTopics } from './topics/store'
+import { supplyTopics } from './topics/supplies'
 import { yearlyTopics } from './topics/yearly'
 
 export const guideSections = {
   store: storeTopics,
   deliveries: { ...deliveryTopics, ...orderTopics },
   products: { ...productTopics, ...costTopics },
-  materials: materialTopics,
+  materials: { ...materialTopics, ...supplyTopics },
   cutting: cuttingTopics,
   sewing: sewingTopics,
   finishing: finishingTopics,

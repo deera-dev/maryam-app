@@ -16,6 +16,14 @@ export const productTopics = {
         'Barangnya belum diterima gudang. Lihat sedang di mana lewat **Semua kode**.',
       ],
       ['Arti "seri lengkap"?', 'Satu ukuran dengan semua warnanya, masing-masing 1 pcs.'],
+      [
+        'Tertulis **Menipis**?',
+        'Sisanya tinggal sedikit. Batasnya diatur admin atau owner.',
+      ],
+      [
+        'Kenapa ada (26) di belakang kode?',
+        'Itu tahunnya. Muncul kalau nomor yang sama dipakai lagi setelah **Tutup buku**.',
+      ],
     ],
   },
   productPhotos: {
@@ -59,6 +67,7 @@ export const productTopics = {
   goodsMinimums: {
     title: 'Dapat peringatan stok menipis',
     places: [],
+    roles: [],
     steps: [
       'Buka **Produk**, tekan kodenya, lalu **Stok**.',
       'Tekan **Atur batas minimum**, isi angka per ukuran.',
