@@ -52,6 +52,11 @@ export const settingsShots: Shots = {
     marks: { 4: 'Berlaku mulai' },
   },
   names: { who: 'sari', path: '/settings/names/colors', marks: { 2: 'Tambah warna' } },
+  payKinds: {
+    who: 'sari',
+    path: '/settings/names/addition_kinds',
+    marks: { 2: 'Tambah jenis tambahan' },
+  },
   printer: {
     who: 'rina',
     path: '/settings/printing',
