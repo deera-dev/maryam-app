@@ -507,7 +507,7 @@ export const messages = {
     otherName: 'Pakai nama pengguna lain',
     approvedTitle: 'Buat kata sandi baru',
     approvedBody:
-      'Permintaanmu sudah disetujui. Perangkat lain yang memakai akun ini akan keluar.',
+      'Permintaanmu sudah disetujui. Perangkat lain yang memakai akun ini keluar paling lama 1 jam setelah kata sandinya diganti.',
     next: 'Kata sandi baru',
     save: 'Simpan',
     saved: 'Kata sandi diganti',
@@ -537,7 +537,7 @@ export const messages = {
   },
   ownPassword: {
     title: 'Ganti kata sandi',
-    body: 'Perangkat lain yang memakai akun ini akan keluar.',
+    body: 'Perangkat lain yang memakai akun ini keluar paling lama 1 jam setelah kata sandinya diganti.',
     current: 'Kata sandi sekarang',
     next: 'Kata sandi baru',
     save: 'Simpan',
@@ -768,7 +768,7 @@ export const messages = {
     ownerCreates: 'Hanya owner yang bisa membuatkan akun.',
     setPassword: 'Ganti kata sandi',
     setPasswordBody:
-      '{name} keluar dari semua perangkat, lalu masuk lagi dengan kata sandi baru ini.',
+      '{name} keluar dari semua perangkat paling lama 1 jam lagi, lalu masuk lagi dengan kata sandi baru ini.',
     newPassword: 'Kata sandi baru',
     passwordSet: 'Kata sandi diganti',
     closedHint: 'Akun ini ditutup. Buka lagi dulu untuk mengubah aksesnya.',

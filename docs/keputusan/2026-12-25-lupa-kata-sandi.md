@@ -5,7 +5,7 @@
 **Alurnya:**
 1. Di layar masuk, orangnya membuka "Lupa kata sandi?", mengisi nama pengguna, lalu mendapat kode 4 angka.
 2. Permintaannya muncul di "Menunggu" owner dan developer. Penyetuju menghubungi orangnya, mengetik kode yang disebutkan, lalu Setujui atau Tolak.
-3. HP yang tadi meminta membuka isian kata sandi baru. Orangnya membuat sendiri, jadi owner tidak tahu kata sandinya, lalu langsung masuk. Perangkat lain yang memakai akun itu keluar.
+3. HP yang tadi meminta membuka isian kata sandi baru. Orangnya membuat sendiri, jadi owner tidak tahu kata sandinya, lalu langsung masuk. Perangkat lain yang memakai akun itu keluar paling lama 1 jam kemudian.
 
 **Siapa menyetujui siapa:** owner untuk staf di perusahaannya. Developer untuk staf dan owner. Admin tidak melihat daftarnya. Tidak ada yang bisa menyetujui permintaannya sendiri. Akun developer tidak dilayani di sini, sama seperti di `2026-12-25-tingkat-developer.md`, caranya di runbook.
 
