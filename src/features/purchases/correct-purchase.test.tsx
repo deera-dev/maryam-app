@@ -71,6 +71,7 @@ it('corrects what was typed wrong, and sends only that', async () => {
   const { server, user } = open()
   const black = await lineOf(/1 Hitam/)
   const white = await lineOf(/2 Putih/)
+  expect(screen.getByText(/^Untuk angka yang salah ketik/)).toBeVisible()
   const quantity = black.getByLabelText('Jumlah (yard)')
   expect(quantity).toHaveAccessibleDescription('Sudah dipakai 8')
   await user.clear(quantity)

@@ -9,7 +9,7 @@ export const deliveryTopics = {
       'Tekan **serahan ke gudang belum diterima** di **Menunggu**.',
       'Hitung barangnya.',
       'Cocok semua? Tekan **Semua sesuai**.',
-      'Ada yang beda? Tekan kodenya, ganti angkanya, pilih alasannya, lalu tekan **Terima**.',
+      'Ada yang beda? Tekan kodenya, ganti angkanya, lalu tekan **Terima**.',
     ],
     questions: [
       [

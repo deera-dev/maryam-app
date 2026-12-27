@@ -133,7 +133,7 @@ export const productTopics = {
       ],
       [
         'Kodenya belum terdaftar?',
-        'Tekan **Daftarkan**, lalu isi tanggal potongnya. Kalau lupa, isi kira-kira. Hanya admin dan owner yang bisa.',
+        'Tekan **Daftarkan** di bawah tabel, lalu isi tanggal potongnya. Kalau lupa, isi kira-kira. Hanya admin dan owner yang bisa.',
       ],
       [
         'Nomor atau bahan kode lamanya salah?',

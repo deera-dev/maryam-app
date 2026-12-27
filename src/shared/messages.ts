@@ -1146,7 +1146,7 @@ export const messages = {
     owedAtFirst: 'Sisa waktu dicatat',
     about: 'Utang dari sebelum aplikasi ini dipakai.',
     correct: 'Betulkan utang lama',
-    correctBody: 'Buat angka atau tanggal yang salah ketik. Kas tidak berubah.',
+    correctBody: 'Untuk angka atau tanggal yang salah ketik. Kas tidak berubah.',
     checkNumber: 'Isi nomor notanya.',
     void: 'Batalkan utang lama',
     voidBody: 'Notanya hilang dari tempo supplier. Kas tidak berubah.',
@@ -1281,9 +1281,9 @@ export const messages = {
   purchaseCorrection: {
     open: { bought: 'Betulkan pembelian', opening: 'Betulkan stok awal' },
     title: 'Betulkan yang salah catat',
-    body: 'Buat angka yang salah ketik. Kas atau temponya ikut menyesuaikan, begitu juga HPP yang memakainya. Isi 0 kalau barangnya tidak pernah datang.',
+    body: 'Untuk angka yang salah ketik. Kas atau temponya ikut menyesuaikan, begitu juga HPP yang memakainya. Isi 0 kalau barangnya tidak pernah datang.',
     openingBody:
-      'Buat angka yang salah ketik. HPP yang memakainya ikut menyesuaikan. Isi 0 kalau barangnya ternyata tidak ada.',
+      'Untuk angka yang salah ketik. HPP yang memakainya ikut menyesuaikan. Isi 0 kalau barangnya ternyata tidak ada.',
     used: 'Sudah dipakai {quantity}',
     belowUsed: 'Jumlahnya tidak boleh di bawah yang sudah dipakai.',
     keepOne: 'Sisakan minimal satu barang. Kalau semuanya salah, batalkan pembeliannya.',
@@ -1359,6 +1359,7 @@ export const messages = {
     insert: 'Masukkan {amount} baris',
     tooMany: 'Sekali simpan paling banyak {amount} baris. Kurangi dulu barisnya.',
     unknown: 'Belum ada di daftar. Cek ejaannya.',
+    unlisted: 'Belum ada di daftar. Betulkan, atau tekan Daftarkan di bawah tabel.',
     check: '{amount} baris perlu dibetulkan.',
     empty: 'Isi dulu tabelnya.',
     checkDate: 'Tulis tanggalnya seperti 31/12/2026, tanggal dulu baru bulan.',
@@ -2902,6 +2903,7 @@ export const messages = {
     title: 'Printer',
     open: 'Atur printer',
     goesTo: 'Langsung ke {printer}, tanpa dialog.',
+    sheets: 'Contoh cetakan',
     sent: 'Dikirim ke {printer}',
     notSent:
       'Cetak langsungnya gagal, jadi lewat dialog cetak. Cek QZ Tray di komputer ini.',

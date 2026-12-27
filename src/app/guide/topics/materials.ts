@@ -18,7 +18,7 @@ export const materialTopics = {
       ],
       [
         'Bahannya belum ada di daftar?',
-        'Tekan **Daftarkan** di baris itu, lalu lengkapi.',
+        'Tekan **Daftarkan** di bawah tabel, lalu lengkapi.',
       ],
       ['Ada datanya di Excel?', 'Tekan **Tempel dari Excel**, lalu tempel barisnya.'],
       [
@@ -124,7 +124,7 @@ export const materialTopics = {
     questions: [
       [
         'Lagi catat bahan, suppliernya belum ada?',
-        'Tambahkan langsung dari pilihan **Supplier**. Isian tidak hilang.',
+        'Tekan **Tambah supplier** di bawah pilihan **Supplier**. Isian tidak hilang.',
       ],
       ['Suppliernya sudah tidak dipakai?', 'Buka suppliernya, tekan **Arsipkan**.'],
     ],
