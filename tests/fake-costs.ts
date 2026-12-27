@@ -54,7 +54,7 @@ export const sampleCosts: ProductCosts = {
   typed: null,
 }
 
-const listed = {
+export const listed = {
   id: 'first',
   code: 'W-002-WLF',
   period_label: null,
