@@ -8,7 +8,7 @@ Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan
 - **Laporan masalah**: tombol "Laporkan masalah" di menu Akun mencatat laporan beserta layar, brand, versi aplikasi, dan error terakhir. Laporan dari grup WhatsApp dan dari PJ harian dicatat ke daftar yang sama oleh PJ atau Denny, dengan tanda sumbernya. Status Baru, Dikerjakan, Selesai, memakai warna status yang sama dengan seluruh aplikasi. Pelapor dapat notifikasi saat laporannya selesai. Laporan bulanan ke om diambil dari daftar ini.
   Sudah dibuat: tombolnya di menu Akun, daftarnya di Pengaturan > Laporan masalah, catatan dari WhatsApp dan PJ harian, statusnya, dan notifikasi ke pelapor (`docs/keputusan/2026-12-26-laporan-masalah.md`). Yang tercatat adalah layar terakhir sebelum membuka Akun.
 - **Impor data awal** dari template Excel (lihat 10.2).
-- **Panduan pertama kali** per peran, 3 sampai 5 langkah, teks dari `messages.ts`, bisa diputar ulang dari menu Akun.
+- **Panduan pertama kali** per peran, 3 sampai 5 tugas harian di Beranda, bisa diputar ulang dari menu Akun. Tiap tugas membuka halamannya di **Panduan**: langkah, gambar layar, dan tanya jawab, untuk semua fitur tiap peran, bisa dicari dan dicetak (`docs/keputusan/2026-12-27-panduan-staf.md`).
 - **Pemantau error buatan sendiri** (lihat 7.5).
 
 Notifikasi dan tautan langsung: halaman yang dibuka dari notifikasi bel atau notifikasi HP selalu punya halaman induk di riwayat, supaya tombol kembali tidak menutup aplikasi.

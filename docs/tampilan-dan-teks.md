@@ -30,6 +30,7 @@ Contoh dan hitungannya: `docs/keputusan/2026-12-26-kerja-cepat.md`.
 ## Beranda
 - Tugas utama, daftar "Menunggu" (dihitung di database), lalu tugas lain. Sekali tekan langsung ke layarnya.
 - Owner: yang butuh keputusannya paling atas, lalu barang lagi di mana, 4 angka (penjualan hari ini, laba, kas, alat menipis), dan 4 tombol yang sering dibuka.
+- Pertama kali buka: 3 sampai 5 tugas harian peran itu, masing-masing membuka panduannya, hilang setelah **Oke**.
 - Layar yang caranya baru punya satu kalimat petunjuk, hilang setelah **Oke**.
 - Modal dan HPP hanya untuk yang berizin.
 
