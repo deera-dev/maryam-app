@@ -16,6 +16,14 @@ type CellFrameProps = CellPlace & {
   list?: ReactNode
 }
 
+export function CellDetail({ id, text }: { id: string; text: string | undefined }) {
+  return text ? (
+    <p id={id} className="pb-2 text-muted-foreground leading-snug xl:px-3">
+      {text}
+    </p>
+  ) : null
+}
+
 export function CellFrame(props: CellFrameProps) {
   const { label, isWide, width, isFirst, isTucked, problem, noteId, children, list } =
     props

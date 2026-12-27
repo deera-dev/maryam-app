@@ -89,6 +89,10 @@ export const materialTopics = {
         'Isi **Terpakai** 350, **Satuan** cm, dan **Untuk berapa baju** 4. Totalnya dihitung sendiri ke yard untuk semua hasil potong.',
       ],
       ['Belum tahu semuanya?', 'Isi yang tahu saja. Sisanya tetap menunggu.'],
+      [
+        'Kotak **Hasil potong** tertutup?',
+        'Kartunya sudah diperiksa, jadi warnanya tidak bisa dibagi lagi. Isi kainnya saja. Lain kali isi sebelum kartunya diperiksa.',
+      ],
     ],
   },
   fabricOpenings: {

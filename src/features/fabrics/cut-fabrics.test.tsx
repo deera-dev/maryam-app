@@ -109,13 +109,23 @@ it('does not ask for pieces once they were inspected', async () => {
   const { server, user } = openCuts([cut({ was_inspected: true })])
   await user.type(await screen.findByLabelText('Terpakai, baris 1'), '10')
   await user.type(screen.getByLabelText('Terpakai, baris 2'), '5')
-  expect(screen.getByLabelText('Hasil potong, baris 1')).toBeDisabled()
+  const pieces = screen.getByLabelText('Hasil potong, baris 1')
+  expect(pieces).toBeDisabled()
+  expect(pieces).toHaveAccessibleDescription('Kartunya sudah diperiksa.')
+  expect(screen.getByText(/^Hasil potong yang tertutup tidak bisa diisi/)).toBeVisible()
   await user.click(save())
   await waitFor(() =>
     expect(server.lastBody('record_cut_fabrics')).toMatchObject({
       cuts: [{ pieces: [] }],
     }),
   )
+})
+
+it('reminds the warehouse to fill in the fabric before the cards are inspected', async () => {
+  openCuts()
+  expect(await screen.findByText(/^Isi kainnya sebelum kartunya diperiksa/)).toBeVisible()
+  expect(screen.getByLabelText('Hasil potong, baris 1')).toBeEnabled()
+  expect(screen.queryByText(/sudah diperiksa/)).not.toBeInTheDocument()
 })
 
 it('brings a removed code back, and says when nothing waits', async () => {

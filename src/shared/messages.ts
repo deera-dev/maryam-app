@@ -1850,6 +1850,11 @@ export const messages = {
   cutFabric: {
     title: 'Isi kain potongan',
     hint: 'Isi kain yang terpakai saja. Boleh ketik seperti di buku potongan: 350 cm untuk 4 baju, nanti dihitung ke yard buat semua hasil potong. Kalau jumlahnya sudah untuk semua, kosongkan Untuk berapa baju. Kalau warnanya lebih dari satu, isi juga hasil potong tiap warna.',
+    beforeInspection:
+      'Isi kainnya sebelum kartunya diperiksa, supaya warnanya ikut tercatat sampai toko.',
+    inspected: 'Kartunya sudah diperiksa.',
+    inspectedHint:
+      'Hasil potong yang tertutup tidak bisa diisi lagi, karena kartunya sudah diperiksa. Kalau warnanya lebih dari satu, warnanya tertulis Belum dicatat di finishing, gudang, dan toko. Kainnya tetap diisi.',
     table: 'Kain per kode',
     quantity: 'Terpakai',
     pieces: 'Hasil potong',

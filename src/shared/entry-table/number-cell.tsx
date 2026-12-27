@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { cn } from '@/shared/cn'
 import { formatNumber } from '@/shared/format'
-import { CellFrame, cellInputClasses } from './cell-frame'
+import { CellDetail, CellFrame, cellInputClasses } from './cell-frame'
 import type { NumberColumn } from './entry-column'
 import type { CellProps } from './entry-line'
 import { moveBetweenCells } from './move-between-cells'
@@ -22,7 +22,10 @@ export function NumberCell(props: CellProps<NumberColumn>) {
   const text = row[column.id] ?? ''
   const isMoney = column.kind === 'money'
   const unit = column.unit?.(row)
-  const notes = [unit && `${id}-unit`, problem && id].filter(Boolean).join(' ')
+  const detail = column.detail?.(row)
+  const notes = [unit && `${id}-unit`, detail && `${id}-detail`, problem && id]
+    .filter(Boolean)
+    .join(' ')
 
   return (
     <CellFrame
@@ -61,6 +64,7 @@ export function NumberCell(props: CellProps<NumberColumn>) {
           </span>
         ) : null}
       </div>
+      <CellDetail id={`${id}-detail`} text={detail} />
     </CellFrame>
   )
 }
