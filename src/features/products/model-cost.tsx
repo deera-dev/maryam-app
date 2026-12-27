@@ -6,6 +6,7 @@ import { formatPieces } from '@/shared/stock/stock-lines'
 import { Button } from '@/shared/ui/button'
 import { StatusBadge } from '@/shared/ui/status-badge'
 import { TotalPanel } from '@/shared/ui/total-panel'
+import { CopyCosts } from './copy-costs'
 import { CostBreakdown } from './cost-breakdown'
 import type { CostStatus, ProductCosts } from './cost-requests'
 import { nameGaps } from './cost-table'
@@ -35,6 +36,16 @@ export function ModelCost({ modelId, cost }: ModelCostProps) {
         label={gaps.length > 0 ? texts.soFar : texts.production}
         total={cost_so_far === null ? texts.incomplete : formatRupiah(cost_so_far)}
       />
+      {managesBrand(brand) ? (
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Button asChild>
+            <Link to="/products/$modelId/costs" params={{ modelId }}>
+              {messages.costForm.title}
+            </Link>
+          </Button>
+          <CopyCosts modelId={modelId} cost={cost} />
+        </div>
+      ) : null}
       <div className="flex flex-col items-start gap-2">
         <CostStatusBadge status={status} />
         {isKnown || pieces === 0 ? null : (
@@ -56,16 +67,6 @@ export function ModelCost({ modelId, cost }: ModelCostProps) {
         ) : null}
       </div>
       <CostBreakdown modelId={modelId} cost={cost} />
-      {managesBrand(brand) ? (
-        <div className="flex flex-col items-start gap-2">
-          <Button asChild variant="outline">
-            <Link to="/products/$modelId/costs" params={{ modelId }}>
-              {texts.set}
-            </Link>
-          </Button>
-          {typed ? null : <p className="text-muted-foreground">{texts.nothingTyped}</p>}
-        </div>
-      ) : null}
       <RejectedPieces cost={cost} />
     </div>
   )

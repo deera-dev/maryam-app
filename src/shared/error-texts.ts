@@ -40,7 +40,7 @@ export const errorTexts: Record<string, string> = {
   FP001: messages.yearClosing.alreadyClosed,
   FP002: messages.yearClosing.noCodes,
   FP003: messages.yearClosing.hasCodes,
-  MC001: messages.costSheet.isTotal,
+  MC001: messages.costSheet.isDetailed,
   DN005: messages.delivery.notReceived,
   CT013: messages.pastModel.hasCut,
   PP001: messages.debt.checkDebts,

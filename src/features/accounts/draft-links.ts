@@ -120,6 +120,7 @@ export const draftLinks: Record<
       : { to: '/settings/workshops/new', search: { draft: id } },
   wage_rates: () => ({ to: '/settings/wage-rates' }),
   fixed_costs: () => ({ to: '/settings/fixed-costs' }),
+  standard_costs: () => ({ to: '/settings/standard-costs' }),
   workshop_rates: (_, workshopId) => ({
     to: '/settings/workshops/$workshopId',
     params: { workshopId: workshopId ?? '' },

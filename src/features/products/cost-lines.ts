@@ -18,20 +18,12 @@ export type CostLine = {
   isTotal?: boolean
 }
 
-export function costDivisor({
-  status,
-  passed,
-  pieces,
-}: Pick<ProductCosts, 'status' | 'passed' | 'pieces'>) {
-  return status === 'final' ? passed : pieces
-}
-
 export function eachPiece(total: number, divisor: number) {
   return divisor > 0 ? Math.round(total / divisor) : null
 }
 
 function partLines(cost: ProductCosts, modelId: string, brand: StaffBrand): CostLine[] {
-  const divisor = costDivisor(cost)
+  const divisor = cost.pieces || 1
   const unused = new Set([
     ...(cost.typed?.without_supplies && cost.supply_cost === 0 ? ['supply'] : []),
     ...(cost.typed?.without_finishing && cost.finishing_cost === 0 ? ['finishing'] : []),
@@ -54,11 +46,25 @@ function partLines(cost: ProductCosts, modelId: string, brand: StaffBrand): Cost
     }))
 }
 
+function rejectLines({ reject_loss, rejected, passed }: ProductCosts): CostLine[] {
+  if (!reject_loss) return []
+  return [
+    {
+      id: 'rejected',
+      name: texts.rejected,
+      amount: reject_loss,
+      detail: texts.rejectShare
+        .replace('{rejected}', formatPieces(rejected))
+        .replace('{passed}', formatPieces(passed)),
+    },
+  ]
+}
+
 function productionLines(cost: ProductCosts, modelId: string, brand: StaffBrand) {
   const known = cost.typed?.known_cost ?? null
   const lines: CostLine[] =
     known === null
-      ? partLines(cost, modelId, brand)
+      ? partLines(cost, modelId, brand).concat(rejectLines(cost))
       : [
           {
             id: 'known',

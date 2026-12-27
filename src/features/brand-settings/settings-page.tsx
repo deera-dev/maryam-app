@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { ChevronRight } from 'lucide-react'
-import { useCurrentStaff } from '@/shared/current-staff'
+import { seesCosts, useCurrentStaff } from '@/shared/current-staff'
 import { DescribedText } from '@/shared/described-text'
 import { messages } from '@/shared/messages'
 import { rowClasses } from '@/shared/records/record-row'
@@ -12,7 +12,11 @@ import { useIsDeveloper } from './use-is-developer'
 export function SettingsPage() {
   const isDeveloper = useIsDeveloper()
   const { brand } = useCurrentStaff()
-  const opened = settingsPlaces.filter(({ id }) => brand.is_owner || !ownerPlaces.has(id))
+  const opened = settingsPlaces.filter(
+    ({ id }) =>
+      (brand.is_owner || !ownerPlaces.has(id)) &&
+      (id !== 'standardCosts' || seesCosts(brand)),
+  )
   const places = isDeveloper ? [...opened, doublecoPlace] : opened
 
   return (

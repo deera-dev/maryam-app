@@ -107,7 +107,7 @@ it('says how much of the cost comes from ruined pieces', async () => {
   expect(screen.getByText('Dibagi 8 pcs yang lolos.')).toBeVisible()
   expect(screen.getByText(/Rp 22.500 per pcs dari barang rusak/)).toBeVisible()
   expect(await namesShown('Barang rusak')).toEqual(['Jahitan lepas2 pcs'])
-  expect(screen.getByText(/Puring dan bordir belum diisi/)).toBeVisible()
+  expect(screen.getByText(/ditanggung/)).toBeVisible()
 })
 
 it('does not give a cost while a price is still missing', async () => {

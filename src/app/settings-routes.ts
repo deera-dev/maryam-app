@@ -102,6 +102,14 @@ export const settingsRoutes = [
   }),
   createRoute({
     getParentRoute: () => shellRoute,
+    path: '/settings/standard-costs',
+    component: lazyPage(
+      () => import('@/features/standard-costs/standard-costs-page'),
+      'StandardCostsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
     path: '/settings/year-closing',
     component: lazyPage(
       () => import('@/features/year-closing/year-closing-page'),

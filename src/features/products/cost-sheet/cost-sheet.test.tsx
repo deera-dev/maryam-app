@@ -7,10 +7,10 @@ const costed = {
   code: 'W-001-WLF',
   period_label: null,
   fabric_name: 'Wolfis',
-  is_total: false,
   known_cost: 60_000,
-  lining_cost: 0,
-  embroidery_cost: 0,
+  typed: {},
+  detailed: [],
+  recorded: ['sewing'],
   without_supplies: false,
   without_finishing: false,
   is_missing: true,
@@ -21,8 +21,14 @@ it('fills the costs of many codes at once', async () => {
   server.state.answers['POST /rest/v1/rpc/get_cost_sheet'] = () => [
     [
       costed,
-      { ...costed, id: 'second', code: 'W-002-WLF', known_cost: null },
-      { ...costed, id: 'third', code: 'W-003-WLF', is_total: true, is_missing: false },
+      { ...costed, id: 'second', code: 'W-002-WLF', known_cost: null, recorded: [] },
+      {
+        ...costed,
+        id: 'third',
+        code: 'W-003-WLF',
+        detailed: ['lining'],
+        is_missing: false,
+      },
     ],
   ]
   server.state.answers['POST /rest/v1/rpc/save_cost_sheet'] = () => [null, 204]
@@ -30,14 +36,15 @@ it('fills the costs of many codes at once', async () => {
   await user.click(await screen.findByLabelText('Kode model, baris 1'))
   await user.paste(
     [
-      'Kode\tHPP\tPuring\tBordir\tAlat\tFinishing',
-      'W-001-WLF\t65.000\t\t\t\t',
-      'W-003-WLF\t\t2.000\t\t\t',
-      'W-002-WLF\t\t1.500\t0\ttidak\tTidak pakai',
-      'W-001-WLF\t\t\t\t\ttidak',
+      'Kode\tHPP\tKain\tUpah jahit\tFinishing\tPuring\tAlat',
+      'W-001-WLF\t65.000\t\t\t\t\t',
+      'W-003-WLF\t\t\t9.000\t\t2.000\t',
+      'W-002-WLF\t\t30.000\t9.000\t0\t1.500\ttidak',
+      'W-001-WLF\t\t\t\t\t\ttidak',
     ].join('\n'),
   )
-  expect(screen.getByText(/diisi total sekali potong/)).toBeVisible()
+  expect(screen.getByText(/^Bagian ini diisi rinci/)).toBeVisible()
+  expect(screen.getByText(/^Sudah ada catatannya/)).toBeVisible()
   expect(screen.getByText('Kode ini sudah ada di atas.')).toBeVisible()
   await user.click(screen.getByRole('button', { name: 'Hapus baris 4' }))
   await user.click(screen.getByRole('button', { name: 'Hapus baris 2' }))
@@ -49,8 +56,7 @@ it('fills the costs of many codes at once', async () => {
         { product_model_id: 'first', known_cost: 65_000 },
         {
           product_model_id: 'second',
-          lining_cost: 1_500,
-          embroidery_cost: 0,
+          typed: { fabric: 30_000, sewing: 9_000, finishing: 0, lining: 1_500 },
           without_supplies: true,
           without_finishing: true,
         },

@@ -3,14 +3,14 @@ import { holdsRole, managesBrand, type StaffBrand } from '@/shared/current-staff
 import { formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { cutReaders, cuttingRecorders } from '@/shared/product-models/model-roles'
-import type { CostGap, ProductCosts } from './cost-requests'
+import type { CostGap, CostPart, ProductCosts } from './cost-requests'
 import { finishingReaders, sewingReaders } from './cost-roles'
 
 const texts = messages.productModelCost
 
 export type Source = Pick<LinkProps, 'to' | 'params' | 'search'>
 type Part = {
-  id: string
+  id: CostPart
   name: string
   total: number
   gap?: CostGap
@@ -103,5 +103,6 @@ export function recordedParts(
       detail: describeTasks(cost),
       source: holdsRole(brand, finishingReaders) && { to: '/finishing/$modelId', params },
     },
+    { id: 'other', name: texts.other, total: cost.other_cost },
   ]
 }

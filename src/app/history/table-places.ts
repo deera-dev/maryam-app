@@ -39,6 +39,11 @@ export const tablePlaces: Record<string, Place> = {
   product_prices: ofParent('product'),
   product_minimums: ofParent('product'),
   product_model_costs: ofParent('product'),
+  product_model_cost_items: ofParent('product'),
+  standard_costs: {
+    title: messages.standardCost.title,
+    page: { to: '/settings/standard-costs' },
+  },
   product_model_wages: ofParent('product'),
   cutting_results: ofParent('product'),
   cutting_wages: ofParent('product'),

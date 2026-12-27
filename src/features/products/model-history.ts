@@ -4,7 +4,9 @@ import { messages } from '@/shared/messages'
 import { cuttingWageHistory } from './cutting-wage-history'
 
 const texts = messages.productModel
-const { bases } = messages.productModelCost
+const costTexts = messages.costForm
+const showPart = (value: unknown) =>
+  costTexts.parts[value as keyof typeof costTexts.parts].title
 const showMoney = (value: unknown) => formatRupiah(Number(value))
 const showYes = (value: unknown) =>
   value ? messages.productModelCost.unused : messages.productModelCost.used
@@ -116,12 +118,6 @@ export const modelHistoryTables: HistoryTables = {
     added: messages.productModelCost.typed,
     removed: messages.productModelCost.removed,
     columns: {
-      basis: {
-        label: messages.productModelCost.basis,
-        show: (value) => (value === 'total' ? bases.total : bases.per_piece),
-      },
-      lining_cost: { label: messages.productModelCost.lining, show: showMoney },
-      embroidery_cost: { label: messages.productModelCost.embroidery, show: showMoney },
       known_cost: { label: messages.productModelCost.knownShort, show: showMoney },
       without_supplies: {
         label: messages.productModelCost.supply,
@@ -133,6 +129,28 @@ export const modelHistoryTables: HistoryTables = {
       },
       note: { label: messages.purchase.noteShort },
     },
+    quiet: ['basis', 'lining_cost', 'embroidery_cost'],
+  },
+  product_model_cost_items: {
+    added: costTexts.typed,
+    removed: costTexts.removed,
+    isShort: true,
+    columns: {
+      part: { label: costTexts.part, show: showPart },
+      name: { label: costTexts.name },
+      quantity: {
+        label: costTexts.eachPiece,
+        show: (value) => formatNumber(Number(value)),
+        isOnlyChange: true,
+      },
+      unit_price: { label: costTexts.cost, show: showMoney },
+      for_pieces: {
+        label: costTexts.forPieces,
+        show: (value) => formatNumber(Number(value)),
+        isOnlyChange: true,
+      },
+    },
+    quiet: ['sort_order'],
   },
   ...cuttingWageHistory,
   fabric_usages: {
