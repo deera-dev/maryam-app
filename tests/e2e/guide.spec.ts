@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
+import { cutParts, openBook, wrongPageNumbers } from '../guide-book'
 import { expectHeading, expectToFit } from './accounts-helpers'
 import { addBrand, signInAsAdmin, signInAsCashier } from './brand-helpers'
 
@@ -35,18 +36,13 @@ test('a new cashier starts from the daily tasks, and finds an answer later', asy
   await expectToFit(page, testInfo, 'guide-search')
 })
 
-test('every task of every role fits on the printed sheet', async ({ page }, testInfo) => {
+test('the printed guide cuts nothing, and its contents name the right pages', async ({
+  page,
+}, testInfo) => {
   test.skip(testInfo.project.name !== 'laptop')
   const subdomain = addBrand()
   await signInAsAdmin(page, subdomain)
-  await page.goto('/print/guide?role=owner')
-  const tasks = page.locator('[data-printed-guide]')
-  await expect(tasks.first()).toBeVisible()
-  await page.evaluate(() => document.fonts.ready)
-  const cut = await tasks.evaluateAll((all) =>
-    all
-      .filter(({ scrollHeight, clientHeight }) => scrollHeight > clientHeight + 1)
-      .map((task) => task.getAttribute('data-printed-guide')),
-  )
-  expect(cut).toEqual([])
+  await openBook(page, 'owner')
+  expect(await cutParts(page)).toEqual([])
+  expect(await wrongPageNumbers(page)).toEqual([])
 })

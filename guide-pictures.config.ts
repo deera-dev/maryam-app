@@ -4,6 +4,14 @@ import app from './playwright.config'
 const { CHROMIUM_PATH } = process.env
 const [server] = [app.webServer ?? []].flat()
 
+const phone = {
+  ...devices['Pixel 7'],
+  viewport: { width: 390, height: 844 },
+  deviceScaleFactor: 2,
+  colorScheme: 'light' as const,
+  ...(CHROMIUM_PATH ? { launchOptions: { executablePath: CHROMIUM_PATH } } : {}),
+}
+
 export default defineConfig({
   use: app.use ?? {},
   webServer: server ? [{ ...server, reuseExistingServer: true }] : [],
@@ -12,15 +20,7 @@ export default defineConfig({
   globalSetup: './tests/guide-pictures/tell-story.ts',
   fullyParallel: true,
   projects: [
-    {
-      name: 'guide',
-      use: {
-        ...devices['Pixel 7'],
-        viewport: { width: 390, height: 844 },
-        deviceScaleFactor: 2,
-        colorScheme: 'light',
-        ...(CHROMIUM_PATH ? { launchOptions: { executablePath: CHROMIUM_PATH } } : {}),
-      },
-    },
+    { name: 'pictures', testMatch: 'pictures.spec.ts', use: phone },
+    { name: 'books', testMatch: 'books.spec.ts', use: phone },
   ],
 })

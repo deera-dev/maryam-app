@@ -169,3 +169,4 @@ Dipakai kalau tampilan layar berubah atau ada tugas baru di `src/app/guide/topic
 1. `pnpm db:start`, dan `pnpm db:reset` kalau migrasinya baru.
 2. `pnpm guide:pictures`. Sekitar dua menit: datanya dibuat dari `tests/guide-pictures/story-*.sql`, lalu tiap layar dibuka dan difoto. Satu tugas saja: `pnpm guide:pictures -g sell`. Browser lain dipakai lewat `CHROMIUM_PATH`.
 3. Lihat gambarnya di `src/app/guide/pictures/`. Yang gagal berarti tombolnya pindah atau ganti nama: betulkan di `tests/guide-pictures/shots/` dan teksnya di `topics/`.
+4. `pnpm guide:pdf` membuat PDF tiap peran di `guide-pdf/` (tidak ikut ke repo), sekitar setengah menit, memakai aplikasi yang baru dibangun dengan gambar tadi. Daftar isi dan nomor halamannya dihitung sendiri. Gagal kalau ada tugas yang terpotong atau nomor di daftar isi tidak sama dengan halamannya.
