@@ -1,7 +1,7 @@
 begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
-select plan(45);
+select plan(50);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'sewing_card', 'KJ');
@@ -60,6 +60,10 @@ as $$
     from public.list_cards_to_inspect(tests.id('brand', 'a'), search, in_repair, handed_in_from => since, sort => sort)
   )
 $$;
+create function tests.unchecked() returns integer language sql
+as $$ select amount from public.my_waiting_work(tests.id('brand', 'a')) where kind = 'uninspected_cards' $$;
+create function tests.is_checked(card integer) returns boolean language sql
+as $$ select is_inspected from public.list_sewing_cards(tests.id('brand', 'a')) as cards where cards.id = tests.card(card) $$;
 grant execute on all functions in schema tests to authenticated;
 
 select tests.sign_in_as('no_role');
@@ -112,6 +116,8 @@ select tests.inspect(
   1, tests.line(1, 'black', 'passed', 4), tests.line(1, 'black', 'repair', 2, 'crooked'), tests.line(1, 'white', 'passed', 6)
 );
 select is(tests.left_to_inspect(1), '2 0', 'what is repaired is inspected again');
+select is(tests.unchecked(), 2, 'so two cards wait on the home page, the repair included');
+select is(tests.is_checked(1), false, 'and the list does not call it inspected');
 select results_eq(
   $$ select right(number, 1), remaining, is_in_repair from public.list_cards_to_inspect(tests.id('brand', 'a')) $$,
   $$ values ('1', 2, true), ('2', 8, false) $$, 'and waits as a repair'
@@ -137,6 +143,9 @@ select is(
   'cards with a rejected piece can be picked out'
 );
 select is(tests.left_to_inspect(1), '0 0', 'the second round finishes the card');
+select is(tests.unchecked(), 1, 'which leaves the home page');
+select is(tests.is_checked(1), true, 'and reads as inspected in the list');
+select is(tests.is_checked(2), false, 'the other one does not');
 select results_eq(
   $$ select tests.deductions() $$, $$ values ('1 29 1 2000 pending Crooked seam') $$, 'a ruined piece asks for a deduction'
 );

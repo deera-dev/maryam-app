@@ -357,6 +357,7 @@ export const messages = {
       low_goods: '{amount} kode stoknya menipis',
       low_supplies: '{amount} alat menipis atau habis',
       late_sewing: '{amount} kartu kelamaan di penjahit',
+      uninspected_cards: '{amount} kartu belum selesai diperiksa',
     },
   },
   section: {
@@ -2138,6 +2139,7 @@ export const messages = {
       voided: 'Dibatalkan',
       late: 'Kelamaan di penjahit',
     },
+    inspected: 'Sudah diperiksa',
     daysOut: '{days} hari',
     daysAtMaker: 'Hari di penjahit',
     pieces: 'Pcs',
@@ -4628,6 +4630,7 @@ export const messages = {
     categoryNotChoosable: 'Kategori ini tidak bisa dipilih. Pilih yang lain.',
     openingExists: 'Salah satu akun sudah punya saldo awal. Buka lagi layarnya.',
     generic: 'Ada yang tidak beres. Coba lagi.',
+    savedAlready: 'Data ini sudah tersimpan. Cek dulu datanya, jangan diisi ulang.',
     retry: 'Coba lagi',
     offline: 'Internet putus. Sambungkan lagi, lalu coba lagi.',
     pushNotReady: 'Notifikasi belum siap. Coba lagi 5 menit lagi.',

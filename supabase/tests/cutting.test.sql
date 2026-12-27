@@ -1,7 +1,7 @@
 begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
-select plan(70);
+select plan(72);
 
 create function tests.split(usages jsonb) returns table (lot text, quantity numeric, missing numeric) language sql
 as $$
@@ -281,6 +281,26 @@ select results_eq(
   $$ select code, period_label from public.list_product_models(tests.id('brand', 'a'), 'W-00', sort => 'code') $$,
   $$ values ('W-001-WLF', to_char(tests.today(), 'YY')), ('W-001-WLF', '01'), ('W-002-WLF', null), ('W-003-WLF', null) $$,
   'and only twin codes carry the year'
+);
+
+select tests.sign_in_as('no_role');
+create temporary table left_over as
+select lots.remaining from public.list_fabric_lots(tests.id('brand', 'a'), only_fabric_id => tests.id('fabric', 'wolfis')) as lots
+where lots.code = 'white';
+select tests.cut(
+  'last', jsonb_build_array(tests.uses('white', (select remaining from left_over))), jsonb_build_array(tests.pieces('white', 1))
+);
+select throws_ok(
+  $$ select tests.cut('x', jsonb_build_array(tests.uses('white', 1)), jsonb_build_array(tests.pieces('white', 1))) $$,
+  'CT003', null, 'a color that has run out completely says so too'
+);
+select is(
+  (
+    select (colorway.value ->> 'missing')::numeric
+    from public.preview_cutting(tests.id('brand', 'a'), jsonb_build_array(tests.uses('white', 1))) as preview
+    cross join jsonb_array_elements(preview.colorways) as colorway (value)
+  ),
+  1::numeric, 'and all of it is missing before saving'
 );
 
 select * from finish();

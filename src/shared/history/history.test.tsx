@@ -2,7 +2,7 @@ import { screen, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import { fakeStaffScreen, sampleStaff, storeId } from '../../../tests/fake-staff'
 import { openApp } from '../../../tests/fake-supabase'
-import { describeEntry, type HistoryEntry } from './describe-history'
+import { describeEntry, describeGroup, type HistoryEntry } from './describe-history'
 
 function entry(changes: Partial<HistoryEntry>): HistoryEntry {
   return {
@@ -147,4 +147,14 @@ it('says when a record has no history yet', async () => {
   const user = openApp(`/staff/${sampleStaff().id}`)
   await user.click(await screen.findByRole('tab', { name: 'Riwayat' }))
   expect(await screen.findByText('Belum ada riwayat.')).toBeVisible()
+})
+
+it('says once that a hidden amount changed, however many rows one save touched', () => {
+  const hidden = ['price', 'unit_price']
+  const quiet = { ...tables, fabrics: { ...tables.fabrics, quiet: ['unit_price'] } }
+  const group = [1, 2, 3].map((id) => entry({ id, hidden_columns: hidden }))
+  expect(describeGroup(group, quiet).map(({ line }) => line)).toEqual(['Harga: diubah'])
+  const renamed = { before_data: { name: 'A' }, after_data: { name: 'B' } }
+  const names = [1, 2].map((id) => entry({ id, ...renamed }))
+  expect(describeGroup(names, quiet)).toHaveLength(2)
 })

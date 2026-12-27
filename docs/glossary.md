@@ -59,6 +59,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Ikat | `bundle` | Tumpukan potongan satu ukuran yang dibawa satu penjahit. Satu ikat satu kartu |
 | Sekali bikin kartu | `card_batch_id` | Semua kartu dari banyak kode yang disimpan bersama, lalu dicetak bersama |
 | Kode yang belum punya kartu | `uncarded_cut` | Kode yang sudah dipotong tapi masih ada pcs yang belum jadi kartu jahit |
+| Kartu yang belum selesai diperiksa | `uninspected_cards` | Kartu jahit yang sudah disetor tapi masih ada pcs yang belum dinyatakan lolos atau rusak, termasuk yang lagi diperbaiki |
 | Setor | `hand_in` | Penjahit mengembalikan barang yang sudah dijahit |
 | Setor banyak kartu | `record_hand_ins` | Banyak kartu disetor, dan kalau dipilih sekalian diperiksa, dalam satu kali simpan. Drafnya `sewing_hand_in` |
 | Pemeriksaan | `inspection` | Mengecek barang yang disetor. Bisa beberapa putaran kalau ada yang diperbaiki |
