@@ -144,6 +144,10 @@ export const draftLinks: Record<
     to: '/sewing/$modelId',
     params: { modelId: modelId ?? '' },
   }),
+  product_minimums: (_, modelId) => ({
+    to: '/products/$modelId/minimums',
+    params: { modelId: modelId ?? '' },
+  }),
   product_prices: (_, modelId) => ({
     to: '/products/$modelId/prices',
     params: { modelId: modelId ?? '' },

@@ -35,6 +35,7 @@ const salaryPlace: Place = { kind: 'staff_salary', key: 'salary_staff_id' }
 const places: Record<string, Place> = {
   product_models: { kind: 'product' },
   product_prices: ofParent('product'),
+  product_minimums: ofParent('product'),
   product_model_costs: ofParent('product'),
   product_model_wages: ofParent('product'),
   cutting_results: ofParent('product'),

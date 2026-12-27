@@ -24,6 +24,7 @@ const labels = {
   whatsapp_number: texts.whatsapp,
   document_footer: texts.footer,
   session_timeout_minutes: texts.idle,
+  sewing_day_limit: texts.sewingDays,
   delivery_note_prefix: texts.deliveryNote,
   receipt_prefix: texts.receipt,
   payment_slip_prefix: texts.paymentSlip,
@@ -123,6 +124,15 @@ function BrandForm() {
             label={labels.session_timeout_minutes}
             choices={idleChoices}
             {...register('session_timeout_minutes')}
+          />
+          <FormField
+            label={labels.sewing_day_limit}
+            hint={texts.sewingDaysHint}
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={3}
+            error={errors.sewing_day_limit?.message}
+            {...register('sewing_day_limit')}
           />
           <fieldset className="flex min-w-0 flex-col gap-4 border-t pt-5">
             <legend className="float-left title text-2xl">{texts.prefixes}</legend>

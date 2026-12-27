@@ -90,7 +90,7 @@ select is(tests.report('rejects', 'month', '{quantity}', 'stain'), array[date_tr
 select throws_ok($$ select tests.report('rejects', 'place', '{loss}') $$, '22023', null, 'not per place');
 
 select results_eq(
-  $$ select * from public.get_key_numbers(tests.id('brand', 'a')) $$, $$ values (0::bigint, 0::bigint, 2, 0::bigint) $$,
+  $$ select * from public.get_key_numbers(tests.id('brand', 'a')) $$, $$ values (0::bigint, 0::bigint, 2, 0, 0::bigint) $$,
   'two supplies are low or used up'
 );
 reset role;

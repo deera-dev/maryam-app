@@ -54,6 +54,7 @@ export type FormName =
   | 'finishing_batch'
   | 'receive_finishing'
   | 'product_prices'
+  | 'product_minimums'
   | 'product_costs'
   | 'fixed_costs'
   | 'price_list'

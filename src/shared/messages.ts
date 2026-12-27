@@ -20,8 +20,10 @@ export const messages = {
       profit_this_month: 'Laba bulan ini',
       cash: 'Total kas',
       low_supplies: 'Alat menipis',
+      low_goods: 'Barang jadi menipis',
     },
     kinds: '{amount} jenis',
+    codes: '{amount} kode',
     none: 'Tidak ada',
     counting: 'Menghitung',
   },
@@ -345,6 +347,9 @@ export const messages = {
       finishing_goods: '{amount} serahan ke gudang belum diterima',
       finishing_work: '{amount} kode menunggu dikerjakan',
       uncarded_cut: '{amount} kode belum punya kartu',
+      low_goods: '{amount} kode stoknya menipis',
+      low_supplies: '{amount} alat menipis atau habis',
+      late_sewing: '{amount} kartu kelamaan di penjahit',
     },
   },
   section: {
@@ -850,6 +855,10 @@ export const messages = {
     whatsapp: 'Nomor WhatsApp',
     footer: 'Catatan kaki dokumen',
     footerHint: 'Tampil di bawah struk dan nota.',
+    sewingDays: 'Batas hari di penjahit (boleh kosong)',
+    sewingDaysHint:
+      'Kartu yang lewat dari ini muncul di Menunggu. Kosong berarti tidak diingatkan.',
+    checkSewingDays: 'Isi 1 sampai 365 hari, atau kosongkan.',
     idle: 'Keluar sendiri kalau tidak dipakai',
     idleChoices: {
       '30': 'Setelah 30 menit',
@@ -1734,6 +1743,7 @@ export const messages = {
       in_stock: 'Masih ada',
       used_up: 'Habis',
       not_stocked: 'Belum masuk stok',
+      low: 'Menipis',
     },
     gap: 'Belum diisi',
     gaps: { photo: 'Foto', price: 'Harga' },
@@ -1787,6 +1797,15 @@ export const messages = {
     count: '{amount} kode diisi',
     nothingWaits:
       'Semua potongan sudah diisi kainnya. Potongan baru dari Doubleco muncul di sini.',
+  },
+  productMinimum: {
+    title: 'Batas minimum stok',
+    short: 'Batas minimum',
+    hint: 'Ditandai Menipis kalau sisa semua gudang dan toko tinggal segini. Kosongkan kalau tidak perlu diingatkan.',
+    left: 'Sisa {quantity}',
+    check: 'Isi angka 0 sampai 99.999, atau kosongkan.',
+    set: 'Atur batas minimum',
+    line: '{size}: {quantity}',
   },
   priceList: {
     title: 'Isi harga jual',
@@ -2025,6 +2044,7 @@ export const messages = {
       incomplete: 'Belum tuntas',
       handed_in: 'Sudah setor',
       voided: 'Dibatalkan',
+      late: 'Kelamaan di penjahit',
     },
     daysOut: '{days} hari',
     daysAtMaker: 'Hari di penjahit',
@@ -3970,6 +3990,7 @@ export const messages = {
     sorts: { newest: 'Terakhir diubah', oldest: 'Paling lama' },
     forms: {
       product_prices: 'Harga jual',
+      product_minimums: 'Batas minimum stok',
       brand_settings: 'Pengaturan brand',
       location: 'Lokasi',
       size: 'Ukuran',

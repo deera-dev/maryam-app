@@ -33,6 +33,13 @@ export const settingsRules = z
       ),
     document_footer: z.string().trim(),
     session_timeout_minutes: z.string(),
+    sewing_day_limit: z
+      .string()
+      .trim()
+      .refine(
+        (days) => days === '' || (/^\d{1,3}$/.test(days) && +days >= 1 && +days <= 365),
+        messages.brandSettings.checkSewingDays,
+      ),
     delivery_note_prefix: prefix,
     receipt_prefix: prefix,
     payment_slip_prefix: prefix,

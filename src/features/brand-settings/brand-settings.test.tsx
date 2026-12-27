@@ -10,6 +10,7 @@ it('saves the settings, and says so', async () => {
   await user.clear(screen.getByLabelText('Struk'))
   await user.type(screen.getByLabelText('Struk'), 'rc')
   await user.selectOptions(screen.getByLabelText(/Keluar sendiri/), 'Setelah 1 jam')
+  await user.type(screen.getByLabelText(/^Batas hari di penjahit/), '14')
   await save(user)
   expect(await screen.findByText('Tersimpan')).toBeVisible()
   expect(savedForms()[0]?.body).toMatchObject({
@@ -17,6 +18,7 @@ it('saves the settings, and says so', async () => {
     name: 'Brand Baru',
     whatsapp_number: '0812 3456 7890',
     session_timeout_minutes: 60,
+    sewing_day_limit: 14,
     prefixes: { delivery_note: 'SJ', receipt: 'RC', payment_slip: 'NT' },
     draft_id: expect.any(String),
     editing_key: expect.any(String),
@@ -27,11 +29,13 @@ it('explains what is wrong under each field', async () => {
   const { user, savedForms } = openSettings()
   await user.clear(await nameField())
   await user.type(screen.getByLabelText('Nomor WhatsApp'), '0812')
+  await user.type(screen.getByLabelText(/^Batas hari di penjahit/), '400')
   await user.clear(screen.getByLabelText('Nota'))
   await user.type(screen.getByLabelText('Nota'), 'sj')
   await save(user)
   expect(await screen.findByText('Isi dulu bagian ini.')).toBeVisible()
   expect(screen.getByText(/Tulis nomor yang lengkap/)).toBeVisible()
+  expect(screen.getByText(/^Isi 1 sampai 365 hari/)).toBeVisible()
   expect(screen.getByLabelText('Nota')).toHaveAccessibleDescription(
     /sudah dipakai jenis lain/,
   )

@@ -57,6 +57,14 @@ export const productRoutes = [
   }),
   createRoute({
     getParentRoute: () => shellRoute,
+    path: '/products/$modelId/minimums',
+    component: lazyPage(
+      () => import('@/features/products/minimums-page'),
+      'MinimumsPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
     path: '/models',
     beforeLoad: () => {
       throw redirect({ to: '/products', replace: true })

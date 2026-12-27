@@ -7,6 +7,7 @@ const looks = {
   incomplete: 'pending',
   handed_in: 'done',
   voided: 'voided',
+  late: 'pending',
 } as const
 
 export function CardStatusBadge({ status }: { status: CardStatus }) {
