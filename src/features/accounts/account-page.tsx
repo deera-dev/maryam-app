@@ -27,6 +27,10 @@ export function AccountPage() {
   return (
     <ScreenMessage title={messages.account.title} body={username}>
       <div className="panel w-full max-w-md overflow-hidden px-4 *:last:border-b-0">
+        <Link to="/guide" className={rowClasses}>
+          <span className="font-semibold">{messages.guide.title}</span>
+          <ChevronRight aria-hidden className="size-5 shrink-0 text-muted-foreground" />
+        </Link>
         <Link to="/notifications" className={rowClasses}>
           <span className="font-semibold">{messages.notification.title}</span>
           <ChevronRight aria-hidden className="size-5 shrink-0 text-muted-foreground" />
