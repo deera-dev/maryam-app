@@ -3187,6 +3187,7 @@ export const messages = {
     twice: 'Kode ini sudah ada di atas.',
     skipped: '{amount} baris belum diisi, jadi tidak ikut disimpan.',
     count: '{amount} kode diisi',
+    recorded: 'Tercatat',
     isRecorded: 'Sudah ada catatannya. Kosongkan kotak ini.',
     isDetailed: 'Bagian ini diisi rinci. Ubah di halaman kodenya.',
   },

@@ -61,6 +61,7 @@ export function costColumns(models: CostedModels): EntryColumn[] {
         kind: 'money',
         hint: (row) => {
           const now = models.find(row.model ?? '')
+          if (id !== 'known_cost' && now?.recorded.includes(id)) return texts.recorded
           const amount = id === 'known_cost' ? now?.known_cost : now?.typed[id]
           return amount ? formatNumber(amount) : undefined
         },
@@ -72,6 +73,7 @@ export function costColumns(models: CostedModels): EntryColumn[] {
       headings: [parts.supply],
       kind: 'choice',
       directory: () => unused,
+      isShort: true,
     },
   ]
 }
