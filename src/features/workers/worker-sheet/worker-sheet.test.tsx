@@ -94,3 +94,28 @@ it('lists who has no account yet, without old advances for sewing staff', async 
   expect(screen.getByLabelText('Kode, baris 1')).toHaveValue('29')
   expect(screen.queryByLabelText('Sisa kasbon lama, baris 1')).not.toBeInTheDocument()
 })
+
+it('keeps saying what is wrong while the wrong cell has the focus', async () => {
+  const { user } = open(true)
+  await user.click(await screen.findByRole('link', { name: 'Isi banyak pekerja' }))
+  await user.click(await screen.findByLabelText('Kode, baris 1'))
+  await user.paste('Kode\tNama\tPekerjaan\n31\tTono\tFinising')
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+
+  const wrong = screen.getByLabelText('Pekerjaan, baris 1')
+  await waitFor(() => expect(wrong).toHaveFocus())
+  expect(screen.getByText('Belum ada di daftar. Cek ejaannya.')).toBeVisible()
+  expect(wrong).toHaveAccessibleDescription('Belum ada di daftar. Cek ejaannya.')
+  const summary = screen.getByRole('alert')
+  expect(summary).toHaveTextContent('1 baris perlu dibetulkan.')
+  expect(
+    summary.compareDocumentPosition(screen.getByRole('table')) &
+      Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy()
+
+  await user.clear(wrong)
+  await user.type(wrong, 'Fin')
+  expect(screen.queryByText('Belum ada di daftar. Cek ejaannya.')).not.toBeInTheDocument()
+  await user.click(await screen.findByRole('option', { name: 'Finishing' }))
+  expect(wrong).toBeValid()
+})

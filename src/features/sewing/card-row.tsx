@@ -25,7 +25,7 @@ export function SewingCardRow({ card }: { card: CardRow }) {
         ]
           .filter(Boolean)
           .join(' · ')}
-        badge={<CardStatusBadge status={card.status} />}
+        badge={<CardStatusBadge status={card.status} isInspected={card.is_inspected} />}
       />
     </Link>
   )

@@ -17,7 +17,9 @@ export const cardTable: ListTable<
   sort: 'model',
   name: ({ model_code }) => model_code,
   detail: ({ number }) => number,
-  badge: ({ status }) => <CardStatusBadge status={status} />,
+  badge: ({ status, is_inspected }) => (
+    <CardStatusBadge status={status} isInspected={is_inspected} />
+  ),
   page: ({ id }) => ({ to: '/sewing-cards/$cardId', params: { cardId: id } }),
   columns: [
     colorColumn({ text: ({ colors }) => listAmounts(colors), isLong: true }),

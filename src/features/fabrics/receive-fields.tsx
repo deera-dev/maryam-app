@@ -1,7 +1,7 @@
 import type { UseFormReturn } from 'react-hook-form'
 import { messages } from '@/shared/messages'
 import { PaymentFields } from '@/shared/purchases/payment-fields'
-import { ChoiceField } from '@/shared/records/choice-field'
+import { SupplierField } from '@/shared/purchases/supplier-field'
 import type { FabricDirectory } from './fabric-directory'
 import { type ReceiptForm, ReceiptTable } from './receipt-table'
 import { type ReceiveInput, type ReceiveOutput, readTypedReceipt } from './receive-rules'
@@ -28,12 +28,7 @@ export function ReceiveFields({ form, fabrics }: ReceiveFieldsProps) {
       label={texts.table}
       hint={texts.hint}
     >
-      <ChoiceField
-        table="suppliers"
-        label={messages.purchase.supplier}
-        control={form.control}
-        name="supplier_id"
-      />
+      <SupplierField form={form} />
       <PaymentFields form={form} />
     </ReceiptTable>
   )

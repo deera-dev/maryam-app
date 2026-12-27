@@ -29,6 +29,7 @@ export const waitingPages: Record<WaitingKind, WaitingPage> = {
   low_goods: { page: 'products', status: 'low' },
   low_supplies: { page: 'supplies', status: 'low,used_up' },
   late_sewing: { page: 'sewingCards', status: 'late' },
+  uninspected_cards: { page: 'receiveSewing' },
 }
 
 const onlyOnePages: Partial<Record<WaitingKind, LinkProps['to']>> = {

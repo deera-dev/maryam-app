@@ -15,7 +15,7 @@ export const supplyTopics = {
         'Isi harga satuan atau total?',
         'Total satu baris. Harga satuannya terhitung sendiri.',
       ],
-      ['Alatnya belum ada?', 'Tekan **Daftarkan** di baris itu.'],
+      ['Alatnya belum ada?', 'Tekan **Daftarkan** di bawah tabel, lalu lengkapi.'],
       [
         'Salah catat?',
         'Buka **Pembelian alat**, tekan notanya. Cuma angkanya: **Betulkan pembelian**. Semuanya: **Batalkan pembelian**.',

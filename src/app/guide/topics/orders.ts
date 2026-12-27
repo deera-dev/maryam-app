@@ -7,7 +7,7 @@ export const orderTopics = {
     steps: [
       'Tekan **Pesanan baru**, pilih **Reseller** atau **Online**.',
       'Pilih resellernya, atau isi nama dan nomor HP pembeli.',
-      'Pilih barangnya. Satu tekan sama dengan 1 seri.',
+      'Pilih barangnya, lalu isi jumlah serinya di **Jual per seri**.',
       'Isi **Potongan harga** dan **Ongkir** kalau ada.',
       'Sudah bayar? Isi pembayarannya. Lalu tekan **Simpan**.',
     ],
@@ -16,7 +16,7 @@ export const orderTopics = {
         'Belinya tidak satu seri?',
         'Tekan **Tambah satuan**, lalu isi jumlah tiap warna.',
       ],
-      ['Harganya khusus?', 'Pilih satuan, lalu ganti **Harga per pcs**.'],
+      ['Harganya khusus?', 'Tekan **Ubah harga**, lalu ganti **Harga per pcs**.'],
       ['Stoknya langsung berkurang?', 'Belum. Berkurang waktu pesanannya dikirim.'],
       ['Salah isi?', 'Selama masih **Baru**, buka pesanannya lalu ubah.'],
     ],
@@ -69,13 +69,16 @@ export const orderTopics = {
     places: ['orderReturns'],
     roles: ['distribution'],
     steps: [
-      'Buka pesanannya, tekan **Retur**.',
+      'Buka pesanannya, tekan **Retur barang**.',
       'Pilih barang yang kembali dan jumlahnya.',
       'Uangnya lebih? Pilih **Kembalikan sekarang** atau **Simpan dulu**.',
       'Tekan **Simpan**.',
     ],
     questions: [
-      ['Tombol **Retur** tidak ada?', 'Retur baru bisa setelah pesanannya dikirim.'],
+      [
+        'Tombol **Retur barang** tidak ada?',
+        'Retur baru bisa setelah pesanannya dikirim.',
+      ],
       ['Barangnya masuk stok lagi?', 'Ya, langsung masuk ke gudang yang mengirim.'],
       [
         'Apa itu **Simpan dulu**?',

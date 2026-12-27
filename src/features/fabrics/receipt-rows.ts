@@ -78,7 +78,7 @@ export function readReceipt(content: string, context: ReceiptContext) {
     if (!key) report('fabric', messages.check.choose, true)
     else if (!fabric) {
       missingFabrics.set(key, { key, label: typed })
-      report('fabric', messages.entryTable.unknown)
+      report('fabric', messages.entryTable.unlisted)
     }
     if (!fabric) return
     if (!known) usedKeys.add(key)

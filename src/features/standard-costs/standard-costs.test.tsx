@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import { openCosts } from '../../../tests/fake-costs'
 
@@ -35,7 +35,7 @@ it('starts with the usual names, and saves only what has a price', async () => {
     ),
   )
   expect(server.lastBody('save_standard_costs')).not.toHaveProperty('starts_on')
-  await waitFor(() => expect(user.history.location.pathname).toBe('/products/costs'))
+  await waitFor(() => expect(user.history.location.pathname).toBe('/settings'))
 })
 
 it('lets a new price start on a day', async () => {
@@ -63,4 +63,23 @@ it('stays closed without the permission', async () => {
   openStandards(filled, false)
   expect(await screen.findByRole('heading', { name: 'Harga dasar' })).toBeVisible()
   expect(screen.queryByLabelText('Nama, baris 1')).not.toBeInTheDocument()
+})
+
+it.each([
+  ['/settings', 'Pengaturan'],
+  ['/products/costs', 'HPP'],
+])('goes back to %s when it was opened there', async (path, title) => {
+  const { user } = openStandards(filled)
+  await screen.findByLabelText('Nama, baris 1')
+  user.history.push(path)
+  await user.click(await screen.findByRole('link', { name: 'Harga dasar' }))
+  await screen.findByLabelText('Nama, baris 1')
+  const header = screen.getByRole('heading', { name: 'Harga dasar' }).closest('header')
+  await user.click(within(header as HTMLElement).getByRole('link', { name: title }))
+  await waitFor(() => expect(user.history.location.pathname).toBe(path))
+
+  await user.click(await screen.findByRole('link', { name: 'Harga dasar' }))
+  await screen.findByLabelText('Nama, baris 1')
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  await waitFor(() => expect(user.history.location.pathname).toBe(path))
 })

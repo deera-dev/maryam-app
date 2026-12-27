@@ -21,13 +21,14 @@ export function TaskWork({ task, arrived, lines, workers, onChange }: TaskWorkPr
   const left = arrived - task.done
   const shown = lines.length > 0 ? lines : [newLine(task.id)]
   const isTooMany = addWork(shown) > left
+  const leftFor = (line: WorkLine) =>
+    Math.max(left - addWork(shown.filter((other) => other !== line)), 0)
   const replace = (line: WorkLine, changes: Partial<WorkLine>) =>
     onChange(shown.map((other) => (other === line ? { ...line, ...changes } : other)))
 
   function giveTo(line: WorkLine, worker: string) {
-    const others = shown.filter((other) => other !== line)
-    const rest = Math.max(left - addWork(others), 0)
-    if (!worker) return onChange(others)
+    if (!worker) return onChange(shown.filter((other) => other !== line))
+    const rest = leftFor(line)
     replace(line, { worker, quantity: line.quantity || (rest ? String(rest) : '') })
   }
 
@@ -62,7 +63,7 @@ export function TaskWork({ task, arrived, lines, workers, onChange }: TaskWorkPr
             autoComplete="off"
             error={
               isTooMany && countPieces(line.quantity) > 0
-                ? texts.onlyLeft.replace('{amount}', formatNumber(left))
+                ? texts.onlyLeft.replace('{amount}', formatNumber(leftFor(line)))
                 : undefined
             }
             value={line.quantity}

@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { useNavigate } from '@tanstack/react-router'
+import { useLocation, useNavigate } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { DraftForm } from '@/shared/drafts/draft-form'
@@ -36,6 +36,7 @@ export function StandardCostsPage() {
 function OpenedCosts() {
   const client = useClient()
   const { brand } = useCurrentStaff()
+  const { comesBack } = useLocation().state
   const saved = useQuery({
     queryKey: ['product_costs', 'standards', brand.id],
     queryFn: () => getStandardCosts(client, brand.id),
@@ -51,7 +52,13 @@ function OpenedCosts() {
     <ScreenMessage
       title={texts.title}
       body={texts.body}
-      back={<BackLink to="/settings">{messages.settings.title}</BackLink>}
+      back={
+        comesBack ? (
+          <BackLink to="/products/costs">{messages.productModelCost.title}</BackLink>
+        ) : (
+          <BackLink to="/settings">{messages.settings.title}</BackLink>
+        )
+      }
     >
       <StandardCostsForm saved={saved.data} />
     </ScreenMessage>
@@ -84,7 +91,7 @@ function StandardCostsForm({ saved }: { saved: StandardCosts }) {
       save={(standards, draft) => saveStandardCosts(client, brand.id, standards, draft)}
       onSaved={async () => {
         await refreshRecords(queryClient)
-        await navigate({ to: '/products/costs' })
+        await navigate({ to: '/settings' })
       }}
       total={(form) => <EachPiece rows={form.watch('rows')} />}
     >

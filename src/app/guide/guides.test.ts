@@ -92,3 +92,18 @@ it('offers only the tasks of a role', () => {
   expect(cashier).not.toContain('payWages')
   expect(cashier).not.toContain('approveStaff')
 })
+
+it.each([
+  ['receiveFinished', /ganti angkanya, lalu tekan/, /alasan/],
+  ['newOrder', /\*\*Jual per seri\*\*/, /Satu tekan/],
+  ['newOrder', /Tekan \*\*Ubah harga\*\*/, /Pilih satuan, lalu ganti/],
+  ['orderReturns', /tekan \*\*Retur barang\*\*/, /\*\*Retur\*\*/],
+  ['receiveFabric', /\*\*Daftarkan\*\* di bawah tabel/, /di baris itu/],
+  ['buySupply', /\*\*Daftarkan\*\* di bawah tabel/, /di baris itu/],
+  ['openingStock', /\*\*Daftarkan\*\* di bawah tabel/, /di baris itu/],
+  ['suppliers', /Tekan \*\*Tambah supplier\*\* di bawah pilihan/, /Tambahkan langsung/],
+])('tells in %s what the screen really shows', (topic, shown, gone) => {
+  const texts = guideTexts.flatMap(({ id, text }) => (id === topic ? [text] : []))
+  expect(texts.join(' ')).toMatch(shown)
+  expect(texts.join(' ')).not.toMatch(gone)
+})

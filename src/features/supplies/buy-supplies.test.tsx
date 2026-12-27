@@ -77,6 +77,8 @@ it('takes a pasted note, and adds the supplies that are new', async () => {
   expect(screen.getByLabelText('Alat, baris 1')).toHaveValue('Resleting')
   expect(screen.getByLabelText('Total harga, baris 2')).toHaveValue('50.000')
   expect(screen.getByText(/1 baris belum diisi/)).toBeVisible()
+  expect(screen.getAllByText(/tekan Daftarkan di bawah tabel/)).toHaveLength(2)
+  expect(screen.getByRole('link', { name: 'Tambah supplier' })).toBeVisible()
   await user.click(await screen.findByRole('button', { name: 'Daftarkan semuanya' }))
   await user.selectOptions(screen.getByLabelText('Supplier'), 'Toko Kain')
   await user.selectOptions(screen.getByLabelText('Dibayar dari'), 'Rekening contoh')

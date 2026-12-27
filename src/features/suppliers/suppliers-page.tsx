@@ -5,12 +5,12 @@ import { seesMoney, useCurrentStaff } from '@/shared/current-staff'
 import { formatRupiah } from '@/shared/format'
 import { ListScreen } from '@/shared/list/list-screen'
 import { messages } from '@/shared/messages'
+import { supplierRoles } from '@/shared/purchases/supplier-roles'
 import { RecordRow, rowClasses } from '@/shared/records/record-row'
 import { RoleOnly } from '@/shared/records/role-only'
 import { statusFilter } from '@/shared/records/status-filter'
 import { Button } from '@/shared/ui/button'
 import { listSuppliers } from './supplier-requests'
-import { supplierRoles } from './supplier-roles'
 import { supplierTable } from './supplier-table'
 
 const texts = messages.supplier

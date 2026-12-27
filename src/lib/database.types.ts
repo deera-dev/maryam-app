@@ -10052,6 +10052,7 @@ export type Database = {
           days_out: number
           handed_in_on: string
           id: string
+          is_inspected: boolean
           maker_code: string
           maker_name: string
           model_code: string
@@ -12251,6 +12252,7 @@ export type Database = {
         | 'low_goods'
         | 'low_supplies'
         | 'late_sewing'
+        | 'uninspected_cards'
       work_kind: 'cutting' | 'sewing' | 'finishing' | 'samples'
       work_order_sort: 'uncut_first' | 'newest' | 'oldest' | 'code'
       work_order_status: 'uncut' | 'cut' | 'voided'
@@ -12729,6 +12731,7 @@ export const Constants = {
         'low_goods',
         'low_supplies',
         'late_sewing',
+        'uninspected_cards',
       ],
       work_kind: ['cutting', 'sewing', 'finishing', 'samples'],
       work_order_sort: ['uncut_first', 'newest', 'oldest', 'code'],

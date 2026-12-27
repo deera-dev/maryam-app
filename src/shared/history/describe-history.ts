@@ -120,6 +120,7 @@ export function describeEntry(entry: ChangeEntry, tables: HistoryTables): string
     lines.push(`${known}${column.label}: ${values.join(' → ')}`)
   }
   for (const name of entry.hidden_columns) {
+    if (table.quiet?.includes(name)) continue
     const label = table.columns[name]?.label ?? messages.history.secret
     lines.push(messages.history.changed.replace('{name}', label))
   }
@@ -132,6 +133,20 @@ export function describeEntry(entry: ChangeEntry, tables: HistoryTables): string
   )
   if (unknown) lines.push(messages.history.otherChange)
   return lines
+}
+
+export function describeGroup(group: HistoryEntry[], tables: HistoryTables) {
+  const hidden = new Set<string>()
+  return group.flatMap((entry) =>
+    describeEntry(entry, tables)
+      .filter((line) => {
+        if (!line.endsWith(messages.history.changed.replace('{name}', ''))) return true
+        if (hidden.has(line)) return false
+        hidden.add(line)
+        return true
+      })
+      .map((line) => ({ id: `${entry.id}:${line}`, line })),
+  )
 }
 
 export function groupEntries(entries: HistoryEntry[]) {

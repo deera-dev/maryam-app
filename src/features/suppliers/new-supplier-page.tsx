@@ -1,8 +1,8 @@
 import { useNavigate } from '@tanstack/react-router'
 import { messages } from '@/shared/messages'
+import { supplierRoles } from '@/shared/purchases/supplier-roles'
 import { NewRecordPage } from '@/shared/records/new-record-page'
 import { SupplierForm } from './supplier-form'
-import { supplierRoles } from './supplier-roles'
 
 export function NewSupplierPage() {
   const navigate = useNavigate()

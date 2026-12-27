@@ -1,7 +1,6 @@
 import { useNavigate, useRouter } from '@tanstack/react-router'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { useClient } from '@/lib/supabase'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { DraftForm } from '@/shared/drafts/draft-form'
 import { goBack } from '@/shared/drafts/use-after-save'
@@ -10,13 +9,13 @@ import { NewRecordPage } from '@/shared/records/new-record-page'
 import { pickedToast } from '@/shared/selling/sellable-catalog'
 import { ConnectReceiptPrinter } from './connect-receipt-printer'
 import { SaleFields } from './sale-fields'
-import { recordSale } from './sale-requests'
 import { saleStaff } from './sale-roles'
 import { addUpPaid, type PaidSale, saleRules } from './sale-rules'
 import { SellingBar } from './selling-bar'
 import { SellingStores, type Stores } from './selling-stores'
 import { useCart } from './use-cart'
 import { usePrintAfterSale } from './use-print-after-sale'
+import { useRecordSale } from './use-record-sale'
 
 const texts = messages.sale
 
@@ -60,19 +59,18 @@ type SaleFormProps = {
 }
 
 function SaleForm({ draftId, stores }: SaleFormProps) {
-  const client = useClient()
   const navigate = useNavigate()
   const router = useRouter()
   const cart = useCart()
   const printAfterSale = usePrintAfterSale()
+  const recordSale = useRecordSale()
   const { brand } = useCurrentStaff()
-  const [saleId, setSaleId] = useState(() => crypto.randomUUID())
+  const saleId = useRef('')
   const [lastSale, setLastSale] = useState<PaidSale>()
 
   async function startNext() {
     toast.dismiss(pickedToast)
-    void printAfterSale(saleId)
-    setSaleId(crypto.randomUUID())
+    void printAfterSale(saleId.current)
     if (cart.isOpen) await goBack(router)
     if (draftId) await navigate({ to: '/sales/new', replace: true })
   }
@@ -84,25 +82,27 @@ function SaleForm({ draftId, stores }: SaleFormProps) {
       rules={saleRules}
       labels={labels}
       isWide
-      load={async () => ({
-        location_id: lastSale?.storeId ?? stores.likelyStore,
-        lines: '[]',
-        customer_id: '',
-        customer_name: '',
-        customer_phone: '',
-        discount_kind: 'amount',
-        discount: '',
-        payment_method: 'cash',
-        cash_received: '',
-      })}
+      load={async () => {
+        saleId.current = crypto.randomUUID()
+        return {
+          location_id: lastSale?.storeId ?? stores.likelyStore,
+          lines: '[]',
+          customer_id: '',
+          customer_name: '',
+          customer_phone: '',
+          discount_kind: 'amount',
+          discount: '',
+          payment_method: 'cash',
+          cash_received: '',
+        }
+      }}
       save={async (values, draft) => {
         await recordSale(
-          client,
-          { sale_id: saleId, brand_id: brand.id, ...values },
+          { sale_id: saleId.current, brand_id: brand.id, ...values },
           draft,
         )
         stores.keepStore(values.location_id)
-        setLastSale({ id: saleId, ...addUpPaid(values) })
+        setLastSale({ id: saleId.current, ...addUpPaid(values) })
       }}
       onSaved={startNext}
       bar={(form, pending) => <SellingBar form={form} pending={pending} />}

@@ -3,13 +3,13 @@ import { useParams } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
 import { seesMoney, useCurrentStaff } from '@/shared/current-staff'
 import { messages } from '@/shared/messages'
+import { supplierRoles } from '@/shared/purchases/supplier-roles'
 import { RecordPage } from '@/shared/records/record-page'
 import { refreshRecords } from '@/shared/records/refresh-records'
 import { SupplierDebts } from './supplier-debts'
 import { SupplierForm } from './supplier-form'
 import { supplierHistoryTables } from './supplier-history'
 import { archiveSupplier, getSupplier } from './supplier-requests'
-import { supplierRoles } from './supplier-roles'
 
 const texts = messages.supplier
 

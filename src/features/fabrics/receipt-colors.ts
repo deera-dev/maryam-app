@@ -54,7 +54,7 @@ export function createColorFinder(fabrics: FabricDirectory, newColors: string[])
         .replace('{color}', typed)
         .replace('{fabric}', (row.fabric ?? '').trim())
       missing.set(key, { key, label })
-      report('color', messages.entryTable.unknown)
+      report('color', messages.entryTable.unlisted)
       return undefined
     }
     return { color_code: code, color_name: name }

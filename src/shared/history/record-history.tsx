@@ -6,7 +6,7 @@ import { pageSize, useRows } from '@/shared/list/use-rows'
 import { messages } from '@/shared/messages'
 import { RetryMessage } from '@/shared/retry-message'
 import {
-  describeEntry,
+  describeGroup,
   groupEntries,
   type HistoryEntry,
   type HistoryTables,
@@ -64,13 +64,11 @@ function HistoryItem({
   )
   return (
     <li className="flex flex-col gap-1 border-b py-4">
-      {group.flatMap((entry) =>
-        describeEntry(entry, tables).map((line) => (
-          <p key={`${entry.id}:${line}`} className="break-words font-semibold">
-            {line}
-          </p>
-        )),
-      )}
+      {describeGroup(group, tables).map(({ id, line }) => (
+        <p key={id} className="break-words font-semibold">
+          {line}
+        </p>
+      ))}
       {first.reason ? (
         <p className="break-words">
           {messages.history.reason.replace('{reason}', first.reason)}

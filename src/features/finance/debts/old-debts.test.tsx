@@ -93,6 +93,7 @@ it('corrects an old debt that was typed wrong', async () => {
   const { server, user } = openDebts('/finance/debts/far')
   await user.click(await screen.findByRole('button', { name: 'Betulkan' }))
   const sheet = within(await screen.findByRole('dialog', { name: 'Betulkan utang lama' }))
+  expect(sheet.getByText(/^Untuk angka atau tanggal yang salah ketik/)).toBeVisible()
   await user.clear(sheet.getByLabelText('Sisa waktu dicatat'))
   await user.click(sheet.getByRole('button', { name: 'Simpan' }))
   expect(await sheet.findByText('Isi sisa utangnya.')).toBeVisible()

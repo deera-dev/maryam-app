@@ -1,7 +1,7 @@
 import type { UseFormReturn } from 'react-hook-form'
 import { messages } from '@/shared/messages'
 import { PaymentFields } from '@/shared/purchases/payment-fields'
-import { ChoiceField } from '@/shared/records/choice-field'
+import { SupplierField } from '@/shared/purchases/supplier-field'
 import { type BuyInput, type BuyOutput, readTypedBought } from './buy-rules'
 import type { SupplyDirectory } from './supply-directory'
 import { type BoughtForm, SuppliesTotal, SupplyRows } from './supply-rows'
@@ -24,12 +24,7 @@ export function BuyFields({ form, supplies }: BuyFieldsProps) {
         onChoose={useLastSupplyPurchase(form)}
       />
       <div className="grid w-full min-w-0 gap-5 lg:grid-cols-2 lg:items-start">
-        <ChoiceField
-          table="suppliers"
-          label={messages.purchase.supplier}
-          control={form.control}
-          name="supplier_id"
-        />
+        <SupplierField form={form} />
         <PaymentFields form={form} />
       </div>
     </>
