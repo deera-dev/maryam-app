@@ -3638,6 +3638,71 @@ export type Database = {
           },
         ]
       }
+      product_model_cost_items: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          for_pieces: number
+          id: string
+          name: string | null
+          part: Database['public']['Enums']['cost_part']
+          product_model_id: string
+          quantity: number
+          sort_order: number
+          unit_price: number
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          for_pieces?: number
+          id?: string
+          name?: string | null
+          part: Database['public']['Enums']['cost_part']
+          product_model_id: string
+          quantity?: number
+          sort_order?: number
+          unit_price: number
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          for_pieces?: number
+          id?: string
+          name?: string | null
+          part?: Database['public']['Enums']['cost_part']
+          product_model_id?: string
+          quantity?: number
+          sort_order?: number
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'product_model_cost_items_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'product_model_cost_items_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'product_model_cost_items_product_model_id_brand_id_fkey'
+            columns: ['product_model_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_models'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
       product_model_costs: {
         Row: {
           basis: Database['public']['Enums']['cost_basis']
@@ -3655,7 +3720,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
-          basis: Database['public']['Enums']['cost_basis']
+          basis?: Database['public']['Enums']['cost_basis']
           brand_id: string
           created_at?: string
           created_by?: string | null
@@ -5693,6 +5758,58 @@ export type Database = {
           },
         ]
       }
+      standard_costs: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          quantity: number
+          sort_order: number
+          starts_on: string
+          unit_price: number
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          quantity: number
+          sort_order?: number
+          starts_on: string
+          unit_price: number
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          quantity?: number
+          sort_order?: number
+          starts_on?: string
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'standard_costs_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'standard_costs_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       stock_count_items: {
         Row: {
           brand_id: string
@@ -7211,6 +7328,7 @@ export type Database = {
       }
       close_staff: { Args: { reason?: string; staff_id: string }; Returns: undefined }
       complete_sewing_card: { Args: { sewing_card_id: string }; Returns: undefined }
+      copy_product_costs: { Args: { from_id: string; to_ids: string[] }; Returns: number }
       copy_product_details: {
         Args: { from_product_model_id: string; product_model_id: string }
         Returns: undefined
@@ -7868,10 +7986,14 @@ export type Database = {
           fixed_cost: number
           fixed_costs: Json
           gaps: Database['public']['Enums']['cost_gap'][]
+          items: Json
           lining_cost: number
+          main_fabric: Json
+          other_cost: number
           passed: number
           pieces: number
           production_cost: number
+          records: Json
           reject_loss: number
           reject_reasons: Json
           rejected: number
@@ -8243,6 +8365,7 @@ export type Database = {
           staff_salary_id: string
         }[]
       }
+      get_standard_costs: { Args: { brand_id: string }; Returns: Json }
       get_stock_count: {
         Args: { stock_count_id: string }
         Returns: {
@@ -8585,6 +8708,7 @@ export type Database = {
           voided_at: string
         }[]
       }
+      list_cost_names: { Args: { brand_id: string }; Returns: Json }
       list_customer_purchases: {
         Args: {
           after_id?: string
@@ -10504,6 +10628,16 @@ export type Database = {
           total: number
         }[]
       }
+      preview_product_costs: {
+        Args: {
+          items: Json
+          known_cost?: number
+          product_model_id: string
+          without_finishing?: boolean
+          without_supplies?: boolean
+        }
+        Returns: Json
+      }
       preview_sales_return: { Args: { items: Json; sale_id: string }; Returns: number }
       preview_work_order_code: {
         Args: {
@@ -11224,12 +11358,10 @@ export type Database = {
       }
       save_product_costs: {
         Args: {
-          basis: Database['public']['Enums']['cost_basis']
           draft_id?: string
           editing_key?: string
-          embroidery_cost: number
+          items: Json
           known_cost?: number
-          lining_cost: number
           note?: string
           product_model_id: string
           without_finishing?: boolean
@@ -11356,6 +11488,16 @@ export type Database = {
           editing_key?: string
           name: string
           size_id: string
+        }
+        Returns: undefined
+      }
+      save_standard_costs: {
+        Args: {
+          brand_id: string
+          draft_id?: string
+          editing_key?: string
+          lines: Json
+          starts_on?: string
         }
         Returns: undefined
       }
@@ -11793,6 +11935,15 @@ export type Database = {
         | 'sewing'
         | 'finishing'
         | 'fixed_cost'
+      cost_part:
+        | 'fabric'
+        | 'supply'
+        | 'cutting'
+        | 'sewing'
+        | 'lining'
+        | 'embroidery'
+        | 'finishing'
+        | 'other'
       cost_sort: 'newest' | 'code' | 'unit_cost' | 'reject_loss'
       cost_status: 'provisional' | 'final'
       customer_channel: 'reseller' | 'online' | 'store'
@@ -12252,6 +12403,16 @@ export const Constants = {
         'sewing',
         'finishing',
         'fixed_cost',
+      ],
+      cost_part: [
+        'fabric',
+        'supply',
+        'cutting',
+        'sewing',
+        'lining',
+        'embroidery',
+        'finishing',
+        'other',
       ],
       cost_sort: ['newest', 'code', 'unit_cost', 'reject_loss'],
       cost_status: ['provisional', 'final'],

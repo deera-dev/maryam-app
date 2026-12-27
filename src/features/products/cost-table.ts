@@ -2,7 +2,7 @@ import { formatDay } from '@/shared/format'
 import { fileRows, type ListFile } from '@/shared/list/list-file'
 import { joinFacts, type ListTable } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
-import { costDivisor, eachPiece } from './cost-lines'
+import { eachPiece } from './cost-lines'
 import type { CostGap, CostSort, ListedCost } from './cost-requests'
 
 const texts = messages.productModelCost
@@ -88,7 +88,7 @@ export const costTable: Omit<ListTable<ListedCost, CostSort>, 'badge'> = {
     ...parts.map(({ id, label, total }) => ({
       id,
       label,
-      amount: (cost: ListedCost) => eachPiece(total(cost), costDivisor(cost)) || null,
+      amount: (cost: ListedCost) => eachPiece(total(cost), cost.pieces || 1) || null,
     })),
     {
       id: 'fixed',

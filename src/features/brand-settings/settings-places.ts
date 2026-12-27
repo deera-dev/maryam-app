@@ -83,6 +83,12 @@ export const settingsPlaces: SettingsPlace[] = [
     about: about.fixedCosts,
   },
   {
+    id: 'standardCosts',
+    to: '/settings/standard-costs',
+    name: messages.standardCost.title,
+    about: about.standardCosts,
+  },
+  {
     id: 'fabricTypes',
     to: '/settings/names/$list',
     params: { list: 'fabric_types' },

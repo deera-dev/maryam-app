@@ -25,13 +25,23 @@ export const productShots: Shots = {
     about: ['model', 'H-001-CRT'],
     before: [tap('HPP')],
     from: 'HPP',
-    marks: {},
+    marks: { 4: 'Isi HPP' },
+  },
+  setCosts: {
+    who: 'dewi',
+    path: '/products/$id/costs',
+    about: ['model', 'W-003-WLF'],
+    before: [
+      type('Upah per baju, Upah potong', '1500'),
+      type('Upah per baju, Upah jahit', '20000'),
+    ],
+    marks: { 3: 'Upah per baju, Upah potong', 5: 'Simpan' },
   },
   fillCosts: {
     who: 'dewi',
     path: '/products/costs/fill',
     before: [tap(/yang belum lengkap$/)],
-    marks: { 3: /^HPP per pcs, baris 1/, 5: 'Simpan' },
+    marks: { 3: /^Kain, baris 1/, 6: 'Simpan' },
   },
   goodsMinimums: {
     who: 'sari',

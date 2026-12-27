@@ -93,7 +93,7 @@ it('adds up the cost of a cut for who may see it', async () => {
     'href',
     '/sewing/first',
   )
-  expect(screen.queryByRole('link', { name: 'Atur biaya model' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: 'Isi HPP' })).not.toBeInTheDocument()
 })
 
 it('says how much of the cost comes from ruined pieces', async () => {
@@ -104,10 +104,12 @@ it('says how much of the cost comes from ruined pieces', async () => {
     [{ ...sampleCosts, ...final, cost_so_far: 117_200, reject_loss: 22_500 }],
   ]
   expect(await screen.findByText('Rp 117.200')).toBeVisible()
-  expect(screen.getByText('Dibagi 8 pcs yang lolos.')).toBeVisible()
+  expect(
+    screen.getByText('Dibagi 10 pcs hasil potong. Semuanya sudah selesai.'),
+  ).toBeVisible()
   expect(screen.getByText(/Rp 22.500 per pcs dari barang rusak/)).toBeVisible()
   expect(await namesShown('Barang rusak')).toEqual(['Jahitan lepas2 pcs'])
-  expect(screen.getByText(/Puring dan bordir belum diisi/)).toBeVisible()
+  expect(screen.getByText(/ditanggung/)).toBeVisible()
 })
 
 it('does not give a cost while a price is still missing', async () => {

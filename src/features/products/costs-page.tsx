@@ -56,9 +56,14 @@ function CostList() {
       empty={texts.empty}
       tools={
         managesBrand(brand) ? (
-          <Button asChild variant="outline" size="sm">
-            <Link to="/products/costs/fill">{messages.costSheet.title}</Link>
-          </Button>
+          <>
+            <Button asChild variant="outline" size="sm">
+              <Link to="/products/costs/fill">{messages.costSheet.title}</Link>
+            </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link to="/settings/standard-costs">{messages.standardCost.title}</Link>
+            </Button>
+          </>
         ) : null
       }
       file={costFile}

@@ -43,7 +43,7 @@ it('compares every part of the cost in a table', async () => {
     'Alat',
     'Upah potong',
     'Upah jahit',
-    'Puring dan bordir',
+    'Puring, bordir, dan lainnya',
     'Finishing',
     'Biaya tetap',
     'Rugi reject (Rp)',
@@ -52,12 +52,12 @@ it('compares every part of the cost in a table', async () => {
   ])
   expect(rows[0]?.cells).toEqual([
     '1 Des 2026',
-    '36.250',
-    '60.000',
+    '29.000',
+    '48.000',
+    '4.000',
+    '6.000',
     '5.000',
-    '7.500',
-    '6.250',
-    '3.750',
+    '3.000',
     '4.700',
     '23.750',
     '123.450',
@@ -85,7 +85,7 @@ it('downloads the costs', async () => {
   await user.click(await screen.findByRole('button', { name: 'Unduh' }))
   await expect.poll(() => downloads.files.length).toBe(1)
   expect(await downloads.lines()).toEqual([
-    'Kode model;Periode;Tanggal potong;Status;Hasil potong;Masuk gudang;Barang rusak;Kain;Alat;Upah potong;Upah jahit;Puring dan bordir;Finishing;Total;Biaya tetap;HPP sejauh ini;HPP produksi;HPP masuk toko;Belum dicatat;Rugi reject',
+    'Kode model;Periode;Tanggal potong;Status;Hasil potong;Masuk gudang;Barang rusak;Kain;Alat;Upah potong;Upah jahit;Puring, bordir, dan lainnya;Finishing;Total;Biaya tetap;HPP sejauh ini;HPP produksi;HPP masuk toko;Belum dicatat;Rugi reject',
     'W-002-WLF;;2026-12-01;Final;10;8;2;290000;480000;40000;60000;50000;30000;950000;4700;123450;123450;Toko Satu 125750, Toko Dua 124450;;23750',
   ])
 })
@@ -94,51 +94,4 @@ it('keeps the costs closed without the permission', async () => {
   openCosts('/products/costs', { sees: false })
   expect(await screen.findByRole('heading', { name: 'HPP' })).toBeVisible()
   expect(screen.queryByRole('list', { name: 'HPP' })).not.toBeInTheDocument()
-})
-
-it('does not take costs from who may not see them', async () => {
-  openCosts('/products/first/costs', { sees: false })
-  expect(await screen.findByRole('heading', { name: 'Atur biaya model' })).toBeVisible()
-  expect(screen.queryByLabelText('Puring')).not.toBeInTheDocument()
-})
-
-it('takes the lining and the embroidery of one model', async () => {
-  const { server, user } = openCosts('/products/first/costs')
-  await user.type(await screen.findByLabelText('Puring'), '5000')
-  await user.click(screen.getByLabelText('Total sekali potong'))
-  await user.click(screen.getByLabelText('Tidak pakai finishing'))
-  await user.click(screen.getByRole('button', { name: 'Simpan' }))
-  await waitFor(() =>
-    expect(server.lastBody('save_product_costs')).toMatchObject({
-      product_model_id: 'first',
-      basis: 'total',
-      lining_cost: 5000,
-      embroidery_cost: 0,
-      without_supplies: false,
-      without_finishing: true,
-    }),
-  )
-  await waitFor(() => expect(user.history.location.href).toBe('/products/first?tab=cost'))
-})
-
-it('opens what was typed before', async () => {
-  openCosts('/products/first/costs', {
-    costs: {
-      typed: {
-        basis: 'total',
-        lining_cost: 0,
-        embroidery_cost: 7000,
-        note: 'Dada',
-        known_cost: 65_000,
-        without_supplies: true,
-        without_finishing: false,
-      },
-    },
-  })
-  expect(await screen.findByLabelText('Bordir')).toHaveValue('Rp 7.000')
-  expect(screen.getByLabelText('Total sekali potong')).toBeChecked()
-  expect(screen.getByLabelText(/^Catatan/)).toHaveValue('Dada')
-  expect(screen.getByLabelText(/^HPP per pcs/)).toHaveValue('Rp 65.000')
-  expect(screen.getByLabelText('Tidak pakai alat atau aksesoris')).toBeChecked()
-  expect(screen.getByLabelText('Tidak pakai finishing')).not.toBeChecked()
 })

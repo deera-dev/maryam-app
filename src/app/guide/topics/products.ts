@@ -56,46 +56,6 @@ export const productTopics = {
       ['Siapa yang boleh mengisi?', 'Owner, dan staf yang diberi izin **Ubah harga**.'],
     ],
   },
-  costs: {
-    title: 'Baca HPP tiap kode',
-    places: ['productCosts'],
-    steps: [
-      'Buka **Produk**, lalu **HPP**.',
-      'Tekan kodenya untuk melihat rinciannya: kain, alat, upah, dan biaya tetap.',
-      'Ada tulisan **Belum lengkap**? Tekan **Isi** di baris yang kosong.',
-      'Model pakai puring atau bordir? Tekan **Atur biaya model**.',
-    ],
-    questions: [
-      ['Apa itu HPP?', 'Biaya membuat 1 pcs barang.'],
-      [
-        'Beda **Sementara** dan **Final**?',
-        'Sementara dibagi semua hasil potong. Final dibagi barang yang lolos saja, setelah semuanya selesai.',
-      ],
-      [
-        'Kenapa belum lengkap?',
-        'Ada biaya yang belum dicatat, misal gelaran, alat, atau harga stok awal.',
-      ],
-      [
-        'Siapa yang bisa melihat?',
-        'Owner, dan staf yang diberi izin **Lihat HPP dan modal bahan**.',
-      ],
-    ],
-  },
-  fillCosts: {
-    title: 'Isi HPP banyak kode sekaligus',
-    places: ['costSheet'],
-    steps: [
-      'Buka **Produk**, lalu **HPP**. Tekan **Isi HPP banyak kode**.',
-      'Tekan tombol tambah kode yang belum lengkap, atau ketik kodenya.',
-      'Isi **HPP per pcs** kalau rinciannya tidak pernah dicatat.',
-      'Tidak pakai alat atau finishing? Pilih **Tidak pakai**.',
-      'Tekan **Simpan**.',
-    ],
-    questions: [
-      ['HPP per pcs isinya apa?', 'Bahan, alat, dan upah. Biaya tetap dihitung sendiri.'],
-      ['Kotaknya kukosongkan?', 'Isinya yang sekarang tidak berubah.'],
-    ],
-  },
   goodsMinimums: {
     title: 'Dapat peringatan stok menipis',
     places: [],

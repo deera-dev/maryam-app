@@ -6,6 +6,7 @@ import { formatPieces } from '@/shared/stock/stock-lines'
 import { Button } from '@/shared/ui/button'
 import { StatusBadge } from '@/shared/ui/status-badge'
 import { TotalPanel } from '@/shared/ui/total-panel'
+import { CopyCosts } from './copy-costs'
 import { CostBreakdown } from './cost-breakdown'
 import type { CostStatus, ProductCosts } from './cost-requests'
 import { nameGaps } from './cost-table'
@@ -25,9 +26,9 @@ type ModelCostProps = { modelId: string; cost: ProductCosts }
 
 export function ModelCost({ modelId, cost }: ModelCostProps) {
   const { brand } = useCurrentStaff()
-  const { status, pieces, passed, typed, gaps, unpriced, cost_so_far } = cost
+  const { status, pieces, typed, gaps, unpriced, cost_so_far } = cost
   const isFinal = status === 'final'
-  const isKnown = typeof typed?.known_cost === 'number'
+  const isKnown = typed?.counts_known === true
 
   return (
     <div className="flex max-w-xl flex-col items-start gap-5">
@@ -35,13 +36,24 @@ export function ModelCost({ modelId, cost }: ModelCostProps) {
         label={gaps.length > 0 ? texts.soFar : texts.production}
         total={cost_so_far === null ? texts.incomplete : formatRupiah(cost_so_far)}
       />
+      {managesBrand(brand) ? (
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Button asChild>
+            <Link to="/products/$modelId/costs" params={{ modelId }}>
+              {messages.costForm.title}
+            </Link>
+          </Button>
+          <CopyCosts modelId={modelId} cost={cost} />
+        </div>
+      ) : null}
       <div className="flex flex-col items-start gap-2">
         <CostStatusBadge status={status} />
         {isKnown || pieces === 0 ? null : (
           <p>
-            {isFinal
-              ? texts.dividedByPassed.replace('{amount}', formatPieces(passed))
-              : texts.dividedByCut.replace('{amount}', formatPieces(pieces))}
+            {(isFinal ? texts.dividedDone : texts.dividedByCut).replace(
+              '{amount}',
+              formatPieces(pieces),
+            )}
           </p>
         )}
         {unpriced > 0 && !isKnown ? (
@@ -56,16 +68,6 @@ export function ModelCost({ modelId, cost }: ModelCostProps) {
         ) : null}
       </div>
       <CostBreakdown modelId={modelId} cost={cost} />
-      {managesBrand(brand) ? (
-        <div className="flex flex-col items-start gap-2">
-          <Button asChild variant="outline">
-            <Link to="/products/$modelId/costs" params={{ modelId }}>
-              {texts.set}
-            </Link>
-          </Button>
-          {typed ? null : <p className="text-muted-foreground">{texts.nothingTyped}</p>}
-        </div>
-      ) : null}
       <RejectedPieces cost={cost} />
     </div>
   )

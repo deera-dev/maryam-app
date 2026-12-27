@@ -3,16 +3,26 @@ import type { AppClient } from '@/lib/supabase'
 import type { DraftKey } from '@/shared/drafts/draft-form'
 import type { EnteredCost } from './cost-rows'
 
+export const sheetParts = [
+  'fabric',
+  'cutting',
+  'sewing',
+  'finishing',
+  'lining',
+  'embroidery',
+] as const
+export type SheetPart = (typeof sheetParts)[number]
+
 const costedModels = z.array(
   z.object({
     id: z.string(),
     code: z.string(),
     period_label: z.string().nullable(),
     fabric_name: z.string(),
-    is_total: z.boolean(),
     known_cost: z.number().nullable(),
-    lining_cost: z.number(),
-    embroidery_cost: z.number(),
+    typed: z.partialRecord(z.enum(sheetParts), z.number()),
+    detailed: z.array(z.enum(sheetParts)),
+    recorded: z.array(z.enum(sheetParts)),
     without_supplies: z.boolean(),
     without_finishing: z.boolean(),
     is_missing: z.boolean(),

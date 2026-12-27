@@ -60,6 +60,7 @@ export type FormName =
   | 'product_minimums'
   | 'product_costs'
   | 'fixed_costs'
+  | 'standard_costs'
   | 'price_list'
   | 'cost_sheet'
   | 'sales_order'

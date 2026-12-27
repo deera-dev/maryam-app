@@ -11,20 +11,23 @@ import {
 import { formatNumber } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { describeUnknownCode, modelChoice } from '@/shared/product-models/model-choices'
-import type { CostedModel } from './cost-sheet-requests'
+import { type CostedModel, type SheetPart, sheetParts } from './cost-sheet-requests'
 
 const texts = messages.costSheet
 const parts = messages.productModelCost
 const highest = 100_000_000_000
-const amounts = ['known_cost', 'lining_cost', 'embroidery_cost'] as const
-const flags = ['without_supplies', 'without_finishing'] as const
+const amounts = ['known_cost', ...sheetParts] as const
 const unused = createDirectory([
   { id: 'unused', label: texts.unused, names: ['Tidak', 'Tanpa', 'Tidak ada', 'x'] },
 ])
 
-export type EnteredCost = { product_model_id: string } & Partial<
-  Record<(typeof amounts)[number], number> & Record<(typeof flags)[number], true>
->
+export type EnteredCost = {
+  product_model_id: string
+  known_cost?: number
+  typed?: Partial<Record<SheetPart, number>>
+  without_supplies?: true
+  without_finishing?: boolean
+}
 
 export function buildCostedModels(models: CostedModel[]) {
   return createDirectory(models.map((model) => ({ ...model, ...modelChoice(model) })))
@@ -32,10 +35,14 @@ export function buildCostedModels(models: CostedModel[]) {
 export type CostedModels = ReturnType<typeof buildCostedModels>
 
 export function costColumns(models: CostedModels): EntryColumn[] {
-  const labels = {
-    known_cost: { label: texts.known, headings: [texts.known, 'HPP', 'Modal'] },
-    lining_cost: { label: parts.lining, headings: [parts.lining, 'Furing', 'Lining'] },
-    embroidery_cost: { label: parts.embroidery, headings: [parts.embroidery] },
+  const headings = {
+    known_cost: ['HPP', 'Modal'],
+    fabric: ['Bahan'],
+    cutting: ['Potong'],
+    sewing: ['Jahit'],
+    finishing: [],
+    lining: ['Furing', 'Lining'],
+    embroidery: [],
   }
   return [
     {
@@ -45,30 +52,34 @@ export function costColumns(models: CostedModels): EntryColumn[] {
       kind: 'choice',
       directory: () => models,
     },
-    ...amounts.map(
-      (id): EntryColumn => ({
+    ...amounts.map((id): EntryColumn => {
+      const label = id === 'known_cost' ? texts.known : parts[id]
+      return {
         id,
-        ...labels[id],
+        label,
+        headings: [label, ...headings[id]],
         kind: 'money',
         hint: (row) => {
-          const now = models.find(row.model ?? '')?.[id]
-          return now ? formatNumber(now) : undefined
+          const now = models.find(row.model ?? '')
+          if (id !== 'known_cost' && now?.recorded.includes(id)) return texts.recorded
+          const amount = id === 'known_cost' ? now?.known_cost : now?.typed[id]
+          return amount ? formatNumber(amount) : undefined
         },
-      }),
-    ),
-    ...flags.map(
-      (id): EntryColumn => ({
-        id,
-        label: id === 'without_supplies' ? parts.supply : parts.finishing,
-        headings: [id === 'without_supplies' ? parts.supply : parts.finishing],
-        kind: 'choice',
-        directory: () => unused,
-      }),
-    ),
+      }
+    }),
+    {
+      id: 'without_supplies',
+      label: parts.supply,
+      headings: [parts.supply],
+      kind: 'choice',
+      directory: () => unused,
+      isShort: true,
+    },
   ]
 }
 
-const isFilled = (row: EntryRow) => [...amounts, ...flags].some((id) => row[id]?.trim())
+const isFilled = (row: EntryRow) =>
+  [...amounts, 'without_supplies'].some((id) => row[id]?.trim())
 
 export function readCosts(content: string, models: CostedModels) {
   const problems: RowProblems = {}
@@ -92,13 +103,17 @@ export function readCosts(content: string, models: CostedModels) {
       if (!row[id]?.trim()) continue
       const amount = Number(row[id])
       if (!(amount >= 0 && amount <= highest)) report(id, messages.purchase.checkPrice)
-      else if (id !== 'known_cost' && model.is_total) report(id, texts.isTotal)
-      else cost[id] = amount
+      else if (id === 'known_cost') cost.known_cost = amount
+      else if (model.recorded.includes(id)) report(id, texts.isRecorded)
+      else if (model.detailed.includes(id)) report(id, texts.isDetailed)
+      else {
+        cost.typed = { ...cost.typed, [id]: amount }
+        if (id === 'finishing') cost.without_finishing = amount === 0
+      }
     }
-    for (const id of flags) {
-      if (!row[id]?.trim()) continue
-      if (unused.find(row[id])) cost[id] = true
-      else report(id, messages.entryTable.unknown)
+    if (row.without_supplies?.trim()) {
+      if (unused.find(row.without_supplies)) cost.without_supplies = true
+      else report('without_supplies', messages.entryTable.unknown)
     }
     costs.set(model.id, cost)
   })

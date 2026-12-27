@@ -20,6 +20,7 @@ import { reasonHistory } from '@/features/reject-reasons/reason-history'
 import { salaryHistoryTables } from '@/features/salaries/salary-history'
 import { cardHistoryTables } from '@/features/sewing/card-history'
 import { staffHistoryTables } from '@/features/staff/staff-history'
+import { standardCostHistory } from '@/features/standard-costs/standard-cost-history'
 import { openingHistory } from '@/features/stock/opening-history'
 import { countHistory } from '@/features/stock-counts/count-history'
 import { supplierHistoryTables } from '@/features/suppliers/supplier-history'
@@ -52,6 +53,7 @@ export const allHistoryTables: HistoryTables = {
   ...saleHistory,
   ...modelHistoryTables,
   ...fixedCostHistory,
+  ...standardCostHistory,
   ...purchaseHistoryTables,
   ...reasonHistory,
   ...salaryHistoryTables,

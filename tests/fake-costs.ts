@@ -17,6 +17,7 @@ export const sampleCosts: ProductCosts = {
   lining_cost: 0,
   embroidery_cost: 0,
   finishing_cost: 30_000,
+  other_cost: 0,
   total_cost: 900_000,
   unit_cost: 90_000,
   reject_loss: null,
@@ -35,10 +36,25 @@ export const sampleCosts: ProductCosts = {
     { id: 'fold', name: 'Lipat', quantity: 10, amount: 10_000 },
   ],
   reject_reasons: [],
+  main_fabric: { name: 'Wolfis', unit: 'yard' },
+  records: {
+    fabric: [
+      {
+        name: 'Wolfis',
+        unit: 'yard',
+        quantity: 14.5,
+        unit_price: 20_000,
+        total: 290_000,
+      },
+    ],
+    supply: [{ name: 'Kancing', unit: 'piece', quantity: 60, total: 480_000 }],
+    sewing: [{ rate: 6_000, quantity: 10 }],
+  },
+  items: [],
   typed: null,
 }
 
-const listed = {
+export const listed = {
   id: 'first',
   code: 'W-002-WLF',
   period_label: null,
@@ -72,11 +88,12 @@ type Changes = {
   costs?: Partial<ProductCosts>
   row?: Partial<typeof listed>
   sees?: boolean
+  names?: { part: string; name: string; price: number | null }[]
 }
 
 export function openCosts(
   path: string,
-  { costs = {}, row = {}, sees = true }: Changes = {},
+  { costs = {}, row = {}, sees = true, names = [] }: Changes = {},
 ) {
   const server = fakeMasters('fabrics', [], {
     roles: ['admin'],
@@ -85,6 +102,8 @@ export function openCosts(
   Object.assign(server.state.answers, {
     'POST /rest/v1/rpc/get_product_costs': () => [[{ ...sampleCosts, ...costs }]],
     'POST /rest/v1/rpc/list_product_costs': () => [[{ ...listed, ...row }]],
+    'POST /rest/v1/rpc/preview_product_costs': () => [{ ...sampleCosts, ...costs }],
+    'POST /rest/v1/rpc/list_cost_names': () => [names],
     'POST /rest/v1/rpc/save_product_costs': () => [null, 204],
   })
   return { server, user: openApp(path) }

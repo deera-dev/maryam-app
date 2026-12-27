@@ -9,6 +9,7 @@ const openTo: Record<string, PageRoles> = {
   colors: nameLists.colors.roles,
   printing: printingStaff,
   fixedCosts: 'owner',
+  standardCosts: 'set_cost',
   yearClosing: 'owner',
 }
 

@@ -39,7 +39,7 @@ export const productRoutes = [
     getParentRoute: () => shellRoute,
     path: '/products/$modelId/costs',
     component: lazyPage(
-      () => import('@/features/products/set-costs-page'),
+      () => import('@/features/products/cost-form/set-costs-page'),
       'SetCostsPage',
     ),
   }),
