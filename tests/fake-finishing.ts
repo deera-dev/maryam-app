@@ -47,6 +47,7 @@ export function openFinishing(
         amount: 500 as number | null,
         effective_from: '2026-12-01',
         is_upcoming: false,
+        is_past: false,
       },
       {
         id: 'special',
@@ -57,6 +58,7 @@ export function openFinishing(
         amount: 750,
         effective_from: '2030-01-05',
         is_upcoming: true,
+        is_past: false,
       },
     ],
   }
@@ -133,6 +135,7 @@ export function openFinishing(
       ),
     ],
     'POST /rest/v1/rpc/save_finishing_rates': () => [null, 204],
+    'POST /rest/v1/rpc/correct_finishing_rate': () => [null, 204],
     'POST /rest/v1/rpc/cancel_finishing_rate': ({ finishing_rate_id }: Body) => {
       state.rates = state.rates.filter(({ id }) => id !== finishing_rate_id)
       return [null, 204]

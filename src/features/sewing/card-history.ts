@@ -15,6 +15,10 @@ export const cardHistoryTables: HistoryTables = {
       worker_id: { label: messages.worker.kinds.sewing },
       sewing_workshop_id: { label: messages.workshop.title },
       wage_rate: { label: texts.wage, show: (value) => formatRupiah(Number(value)) },
+      corrected_rate: {
+        label: messages.correction.rate,
+        show: (value) => formatRupiah(Number(value)),
+      },
       handed_in_on: { label: texts.handedInOn, show: showDay },
       is_incomplete: { label: texts.isIncomplete },
       incomplete_note: { label: texts.incompleteNote },
@@ -23,7 +27,7 @@ export const cardHistoryTables: HistoryTables = {
       print_count: { label: texts.printed },
       wage_payment_id: { label: texts.onSlip, isOnlyChange: true },
     },
-    quiet: ['number', 'is_past', 'card_batch_id'],
+    quiet: ['number', 'is_past', 'card_batch_id', 'corrected_on'],
   },
   inspections: {
     added: messages.inspection.added,

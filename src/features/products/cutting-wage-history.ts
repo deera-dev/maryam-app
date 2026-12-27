@@ -6,6 +6,8 @@ const texts = messages.cuttingWage
 const showMoney = (value: unknown) => formatRupiah(Number(value))
 const showNumber = (value: unknown) => formatNumber(Number(value))
 
+const corrections = messages.correction
+
 export const cuttingWageHistory: HistoryTables = {
   cutting_wages: {
     added: texts.recorded,
@@ -26,5 +28,18 @@ export const cuttingWageHistory: HistoryTables = {
       amount: { label: texts.title, show: showMoney },
     },
     quiet: ['spreads', 'rate', 'is_correction'],
+  },
+  wage_corrections: {
+    added: corrections.settled,
+    removed: corrections.unsettled,
+    isShort: true,
+    columns: {
+      wage_payment_id: { label: messages.sewingCard.onSlip },
+      amount: {
+        label: messages.payroll.kinds.wage_correction,
+        show: (value) => formatRupiah(Number(value)),
+      },
+    },
+    quiet: ['finishing_work_log_id'],
   },
 }

@@ -117,3 +117,44 @@ test('an admin locks and pays the wages of the week', async ({ page }, testInfo)
   await expectSheetToFit(page)
   await expectToFit(page, testInfo, 'print-receipt')
 })
+
+test('a wage that was typed wrong is settled on the next slip', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(60_000)
+  const subdomain = addBrand()
+  addCut(subdomain)
+  addSewer(subdomain)
+  addHandedInCard(subdomain)
+  await signInAsAdmin(page, subdomain)
+  await page.goto('/payroll')
+  await page.getByRole('button', { name: 'Kunci upah minggu ini' }).click()
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: /^Kunci/ })
+    .click()
+  await expect(page.getByRole('dialog')).toBeHidden()
+
+  await page.goto('/settings/wage-rates')
+  await expect(page.getByRole('button', { name: 'Betulkan' })).toBeVisible()
+  await expectToFit(page, testInfo, 'wage-rate-days')
+  await page.getByRole('button', { name: 'Betulkan' }).click()
+  const correction = page.getByRole('dialog', { name: 'Betulkan upah' })
+  for (const level of ['S (mudah)', 'M (sedang)', 'L (susah)']) {
+    const wage = correction.getByLabel(level)
+    const typed = Number((await wage.inputValue()).replace(/\D/g, ''))
+    await wage.fill(String(typed + 500))
+  }
+  await correction.getByLabel('Alasan').fill('Salah ketik')
+  await expectToFit(page, testInfo, 'correct-wage-rates')
+  await correction.getByRole('button', { name: 'Simpan' }).click()
+  await expect(correction).toBeHidden()
+
+  await page.goto('/payroll')
+  const open = page.getByRole('link', { name: /Dodi Contoh/ })
+  await expect(open).toHaveCount(2)
+  await expectToFit(page, testInfo, 'payroll-with-correction')
+  await open.first().click()
+  await expect(page.getByText(/Koreksi upah/).first()).toBeVisible()
+  await expectToFit(page, testInfo, 'wage-correction')
+})

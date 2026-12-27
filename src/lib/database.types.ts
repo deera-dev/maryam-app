@@ -2229,6 +2229,8 @@ export type Database = {
       finishing_work_logs: {
         Row: {
           brand_id: string
+          corrected_on: string | null
+          corrected_rate: number | null
           created_at: string
           created_by: string | null
           finishing_task_id: string
@@ -2247,6 +2249,8 @@ export type Database = {
         ComputedFields: never
         Insert: {
           brand_id: string
+          corrected_on?: string | null
+          corrected_rate?: number | null
           created_at?: string
           created_by?: string | null
           finishing_task_id: string
@@ -2264,6 +2268,8 @@ export type Database = {
         }
         Update: {
           brand_id?: string
+          corrected_on?: string | null
+          corrected_rate?: number | null
           created_at?: string
           created_by?: string | null
           finishing_task_id?: string
@@ -4971,6 +4977,8 @@ export type Database = {
           brand_id: string
           card_batch_id: string | null
           completed_on: string | null
+          corrected_on: string | null
+          corrected_rate: number | null
           created_at: string
           created_by: string | null
           handed_in_at: string | null
@@ -4999,6 +5007,8 @@ export type Database = {
           brand_id: string
           card_batch_id?: string | null
           completed_on?: string | null
+          corrected_on?: string | null
+          corrected_rate?: number | null
           created_at?: string
           created_by?: string | null
           handed_in_at?: string | null
@@ -5026,6 +5036,8 @@ export type Database = {
           brand_id?: string
           card_batch_id?: string | null
           completed_on?: string | null
+          corrected_on?: string | null
+          corrected_rate?: number | null
           created_at?: string
           created_by?: string | null
           handed_in_at?: string | null
@@ -6212,6 +6224,86 @@ export type Database = {
           },
         ]
       }
+      wage_corrections: {
+        Row: {
+          amount: number
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          finishing_work_log_id: string | null
+          id: string
+          product_model_id: string
+          sewing_card_id: string | null
+          wage_payment_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          finishing_work_log_id?: string | null
+          id?: string
+          product_model_id: string
+          sewing_card_id?: string | null
+          wage_payment_id: string
+        }
+        Update: {
+          amount?: number
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          finishing_work_log_id?: string | null
+          id?: string
+          product_model_id?: string
+          sewing_card_id?: string | null
+          wage_payment_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'wage_corrections_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'wage_corrections_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'wage_corrections_finishing_work_log_id_fkey'
+            columns: ['finishing_work_log_id']
+            isOneToOne: false
+            referencedRelation: 'finishing_work_logs'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'wage_corrections_product_model_id_brand_id_fkey'
+            columns: ['product_model_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_models'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'wage_corrections_sewing_card_id_fkey'
+            columns: ['sewing_card_id']
+            isOneToOne: false
+            referencedRelation: 'sewing_cards'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'wage_corrections_wage_payment_id_brand_id_fkey'
+            columns: ['wage_payment_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'wage_payments'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
       wage_payments: {
         Row: {
           account_holder: string | null
@@ -6936,6 +7028,16 @@ export type Database = {
         }
         Returns: undefined
       }
+      correct_cutting_rates: {
+        Args: {
+          brand_id: string
+          effective_from: string
+          new_start: string
+          rates: Json
+          reason: string
+        }
+        Returns: undefined
+      }
       correct_doubleco_advance: {
         Args: {
           amount: number
@@ -6957,8 +7059,30 @@ export type Database = {
         }
         Returns: undefined
       }
+      correct_finishing_rate: {
+        Args: {
+          amount: number
+          finishing_rate_id: string
+          new_start: string
+          reason: string
+        }
+        Returns: undefined
+      }
       correct_sewing_card: {
         Args: { colors: Json; reason: string; sewing_card_id: string }
+        Returns: undefined
+      }
+      correct_wage_rates: {
+        Args: {
+          brand_id: string
+          easy: number
+          effective_from: string
+          hard: number
+          medium: number
+          new_start: string
+          reason: string
+          sewing_workshop_id?: string
+        }
         Returns: undefined
       }
       count_goods_in_transit: { Args: { product_model_id: string }; Returns: number }
@@ -8552,12 +8676,14 @@ export type Database = {
           page_size?: number
           search?: string
           sort?: Database['public']['Enums']['amount_sort']
+          with_past?: boolean
         }
         Returns: {
           amount: number
           effective_from: string
           finishing_task_id: string
           id: string
+          is_past: boolean
           is_upcoming: boolean
           model_code: string
           product_model_id: string
@@ -10754,6 +10880,7 @@ export type Database = {
       }
       save_model_wage: {
         Args: {
+          corrects_paid?: boolean
           draft_id?: string
           editing_key?: string
           level: Database['public']['Enums']['wage_level']
@@ -11464,6 +11591,8 @@ export type Database = {
         | 'defect'
         | 'cutting_deduction'
         | 'advance'
+        | 'wage_correction'
+        | 'wage_correction_deduction'
       pay_line_status: 'open' | 'unpaid' | 'paid' | 'voided'
       payable_sort: 'due' | 'remaining' | 'newest'
       payable_status: 'due_soon' | 'late' | 'not_due' | 'paid' | 'voided'
@@ -11918,6 +12047,8 @@ export const Constants = {
         'defect',
         'cutting_deduction',
         'advance',
+        'wage_correction',
+        'wage_correction_deduction',
       ],
       pay_line_status: ['open', 'unpaid', 'paid', 'voided'],
       payable_sort: ['due', 'remaining', 'newest'],

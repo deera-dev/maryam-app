@@ -19,10 +19,13 @@ const amountRule = z
   .refine((typed) => Number(typed) > 0 && Number(typed) <= highest, texts.checkAmount)
   .transform(Number)
 
-const rateRules = z.object({
+export const amountRules = z.object({
   easy: amountRule,
   medium: amountRule,
   hard: amountRule,
+})
+
+const rateRules = amountRules.extend({
   effective_from: z.string().refine((day) => day >= today(), texts.checkDay),
 })
 

@@ -102,7 +102,13 @@ it('gives a model its own wage', async () => {
     expect(server.lastBody('save_model_wage')).toMatchObject({
       level: 'hard',
       own_wage: 25_000,
+      corrects_paid: false,
     }),
+  )
+  await user.click(await screen.findByLabelText(/Betulkan juga yang sudah dikunci/))
+  await user.click(save())
+  await waitFor(() =>
+    expect(server.lastBody('save_model_wage')).toMatchObject({ corrects_paid: true }),
   )
 })
 

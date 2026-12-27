@@ -29,6 +29,7 @@ export function openCuttingWages(path: string, role: StaffRole = 'admin') {
   Object.assign(server.state.answers, {
     'POST /rest/v1/rpc/list_cutting_rates': () => [state.days],
     'POST /rest/v1/rpc/save_cutting_rates': () => [null, 204],
+    'POST /rest/v1/rpc/correct_cutting_rates': () => [null, 204],
     'POST /rest/v1/rpc/cancel_cutting_rates': () => {
       state.days = state.days.slice(1)
       return [null, 204]

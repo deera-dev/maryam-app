@@ -40,6 +40,7 @@ const places: Record<string, Place> = {
   cutting_results: ofParent('product'),
   cutting_wages: ofParent('product'),
   cutting_wage_payments: ofParent('product'),
+  wage_corrections: ofParent('product'),
   cutting_rates: {
     title: messages.cuttingRate.title,
     page: { to: '/settings/cutting-rates' },

@@ -6,7 +6,9 @@ import { addDays, saturdayOf, today } from './days'
 import { categoryOf } from './levels'
 import { listTailors } from './makers'
 import {
+  additionKinds,
   countSamples,
+  deductionKinds,
   isSample,
   listPayItems,
   type PayItem,
@@ -91,11 +93,11 @@ function showLine(
     additions: [
       ...fixed,
       ...items
-        .filter((item) => item.kind === 'addition' && !isSample(item))
+        .filter((item) => additionKinds.has(item.kind) && !isSample(item))
         .map(readAddition),
     ],
     deductions: items
-      .filter((item) => ['defect', 'deduction', 'cutting_deduction'].includes(item.kind))
+      .filter((item) => deductionKinds.has(item.kind))
       .map((item) => ({
         id: item.id,
         quantity: item.quantity ?? 0,

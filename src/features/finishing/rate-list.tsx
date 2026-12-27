@@ -13,6 +13,7 @@ import { messages } from '@/shared/messages'
 import { rowClasses } from '@/shared/records/record-row'
 import { refreshRecords } from '@/shared/records/refresh-records'
 import { Button } from '@/shared/ui/button'
+import { CorrectFinishingRate } from './correct-rate'
 import {
   cancelFinishingRate,
   type FinishingRate,
@@ -26,10 +27,11 @@ const common = messages.wageRate
 const scopeOf = ({ model_code }: FinishingRate) => model_code ?? texts.scopes.base
 const amountOf = ({ amount }: FinishingRate) =>
   amount === null ? texts.followsBase : formatRupiah(amount)
-const startOf = ({ is_upcoming, effective_from }: FinishingRate) =>
+const startOf = ({ is_upcoming, is_past, effective_from }: FinishingRate) =>
   joinFacts([
     common.since.replace('{date}', formatDay(effective_from)),
     is_upcoming && common.status.upcoming,
+    is_past && common.status.past,
   ])
 
 function CancelRate({ rate }: { rate: FinishingRate }) {
@@ -55,13 +57,22 @@ function CancelRate({ rate }: { rate: FinishingRate }) {
   )
 }
 
+function RateActions({ rate }: { rate: FinishingRate }) {
+  return (
+    <span className="flex flex-wrap justify-end gap-2">
+      <CorrectFinishingRate rate={rate} />
+      <CancelRate rate={rate} />
+    </span>
+  )
+}
+
 const rateTable: ListTable<FinishingRate, Database['public']['Enums']['amount_sort']> = {
   label: messages.finishingTask.name,
   sort: 'name',
   name: ({ task_name }) => task_name,
-  detail: scopeOf,
+  detail: (rate) => joinFacts([scopeOf(rate), rate.is_past && common.status.past]),
   page: () => null,
-  action: (rate) => <CancelRate rate={rate} />,
+  action: (rate) => <RateActions rate={rate} />,
   columns: [
     {
       id: 'from',
@@ -98,6 +109,11 @@ export function RateList() {
           options: toOptions(texts.scopes),
         },
         {
+          id: 'age',
+          label: texts.age,
+          options: [{ value: 'past', label: texts.withPast }],
+        },
+        {
           id: 'tasks',
           label: messages.finishingTask.name,
           options: (tasks.data ?? []).map(({ id, name }) => ({ value: id, label: name })),
@@ -120,7 +136,7 @@ export function RateList() {
           </span>
           <span className="flex shrink-0 flex-col items-end gap-2">
             <span className="font-bold text-lg">{amountOf(rate)}</span>
-            <CancelRate rate={rate} />
+            <RateActions rate={rate} />
           </span>
         </div>
       )}

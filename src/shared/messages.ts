@@ -1205,6 +1205,17 @@ export const messages = {
     checkReason: 'Isi alasannya dulu.',
     done: 'Dibatalkan',
   },
+  correction: {
+    open: 'Betulkan',
+    save: 'Simpan',
+    done: 'Dibetulkan',
+    rate: 'Upah yang benar',
+    settled: 'Koreksi upah masuk nota',
+    unsettled: 'Koreksi upah keluar dari nota',
+    wage: 'Untuk angka yang salah ketik. Kalau upahnya naik, isi lewat Ubah. Nota yang sudah dikunci tetap, selisihnya masuk nota berikutnya.',
+    price:
+      'Untuk angka yang salah ketik. Kalau harganya naik, isi lewat Simpan di bawah.',
+  },
   purchase: {
     date: 'Tanggal beli',
     checkDate: 'Pilih tanggal beli yang benar, paling lambat hari ini.',
@@ -1850,7 +1861,10 @@ export const messages = {
     cancelled: 'Dibatalkan',
     checkAmount: 'Isi upahnya, paling banyak Rp 10.000.000.',
     checkDay: 'Pilih hari ini atau setelahnya.',
-    alreadyUsed: 'Upah ini sudah berlaku. Isi upah baru saja.',
+    alreadyUsed: 'Upah ini sudah berlaku. Tekan Betulkan kalau angkanya salah.',
+    correct: 'Betulkan upah',
+    gone: 'Upah tanggal ini sudah tidak ada. Buka lagi daftarnya.',
+    dayTaken: 'Tanggal itu sudah punya upah lain. Pilih tanggal lain.',
     added: 'Upah ditambah',
     removed: 'Upah dibatalkan',
   },
@@ -1861,6 +1875,8 @@ export const messages = {
       'Potongan mulai tanggal ini masuk gajian. Yang sebelumnya hanya dihitung di HPP.',
     addSpread: 'Tambah gelaran',
     checkRates: 'Isi minimal satu tarif.',
+    keepsFirstDay:
+      'Upah potong dihitung mulai tarif pertama, jadi tanggalnya tidak bisa digeser. Betulkan angkanya saja.',
   },
   cuttingWage: {
     title: 'Upah potong',
@@ -2328,6 +2344,9 @@ export const messages = {
     scope: 'Berlaku untuk',
     scopes: { base: 'Semua model', model: 'Model tertentu' },
     followsBase: 'Ikut umum',
+    emptyFollows: 'Kosongkan kalau ikut upah umum.',
+    age: 'Upah lama',
+    withPast: 'Tampilkan juga yang lama',
     baseIs: 'Umum {amount}',
     fromHint: 'Pekerjaan sebelum tanggal ini tidak berubah.',
     modelFromHint:
@@ -2413,6 +2432,8 @@ export const messages = {
       card: 'Kartu jahit',
       finishing: 'Finishing',
       cutting_deduction: 'Koreksi upah potong',
+      wage_correction: 'Koreksi upah',
+      wage_correction_deduction: 'Koreksi upah',
       addition: 'Tambahan',
       deduction: 'Potongan',
       defect: 'Potongan rusak',
@@ -2711,6 +2732,9 @@ export const messages = {
     own: 'Upah khusus per pcs (boleh kosong)',
     ownHint:
       'Kalau diisi, dipakai untuk penjahit sendiri dan menggantikan upah tingkatnya.',
+    correctsPaid: 'Betulkan juga yang sudah dikunci',
+    correctsPaidHint:
+      'Nyalakan kalau upah lamanya salah. Selisihnya masuk nota berikutnya.',
   },
   productionReceipt: {
     title: 'Tanda hasil produksi',

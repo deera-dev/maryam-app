@@ -35,6 +35,7 @@ function open(path: string, shown: unknown[] = rates, role: StaffRole = 'admin')
   Object.assign(server.state.answers, {
     'POST /rest/v1/rpc/list_wage_rates': () => [shown],
     'POST /rest/v1/rpc/save_wage_rates': () => [null, 204],
+    'POST /rest/v1/rpc/correct_wage_rates': () => [null, 204],
     'POST /rest/v1/rpc/cancel_wage_rates': () => [null, 204],
   })
   return { server, user: openApp(path) }
@@ -44,8 +45,8 @@ it('shows the wages with the day they start', async () => {
   const { user } = open('/settings')
   await user.click(await screen.findByRole('link', { name: 'Upah jahit' }))
   expect(await namesShown('Daftar upah')).toEqual([
-    'Mulai 5 Jan 2030Belum berlakuS (mudah)Rp 1.500M (sedang)Rp 2.500L (susah)Rp 3.500Batalkan',
-    'Mulai 1 Des 2026BerlakuS (mudah)Rp 1.000M (sedang)Rp 2.000L (susah)Rp 3.000',
+    'Mulai 5 Jan 2030Belum berlakuS (mudah)Rp 1.500M (sedang)Rp 2.500L (susah)Rp 3.500BetulkanBatalkan',
+    'Mulai 1 Des 2026BerlakuS (mudah)Rp 1.000M (sedang)Rp 2.000L (susah)Rp 3.000Betulkan',
   ])
 })
 
@@ -78,6 +79,28 @@ it('starts from the current wages when they change', async () => {
     }),
   )
   expect(server.lastBody('save_wage_rates')).not.toHaveProperty('sewing_workshop_id')
+})
+
+it('corrects a wage that was typed wrong, with the reason', async () => {
+  const { server, user } = open('/settings/wage-rates')
+  const buttons = await screen.findAllByRole('button', { name: 'Betulkan' })
+  await user.click(buttons[1] as HTMLElement)
+  const medium = await screen.findByLabelText('M (sedang)')
+  await user.clear(medium)
+  await user.type(medium, '2100')
+  await user.type(screen.getByLabelText('Alasan'), 'Salah ketik')
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  await waitFor(() =>
+    expect(server.lastBody('correct_wage_rates')).toMatchObject({
+      effective_from: '2026-12-01',
+      new_start: '2026-12-01',
+      easy: 1000,
+      medium: 2100,
+      hard: 3000,
+      reason: 'Salah ketik',
+    }),
+  )
+  expect(await screen.findByText('Dibetulkan')).toBeVisible()
 })
 
 it('asks for the first wages', async () => {

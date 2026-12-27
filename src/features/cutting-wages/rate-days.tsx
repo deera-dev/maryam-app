@@ -11,6 +11,7 @@ import { refreshRecords } from '@/shared/records/refresh-records'
 import { RetryMessage } from '@/shared/retry-message'
 import { Button } from '@/shared/ui/button'
 import { StatusBadge } from '@/shared/ui/status-badge'
+import { CorrectRates } from './correct-rates'
 import { cancelRates, listRateDays, type RateDay } from './rate-requests'
 
 const texts = messages.wageRate
@@ -75,16 +76,20 @@ function RatesOfDay({ day }: { day: RateDay }) {
           </div>
         ))}
       </dl>
-      {day.status === 'upcoming' ? (
-        <Button
-          variant="outline"
-          className="self-start text-destructive"
-          pending={cancel.isPending}
-          onClick={() => cancel.mutate()}
-        >
-          {texts.cancel}
-        </Button>
-      ) : null}
+      <div className="flex flex-wrap gap-2">
+        <CorrectRates day={day} />
+        {day.status === 'upcoming' ? (
+          <Button
+            variant="outline"
+            size="sm"
+            className="text-destructive"
+            pending={cancel.isPending}
+            onClick={() => cancel.mutate()}
+          >
+            {texts.cancel}
+          </Button>
+        ) : null}
+      </div>
     </>
   )
 }

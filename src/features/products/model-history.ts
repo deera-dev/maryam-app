@@ -88,10 +88,16 @@ export const modelHistoryTables: HistoryTables = {
           messages.cutting.pieces.replace('{amount}', formatNumber(Number(value))),
       },
       rate: { label: messages.sewingCard.wage, show: showMoney, isOnlyChange: true },
+      corrected_rate: {
+        label: messages.correction.rate,
+        show: showMoney,
+        isOnlyChange: true,
+      },
       worked_on: { label: messages.finishingWork.day, show: showDay, isOnlyChange: true },
       wage_payment_id: { label: messages.sewingCard.onSlip, isOnlyChange: true },
       note: { label: messages.purchase.noteShort, isOnlyChange: true },
     },
+    quiet: ['corrected_on'],
   },
   product_model_costs: {
     added: messages.productModelCost.typed,
