@@ -3,8 +3,10 @@ import { useNavigate, useSearch } from '@tanstack/react-router'
 import { Controller } from 'react-hook-form'
 import { z } from 'zod'
 import { useClient } from '@/lib/supabase'
+import { AdjustmentKindField } from '@/shared/adjustments/adjustment-kind-field'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { DraftForm } from '@/shared/drafts/draft-form'
+import { requiredChoice } from '@/shared/form-rules'
 import { today } from '@/shared/format'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
@@ -24,6 +26,7 @@ const highest = 1_000_000_000
 const adjustmentRules = z.object({
   staff_id: z.string().min(1, messages.check.choose),
   direction: z.enum(['addition', 'deduction']),
+  kind_id: requiredChoice,
   amount: z
     .string()
     .refine((typed) => Number(typed) > 0 && Number(typed) <= highest, shared.checkAmount)
@@ -37,6 +40,7 @@ type AdjustmentOutput = z.output<typeof adjustmentRules>
 const labels = {
   staff_id: messages.staff.title,
   direction: texts.direction,
+  kind_id: messages.payAdjustment.kind,
   amount: shared.amount,
   reason: shared.reason,
   occurred_on: shared.day,
@@ -75,6 +79,7 @@ function AdjustmentForm({ draftId }: { draftId: string | undefined }) {
       load={async () => ({
         staff_id: staff,
         direction: 'addition',
+        kind_id: '',
         amount: '',
         reason: '',
         occurred_on: today(),
@@ -85,7 +90,7 @@ function AdjustmentForm({ draftId }: { draftId: string | undefined }) {
         await navigate({ to: '/salary-adjustments', replace: true })
       }}
     >
-      {({ control, register, formState: { errors } }) => (
+      {({ control, register, setValue, watch, formState: { errors } }) => (
         <>
           <Controller
             control={control}
@@ -101,7 +106,18 @@ function AdjustmentForm({ draftId }: { draftId: string | undefined }) {
           <SwitchField
             label={texts.direction}
             choices={toOptions(texts.directions)}
-            {...register('direction')}
+            {...register('direction', { onChange: () => setValue('kind_id', '') })}
+          />
+          <Controller
+            control={control}
+            name="kind_id"
+            render={({ field, fieldState }) => (
+              <AdjustmentKindField
+                direction={watch('direction')}
+                error={fieldState.error?.message}
+                {...field}
+              />
+            )}
           />
           <Controller
             control={control}

@@ -54,6 +54,8 @@ export const salaryHistoryTables: HistoryTables = {
         label: adjustment.direction,
         show: showFrom(adjustment.directions),
       },
+      addition_kind_id: { label: messages.payAdjustment.kind },
+      deduction_kind_id: { label: messages.payAdjustment.kind },
       amount: { label: messages.payAdjustment.amount, show: showMoney },
       reason: { label: messages.payAdjustment.reason },
       occurred_on: { label: messages.payAdjustment.day, show: showDay },

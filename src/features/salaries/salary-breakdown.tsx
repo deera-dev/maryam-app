@@ -22,7 +22,6 @@ type SalaryBreakdownProps = {
 
 export function nameLine({ kind, label }: Pick<Line, 'kind' | 'label'>) {
   if (kind === 'base') return texts.base
-  if (kind === 'addition' || kind === 'deduction') return `${texts.kinds[kind]}: ${label}`
   return label ?? texts.kinds[kind]
 }
 

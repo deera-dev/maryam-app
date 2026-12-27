@@ -36,7 +36,7 @@ Upah tukang potong juga masuk gajian Sabtu: tarif per pcs menurut jumlah gelaran
 
 Tarif yang salah ketik dibetulkan dengan **Betulkan** dan alasannya, beda dari **Ubah** untuk upah yang naik. Nota yang sudah dikunci tetap, selisihnya masuk nota berikutnya: `docs/keputusan/2026-12-27-betulkan-tarif-dan-biaya.md`.
 
-Tambahan dan potongan manual (bonus, persenan, lembur, THR, uang makan, denda, ganti barang rusak): alasan wajib, ikut otomatis saat bayar, baris sendiri di slip atau nota, batal dengan alasan, tercatat di riwayat. Dicatat langsung oleh yang membayar, tanpa persetujuan, dan owner selalu dapat notifikasi bel serta ringkasan harian (sudah dibuat, `docs/keputusan/2026-12-26-notifikasi.md`). Rinciannya di PRD 4.7.
+Tambahan dan potongan manual (bonus, persenan, lembur, THR, uang makan, denda, ganti barang rusak): alasan wajib, ikut otomatis saat bayar, baris sendiri di slip atau nota, batal dengan alasan, tercatat di riwayat. Dicatat langsung oleh yang membayar, tanpa persetujuan, dan owner selalu dapat notifikasi bel serta ringkasan harian (sudah dibuat, `docs/keputusan/2026-12-26-notifikasi.md`). Rinciannya di PRD 4.7. Jenisnya dipilih dari daftar yang bisa ditambah admin (`docs/keputusan/2026-12-27-jenis-bonus-dan-potongan.md`).
 
 Riwayat: setiap perubahan di modul ini tercatat lengkap (sebelum dan sesudah, siapa, kapan, alasan, pemberi izin) dan tampil di tab Riwayat halaman detail (PRD 4.17).
 

@@ -104,6 +104,20 @@ export const settingsPlaces: SettingsPlace[] = [
     about: about.supplyTypes,
   },
   {
+    id: 'additionKinds',
+    to: '/settings/names/$list',
+    params: { list: 'addition_kinds' },
+    name: messages.additionKind.title,
+    about: about.additionKinds,
+  },
+  {
+    id: 'deductionKinds',
+    to: '/settings/names/$list',
+    params: { list: 'deduction_kinds' },
+    name: messages.deductionKind.title,
+    about: about.deductionKinds,
+  },
+  {
     id: 'dailySummary',
     to: '/settings/daily-summary',
     name: messages.dailySummary.title,

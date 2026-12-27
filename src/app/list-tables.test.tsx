@@ -41,6 +41,7 @@ const lists: [string, () => unknown, Record<string, string>][] = [
     'Bonus dan denda',
     () => openPayroll('/pay-adjustments'),
     {
+      Jenis: 'Lembur',
       Alasan: 'Bonus rapi',
       Tanggal: '24 Des 2026',
       'Dicatat oleh': 'Rina',
@@ -68,7 +69,8 @@ const lists: [string, () => unknown, Record<string, string>][] = [
     'Bonus dan denda staf',
     () => openSalaries('/salary-adjustments'),
     {
-      Alasan: 'Lembur',
+      Jenis: 'Lembur',
+      Alasan: 'Toko ramai',
       Tanggal: '24 Des 2026',
       'Dicatat oleh': 'Rina',
       'Jumlah (Rp)': '+100.000',
@@ -192,8 +194,6 @@ const lists: [string, () => unknown, Record<string, string>][] = [
 it.each(lists)('compares rows in a table: %s', async (name, open, shown) => {
   open()
   const { headings, rows } = await tableShown(name)
-  const cells = rows[0]?.cells ?? []
-  expect(
-    Object.fromEntries(cells.map((cell, place) => [headings[place + 1], cell])),
-  ).toEqual(shown)
+  const cells = rows[0]?.cells.map((cell, place) => [headings[place + 1], cell]) ?? []
+  expect(Object.fromEntries(cells)).toEqual(shown)
 })

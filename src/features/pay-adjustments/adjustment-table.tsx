@@ -15,6 +15,11 @@ export const adjustmentTable: ListTable<Adjustment, AdjustmentSort> = {
   action: (adjustment) => <AdjustmentActions adjustment={adjustment} />,
   columns: [
     {
+      id: 'kind',
+      label: texts.kind,
+      text: ({ kind_name }) => kind_name,
+    },
+    {
       id: 'reason',
       label: texts.reason,
       text: ({ reason }) => reason,

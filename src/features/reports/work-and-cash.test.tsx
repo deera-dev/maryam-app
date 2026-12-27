@@ -83,6 +83,30 @@ it('goes from a payday to its slips, and from an advance to its book', async () 
   await waitFor(() => expect(asked()).toMatchObject({ of_id: workerId }))
 })
 
+it('counts bonuses and fines by their kind', async () => {
+  const extras = {
+    times: 2,
+    wage_extras: 30_000,
+    salary_extras: 100_000,
+    extras: 130_000,
+  }
+  const { user, asked } = openReport('/reports/wages', {
+    kind: [
+      reportRow('overtime', extras, { name: 'Lembur', tag: 'addition' }),
+      reportRow('none', { ...extras, extras: -5_000 }, { name: null, tag: 'deduction' }),
+    ],
+  })
+  await user.selectOptions(
+    await screen.findByLabelText('Dihitung per'),
+    'Bonus dan denda',
+  )
+  const rows = await rowsOf('Laporan upah')
+  expect(await rows.findByText('Lembur')).toBeVisible()
+  expect(rows.getByText('Tambahan')).toBeVisible()
+  expect(rows.getByText('Tanpa jenis')).toBeVisible()
+  expect(asked()).toMatchObject({ counted_by: 'kind', sort: 'extras' })
+})
+
 const cash = {
   category: [
     reportRow(

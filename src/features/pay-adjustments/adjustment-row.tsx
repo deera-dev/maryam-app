@@ -1,4 +1,5 @@
 import { formatDay, formatRupiah } from '@/shared/format'
+import { joinFacts } from '@/shared/list/list-table'
 import { messages } from '@/shared/messages'
 import { AdjustmentActions, AdjustmentStatusBadge } from './adjustment-actions'
 import type { Adjustment } from './adjustment-requests'
@@ -16,7 +17,9 @@ export function AdjustmentRow({ adjustment }: { adjustment: Adjustment }) {
           {direction === 'addition' ? '+' : '-'} {formatRupiah(amount)}
         </span>
       </div>
-      <span className="break-words">{adjustment.reason}</span>
+      <span className="break-words">
+        {joinFacts([adjustment.kind_name, adjustment.reason])}
+      </span>
       <span className="break-words text-muted-foreground">
         {[formatDay(adjustment.occurred_on), adjustment.recorded_by_name]
           .filter(Boolean)
