@@ -23,6 +23,7 @@ const dodi = () => ({
   does_finishing: false,
   makes_samples: true,
   archived_at: null as string | null,
+  advance: 25_000,
   worker_payment_accounts: [account],
 })
 
@@ -38,13 +39,17 @@ it('lists the workers, narrowed to a kind of work', async () => {
   const { server, user } = open('/')
   const [link] = await screen.findAllByRole('link', { name: 'Pekerja' })
   if (link) await user.click(link)
-  expect(await namesShown('Pekerja')).toEqual(['DodiKode 29 · Jahit · Sampel'])
+  expect(await namesShown('Pekerja')).toEqual([
+    expect.stringMatching(/^DodiKode 29 · Jahit · SampelRp\s25.000sisa kasbon$/i),
+  ])
   await user.click(screen.getByRole('button', { name: 'Filter' }))
   const sheet = within(await screen.findByRole('dialog', { name: 'Filter' }))
   await user.click(sheet.getByRole('checkbox', { name: 'Finishing' }))
+  await user.click(sheet.getByRole('checkbox', { name: 'Ada kasbon' }))
   await waitFor(() =>
     expect(server.lastBody('list_workers')).toMatchObject({
       only_kinds: ['finishing'],
+      only_with_advance: true,
       sort: 'code',
     }),
   )

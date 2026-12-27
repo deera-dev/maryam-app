@@ -30,13 +30,13 @@ it('explains what is wrong under each field', async () => {
   await user.clear(await nameField())
   await user.type(screen.getByLabelText('Nomor WhatsApp'), '0812')
   await user.type(screen.getByLabelText(/^Batas hari di penjahit/), '400')
-  await user.clear(screen.getByLabelText('Nota'))
-  await user.type(screen.getByLabelText('Nota'), 'sj')
+  await user.clear(screen.getByLabelText('Nota upah'))
+  await user.type(screen.getByLabelText('Nota upah'), 'sj')
   await save(user)
   expect(await screen.findByText('Isi dulu bagian ini.')).toBeVisible()
   expect(screen.getByText(/Tulis nomor yang lengkap/)).toBeVisible()
   expect(screen.getByText(/^Isi 1 sampai 365 hari/)).toBeVisible()
-  expect(screen.getByLabelText('Nota')).toHaveAccessibleDescription(
+  expect(screen.getByLabelText('Nota upah')).toHaveAccessibleDescription(
     /sudah dipakai jenis lain/,
   )
   expect(savedForms()).toEqual([])

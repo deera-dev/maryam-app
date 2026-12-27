@@ -8466,6 +8466,8 @@ export type Database = {
         Args: {
           after_id?: string
           brand_id: string
+          moved_from?: string
+          moved_until?: string
           only_statuses?: Database['public']['Enums']['cash_advance_status'][]
           page_size?: number
           search?: string
@@ -9908,6 +9910,7 @@ export type Database = {
           only_product_model_id?: string
           only_size_ids?: string[]
           only_statuses?: Database['public']['Enums']['sewing_card_status'][]
+          only_with_rejects?: boolean
           only_worker_ids?: string[]
           only_workshop_ids?: string[]
           page_size?: number
@@ -10040,6 +10043,8 @@ export type Database = {
         Args: {
           after_id?: string
           brand_id: string
+          moved_from?: string
+          moved_until?: string
           only_statuses?: Database['public']['Enums']['cash_advance_status'][]
           page_size?: number
           search?: string
@@ -10317,11 +10322,13 @@ export type Database = {
           brand_id: string
           only_kinds?: Database['public']['Enums']['work_kind'][]
           only_statuses?: Database['public']['Enums']['master_status'][]
+          only_with_advance?: boolean
           page_size?: number
           search?: string
           sort?: Database['public']['Enums']['worker_sort']
         }
         Returns: {
+          advance: number
           archived_at: string
           code: string
           does_cutting: boolean
@@ -12089,7 +12096,7 @@ export type Database = {
       work_order_sort: 'uncut_first' | 'newest' | 'oldest' | 'code'
       work_order_status: 'uncut' | 'cut' | 'voided'
       worker_resemblance: 'name' | 'account_number'
-      worker_sort: 'code' | 'name' | 'newest'
+      worker_sort: 'code' | 'name' | 'newest' | 'largest_advance'
     }
     CompositeTypes: {
       move_result: {
@@ -12558,7 +12565,7 @@ export const Constants = {
       work_order_sort: ['uncut_first', 'newest', 'oldest', 'code'],
       work_order_status: ['uncut', 'cut', 'voided'],
       worker_resemblance: ['name', 'account_number'],
-      worker_sort: ['code', 'name', 'newest'],
+      worker_sort: ['code', 'name', 'newest', 'largest_advance'],
     },
   },
 } as const

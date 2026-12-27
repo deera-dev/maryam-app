@@ -22,6 +22,13 @@ const statusFilter = {
   options: toOptions(shared.statuses),
 }
 
+const dayFilter = {
+  id: 'dates' as const,
+  label: shared.lastMovedOn,
+  options: [],
+  isDates: true,
+}
+
 const personPage = ({ staff_id }: AdvanceRow) => ({
   to: '/salaries/staff/$staffId' as const,
   params: { staffId: staff_id },
@@ -65,7 +72,7 @@ export function StaffAdvancesPage() {
         title={texts.title}
         searchLabel={messages.staff.search}
         sorts={shared.sorts}
-        filters={[statusFilter]}
+        filters={[statusFilter, dayFilter]}
         queryKey={['salaries', 'advances', brand.id]}
         loadPage={(page) => listAdvances(client, brand.id, page)}
         empty={shared.empty}

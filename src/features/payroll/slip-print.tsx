@@ -27,6 +27,7 @@ type SlipPrintProps = {
 type Row = { id: string; label: string; amount: number }
 
 function describeExtra({ kind, title }: PayrollExtra) {
+  if (title && (kind === 'addition' || kind === 'deduction')) return title
   const name = messages.payroll.kinds[kind]
   return title ? `${name}: ${title}` : name
 }

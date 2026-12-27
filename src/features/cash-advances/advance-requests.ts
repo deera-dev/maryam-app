@@ -27,6 +27,7 @@ type AdvancePage = {
   search: string
   sort: AdvanceSort
   statuses: AdvanceStatus[]
+  dates?: string[]
   after_id: string | undefined
   page_size: number
 }
@@ -36,13 +37,16 @@ export type AdvanceRow = Awaited<ReturnType<typeof listAdvances>>[number]
 export async function listAdvances(
   client: AppClient,
   brandId: string,
-  { after_id, statuses, ...page }: AdvancePage,
+  { after_id, statuses, dates = [], ...page }: AdvancePage,
 ) {
+  const [moved_from, moved_until] = dates
   const { data, error } = await client.rpc('list_cash_advances', {
     ...page,
     ...(after_id ? { after_id } : {}),
     brand_id: brandId,
     only_statuses: statuses,
+    ...(moved_from ? { moved_from } : {}),
+    ...(moved_until ? { moved_until } : {}),
   })
   if (error) throw error
   return data.map((row) => ({ ...row, id: row.worker_id }))

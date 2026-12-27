@@ -26,7 +26,7 @@ it('prints a slip that folds long extras into one line', async () => {
   user.history.push('/print/payroll/2026-12-26/slips?slip=slip')
   const slip = await screen.findByRole('region', { name: '29 · Sari' })
   expect(slip).toHaveTextContent('Upah S, 6 pcsRp 10.000')
-  expect(slip).toHaveTextContent('Potongan: Contoh 0-Rp 1.000')
+  expect(slip).toHaveTextContent('Contoh 0-Rp 1.000')
   expect(slip).toHaveTextContent('3 lainnyaRp 3.000')
   expect(slip).toHaveTextContent('Potong kasbon-Rp 2.000')
   expect(slip).toHaveTextContent('DibayarRp 35.000')

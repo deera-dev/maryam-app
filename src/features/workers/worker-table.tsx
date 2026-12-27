@@ -43,5 +43,11 @@ export const workerTable: ListTable<
       text: describeKinds,
     },
     { id: 'phone', label: texts.phone, text: ({ phone }) => phone },
+    {
+      id: 'advance',
+      label: messages.cashAdvance.leftInTable,
+      sort: 'largest_advance',
+      amount: ({ advance }) => advance || null,
+    },
   ],
 }

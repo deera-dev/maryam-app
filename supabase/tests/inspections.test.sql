@@ -1,7 +1,7 @@
 begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
-select plan(43);
+select plan(45);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'sewing_card', 'KJ');
@@ -105,6 +105,9 @@ select throws_ok(
   $$ select tests.inspect(1, tests.line(1, 'black', 'rejected', 1, 'b')) $$, '23503', null, 'of the same brand'
 );
 
+select is_empty(
+  $$ select from public.list_sewing_cards(tests.id('brand', 'a'), only_with_rejects => true) $$, 'no card has rejects yet'
+);
 select tests.inspect(
   1, tests.line(1, 'black', 'passed', 4), tests.line(1, 'black', 'repair', 2, 'crooked'), tests.line(1, 'white', 'passed', 6)
 );
@@ -129,6 +132,10 @@ select throws_ok(
   $$ select public.set_sewing_card_maker(tests.card(1), null, tests.id('workshop', 'x')) $$, 'KJ013', null, 'with its sewer'
 );
 select tests.inspect(1, tests.line(1, 'black', 'passed', 1), tests.line(1, 'black', 'rejected', 1, 'crooked'));
+select is(
+  array(select id from public.list_sewing_cards(tests.id('brand', 'a'), only_with_rejects => true)), array[tests.card(1)],
+  'cards with a rejected piece can be picked out'
+);
 select is(tests.left_to_inspect(1), '0 0', 'the second round finishes the card');
 select results_eq(
   $$ select tests.deductions() $$, $$ values ('1 29 1 2000 pending Crooked seam') $$, 'a ruined piece asks for a deduction'

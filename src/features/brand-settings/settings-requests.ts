@@ -37,6 +37,16 @@ export async function loadSettings(
     purchase_prefix: prefixOf('purchase'),
     stock_count_prefix: prefixOf('stock_count'),
     finishing_batch_prefix: prefixOf('finishing_batch'),
+    sewing_card_prefix: prefixOf('sewing_card'),
+    sales_order_prefix: prefixOf('sales_order'),
+    sales_return_prefix: prefixOf('sales_return'),
+    order_return_prefix: prefixOf('order_return'),
+    cash_closing_prefix: prefixOf('cash_closing'),
+    cash_advance_prefix: prefixOf('cash_advance'),
+    cash_entry_prefix: prefixOf('cash_entry'),
+    payable_payment_prefix: prefixOf('payable_payment'),
+    opening_material_prefix: prefixOf('opening_material'),
+    opening_payable_prefix: prefixOf('opening_payable'),
   }
 }
 
@@ -58,7 +68,9 @@ export async function saveSettings(
       ? { sewing_day_limit: Number(settings.sewing_day_limit) }
       : {}),
     prefixes: Object.fromEntries(
-      Object.entries(prefixFields).map(([type, field]) => [type, settings[field]]),
+      Object.entries(prefixFields).flatMap(([type, field]) =>
+        settings[field] ? [[type, settings[field]]] : [],
+      ),
     ),
     ...draft,
   })
