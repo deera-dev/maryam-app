@@ -64,6 +64,7 @@ export function ChoiceCell(props: ChoiceCellProps) {
       {...props.position}
       label={column.label}
       isWide
+      width={column.isShort ? 'xl:min-w-24' : undefined}
       problem={isOpen ? undefined : problem}
       noteId={`${id}-note`}
     >

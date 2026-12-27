@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { Plus } from 'lucide-react'
 import { useClient } from '@/lib/supabase'
 import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
+import { formatRupiah } from '@/shared/format'
 import { ListScreen } from '@/shared/list/list-screen'
 import { toOptions } from '@/shared/list/to-options'
 import { messages } from '@/shared/messages'
@@ -22,6 +23,12 @@ const kindFilter = {
   options: toOptions(texts.kinds),
 }
 
+const advanceFilter = {
+  id: 'advances' as const,
+  label: messages.cashAdvance.title,
+  options: [{ value: 'yes', label: texts.withAdvance }],
+}
+
 export function WorkersPage() {
   const client = useClient()
   const { brand } = useCurrentStaff()
@@ -35,7 +42,7 @@ export function WorkersPage() {
         title={texts.title}
         searchLabel={texts.search}
         sorts={texts.sorts}
-        filters={[kindFilter, statusFilter]}
+        filters={[kindFilter, advanceFilter, statusFilter]}
         queryKey={['workers', brand.id]}
         loadPage={(page) => listWorkers(client, brand.id, page)}
         empty={texts.empty}
@@ -44,6 +51,13 @@ export function WorkersPage() {
           name: 'pekerja',
           toRows: (rows) => workerFileRows(client, brand.id, rows),
         }}
+        tools={
+          holdsRole(brand, workerEditors) ? (
+            <Button asChild variant="outline" size="sm">
+              <Link to="/workers/fill">{messages.workerSheet.title}</Link>
+            </Button>
+          ) : null
+        }
         action={
           holdsRole(brand, workerEditors) ? (
             <Button asChild className="sm:self-start">
@@ -67,6 +81,14 @@ export function WorkersPage() {
                 .filter(Boolean)
                 .join(' · ')}
               archived={row.archived_at !== null}
+              {...(row.advance > 0
+                ? {
+                    amount: {
+                      value: formatRupiah(row.advance),
+                      unit: messages.cashAdvance.left,
+                    },
+                  }
+                : {})}
             />
           </Link>
         )}

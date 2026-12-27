@@ -45,12 +45,14 @@ export function handlesSalaryOf({ id, brand }: CurrentStaff, staffId: string) {
   return brand.is_owner || id !== staffId
 }
 
-export type PageRoles = StaffRole[] | 'owner' | 'money' | 'salary' | 'cost' | 'profit'
+export type PageRoles =
+  StaffRole[] | 'owner' | 'money' | 'salary' | 'cost' | 'set_cost' | 'profit'
 
 export function isOpenTo(brand: StaffBrand, roles: PageRoles) {
   if (roles === 'owner') return brand.is_owner
   if (roles === 'salary') return seesSalaries(brand)
   if (roles === 'cost') return seesCosts(brand)
+  if (roles === 'set_cost') return seesCosts(brand) && managesBrand(brand)
   if (roles === 'profit') return seesCosts(brand) && holdsRole(brand, ['finance'])
   return roles === 'money' ? seesMoney(brand) : holdsRole(brand, roles)
 }

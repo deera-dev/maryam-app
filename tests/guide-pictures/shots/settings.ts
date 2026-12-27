@@ -52,6 +52,11 @@ export const settingsShots: Shots = {
     marks: { 4: 'Berlaku mulai' },
   },
   names: { who: 'sari', path: '/settings/names/colors', marks: { 2: 'Tambah warna' } },
+  yearClosing: {
+    who: 'dewi',
+    path: '/settings/year-closing',
+    marks: { 3: /^Tutup buku / },
+  },
   payKinds: {
     who: 'sari',
     path: '/settings/names/addition_kinds',

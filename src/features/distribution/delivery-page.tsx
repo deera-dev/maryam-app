@@ -14,7 +14,7 @@ import { Tabs } from '@/shared/ui/tabs'
 import { DeliveredModels } from './delivered-models'
 import { DeliveryDifferences } from './delivery-differences'
 import { deliveryHistory } from './delivery-history'
-import { type Delivery, voidDelivery } from './delivery-requests'
+import { type Delivery, undoReceipt, voidDelivery } from './delivery-requests'
 import { DeliveryStatus } from './delivery-status'
 import { describeRoute } from './describe-delivery'
 import { DeliveriesLink, OpenedDelivery } from './opened-delivery'
@@ -95,6 +95,15 @@ function DeliveryContent({ delivery }: { delivery: Delivery }) {
           </Link>
         </Button>
       )}
+      {delivery.can_undo_receipt ? (
+        <VoidRecord
+          name="undo-receipt"
+          title={texts.undo}
+          body={texts.undoBody}
+          ownVoidUntil={delivery.own_undo_until}
+          change={(reason) => undoReceipt(client, delivery.id, reason)}
+        />
+      ) : null}
       {delivery.can_void ? (
         <VoidRecord
           name="void-delivery"

@@ -14,7 +14,10 @@ export function WorkOrderSheet({ order, photo }: WorkOrderSheetProps) {
   const sizes = order.sizes.map(({ name }) => name).join(' · ')
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-[3mm] p-[6mm]">
-      <PrintHeading title={texts.title} detail={formatDay(order.ordered_on)} />
+      <PrintHeading
+        title={texts.title}
+        detail={`${formatDay(order.ordered_on)} · ${messages.productModel.period} ${order.period_name}`}
+      />
       <p
         className={cn(
           'truncate text-center font-extrabold leading-none tracking-tight',

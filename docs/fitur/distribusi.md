@@ -7,7 +7,7 @@ Aturan umum semua modul ada di PRD bagian 4 (CRUD lengkap, cari, filter, urutkan
 Dipakai: gudang dan admin order. Minggu 6.
 
 - Kirim ke toko dengan pola serah terima: gudang menekan **Kirim** dan surat jalan dibuat, toko menekan **Terima**. Jumlahnya sudah terisi sesuai surat jalan, jadi toko hanya mengubah yang beda. Stok tercatat per lokasi. **[Default]** selama barang di jalan, stok tercatat di status "Dikirim" dan belum masuk toko.
-- Kirim bisa ke arah mana saja antar gudang barang jadi dan toko, jadi toko bisa mengembalikan barang ke gudang. Kiriman bisa dibatalkan selama belum diterima.
+- Kirim bisa ke arah mana saja antar gudang barang jadi dan toko, jadi toko bisa mengembalikan barang ke gudang. Kiriman bisa dibatalkan selama belum diterima. Penerimaan yang salah hitung juga bisa dibatalkan, lalu diterima ulang (`docs/keputusan/2026-12-27-batalkan-penerimaan.md`).
 - Surat jalan dicetak dari halaman cetak. Simpan sebagai PDF lewat jendela cetak HP atau komputer.
 - Pesanan wilayah (reseller) dan online, dengan status Baru, Dikemas, Dikirim, Diterima. Pesanan bisa per seri atau satuan, sama seperti kasir.
 - **[Default]** Pembeli online, pembeli toko, dan reseller ada di satu daftar Pembeli yang terisi sendiri dari pesanan dan kasir (diminta Denny, 26 Des 2026). Nomor HP yang sama dianggap orang yang sama, nama saja tidak. Halamannya berisi riwayat belanja, retur, total, dan yang belum dibayar.

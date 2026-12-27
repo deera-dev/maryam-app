@@ -27,6 +27,12 @@ export const productShots: Shots = {
     from: 'HPP',
     marks: {},
   },
+  fillCosts: {
+    who: 'dewi',
+    path: '/products/costs/fill',
+    before: [tap(/yang belum lengkap$/)],
+    marks: { 3: /^HPP per pcs, baris 1/, 5: 'Simpan' },
+  },
   goodsMinimums: {
     who: 'sari',
     path: '/products/$id/minimums',

@@ -44,7 +44,7 @@ export type PrintedCard = Omit<
 > & { colors: CardColor[]; wage_level: WageLevel | null }
 export type Maker = { worker_id: string | null; sewing_workshop_id: string | null }
 
-type CardFilter = 'dates' | 'statuses' | 'sizes' | 'workers' | 'workshops'
+type CardFilter = 'dates' | 'statuses' | 'rejects' | 'sizes' | 'workers' | 'workshops'
 
 export async function listCards(
   client: AppClient,
@@ -61,6 +61,7 @@ export async function listCards(
     ...narrowed,
     brand_id: brandId,
     only_statuses: chosen.statuses as CardStatus[],
+    only_with_rejects: chosen.rejects?.includes('yes') ?? false,
     only_size_ids: chosen.sizes,
     only_worker_ids: chosen.workers,
     only_workshop_ids: chosen.workshops,

@@ -46,7 +46,10 @@ export const draftLinks: Record<
       : { to: '/supplies/new', search: { draft: id } },
   supply_purchase: (id) => ({ to: '/supplies/buy', search: { draft: id } }),
   supply_usage: (id) => ({ to: '/supplies/use', search: { draft: id } }),
-  past_model: (id) => ({ to: '/stock/past-models/new', search: { draft: id } }),
+  past_model: (id, modelId) =>
+    modelId
+      ? { to: '/stock/past-models/$modelId', params: { modelId } }
+      : { to: '/stock/past-models/new', search: { draft: id } },
   opening_stock: (id) => ({ to: '/stock/openings/new', search: { draft: id } }),
   stock_count: (id) => ({ to: '/stock/counts/new', search: { draft: id } }),
   counted_model: (id) => ({ to: '/stock/counts/models/new', search: { draft: id } }),
@@ -110,6 +113,7 @@ export const draftLinks: Record<
     workerId
       ? { to: '/workers/$workerId', params: { workerId } }
       : { to: '/workers/new', search: { draft: id } },
+  worker_sheet: (id) => ({ to: '/workers/fill', search: { draft: id } }),
   sewing_workshop: (id, workshopId) =>
     workshopId
       ? { to: '/settings/workshops/$workshopId', params: { workshopId } }
@@ -167,6 +171,7 @@ export const draftLinks: Record<
     to: '/settings/locations/$locationId',
     params: { locationId: locationId ?? '' },
   }),
+  cost_sheet: (id) => ({ to: '/products/costs/fill', search: { draft: id } }),
   price_list: (id) => ({ to: '/products/prices', search: { draft: id } }),
   cut_fabrics: (id) => ({ to: '/fabrics/cuts', search: { draft: id } }),
   reject_reason: (id, reasonId) =>

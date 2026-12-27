@@ -106,6 +106,7 @@ it('takes the lining and the embroidery of one model', async () => {
   const { server, user } = openCosts('/products/first/costs')
   await user.type(await screen.findByLabelText('Puring'), '5000')
   await user.click(screen.getByLabelText('Total sekali potong'))
+  await user.click(screen.getByLabelText('Tidak pakai finishing'))
   await user.click(screen.getByRole('button', { name: 'Simpan' }))
   await waitFor(() =>
     expect(server.lastBody('save_product_costs')).toMatchObject({
@@ -113,6 +114,8 @@ it('takes the lining and the embroidery of one model', async () => {
       basis: 'total',
       lining_cost: 5000,
       embroidery_cost: 0,
+      without_supplies: false,
+      without_finishing: true,
     }),
   )
   await waitFor(() => expect(user.history.location.href).toBe('/products/first?tab=cost'))
@@ -121,10 +124,21 @@ it('takes the lining and the embroidery of one model', async () => {
 it('opens what was typed before', async () => {
   openCosts('/products/first/costs', {
     costs: {
-      typed: { basis: 'total', lining_cost: 0, embroidery_cost: 7000, note: 'Dada' },
+      typed: {
+        basis: 'total',
+        lining_cost: 0,
+        embroidery_cost: 7000,
+        note: 'Dada',
+        known_cost: 65_000,
+        without_supplies: true,
+        without_finishing: false,
+      },
     },
   })
   expect(await screen.findByLabelText('Bordir')).toHaveValue('Rp 7.000')
   expect(screen.getByLabelText('Total sekali potong')).toBeChecked()
   expect(screen.getByLabelText(/^Catatan/)).toHaveValue('Dada')
+  expect(screen.getByLabelText(/^HPP per pcs/)).toHaveValue('Rp 65.000')
+  expect(screen.getByLabelText('Tidak pakai alat atau aksesoris')).toBeChecked()
+  expect(screen.getByLabelText('Tidak pakai finishing')).not.toBeChecked()
 })

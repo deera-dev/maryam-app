@@ -23,6 +23,11 @@ export function useCardFilters() {
       label: messages.settings.statusLabel,
       options: toOptions(texts.statuses),
     },
+    rejects: {
+      id: 'rejects' as const,
+      label: messages.inspection.outcomes.rejected,
+      options: [{ value: 'yes', label: texts.withRejects }],
+    },
     sizes,
     dates: { id: 'dates' as const, label: texts.takenOn, options: [], isDates: true },
     workers: {

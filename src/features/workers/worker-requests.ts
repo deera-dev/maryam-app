@@ -11,7 +11,11 @@ export type WorkerRow = Awaited<ReturnType<typeof listWorkers>>[number]
 export async function listWorkers(
   client: AppClient,
   brandId: string,
-  { chosen, after_id, ...page }: ListPage<Enums['worker_sort'], 'statuses' | 'kinds'>,
+  {
+    chosen,
+    after_id,
+    ...page
+  }: ListPage<Enums['worker_sort'], 'statuses' | 'kinds' | 'advances'>,
 ) {
   const { data, error } = await client.rpc('list_workers', {
     ...page,
@@ -19,6 +23,7 @@ export async function listWorkers(
     brand_id: brandId,
     only_statuses: chosen.statuses as Enums['master_status'][],
     only_kinds: chosen.kinds as Enums['work_kind'][],
+    only_with_advance: chosen.advances?.includes('yes') ?? false,
   })
   if (error) throw error
   return data

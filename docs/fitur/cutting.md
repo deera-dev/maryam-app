@@ -17,6 +17,7 @@ Kode model:
 - Kode vendor lengkap tetap tersimpan di halaman model.
 - Nomor urut dimulai lagi dari 001 setiap tutup buku, setahun sekali (kata Denny, 24 Des 2026). Kode lama dan datanya tetap ada. Satu putaran nomor disebut **periode**, misal Periode 2027.
 - Kode model unik per brand dalam satu periode. Stok, penjualan, dan laporan menunjuk ke model (id), bukan ke teks kode.
+- Tutup buku dilakukan owner di Pengaturan, **Tutup buku** (`docs/keputusan/2026-12-27-tutup-buku.md`).
 - [Default] Stok kode periode lama tetap ada dan tetap bisa dijual.
 - Kode yang sama di periode berbeda dibedakan dengan **label periode terpisah** (keputusan Denny, 24 Des 2026: pilihan 2). Teks kode tetap W-002-VCS. Di samping kode tampil label kecil dua angka tahun, misal "27", di aplikasi, struk, nota, surat jalan, dan laporan. Kalau kode yang dipilih atau diketik punya stok di dua periode, kasir dan gudang diminta memilih periodenya dengan satu tekan. **[Default]** Label hanya tampil di daftar pilih kalau kode itu memang kembar, tapi selalu dicetak di dokumen.
 

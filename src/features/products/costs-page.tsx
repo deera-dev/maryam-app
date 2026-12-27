@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
-import { useCurrentStaff } from '@/shared/current-staff'
+import { managesBrand, useCurrentStaff } from '@/shared/current-staff'
 import { formatRupiah } from '@/shared/format'
 import { ListScreen } from '@/shared/list/list-screen'
 import { joinFacts } from '@/shared/list/list-table'
@@ -9,6 +9,7 @@ import { messages } from '@/shared/messages'
 import { rowClasses } from '@/shared/records/record-row'
 import { RoleOnly } from '@/shared/records/role-only'
 import { formatPieces } from '@/shared/stock/stock-lines'
+import { Button } from '@/shared/ui/button'
 import { type ListedCost, listProductCosts } from './cost-requests'
 import { costFile, costTable, nameGaps, nameOfCost } from './cost-table'
 import { CostStatusBadge } from './model-cost'
@@ -53,6 +54,13 @@ function CostList() {
       queryKey={['product_costs', brand.id]}
       loadPage={(page) => listProductCosts(client, brand.id, page)}
       empty={texts.empty}
+      tools={
+        managesBrand(brand) ? (
+          <Button asChild variant="outline" size="sm">
+            <Link to="/products/costs/fill">{messages.costSheet.title}</Link>
+          </Button>
+        ) : null
+      }
       file={costFile}
       table={{
         ...costTable,
@@ -79,7 +87,7 @@ function CostRow({ cost }: { cost: ListedCost }) {
         </span>
         <span className="break-words text-muted-foreground">
           {joinFacts([
-            formatPieces(pieces),
+            pieces > 0 && formatPieces(pieces),
             rejected > 0 &&
               texts.rejectedPieces.replace('{amount}', formatPieces(rejected)),
             reject_loss !== null &&

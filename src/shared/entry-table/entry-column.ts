@@ -8,6 +8,7 @@ export type ChoiceColumn = ColumnTexts & {
   kind: 'choice'
   directory: (row: EntryRow) => Directory | undefined
   carriesDown?: boolean
+  isShort?: boolean
   detail?: (row: EntryRow) => string | undefined
 }
 export type NumberColumn = ColumnTexts & {
@@ -16,8 +17,13 @@ export type NumberColumn = ColumnTexts & {
   unit?: (row: EntryRow) => string | undefined
   isClosed?: (row: EntryRow) => boolean
   isLong?: boolean
+  needsRoom?: boolean
 }
-export type TextColumn = ColumnTexts & { kind: 'text' | 'date'; mostLetters?: number }
+export type TextColumn = ColumnTexts & {
+  kind: 'text' | 'date'
+  mostLetters?: number
+  isLong?: boolean
+}
 export type EntryColumn = ChoiceColumn | NumberColumn | TextColumn
 
 export const isNumberColumn = (column: EntryColumn): column is NumberColumn =>

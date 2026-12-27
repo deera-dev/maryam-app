@@ -34,6 +34,14 @@ export const stockRoutes = [
   }),
   createRoute({
     getParentRoute: () => shellRoute,
+    path: '/stock/past-models/$modelId',
+    component: lazyPage(
+      () => import('@/features/stock/correct-past-model-page'),
+      'CorrectPastModelPage',
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => shellRoute,
     path: '/stock/past-models/new',
     validateSearch: readDraftSearch,
     component: lazyPage(

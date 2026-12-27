@@ -17,7 +17,7 @@ export function HandedInToday() {
   const client = useClient()
   const { brand } = useCurrentStaff()
   const day = today()
-  const { statuses, sizes, dates, workers, workshops } = useCardFilters()
+  const { statuses, rejects, sizes, dates, workers, workshops } = useCardFilters()
 
   return (
     <section className="flex flex-col gap-3">
@@ -28,6 +28,7 @@ export function HandedInToday() {
         sorts={{ last_handed_in, model, newest, oldest, size }}
         filters={[
           { ...statuses, options: toOptions({ handed_in, incomplete }) },
+          rejects,
           sizes,
           dates,
           workers,

@@ -38,7 +38,7 @@ export const sewingTopics = {
     questions: [
       [
         'Kartu mana yang lama belum kembali?',
-        'Lihat kolom **Hari di penjahit**. Pilih urutan **Paling lama**.',
+        'Lihat kolom **Hari di penjahit**, atau tekan **Filter** lalu **Kelamaan di penjahit**. Batas harinya diisi di **Pengaturan brand**.',
       ],
       [
         'Kartunya tidak jadi dipakai?',

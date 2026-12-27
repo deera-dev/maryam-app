@@ -14,7 +14,7 @@ import { inUse } from '@/shared/records/use-choices'
 import { GoodsByModel } from '@/shared/stock/goods-by-model'
 import { formatPieces } from '@/shared/stock/stock-lines'
 import { takeEverything } from '@/shared/stock/take-everything'
-import { addPieces, filledPieces } from '@/shared/stock/typed-pieces'
+import { addPieces, enteredPieces } from '@/shared/stock/typed-pieces'
 import { useStockLocations } from '@/shared/stock/use-stock-locations'
 import { SelectField } from '@/shared/ui/select-field'
 import { TextAreaField } from '@/shared/ui/text-area-field'
@@ -31,7 +31,7 @@ const handOverRules = z.object({
   pieces: z
     .string()
     .transform((content) =>
-      filledPieces(content).map(({ size, quantity }) => ({
+      enteredPieces(content).map(({ size, quantity }) => ({
         product_item_id: size,
         quantity,
       })),

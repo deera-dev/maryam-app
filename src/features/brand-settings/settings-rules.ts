@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import type { Database } from '@/lib/database.types'
 import { messages } from '@/shared/messages'
 
 const prefix = z
@@ -7,6 +8,8 @@ const prefix = z
   .toUpperCase()
   .regex(/^[A-Z]{2,5}$/, messages.brandSettings.checkPrefix)
 
+const laterPrefix = prefix.or(z.literal(''))
+
 export const prefixFields = {
   delivery_note: 'delivery_note_prefix',
   receipt: 'receipt_prefix',
@@ -14,7 +17,17 @@ export const prefixFields = {
   purchase: 'purchase_prefix',
   stock_count: 'stock_count_prefix',
   finishing_batch: 'finishing_batch_prefix',
-} as const
+  sewing_card: 'sewing_card_prefix',
+  sales_order: 'sales_order_prefix',
+  sales_return: 'sales_return_prefix',
+  order_return: 'order_return_prefix',
+  cash_closing: 'cash_closing_prefix',
+  cash_advance: 'cash_advance_prefix',
+  cash_entry: 'cash_entry_prefix',
+  payable_payment: 'payable_payment_prefix',
+  opening_material: 'opening_material_prefix',
+  opening_payable: 'opening_payable_prefix',
+} as const satisfies Record<Database['public']['Enums']['document_type'], string>
 
 export const settingsRules = z
   .object({
@@ -46,11 +59,24 @@ export const settingsRules = z
     purchase_prefix: prefix,
     stock_count_prefix: prefix,
     finishing_batch_prefix: prefix,
+    sewing_card_prefix: laterPrefix,
+    sales_order_prefix: laterPrefix,
+    sales_return_prefix: laterPrefix,
+    order_return_prefix: laterPrefix,
+    cash_closing_prefix: laterPrefix,
+    cash_advance_prefix: laterPrefix,
+    cash_entry_prefix: laterPrefix,
+    payable_payment_prefix: laterPrefix,
+    opening_material_prefix: laterPrefix,
+    opening_payable_prefix: laterPrefix,
   })
   .superRefine((values, context) => {
     const fields = Object.values(prefixFields)
     for (const [index, field] of fields.entries()) {
-      if (fields.slice(0, index).some((earlier) => values[earlier] === values[field])) {
+      if (
+        values[field] &&
+        fields.slice(0, index).some((earlier) => values[earlier] === values[field])
+      ) {
         context.addIssue({
           code: 'custom',
           path: [field],

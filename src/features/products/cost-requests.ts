@@ -31,6 +31,9 @@ const typedCosts = z
     lining_cost: z.number(),
     embroidery_cost: z.number(),
     note: z.string().nullable(),
+    known_cost: z.number().nullable(),
+    without_supplies: z.boolean(),
+    without_finishing: z.boolean(),
   })
   .nullable()
 
@@ -116,17 +119,21 @@ type TypedCosts = {
   lining_cost: number
   embroidery_cost: number
   note: string
+  known_cost: number | null
+  without_supplies: boolean
+  without_finishing: boolean
 }
 
 export async function saveProductCosts(
   client: AppClient,
   modelId: string,
-  costs: TypedCosts,
+  { known_cost, ...costs }: TypedCosts,
   draft: DraftKey,
 ) {
   const { error } = await client.rpc('save_product_costs', {
     product_model_id: modelId,
     ...costs,
+    ...(known_cost === null ? {} : { known_cost }),
     ...draft,
   })
   if (error) throw error

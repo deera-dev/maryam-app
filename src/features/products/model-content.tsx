@@ -65,7 +65,16 @@ export function ModelContent({ model }: { model: ProductModel }) {
           <UsageLines usages={model.usages} />
         </>
       ) : (
-        <p>{messages.pastModel.onlyCode}</p>
+        <div className="flex flex-col items-start gap-3">
+          <p>{messages.pastModel.onlyCode}</p>
+          {managesBrand(brand) && model.voided_at === null ? (
+            <Button asChild variant="outline">
+              <Link to="/stock/past-models/$modelId" params={{ modelId: model.id }}>
+                {messages.pastModel.correct}
+              </Link>
+            </Button>
+          ) : null}
+        </div>
       )}
       <RecordStamps record={model} />
       {holdsRole(brand, cuttingRecorders) ? (

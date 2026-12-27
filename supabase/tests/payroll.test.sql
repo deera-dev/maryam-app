@@ -1,7 +1,7 @@
 begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
-select plan(67);
+select plan(72);
 
 insert into public.document_prefixes (brand_id, document_type, prefix) values
   (tests.id('brand', 'a'), 'sewing_card', 'KJ'),
@@ -249,7 +249,13 @@ reset role;
 update public.wage_payments set pays_on = pays_on - 7 where paid_on is null and voided_at is null;
 select tests.sign_in_as('cashier_a');
 select is(tests.late(), 1, 'an unpaid slip after its Saturday waits');
+select is(
+  public.start_draft(gen_random_uuid(), tests.id('brand', 'a'), 'cash_advance', gen_random_uuid(), '{}'), 'saved', 'sewing opens the advance form'
+);
 select tests.sign_in_as('finance_a_b');
+select is(
+  public.start_draft(gen_random_uuid(), tests.id('brand', 'a'), 'pay_adjustment', gen_random_uuid(), '{}'), 'saved', 'finance opens the bonus form'
+);
 select is(tests.late(), null, 'the reminder is for sewing staff');
 
 select tests.sign_in_as('cashier_a');
@@ -259,6 +265,17 @@ select results_eq(
 );
 select is_empty(
   $$ select from public.list_cash_advances(tests.id('brand', 'a'), '', '{settled}') $$, 'nobody is settled yet'
+);
+select is_empty(
+  $$ select from public.list_cash_advances(tests.id('brand', 'a'), moved_from => tests.today() + 30) $$,
+  'the last day someone borrowed or paid back narrows the list'
+);
+select results_eq(
+  $$ select name, advance from public.list_workers(tests.id('brand', 'a'), only_with_advance => true) $$,
+  $$ values ('Sari', 15000::bigint) $$, 'the workers who still owe can be picked out'
+);
+select is(
+  (select name from public.list_workers(tests.id('brand', 'a'), sort => 'largest_advance') limit 1), 'Sari', 'and come first when sorted'
 );
 select public.record_cash_advance(
   tests.id('brand', 'a'), tests.id('worker', 'budi'), 'advance', 7000, tests.today() - 1

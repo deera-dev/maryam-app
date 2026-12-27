@@ -9,18 +9,20 @@ export type CellPlace = { isFirst: boolean; isTucked: boolean }
 type CellFrameProps = CellPlace & {
   label: string
   isWide: boolean
+  width?: string | undefined
   problem: string | undefined
   noteId: string
   children: ReactNode
 }
 
 export function CellFrame(props: CellFrameProps) {
-  const { label, isWide, isFirst, isTucked, problem, noteId, children } = props
+  const { label, isWide, width, isFirst, isTucked, problem, noteId, children } = props
   return (
     <td
       className={cn(
         'block min-w-0 xl:table-cell xl:border-b xl:p-1 xl:align-top xl:group-last:border-b-0',
         isWide && 'col-span-full sm:col-span-2 xl:min-w-44',
+        width,
         isFirst && 'mr-13 sm:mr-0',
         isTucked && 'hidden focus-within:block',
       )}

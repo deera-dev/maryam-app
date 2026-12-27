@@ -9,6 +9,7 @@ const openTo: Record<string, PageRoles> = {
   colors: nameLists.colors.roles,
   printing: printingStaff,
   fixedCosts: 'owner',
+  yearClosing: 'owner',
 }
 
 export const settingsFeatures: Feature[] = [...settingsPlaces, doublecoPlace].map(

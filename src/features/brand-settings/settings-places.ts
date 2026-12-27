@@ -118,6 +118,12 @@ export const settingsPlaces: SettingsPlace[] = [
     about: about.deductionKinds,
   },
   {
+    id: 'yearClosing',
+    to: '/settings/year-closing',
+    name: messages.yearClosing.title,
+    about: about.yearClosing,
+  },
+  {
     id: 'dailySummary',
     to: '/settings/daily-summary',
     name: messages.dailySummary.title,
@@ -131,7 +137,7 @@ export const settingsPlaces: SettingsPlace[] = [
   },
 ]
 
-export const ownerPlaces = new Set<SettingsPlace['id']>(['fixedCosts'])
+export const ownerPlaces = new Set<SettingsPlace['id']>(['fixedCosts', 'yearClosing'])
 
 export const doublecoPlace: SettingsPlace = {
   id: 'doubleco',

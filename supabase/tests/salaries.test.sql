@@ -241,7 +241,9 @@ select results_eq(
   $$ values ('advance', 1000000::bigint), ('repayment', 700000) $$, 'the book adds up'
 );
 select results_eq(
-  $$ select staff_name, balance from public.list_staff_cash_advances(tests.id('brand', 'a'), 'cash', '{running}', 'largest') $$,
+  $$ select staff_name, balance from public.list_staff_cash_advances(
+       tests.id('brand', 'a'), 'cash', '{running}', 'largest', moved_until => tests.today()
+     ) $$,
   $$ values ('cashier_a', 700000::bigint) $$, 'staff who owe are listed'
 );
 select results_eq(

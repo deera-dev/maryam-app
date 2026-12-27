@@ -29,6 +29,7 @@ export function NumberCell(props: CellProps<NumberColumn>) {
       {...props.position}
       label={column.label}
       isWide={column.isLong ?? false}
+      width={column.needsRoom ? 'xl:min-w-28' : undefined}
       problem={problem}
       noteId={id}
     >

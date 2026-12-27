@@ -13,9 +13,17 @@ import { Tabs } from '@/shared/ui/tabs'
 import { TextAreaField } from '@/shared/ui/text-area-field'
 import { settingsHistoryTables } from './settings-history'
 import { loadSettings, saveSettings } from './settings-requests'
-import { settingsRules } from './settings-rules'
+import { prefixFields, settingsRules } from './settings-rules'
 
 const texts = messages.brandSettings
+
+const prefixes = Object.entries(prefixFields) as [
+  keyof typeof prefixFields,
+  (typeof prefixFields)[keyof typeof prefixFields],
+][]
+const prefixLabels = Object.fromEntries(
+  prefixes.map(([type, field]) => [field, messages.settings.documentNames[type]]),
+) as Record<(typeof prefixes)[number][1], string>
 
 const labels = {
   name: texts.name,
@@ -25,22 +33,8 @@ const labels = {
   document_footer: texts.footer,
   session_timeout_minutes: texts.idle,
   sewing_day_limit: texts.sewingDays,
-  delivery_note_prefix: texts.deliveryNote,
-  receipt_prefix: texts.receipt,
-  payment_slip_prefix: texts.paymentSlip,
-  purchase_prefix: texts.purchase,
-  stock_count_prefix: texts.stockCount,
-  finishing_batch_prefix: texts.finishingBatch,
+  ...prefixLabels,
 }
-
-const prefixes = [
-  'delivery_note_prefix',
-  'receipt_prefix',
-  'payment_slip_prefix',
-  'purchase_prefix',
-  'stock_count_prefix',
-  'finishing_batch_prefix',
-] as const
 
 const idleChoices = Object.entries(texts.idleChoices)
   .map(([value, label]) => ({ value, label }))
@@ -137,7 +131,7 @@ function BrandForm() {
           <fieldset className="flex min-w-0 flex-col gap-4 border-t pt-5">
             <legend className="float-left title text-2xl">{texts.prefixes}</legend>
             <p className="text-muted-foreground">{texts.prefixHint}</p>
-            {prefixes.map((field) => (
+            {prefixes.map(([, field]) => (
               <FormField
                 key={field}
                 label={labels[field]}

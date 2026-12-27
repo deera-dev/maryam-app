@@ -105,9 +105,15 @@ export const generalTopics = {
         'Tombol batalkan tidak ada?',
         'Catatan sendiri bisa dibatalkan 15 menit sejak disimpan. Lewat dari itu, minta owner atau orang yang punya izin **Batalkan transaksi**.',
       ],
+      [
+        'Cuma angka atau suppliernya yang salah?',
+        'Tekan **Betulkan pembelian** atau **Betulkan stok awal**.',
+      ],
       ['Stok dan uangnya bagaimana?', 'Kembali sendiri seperti sebelum dicatat.'],
-      ['Catatannya terhapus?', 'Tidak. Tetap ada dengan tanda **Dibatalkan**.'],
-      ['Siapa yang membatalkan kelihatan?', 'Ya. Nama, jam, dan alasannya tercatat.'],
+      [
+        'Catatannya terhapus?',
+        'Tidak. Tetap ada dengan tanda **Dibatalkan**, nama, jam, dan alasannya.',
+      ],
     ],
   },
   reportProblem: {

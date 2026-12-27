@@ -62,6 +62,10 @@ export const deliveryTopics = {
         'Kirimannya belum diterima. Terima dulu, baru bisa dijual.',
       ],
       [
+        'Salah isi waktu menerima?',
+        'Buka surat jalannya, tekan **Batalkan penerimaan**, lalu terima lagi. Bisa selama barangnya masih ada.',
+      ],
+      [
         'Jumlahnya beda, siapa yang membereskan?',
         'Admin atau owner. Kamu cukup isi yang benar-benar datang.',
       ],

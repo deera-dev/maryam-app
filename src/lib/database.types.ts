@@ -3506,6 +3506,7 @@ export type Database = {
           created_by: string | null
           fabric_colorway_id: string | null
           id: string
+          is_dropped: boolean
           product_model_id: string
           size_id: string
         }
@@ -3517,6 +3518,7 @@ export type Database = {
           created_by?: string | null
           fabric_colorway_id?: string | null
           id?: string
+          is_dropped?: boolean
           product_model_id: string
           size_id: string
         }
@@ -3527,6 +3529,7 @@ export type Database = {
           created_by?: string | null
           fabric_colorway_id?: string | null
           id?: string
+          is_dropped?: boolean
           product_model_id?: string
           size_id?: string
         }
@@ -3643,9 +3646,12 @@ export type Database = {
           created_by: string | null
           embroidery_cost: number
           id: string
+          known_cost: number | null
           lining_cost: number
           note: string | null
           product_model_id: string
+          without_finishing: boolean
+          without_supplies: boolean
         }
         ComputedFields: never
         Insert: {
@@ -3655,9 +3661,12 @@ export type Database = {
           created_by?: string | null
           embroidery_cost?: number
           id?: string
+          known_cost?: number | null
           lining_cost?: number
           note?: string | null
           product_model_id: string
+          without_finishing?: boolean
+          without_supplies?: boolean
         }
         Update: {
           basis?: Database['public']['Enums']['cost_basis']
@@ -3666,9 +3675,12 @@ export type Database = {
           created_by?: string | null
           embroidery_cost?: number
           id?: string
+          known_cost?: number | null
           lining_cost?: number
           note?: string | null
           product_model_id?: string
+          without_finishing?: boolean
+          without_supplies?: boolean
         }
         Relationships: [
           {
@@ -7192,6 +7204,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      close_fiscal_period: { Args: { fiscal_period_id: string }; Returns: undefined }
       close_payroll: {
         Args: { brand_id: string; pays_on: string; worker_ids?: string[] }
         Returns: number
@@ -7264,6 +7277,19 @@ export type Database = {
           due_date: string
           payable_id: string
           reason: string
+        }
+        Returns: undefined
+      }
+      correct_past_model: {
+        Args: {
+          cut_on: string
+          cutter_id: string
+          draft_id?: string
+          editing_key?: string
+          main_fabric_id: string
+          note?: string
+          product_model_id: string
+          sequence_number: number
         }
         Returns: undefined
       }
@@ -7504,6 +7530,7 @@ export type Database = {
           voided_by_name: string
         }[]
       }
+      get_cost_sheet: { Args: { brand_id: string }; Returns: Json }
       get_customer: {
         Args: { customer_id: string }
         Returns: {
@@ -7539,6 +7566,7 @@ export type Database = {
         Returns: {
           can_receive: boolean
           can_settle: boolean
+          can_undo_receipt: boolean
           can_void: boolean
           created_at: string
           created_by_name: string
@@ -7547,6 +7575,7 @@ export type Database = {
           id: string
           models: Json
           note: string
+          own_undo_until: string
           own_void_until: string
           quantity: number
           received_at: string
@@ -8303,6 +8332,7 @@ export type Database = {
           voided_by_name: string
         }[]
       }
+      get_worker_sheet: { Args: { brand_id: string }; Returns: Json }
       hand_in_sewing_card: {
         Args: {
           handed_in_on: string
@@ -8437,6 +8467,8 @@ export type Database = {
         Args: {
           after_id?: string
           brand_id: string
+          moved_from?: string
+          moved_until?: string
           only_statuses?: Database['public']['Enums']['cash_advance_status'][]
           page_size?: number
           search?: string
@@ -8989,6 +9021,19 @@ export type Database = {
           name: string
           unpaid_pieces: number
           unpaid_wage: number
+        }[]
+      }
+      list_fiscal_periods: {
+        Args: { brand_id: string }
+        Returns: {
+          can_reopen: boolean
+          codes: number
+          ends_on: string
+          id: string
+          name: string
+          next_name: string
+          starts_on: string
+          uncut_orders: number
         }[]
       }
       list_fixed_cost_sheets: {
@@ -9866,6 +9911,7 @@ export type Database = {
           only_product_model_id?: string
           only_size_ids?: string[]
           only_statuses?: Database['public']['Enums']['sewing_card_status'][]
+          only_with_rejects?: boolean
           only_worker_ids?: string[]
           only_workshop_ids?: string[]
           page_size?: number
@@ -9998,6 +10044,8 @@ export type Database = {
         Args: {
           after_id?: string
           brand_id: string
+          moved_from?: string
+          moved_until?: string
           only_statuses?: Database['public']['Enums']['cash_advance_status'][]
           page_size?: number
           search?: string
@@ -10275,11 +10323,13 @@ export type Database = {
           brand_id: string
           only_kinds?: Database['public']['Enums']['work_kind'][]
           only_statuses?: Database['public']['Enums']['master_status'][]
+          only_with_advance?: boolean
           page_size?: number
           search?: string
           sort?: Database['public']['Enums']['worker_sort']
         }
         Returns: {
+          advance: number
           archived_at: string
           code: string
           does_cutting: boolean
@@ -10912,6 +10962,7 @@ export type Database = {
         Args: { brand_id: string; pays_on: string; reason: string }
         Returns: number
       }
+      reopen_fiscal_period: { Args: { fiscal_period_id: string }; Returns: undefined }
       reopen_staff: {
         Args: { staff_id: string }
         Returns: Database['public']['Enums']['staff_status']
@@ -10968,6 +11019,10 @@ export type Database = {
           kind: Database['public']['Enums']['cash_category_kind']
           name: string
         }
+        Returns: undefined
+      }
+      save_cost_sheet: {
+        Args: { brand_id: string; costs: Json; draft_id?: string; editing_key?: string }
         Returns: undefined
       }
       save_counted_model: {
@@ -11173,9 +11228,12 @@ export type Database = {
           draft_id?: string
           editing_key?: string
           embroidery_cost: number
+          known_cost?: number
           lining_cost: number
           note?: string
           product_model_id: string
+          without_finishing?: boolean
+          without_supplies?: boolean
         }
         Returns: undefined
       }
@@ -11390,6 +11448,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      save_worker_sheet: {
+        Args: { brand_id: string; draft_id?: string; editing_key?: string; workers: Json }
+        Returns: undefined
+      }
       search_everything: {
         Args: {
           brand_id: string
@@ -11577,6 +11639,10 @@ export type Database = {
         Returns: string[]
       }
       try_push_device: { Args: { endpoint: string }; Returns: undefined }
+      undo_goods_receipt: {
+        Args: { delivery_note_id: string; reason: string }
+        Returns: undefined
+      }
       undo_sewing_card_hand_in: {
         Args: { reason: string; sewing_card_id: string }
         Returns: undefined
@@ -12035,7 +12101,7 @@ export type Database = {
       work_order_sort: 'uncut_first' | 'newest' | 'oldest' | 'code'
       work_order_status: 'uncut' | 'cut' | 'voided'
       worker_resemblance: 'name' | 'account_number'
-      worker_sort: 'code' | 'name' | 'newest'
+      worker_sort: 'code' | 'name' | 'newest' | 'largest_advance'
     }
     CompositeTypes: {
       move_result: {
@@ -12504,7 +12570,7 @@ export const Constants = {
       work_order_sort: ['uncut_first', 'newest', 'oldest', 'code'],
       work_order_status: ['uncut', 'cut', 'voided'],
       worker_resemblance: ['name', 'account_number'],
-      worker_sort: ['code', 'name', 'newest'],
+      worker_sort: ['code', 'name', 'newest', 'largest_advance'],
     },
   },
 } as const

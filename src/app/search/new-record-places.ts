@@ -76,6 +76,13 @@ const places: Place[] = [
     roles: workerEditors,
   },
   {
+    id: 'workerSheet',
+    to: '/workers/fill',
+    name: messages.workerSheet.title,
+    page: 'workers',
+    roles: workerEditors,
+  },
+  {
     id: 'newCashAdvance',
     to: '/cash-advances/new',
     name: messages.cashAdvance.add,
@@ -137,6 +144,13 @@ const places: Place[] = [
     name: messages.priceList.title,
     page: 'products',
     roles: 'owner',
+  },
+  {
+    id: 'costSheet',
+    to: '/products/costs/fill',
+    name: messages.costSheet.title,
+    page: 'products',
+    roles: 'set_cost',
   },
   ...openingPlaces,
   {

@@ -58,6 +58,8 @@ export function openDeliveries(
     can_settle: status === 'difference' && isAdmin,
     can_void: status === 'sent',
     own_void_until: null,
+    can_undo_receipt: ['difference', 'received'].includes(status) && isAdmin,
+    own_undo_until: null,
     models: [
       {
         id: 'first',
@@ -95,6 +97,10 @@ export function openDeliveries(
     }) => {
       const line = items.find(({ id }) => id === product_item_id)
       if (line) Object.assign(line, { settlement, settled_by_name: 'Sari' })
+      return [null, 204]
+    },
+    'POST /rest/v1/rpc/undo_goods_receipt': () => {
+      status = 'sent'
       return [null, 204]
     },
     'POST /rest/v1/rpc/void_delivery': () => {

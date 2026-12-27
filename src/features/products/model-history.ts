@@ -6,6 +6,8 @@ import { cuttingWageHistory } from './cutting-wage-history'
 const texts = messages.productModel
 const { bases } = messages.productModelCost
 const showMoney = (value: unknown) => formatRupiah(Number(value))
+const showYes = (value: unknown) =>
+  value ? messages.productModelCost.unused : messages.productModelCost.used
 const showDay = (value: unknown) => formatDay(String(value))
 
 export const modelHistoryTables: HistoryTables = {
@@ -120,6 +122,15 @@ export const modelHistoryTables: HistoryTables = {
       },
       lining_cost: { label: messages.productModelCost.lining, show: showMoney },
       embroidery_cost: { label: messages.productModelCost.embroidery, show: showMoney },
+      known_cost: { label: messages.productModelCost.knownShort, show: showMoney },
+      without_supplies: {
+        label: messages.productModelCost.supply,
+        show: showYes,
+      },
+      without_finishing: {
+        label: messages.productModelCost.finishing,
+        show: showYes,
+      },
       note: { label: messages.purchase.noteShort },
     },
   },

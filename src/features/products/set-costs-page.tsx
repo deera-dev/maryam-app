@@ -24,11 +24,20 @@ const amount = z
   .transform(Number)
   .refine((typed) => typed <= highest, texts.checkAmount)
 
+const isOn = z.string().transform((typed) => typed === 'yes')
+const switches = {
+  without_supplies: texts.withoutSupplies,
+  without_finishing: texts.withoutFinishing,
+}
+
 const costRules = z.object({
   basis: z.string().transform((typed) => (typed === 'total' ? 'total' : 'per_piece')),
   lining_cost: amount,
   embroidery_cost: amount,
   note: z.string().trim().max(500, messages.check.tooLong),
+  known_cost: amount.transform((typed) => typed || null),
+  without_supplies: isOn,
+  without_finishing: isOn,
 })
 
 export function SetCostsPage() {
@@ -89,6 +98,8 @@ function CostsForm({ modelId }: { modelId: string }) {
         lining_cost: texts.lining,
         embroidery_cost: texts.embroidery,
         note: messages.purchase.noteShort,
+        known_cost: texts.knownShort,
+        ...switches,
       }}
       load={async () => {
         const typed = (await getProductCosts(client, modelId))?.typed
@@ -97,6 +108,9 @@ function CostsForm({ modelId }: { modelId: string }) {
           lining_cost: String(typed?.lining_cost || ''),
           embroidery_cost: String(typed?.embroidery_cost || ''),
           note: typed?.note ?? '',
+          known_cost: String(typed?.known_cost ?? ''),
+          without_supplies: typed?.without_supplies ? 'yes' : '',
+          without_finishing: typed?.without_finishing ? 'yes' : '',
         }
       }}
       save={(costs, draft) => saveProductCosts(client, modelId, costs, draft)}
@@ -110,7 +124,7 @@ function CostsForm({ modelId }: { modelId: string }) {
         })
       }}
     >
-      {({ control, register, formState: { errors } }) => (
+      {({ control, register, setValue, watch, formState: { errors } }) => (
         <>
           <p className="text-muted-foreground">{texts.setHint}</p>
           <SwitchField
@@ -132,6 +146,34 @@ function CostsForm({ modelId }: { modelId: string }) {
               )}
             />
           ))}
+          {(['without_supplies', 'without_finishing'] as const).map((name) => (
+            <label
+              key={name}
+              className="flex min-h-13 cursor-pointer items-center justify-between gap-4 font-semibold"
+            >
+              {switches[name]}
+              <input
+                type="checkbox"
+                className="toggle outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50"
+                checked={watch(name) === 'yes'}
+                onChange={({ target }) =>
+                  setValue(name, target.checked ? 'yes' : '', { shouldDirty: true })
+                }
+              />
+            </label>
+          ))}
+          <Controller
+            control={control}
+            name="known_cost"
+            render={({ field, fieldState }) => (
+              <MoneyField
+                label={texts.known}
+                hint={texts.knownHint}
+                error={fieldState.error?.message}
+                {...field}
+              />
+            )}
+          />
           <TextAreaField
             label={messages.purchase.note}
             error={errors.note?.message}

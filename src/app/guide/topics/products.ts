@@ -81,6 +81,21 @@ export const productTopics = {
       ],
     ],
   },
+  fillCosts: {
+    title: 'Isi HPP banyak kode sekaligus',
+    places: ['costSheet'],
+    steps: [
+      'Buka **Produk**, lalu **HPP**. Tekan **Isi HPP banyak kode**.',
+      'Tekan tombol tambah kode yang belum lengkap, atau ketik kodenya.',
+      'Isi **HPP per pcs** kalau rinciannya tidak pernah dicatat.',
+      'Tidak pakai alat atau finishing? Pilih **Tidak pakai**.',
+      'Tekan **Simpan**.',
+    ],
+    questions: [
+      ['HPP per pcs isinya apa?', 'Bahan, alat, dan upah. Biaya tetap dihitung sendiri.'],
+      ['Kotaknya kukosongkan?', 'Isinya yang sekarang tidak berubah.'],
+    ],
+  },
   goodsMinimums: {
     title: 'Dapat peringatan stok menipis',
     places: [],
@@ -150,6 +165,10 @@ export const productTopics = {
       [
         'Kodenya belum terdaftar?',
         'Tekan **Daftarkan**, lalu isi tanggal potongnya. Kalau lupa, isi kira-kira. Hanya admin dan owner yang bisa.',
+      ],
+      [
+        'Nomor atau bahan kode lamanya salah?',
+        'Buka kodenya, tekan **Betulkan kode lama**.',
       ],
       [
         'Terlanjur salah?',

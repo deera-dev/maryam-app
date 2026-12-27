@@ -21,6 +21,13 @@ const statusFilter = {
   options: toOptions(texts.statuses),
 }
 
+const dayFilter = {
+  id: 'dates' as const,
+  label: texts.lastMovedOn,
+  options: [],
+  isDates: true,
+}
+
 export function AdvancesPage() {
   const client = useClient()
   const { brand } = useCurrentStaff()
@@ -34,12 +41,13 @@ export function AdvancesPage() {
         title={texts.title}
         searchLabel={messages.worker.search}
         sorts={texts.sorts}
-        filters={[statusFilter]}
+        filters={[statusFilter, dayFilter]}
         queryKey={['cash_advances', brand.id]}
         loadPage={({ chosen, ...page }) =>
           listAdvances(client, brand.id, {
             ...page,
             statuses: chosen.statuses as AdvanceStatus[],
+            dates: chosen.dates,
           })
         }
         empty={texts.empty}

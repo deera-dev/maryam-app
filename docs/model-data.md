@@ -95,7 +95,7 @@ Sisa per lot dihitung di view `private.fabric_stock` dan `private.supply_stock`.
 | Tabel | Isi | Siapa yang membaca | Siapa yang menulis |
 |---|---|---|---|
 | `cutters` | `name`, `initials` (1 atau 2 huruf, unik per brand), `worker_id` (data pekerjanya untuk upah) | Semua staf brand itu | Admin dan owner |
-| `fiscal_periods` | `name` (tahun, misal `2027`), `starts_on`, `ends_on` (kosong selama berjalan) | Semua staf brand itu | Hanya fungsi |
+| `fiscal_periods` | `name` (tahun, misal `2027`), `starts_on`, `ends_on` (kosong selama berjalan) | Semua staf brand itu | `close_fiscal_period`, `reopen_fiscal_period` (owner) |
 | `product_models` | `code`, `cutter_id`, `sequence_number`, `main_fabric_id`, `short_code`, `fiscal_period_id`, `cut_on`, `work_order_id`, `note`, arsip, status batal | Semua staf brand itu | `record_cutting`, `void_cutting`, arsip oleh admin dan owner |
 | `cutting_results` | `product_model_id`, `fabric_colorway_id`, `size_id`, `quantity` (pcs, 0 kalau sudah dibetulkan jadi tidak ada) | Semua staf brand itu | `record_cutting`, `correct_cutting`, `correct_sewing_card` |
 | `work_orders` | `code`, `cutter_id`, `sequence_number`, `repeat_number`, `main_fabric_id`, `short_code`, `fiscal_period_id`, `ordered_on`, `pattern_code`, `change_note`, `note`, `photo_path`, status batal | Cutting, gudang bahan, jahit, admin, owner | `save_work_order`, `void_work_order` |

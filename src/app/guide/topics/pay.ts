@@ -67,6 +67,23 @@ export const payTopics = {
       ],
     ],
   },
+  manyWorkers: {
+    title: 'Isi banyak pekerja sekaligus',
+    places: ['workerSheet'],
+    steps: [
+      'Buka **Pekerja**, tekan **Isi banyak pekerja**.',
+      'Isi kode dan namanya, atau tekan **Tempel dari Excel**.',
+      'Lengkapi bank, nomor rekening, dan atas namanya.',
+      'Tekan **Simpan**.',
+    ],
+    questions: [
+      ['Pekerjanya sudah ada?', 'Ketik kodenya saja, lalu isi yang kurang.'],
+      [
+        'Kasbon dari buku lama?',
+        'Isi di **Sisa kasbon lama**. Hanya owner yang melihat kolom itu.',
+      ],
+    ],
+  },
   cashAdvances: {
     title: 'Catat kasbon pekerja',
     places: ['cashAdvances', 'newCashAdvance'],

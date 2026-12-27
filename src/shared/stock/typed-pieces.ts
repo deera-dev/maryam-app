@@ -29,6 +29,9 @@ export function filledPieces(content: string) {
   )
 }
 
+export const enteredPieces = (content: string) =>
+  filledPieces(content).filter(({ quantity }) => quantity !== 0)
+
 export function addPieces(content: string) {
   return filledPieces(content).reduce((sum, { quantity }) => sum + (quantity || 0), 0)
 }
