@@ -4,7 +4,7 @@
 
 | | Dulu | Sekarang |
 |---|---|---|
-| Panduan | Satu kalimat di empat layar | 93 tugas, masing-masing satu halaman: 3 sampai 6 langkah, gambar layar, dan tanya jawab |
+| Panduan | Satu kalimat di empat layar | 100 tugas, masing-masing satu halaman: 3 sampai 6 langkah, gambar layar, dan tanya jawab |
 | Pertama kali buka | Satu kalimat, hanya untuk owner | 3 sampai 5 tugas harian peran itu di Beranda, hilang setelah **Oke** |
 
 ## Di aplikasi

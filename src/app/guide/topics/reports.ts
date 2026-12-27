@@ -22,6 +22,10 @@ export const reportTopics = {
     questions: [
       ['Barang sedang di tahap mana?', 'Buka **Laporan produksi**.'],
       [
+        'Berapa bonus, lembur, dan denda bulan ini?',
+        'Buka **Laporan upah**, hitung per **Bonus dan denda**.',
+      ],
+      [
         'Penjahit mana yang banyak rusaknya?',
         'Buka **Laporan reject**, hitung per **Penjahit**.',
       ],
@@ -43,7 +47,7 @@ export const reportTopics = {
     questions: [
       [
         'Labanya kelihatan terlalu besar?',
-        'Mungkin ada kode yang HPP-nya **Belum lengkap**, atau biaya yang belum dicatat.',
+        'Mungkin ada kode yang HPP-nya **Belum lengkap**. Lengkapi lewat **Isi HPP**. Cek juga biaya yang belum dicatat.',
       ],
       ['Tidak bisa dibuka?', 'Butuh izin **Lihat HPP dan modal bahan** dari owner.'],
     ],

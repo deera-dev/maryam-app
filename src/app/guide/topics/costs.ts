@@ -55,6 +55,10 @@ export const costTopics = {
         'Cuma tahu HPP totalnya?',
         'Isi di **Sudah tahu HPP-nya?**. Dipakai sampai semua bagiannya terisi.',
       ],
+      [
+        'Kancing atau plastiknya diketik di tiap kode?',
+        'Tidak perlu. Isi sekali di **Harga dasar**, lalu masuk ke semua kode.',
+      ],
     ],
   },
   fillCosts: {
@@ -63,7 +67,7 @@ export const costTopics = {
     steps: [
       'Buka **Produk**, lalu **HPP**. Tekan **Isi HPP banyak kode**.',
       'Tekan tombol tambah kode yang belum lengkap, atau ketik kodenya. Bisa ditempel dari Excel.',
-      'Isi kain, upah, dan lainnya per pcs. Tidak pakai alat? Pilih **Tidak pakai**.',
+      'Isi kain, upah, dan lainnya per baju. Yang tertulis **Ada** dilewati saja. Tidak pakai alat? Pilih **Tidak pakai**. Tidak pakai finishing? Isi 0.',
       'Kain dan puring ada di buku potongan? Isi di tabel **Kain dan puring**: terpakai berapa, untuk berapa baju.',
       'Cuma tahu totalnya? Isi **HPP per pcs** saja.',
       'Tekan **Simpan**.',
@@ -71,6 +75,10 @@ export const costTopics = {
     questions: [
       ['HPP per pcs isinya apa?', 'Bahan, alat, dan upah. Biaya tetap dihitung sendiri.'],
       ['Kotaknya kukosongkan?', 'Isinya yang sekarang tidak berubah.'],
+      [
+        'Kenapa ada yang tertulis **Ada**?',
+        'Biayanya sudah tercatat, jadi tidak perlu diketik.',
+      ],
     ],
   },
   standardCosts: {

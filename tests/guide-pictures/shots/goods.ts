@@ -123,8 +123,13 @@ export const materialShots: Shots = {
   useSupply: {
     who: 'sari',
     path: '/supplies/use',
-    before: [enter('Kode model', 'W-002')],
-    marks: { 2: /^Kode model, baris 1/, 5: 'Simpan' },
+    from: 'Samakan ke kode lain',
+    before: [
+      enter('Kode model', 'W-002'),
+      enter('Alat', 'kancing'),
+      type('Per baju, baris 1', '6'),
+    ],
+    marks: { 2: /^Kode model, baris 1/, 3: /^Per baju, baris 1/, 5: 'Simpan' },
   },
   supplies: {
     who: 'sari',
