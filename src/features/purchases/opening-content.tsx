@@ -67,6 +67,13 @@ export function OpeningContent({ purchase }: { purchase: Purchase }) {
           <Link to={next.to}>{texts.again}</Link>
         </Button>
       ) : null}
+      {purchase.can_correct ? (
+        <Button asChild variant="outline" className="self-start">
+          <Link to="/purchases/$purchaseId/correct" params={{ purchaseId: purchase.id }}>
+            {messages.purchaseCorrection.open.opening}
+          </Link>
+        </Button>
+      ) : null}
       {purchase.can_void ? (
         <VoidRecord
           name="void-purchase"

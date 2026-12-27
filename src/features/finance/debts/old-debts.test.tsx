@@ -89,6 +89,26 @@ it('opens an old debt from the list, and voids it', async () => {
   })
 })
 
+it('corrects an old debt that was typed wrong', async () => {
+  const { server, user } = openDebts('/finance/debts/far')
+  await user.click(await screen.findByRole('button', { name: 'Betulkan' }))
+  const sheet = within(await screen.findByRole('dialog', { name: 'Betulkan utang lama' }))
+  await user.clear(sheet.getByLabelText('Sisa waktu dicatat'))
+  await user.click(sheet.getByRole('button', { name: 'Simpan' }))
+  expect(await sheet.findByText('Isi sisa utangnya.')).toBeVisible()
+  expect(sheet.getByText('Isi alasannya dulu.')).toBeVisible()
+  await user.type(sheet.getByLabelText('Sisa waktu dicatat'), '750000')
+  await user.type(sheet.getByLabelText('Alasan'), 'Salah ketik')
+  await user.click(sheet.getByRole('button', { name: 'Simpan' }))
+  await waitFor(() =>
+    expect(server.lastBody('correct_opening_payable')).toMatchObject({
+      payable_id: 'far',
+      amount: 750_000,
+      reason: 'Salah ketik',
+    }),
+  )
+})
+
 it('says so when the debt does not exist, or is not theirs to see', async () => {
   openDebts('/finance/debts/nothing')
   expect(await screen.findByRole('link', { name: 'Tempo supplier' })).toBeVisible()

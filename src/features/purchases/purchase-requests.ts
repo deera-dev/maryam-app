@@ -3,12 +3,14 @@ import type { Database } from '@/lib/database.types'
 import type { AppClient } from '@/lib/supabase'
 import type { DraftKey } from '@/shared/drafts/draft-form'
 import type { ListPage } from '@/shared/list/use-listed-rows'
+import type { CorrectionOutput } from './correction-rules'
 
 type Enums = Database['public']['Enums']
 type Functions = Database['public']['Functions']
 type PurchaseRow = Functions['get_purchase']['Returns'][number]
 type OpeningRow = Functions['list_opening_materials']['Returns'][number]
 type EmptyColumn =
+  | 'supplier_id'
   | 'supplier_name'
   | 'cash_account_name'
   | 'due_date'
@@ -28,6 +30,7 @@ const lineRules = z.array(
     detail: z.string(),
     unit: z.string(),
     quantity: z.number(),
+    used: z.number(),
     unit_price: z.number().nullable(),
     total_price: z.number().nullable(),
     is_unpriced: z.boolean(),
@@ -55,6 +58,22 @@ export async function voidPurchase(
   reason: string,
 ) {
   const { error } = await client.rpc('void_purchase', { purchase_id: purchaseId, reason })
+  if (error) throw error
+}
+
+export async function correctPurchase(
+  client: AppClient,
+  purchaseId: string,
+  { supplier_id, due_date, ...values }: CorrectionOutput,
+  draft: DraftKey,
+) {
+  const { error } = await client.rpc('correct_purchase', {
+    purchase_id: purchaseId,
+    ...values,
+    ...(supplier_id ? { supplier_id } : {}),
+    ...(due_date ? { due_date } : {}),
+    ...draft,
+  })
   if (error) throw error
 }
 

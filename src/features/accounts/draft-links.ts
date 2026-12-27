@@ -184,6 +184,10 @@ export const draftLinks: Record<
   supply_opening: (id) => ({ to: '/supplies/openings/new', search: { draft: id } }),
   fabric_opening_prices: (_, purchaseId) => pricesLink(purchaseId),
   supply_opening_prices: (_, purchaseId) => pricesLink(purchaseId),
+  purchase_correction: (_, purchaseId) => ({
+    to: '/purchases/$purchaseId/correct',
+    params: { purchaseId: purchaseId ?? '' },
+  }),
   payable_payment: (id) => ({ to: '/finance/debts/pay', search: { draft: id } }),
   cash_category: (id, categoryId) =>
     categoryId

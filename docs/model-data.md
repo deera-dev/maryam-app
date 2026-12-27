@@ -273,6 +273,8 @@ Dibaca dan ditulis hanya oleh owner, dan admin atau keuangan dengan izin `view_s
 | `settle_delivery_difference` (sudah dibuat) | delivery_note_items, stock_movements di asal kalau barangnya kembali ke stok pengirim |
 | `void_delivery` (sudah dibuat) | delivery_notes ditandai batal, baris balik di stock_movements |
 | `record_past_model` (sudah dibuat) | product_models tanpa potongan |
+| `correct_purchase` (sudah dibuat) | Lot, supplier, jatuh tempo, catatan, dan total di purchases, selisihnya di cash_movements atau payables |
+| `correct_opening_payable` (sudah dibuat) | Nomor, jumlah, dan jatuh tempo utang lama di payables |
 | `void_purchase` (sudah dibuat) | purchases dan payables ditandai batal, baris balik di cash_movements |
 | `void_transaction` **[Saran]** | baris balik di semua buku mutasi terkait, audit_log |
 

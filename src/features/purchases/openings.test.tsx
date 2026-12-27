@@ -14,6 +14,7 @@ const line = (id: string, detail: string, changes: Record<string, unknown> = {})
   detail,
   unit: 'yard',
   quantity: 20,
+  used: 0,
   unit_price: null,
   total_price: null,
   is_unpriced: true,
@@ -25,6 +26,7 @@ const opening = {
   id: 'sa-1',
   kind: 'fabric',
   document_number: 'SA-2612-0001',
+  supplier_id: null,
   supplier_name: null,
   purchased_on: '2026-12-20',
   payment: 'opening',
@@ -39,6 +41,7 @@ const opening = {
   void_reason: null,
   can_void: true,
   can_price: true,
+  can_correct: true,
   own_void_until: null,
   lines: [
     line('1', '1 Hitam'),
@@ -68,6 +71,7 @@ function open(path: string, { role = 'fabric_warehouse', changes = {} }: Setup =
       purchase_id === 'sa-1' ? [{ ...opening, ...changes }] : [],
     ],
     'POST /rest/v1/rpc/save_opening_prices': () => [null, 204],
+    'POST /rest/v1/rpc/correct_purchase': () => [null, 204],
     'POST /rest/v1/rpc/void_purchase': () => [null, 204],
     'POST /rest/v1/rpc/list_opening_materials': () => [
       [row, { ...row, id: 'sa-2', names: 'Voal', unpriced: 0, voided_at: '2026-12-21' }],
@@ -139,6 +143,24 @@ it('fills the prices found later, one price for the colors below it', async () =
 it('keeps the prices away from someone who may not fill them', async () => {
   open('/purchases/sa-1/prices', { role: 'cutting', changes: { can_price: false } })
   expect(await screen.findByText(/^Belum ada izin/)).toBeVisible()
+})
+
+it('corrects an opening, leaving a price that is still unknown', async () => {
+  const { server, user } = open('/purchases/sa-1')
+  await user.click(await screen.findByRole('link', { name: 'Betulkan stok awal' }))
+  const black = within(await screen.findByRole('group', { name: /1 Hitam/ }))
+  expect(screen.queryByLabelText('Supplier')).not.toBeInTheDocument()
+  await user.clear(black.getByLabelText('Jumlah (yard)'))
+  await user.type(black.getByLabelText('Jumlah (yard)'), '12,5')
+  await user.type(screen.getByLabelText('Alasan'), 'Salah hitung')
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  await waitFor(() =>
+    expect(server.lastBody('correct_purchase')).toMatchObject({
+      purchase_id: 'sa-1',
+      lines: [{ lot_id: '1', quantity: 12.5, unit_price: null, total_price: null }],
+      reason: 'Salah hitung',
+    }),
+  )
 })
 
 it('says so when an opening does not exist', async () => {

@@ -36,6 +36,25 @@ export async function getOldDebt(client: AppClient, debtId: string) {
 
 export type OldDebtDetail = NonNullable<Awaited<ReturnType<typeof getOldDebt>>>
 
+export type DebtCorrection = {
+  document_number: string
+  amount: number
+  due_date: string
+  reason: string
+}
+
+export async function correctOldDebt(
+  client: AppClient,
+  debtId: string,
+  correction: DebtCorrection,
+) {
+  const { error } = await client.rpc('correct_opening_payable', {
+    payable_id: debtId,
+    ...correction,
+  })
+  if (error) throw error
+}
+
 export async function voidOldDebt(client: AppClient, debtId: string, reason: string) {
   const { error } = await client.rpc('void_opening_payable', {
     payable_id: debtId,
