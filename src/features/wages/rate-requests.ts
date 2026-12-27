@@ -37,6 +37,28 @@ export async function saveRates(
   if (error) throw error
 }
 
+export type RateCorrection = {
+  easy: number
+  medium: number
+  hard: number
+  new_start: string
+  reason: string
+}
+
+export async function correctRates(
+  client: AppClient,
+  owner: RateOwner,
+  day: string,
+  correction: RateCorrection,
+) {
+  const { error } = await client.rpc('correct_wage_rates', {
+    ...owned(owner),
+    ...correction,
+    effective_from: day,
+  })
+  if (error) throw error
+}
+
 export async function cancelRates(client: AppClient, owner: RateOwner, day: string) {
   const { error } = await client.rpc('cancel_wage_rates', {
     ...owned(owner),

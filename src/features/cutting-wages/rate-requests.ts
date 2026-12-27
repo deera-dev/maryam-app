@@ -32,6 +32,20 @@ export async function saveRates(
   if (error) throw error
 }
 
+export async function correctRates(
+  client: AppClient,
+  brandId: string,
+  day: string,
+  correction: { new_start: string; rates: CuttingRate[]; reason: string },
+) {
+  const { error } = await client.rpc('correct_cutting_rates', {
+    brand_id: brandId,
+    effective_from: day,
+    ...correction,
+  })
+  if (error) throw error
+}
+
 export async function cancelRates(client: AppClient, brandId: string, day: string) {
   const { error } = await client.rpc('cancel_cutting_rates', {
     brand_id: brandId,

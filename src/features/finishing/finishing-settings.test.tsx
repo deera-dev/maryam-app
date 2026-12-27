@@ -48,8 +48,8 @@ it('archives a job', async () => {
 it('shows general and special wages, and cancels one that has not started', async () => {
   const { server, user } = openFinishing('/settings/finishing-rates', 'admin')
   expect(await namesShown('Daftar upah')).toEqual([
-    'SetrikaSemua model · Mulai 1 Des 2026Rp 500',
-    'SetrikaW-002-WLF · Mulai 5 Jan 2030 · Belum berlakuRp 750Batalkan',
+    'SetrikaSemua model · Mulai 1 Des 2026Rp 500Betulkan',
+    'SetrikaW-002-WLF · Mulai 5 Jan 2030 · Belum berlakuRp 750BetulkanBatalkan',
   ])
   await user.click(screen.getByRole('button', { name: 'Batalkan' }))
   await waitFor(() =>
@@ -58,6 +58,50 @@ it('shows general and special wages, and cancels one that has not started', asyn
     }),
   )
   await waitFor(async () => expect(await namesShown('Daftar upah')).toHaveLength(1))
+})
+
+it('corrects a wage that was typed wrong, with the reason', async () => {
+  const { server, user } = openFinishing('/settings/finishing-rates', 'admin')
+  const [general, special] = await screen.findAllByRole('button', { name: 'Betulkan' })
+  if (!general || !special) throw new Error('Two wages are listed')
+  await user.click(general)
+  await user.clear(await screen.findByLabelText('Setrika, Semua model'))
+  await user.type(screen.getByLabelText('Alasan'), 'Salah ketik')
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  expect(await screen.findByText(/Isi upahnya/)).toBeVisible()
+  await user.type(screen.getByLabelText('Setrika, Semua model'), '600')
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  await waitFor(() =>
+    expect(server.lastBody('correct_finishing_rate')).toEqual({
+      finishing_rate_id: 'base',
+      amount: 600,
+      new_start: '2026-12-01',
+      reason: 'Salah ketik',
+    }),
+  )
+  expect(await screen.findByText('Dibetulkan')).toBeVisible()
+
+  await user.click(special)
+  await user.clear(await screen.findByLabelText('Setrika, W-002-WLF'))
+  await user.type(screen.getByLabelText('Alasan'), 'Tidak ada upah khusus')
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  await waitFor(() =>
+    expect(server.lastBody('correct_finishing_rate')).toMatchObject({
+      finishing_rate_id: 'special',
+      amount: null,
+    }),
+  )
+})
+
+it('shows earlier wages when asked', async () => {
+  const { server, user } = openFinishing('/settings/finishing-rates', 'admin')
+  await screen.findAllByRole('button', { name: 'Betulkan' })
+  expect(server.lastBody('list_finishing_rates')).toMatchObject({ with_past: false })
+  await user.click(screen.getByRole('button', { name: /^Filter/ }))
+  await user.click(await screen.findByLabelText('Tampilkan juga yang lama'))
+  await waitFor(() =>
+    expect(server.lastBody('list_finishing_rates')).toMatchObject({ with_past: true }),
+  )
 })
 
 it('changes the general wages', async () => {

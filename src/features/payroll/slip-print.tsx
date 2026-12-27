@@ -9,7 +9,12 @@ import type { LevelRow } from './week-recap'
 const texts = messages.payrollPrint
 const mostExtras = 7
 const mostCuts = 9
-const taken = new Set(['deduction', 'defect', 'cutting_deduction'])
+const taken = new Set([
+  'deduction',
+  'defect',
+  'cutting_deduction',
+  'wage_correction_deduction',
+])
 
 type SlipPrintProps = {
   line: PayLine

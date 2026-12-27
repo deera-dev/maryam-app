@@ -39,6 +39,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Tukang potong | `cutter` | Orang yang memotong kain, bukan akun staf |
 | Gelaran | `spreads` | Berapa kali kain digelar untuk satu potongan, menentukan tarif potong |
 | Tarif potong | `cutting_rate` | Upah per pcs untuk satu jumlah gelaran, berlaku mulai satu tanggal |
+| Koreksi upah | `wage_correction` | Selisih upah yang sudah dikunci di nota dengan upah yang benar, masuk nota berikutnya |
 | Upah potong | `cutting_wage` | Tarif potong × semua hasil potong satu kode |
 | Inisial | `cutter.initials` | 1 atau 2 huruf di depan kode model, unik per brand |
 | Kartu WO | `work_order` | Perintah potong yang dicetak sebelum kainnya dipotong. Kodenya sama dengan kode model hasilnya |

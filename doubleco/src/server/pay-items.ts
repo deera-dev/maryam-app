@@ -56,7 +56,19 @@ export type AdditionKind = keyof typeof additionNames
 export const additionReason = (kind: AdditionKind, notes: string | null) =>
   [additionNames[kind], notes].filter(Boolean).join(': ').slice(0, 200)
 
+export const additionKinds = new Set<PayItem['kind']>(['addition', 'wage_correction'])
+export const deductionKinds = new Set<PayItem['kind']>([
+  'defect',
+  'deduction',
+  'cutting_deduction',
+  'wage_correction_deduction',
+])
+
 export function readAddition(item: PayItem) {
+  if (item.kind === 'wage_correction') {
+    const notes = `Koreksi upah ${item.title}`
+    return { id: item.id, kind: 'other' as const, amount: item.amount, notes }
+  }
   const title = item.title ?? ''
   const kinds = Object.keys(additionNames) as AdditionKind[]
   const kind = kinds.find(

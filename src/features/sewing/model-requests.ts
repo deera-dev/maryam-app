@@ -60,13 +60,14 @@ export async function issueCards(
 export async function saveModelWage(
   client: AppClient,
   modelId: string,
-  values: { level: WageLevel; own_wage: number | null },
+  values: { level: WageLevel; own_wage: number | null; corrects_paid: boolean },
   draft: DraftKey,
 ) {
   const { error } = await client.rpc('save_model_wage', {
     product_model_id: modelId,
     level: values.level,
     own_wage: values.own_wage as number,
+    corrects_paid: values.corrects_paid,
     ...draft,
   })
   if (error) throw error

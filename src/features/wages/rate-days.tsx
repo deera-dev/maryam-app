@@ -11,6 +11,7 @@ import { refreshRecords } from '@/shared/records/refresh-records'
 import { RetryMessage } from '@/shared/retry-message'
 import { Button } from '@/shared/ui/button'
 import { StatusBadge } from '@/shared/ui/status-badge'
+import { CorrectRates } from './correct-rates'
 import { rateFileRows } from './rate-file'
 import { cancelRates, listRates, type RateOwner, ratesKey } from './rate-requests'
 import { wageLevels } from './rates-form'
@@ -74,16 +75,20 @@ export function RateDays({ owner }: { owner: RateOwner }) {
                 </div>
               ))}
             </dl>
-            {rate.status === 'upcoming' ? (
-              <Button
-                variant="outline"
-                className="self-start text-destructive"
-                pending={cancel.isPending}
-                onClick={() => cancel.mutate(rate.effective_from)}
-              >
-                {texts.cancel}
-              </Button>
-            ) : null}
+            <div className="flex flex-wrap gap-2">
+              <CorrectRates owner={owner} rate={rate} />
+              {rate.status === 'upcoming' ? (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="text-destructive"
+                  pending={cancel.isPending}
+                  onClick={() => cancel.mutate(rate.effective_from)}
+                >
+                  {texts.cancel}
+                </Button>
+              ) : null}
+            </div>
           </li>
         ))}
       </ul>

@@ -6,8 +6,8 @@ import { namesShown } from '../../../tests/fake-masters'
 it('lists the rates of every day, and cancels what has not started', async () => {
   const { server, user } = openCuttingWages('/settings/cutting-rates')
   expect(await namesShown('Daftar upah')).toEqual([
-    'Mulai 30 Des 2026Belum berlaku2x gelaranRp 4.500Batalkan',
-    'Mulai 1 Des 2026Berlaku2x gelaranRp 4.0003x gelaranRp 5.000',
+    'Mulai 30 Des 2026Belum berlaku2x gelaranRp 4.500BetulkanBatalkan',
+    'Mulai 1 Des 2026Berlaku2x gelaranRp 4.0003x gelaranRp 5.000Betulkan',
   ])
   await user.click(screen.getByRole('button', { name: 'Batalkan' }))
   await waitFor(() =>
@@ -31,6 +31,30 @@ it('sets a rate for every number of spreads', async () => {
       rates: [
         { spreads: 3, amount: 5000 },
         { spreads: 6, amount: 8000 },
+      ],
+    }),
+  )
+})
+
+it('corrects a rate that was typed wrong, with the reason', async () => {
+  const { server, user } = openCuttingWages('/settings/cutting-rates')
+  const buttons = await screen.findAllByRole('button', { name: 'Betulkan' })
+  await user.click(buttons[1] as HTMLElement)
+  const rate = await screen.findByLabelText('2x gelaran')
+  await user.clear(rate)
+  await user.type(rate, '4200')
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  expect(await screen.findByText('Isi alasannya dulu.')).toBeVisible()
+  await user.type(screen.getByLabelText('Alasan'), 'Salah ketik')
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+  await waitFor(() =>
+    expect(server.lastBody('correct_cutting_rates')).toMatchObject({
+      effective_from: '2026-12-01',
+      new_start: '2026-12-01',
+      reason: 'Salah ketik',
+      rates: [
+        { spreads: 2, amount: 4200 },
+        { spreads: 3, amount: 5000 },
       ],
     }),
   )

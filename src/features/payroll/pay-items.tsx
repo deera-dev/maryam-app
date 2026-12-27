@@ -10,7 +10,12 @@ import type { PayItem, PayItemKind } from './payroll-requests'
 import { type PayItemsOf, usePayItems } from './use-pay-items'
 
 const texts = messages.payroll
-const taken = new Set<PayItemKind>(['deduction', 'defect', 'cutting_deduction'])
+const taken = new Set<PayItemKind>([
+  'deduction',
+  'defect',
+  'cutting_deduction',
+  'wage_correction_deduction',
+])
 
 function describeNote({ kind, model_code, detail }: PayItem) {
   if (model_code) return null

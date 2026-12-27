@@ -26,6 +26,7 @@ const wageRules = z.object({
     .string()
     .refine((typed) => Number(typed) <= highest, messages.wageRate.checkAmount)
     .transform((typed) => (typed === '' ? null : Number(typed))),
+  corrects_paid: z.string().transform(Boolean),
 })
 
 export function ModelWageForm({ model }: { model: ModelToSew }) {
@@ -37,18 +38,23 @@ export function ModelWageForm({ model }: { model: ModelToSew }) {
     <DraftForm
       target={{ brandId: brand.id, formName: 'model_wage', recordId: model.id }}
       rules={wageRules}
-      labels={{ level: messages.wageRate.level, own_wage: texts.own }}
+      labels={{
+        level: messages.wageRate.level,
+        own_wage: texts.own,
+        corrects_paid: texts.correctsPaid,
+      }}
       load={async () => {
         const latest = (await getModelToSew(client, model.id)) ?? model
         return {
           level: latest.wage_level ?? '',
           own_wage: String(latest.own_wage ?? ''),
+          corrects_paid: '',
         }
       }}
       save={(values, draft) => saveModelWage(client, model.id, values, draft)}
       onSaved={() => refreshRecords(queryClient)}
     >
-      {({ control, register, formState: { errors } }) => (
+      {({ control, register, watch, setValue, formState: { errors } }) => (
         <>
           <SelectField
             label={messages.wageRate.level}
@@ -68,6 +74,22 @@ export function ModelWageForm({ model }: { model: ModelToSew }) {
               />
             )}
           />
+          <label className="flex min-h-13 cursor-pointer items-center justify-between gap-4">
+            <span className="flex min-w-0 flex-col">
+              <span className="font-semibold">{texts.correctsPaid}</span>
+              <span className="text-muted-foreground">{texts.correctsPaidHint}</span>
+            </span>
+            <input
+              type="checkbox"
+              className="toggle outline-none focus-visible:ring-[3px] focus-visible:ring-primary/50"
+              checked={watch('corrects_paid') !== ''}
+              onChange={({ target }) =>
+                setValue('corrects_paid', target.checked ? 'yes' : '', {
+                  shouldDirty: true,
+                })
+              }
+            />
+          </label>
         </>
       )}
     </DraftForm>

@@ -26,18 +26,20 @@ export function writeAmounts(rates: CuttingRate[]) {
 
 export const canAddSpread = (amounts: string[]) => amounts.length < mostSpreads
 
-export const rateRules = z.object({
-  rates: z
-    .string()
-    .transform((content) =>
-      readAmounts(content).flatMap((typed, place) =>
-        typed ? [{ spreads: place + 1, amount: Number(typed) }] : [],
-      ),
-    )
-    .refine((rates) => rates.length > 0, texts.checkRates)
-    .refine(
-      (rates) => rates.every(({ amount }) => amount > 0 && amount <= highest),
-      messages.wageRate.checkAmount,
+export const typedRatesRule = z
+  .string()
+  .transform((content) =>
+    readAmounts(content).flatMap((typed, place) =>
+      typed ? [{ spreads: place + 1, amount: Number(typed) }] : [],
     ),
+  )
+  .refine((rates) => rates.length > 0, texts.checkRates)
+  .refine(
+    (rates) => rates.every(({ amount }) => amount > 0 && amount <= highest),
+    messages.wageRate.checkAmount,
+  )
+
+export const rateRules = z.object({
+  rates: typedRatesRule,
   effective_from: z.string().min(1, messages.wageRate.checkDay),
 })
