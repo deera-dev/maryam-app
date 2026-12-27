@@ -55,6 +55,13 @@ export function PurchaseContent({ purchase }: { purchase: Purchase }) {
       <Button asChild className="self-start">
         <Link to={next.to}>{next.label}</Link>
       </Button>
+      {purchase.can_correct ? (
+        <Button asChild variant="outline" className="self-start">
+          <Link to="/purchases/$purchaseId/correct" params={{ purchaseId: purchase.id }}>
+            {messages.purchaseCorrection.open.bought}
+          </Link>
+        </Button>
+      ) : null}
       {purchase.can_void ? (
         <VoidRecord
           name="void-purchase"

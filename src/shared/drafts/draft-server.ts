@@ -71,6 +71,7 @@ export type FormName =
   | 'supply_opening'
   | 'fabric_opening_prices'
   | 'supply_opening_prices'
+  | 'purchase_correction'
   | 'opening_balances'
   | 'sale'
   | 'sales_return'

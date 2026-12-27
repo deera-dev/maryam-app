@@ -114,6 +114,7 @@ export function openDebts(path: string, role: StaffRole = 'finance') {
       oldVoid = reason
       return [null, 204]
     },
+    'POST /rest/v1/rpc/correct_opening_payable': () => [null, 204],
     'POST /rest/v1/rpc/record_payable_payment': ({ items }: { items: Item[] }) => {
       paid.push(...items)
       return ['bt-1']

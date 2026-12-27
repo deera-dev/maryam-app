@@ -8,6 +8,7 @@ const kept = {
   id: 'bl-1',
   kind: 'fabric',
   document_number: 'BL-2612-0001',
+  supplier_id: 'cotton' as string | null,
   supplier_name: 'Toko Kain',
   purchased_on: '2026-12-20',
   payment: 'cash',
@@ -21,6 +22,7 @@ const kept = {
   voided_by_name: null as string | null,
   void_reason: null as string | null,
   can_void: true,
+  can_correct: true,
   own_void_until: '2026-12-25T07:35:00Z' as string | null,
 }
 
@@ -38,6 +40,7 @@ function open(
     detail: '1 Hitam',
     unit: purchase.kind === 'supply' ? 'roll' : 'yard',
     quantity: 20,
+    used: 8,
     unit_price: purchase.total_price === null ? null : 20_000,
     is_unpriced: false,
   }

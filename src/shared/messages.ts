@@ -1128,6 +1128,9 @@ export const messages = {
     count: '{amount} nota',
     owedAtFirst: 'Sisa waktu dicatat',
     about: 'Utang dari sebelum aplikasi ini dipakai.',
+    correct: 'Betulkan utang lama',
+    correctBody: 'Buat angka atau tanggal yang salah ketik. Kas tidak berubah.',
+    checkNumber: 'Isi nomor notanya.',
     void: 'Batalkan utang lama',
     voidBody: 'Notanya hilang dari tempo supplier. Kas tidak berubah.',
     added: 'Utang lama dicatat',
@@ -1257,6 +1260,20 @@ export const messages = {
     lotAdded: 'Barang masuk',
     lotRemoved: 'Barang masuk dihapus',
     lotCode: 'Kode',
+  },
+  purchaseCorrection: {
+    open: { bought: 'Betulkan pembelian', opening: 'Betulkan stok awal' },
+    title: 'Betulkan yang salah catat',
+    body: 'Buat angka yang salah ketik. Kas atau temponya ikut menyesuaikan, begitu juga HPP yang memakainya. Isi 0 kalau barangnya tidak pernah datang.',
+    openingBody:
+      'Buat angka yang salah ketik. HPP yang memakainya ikut menyesuaikan. Isi 0 kalau barangnya ternyata tidak ada.',
+    used: 'Sudah dipakai {quantity}',
+    belowUsed: 'Jumlahnya tidak boleh di bawah yang sudah dipakai.',
+    keepOne: 'Sisakan minimal satu barang. Kalau semuanya salah, batalkan pembeliannya.',
+    belowPaid:
+      'Totalnya jadi lebih kecil dari yang sudah dibayar. Batalkan pembayarannya dulu.',
+    paidSupplier:
+      'Suppliernya tidak bisa diganti karena temponya sudah dibayar sebagian. Batalkan pembayarannya dulu.',
   },
   openingMaterial: {
     fabricTitle: 'Stok awal bahan',
@@ -4012,6 +4029,7 @@ export const messages = {
       supply_opening: 'Stok awal alat',
       fabric_opening_prices: 'Harga stok awal bahan',
       supply_opening_prices: 'Harga stok awal alat',
+      purchase_correction: 'Betulkan pembelian',
       opening_balances: 'Saldo awal',
       daily_summary: 'Ringkasan harian',
       problem_report: 'Laporan masalah',

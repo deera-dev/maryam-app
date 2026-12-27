@@ -67,7 +67,7 @@ test('an admin adds a fabric with two colors', async ({ page }, testInfo) => {
   await expectToFit(page, testInfo, 'fabric-history')
 })
 
-test('an admin receives a fabric, then voids the purchase', async ({
+test('an admin receives a fabric, corrects it, then voids the purchase', async ({
   page,
 }, testInfo) => {
   const subdomain = addBrand()
@@ -95,9 +95,24 @@ test('an admin receives a fabric, then voids the purchase', async ({
   await expect(page.getByRole('heading', { name: /^BL-/ })).toBeVisible()
   await expect(page.getByText('Tunai dari Rekening contoh')).toBeVisible()
   await expectToFit(page, testInfo, 'purchase')
+  await page.getByRole('link', { name: 'Betulkan pembelian' }).click()
+  const black = page.getByRole('group', { name: /Hitam/ })
+  await black.getByLabel('Harga per yard').fill('21000')
+  await page.getByRole('group', { name: /Putih/ }).getByLabel('Jumlah (yard)').fill('0')
+  await page.getByLabel('Alasan').fill('Yang putih tidak datang')
+  await expect(page.getByText('Rp 420.000')).toBeVisible()
+  await expectToFit(page, testInfo, 'purchase-correct')
+  await page.getByRole('button', { name: 'Simpan' }).click()
+  await expect(page.getByText('Rp 420.000').first()).toBeVisible()
+  await expect(
+    page.getByRole('list', { name: 'Isi pembelian' }).getByRole('listitem'),
+  ).toHaveCount(1)
+  await page.getByRole('tab', { name: 'Riwayat' }).click()
+  await expect(page.getByText(/Yang putih tidak datang/).first()).toBeVisible()
+  await expectToFit(page, testInfo, 'purchase-correct-history')
   await page.goto('/fabrics/lots')
   const lots = page.getByRole('table', { name: 'Bahan masuk' }).locator('tbody tr')
-  await expect(lots).toHaveCount(2)
+  await expect(lots).toHaveCount(1)
   await expectToFit(page, testInfo, 'fabric-lots')
   await page.getByRole('button', { name: 'Filter' }).click()
   await expect(page.getByLabel('Dari tanggal')).toBeVisible()

@@ -7068,6 +7068,29 @@ export type Database = {
         }
         Returns: undefined
       }
+      correct_opening_payable: {
+        Args: {
+          amount: number
+          document_number: string
+          due_date: string
+          payable_id: string
+          reason: string
+        }
+        Returns: undefined
+      }
+      correct_purchase: {
+        Args: {
+          draft_id?: string
+          due_date?: string
+          editing_key?: string
+          lines: Json
+          note?: string
+          purchase_id: string
+          reason: string
+          supplier_id?: string
+        }
+        Returns: undefined
+      }
       correct_sewing_card: {
         Args: { colors: Json; reason: string; sewing_card_id: string }
         Returns: undefined
@@ -7711,6 +7734,7 @@ export type Database = {
       get_purchase: {
         Args: { purchase_id: string }
         Returns: {
+          can_correct: boolean
           can_price: boolean
           can_void: boolean
           cash_account_name: string
@@ -7725,6 +7749,7 @@ export type Database = {
           own_void_until: string
           payment: Database['public']['Enums']['purchase_payment']
           purchased_on: string
+          supplier_id: string
           supplier_name: string
           total_price: number
           void_reason: string

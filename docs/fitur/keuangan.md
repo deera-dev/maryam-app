@@ -43,5 +43,5 @@ Buku kas (26 Des 2026), kode di `src/features/finance/`, alasannya di `docs/kepu
 | Tempo supplier | `/finance/debts` | Nota yang belum lunas, jatuh tempo terdekat dulu; tiap baris punya tombol Bayar |
 | Bayar tempo | `/finance/debts/pay` | Satu pembayaran untuk satu atau beberapa nota dari supplier yang sama |
 | Catat utang lama | `/finance/debts/opening` | Nota yang belum lunas sebelum aplikasi dipakai, banyak sekaligus |
-| Satu utang lama | `/finance/debts/$debtId` | Sisa, pembayaran, riwayat, dan Batalkan |
+| Satu utang lama | `/finance/debts/$debtId` | Sisa, pembayaran, riwayat, Betulkan, dan Batalkan |
 | Satu pembayaran | `/finance/debts/payments/$paymentId` | Nota yang dibayar, dan Batalkan |

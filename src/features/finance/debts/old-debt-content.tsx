@@ -4,6 +4,7 @@ import { formatDay, formatRupiah } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { RecordStamps } from '@/shared/records/record-stamps'
 import { VoidRecord } from '@/shared/records/void-record'
+import { CorrectOldDebt } from './correct-old-debt'
 import { type OldDebtDetail, voidOldDebt } from './old-debt-requests'
 
 const texts = messages.openingDebt
@@ -28,6 +29,7 @@ export function OldDebtContent({ debt }: { debt: OldDebtDetail }) {
           </div>
         ))}
       </dl>
+      {debt.can_void ? <CorrectOldDebt debt={debt} /> : null}
       <RecordStamps record={debt} />
       {debt.can_void ? (
         <VoidRecord

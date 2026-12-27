@@ -31,6 +31,7 @@ Aturan:
 - Jumlah per yard boleh diisi dalam cm, m, atau yard. Disimpan dalam yard, `numeric(12,2)`. 1 yard = 91,44 cm.
 - Sisa lot tidak boleh minus.
 - Harga satu pembelian hanya terlihat oleh yang mencatat, keuangan, owner, dan yang punya izin lihat modal (keputusan Denny, 25 Des 2026).
+- Salah ketik jumlah, harga, supplier, jatuh tempo, atau catatan: **Betulkan pembelian** dengan alasan, juga saat bahannya sudah dipakai. Kas, tempo, dan HPP ikut menyesuaikan. Yang boleh sama dengan yang boleh membatalkan. Rinciannya di `docs/keputusan/2026-12-27-betulkan-tarif-dan-biaya.md`.
 - Catatan sendiri bisa dibatalkan 15 menit sejak disimpan **[Default]**. Setelah itu butuh izin batalkan transaksi. Alasan wajib diisi.
 
 Rinciannya di `docs/keputusan/2026-12-25-bahan-dan-pembelian.md`.

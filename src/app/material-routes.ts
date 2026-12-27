@@ -135,4 +135,12 @@ export const materialRoutes = [
       'OpeningPricesPage',
     ),
   }),
+  createRoute({
+    getParentRoute: () => shellRoute,
+    path: '/purchases/$purchaseId/correct',
+    component: lazyPage(
+      () => import('@/features/purchases/correct-purchase-page'),
+      'CorrectPurchasePage',
+    ),
+  }),
 ] as const
