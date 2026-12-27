@@ -78,7 +78,7 @@ const reachedElsewhere = [
   /^\/(search|menu|history|models|stock|sign-in|sign-up|forgot-password)?$/,
   /^\/settings\/.+\/(new|order)$/,
   /^\/stock\/(counts\/models|past-models)\/new$/,
-  /^\/print\/sewing-cards$/,
+  /^\/print\/(sewing-cards|guide)$/,
   /^\/(deliveries|finishing\/batches)\/waiting$/,
 ]
 

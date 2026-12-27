@@ -42,7 +42,7 @@ test('a buyer brings one piece back, and the drawer is closed after that', async
   await expectToFit(page, testInfo, 'returns')
 
   await page.goto('/')
-  await page.getByRole('link', { name: 'Tutup kas' }).click()
+  await page.getByRole('link', { name: 'Tutup kas', exact: true }).click()
   await page.getByLabel('Uang di laci sekarang').fill('240000')
   await expect(page.getByText(/^Kurang Rp.10.000$/)).toBeVisible()
   await page.getByLabel('Catatan selisih').fill('Salah kembalian')

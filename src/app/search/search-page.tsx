@@ -9,6 +9,7 @@ import { SearchField } from '@/shared/list/search-field'
 import { readListSearch } from '@/shared/list/use-list-choices'
 import { messages } from '@/shared/messages'
 import { ScreenHeader } from '@/shared/screen-header'
+import { useGuideBook } from '../guide/use-guide-book'
 import { homeShortcuts } from '../navigation/shortcuts'
 import { FeatureGroup } from './feature-group'
 import { openFeatures } from './features'
@@ -57,6 +58,8 @@ export function SearchPage() {
   const { area, wantFirst } = useFirstResult(q, !records.isFetching)
   const open = openFeatures(brand, isDeveloper)
   const features = findFeatures(open, q)
+  const book = useGuideBook()
+  const guides = book?.guidesAbout(brand, q) ?? []
   const shortcuts = homeShortcuts(brand).flatMap(
     (page) => open.find(({ id }) => id === page) ?? [],
   )
@@ -85,10 +88,11 @@ export function SearchPage() {
           className={cn('flex flex-col gap-5', records.isPlaceholderData && 'opacity-60')}
         >
           <FeatureGroup key={q} title={texts.features} features={features} isShort />
+          {book ? <book.GuideGroup title={messages.guide.title} guides={guides} /> : null}
           <FoundRecords
             records={records}
             search={search}
-            isAlone={features.length === 0}
+            isAlone={features.length + guides.length === 0}
           />
         </div>
       )}

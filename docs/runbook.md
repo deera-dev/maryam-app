@@ -162,3 +162,10 @@ Tes pertama:
 
 Kalau printernya tidak muncul di **Pilih printer**: tutup daftarnya, lalu tekan **Cari di sekitar**. Kalau tetap tidak ada, matikan dan nyalakan lagi, dekatkan, dan pastikan tidak sedang tersambung ke HP lain.
 Kalau aplikasinya bilang alatnya bukan printer yang dikenal, catat merek dan modelnya, lalu minta developer menambah kode layanannya di `src/shared/print/bluetooth-writer.ts`.
+
+## Mengambil ulang gambar panduan
+Dipakai kalau tampilan layar berubah atau ada tugas baru di `src/app/guide/topics/`. Semuanya di komputer sendiri dengan data karangan. Jangan ambil dari maryam-dev, karena isinya nama asli dan repo ini publik.
+
+1. `pnpm db:start`, dan `pnpm db:reset` kalau migrasinya baru.
+2. `pnpm guide:pictures`. Sekitar dua menit: datanya dibuat dari `tests/guide-pictures/story-*.sql`, lalu tiap layar dibuka dan difoto. Satu tugas saja: `pnpm guide:pictures -g sell`. Browser lain dipakai lewat `CHROMIUM_PATH`.
+3. Lihat gambarnya di `src/app/guide/pictures/`. Yang gagal berarti tombolnya pindah atau ganti nama: betulkan di `tests/guide-pictures/shots/` dan teksnya di `topics/`.

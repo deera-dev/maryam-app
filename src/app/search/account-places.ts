@@ -10,6 +10,7 @@ type Place = Partial<Pick<Feature, 'to' | 'overlay' | 'about' | 'roles'>> & {
 }
 
 const places: Place[] = [
+  { id: 'guide', to: '/guide', name: messages.guide.title, about: messages.guide.about },
   { id: 'notifications', to: '/notifications', name: messages.notification.title },
   {
     id: 'dailyReport',
