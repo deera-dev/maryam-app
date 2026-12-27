@@ -3677,9 +3677,11 @@ export const messages = {
     pictureNote: 'Nama dan angka di gambar cuma contoh.',
     print: 'Cetak panduan',
     printOne: 'Cetak',
-    paper: 'Kertas A4 tegak, empat tugas per lembar.',
+    paper: 'Kertas A4 tegak: daftar isi, lalu empat tugas per halaman.',
+    paperOne: 'Kertas A4 tegak.',
     sheetTitle: 'Panduan {role}',
-    page: 'Lembar {page} dari {pages}',
+    contents: 'Daftar isi',
+    page: 'Halaman {page} dari {pages}',
     nothing: 'Belum ada di panduan',
     nothingHint:
       'Coba kata yang lebih pendek. Kalau tetap tidak ada, kirim pertanyaannya lewat Laporkan masalah di Akun.',
