@@ -22,9 +22,12 @@ export const orderRules = z
       .refine((day) => day !== '' && day <= today(), messages.error.dayToCome),
     goods: z
       .string()
-      .refine((goods) => amountsIn(goods).length > 0, messages.openingStock.checkPieces)
       .refine(
-        (goods) => amountsIn(goods).every((amount) => amount > 0),
+        (goods) => amountsIn(goods).some((amount) => amount !== 0),
+        messages.openingStock.checkPieces,
+      )
+      .refine(
+        (goods) => amountsIn(goods).every((amount) => amount >= 0),
         messages.cutting.checkPieces,
       ),
     discount: money,
