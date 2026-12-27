@@ -103,9 +103,10 @@ select tests.sign_in_as('owner');
 select is(tests.cloth(), '340000 40000 420000 f', 'lining taken from stock takes the place of what was typed');
 select is(
   (
-    select string_agg(concat_ws(' ', used ->> 'name', used ->> 'quantity', used ->> 'is_lining'), ', ')
+    select string_agg(concat_ws(' ', used ->> 'name', used ->> 'color', used ->> 'quantity', used ->> 'is_lining'), ', ')
     from public.get_product_costs(tests.id('model', 'one')), jsonb_array_elements(records -> 'fabric') as used
-  ), 'Wolfis 12.00 false, Lining 10.00 true', 'and is shown after the main fabric'
+  ), 'Wolfis Black 6.00 false, Wolfis White 6.00 false, Lining Black 10.00 true',
+  'and is shown after the main fabric, which has a line per color'
 );
 select is(tests.found() -> 'recorded', '["fabric", "lining", "sewing"]', 'the table knows that too');
 select is(

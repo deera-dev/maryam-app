@@ -2,7 +2,7 @@ begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
 \ir fixtures/finishing.psql
-select plan(32);
+select plan(33);
 
 insert into public.supply_types (id, brand_id, name) values
   (tests.id('supply_type', 'button'), tests.id('brand', 'a'), 'Button'),
@@ -86,8 +86,12 @@ select results_eq(
   $$ values (100000::bigint, 'Pearl', '60000', '[{"rate": 2000, "quantity": 20}]'::jsonb) $$, 'the records say what was used'
 );
 select is(
-  (select records -> 'fabric' -> 0 ->> 'total' from public.get_product_costs(tests.id('model', 'one'))), '240000',
+  (select records -> 'fabric' -> 0 ->> 'total' from public.get_product_costs(tests.id('model', 'one'))), '120000',
   'and which fabric'
+);
+select is(
+  (select string_agg(used ->> 'color', ' ') from public.get_product_costs(tests.id('model', 'one')), jsonb_array_elements(records -> 'fabric') as used),
+  'Black White', 'with a line per color'
 );
 
 select tests.sign_in_as('finisher');

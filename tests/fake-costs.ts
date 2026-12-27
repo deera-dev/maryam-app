@@ -46,6 +46,7 @@ export const sampleCosts: ProductCosts = {
         unit_price: 20_000,
         total: 290_000,
         is_lining: false,
+        color: 'Hitam',
       },
     ],
     supply: [{ name: 'Kancing', unit: 'piece', quantity: 60, total: 480_000 }],

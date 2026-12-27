@@ -66,6 +66,7 @@ const mainFabric = z.object({
 const cutFabrics = z.array(
   z.object({
     ...used,
+    color: z.string(),
     unit: z.enum(['yard', 'panel']),
     unit_price: z.number().nullable(),
     is_lining: z.boolean(),
