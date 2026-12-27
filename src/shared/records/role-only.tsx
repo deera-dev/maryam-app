@@ -14,7 +14,7 @@ export function RoleOnly({ title, roles = [], children }: RoleOnlyProps) {
   return <ScreenMessage title={title} body={messages.error.notAllowed} />
 }
 
-export type PageLink = Pick<LinkProps, 'to' | 'params'>
+export type PageLink = Pick<LinkProps, 'to' | 'params' | 'search'>
 
 export function BackLink({ children, ...page }: PageLink & { children: ReactNode }) {
   return (

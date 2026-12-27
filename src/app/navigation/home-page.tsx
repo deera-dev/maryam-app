@@ -1,8 +1,8 @@
 import { StageOverview } from '@/features/production/stage-overview'
 import { useCurrentStaff } from '@/shared/current-staff'
-import { Hint } from '@/shared/hints/hint'
 import { messages } from '@/shared/messages'
 import { ScreenHeader } from '@/shared/screen-header'
+import { FirstGuide } from '../guide/first-guide'
 import { useStayHome } from '../use-stay-home'
 import { KeyNumbers } from './key-numbers'
 import { MainShortcut, ShortcutTiles } from './shortcut-tile'
@@ -33,6 +33,7 @@ function StaffHome({ title }: { title: string }) {
           </nav>
         ) : null}
       </ScreenHeader>
+      <FirstGuide />
       <WaitingWork />
       <ShortcutTiles pages={others} />
     </div>
@@ -47,7 +48,7 @@ function OwnerHome({ title }: { title: string }) {
       <ScreenHeader title={title}>
         <p className="font-semibold text-lg">{texts.ownerQuestion}</p>
       </ScreenHeader>
-      <Hint name="ownerHome" />
+      <FirstGuide />
       <WaitingDecisions />
       <StageOverview />
       <KeyNumbers />

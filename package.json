@@ -22,6 +22,7 @@
     "test": "vitest run --coverage",
     "test:doubleco": "vitest run --config doubleco/vite.config.ts",
     "test:e2e": "playwright test",
+    "guide:pictures": "playwright test -c guide-pictures.config.ts",
     "test:db": "supabase test db",
     "test:api": "vitest run --config vitest.api.config.ts && vitest run --config doubleco/vitest.api.config.ts",
     "test:production": "supabase db reset --no-seed && vitest run --config vitest.production.config.ts",

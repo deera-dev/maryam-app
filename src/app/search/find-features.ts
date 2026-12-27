@@ -1,5 +1,11 @@
-import type { Feature } from './features'
 import { dropFillers, isTypoOf, splitWords } from './words'
+
+export type Findable = {
+  name: string
+  oldNames?: readonly string[] | undefined
+  about: string
+  words: string
+}
 
 type Fits = (typed: string, word: string) => boolean
 
@@ -24,7 +30,7 @@ function measureFields(texts: string[], typed: string[], fits: Fits) {
   return distance
 }
 
-function measure(feature: Feature, typed: string[], fits: Fits) {
+function measure(feature: Findable, typed: string[], fits: Fits) {
   const { name, oldNames = [], words, about } = feature
   const distances = [name, ...oldNames]
     .map((title) => measureFields([title, words, about], typed, fits))
@@ -32,7 +38,7 @@ function measure(feature: Feature, typed: string[], fits: Fits) {
   return distances.length > 0 ? Math.min(...distances) : null
 }
 
-function rank(features: Feature[], typed: string[], fits: Fits) {
+function rank<Row extends Findable>(features: Row[], typed: string[], fits: Fits) {
   return features
     .flatMap((feature) => {
       const distance = measure(feature, typed, fits)
@@ -42,7 +48,7 @@ function rank(features: Feature[], typed: string[], fits: Fits) {
     .map(({ feature }) => feature)
 }
 
-export function findFeatures(features: Feature[], text: string) {
+export function findFeatures<Row extends Findable>(features: Row[], text: string) {
   const typed = splitWords(dropFillers(text))
   if (typed.length === 0) return []
   const found = rank(features, typed, startsWord)
