@@ -1,4 +1,5 @@
 import { accountTopics } from './topics/account'
+import { costTopics } from './topics/costs'
 import { cuttingTopics } from './topics/cutting'
 import { deliveryTopics } from './topics/deliveries'
 import { finishingTopics } from './topics/finishing'
@@ -19,7 +20,7 @@ import { yearlyTopics } from './topics/yearly'
 export const guideSections = {
   store: storeTopics,
   deliveries: { ...deliveryTopics, ...orderTopics },
-  products: productTopics,
+  products: { ...productTopics, ...costTopics },
   materials: materialTopics,
   cutting: cuttingTopics,
   sewing: sewingTopics,

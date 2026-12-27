@@ -87,5 +87,5 @@ export function writeStandardCosts(lines: StandardCost[]) {
 }
 
 export const usualNames = writeRows(
-  texts.usual.map(({ name, quantity }) => ({ name, price: '', quantity })),
+  texts.usual.map((usual) => ({ price: '', quantity: '', ...usual })),
 )

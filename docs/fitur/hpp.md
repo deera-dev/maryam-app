@@ -15,7 +15,7 @@ Komponen modal per pcs per kode model:
 | Bahan | Cutting dan harga lot asal (4.4) |
 | Alat | Pemakaian alat per kode model (4.3) |
 | Upah jahit | Upah per pcs dari data penjahit dan kode model (4.6, 4.7) |
-| Puring dan bordir | Diisi per kode model di "Atur biaya model" (`product_model_costs`) |
+| Puring, bordir, dan biaya lain | Diketik per kode model di "Isi HPP" (`product_model_cost_items`) |
 | Finishing | Total upah borongan finishing kode model itu (4.8) |
 | Upah potong | Tarif per pcs menurut jumlah gelaran × hasil potong (4.7, `cutting_wages`) |
 | Biaya tetap | Gaji, listrik, dan sewa yang dibagi rata ke tiap pcs, dari Pengaturan (`fixed_costs`) |
@@ -40,7 +40,10 @@ Yang sudah jadi (26 Des 2026), penjelasannya di `docs/keputusan/2026-12-26-hpp-l
 - Halaman **HPP** di menu Produk: semua kode dengan tiap komponen, bisa jadi tabel dan diunduh.
 - **Biaya tetap** di Pengaturan, untuk owner: gaji, listrik, sewa, dan biaya toko, berlaku mulai tanggal tertentu.
 - Tab **HPP** di halaman produk: rincian per pcs sampai masuk toko, yang belum dicatat dengan tombol mengisinya, upah finishing per pekerjaan, barang rusak dan alasannya, dan tautan ke kartu jahit dan finishing.
-- **Atur biaya model**: puring dan bordir, per pcs atau total sekali potong, HPP yang sudah diketahui, serta tanda tidak pakai alat atau finishing. Banyak kode sekaligus lewat **Isi HPP banyak kode** (`docs/keputusan/2026-12-27-hpp-diisi-langsung.md`).
+- **Isi HPP**: semua bagian satu kode di satu halaman. Yang sudah dicatat terisi sendiri, sisanya diketik, totalnya langsung dihitung (`docs/keputusan/2026-12-27-isi-hpp-satu-halaman.md`).
+- **Harga dasar**: harga plastik, hangtag, label, dan lainnya yang masuk ke HPP semua kode (`standard_costs`).
+- Banyak kode sekaligus lewat **Isi HPP banyak kode**, atau **Salin ke kode lain** dari satu kode.
+- **HPP yang sudah diketahui** bisa diisi langsung (`docs/keputusan/2026-12-27-hpp-diisi-langsung.md`).
 
 Rugi reject per penjahit, penyebab, supplier kain, dan kode ada di menu Laporan. Untung penjualan sudah dihitung ulang sendiri waktu HPP jadi final, karena laporan laba selalu memakai HPP terbaru.
 

@@ -62,7 +62,7 @@ Daftar ini masih contoh dan **[Menunggu om]** untuk dikoreksi sesuai tim Maryam.
 | Peran | Pekerjaan utama | Contoh tombol tugas di beranda |
 |---|---|---|
 | Owner | Melihat semua, memberi izin khusus | Laporan hari ini, Kas hari ini, Staf |
-| Admin | Mengatur staf dan data master | Staf, Model, Atur biaya model |
+| Admin | Mengatur staf dan data master | Staf, Model, Isi HPP |
 | Gudang bahan | Bahan masuk dan keluar | Terima bahan, Catat potong |
 | Tukang potong / cutting | Catat hasil potong | Catat potong, Produk |
 | Jahit dan setor | Kirim ke penjahit, terima setoran, upah | Terima setoran, Bikin kartu jahit, Bayar upah |
@@ -240,7 +240,7 @@ Komponen modal per pcs per kode model:
 | Bahan | Cutting dan harga lot asal (4.4) |
 | Alat | Pemakaian alat per kode model (4.3) |
 | Upah jahit | Upah per pcs dari data penjahit dan kode model (4.6, 4.7) |
-| Puring dan bordir | Diisi per kode model di "Atur biaya model" (`product_model_costs`) |
+| Puring, bordir, dan biaya lain | Diketik per kode model di "Isi HPP" (`product_model_cost_items`) |
 | Finishing | Total upah borongan finishing kode model itu (4.8) |
 | Upah potong | Tarif per pcs menurut jumlah gelaran × hasil potong (4.7, `cutting_wages`) |
 | Biaya tetap | Gaji, listrik, dan sewa yang dibagi rata ke tiap pcs, dari Pengaturan (`fixed_costs`) |

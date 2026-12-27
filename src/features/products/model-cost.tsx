@@ -26,7 +26,7 @@ type ModelCostProps = { modelId: string; cost: ProductCosts }
 
 export function ModelCost({ modelId, cost }: ModelCostProps) {
   const { brand } = useCurrentStaff()
-  const { status, pieces, passed, typed, gaps, unpriced, cost_so_far } = cost
+  const { status, pieces, typed, gaps, unpriced, cost_so_far } = cost
   const isFinal = status === 'final'
   const isKnown = typeof typed?.known_cost === 'number'
 
@@ -50,9 +50,10 @@ export function ModelCost({ modelId, cost }: ModelCostProps) {
         <CostStatusBadge status={status} />
         {isKnown || pieces === 0 ? null : (
           <p>
-            {isFinal
-              ? texts.dividedByPassed.replace('{amount}', formatPieces(passed))
-              : texts.dividedByCut.replace('{amount}', formatPieces(pieces))}
+            {(isFinal ? texts.dividedDone : texts.dividedByCut).replace(
+              '{amount}',
+              formatPieces(pieces),
+            )}
           </p>
         )}
         {unpriced > 0 && !isKnown ? (

@@ -107,6 +107,8 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | HPP produksi | `production_cost` | HPP lengkap sampai jadi barang, termasuk biaya tetap |
 | HPP masuk toko | `store_costs` | HPP produksi ditambah biaya tetap satu toko |
 | Belum dicatat | `cost_gap` | Bagian HPP yang belum ada catatannya |
+| Biaya yang diketik | `product_model_cost_item`, `cost_part` | Satu baris biaya yang diketik di Isi HPP. `for_pieces`: untuk berapa baju |
+| Harga dasar | `standard_cost` | Harga alat dan aksesoris yang masuk ke HPP semua kode |
 | Rugi reject | `reject_loss` | Bagian HPP yang berasal dari barang reject akhir |
 | Nomor dokumen / awalan | `document_number` / `document_prefix` | Misal SJ-2612-0001. Jenisnya `delivery_note`, `receipt`, `payment_slip`, `purchase`, `sales_order` |
 | Buku mutasi | `ledger`, tabel berakhiran `_movements` | Tabel yang mencatat setiap kejadian sebagai satu baris |

@@ -51,6 +51,16 @@ export const settingsShots: Shots = {
     before: [tap('Ubah')],
     marks: { 4: 'Berlaku mulai' },
   },
+  standardCosts: {
+    who: 'dewi',
+    path: '/settings/standard-costs',
+    before: [
+      type('Harga satuan, baris 1', '700'),
+      type('Harga satuan, baris 2', '500'),
+      type('Harga satuan, baris 3', '100'),
+    ],
+    marks: { 2: 'Harga satuan, baris 1', 3: 'Jumlah per baju, baris 1', 5: 'Simpan' },
+  },
   names: { who: 'sari', path: '/settings/names/colors', marks: { 2: 'Tambah warna' } },
   yearClosing: {
     who: 'dewi',

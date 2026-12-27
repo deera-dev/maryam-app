@@ -3011,7 +3011,7 @@ export const messages = {
     statuses: { provisional: 'Sementara', final: 'Final' },
     dividedByCut:
       'Dibagi {amount} hasil potong. Angka final muncul setelah semuanya selesai.',
-    dividedByPassed: 'Dibagi {amount} yang lolos.',
+    dividedDone: 'Dibagi {amount} hasil potong. Semuanya sudah selesai.',
     fabric: 'Kain',
     supply: 'Alat',
     cutting: 'Upah potong',
@@ -3168,7 +3168,7 @@ export const messages = {
       { name: 'Label', quantity: '1' },
       { name: 'Pin', quantity: '1' },
       { name: 'Kain keras', quantity: '1' },
-      { name: 'Kancing', quantity: '' },
+      { name: 'Kancing' },
     ],
     checkName: 'Isi namanya.',
     checkPrice: 'Isi harga antara Rp 1 dan Rp 100 juta.',
