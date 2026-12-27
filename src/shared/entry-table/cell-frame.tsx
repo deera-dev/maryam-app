@@ -13,10 +13,12 @@ type CellFrameProps = CellPlace & {
   problem: string | undefined
   noteId: string
   children: ReactNode
+  list?: ReactNode
 }
 
 export function CellFrame(props: CellFrameProps) {
-  const { label, isWide, width, isFirst, isTucked, problem, noteId, children } = props
+  const { label, isWide, width, isFirst, isTucked, problem, noteId, children, list } =
+    props
   return (
     <td
       className={cn(
@@ -27,25 +29,28 @@ export function CellFrame(props: CellFrameProps) {
         isTucked && 'hidden focus-within:block',
       )}
     >
-      <div
-        className={cn(
-          'relative rounded-control border-[1.5px] border-field-border bg-card px-4 pt-2 has-focus-visible:border-primary has-focus-visible:ring-[3px] has-focus-visible:ring-primary/40 xl:border-transparent xl:px-0 xl:pt-0 xl:hover:border-field-border',
-          problem && 'border-destructive xl:border-destructive',
-        )}
-      >
-        <span
-          aria-hidden
-          className="block break-words font-semibold text-muted-foreground leading-tight xl:hidden"
+      <div className="relative">
+        <div
+          className={cn(
+            'rounded-control border-[1.5px] border-field-border bg-card px-4 pt-2 has-focus-visible:border-primary has-focus-visible:ring-[3px] has-focus-visible:ring-primary/40 xl:border-transparent xl:px-0 xl:pt-0 xl:hover:border-field-border',
+            problem && 'border-destructive xl:border-destructive',
+          )}
         >
-          {label}
-        </span>
-        {children}
+          <span
+            aria-hidden
+            className="block break-words font-semibold text-muted-foreground leading-tight xl:hidden"
+          >
+            {label}
+          </span>
+          {children}
+        </div>
+        {problem ? (
+          <p id={noteId} className="px-3 pt-1 pb-1 text-destructive leading-snug">
+            {problem}
+          </p>
+        ) : null}
+        {list}
       </div>
-      {problem ? (
-        <p id={noteId} className="px-3 pt-1 pb-1 text-destructive leading-snug">
-          {problem}
-        </p>
-      ) : null}
     </td>
   )
 }

@@ -10,11 +10,13 @@ import { focusNextEmpty, moveBetweenCells } from './move-between-cells'
 type ChoiceCellProps = CellProps<ChoiceColumn> & { onChoose: (choice: Choice) => void }
 
 export function ChoiceCell(props: ChoiceCellProps) {
-  const { column, row, name, problem, onType, onChoose, onPaste } = props
+  const { column, row, name, onType, onChoose, onPaste } = props
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
   const [isOpen, setOpen] = useState(false)
+  const [isTyping, setTyping] = useState(false)
   const [active, setActive] = useState(-1)
+  const problem = isTyping ? undefined : props.problem
   const text = row[column.id] ?? ''
   const directory = column.directory(row)
   const detail = column.detail?.(row)
@@ -26,21 +28,27 @@ export function ChoiceCell(props: ChoiceCellProps) {
     setActive(-1)
   }
 
-  function choose(choice: Choice) {
+  function close() {
     setOpen(false)
+    setTyping(false)
+  }
+
+  function choose(choice: Choice) {
+    close()
     onType(choice.label)
     onChoose(choice)
     focusNextEmpty(input.current?.closest('tr'))
   }
 
   function leave() {
-    setOpen(false)
+    close()
     const known = directory?.find(text)
     if (known && known.label !== text) onType(known.label)
   }
 
   function press(event: KeyboardEvent<HTMLInputElement>) {
     const { key } = event
+    if (key === 'Enter') setTyping(false)
     if (shown.length === 0 || event.ctrlKey || event.metaKey) {
       return moveBetweenCells(event)
     }
@@ -65,8 +73,17 @@ export function ChoiceCell(props: ChoiceCellProps) {
       label={column.label}
       isWide={!column.isHalf}
       width={column.isShort ? 'xl:min-w-24' : undefined}
-      problem={isOpen ? undefined : problem}
+      problem={problem}
       noteId={`${id}-note`}
+      list={
+        <ChoiceList
+          id={id}
+          label={column.label}
+          choices={shown}
+          active={active}
+          onChoose={choose}
+        />
+      }
     >
       <input
         ref={input}
@@ -77,13 +94,13 @@ export function ChoiceCell(props: ChoiceCellProps) {
         aria-controls={`${id}-list`}
         aria-autocomplete="list"
         aria-activedescendant={active >= 0 ? `${id}-${active}` : undefined}
-        aria-invalid={problem !== undefined && !isOpen}
+        aria-invalid={problem !== undefined}
         aria-describedby={
-          [detail && `${id}-detail`, problem && !isOpen && `${id}-note`]
-            .filter(Boolean)
-            .join(' ') || undefined
+          [detail && `${id}-detail`, problem && `${id}-note`].filter(Boolean).join(' ') ||
+          undefined
         }
         data-column={column.id}
+        data-typing={isTyping || undefined}
         autoComplete="off"
         autoCapitalize="none"
         spellCheck={false}
@@ -95,6 +112,7 @@ export function ChoiceCell(props: ChoiceCellProps) {
         onBlur={leave}
         onChange={({ target }) => {
           open()
+          setTyping(true)
           onType(target.value)
         }}
         onPaste={onPaste}
@@ -108,13 +126,6 @@ export function ChoiceCell(props: ChoiceCellProps) {
           {detail}
         </p>
       ) : null}
-      <ChoiceList
-        id={id}
-        label={column.label}
-        choices={shown}
-        active={active}
-        onChoose={choose}
-      />
     </CellFrame>
   )
 }
