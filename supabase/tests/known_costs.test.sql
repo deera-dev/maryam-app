@@ -2,7 +2,7 @@ begin;
 \ir fixtures/two_brands.psql
 \ir fixtures/fabric_stock.psql
 \ir fixtures/finishing.psql
-select plan(24);
+select plan(28);
 
 create function tests.costs(model text default 'one') returns text language sql
 as $$
@@ -34,7 +34,21 @@ select lives_ok(
   $$ select public.save_product_costs(tests.id('model', 'one'), '[]', known_cost => 65000) $$,
   'a cost that is known can be typed as it is'
 );
-select is(tests.costs(), 'final each 65000 so far 65000 complete {fixed_cost}', 'and replaces what was worked out');
+select is(tests.costs(), 'final each 65000 so far 65000 complete {fixed_cost}', 'and counts while parts are missing');
+select lives_ok(
+  $$ select public.save_product_costs(
+    tests.id('model', 'one'), '[{"part": "cutting", "unit_price": 1000}]',
+    known_cost => 65000, without_supplies => true, without_finishing => true
+  ) $$, 'the parts can be typed beside it'
+);
+select is(tests.costs(), 'provisional each 15000 so far 15000 complete {fixed_cost}', 'once every part is there, the parts count');
+select is(
+  (select typed ->> 'known_cost' || ' ' || (typed ->> 'counts_known') from public.get_product_costs(tests.id('model', 'one'))),
+  '65000 false', 'and the known cost is kept but not used'
+);
+select lives_ok(
+  $$ select public.save_product_costs(tests.id('model', 'one'), '[]', known_cost => 65000) $$, 'until a part is missing again'
+);
 
 select lives_ok(
   $$ select public.record_past_model(

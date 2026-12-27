@@ -14,6 +14,8 @@ Angka yang dihitung tangan dan dicek di layar:
 | Stok | 39 lolos, 13 terjual | gudang 19, toko 7 |
 | Kas | semua akun setelah gajian satu orang | Rp 49.015.000 |
 
+Terakhir, owner mengetik HPP total Rp 100.000 di kode yang semuanya sudah tercatat. HPP, laba, stok, dan rugi reject harus tetap sama, karena yang tercatat menang (`2026-12-27-isi-hpp-satu-halaman.md`).
+
 **Yang ketemu dan dibetulkan:**
 - Angka 0 di Kirim barang, Serahkan ke gudang, Catat potong, dan Pesanan ditolak dengan pesan "Isi jumlah pcs dengan angka". Orang yang mengisi semua lalu mengganti satu ukuran jadi 0 mentok. Sekarang 0 sama dengan kosong.
 - Di isian tabel, kursor bisa pindah sendiri kalau orang sudah menekan kotak lain tepat setelah memilih barang, jadi angkanya masuk ke kotak yang salah. Kelihatan di komputer yang lambat. Sekarang kursor tidak direbut lagi.

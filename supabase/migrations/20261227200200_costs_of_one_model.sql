@@ -234,6 +234,7 @@ as $$
     (
       select jsonb_build_object(
         'note', kept.note, 'known_cost', kept.known_cost,
+        'counts_known', costs.known_cost is not null,
         'without_supplies', kept.without_supplies, 'without_finishing', kept.without_finishing
       )
       from public.product_model_costs as kept where kept.product_model_id = models.id

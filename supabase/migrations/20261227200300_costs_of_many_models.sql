@@ -44,7 +44,7 @@ begin
         'code', models.code,
         'period_label', private.period_label(models.id),
         'fabric_name', fabrics.name,
-        'known_cost', costs.known_cost,
+        'known_cost', kept.known_cost,
         'typed', typed.amounts,
         'detailed', typed.detailed,
         'recorded', private.recorded_cost_parts(models.id),
@@ -56,8 +56,9 @@ begin
     )
     from public.product_models as models
     join public.fabrics on fabrics.id = models.main_fabric_id
+    left join public.product_model_costs as kept on kept.product_model_id = models.id
     join (
-      select fuller.product_model_id, fuller.gaps, fuller.known_cost, plain.without_supplies, plain.without_finishing
+      select fuller.product_model_id, fuller.gaps, plain.without_supplies, plain.without_finishing
       from private.full_model_costs as fuller
       join private.product_model_costs as plain on plain.product_model_id = fuller.product_model_id
       where fuller.brand_id = get_cost_sheet.brand_id

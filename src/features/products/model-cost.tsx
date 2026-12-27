@@ -28,7 +28,7 @@ export function ModelCost({ modelId, cost }: ModelCostProps) {
   const { brand } = useCurrentStaff()
   const { status, pieces, typed, gaps, unpriced, cost_so_far } = cost
   const isFinal = status === 'final'
-  const isKnown = typeof typed?.known_cost === 'number'
+  const isKnown = typed?.counts_known === true
 
   return (
     <div className="flex max-w-xl flex-col items-start gap-5">

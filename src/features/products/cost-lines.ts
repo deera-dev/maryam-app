@@ -61,7 +61,7 @@ function rejectLines({ reject_loss, rejected, passed }: ProductCosts): CostLine[
 }
 
 function productionLines(cost: ProductCosts, modelId: string, brand: StaffBrand) {
-  const known = cost.typed?.known_cost ?? null
+  const known = cost.typed?.counts_known ? cost.typed.known_cost : null
   const lines: CostLine[] =
     known === null
       ? partLines(cost, modelId, brand).concat(rejectLines(cost))

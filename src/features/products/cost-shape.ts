@@ -39,6 +39,7 @@ const typedCosts = z
   .object({
     note: z.string().nullable(),
     known_cost: z.number().nullable(),
+    counts_known: z.boolean(),
     without_supplies: z.boolean(),
     without_finishing: z.boolean(),
   })

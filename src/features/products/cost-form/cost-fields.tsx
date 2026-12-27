@@ -96,7 +96,11 @@ export function CostFields({ modelId, saved, form }: CostFieldsProps) {
             render={({ field, fieldState }) => (
               <MoneyField
                 label={texts.knownField}
-                hint={texts.knownHint}
+                hint={
+                  cost.typed?.known_cost && !cost.typed.counts_known
+                    ? texts.knownUnused
+                    : texts.knownHint
+                }
                 error={fieldState.error?.message}
                 {...field}
               />

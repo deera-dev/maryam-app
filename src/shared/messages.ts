@@ -3043,7 +3043,7 @@ export const messages = {
       reject_loss: 'Rugi reject terbesar',
     },
     knownShort: 'HPP yang diisi langsung',
-    knownDetail: 'Menggantikan hitungan dari catatan kain, alat, dan upah.',
+    knownDetail: 'Dipakai sampai kain, alat, dan upahnya terisi semua.',
     used: 'Pakai',
     unused: 'Tidak pakai',
     typed: 'Biaya model diisi',
@@ -3128,7 +3128,9 @@ export const messages = {
     known: 'Sudah tahu HPP-nya?',
     knownField: 'HPP per baju (boleh kosong)',
     knownHint:
-      'Kalau diisi, angka ini dipakai dan semua bagian di atas tidak dihitung. Isinya tanpa biaya tetap.',
+      'Dipakai selama bagian di atas belum lengkap. Begitu semuanya terisi, hitungan rincinya yang dipakai. Isinya tanpa biaya tetap.',
+    knownUnused:
+      'Tidak dipakai, karena semua bagian di atas sudah terisi. Hitungan rincinya yang dipakai.',
     checkName: 'Isi namanya.',
     checkPrice: 'Isi harganya.',
     checkQuantity: 'Isi jumlahnya, misal 6 atau 0,25.',
@@ -3179,7 +3181,7 @@ export const messages = {
   },
   costSheet: {
     title: 'Isi HPP banyak kode',
-    hint: 'Semua per baju. Yang sudah dicatat tidak perlu diisi. Finishing diisi 0 kalau tidak pakai. HPP per pcs hanya untuk kode yang rinciannya tidak diketahui. Kotak yang dikosongkan tidak mengubah yang sekarang.',
+    hint: 'Semua per baju. Yang sudah dicatat tidak perlu diisi. Finishing diisi 0 kalau tidak pakai. HPP per pcs dipakai selama rincian kodenya belum lengkap. Kotak yang dikosongkan tidak mengubah yang sekarang.',
     table: 'HPP per kode',
     known: 'HPP per pcs',
     unused: 'Tidak pakai',

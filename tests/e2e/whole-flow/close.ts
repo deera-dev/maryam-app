@@ -66,8 +66,21 @@ async function readReports(owner: Page) {
   }
 }
 
+async function typeOverRecords(owner: Page) {
+  await owner.goto('/products/costs')
+  await owner.getByRole('table', { name: 'HPP' }).getByRole('link').first().click()
+  await owner.getByRole('link', { name: 'Isi HPP' }).click()
+  await expect(owner.getByRole('region', { name: 'Kain' })).toContainText('Dari catatan')
+  await owner.getByLabel(/^HPP per baju/).fill('100000')
+  await expect(owner.getByText(/^Tidak dipakai, karena semua bagian/)).toBeVisible()
+  await save(owner)
+  await expect(owner.getByText('Rp 60.962').first()).toBeVisible()
+}
+
 export async function close(crew: Crew) {
   await payWages(crew.owner, crew.sewing)
   await payTheSupplier(crew.finance)
+  await readReports(crew.owner)
+  await typeOverRecords(crew.owner)
   await readReports(crew.owner)
 }

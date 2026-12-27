@@ -41,7 +41,7 @@ export const costTopics = {
     questions: [
       [
         'Sudah kuketik, lalu dicatat juga. Dihitung dua kali?',
-        'Tidak. Begitu ada catatannya, angka dari catatan yang dipakai.',
+        'Tidak. Yang tercatat selalu menang. Ketikan cuma mengisi yang belum ada.',
       ],
       [
         'Untuk apa **Untuk berapa baju**?',
@@ -53,7 +53,7 @@ export const costTopics = {
       ],
       [
         'Cuma tahu HPP totalnya?',
-        'Isi di **Sudah tahu HPP-nya?**. Bagian lain tidak dihitung lagi.',
+        'Isi di **Sudah tahu HPP-nya?**. Dipakai sampai semua bagiannya terisi.',
       ],
     ],
   },

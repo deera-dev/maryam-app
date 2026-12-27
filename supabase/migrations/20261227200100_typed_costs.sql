@@ -175,7 +175,7 @@ create or replace view private.product_model_costs as
     models.brand_id,
     outcome.pieces,
     spent.fabric as fabric_cost,
-    coalesce(kept.known_cost, case when missing.unpriced = 0 then
+    coalesce(known.amount, case when missing.unpriced = 0 then
       round(spent.total::numeric / nullif(divided.pieces, 0))::bigint
     end) as unit_cost,
     spent.supply as supply_cost,
@@ -186,16 +186,17 @@ create or replace view private.product_model_costs as
     spent.total as total_cost,
     outcome.passed,
     outcome.rejected,
-    outcome.is_final or kept.known_cost is not null as is_final,
-    case when outcome.is_final and missing.unpriced = 0 and kept.known_cost is null then
+    outcome.is_final or known.amount is not null as is_final,
+    case when outcome.is_final and missing.unpriced = 0 and known.amount is null then
       round(spent.total::numeric / nullif(outcome.passed, 0) - spent.total::numeric / nullif(outcome.pieces, 0))::bigint
     end as reject_loss,
     missing.unpriced,
     spent.cutting as cutting_cost,
-    kept.known_cost,
+    known.amount as known_cost,
     coalesce(kept.without_supplies, false) as without_supplies,
     coalesce(kept.without_finishing, false) as without_finishing,
-    spent.other as other_cost
+    spent.other as other_cost,
+    unknown.gaps as unknown_parts
   from public.product_models as models
   join private.model_outcomes as outcome on outcome.product_model_id = models.id
   left join public.product_model_costs as kept on kept.product_model_id = models.id
@@ -282,7 +283,28 @@ create or replace view private.product_model_costs as
       join public.supply_lots as lots on lots.id = taken.supply_lot_id
       where usages.product_model_id = models.id and usages.voided_at is null and lots.total_price is null
     ) as unpriced
-  ) as missing;
+  ) as missing
+  cross join lateral (
+    select array_remove(array[
+      case when missing.unpriced > 0 then 'price' end,
+      case when spent.fabric = 0 and not exists (
+        select from public.fabric_usages as usages where usages.product_model_id = models.id
+      ) then 'fabric' end,
+      case when not coalesce(kept.without_supplies, false) and not exists (
+        select from public.supply_usages as usages
+        where usages.product_model_id = models.id and usages.voided_at is null
+      ) and (spent.supply = 0 or exists (
+        select from private.model_cost_items as items
+        where items.product_model_id = models.id and items.is_standard and items.quantity = 0
+      )) then 'supply' end,
+      case when spent.cutting = 0 then 'cutting' end,
+      case when spent.sewing = 0 then 'sewing' end,
+      case when spent.finishing = 0 and not coalesce(kept.without_finishing, false) then 'finishing' end
+    ]::public.cost_gap[], null) as gaps
+  ) as unknown
+  cross join lateral (
+    select case when cardinality(unknown.gaps) > 0 then kept.known_cost end as amount
+  ) as known;
 
 create or replace view private.full_model_costs as
   select
@@ -325,24 +347,6 @@ create or replace view private.full_model_costs as
     where lines.fixed_cost_sheet_id = sheet.id and lines.location_id is null
   ) as added
   cross join lateral (
-    select array_remove(
-      case when costs.known_cost is null then array[
-        case when costs.unpriced > 0 then 'price' end,
-        case when costs.fabric_cost = 0 and not exists (
-          select from public.fabric_usages as usages where usages.product_model_id = models.id
-        ) then 'fabric' end,
-        case when not costs.without_supplies and not exists (
-          select from public.supply_usages as usages
-          where usages.product_model_id = models.id and usages.voided_at is null
-        ) and (costs.supply_cost = 0 or exists (
-          select from private.model_cost_items as items
-          where items.product_model_id = models.id and items.is_standard and items.quantity = 0
-        )) then 'supply' end,
-        case when costs.cutting_cost = 0 then 'cutting' end,
-        case when costs.sewing_cost = 0 then 'sewing' end,
-        case when costs.finishing_cost = 0 and not costs.without_finishing then 'finishing' end
-      ]::public.cost_gap[] else '{}' end
-      || case when sheet.id is null then 'fixed_cost'::public.cost_gap end,
-      null
-    ) as gaps
+    select case when costs.known_cost is null then costs.unknown_parts else '{}' end
+      || case when sheet.id is null then array['fixed_cost'::public.cost_gap] else '{}' end as gaps
   ) as missing;

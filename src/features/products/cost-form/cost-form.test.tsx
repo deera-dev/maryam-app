@@ -178,6 +178,7 @@ it('says when a record took the place of what was typed', async () => {
       typed: {
         note: 'Dada',
         known_cost: 65_000,
+        counts_known: false,
         without_supplies: false,
         without_finishing: false,
       },
@@ -190,5 +191,6 @@ it('says when a record took the place of what was typed', async () => {
     'Dihitung untuk 4 pcs yang belum ada catatannya.',
   )
   expect(screen.getByLabelText(/^HPP per baju/)).toHaveValue('Rp 65.000')
+  expect(screen.getByText(/^Tidak dipakai, karena semua bagian/)).toBeVisible()
   expect(screen.getByLabelText(/^Catatan/)).toHaveValue('Dada')
 })
