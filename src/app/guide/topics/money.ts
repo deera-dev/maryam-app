@@ -96,6 +96,7 @@ export const moneyTopics = {
       ['Isi total nota atau sisanya?', 'Sisanya saja, yang belum dibayar.'],
       ['Notanya tidak bernomor?', 'Kosongkan. Aplikasi memberi nomor sendiri.'],
       ['Datanya ada di Excel?', 'Tekan **Tempel dari Excel**.'],
+      ['Salah ketik?', 'Buka utangnya, tekan **Betulkan utang lama**.'],
     ],
   },
   balances: {

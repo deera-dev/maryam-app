@@ -99,6 +99,10 @@ export const payTopics = {
         'Potongnya bagaimana?',
         'Waktu gajian Sabtu, lewat **Potong kasbon** di **Bayar upah**.',
       ],
+      [
+        'Siapa yang masih punya kasbon?',
+        'Buka **Pekerja**, tekan **Filter**, pilih **Ada kasbon**.',
+      ],
       ['Pekerja bayar tunai?', 'Catat sebagai **Pelunasan**.'],
       ['Punya kasbon lama sebelum aplikasi ini?', 'Catat sebagai **Sisa kasbon lama**.'],
       [

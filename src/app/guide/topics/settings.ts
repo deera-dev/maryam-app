@@ -15,6 +15,10 @@ export const settingsTopics = {
         'Staf sering keluar sendiri?',
         'Ganti waktunya di **Keluar sendiri kalau tidak dipakai**.',
       ],
+      [
+        'Mau diingatkan kalau jahitan kelamaan?',
+        'Isi Batas hari di penjahit di halaman ini. Kartu yang lewat muncul di **Menunggu**.',
+      ],
       ['Awalan nomor diganti, nomor lama ikut berubah?', 'Tidak. Cuma nomor yang baru.'],
     ],
   },
