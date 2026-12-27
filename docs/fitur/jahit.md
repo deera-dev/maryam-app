@@ -23,7 +23,7 @@ Kartu untuk banyak kode dibuat sekaligus di `/sewing/cards/new`, lalu dicetak se
 
 Yang terlihat:
 - Posisi setiap potongan: di cutting, di penjahit mana, di finishing, di gudang. Sudah dibuat di **Semua kode** dan tab Tahap halaman produk: `docs/keputusan/2026-12-26-tahap-produksi.md`.
-- Barang yang terlalu lama di penjahit muncul di daftar Menunggu owner. **[Default: batas hari diatur di pengaturan brand]**.
+- Barang yang terlalu lama di penjahit muncul di daftar Menunggu owner. **[Default: batas hari diatur di pengaturan brand]**. Rinciannya di `docs/keputusan/2026-12-27-peringatan-stok-dan-jahitan.md`.
 
 **Terima setoran** (26 Des 2026) menerima banyak kartu dalam satu daftar dan menyimpannya sekali, dengan pilihan Setor + periksa atau Setor saja. Yang cacat ditandai di barisnya, sisanya lolos. Aturannya di `docs/keputusan/2026-12-26-terima-setoran-banyak-kartu.md`.
 

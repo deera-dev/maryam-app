@@ -114,6 +114,7 @@ export type Database = {
           pay_day: number
           primary_color: string | null
           session_timeout_minutes: number | null
+          sewing_day_limit: number | null
           whatsapp_number: string | null
         }
         ComputedFields: never
@@ -130,6 +131,7 @@ export type Database = {
           pay_day?: number
           primary_color?: string | null
           session_timeout_minutes?: number | null
+          sewing_day_limit?: number | null
           whatsapp_number?: string | null
         }
         Update: {
@@ -145,6 +147,7 @@ export type Database = {
           pay_day?: number
           primary_color?: string | null
           session_timeout_minutes?: number | null
+          sewing_day_limit?: number | null
           whatsapp_number?: string | null
         }
         Relationships: [
@@ -3459,6 +3462,66 @@ export type Database = {
           },
           {
             foreignKeyName: 'product_items_size_id_brand_id_fkey'
+            columns: ['size_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'sizes'
+            referencedColumns: ['id', 'brand_id']
+          },
+        ]
+      }
+      product_minimums: {
+        Row: {
+          brand_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          minimum_quantity: number
+          product_model_id: string
+          size_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          minimum_quantity: number
+          product_model_id: string
+          size_id: string
+        }
+        Update: {
+          brand_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          minimum_quantity?: number
+          product_model_id?: string
+          size_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'product_minimums_brand_id_fkey'
+            columns: ['brand_id']
+            isOneToOne: false
+            referencedRelation: 'brands'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'product_minimums_created_by_fkey'
+            columns: ['created_by']
+            isOneToOne: false
+            referencedRelation: 'staff'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'product_minimums_product_model_id_brand_id_fkey'
+            columns: ['product_model_id', 'brand_id']
+            isOneToOne: false
+            referencedRelation: 'product_models'
+            referencedColumns: ['id', 'brand_id']
+          },
+          {
+            foreignKeyName: 'product_minimums_size_id_brand_id_fkey'
             columns: ['size_id', 'brand_id']
             isOneToOne: false
             referencedRelation: 'sizes'
@@ -7460,6 +7523,7 @@ export type Database = {
         Args: { brand_id: string }
         Returns: {
           cash: number
+          low_goods: number
           low_supplies: number
           profit_this_month: number
           sales_today: number
@@ -7664,6 +7728,16 @@ export type Database = {
           typed: Json
           unit_cost: number
           unpriced: number
+        }[]
+      }
+      get_product_minimums: {
+        Args: { product_model_id: string }
+        Returns: {
+          is_low: boolean
+          minimum_quantity: number
+          quantity: number
+          size_id: string
+          size_name: string
         }[]
       }
       get_product_model: {
@@ -9361,6 +9435,7 @@ export type Database = {
           code: string
           cut_on: string
           id: string
+          is_low: boolean
           level: Database['public']['Enums']['product_level']
           main_fabric_name: string
           period_label: string
@@ -10722,6 +10797,7 @@ export type Database = {
           prefixes: Json
           primary_color: string
           session_timeout_minutes: number
+          sewing_day_limit?: number
           whatsapp_number: string
         }
         Returns: undefined
@@ -10955,6 +11031,15 @@ export type Database = {
           embroidery_cost: number
           lining_cost: number
           note?: string
+          product_model_id: string
+        }
+        Returns: undefined
+      }
+      save_product_minimums: {
+        Args: {
+          draft_id?: string
+          editing_key?: string
+          minimums: Json
           product_model_id: string
         }
         Returns: undefined
@@ -11629,7 +11714,7 @@ export type Database = {
       problem_report_source: 'app' | 'whatsapp' | 'daily_lead'
       problem_report_status: 'new' | 'in_progress' | 'done'
       product_gap: 'photo' | 'price'
-      product_level: 'in_stock' | 'used_up' | 'not_stocked'
+      product_level: 'in_stock' | 'used_up' | 'not_stocked' | 'low'
       product_model_sort: 'newest' | 'oldest' | 'code' | 'pieces'
       product_model_status: 'in_use' | 'archived' | 'voided'
       product_sort: 'newest' | 'oldest' | 'code' | 'quantity'
@@ -11737,7 +11822,7 @@ export type Database = {
       search_state: 'in_use' | 'archived' | 'voided' | 'closed'
       sellable_sort: 'best_selling' | 'newest' | 'code'
       sewing_card_sort: 'newest' | 'oldest' | 'model' | 'last_handed_in' | 'size'
-      sewing_card_status: 'at_sewer' | 'incomplete' | 'handed_in' | 'voided'
+      sewing_card_status: 'at_sewer' | 'incomplete' | 'handed_in' | 'voided' | 'late'
       sign_up_answer: 'allowed' | 'too_many_attempts' | 'unknown_brand' | 'username_taken'
       size_sort: 'place' | 'name'
       staff_permission: 'view_cost' | 'edit_price' | 'void_transaction' | 'view_salary'
@@ -11793,6 +11878,9 @@ export type Database = {
         | 'problem_report'
         | 'over_limit_order'
         | 'uncarded_cut'
+        | 'low_goods'
+        | 'low_supplies'
+        | 'late_sewing'
       work_kind: 'cutting' | 'sewing' | 'finishing' | 'samples'
       work_order_sort: 'uncut_first' | 'newest' | 'oldest' | 'code'
       work_order_status: 'uncut' | 'cut' | 'voided'
@@ -12086,7 +12174,7 @@ export const Constants = {
       problem_report_source: ['app', 'whatsapp', 'daily_lead'],
       problem_report_status: ['new', 'in_progress', 'done'],
       product_gap: ['photo', 'price'],
-      product_level: ['in_stock', 'used_up', 'not_stocked'],
+      product_level: ['in_stock', 'used_up', 'not_stocked', 'low'],
       product_model_sort: ['newest', 'oldest', 'code', 'pieces'],
       product_model_status: ['in_use', 'archived', 'voided'],
       product_sort: ['newest', 'oldest', 'code', 'quantity'],
@@ -12193,7 +12281,7 @@ export const Constants = {
       search_state: ['in_use', 'archived', 'voided', 'closed'],
       sellable_sort: ['best_selling', 'newest', 'code'],
       sewing_card_sort: ['newest', 'oldest', 'model', 'last_handed_in', 'size'],
-      sewing_card_status: ['at_sewer', 'incomplete', 'handed_in', 'voided'],
+      sewing_card_status: ['at_sewer', 'incomplete', 'handed_in', 'voided', 'late'],
       sign_up_answer: ['allowed', 'too_many_attempts', 'unknown_brand', 'username_taken'],
       size_sort: ['place', 'name'],
       staff_permission: ['view_cost', 'edit_price', 'void_transaction', 'view_salary'],
@@ -12251,6 +12339,9 @@ export const Constants = {
         'problem_report',
         'over_limit_order',
         'uncarded_cut',
+        'low_goods',
+        'low_supplies',
+        'late_sewing',
       ],
       work_kind: ['cutting', 'sewing', 'finishing', 'samples'],
       work_order_sort: ['uncut_first', 'newest', 'oldest', 'code'],

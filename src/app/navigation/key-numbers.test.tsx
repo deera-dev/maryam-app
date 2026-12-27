@@ -7,7 +7,15 @@ const asked = '/rest/v1/rpc/get_key_numbers'
 it('opens each key number where it comes from', async () => {
   const server = fakeSupabase({ brands: [sampleBrand({ is_owner: true, roles: [] })] })
   server.state.answers[`POST ${asked}`] = () => [
-    [{ sales_today: 500_000, cash: 9_000_000, low_supplies: 2, profit_this_month: -10 }],
+    [
+      {
+        sales_today: 500_000,
+        cash: 9_000_000,
+        low_supplies: 2,
+        low_goods: 3,
+        profit_this_month: -10,
+      },
+    ],
   ]
   server.keepSignedIn()
   openApp('/')
@@ -19,6 +27,18 @@ it('opens each key number where it comes from', async () => {
   expect(linked(/^Laba bulan ini -Rp.10$/)).toBe('/reports/profit?by=day')
   expect(linked(/^Total kas Rp.9.000.000$/)).toBe('/reports/cash?by=account')
   expect(linked(/^Alat menipis 2 jenis$/)).toBe('/supplies?status=low%2Cused_up')
+  expect(linked(/^Barang jadi menipis 3 kode$/)).toBe('/products?status=low')
+})
+
+it('says nothing of finished goods while none run low', async () => {
+  const server = fakeSupabase({ brands: [sampleBrand({ is_owner: true, roles: [] })] })
+  server.state.answers[`POST ${asked}`] = () => [
+    [{ sales_today: 0, cash: 0, low_supplies: 0, low_goods: 0, profit_this_month: 0 }],
+  ]
+  server.keepSignedIn()
+  openApp('/')
+  expect(await screen.findByText('Tidak ada')).toBeVisible()
+  expect(screen.queryByText('Barang jadi menipis')).not.toBeInTheDocument()
 })
 
 it('leaves the home as it was when they cannot be counted', async () => {

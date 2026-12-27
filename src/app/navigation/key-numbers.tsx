@@ -13,13 +13,16 @@ const places = {
   profit_this_month: { to: '/reports/profit', search: { by: 'day' } },
   cash: { to: '/reports/cash', search: { by: 'account' } },
   low_supplies: { to: '/supplies', search: { status: 'low,used_up' } },
+  low_goods: { to: '/products', search: { status: 'low' } },
 } satisfies Record<string, Pick<LinkProps, 'to' | 'search'>>
 
 type KeyNumber = keyof typeof places
 
+const counted = { low_supplies: texts.kinds, low_goods: texts.codes }
+
 function describe(key: KeyNumber, amount: number) {
-  if (key !== 'low_supplies') return formatRupiah(amount)
-  return amount > 0 ? texts.kinds.replace('{amount}', formatNumber(amount)) : texts.none
+  if (key !== 'low_supplies' && key !== 'low_goods') return formatRupiah(amount)
+  return amount > 0 ? counted[key].replace('{amount}', formatNumber(amount)) : texts.none
 }
 
 export function KeyNumbers() {
@@ -36,13 +39,23 @@ export function KeyNumbers() {
   })
   if (!brand.is_owner || (numbers.isError && !numbers.data)) return null
 
+  const { data } = numbers
+  const shown = (Object.keys(places) as KeyNumber[]).filter(
+    (key) => key !== 'low_goods' || (data && data.low_goods > 0),
+  )
+
   return (
     <section aria-labelledby="key-numbers" className="flex flex-col gap-3 pt-4">
       <h2 id="key-numbers" className="title text-2xl">
         {texts.title}
       </h2>
-      <ul className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-        {(Object.keys(places) as KeyNumber[]).map((key) => (
+      <ul
+        className={cn(
+          'grid grid-cols-2 gap-2.5 lg:grid-cols-4',
+          shown.length > 4 && 'xl:grid-cols-5',
+        )}
+      >
+        {shown.map((key) => (
           <li key={key} className="panel overflow-hidden">
             <Link
               {...places[key]}
@@ -54,10 +67,10 @@ export function KeyNumbers() {
               <span
                 className={cn(
                   'title break-words font-bold text-xl sm:text-2xl',
-                  !numbers.data && 'opacity-40',
+                  !data && 'opacity-40',
                 )}
               >
-                {numbers.data ? describe(key, numbers.data[key]) : texts.counting}
+                {data ? describe(key, data[key]) : texts.counting}
               </span>
             </Link>
           </li>

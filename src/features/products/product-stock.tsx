@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
-import { holdsRole, useCurrentStaff } from '@/shared/current-staff'
+import { holdsRole, managesBrand, useCurrentStaff } from '@/shared/current-staff'
 import { RecordRows } from '@/shared/list/record-rows'
 import { Loading } from '@/shared/loading'
 import { messages } from '@/shared/messages'
@@ -12,6 +12,7 @@ import { formatPieces, formatSets } from '@/shared/stock/stock-lines'
 import { stockKeepers } from '@/shared/stock/stock-roles'
 import { useMovementFilters } from '@/shared/stock/use-movement-filters'
 import { Button } from '@/shared/ui/button'
+import { ProductMinimums } from './product-minimums'
 import { StockPlaces } from './stock-places'
 import { countInTransit, getProductStock } from './stock-requests'
 
@@ -52,13 +53,23 @@ export function ProductStock({ modelId }: { modelId: string }) {
             {texts.inTransit.replace('{pieces}', formatPieces(inTransit.data))}
           </p>
         ) : null}
+        <ProductMinimums modelId={modelId} />
         <StockPlaces places={places} />
         {holdsRole(brand, stockKeepers) ? (
-          <Button asChild variant="outline" className="self-start">
-            <Link to="/stock/openings/new" search={{ model: modelId }}>
-              {messages.openingStock.add}
-            </Link>
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="outline">
+              <Link to="/stock/openings/new" search={{ model: modelId }}>
+                {messages.openingStock.add}
+              </Link>
+            </Button>
+            {managesBrand(brand) ? (
+              <Button asChild variant="outline">
+                <Link to="/products/$modelId/minimums" params={{ modelId }}>
+                  {messages.productMinimum.set}
+                </Link>
+              </Button>
+            ) : null}
+          </div>
         ) : null}
       </div>
       <section aria-labelledby="movements" className="flex max-w-xl flex-col gap-3">

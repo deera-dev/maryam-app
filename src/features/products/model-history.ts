@@ -45,6 +45,17 @@ export const modelHistoryTables: HistoryTables = {
       },
     },
   },
+  product_minimums: {
+    added: messages.productMinimum.title,
+    removed: messages.productMinimum.title,
+    columns: {
+      size_id: { label: messages.size.title },
+      minimum_quantity: {
+        label: messages.productMinimum.short,
+        show: (value) => formatNumber(Number(value)),
+      },
+    },
+  },
   cutting_results: {
     added: messages.cutting.results,
     removed: messages.cutting.results,

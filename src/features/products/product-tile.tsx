@@ -15,6 +15,14 @@ function StockBadge({ product }: { product: ProductRow }) {
     return <StatusBadge status="draft" label={messages.settings.status.archived} />
   }
   if (product.level === null) return null
+  if (product.level === 'in_stock' && product.is_low) {
+    return (
+      <StatusBadge
+        status="pending"
+        label={`${texts.levels.low} · ${formatPieces(product.quantity ?? 0)}`}
+      />
+    )
+  }
   if (product.level === 'in_stock') {
     return <StatusBadge status="done" label={formatPieces(product.quantity ?? 0)} />
   }

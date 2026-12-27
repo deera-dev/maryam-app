@@ -12,7 +12,7 @@ export async function loadSettings(
   const { data, error } = await client
     .from('brands')
     .select(
-      'name, brand_settings(primary_color, address, whatsapp_number, document_footer, session_timeout_minutes), document_prefixes(document_type, prefix)',
+      'name, brand_settings(primary_color, address, whatsapp_number, document_footer, session_timeout_minutes, sewing_day_limit), document_prefixes(document_type, prefix)',
     )
     .eq('id', brandId)
     .single()
@@ -30,6 +30,7 @@ export async function loadSettings(
     session_timeout_minutes: String(
       settings?.session_timeout_minutes ?? defaultIdleMinutes,
     ),
+    sewing_day_limit: String(settings?.sewing_day_limit ?? ''),
     delivery_note_prefix: prefixOf('delivery_note'),
     receipt_prefix: prefixOf('receipt'),
     payment_slip_prefix: prefixOf('payment_slip'),
@@ -53,6 +54,9 @@ export async function saveSettings(
     whatsapp_number: settings.whatsapp_number,
     document_footer: settings.document_footer,
     session_timeout_minutes: Number(settings.session_timeout_minutes),
+    ...(settings.sewing_day_limit
+      ? { sewing_day_limit: Number(settings.sewing_day_limit) }
+      : {}),
     prefixes: Object.fromEntries(
       Object.entries(prefixFields).map(([type, field]) => [type, settings[field]]),
     ),

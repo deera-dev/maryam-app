@@ -1,6 +1,7 @@
 import type { StaffRole } from '@/shared/current-staff'
 import { choiceAnswers } from './fake-choices'
 import { fakeMasters } from './fake-masters'
+import { minimumAnswers } from './fake-minimums'
 import { openApp } from './fake-supabase'
 
 const midi = { id: 'midi', name: 'Midi' }
@@ -71,6 +72,7 @@ export const stockAnswers = {
       },
     ],
   ],
+  ...minimumAnswers,
   'POST /rest/v1/rpc/count_goods_in_transit': () => [4],
   'POST /rest/v1/rpc/list_stock_movements': () => [
     [
