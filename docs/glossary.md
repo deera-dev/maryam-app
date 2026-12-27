@@ -25,7 +25,7 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Persenan | `commission` | Bagian persen dari hasil, misal dari penjualan, dicatat sebagai tambahan manual dalam rupiah |
 | Riwayat | `history`, tabel `audit_log` | Catatan lengkap setiap perubahan data: sebelum, sesudah, siapa, kapan, alasan, pemberi izin |
 | Periode | `fiscal_period` | Satu putaran nomor kode model, dari tutup buku ke tutup buku berikutnya (setahun). Misal Periode 2027 |
-| Tutup buku | `year_end_closing` | Penutupan pembukuan tahunan. Nomor kode model dimulai lagi dari 001 |
+| Tutup buku | `close_fiscal_period`, `reopen_fiscal_period` | Menutup periode nomor kode, setahun sekali. Nomor kode model dimulai lagi dari 001 |
 | Isian tabel | `entry_table` | Banyak baris yang diisi atau ditempel, lalu disimpan sekali |
 | Pembelian | `purchase` | Satu kali belanja bahan atau alat ke satu supplier, dengan nomor `BL-2612-0001` |
 | Lot | `fabric_lot` | Satu warna dari satu pembelian bahan, dengan kode, sisa, dan harga sendiri |

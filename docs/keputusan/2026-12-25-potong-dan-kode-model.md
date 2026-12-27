@@ -69,4 +69,4 @@ Pemakaian alat hanya dilihat owner, admin, dan keuangan.
 
 - Harga jual, foto, dan menyalinnya dari kode lama.
 - Status potongan di penjahit dan selesai (minggu 4).
-- Tutup buku, dan melanjutkan nomor kode lama saat data awal diimpor.
+- Tutup buku (sudah dibuat, `2026-12-27-tutup-buku.md`), dan melanjutkan nomor kode lama saat data awal diimpor.

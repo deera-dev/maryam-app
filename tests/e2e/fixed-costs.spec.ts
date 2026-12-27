@@ -1,23 +1,7 @@
 import { expect, type Page, test } from '@playwright/test'
 import { runSql } from '../run-sql'
-import { expectHeading, expectToFit, newUsername, signUp } from './accounts-helpers'
-import { addBrand, addCut, addPassedPieces } from './brand-helpers'
-
-async function signInAsOwnerOf(page: Page, subdomain: string) {
-  const username = newUsername()
-  await signUp(page, username)
-  runSql(`
-    with company as (insert into public.companies (name) values ('${subdomain}') returning id),
-    moved as (
-      update public.brands set company_id = company.id from company
-      where brands.subdomain = '${subdomain}'
-    )
-    update public.staff set company_id = company.id from company where staff.username = '${username}';
-    select private.make_owner('${username}')
-  `)
-  await page.getByRole('button', { name: 'Cek lagi' }).click()
-  await expectHeading(page, 'Halo')
-}
+import { expectToFit } from './accounts-helpers'
+import { addBrand, addCut, addPassedPieces, signInAsOwnerOf } from './brand-helpers'
 
 async function paste(page: Page, label: string, text: string) {
   await page.getByLabel(label).evaluate((cell, copied) => {

@@ -51,7 +51,10 @@ export const tablePlaces: Record<string, Place> = {
   fabric_usages: ofParent('product'),
   supply_usages: ofParent('product'),
   finishing_work_logs: ofParent('product'),
-  fiscal_periods: { title: messages.historyList.period },
+  fiscal_periods: {
+    title: messages.historyList.period,
+    page: { to: '/settings/year-closing' },
+  },
   stock_counts: { kind: 'stock_count' },
   stock_count_items: ofParent('stock_count'),
   stock_openings: { kind: 'stock_opening' },

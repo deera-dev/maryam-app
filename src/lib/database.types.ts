@@ -7192,6 +7192,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      close_fiscal_period: { Args: { fiscal_period_id: string }; Returns: undefined }
       close_payroll: {
         Args: { brand_id: string; pays_on: string; worker_ids?: string[] }
         Returns: number
@@ -8989,6 +8990,19 @@ export type Database = {
           name: string
           unpaid_pieces: number
           unpaid_wage: number
+        }[]
+      }
+      list_fiscal_periods: {
+        Args: { brand_id: string }
+        Returns: {
+          can_reopen: boolean
+          codes: number
+          ends_on: string
+          id: string
+          name: string
+          next_name: string
+          starts_on: string
+          uncut_orders: number
         }[]
       }
       list_fixed_cost_sheets: {
@@ -10912,6 +10926,7 @@ export type Database = {
         Args: { brand_id: string; pays_on: string; reason: string }
         Returns: number
       }
+      reopen_fiscal_period: { Args: { fiscal_period_id: string }; Returns: undefined }
       reopen_staff: {
         Args: { staff_id: string }
         Returns: Database['public']['Enums']['staff_status']
