@@ -35,6 +35,12 @@ function openCuts(cuts = [cut(), cut({ id: 'second', code: 'W-002-WLF', pieces: 
 
 const save = () => screen.getByRole('button', { name: 'Simpan' })
 
+function focusSettled() {
+  return new Promise((resolve) => {
+    setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+  })
+}
+
 it('lists every waiting cut with the colors in stock, and saves the filled ones', async () => {
   const { server, user } = openCuts()
   expect(await screen.findByLabelText('Kode model, baris 1')).toHaveValue('W-001-WLF')
@@ -158,6 +164,7 @@ it('takes what the cutting book says, for the garments it says', async () => {
   await user.click(save())
   expect(await screen.findByText(/^Sisanya 18 yard/)).toBeVisible()
   await waitFor(() => expect(screen.getByLabelText('Terpakai, baris 1')).toHaveFocus())
+  await focusSettled()
   await user.type(screen.getByLabelText('Satuan, baris 1'), '{Backspace}senti')
   await user.click(save())
   await waitFor(() =>
