@@ -51,6 +51,12 @@ it('sells one set for cash in few taps, exact money needs no typing', async () =
   expect(server.lastBody('record_sale')).not.toHaveProperty('cash_received')
 })
 
+it('says on the button that the price is for one piece', async () => {
+  openSales('/sales/new')
+  const [midi] = within(await goods()).getAllByRole('button', { name: /^Midi/ })
+  expect(midi).toHaveTextContent(/^Midi Rp.250\.000 per pcs/)
+})
+
 it('leaves out a colour that has run out, and says so on the button', async () => {
   const { user } = openSales('/sales/new')
   await addSet(user)

@@ -24,7 +24,9 @@ export function SizeChip({ model, size, lines, onAddSet, children }: SizeChipPro
       <span className="font-bold">
         {size.name}{' '}
         <span className="text-primary">
-          {size.price === null ? texts.priceless : formatRupiah(size.price)}
+          {size.price === null
+            ? texts.priceless
+            : texts.eachPiece.replace('{price}', formatRupiah(size.price))}
         </span>
       </span>{' '}
       <span className="text-muted-foreground">{describeStock(size)}</span>

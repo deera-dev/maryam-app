@@ -3950,6 +3950,7 @@ export const messages = {
     usualPrice: 'Harga biasa {price}',
     checkPrice: 'Isi harganya dulu.',
     checkPieces: 'Isi jumlahnya dulu.',
+    eachPiece: '{price} per pcs',
     checkLines: 'Pilih barangnya dulu.',
     add: 'Masukkan',
     addWithout: 'Masukkan tanpa {colors}',
