@@ -8,7 +8,7 @@ export const peopleTopics = {
     steps: [
       'Tekan **staf baru minta akses** di **Menunggu**.',
       'Tekan orangnya, pilih **Peran**. Boleh lebih dari satu.',
-      'Kasir dan distribusi: pilih juga lokasinya di **Toko**.',
+      'Kasir: pilih juga tokonya di **Toko**.',
       'Tekan **Setujui**.',
     ],
     questions: [

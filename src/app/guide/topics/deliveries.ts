@@ -67,7 +67,7 @@ export const deliveryTopics = {
       ],
       [
         'Kirimannya tidak kelihatan?',
-        'Kamu cuma bisa menerima untuk tokomu. Minta admin cek **Toko** di akunmu.',
+        'Kasir cuma bisa menerima untuk tokonya sendiri. Minta admin cek **Toko** di akunmu.',
       ],
     ],
   },
