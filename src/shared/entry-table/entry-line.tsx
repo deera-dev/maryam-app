@@ -55,7 +55,8 @@ function EveryLine(props: EntryLineProps) {
     actions,
   } = props
   const numbers = columns.filter(isNumberColumn)
-  const isCrowded = numbers.length > 2 && !numbers.some(({ isLong }) => isLong)
+  const isCrowded =
+    numbers.length > 2 && !numbers.some(({ isLong, isHalf }) => isLong || isHalf)
   const number = String(place + 1)
   const first = columns.find(({ id }) => id !== repeated)?.id
 

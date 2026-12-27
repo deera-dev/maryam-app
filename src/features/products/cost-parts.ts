@@ -93,7 +93,13 @@ export function recordedParts(
       gap: 'sewing',
       source: holdsRole(brand, sewingReaders) && { to: '/sewing/$modelId', params },
     },
-    { id: 'lining', name: texts.lining, total: cost.lining_cost },
+    {
+      id: 'lining',
+      name: texts.lining,
+      total: cost.lining_cost,
+      source:
+        cost.records.lining.length > 0 && holdsRole(brand, cutReaders) && cutTab(modelId),
+    },
     { id: 'embroidery', name: texts.embroidery, total: cost.embroidery_cost },
     {
       id: 'finishing',

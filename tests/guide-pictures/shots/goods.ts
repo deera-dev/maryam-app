@@ -32,16 +32,19 @@ export const productShots: Shots = {
     path: '/products/$id/costs',
     about: ['model', 'W-003-WLF'],
     before: [
-      type('Upah per baju, Upah potong', '1500'),
-      type('Upah per baju, Upah jahit', '20000'),
+      type('Dipakai, Puring', '350'),
+      choose('Diukur dalam, Puring', 'Cm'),
+      type('Untuk berapa baju, Puring', '4'),
+      type('Harga per yard, Puring', '15000'),
     ],
-    marks: { 3: 'Upah per baju, Upah potong', 5: 'Simpan' },
+    from: 'Dipakai, Puring',
+    marks: { 3: 'Dipakai, Puring', 6: 'Simpan' },
   },
   fillCosts: {
     who: 'dewi',
     path: '/products/costs/fill',
     before: [tap(/yang belum lengkap$/)],
-    marks: { 3: /^Kain, baris 1/, 6: 'Simpan' },
+    marks: { 3: /^Kain, baris 1/, 7: 'Simpan' },
   },
   goodsMinimums: {
     who: 'sari',

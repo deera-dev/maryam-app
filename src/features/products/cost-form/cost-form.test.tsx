@@ -11,13 +11,14 @@ const unrecorded = {
   cutting_rate: null,
   cutting_spreads: null,
   finishing_tasks: [],
-  records: { fabric: [], supply: [], sewing: [] },
+  records: { fabric: [], lining: [], supply: [], sewing: [] },
   gaps: ['fabric' as const],
 }
 const item = {
   part: 'supply' as const,
   name: 'Plastik',
   quantity: 1,
+  unit: null,
   unit_price: 1_800,
   for_pieces: 1,
   counted_pieces: 10,
@@ -52,9 +53,11 @@ it('counts what is typed, and saves it', async () => {
   const fabric = within(await part('Kain'))
   expect(fabric.getByLabelText('Nama, Wolfis')).toHaveValue('Wolfis')
   expect(fabric.getByLabelText('Untuk berapa baju, Wolfis')).toHaveValue('10')
-  await user.type(fabric.getByLabelText('Dipakai (yard), Wolfis'), '14,5')
+  await user.type(fabric.getByLabelText('Dipakai, Wolfis'), '14,5')
   await user.type(fabric.getByLabelText('Harga per yard, Wolfis'), '20000')
-  expect(fabric.getByText(/^14,5 × Rp\s20.000 ÷ 10 = Rp\s29.000 per baju$/)).toBeVisible()
+  expect(
+    fabric.getByText(/^14,5 yard × Rp\s20.000 ÷ 10 = Rp\s29.000 per baju$/),
+  ).toBeVisible()
   await user.type(screen.getByLabelText('Upah per baju, Upah jahit'), '35000')
   await user.type(screen.getByLabelText('Biaya, Bordir'), '100000')
   await user.type(screen.getByLabelText('Untuk berapa baju, Bordir'), '10')
@@ -67,6 +70,7 @@ it('counts what is typed, and saves it', async () => {
       part: 'fabric',
       name: 'Wolfis',
       quantity: 14.5,
+      unit: 'yard',
       unit_price: 20_000,
       for_pieces: 10,
     },

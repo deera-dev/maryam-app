@@ -49,6 +49,7 @@ const costItems = z.array(
     part: z.enum(costParts),
     name: z.string().nullable(),
     quantity: z.number(),
+    unit: z.enum(['yard', 'meter', 'centimeter', 'panel']).nullable(),
     unit_price: z.number(),
     for_pieces: z.number(),
     counted_pieces: z.number(),
@@ -62,15 +63,18 @@ const used = { name: z.string(), quantity: z.number(), total: z.number().nullabl
 const mainFabric = z.object({
   name: z.string(),
   unit: z.enum(['yard', 'panel']),
+  price: z.number().nullable(),
 })
+const cutFabrics = z.array(
+  z.object({
+    ...used,
+    unit: z.enum(['yard', 'panel']),
+    unit_price: z.number().nullable(),
+  }),
+)
 const records = z.object({
-  fabric: z.array(
-    z.object({
-      ...used,
-      unit: z.enum(['yard', 'panel']),
-      unit_price: z.number().nullable(),
-    }),
-  ),
+  fabric: cutFabrics,
+  lining: cutFabrics,
   supply: z.array(z.object({ ...used, unit: z.enum(supplyUnits) })),
   sewing: z.array(z.object({ rate: z.number(), quantity: z.number() })),
 })

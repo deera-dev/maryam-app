@@ -7,26 +7,24 @@ import { Loading } from '@/shared/loading'
 import { messages } from '@/shared/messages'
 import { RetryMessage } from '@/shared/retry-message'
 import { Button } from '@/shared/ui/button'
-import { SelectField } from '@/shared/ui/select-field'
 import { ColorwayField } from './colorway-field'
 import type { CuttingPreview } from './cutting-requests'
-import { isUsed, type LengthUnit, type UsedFabric } from './used-fabrics'
+import { type CutPieces, isShared, needsUsedIn, shareOf } from './fabric-share'
+import { LengthFields } from './length-fields'
+import { isUsed, type UsedFabric, unusedColorway } from './used-fabrics'
 
 const texts = messages.cutting
-const lengthUnits = (['yard', 'meter', 'centimeter'] as const).map((value) => ({
-  value,
-  label: messages.receiveFabric.units[value],
-}))
-const unused = { quantity: '', lots: null }
 
 type FabricFieldsProps = {
   used: UsedFabric
   preview: CuttingPreview
+  cut: CutPieces
   onChange: (used: UsedFabric) => void
   onRemove: () => void
 }
 
-export function FabricFields({ used, preview, onChange, onRemove }: FabricFieldsProps) {
+export function FabricFields(props: FabricFieldsProps) {
+  const { used, preview, cut, onChange, onRemove } = props
   const client = useClient()
   const fabric = useQuery({
     queryKey: ['fabrics', 'chosen', used.fabric_id],
@@ -45,7 +43,7 @@ export function FabricFields({ used, preview, onChange, onRemove }: FabricFields
 
   const isPanel = fabric.data.unit === 'panel'
   const unit = isPanel ? 'panel' : used.unit
-  const typed = (colorwayId: string) => used.colorways[colorwayId] ?? unused
+  const typed = (colorwayId: string) => used.colorways[colorwayId] ?? unusedColorway
   const shown = stock.data.filter(
     ({ colorway_id, remaining }) => remaining > 0 || isUsed(typed(colorway_id)),
   )
@@ -66,15 +64,8 @@ export function FabricFields({ used, preview, onChange, onRemove }: FabricFields
           <X aria-hidden className="size-5" />
         </Button>
       </div>
-      {isPanel || shown.length === 0 ? null : (
-        <SelectField
-          label={messages.receiveFabric.unit}
-          choices={lengthUnits}
-          value={used.unit}
-          onChange={({ target }) =>
-            onChange({ ...used, unit: target.value as LengthUnit })
-          }
-        />
+      {shown.length === 0 ? null : (
+        <LengthFields used={used} isPanel={isPanel} onChange={onChange} />
       )}
       {shown.length === 0 ? <p>{texts.usedUp}</p> : null}
       {shown.map(({ colorway_id, code, color_name, remaining }) => (
@@ -85,6 +76,11 @@ export function FabricFields({ used, preview, onChange, onRemove }: FabricFields
           fabricUnit={isPanel ? 'panel' : 'yard'}
           canCopy={unit === (isPanel ? 'panel' : 'yard')}
           used={typed(colorway_id)}
+          measured={{
+            unit,
+            share: isShared(used) ? shareOf(used, colorway_id, cut) : undefined,
+            asksPieces: needsUsedIn(used, cut),
+          }}
           preview={preview.colorways.find((row) => row.colorway_id === colorway_id)}
           onChange={(changed) =>
             onChange({

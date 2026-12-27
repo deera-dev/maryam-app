@@ -7,6 +7,7 @@ const sewing = {
   part: 'sewing',
   name: null,
   quantity: 1,
+  unit: null,
   unit_price: 20_000,
   for_pieces: 1,
   counted_pieces: 10,

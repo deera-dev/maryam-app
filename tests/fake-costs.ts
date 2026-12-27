@@ -36,7 +36,7 @@ export const sampleCosts: ProductCosts = {
     { id: 'fold', name: 'Lipat', quantity: 10, amount: 10_000 },
   ],
   reject_reasons: [],
-  main_fabric: { name: 'Wolfis', unit: 'yard' },
+  main_fabric: { name: 'Wolfis', unit: 'yard', price: null },
   records: {
     fabric: [
       {
@@ -47,6 +47,7 @@ export const sampleCosts: ProductCosts = {
         total: 290_000,
       },
     ],
+    lining: [],
     supply: [{ name: 'Kancing', unit: 'piece', quantity: 60, total: 480_000 }],
     sewing: [{ rate: 6_000, quantity: 10 }],
   },
@@ -88,7 +89,7 @@ type Changes = {
   costs?: Partial<ProductCosts>
   row?: Partial<typeof listed>
   sees?: boolean
-  names?: { part: string; name: string; price: number | null }[]
+  names?: { part: string; name: string; price: number | null; unit?: string | null }[]
 }
 
 export function openCosts(
@@ -103,7 +104,9 @@ export function openCosts(
     'POST /rest/v1/rpc/get_product_costs': () => [[{ ...sampleCosts, ...costs }]],
     'POST /rest/v1/rpc/list_product_costs': () => [[{ ...listed, ...row }]],
     'POST /rest/v1/rpc/preview_product_costs': () => [{ ...sampleCosts, ...costs }],
-    'POST /rest/v1/rpc/list_cost_names': () => [names],
+    'POST /rest/v1/rpc/list_cost_names': () => [
+      names.map((name) => ({ unit: null, ...name })),
+    ],
     'POST /rest/v1/rpc/save_product_costs': () => [null, 204],
   })
   return { server, user: openApp(path) }

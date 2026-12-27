@@ -9,10 +9,11 @@ import { messages } from '@/shared/messages'
 import { NewRecordPage } from '@/shared/records/new-record-page'
 import { refreshRecords } from '@/shared/records/refresh-records'
 import { RetryMessage } from '@/shared/retry-message'
-import { buildCostedModels, type CostedModels, readCosts } from './cost-rows'
+import { useCostNames } from '../cost-form/cost-names'
+import { buildCostedModels, type CostedModels } from './cost-rows'
 import { CostSheetFields } from './cost-sheet-fields'
 import { getCostSheet, saveCostSheet } from './cost-sheet-requests'
-import { costSheetRules } from './cost-sheet-rules'
+import { costSheetRules, readCostSheet } from './cost-sheet-rules'
 
 const texts = messages.costSheet
 
@@ -63,16 +64,18 @@ function CostSheetForm({ draftId, models }: CostSheetFormProps) {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const { brand } = useCurrentStaff()
-  const rules = useMemo(() => costSheetRules(models), [models])
+  const names = useCostNames()
+  const known = useMemo(() => ({ models, names }), [models, names])
+  const rules = useMemo(() => costSheetRules(known), [known])
 
   return (
     <DraftForm
       target={{ brandId: brand.id, formName: 'cost_sheet', recordId: null }}
       draftId={draftId}
       rules={rules}
-      labels={{ rows: texts.table }}
+      labels={{ rows: texts.table, fabrics: texts.cloth }}
       isWide
-      load={async () => ({ rows: '' })}
+      load={async () => ({ rows: '', fabrics: '' })}
       save={({ costs }, draft) => saveCostSheet(client, brand.id, costs, draft)}
       onSaved={async () => {
         await refreshRecords(queryClient)
@@ -82,12 +85,17 @@ function CostSheetForm({ draftId, models }: CostSheetFormProps) {
         <span className="title break-words text-2xl">
           {texts.count.replace(
             '{amount}',
-            String(readCosts(form.watch('rows'), models).costs.length),
+            String(
+              readCostSheet(
+                { rows: form.watch('rows'), fabrics: form.watch('fabrics') },
+                known,
+              ).costs.length,
+            ),
           )}
         </span>
       )}
     >
-      {(form) => <CostSheetFields form={form} models={models} />}
+      {(form) => <CostSheetFields form={form} known={known} />}
     </DraftForm>
   )
 }

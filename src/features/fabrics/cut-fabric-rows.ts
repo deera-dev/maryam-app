@@ -6,28 +6,26 @@ import {
   type RowProblems,
   readRows,
 } from '@/shared/entry-table/entry-rows'
-import { formatQuantity } from '@/shared/fabrics/fabric-names'
+import type { LengthUnit } from '@/shared/fabrics/fabric-length'
 import { formatNumber } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { describeUnknownCode } from '@/shared/product-models/model-choices'
 import { readQuantity } from '@/shared/purchases/purchase-rules'
-import type { FabricChoice } from './fabric-directory'
+import {
+  checkStock,
+  type FilledRow,
+  type MeasuredRow,
+  measure,
+} from './cut-fabric-measure'
+import { isShared, readUnit } from './cut-fabric-use'
 import type { CutFabricContext, UnfilledChoice } from './unfilled-models'
 
 const texts = messages.cutFabric
-
-type FilledRow = {
-  cut: UnfilledChoice
-  fabric: FabricChoice
-  colorway_id: string
-  quantity: number
-  typedPieces: string
-  report: ReportProblem
-}
+const lengthTexts = messages.fabricLength
 
 export type FilledCut = {
   product_model_id: string
-  usages: { colorway_id: string; unit: 'yard' | 'panel'; quantity: number }[]
+  usages: { colorway_id: string; unit: LengthUnit; quantity: number }[]
   pieces: { colorway_id: string; quantity: number }[]
 }
 
@@ -53,12 +51,30 @@ function readRow(
   else if (!color.trim()) report('color', messages.check.choose, true)
   else if (!colorway) report('color', texts.unknownColor)
   if (!(quantity > 0)) report('quantity', messages.purchase.checkQuantity)
-  else if (fabric?.unit === 'panel' && !Number.isInteger(quantity)) {
-    report('quantity', messages.receiveFabric.wholePanels)
+  const unit = fabric && readUnit(row, fabric.unit)
+  if (fabric && !unit) {
+    report(
+      'unit',
+      fabric.unit === 'panel' ? lengthTexts.noUnit : messages.entryTable.unknown,
+    )
   }
-  if (!cut || !fabric || !colorway || !(quantity > 0)) return undefined
+  const forPieces = isShared(row) ? Number(row.for_pieces) : undefined
+  if (forPieces !== undefined && !(Number.isInteger(forPieces) && forPieces > 0)) {
+    report('for_pieces', lengthTexts.checkForPieces)
+    return undefined
+  }
+  if (!cut || !fabric || !colorway || !unit || !(quantity > 0)) return undefined
   const typedPieces = (row.pieces ?? '').trim()
-  return { cut, fabric, colorway_id: colorway.id, quantity, typedPieces, report }
+  return {
+    cut,
+    fabric,
+    colorway_id: colorway.id,
+    quantity,
+    unit,
+    forPieces,
+    typedPieces,
+    report,
+  }
 }
 
 function readPieces(rows: FilledRow[], { pieces: total, was_inspected }: UnfilledChoice) {
@@ -84,7 +100,7 @@ function readPieces(rows: FilledRow[], { pieces: total, was_inspected }: Unfille
   return pieces
 }
 
-function readCut(rows: FilledRow[], cut: UnfilledChoice): FilledCut {
+function readCut(rows: MeasuredRow[], cut: UnfilledChoice): FilledCut {
   const main = rows.filter(({ fabric }) => fabric.id === cut.main_fabric_id)
   const seen = new Set<string>()
   for (const { colorway_id, report } of rows) {
@@ -96,27 +112,12 @@ function readCut(rows: FilledRow[], cut: UnfilledChoice): FilledCut {
   }
   return {
     product_model_id: cut.id,
-    usages: rows.map(({ colorway_id, fabric, quantity }) => ({
+    usages: rows.map(({ colorway_id, unit, total }) => ({
       colorway_id,
-      unit: fabric.unit,
-      quantity,
+      unit,
+      quantity: total,
     })),
     pieces: readPieces(main, cut),
-  }
-}
-
-function checkStock(filled: FilledRow[], { models }: CutFabricContext) {
-  const taken = new Map<string, number>()
-  for (const { colorway_id, quantity, fabric, report } of filled) {
-    const remaining = models.remaining.get(colorway_id) ?? 0
-    const total = (taken.get(colorway_id) ?? 0) + quantity
-    taken.set(colorway_id, total)
-    if (total > remaining + 0.001) {
-      report(
-        'quantity',
-        texts.notEnough.replace('{amount}', formatQuantity(remaining, fabric.unit)),
-      )
-    }
   }
 }
 
@@ -138,9 +139,15 @@ export function readCutFabrics(content: string, context: CutFabricContext) {
     if (read) filled.push(read)
   })
 
-  checkStock(filled, context)
-  const byCut = new Map<UnfilledChoice, FilledRow[]>()
-  for (const row of filled) byCut.set(row.cut, [...(byCut.get(row.cut) ?? []), row])
+  const measured = filled.map((row) =>
+    measure(
+      row,
+      filled.filter(({ cut }) => cut === row.cut),
+    ),
+  )
+  checkStock(measured, context)
+  const byCut = new Map<UnfilledChoice, MeasuredRow[]>()
+  for (const row of measured) byCut.set(row.cut, [...(byCut.get(row.cut) ?? []), row])
   return {
     problems,
     cuts: [...byCut].map(([cut, cutRows]) => readCut(cutRows, cut)),

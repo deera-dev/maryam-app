@@ -1393,6 +1393,21 @@ export const messages = {
     newColor: 'Warna baru: {color} di {fabric}',
     again: 'Terima bahan lagi',
   },
+  fabricLength: {
+    short: { yard: 'yard', meter: 'm', centimeter: 'cm', panel: 'panel' },
+    share: '{used} ÷ {for} × {pieces} baju',
+    forPieces: 'Untuk berapa baju',
+    forPiecesHint: 'Kosongkan kalau jumlahnya untuk semua baju.',
+    checkForPieces: 'Isi berapa baju dengan angka, tanpa koma.',
+    usedIn: 'Dipakai di berapa baju',
+    forAll: '= {amount} untuk {pieces} baju',
+    unit: 'Satuan',
+    noUnit: 'Kain ini dihitung per panel. Kosongkan satuannya.',
+    usedInRow: 'Isi warna ini dipakai di berapa baju.',
+    needsPieces: 'Isi dulu hasil potongnya, nanti totalnya kehitung.',
+    missingPieces:
+      'Isi dulu hasil potongnya, atau dipakai di berapa baju untuk tiap warna.',
+  },
   fabricLot: {
     title: 'Bahan masuk',
     search: 'Cari kode, bahan, atau supplier',
@@ -1832,12 +1847,13 @@ export const messages = {
   },
   cutFabric: {
     title: 'Isi kain potongan',
-    hint: 'Isi kain yang terpakai saja. Kalau warnanya lebih dari satu, isi juga hasil potong tiap warna.',
+    hint: 'Isi kain yang terpakai saja. Boleh ketik seperti di buku potongan: 350 cm untuk 4 baju, nanti dihitung ke yard buat semua hasil potong. Kalau jumlahnya sudah untuk semua, kosongkan Untuk berapa baju. Kalau warnanya lebih dari satu, isi juga hasil potong tiap warna.',
     table: 'Kain per kode',
     quantity: 'Terpakai',
     pieces: 'Hasil potong',
     remaining: 'sisa {amount}',
     ofTotal: 'dari {amount}',
+    forAll: 'semua',
     unknownColor: 'Warna ini belum ada. Catat dulu di Terima bahan atau Stok awal.',
     sameColor: 'Warna ini sudah ada di atas. Jadikan satu baris.',
     missingMain: 'Isi juga kain utamanya, {fabric}.',
@@ -3073,7 +3089,7 @@ export const messages = {
     parts: {
       fabric: {
         title: 'Kain',
-        hint: 'Kain yang dipakai dikali harganya, lalu dibagi jumlah baju.',
+        hint: 'Kain yang dipakai dikali harganya, lalu dibagi jumlah baju. Boleh cm, m, atau yard, nanti dihitung ke yard.',
       },
       supply: {
         title: 'Alat dan aksesoris',
@@ -3085,7 +3101,10 @@ export const messages = {
         title: 'Finishing',
         hint: 'Setrika, pasang kancing, dan lipat untuk 1 baju, dijumlah.',
       },
-      lining: { title: 'Puring', hint: 'Kosongkan kalau tidak pakai puring.' },
+      lining: {
+        title: 'Puring',
+        hint: 'Ketik seperti di buku potongan: terpakai berapa untuk berapa baju. Nanti dihitung ke yard. Kosongkan kalau tidak pakai puring.',
+      },
       embroidery: { title: 'Bordir', hint: 'Kosongkan kalau tidak pakai bordir.' },
       other: {
         title: 'Biaya lain',
@@ -3094,6 +3113,7 @@ export const messages = {
     },
     add: {
       fabric: 'Tambah kain',
+      lining: 'Tambah puring',
       supply: 'Tambah alat atau aksesoris',
       other: 'Tambah biaya',
     },
@@ -3127,6 +3147,7 @@ export const messages = {
     withoutFinishing: 'Tidak pakai finishing',
     known: 'Sudah tahu HPP-nya?',
     knownField: 'HPP per baju (boleh kosong)',
+    knownPrice: 'Dari harga beli terakhir. Boleh diganti.',
     knownHint:
       'Dipakai selama bagian di atas belum lengkap. Begitu semuanya terisi, hitungan rincinya yang dipakai. Isinya tanpa biaya tetap.',
     knownUnused:
@@ -3192,6 +3213,15 @@ export const messages = {
     recorded: 'Ada',
     isRecorded: 'Sudah ada catatannya. Kosongkan kotak ini.',
     isDetailed: 'Bagian ini diisi rinci. Ubah di halaman kodenya.',
+    isInCloth: 'Sudah diisi di tabel Kain dan puring. Kosongkan kotak ini.',
+    cloth: 'Kain dan puring',
+    clothHint:
+      'Ketik seperti di buku potongan: terpakai berapa, untuk berapa baju. Boleh cm, m, atau yard, nanti dihitung ke yard. Harga yang dikosongkan ikut harga beli terakhir.',
+    part: 'Bagian',
+    clothName: 'Nama kain',
+    clothPrice: 'Harga per yard',
+    clothRecorded: 'Sudah ada catatannya. Hapus baris ini.',
+    addWithoutCloth: 'Tambah {amount} kode tanpa kain',
   },
   fixedCost: {
     title: 'Biaya tetap',

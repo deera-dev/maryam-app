@@ -13,6 +13,7 @@ function toUsedColorway(taken: Taken[]): UsedColorway {
   return {
     quantity: typeQuantity(total),
     lots: lots.length > 1 ? Object.fromEntries(lots) : null,
+    pieces: '',
   }
 }
 
@@ -23,6 +24,7 @@ function toUsedFabrics(usages: Taken[]): UsedFabric[] {
     return {
       fabric_id,
       unit: taken[0]?.unit ?? 'yard',
+      for_pieces: '',
       colorways: Object.fromEntries(
         colorwayIds.map((id) => [
           id,

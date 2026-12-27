@@ -3650,6 +3650,7 @@ export type Database = {
           product_model_id: string
           quantity: number
           sort_order: number
+          unit: Database['public']['Enums']['quantity_unit'] | null
           unit_price: number
         }
         ComputedFields: never
@@ -3664,6 +3665,7 @@ export type Database = {
           product_model_id: string
           quantity?: number
           sort_order?: number
+          unit?: Database['public']['Enums']['quantity_unit'] | null
           unit_price: number
         }
         Update: {
@@ -3677,6 +3679,7 @@ export type Database = {
           product_model_id?: string
           quantity?: number
           sort_order?: number
+          unit?: Database['public']['Enums']['quantity_unit'] | null
           unit_price?: number
         }
         Relationships: [

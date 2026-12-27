@@ -15,7 +15,8 @@ Komponen modal per pcs per kode model:
 | Bahan | Cutting dan harga lot asal (4.4) |
 | Alat | Pemakaian alat per kode model (4.3) |
 | Upah jahit | Upah per pcs dari data penjahit dan kode model (4.6, 4.7) |
-| Puring, bordir, dan biaya lain | Diketik per kode model di "Isi HPP" (`product_model_cost_items`) |
+| Puring | Dari kain jenis puring yang tercatat di potongan. Kalau belum ada, diketik di "Isi HPP": terpakai berapa (cm, m, atau yard), untuk berapa baju, dan harga per yard |
+| Bordir dan biaya lain | Diketik per kode model di "Isi HPP" (`product_model_cost_items`) |
 | Finishing | Total upah borongan finishing kode model itu (4.8) |
 | Upah potong | Tarif per pcs menurut jumlah gelaran × hasil potong (4.7, `cutting_wages`) |
 | Biaya tetap | Gaji, listrik, dan sewa yang dibagi rata ke tiap pcs, dari Pengaturan (`fixed_costs`) |
@@ -40,7 +41,7 @@ Yang sudah jadi (26 Des 2026), penjelasannya di `docs/keputusan/2026-12-26-hpp-l
 - Halaman **HPP** di menu Produk: semua kode dengan tiap komponen, bisa jadi tabel dan diunduh.
 - **Biaya tetap** di Pengaturan, untuk owner: gaji, listrik, sewa, dan biaya toko, berlaku mulai tanggal tertentu.
 - Tab **HPP** di halaman produk: rincian per pcs sampai masuk toko, yang belum dicatat dengan tombol mengisinya, upah finishing per pekerjaan, barang rusak dan alasannya, dan tautan ke kartu jahit dan finishing.
-- **Isi HPP**: semua bagian satu kode di satu halaman. Yang sudah dicatat terisi sendiri, sisanya diketik, totalnya langsung dihitung (`docs/keputusan/2026-12-27-isi-hpp-satu-halaman.md`).
+- **Isi HPP**: semua bagian satu kode di satu halaman. Yang sudah dicatat terisi sendiri, sisanya diketik, totalnya langsung dihitung (`docs/keputusan/2026-12-27-isi-hpp-satu-halaman.md`). Kain dan puring diketik seperti di buku potongan (`docs/keputusan/2026-12-27-kain-dari-buku-potongan.md`).
 - **Harga dasar**: harga plastik, hangtag, label, dan lainnya yang masuk ke HPP semua kode (`standard_costs`).
 - Banyak kode sekaligus lewat **Isi HPP banyak kode**, atau **Salin ke kode lain** dari satu kode.
 - **HPP yang sudah diketahui** bisa diisi langsung (`docs/keputusan/2026-12-27-hpp-diisi-langsung.md`).

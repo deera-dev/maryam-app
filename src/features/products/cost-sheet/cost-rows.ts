@@ -11,6 +11,7 @@ import {
 import { formatNumber } from '@/shared/format'
 import { messages } from '@/shared/messages'
 import { describeUnknownCode, modelChoice } from '@/shared/product-models/model-choices'
+import type { TypedItem } from '../cost-requests'
 import { type CostedModel, type SheetPart, sheetParts } from './cost-sheet-requests'
 
 const texts = messages.costSheet
@@ -25,6 +26,7 @@ export type EnteredCost = {
   product_model_id: string
   known_cost?: number
   typed?: Partial<Record<SheetPart, number>>
+  lines?: TypedItem[]
   without_supplies?: true
   without_finishing?: boolean
 }
@@ -81,7 +83,9 @@ export function costColumns(models: CostedModels): EntryColumn[] {
 const isFilled = (row: EntryRow) =>
   [...amounts, 'without_supplies'].some((id) => row[id]?.trim())
 
-export function readCosts(content: string, models: CostedModels) {
+type Lines = Map<string, TypedItem[]>
+
+export function readCosts(content: string, models: CostedModels, lines: Lines) {
   const problems: RowProblems = {}
   const costs = new Map<string, EnteredCost>()
   let skipped = 0
@@ -105,7 +109,9 @@ export function readCosts(content: string, models: CostedModels) {
       if (!(amount >= 0 && amount <= highest)) report(id, messages.purchase.checkPrice)
       else if (id === 'known_cost') cost.known_cost = amount
       else if (model.recorded.includes(id)) report(id, texts.isRecorded)
-      else if (model.detailed.includes(id)) report(id, texts.isDetailed)
+      else if (lines.get(model.id)?.some(({ part }) => part === id)) {
+        report(id, texts.isInCloth)
+      } else if (model.detailed.includes(id)) report(id, texts.isDetailed)
       else {
         cost.typed = { ...cost.typed, [id]: amount }
         if (id === 'finishing') cost.without_finishing = amount === 0
