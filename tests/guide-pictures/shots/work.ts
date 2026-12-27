@@ -93,8 +93,14 @@ export const payShots: Shots = {
   payAdjustments: {
     who: 'sari',
     path: '/pay-adjustments/new',
-    before: [pick('Pekerja', /Yati/), type('Jumlah', '50000'), type('Alasan', 'Lembur')],
-    marks: { 2: 'Pekerja', 3: 'Alasan', 4: 'Simpan' },
+    before: [
+      pick('Pekerja', /Yati/),
+      choose('Jenis tambahan', 'Lembur'),
+      type('Jumlah', '50000'),
+      type('Alasan', 'Toko ramai'),
+    ],
+    from: 'Tambahan atau potongan',
+    marks: { 2: 'Jenis tambahan', 3: 'Alasan', 4: 'Simpan' },
   },
   deductions: {
     who: 'dewi',
