@@ -207,6 +207,8 @@ Nama di kode ditulis tunggal. Tabelnya jamak, misal `sale` jadi `sales`. Di Type
 | Nota | `payment_slip` | Bukti bayar upah atau gaji |
 | Draf | `form_draft` | Isian formulir yang belum disimpan |
 | Ambil alih | `take_over` | Melanjutkan draf yang sedang diisi orang lain |
+| Panduan | `guide` | Cara pakai aplikasi, `src/app/guide/`. Satu tugas di dalamnya `topic` |
+| Tugas harian | `daily_topics` | 3 sampai 5 tugas per peran di Beranda waktu pertama kali buka |
 | Mulai baru | `discard` | Membuang draf dan mulai dari formulir kosong |
 | Catatan error | `error_log` | Error aplikasi yang digabung per pesan dan layar, tanpa data pribadi |
 | Laporan | `report` | `get_report`. Jenisnya `report_kind`: `sales`, `profit`, `stock`, `production`, `wages`, `cash`, `materials`, `rejects` |

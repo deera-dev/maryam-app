@@ -526,7 +526,7 @@ Selesai kalau semua laporan bisa diunduh, angkanya cocok dengan buku mutasi, dan
 - **Daftar "Menunggu"** di beranda semua peran: pekerjaan yang menunggu orang itu, misal "3 potongan belum disetor", "2 staf baru minta akses". Sekali tekan langsung ke layarnya. Aturan apa yang dianggap menunggu dihitung di database.
 - **Laporan masalah**: tombol "Laporkan masalah" di menu Akun mencatat laporan beserta layar, brand, versi aplikasi, dan error terakhir. Laporan dari grup WhatsApp dan dari PJ harian dicatat ke daftar yang sama oleh PJ atau Denny, dengan tanda sumbernya. Status Baru, Dikerjakan, Selesai, memakai warna status yang sama dengan seluruh aplikasi. Pelapor dapat notifikasi saat laporannya selesai. Laporan bulanan ke om diambil dari daftar ini.
 - **Impor data awal** dari template Excel (lihat 10.2).
-- **Panduan pertama kali** per peran, 3 sampai 5 langkah, teks dari `messages.ts`, bisa diputar ulang dari menu Akun.
+- **Panduan pertama kali** per peran, 3 sampai 5 tugas harian di Beranda, bisa diputar ulang dari menu Akun. Tiap tugas membuka halamannya di **Panduan**: langkah, gambar layar, dan tanya jawab, untuk semua fitur tiap peran, bisa dicari dan dicetak (`docs/keputusan/2026-12-27-panduan-staf.md`).
 - **Pemantau error buatan sendiri** (lihat 7.5).
 
 ### 4.16 Cari, filter, dan urutkan per daftar
@@ -842,9 +842,9 @@ Catatan:
 
 - PJ harian dilatih paling dulu dan paling lengkap.
 - Tiap kelompok (kasir, penjahit, gudang, dan lainnya) dilatih sekitar 15 sampai 30 menit, hanya untuk tombol miliknya, langsung mencoba di dev dengan data contoh.
-- Panduan dalam aplikasi 3 sampai 5 langkah saat pertama kali membuka dengan akun asli, bisa diputar ulang dari menu Akun.
+- Tugas harian peran itu, 3 sampai 5, tampil di Beranda saat pertama kali membuka dengan akun asli, bisa diputar ulang dari menu Akun.
 - Video pendek per tugas bisa ditambah kalau dibutuhkan.
-- **[Default]** Satu halaman panduan pemakai per peran dengan gambar layar, diserahkan ke om bersama CHANGELOG.
+- Panduan pemakai per peran dengan gambar layar ada di aplikasi, dan dicetak dari **Panduan** untuk diserahkan ke om bersama CHANGELOG.
 
 ### 10.4 Hari dipakai
 

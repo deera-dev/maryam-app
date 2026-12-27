@@ -13,7 +13,7 @@ Bagian terakhir dari contoh yang disetujui Denny ("Setuju semua").
 - Owner yang juga punya peran lain tetap mendapat pintasan peran itu.
 
 ## Petunjuk singkat
-- Satu kalimat di Beranda owner, Semua kode, Terima setoran, dan Jual. Hilang setelah **Oke**, dan diingat per orang di alat itu.
+- Satu kalimat di Semua kode, Terima setoran, dan Jual (di Beranda diganti tugas harian per peran sejak `2026-12-27-panduan-staf.md`). Hilang setelah **Oke**, dan diingat per orang di alat itu.
 - **Tampilkan petunjuk lagi** ada di Akun.
 
 ## Belum
