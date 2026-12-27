@@ -104,7 +104,7 @@ it('takes a table from Excel, and registers what is new on the way', async () =>
   )
   expect(screen.getByLabelText('Bahan, baris 2')).toHaveValue('MJF 256 Wolfis')
   expect(screen.getByLabelText('Harga per yard, baris 3')).toHaveValue('dua puluh')
-  expect(screen.getAllByText('Belum ada di daftar. Cek ejaannya.')).toHaveLength(2)
+  expect(screen.getAllByText(/tekan Daftarkan di bawah tabel/)).toHaveLength(2)
   const missing = within(screen.getByRole('region', { name: 'Belum ada di daftar' }))
   expect(missing.getByText('Voal Premium')).toBeVisible()
   await user.click(
@@ -164,4 +164,25 @@ it('takes rows from the paste sheet, and drops a row again', async () => {
   await user.click(screen.getByRole('button', { name: 'Hapus baris 2' }))
   expect(screen.queryByText(/Samakan harganya/)).not.toBeInTheDocument()
   expect(screen.getByLabelText('Bahan, baris 2')).toHaveValue('')
+})
+
+it('adds a new supplier on the way, and keeps what was typed', async () => {
+  const { server, user } = openFabrics('/fabrics/receive')
+  const suppliers = [{ id: 'cotton', name: 'Toko Kain', archived_at: null }]
+  server.state.answers['GET /rest/v1/suppliers'] = () => [suppliers]
+  server.state.answers['POST /rest/v1/rpc/save_supplier'] = () => {
+    suppliers.push({ id: 'new', name: 'Toko Contoh', archived_at: null })
+    return [null, 204]
+  }
+  await pickWolfis(user)
+  await user.type(screen.getByLabelText('Jumlah, baris 1'), '20')
+  await user.click(screen.getByRole('link', { name: 'Tambah supplier' }))
+  await user.type(await screen.findByLabelText('Nama supplier'), 'Toko Contoh')
+  await user.click(screen.getByRole('button', { name: 'Simpan' }))
+
+  expect(await screen.findByLabelText('Jumlah, baris 1')).toHaveValue('20')
+  expect(user.history.location.pathname).toBe('/fabrics/receive')
+  await screen.findByRole('option', { name: 'Toko Contoh' })
+  await user.selectOptions(screen.getByLabelText('Supplier'), 'Toko Contoh')
+  expect(screen.getByLabelText('Supplier')).toHaveValue('new')
 })
