@@ -10,6 +10,10 @@ it('prints the recap of the week with pieces per level and day', async () => {
   const sheet = within(
     await screen.findByRole('article', { name: 'Rekap setoran, Sabtu 26 Des 2026' }),
   )
+  expect(screen.getByRole('region', { name: 'Contoh cetakan' })).toHaveAttribute(
+    'tabindex',
+    '0',
+  )
   const rows = sheet.getAllByRole('row').map((row) => row.textContent)
   expect(rows[1]).toContain('29 · SariS6')
   expect(rows[2]).toBe('M9920.000')
