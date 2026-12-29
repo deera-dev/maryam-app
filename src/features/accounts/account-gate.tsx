@@ -55,7 +55,10 @@ function AccountStatus({ userId }: { userId: string }) {
         title={messages.ownPassword.firstTitle}
         body={messages.ownPassword.firstBody}
       >
-        <PasswordForm onSaved={() => account.refetch()} />
+        <PasswordForm
+          username={account.data.username}
+          onSaved={() => account.refetch()}
+        />
         <SignOutButton />
       </ScreenMessage>
     )

@@ -22,7 +22,7 @@ type NewPasswordProps = { ticket: Ticket; onForget: () => void }
 export function NewPassword({ ticket, onForget }: NewPasswordProps) {
   const client = useClient()
   const navigate = useNavigate()
-  const form = useRulesForm(newPasswordRules, { next: '' })
+  const form = useRulesForm(newPasswordRules(ticket.username), { next: '' })
   const save = useMutation({
     gcTime: 0,
     mutationFn: async (password: string) => {

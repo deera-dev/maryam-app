@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { Link, Navigate, useNavigate } from '@tanstack/react-router'
 import { useClient } from '@/lib/supabase'
+import { newLoginRules } from '@/shared/credential-rules'
 import { readErrorCode } from '@/shared/error-messages'
 import { messages } from '@/shared/messages'
 import { BackLink } from '@/shared/records/role-only'
@@ -11,14 +12,13 @@ import { FormField } from '@/shared/ui/form-field'
 import { useRulesForm } from '@/shared/use-rules-form'
 import { AccountForm } from './account-form'
 import { signIn, signUp } from './account-requests'
-import { signUpRules } from './form-rules'
 import { useSession } from './session'
 
 export function SignUpPage() {
   const client = useClient()
   const navigate = useNavigate()
   const { session } = useSession()
-  const form = useRulesForm(signUpRules, { username: '', password: '' })
+  const form = useRulesForm(newLoginRules, { username: '', password: '' })
   const { errors } = form.formState
 
   const attempt = useMutation({

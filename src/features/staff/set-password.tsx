@@ -10,8 +10,6 @@ import { type StaffDetail, setStaffPassword } from './staff-requests'
 import { staffName } from './staff-status'
 import { announce, useStaffChange } from './use-staff-change'
 
-const rules = z.object({ password: newPasswordRule })
-
 export function SetPassword({ staff }: { staff: StaffDetail }) {
   if (!staff.can_set_password) return null
 
@@ -35,6 +33,7 @@ export function SetPassword({ staff }: { staff: StaffDetail }) {
 }
 
 function PasswordForm({ staff, onSaved }: { staff: StaffDetail; onSaved: () => void }) {
+  const rules = z.object({ password: newPasswordRule(staff.username) })
   const form = useRulesForm(rules, { password: '' })
   const save = useStaffChange<string>({
     change: (client, password) => setStaffPassword(client, staff.id, password),

@@ -1,6 +1,7 @@
 import { type SupabaseContext, withSupabase } from '@supabase/server'
 import { z } from 'zod'
 import { giveUp, refuse } from '../_shared/answers.ts'
+import { isEasyPassword } from '../_shared/easy-password.ts'
 import { createLogin, passwordSchema, usernameSchema } from '../_shared/login.ts'
 
 const requestSchema = z.object({
@@ -33,6 +34,7 @@ async function handleCreateStaff(request: Request, { supabase }: SupabaseContext
     .maybeSingle()
   if (brandError) return giveUp('create-staff', brandError)
   if (!ownBrand) return refuse(403, 'not_allowed')
+  if (isEasyPassword(password, person.username)) return refuse(400, 'weak_password')
 
   const login = await createLogin(password)
   if (login.error?.code === 'weak_password') return refuse(400, 'weak_password')

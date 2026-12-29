@@ -2,6 +2,7 @@ import { withSupabase } from '@supabase/server'
 import { createAdminClient } from '@supabase/server/core'
 import { z } from 'zod'
 import { clientAddress, giveUp, refuse } from '../_shared/answers.ts'
+import { isEasyPassword } from '../_shared/easy-password.ts'
 import { passwordSchema } from '../_shared/login.ts'
 
 const screen = 'forgot-password'
@@ -29,6 +30,7 @@ async function check(token: string) {
 }
 
 async function finish(token: string, password: string) {
+  if (isEasyPassword(password)) return refuse(400, 'weak_password')
   const database = createAdminClient()
   const { data: loginId, error } = await database.rpc('use_password_request', { token })
   if (error) return giveUp(screen, error)

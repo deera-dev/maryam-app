@@ -9,7 +9,7 @@ export const errorTexts: Record<string, string> = {
   too_many_sign_ups: messages.error.tooManySignUps,
   too_many_password_requests: messages.error.tooManyPasswordRequests,
   password_request_ended: messages.error.passwordRequestEnded,
-  weak_password: messages.error.weakPassword,
+  weak_password: messages.check.easyPassword,
   session_not_found: messages.error.sessionEnded,
   session_expired: messages.error.sessionEnded,
   not_allowed: messages.error.notAllowed,

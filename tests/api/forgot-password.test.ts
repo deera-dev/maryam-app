@@ -133,3 +133,15 @@ test('a guessed token and a caller without the app key are refused', async () =>
   )
   expect(status).toBe(401)
 })
+
+test('an easy password is refused without using up the approval', async () => {
+  const username = await signUp()
+  const { token, code } = await ask(username)
+  await approve(username, code)
+  expect(await finish(token, '12345678')).toEqual({
+    status: 400,
+    body: { error: 'weak_password' },
+  })
+  expect((await check(token)).body).toEqual({ status: 'approved' })
+  expect(await finish(token)).toEqual({ status: 200, body: {} })
+})

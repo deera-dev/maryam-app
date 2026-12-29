@@ -115,3 +115,13 @@ it('leads to the page for a forgotten password', async () => {
   await user.click(await screen.findByRole('link', { name: 'Lupa kata sandi?' }))
   expect(await screen.findByRole('heading', { name: 'Lupa kata sandi' })).toBeVisible()
 })
+
+it('still lets in someone whose password is easy to guess', async () => {
+  const server = fakeSupabase()
+  const user = openApp('/sign-in')
+  await user.type(await screen.findByLabelText('Nama pengguna'), 'rina')
+  await user.type(screen.getByLabelText('Kata sandi'), '12345678')
+  await user.click(screen.getByRole('button', { name: 'Masuk' }))
+  expect(await screen.findByRole('heading', { name: /^Halo/ })).toBeVisible()
+  expect(server.sent('/functions/v1/sign-in')).toHaveLength(1)
+})

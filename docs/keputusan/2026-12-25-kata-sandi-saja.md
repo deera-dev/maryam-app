@@ -6,6 +6,6 @@
 
 **Yang diubah:** layar pasang dan isi kode dihapus. `private.current_staff_id()` hanya melihat status akun, dan `my_account()` tidak lagi membalas penanda verifikasi.
 
-**Yang disadari:** siapa pun yang tahu kata sandi owner bisa membuka gaji dan keuangan. Yang masih menjaga: batas percobaan masuk, kata sandi minimal 8 huruf, keluar sendiri kalau lama tidak dipakai, dan riwayat semua perubahan. Menutup akun dari aplikasi menyusul bersama layar Staf.
+**Yang disadari:** siapa pun yang tahu kata sandi owner bisa membuka gaji dan keuangan. Yang masih menjaga: batas percobaan masuk, kata sandi minimal 8 huruf yang tidak mudah ditebak (`2026-12-29-kata-sandi-mudah-ditebak.md`), keluar sendiri kalau lama tidak dipakai, dan riwayat semua perubahan. Menutup akun dari aplikasi menyusul bersama layar Staf.
 
 **Tidak berubah:** akun infrastruktur (GitHub, Supabase, Cloudflare) tetap mengikuti `docs/akses.md`.
