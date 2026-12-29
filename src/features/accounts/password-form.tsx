@@ -1,5 +1,4 @@
 import { useMutation } from '@tanstack/react-query'
-import type { z } from 'zod'
 import { useClient } from '@/lib/supabase'
 import { readErrorCode } from '@/shared/error-messages'
 import { messages } from '@/shared/messages'
@@ -9,7 +8,7 @@ import { FormField } from '@/shared/ui/form-field'
 import { useRulesForm } from '@/shared/use-rules-form'
 import { AccountForm } from './account-form'
 import { changeOwnPassword } from './account-requests'
-import { ownPasswordRules } from './form-rules'
+import { type OwnPassword, ownPasswordRules } from './form-rules'
 
 const fieldRefusals = {
   invalid_credentials: ['current', messages.ownPassword.wrongCurrent],
@@ -20,15 +19,16 @@ function findFieldRefusal(error: unknown) {
   return fieldRefusals[readErrorCode(error) as keyof typeof fieldRefusals]
 }
 
-export function PasswordForm({ onSaved }: { onSaved: () => unknown }) {
+type PasswordFormProps = { username: string; onSaved: () => unknown }
+
+export function PasswordForm({ username, onSaved }: PasswordFormProps) {
   const client = useClient()
-  const form = useRulesForm(ownPasswordRules, { current: '', next: '' })
+  const form = useRulesForm(ownPasswordRules(username), { current: '', next: '' })
   const { errors } = form.formState
 
   const save = useMutation({
     gcTime: 0,
-    mutationFn: (values: z.infer<typeof ownPasswordRules>) =>
-      changeOwnPassword(client, values),
+    mutationFn: (values: OwnPassword) => changeOwnPassword(client, values),
     onSuccess: onSaved,
     onError: (error) => {
       const refusal = findFieldRefusal(error)

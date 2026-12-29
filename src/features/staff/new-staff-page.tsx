@@ -1,7 +1,6 @@
 import { useNavigate } from '@tanstack/react-router'
 import { useState } from 'react'
-import { z } from 'zod'
-import { newPasswordRule, newUsernameRule } from '@/shared/credential-rules'
+import { newLoginRules } from '@/shared/credential-rules'
 import { useCurrentStaff } from '@/shared/current-staff'
 import { readErrorCode } from '@/shared/error-messages'
 import { LoadingPage } from '@/shared/loading'
@@ -19,7 +18,6 @@ import { createStaff, type NewStaff, type StaffAccess } from './staff-requests'
 import { announce, useStaffChange } from './use-staff-change'
 import { useStores } from './use-stores'
 
-const rules = z.object({ username: newUsernameRule, password: newPasswordRule })
 const noAccess: StaffAccess = { roles: [], location_ids: [], permissions: [] }
 
 export function NewStaffPage() {
@@ -54,7 +52,7 @@ type NewStaffFormProps = {
 function NewStaffForm({ brandId, stores }: NewStaffFormProps) {
   const navigate = useNavigate()
   const [access, setAccess] = useState(noAccess)
-  const form = useRulesForm(rules, { username: '', password: '' })
+  const form = useRulesForm(newLoginRules, { username: '', password: '' })
   const { errors } = form.formState
   const create = useStaffChange<NewStaff, string>({
     change: (client, staff) => createStaff(client, brandId, staff),

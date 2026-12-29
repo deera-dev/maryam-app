@@ -74,3 +74,21 @@ it('explains what is missing before anything is sent', async () => {
   expect(sheet.getByLabelText('Kata sandi baru')).toBeInvalid()
   expect(server.sent(path)).toEqual([])
 })
+
+it('refuses the username as a password, but takes an easy one as the current', async () => {
+  const server = fakeSupabase()
+  server.keepSignedIn()
+  const user = openApp('/account')
+  const sheet = await openSheet(user)
+  await user.type(sheet.getByLabelText('Kata sandi sekarang'), '12345678')
+  await user.type(sheet.getByLabelText('Kata sandi baru'), 'rina-2026')
+  await user.click(sheet.getByRole('button', { name: 'Simpan' }))
+  expect(await sheet.findByText(/mudah ditebak/)).toBeVisible()
+  expect(sheet.getByLabelText('Kata sandi sekarang')).toBeValid()
+  expect(server.sent(path)).toEqual([])
+
+  await user.clear(sheet.getByLabelText('Kata sandi baru'))
+  await user.type(sheet.getByLabelText('Kata sandi baru'), next)
+  await user.click(sheet.getByRole('button', { name: 'Simpan' }))
+  expect(await screen.findByText('Kata sandi diganti')).toBeVisible()
+})

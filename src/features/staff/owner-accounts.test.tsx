@@ -87,6 +87,11 @@ it('lets the developer set a new password, and explains a refusal', async () => 
   await user.click(await screen.findByRole('button', { name: 'Ganti kata sandi' }))
   const sheet = within(await screen.findByRole('dialog', { name: 'Ganti kata sandi' }))
   expect(sheet.getByText(/budi keluar dari semua perangkat/)).toBeVisible()
+  await user.type(sheet.getByLabelText('Kata sandi baru'), 'maryam123')
+  await user.click(sheet.getByRole('button', { name: 'Simpan' }))
+  expect(await sheet.findByText(/mudah ditebak/)).toBeVisible()
+  expect(server.sent('/functions/v1/set-staff-password')).toEqual([])
+  await user.clear(sheet.getByLabelText('Kata sandi baru'))
   await user.type(sheet.getByLabelText('Kata sandi baru'), secret)
   await user.click(sheet.getByRole('button', { name: 'Simpan' }))
   expect(await sheet.findByRole('alert')).toHaveTextContent('mudah ditebak')
@@ -128,4 +133,15 @@ it('shows an owner who the developer is, without a way to change it', async () =
     await screen.findByText('Akses developer tidak bisa diubah dari aplikasi.'),
   ).toBeVisible()
   expect(screen.queryByRole('button', { name: 'Simpan' })).not.toBeInTheDocument()
+})
+
+it('refuses an easy password for an account of someone else', async () => {
+  const server = fakeStaffScreen([sampleStaff({ can_set_password: true })], [], true)
+  const user = openApp('/staff/new')
+  await fillLogin(user, 'budi.santoso', 'budisantoso')
+  await user.click(screen.getByRole('checkbox', { name: 'Kasir' }))
+  await user.click(press('Buat akun'))
+  expect(await screen.findByText(/mudah ditebak/)).toBeVisible()
+  expect(screen.getByLabelText('Kata sandi sementara')).toBeInvalid()
+  expect(server.sent('/functions/v1/create-staff')).toEqual([])
 })

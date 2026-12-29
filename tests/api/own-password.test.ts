@@ -54,3 +54,22 @@ test('incomplete requests and visitors are refused', async () => {
   expect((await changePassword(token, password, 'short')).status).toBe(400)
   expect((await callFunction('change-password', {})).status).toBe(401)
 })
+
+test('someone with an old easy password gets in, and chooses a better one', async () => {
+  const username = await signUp()
+  const { client } = await signInAs(username)
+  const { data } = await client.auth.getUser()
+  const old = '12345678'
+  await connect('secretKey').auth.admin.updateUserById(data.user?.id ?? '', {
+    password: old,
+  })
+
+  const { token } = await signInAs(username, old)
+  for (const easy of ['87654321', `${username}-1`]) {
+    expect(await changePassword(token, old, easy)).toEqual({
+      status: 400,
+      body: { error: 'weak_password' },
+    })
+  }
+  expect((await changePassword(token, old, newPassword)).status).toBe(200)
+})

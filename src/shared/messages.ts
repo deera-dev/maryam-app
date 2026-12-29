@@ -479,6 +479,8 @@ export const messages = {
     usernameTaken: 'Nama pengguna ini sudah dipakai. Pakai yang lain.',
     password: 'Kata sandi terlalu pendek. Isi paling sedikit 8.',
     passwordTooLong: 'Kata sandi terlalu panjang. Isi paling banyak 72.',
+    easyPassword:
+      'Kata sandi ini mudah ditebak. Pakai gabungan beberapa kata, bukan nama, kata umum, atau angka urut.',
     required: 'Isi dulu bagian ini.',
     tooLong: 'Terlalu panjang. Pendekkan sedikit.',
     choose: 'Pilih dulu.',
@@ -4655,7 +4657,6 @@ export const messages = {
       'Terlalu sering minta. Coba lagi satu jam lagi, atau langsung kabari owner.',
     passwordRequestEnded: 'Permintaan ini sudah tidak berlaku. Minta lagi.',
     passwordRequestAnswered: 'Permintaan ini sudah dijawab atau tidak berlaku lagi.',
-    weakPassword: 'Kata sandi mudah ditebak. Pakai yang lain.',
     sessionEnded: 'Waktunya habis. Masuk lagi.',
     notAllowed: 'Belum ada izin untuk ini. Minta ke admin atau owner.',
     fabricUnitKept: 'Bahan ini sudah pernah diterima, jadi satuannya tidak bisa diganti.',

@@ -1,9 +1,10 @@
 import type { z } from 'zod'
 import { callFunction } from '@/lib/call-function'
 import type { AppClient } from '@/lib/supabase'
+import type { newLoginRules } from '@/shared/credential-rules'
 import type { StaffBrand } from '@/shared/current-staff'
 import { brandToJoin } from './brand'
-import type { ownPasswordRules, signInRules, signUpRules } from './form-rules'
+import type { OwnPassword, signInRules } from './form-rules'
 
 type SessionTokens = { access_token: string; refresh_token: string }
 
@@ -21,7 +22,7 @@ export async function signIn(
   await takeSession(client, await callFunction(client, 'sign-in', credentials))
 }
 
-export function signUp(client: AppClient, request: z.infer<typeof signUpRules>) {
+export function signUp(client: AppClient, request: z.infer<typeof newLoginRules>) {
   return callFunction(client, 'sign-up', {
     username: request.username,
     password: request.password,
@@ -31,7 +32,7 @@ export function signUp(client: AppClient, request: z.infer<typeof signUpRules>) 
 
 export async function changeOwnPassword(
   client: AppClient,
-  { current, next }: z.infer<typeof ownPasswordRules>,
+  { current, next }: OwnPassword,
 ) {
   const tokens = await callFunction(client, 'change-password', {
     current_password: current,

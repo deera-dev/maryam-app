@@ -109,8 +109,14 @@ it('asks for another password when it is weak, and for a new request when it is 
   await user.click(await press('Simpan'))
   await waitFor(() => expect(screen.getByLabelText('Kata sandi baru')).toBeInvalid())
 
+  await user.clear(screen.getByLabelText('Kata sandi baru'))
+  await user.type(screen.getByLabelText('Kata sandi baru'), 'rina1234')
+  await user.click(await press('Simpan'))
+  expect(await screen.findByText(/mudah ditebak/)).toBeVisible()
+  expect(server.sent(path).at(-1)?.body).not.toHaveProperty('password')
+
   Object.assign(server.state.passwordRequest, { status: 400, error: 'weak_password' })
-  await user.type(screen.getByLabelText('Kata sandi baru'), '-sekali')
+  await user.type(screen.getByLabelText('Kata sandi baru'), ' kopi hujan')
   await user.click(await press('Simpan'))
   expect(await screen.findByRole('alert')).toHaveTextContent('mudah ditebak')
 

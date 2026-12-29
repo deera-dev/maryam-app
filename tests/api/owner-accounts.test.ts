@@ -113,3 +113,20 @@ test('nobody can take over the account of a developer', async () => {
   )
   expect(status).toBe(403)
 })
+
+test('an easy password is refused for the account of someone else', async () => {
+  const refused = { status: 400, body: { error: 'weak_password' } }
+  const username = newUsername()
+  expect(await create(owner.token, { username, password: '12345678' })).toEqual(refused)
+  expect(await create(owner.token, { username, password: username })).toEqual(refused)
+  const { status, body } = await create(owner.token, { username })
+  expect(status).toBe(201)
+  expect(
+    await callFunction(
+      'set-staff-password',
+      { staff_id: body.staff_id, password: 'qwerty123' },
+      { authorization: developer.token },
+    ),
+  ).toEqual(refused)
+  await expect(signInAs(username)).resolves.toBeDefined()
+})

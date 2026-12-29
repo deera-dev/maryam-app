@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { newPasswordRule, newUsernameRule } from '@/shared/credential-rules'
+import { newPasswordRule } from '@/shared/credential-rules'
 import { messages } from '@/shared/messages'
 
 export const signInRules = z.object({
@@ -9,14 +9,14 @@ export const signInRules = z.object({
 
 export const forgotPasswordRules = signInRules.pick({ username: true })
 
-export const newPasswordRules = z.object({ next: newPasswordRule })
+export function newPasswordRules(username: string) {
+  return z.object({ next: newPasswordRule(username) })
+}
 
-export const signUpRules = z.object({
-  username: newUsernameRule,
-  password: newPasswordRule,
-})
+export function ownPasswordRules(username: string) {
+  return newPasswordRules(username).extend({
+    current: z.string().min(1, messages.check.required),
+  })
+}
 
-export const ownPasswordRules = z.object({
-  current: z.string().min(1, messages.check.required),
-  next: newPasswordRule,
-})
+export type OwnPassword = z.infer<ReturnType<typeof ownPasswordRules>>

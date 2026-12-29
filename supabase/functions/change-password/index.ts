@@ -3,6 +3,7 @@ import { createAdminClient } from '@supabase/server/core'
 import { z } from 'zod'
 import { giveUp, refuse } from '../_shared/answers.ts'
 import { checkCredentials, giveSession } from '../_shared/credentials.ts'
+import { isEasyPassword } from '../_shared/easy-password.ts'
 import { passwordSchema } from '../_shared/login.ts'
 
 const requestSchema = z.object({
@@ -24,6 +25,7 @@ async function handleChangePassword(request: Request, { supabase }: SupabaseCont
     .maybeSingle<{ username: string }>()
   if (accountError) return giveUp('change-password', accountError)
   if (!account) return refuse(403, 'not_allowed')
+  if (isEasyPassword(password, account.username)) return refuse(400, 'weak_password')
 
   const checked = await checkCredentials(request, 'change-password', {
     username: account.username,

@@ -56,3 +56,19 @@ it('explains what is wrong under each field', async () => {
   expect(screen.getByText(/Kata sandi terlalu pendek/)).toBeVisible()
   expect(server.requests).toEqual([])
 })
+
+it.each([
+  ['rina', '12345678'],
+  ['rina.salma', 'rinasalma1'],
+])('refuses a password that is easy to guess, for %s: %s', async (username, easy) => {
+  const server = fakeSupabase()
+  const user = openApp('/sign-up')
+  await fillSignUp(user, username, easy)
+  expect(await screen.findByText(/mudah ditebak. Pakai gabungan/)).toBeVisible()
+  expect(screen.getByLabelText('Kata sandi')).toBeInvalid()
+  expect(server.requests).toEqual([])
+
+  await user.type(screen.getByLabelText('Kata sandi'), ' kopi hujan sore')
+  await user.click(screen.getByRole('button', { name: 'Daftar' }))
+  expect(await screen.findByRole('heading', { name: 'Menunggu disetujui' })).toBeVisible()
+})

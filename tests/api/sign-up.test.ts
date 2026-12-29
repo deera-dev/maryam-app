@@ -69,3 +69,14 @@ test('nobody signs up around the server', async () => {
   const { status } = await signUp({}, { apikey: inject('publishableKey').slice(0, -1) })
   expect(status).toBe(401)
 })
+
+test('a password that is easy to guess is refused, and the username stays free', async () => {
+  const username = newUsername()
+  for (const easy of ['12345678', 'maryam2026', `${username}1`]) {
+    expect(await signUp({ username, password: easy })).toEqual({
+      status: 400,
+      body: { error: 'weak_password' },
+    })
+  }
+  expect((await signUp({ username })).status).toBe(201)
+})
