@@ -74,10 +74,17 @@ function ownShare(text: string) {
   return letters + digits / 2
 }
 
-function hasTooLittleOfItsOwn(text: string, words: string[]) {
+function nameParts(username: string) {
+  const name = username.toLowerCase()
+  return [name.replace(/[._]/g, ''), ...name.split(/[._]/)].filter(
+    (part) => part.length >= 3,
+  )
+}
+
+function hasTooLittleOfItsOwn(text: string) {
   let left = text
   let found = 0
-  for (const word of words) {
+  for (const word of commonWords) {
     if (!left.includes(word)) continue
     left = left.replaceAll(word, ' ')
     found += 1
@@ -91,16 +98,11 @@ export function isEasyPassword(password: string, username = '') {
   if (new Set(plain).size < fewestDifferent) return true
   if (/^(.+)\1+$/u.test(plain) || dates.test(plain)) return true
 
-  const names = username
-    .toLowerCase()
-    .split(/[._]/)
-    .filter((name) => name.length >= 3)
-  const words = [username.toLowerCase().replace(/[._]/g, ''), ...names, ...commonWords]
-    .filter((word) => word.length >= 3)
-    .sort((one, other) => other.length - one.length)
-  const left = withoutKeyRuns(plain)
+  const names = nameParts(username)
+  const withoutName = names.reduce((text, name) => text.replaceAll(name, ' '), plain)
+  const left = withoutKeyRuns(withoutName)
     .replace(/(.)\1{2,}/gu, '$1')
     .replace(years, ' ')
   const spelled = [...left].map((letter) => lookalikes.get(letter) ?? letter).join('')
-  return hasTooLittleOfItsOwn(left, words) || hasTooLittleOfItsOwn(spelled, words)
+  return hasTooLittleOfItsOwn(left) || hasTooLittleOfItsOwn(spelled)
 }

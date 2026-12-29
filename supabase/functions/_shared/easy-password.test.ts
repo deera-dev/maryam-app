@@ -45,6 +45,9 @@ it('refuses the username, also with a few digits or signs around it', () => {
   expect(isEasyPassword('salmawati', 'salmawati')).toBe(true)
   expect(isEasyPassword('Salma.Wati-99', 'salma.wati')).toBe(true)
   expect(isEasyPassword('wati salma', 'salma.wati')).toBe(true)
+  expect(isEasyPassword('rina1990', 'rina1990')).toBe(true)
+  expect(isEasyPassword('qe3b1ffb72341', 'qe3b1ffb7234')).toBe(true)
+  expect(isEasyPassword('kopi hujan sore', '...')).toBe(false)
   expect(isEasyPassword('salmawati suka mangga', 'salma.wati')).toBe(false)
 })
 
