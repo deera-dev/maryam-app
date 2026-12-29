@@ -14,6 +14,10 @@ export const accountTopics = {
     questions: [
       ['Perlu email?', 'Tidak. Cukup nama pengguna dan kata sandi.'],
       [
+        'Kenapa kata sandiku ditolak?',
+        'Karena mudah ditebak. Pakai gabungan beberapa kata, bukan nama, kata umum, atau angka urut.',
+      ],
+      [
         'Akunku dibuatkan owner, lalu diminta ganti kata sandi?',
         'Benar. Kata sandi dari owner cuma untuk masuk pertama kali. Buat yang baru, jangan beri tahu siapa pun.',
       ],
