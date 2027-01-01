@@ -33,7 +33,7 @@
     "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm test:doubleco && pnpm build && pnpm build:doubleco"
   },
   "dependencies": {
-    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^6.0.1",
     "@hookform/resolvers": "^7.0.27",
     "@supabase/supabase-js": "^2.121.0",
     "@tanstack/react-query": "^5.108.9",
